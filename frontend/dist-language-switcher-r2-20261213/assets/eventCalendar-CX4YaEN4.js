@@ -1,0 +1,1 @@
+export{Pr as default,Fr as yearLabel}from"./locale-pt-B8n1JArA.js";

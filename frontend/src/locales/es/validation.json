@@ -1,0 +1,7 @@
+{
+  "required": "Completa este campo.",
+  "email": "Introduce un correo electrónico válido.",
+  "invalid": "Revisa el valor introducido.",
+  "passwordMismatch": "Las contraseñas no coinciden.",
+  "minimumLength": "Introduce al menos {count} caracteres."
+}

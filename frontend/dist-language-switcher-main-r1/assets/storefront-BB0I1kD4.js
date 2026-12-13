@@ -1,0 +1,1 @@
+export{rt as allGamesTitle,it as catalogUnavailable,lt as default,at as eventsEmptyTitle,ot as featuredGamesTitle,st as paymentUnavailable,ct as skinsEmptyTitle}from"./locale-ja-BrQ_CQnE.js";

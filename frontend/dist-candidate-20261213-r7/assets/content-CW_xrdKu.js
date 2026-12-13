@@ -1,0 +1,1 @@
+export{Ms as default}from"./locale-pt-DJwVs0fN.js";

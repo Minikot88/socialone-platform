@@ -1,0 +1,1 @@
+export{fr as default,dr as gameGuides,pr as knowledge,mr as noResults,hr as paymentGuides,gr as search}from"./locale-zh-hans-rA6FFG53.js";

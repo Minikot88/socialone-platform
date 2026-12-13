@@ -1,0 +1,38 @@
+{
+  "bell": "Pemberitahuan, {count} belum dibaca",
+  "unread": "{count} belum dibaca",
+  "empty": "Belum ada pemberitahuan",
+  "refresh": "Muat semula",
+  "more": "Papar pemberitahuan terdahulu",
+  "saved": "Tetapan disimpan",
+  "required": "Pemberitahuan pesanan, pembayaran, penghantaran dan keselamatan akaun sentiasa tersedia dalam aplikasi. Tetapkan kategori pilihan, termasuk balasan sokongan, di bawah.",
+  "follow": "Ikuti permainan ini",
+  "unfollow": "Berhenti mengikuti permainan ini",
+  "preferences": {
+    "game_updates": "Skin dan acara baharu untuk permainan yang diikuti",
+    "restock": "Produk yang diikuti kembali dalam stok",
+    "new_products": "Produk baharu untuk permainan yang diikuti",
+    "price_changes": "Perubahan harga produk yang diikuti",
+    "promotions": "Promosi",
+    "game_reminders": "Peringatan sebelum acara permainan dan pelancaran skin",
+    "support": "Balasan sokongan",
+    "security": "Keselamatan akaun"
+  },
+  "admin": {
+    "title": "Penghantaran pemberitahuan dalam aplikasi",
+    "status": "Status",
+    "queued": "Dalam barisan",
+    "retrying": "Percubaan semula dijadualkan",
+    "delivered": "Dihantar",
+    "skipped": "Tiada penerima yang layak",
+    "failed": "Gagal",
+    "deliveredCount": "Penerima",
+    "failures": "Kegagalan dalam kitaran ini",
+    "created": "Masa peristiwa",
+    "actions": "Tindakan",
+    "writeError": "Pemberitahuan dalam aplikasi gagal disimpan",
+    "retry": "Cuba hantar semula dalam aplikasi",
+    "requeued": "Penghantaran dimasukkan semula ke barisan"
+  },
+  "securityAlwaysOn": "Sentiasa aktif · dalam aplikasi sahaja"
+}

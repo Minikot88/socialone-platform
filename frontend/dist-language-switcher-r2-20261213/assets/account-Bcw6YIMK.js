@@ -1,0 +1,1 @@
+export{ep as default}from"./locale-es-BjkhNmHF.js";

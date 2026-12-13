@@ -1,0 +1,6 @@
+{
+  "unauthorized": "Connectez-vous pour continuer.",
+  "forbidden": "Votre compte ne peut pas effectuer cette action.",
+  "rateLimited": "Trop de requêtes. Réessayez plus tard.",
+  "conflict": "L’élément a changé ou n’a pas pu être traité. Vérifiez les détails et réessayez."
+}

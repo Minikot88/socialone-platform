@@ -1,0 +1,7 @@
+{
+  "required": "請填寫此欄。",
+  "email": "請輸入有效的電子郵件地址。",
+  "invalid": "請檢查輸入的值。",
+  "passwordMismatch": "兩次輸入的密碼不相符。",
+  "minimumLength": "請至少輸入 {count} 個字元。"
+}

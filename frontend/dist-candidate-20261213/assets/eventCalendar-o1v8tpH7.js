@@ -1,0 +1,1 @@
+export{Mr as default,Nr as yearLabel}from"./locale-ko-B2z0zJ2Q.js";

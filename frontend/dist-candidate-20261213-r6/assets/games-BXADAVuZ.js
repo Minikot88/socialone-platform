@@ -1,0 +1,1 @@
+export{_r as default}from"./locale-id-PXYRWTuF.js";

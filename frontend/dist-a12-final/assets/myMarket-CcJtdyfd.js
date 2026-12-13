@@ -1,0 +1,1 @@
+export{dr as default}from"./locale-pt-CMyiIb19.js";

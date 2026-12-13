@@ -1,0 +1,136 @@
+import { flushPromises, mount } from '@vue/test-utils'
+import { shallowRef, defineComponent } from 'vue'
+import { createMemoryHistory, createRouter } from 'vue-router'
+import { expect, it, vi } from 'vitest'
+import StorefrontSearch from '../src/components/StorefrontSearch.vue'
+import LocaleLink from '../src/components/LocaleLink.vue'
+import { makeI18n, messagesFor } from '../src/i18n'
+import Storefront from '../src/pages/Storefront.vue'
+import { PublicKey, type PublicData } from '../src/public-data'
+import type { StorefrontSearchPage, StorefrontSearchResult } from '../src/services/storefront-search'
+
+const apiMock = vi.hoisted(() => vi.fn())
+vi.mock('../src/services/api', () => ({ api: apiMock }))
+const dummyPage = defineComponent({ template: '<div />' })
+
+function reply(name: string, page = 1, total = 26): StorefrontSearchPage {
+  return { items: [{ name, kind: 'product', route: { path: `/shop/sku-${page}` }, ref: `sku-${page}` }], page, size: 20, total }
+}
+
+async function mountSearch(url = '/en/?q=game', initial?: PublicData['storefront_search'], fallback: StorefrontSearchResult[] = []) {
+  const router = createRouter({ history: createMemoryHistory(),
+    routes: [{ path: '/:locale/:rest(.*)*', component: dummyPage }] })
+  await router.push(url)
+  const snapshot = shallowRef(initial ? { locale: 'en', storefront_search: initial } as PublicData : undefined)
+  const wrapper = mount(StorefrontSearch, {
+    props: { query: 'game', fallback },
+    global: { plugins: [router, await makeI18n('en')], components: { LocaleLink }, provide: { [PublicKey]: snapshot } },
+  })
+  await flushPromises()
+  return { router, wrapper }
+}
+
+it('navigates search pages through the URL and preserves locale in product targets', async () => {
+  apiMock.mockReset().mockResolvedValueOnce(reply('First item')).mockResolvedValueOnce(reply('Beyond the initial catalog', 2))
+  const { router, wrapper } = await mountSearch()
+  expect(apiMock).toHaveBeenNthCalledWith(1, 'market/search?q=game&locale=en&page=1')
+  expect(wrapper.get('a[href="/en/shop/sku-1"]').text()).toContain('First item')
+  expect(wrapper.get('a[href="/en/?q=game&page=2"]').text()).toBe('Next')
+  await router.push('/en/?q=game&page=2')
+  await flushPromises()
+  expect(apiMock).toHaveBeenNthCalledWith(2, 'market/search?q=game&locale=en&page=2')
+  expect(wrapper.get('a[href="/en/shop/sku-2"]').text()).toContain('Beyond the initial catalog')
+  expect(wrapper.get('a[href="/en/?q=game"]').text()).toBe('Previous')
+  await wrapper.get('button').trigger('click')
+  await flushPromises()
+  expect(router.currentRoute.value.fullPath).toBe('/en/')
+  wrapper.unmount()
+})
+
+it('hydrates the matching rendered search without refetching the same page', async () => {
+  apiMock.mockReset()
+  const { wrapper } = await mountSearch('/en/?q=game&page=2', { q: 'game', page: 2, result: reply('Rendered item', 2) })
+  expect(wrapper.text()).toContain('Rendered item')
+  expect(apiMock).not.toHaveBeenCalled()
+  wrapper.unmount()
+})
+
+it('keeps snapshot preview links source-qualified while waiting for the server response', async () => {
+  let respond: (value: StorefrontSearchPage) => void = () => undefined
+  apiMock.mockReset().mockReturnValueOnce(new Promise<StorefrontSearchPage>(resolve => { respond = resolve }))
+  const { wrapper } = await mountSearch(undefined, undefined, [{ name: 'Preview game', search: 'game',
+    exactTerms: ['game'], kind: 'Games', to: { path: '/games/8', query: { source_ref: '1' } } }])
+  expect(wrapper.attributes('aria-busy')).toBe('true')
+  expect(wrapper.get('a[href="/en/games/8?source_ref=1"]').text()).toContain('Preview game')
+  respond(reply('Confirmed result'))
+  await flushPromises()
+  expect(wrapper.attributes('aria-busy')).toBe('false')
+  expect(wrapper.text()).toContain('Confirmed result')
+  expect(wrapper.text()).not.toContain('Preview game')
+  wrapper.unmount()
+})
+
+it('does not link a previous locale alias when the new snapshot fails and search is still pending', async () => {
+  apiMock.mockReset().mockImplementation(() => new Promise(() => {}))
+  const router = createRouter({ history: createMemoryHistory(),
+    routes: [{ path: '/:locale/:rest(.*)*', component: dummyPage }] })
+  await router.push('/en/?q=game')
+  const i18n = await makeI18n('en')
+  i18n.global.setLocaleMessage('de', await messagesFor('de'))
+  const english: PublicData = {
+    locale: 'en', page: 'home', fixtures: true,
+    catalog: { games: [{ id: 8, name: 'English game', category: 'RPG', source: 'test', price: null, localized_slug: 'shared-alias' }], services: [] },
+    shop: { products: [], recommended: [] }, articles: [], faq: [], locales: [],
+  }
+  const snapshot = shallowRef<PublicData | undefined>(english)
+  const wrapper = mount(Storefront, { global: { plugins: [router, i18n], components: { LocaleLink }, provide: { [PublicKey]: snapshot } } })
+  const search = wrapper.getComponent(StorefrontSearch)
+  expect(search.get('a[href="/en/games/shared-alias"]').text()).toContain('English game')
+  await router.push('/de/?q=game')
+  i18n.global.locale.value = 'de'
+  snapshot.value = undefined
+  await flushPromises()
+  expect(apiMock).toHaveBeenCalledWith('market/search?q=game&locale=de&page=1')
+  expect(search.attributes('aria-busy')).toBe('true')
+  expect(search.find('a[href="/de/games/shared-alias"]').exists()).toBe(false)
+  snapshot.value = { ...english, locale: 'de', catalog: { services: [],
+    games: [{ ...english.catalog.games[0]!, id: 9, name: 'German game', localized_slug: 'neues-spiel' }] } }
+  await flushPromises()
+  expect(search.get('a[href="/de/games/neues-spiel"]').text()).toContain('German game')
+  wrapper.unmount()
+})
+
+it('links back to available results when the requested page no longer exists', async () => {
+  apiMock.mockReset().mockResolvedValueOnce({ items: [], page: 10, size: 20, total: 4 })
+  const { wrapper } = await mountSearch('/en/?q=game&page=10')
+  expect(wrapper.get('a[href="/en/?q=game"]').text()).toBe('Previous')
+  expect(wrapper.find('[aria-current=page]').exists()).toBe(false)
+  wrapper.unmount()
+})
+
+it('retries errors and discards a late response after the query changes', async () => {
+  let oldResponse: (value: StorefrontSearchPage) => void = () => undefined
+  const old = new Promise<StorefrontSearchPage>(resolve => { oldResponse = resolve })
+  apiMock.mockReset().mockReturnValueOnce(old).mockRejectedValueOnce(new Error('Search unavailable'))
+    .mockResolvedValueOnce(reply('Current result'))
+  const { wrapper } = await mountSearch()
+  await wrapper.setProps({ query: 'new-game' })
+  await flushPromises()
+  expect(wrapper.get('[role=alert]').text()).toContain('Search unavailable')
+  oldResponse(reply('Outdated result'))
+  await flushPromises()
+  expect(wrapper.text()).not.toContain('Outdated result')
+  await wrapper.get('[role=alert] button').trigger('click')
+  await flushPromises()
+  expect(wrapper.text()).toContain('Current result')
+  wrapper.unmount()
+})
+
+it('joins artwork by game ID even when display names are identical and results are reversed', async () => {
+  const items = ['11', '10', '12'].map(ref => ({ name: 'Game', kind: 'game' as const, route: { path: '/games/' + ref }, ref }))
+  const { wrapper } = await mountSearch('/en/?q=game', { q: 'game', page: 1, result: { items, total: 3, size: 20, page: 1 } })
+  await wrapper.setProps({ games: [10, 11].map(id => ({ id, name: 'Game', image: '/cover-' + id + '.webp' })) })
+  expect(wrapper.findAll('li img').map(node => node.attributes('src'))).toEqual(['/cover-11.webp', '/cover-10.webp'])
+  expect(wrapper.get('a[href="/en/games/12"]').find('img').exists()).toBe(false)
+  wrapper.unmount()
+})

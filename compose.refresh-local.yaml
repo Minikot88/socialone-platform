@@ -1,0 +1,17 @@
+# Reviewed application-only overlay. Storage is selected by the underlying profile.
+services:
+  backend:
+    image: socialone-v4-backend:candidate-889592519a734ba3bdce9a3993711b4f
+    pull_policy: never
+  worker:
+    image: socialone-v4-backend:candidate-889592519a734ba3bdce9a3993711b4f
+    pull_policy: never
+  scheduler:
+    image: socialone-v4-backend:candidate-889592519a734ba3bdce9a3993711b4f
+    pull_policy: never
+  renderer:
+    image: socialone-v4-renderer:candidate-2bb3f673a30f4a2abb3a22769f3e97f9
+    pull_policy: never
+  nginx:
+    image: socialone-v4-nginx:candidate-06c7aa36ba5f4ce29d7eb5569040d627
+    pull_policy: never

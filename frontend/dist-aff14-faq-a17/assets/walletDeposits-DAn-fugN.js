@@ -1,0 +1,1 @@
+export{t as default}from"./locale-ko-CgDBpwPw.js";

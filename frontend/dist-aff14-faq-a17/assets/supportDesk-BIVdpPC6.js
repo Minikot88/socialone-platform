@@ -1,0 +1,1 @@
+export{it as default}from"./locale-vi-BiC1587Q.js";

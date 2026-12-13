@@ -1,0 +1,62 @@
+{
+  "period": {
+    "label": "Report period",
+    "day": "Daily",
+    "week": "Weekly (Monday–Sunday)",
+    "month": "Monthly",
+    "year": "Yearly",
+    "custom": "Custom range"
+  },
+  "date": {
+    "label": "Date within report period"
+  },
+  "submit": "View report",
+  "bounds": "From {first} up to (but not including) {next}, Thailand time (Asia/Bangkok)",
+  "range": {
+    "start": "Start date",
+    "end": "End date",
+    "invalid": "Enter valid start and end dates in order.",
+    "tooLong": "The range must not exceed 366 days."
+  },
+  "title": "Accounting and reconciliation",
+  "metrics": {
+    "testSales": "Test sales",
+    "testRefunds": "Test refunds",
+    "testRevenue": "Net test revenue",
+    "inventoryCost": "Cost of delivered codes",
+    "estimatedTestCost": "Estimated social and game cost",
+    "estimatedTestGrossProfit": "Estimated test gross profit",
+    "reservedWallet": "Reserved test wallet at period end",
+    "actualPayments": "Actual payments",
+    "actualRefunds": "Actual refunds",
+    "actualProviderCost": "Net actual provider cost"
+  },
+  "provider": {
+    "balance": "{provider} balance",
+    "empty": "No balance observation is available through this period"
+  },
+  "stock": {
+    "reserve": "Stock reserved",
+    "capture": "Captured from reserved stock",
+    "release": "Reservation released",
+    "expire": "Reservation expired"
+  },
+  "anomalies": {
+    "title": "All currently detected issues",
+    "differences": "Ledger differences",
+    "review": "Awaiting review",
+    "account": "User account #{id}"
+  },
+  "journal": {
+    "title": "Double-entry journal · {count} entries",
+    "time": "Time",
+    "accountReference": "Account and reference",
+    "debit": "Debit",
+    "credit": "Credit",
+    "amount": "Amount"
+  },
+  "pagination": {
+    "previous": "Previous page",
+    "next": "Next page"
+  }
+}

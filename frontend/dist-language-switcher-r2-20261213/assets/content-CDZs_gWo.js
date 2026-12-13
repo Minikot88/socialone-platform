@@ -1,0 +1,1 @@
+export{Ps as default}from"./locale-en-BjTA8LNs.js";

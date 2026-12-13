@@ -1,0 +1,1 @@
+export{fr as default}from"./locale-ko-BtN36KN-.js";

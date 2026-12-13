@@ -1,0 +1,1 @@
+export{Ni as default}from"./locale-id-CyU_dPEZ.js";

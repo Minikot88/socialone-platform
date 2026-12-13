@@ -1,0 +1,26 @@
+{
+  "agents": [
+    {
+      "agent_id": "044e8c24-d5a1-5e7b-84b5-8dbf34e386b2",
+      "name": "mira",
+      "role": "explorer"
+    },
+    {
+      "agent_id": "9301643d-90c4-51c8-b853-002bb3e9f2fd",
+      "name": "arin",
+      "role": "implementer"
+    },
+    {
+      "agent_id": "687a364f-200f-598f-93af-7ecbe9da679a",
+      "name": "vera",
+      "role": "reviewer"
+    },
+    {
+      "agent_id": "b84a2c57-c956-5a01-a223-35460fa13bb3",
+      "name": "nami",
+      "role": "context_keeper"
+    }
+  ],
+  "identity_policy": "name_and_agent_id_are_immutable",
+  "schema_version": 1
+}

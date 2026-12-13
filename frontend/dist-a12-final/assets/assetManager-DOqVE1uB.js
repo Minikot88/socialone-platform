@@ -1,0 +1,1 @@
+export{Qc as default}from"./locale-de-GUdsCJUN.js";

@@ -1,0 +1,1 @@
+export{mt as default}from"./locale-es-DNVPaq-R.js";

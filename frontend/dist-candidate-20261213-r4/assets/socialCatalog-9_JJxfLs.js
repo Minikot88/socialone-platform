@@ -1,0 +1,1 @@
+export{ht as categoryLabel,Tt as default,gt as details,_t as loadError,vt as maximum,yt as minimum,bt as platformLabel,xt as resultsCount,St as resultsHeading,Ct as searchLabel,wt as serviceId,Et as unit}from"./locale-zh-hans-rA6FFG53.js";

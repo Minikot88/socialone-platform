@@ -1,0 +1,1 @@
+export{vr as default}from"./locale-id-BmJGGfnv.js";

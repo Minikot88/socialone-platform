@@ -1,0 +1,6 @@
+{
+  "unauthorized": "请登录后继续。",
+  "forbidden": "此账户无权执行此操作。",
+  "rateLimited": "请求过多，请稍后重试。",
+  "conflict": "项目已更改或无法完成。请检查详情后重试。"
+}

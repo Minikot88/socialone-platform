@@ -1,0 +1,133 @@
+name: socialone-v4
+
+x-app: &app
+  image: ${COMPOSE_PROJECT_NAME:-socialone-v4}-backend:0.4.0
+  build:
+    context: .
+    dockerfile: infrastructure/docker/backend.Dockerfile
+  environment: &app-environment
+    SOCIALONE_DATABASE_URL: ${SOCIALONE_DATABASE_URL:?Set the V4 application PostgreSQL URL}
+    SOCIALONE_REDIS_URL: redis://redis:6379/0
+    SOCIALONE_MEDIA_DIR: /var/lib/socialone/media
+    SOCIALONE_REQUIRE_SHARED_RATE_LIMITS: "1"
+    SOCIALONE_HTTP_PORT: ${SOCIALONE_V4_PORT:-8000}
+    SOCIALONE_24TERM_LIVE_ORDER_ENABLED: "0"
+    SOCIALONE_DEMO: '${SOCIALONE_DEMO:-0}'
+    SOCIALONE_SHOP_KEY: '${SOCIALONE_SHOP_KEY:-}'
+    SOCIAL_API_ENABLED: "0"
+    SOCIALONE_24TERM_ENABLED: "0"
+  networks: [private]
+  depends_on:
+    postgres:
+      condition: service_healthy
+    redis:
+      condition: service_healthy
+  security_opt: [no-new-privileges:true]
+  restart: unless-stopped
+
+services:
+  postgres:
+    image: ${COMPOSE_PROJECT_NAME:-socialone-v4}-postgres:17.12
+    build:
+      context: .
+      dockerfile: infrastructure/docker/postgres.Dockerfile
+    environment:
+      POSTGRES_DB: socialone_db
+      POSTGRES_USER: socialone_migrator
+      POSTGRES_PASSWORD: ${SOCIALONE_POSTGRES_PASSWORD:?Set the V4 migration password}
+    volumes:
+      - postgres-alpine-data:/var/lib/postgresql/data
+    networks: [private]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U socialone_migrator -d socialone_db"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    restart: unless-stopped
+
+  redis:
+    image: ${COMPOSE_PROJECT_NAME:-socialone-v4}-redis:8.8.6
+    build:
+      context: .
+      dockerfile: infrastructure/docker/redis.Dockerfile
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "96mb", "--maxmemory-policy", "noeviction"]
+    networks: [private]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    restart: unless-stopped
+
+  backend:
+    <<: *app
+    volumes:
+      - media-assets:/var/lib/socialone/media
+    environment:
+      <<: *app-environment
+      SOCIALONE_RATE_LIMIT_KEY_FILE: /run/secrets/auth_rate_limit_key
+      SOCIALONE_RATE_LIMIT_TRUSTED_PROXY: nginx
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--no-proxy-headers", "--no-access-log"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os,urllib.request; urllib.request.urlopen(urllib.request.Request('http://127.0.0.1:8000/api/v1/ready', headers={'Host':'127.0.0.1:'+os.environ['SOCIALONE_HTTP_PORT']}),timeout=3).close()"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+  worker:
+    <<: *app
+    volumes:
+      - media-assets:/var/lib/socialone/media
+    command: ["celery", "-A", "app.workers.celery_app:celery_app", "worker", "--loglevel=INFO", "--concurrency=1"]
+
+  scheduler:
+    <<: *app
+    command: ["celery", "-A", "app.workers.celery_app:celery_app", "beat", "--loglevel=INFO", "--schedule=/tmp/celerybeat-schedule"]
+
+  renderer:
+    image: ${COMPOSE_PROJECT_NAME:-socialone-v4}-renderer:0.4.0
+    build:
+      context: .
+      dockerfile: infrastructure/docker/renderer.Dockerfile
+    environment:
+      SOCIALONE_SSR_BIND: 0.0.0.0
+      SOCIALONE_V4_PORT: ${SOCIALONE_V4_PORT:-8000}
+    networks: [private]
+    depends_on:
+      backend:
+        condition: service_healthy
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+  nginx:
+    image: ${COMPOSE_PROJECT_NAME:-socialone-v4}-nginx:0.4.0
+    build:
+      context: .
+      dockerfile: infrastructure/docker/nginx.Dockerfile
+    ports:
+      - "127.0.0.1:${SOCIALONE_V4_PORT:-8000}:8080"
+    networks: [front, private]
+    depends_on:
+      renderer:
+        condition: service_healthy
+      backend:
+        condition: service_healthy
+    security_opt: [no-new-privileges:true]
+    restart: unless-stopped
+
+networks:
+  front: {}
+  private:
+    internal: true
+
+volumes:
+  postgres-alpine-data: {}
+  media-assets: {}

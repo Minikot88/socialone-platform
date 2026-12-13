@@ -1,0 +1,1 @@
+export{t as default}from"./locale-ar-BKVw-jO5.js";

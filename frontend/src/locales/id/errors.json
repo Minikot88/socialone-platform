@@ -1,0 +1,6 @@
+{
+  "unauthorized": "Masuk untuk melanjutkan.",
+  "forbidden": "Akun Anda tidak dapat melakukan tindakan ini.",
+  "rateLimited": "Terlalu banyak permintaan. Coba lagi nanti.",
+  "conflict": "Item berubah atau tidak dapat diselesaikan. Periksa detailnya lalu coba lagi."
+}

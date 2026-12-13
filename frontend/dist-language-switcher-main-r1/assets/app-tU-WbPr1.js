@@ -1,0 +1,1 @@
+export{Wa as default,Ga as paymentUnavailable}from"./locale-ms-D5LVjoWI.js";

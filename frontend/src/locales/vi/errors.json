@@ -1,0 +1,6 @@
+{
+  "unauthorized": "Đăng nhập để tiếp tục.",
+  "forbidden": "Tài khoản của bạn không thể thực hiện thao tác này.",
+  "rateLimited": "Quá nhiều yêu cầu. Hãy thử lại sau.",
+  "conflict": "Mục này đã thay đổi hoặc không thể hoàn tất. Hãy kiểm tra thông tin rồi thử lại."
+}

@@ -1,0 +1,1 @@
+export{Br as default}from"./locale-ja-B4Wlso0G.js";

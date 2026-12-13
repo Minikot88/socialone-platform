@@ -1,0 +1,10 @@
+# Optional app-only secret mount for the shared auth/recovery limiter. The
+# owner supplies a protected file containing the same 64 hex digits for each
+# backend replica in this environment. The source stays outside build context.
+services:
+  backend:
+    secrets: [auth_rate_limit_key]
+
+secrets:
+  auth_rate_limit_key:
+    file: ${SOCIALONE_RATE_LIMIT_KEY_SOURCE:?Set the protected auth rate limit key file path}

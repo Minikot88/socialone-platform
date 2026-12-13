@@ -1,0 +1,52 @@
+{
+  "active_revision": "v2-f19143b3ec30cd5e",
+  "adapter_version": "2.0.0",
+  "agents_block_sha256": "211596d9bf89bfcad5d44065ca6644c45709e715764874f6247b31cf71726374",
+  "aggregate_sha256": "fed1d597aad814bd3cc6dded4846f64d8921e3afcc4a71d9331778b200bfc424",
+  "bootstrap_hash": "c43297e31255f9512f3c864b33f89dfdf42d18ccbf6ddaab004601e488ef78e3",
+  "bootstrap_sha256": "c43297e31255f9512f3c864b33f89dfdf42d18ccbf6ddaab004601e488ef78e3",
+  "capsule_version": "2.0.0",
+  "compatibility": {
+    "legacy_projection": "hash-only-v1",
+    "minimum_setup_version": "1.0.0"
+  },
+  "core_version": "2.0.0",
+  "file_hashes": {
+    ".agents/skills/kimweaver/SKILL.md": "b280323f19b748f696daa62125e91e97e05f083371771c0a7e0e0f8f0b6c0456",
+    ".agents/skills/kimweaver/adapters/document-data.json": "15804666b387ef1445c84c3e1f851cb76c5bc30bbb63edaadc1ce0d6b4db2d69",
+    ".agents/skills/kimweaver/adapters/research.json": "3dc356ee8b00ae794e6ef7361235f37fda2f445bba7f3401d045e0cd8c00e03a",
+    ".agents/skills/kimweaver/adapters/secretary-coordination.json": "e305d78c53ebd80953d8552a4add583487c8a14eebcd64878342e9c6360eaa91",
+    ".agents/skills/kimweaver/adapters/software.json": "3374703deb65449fc4e60c4ef911dbb3b234074453af9fada3516f22db1f5852",
+    ".agents/skills/kimweaver/bootstrap/model-policy.json": "eb286d03a14db8040fbb2c4f74039c7b21692fccacc195f78c72e6a38dece187",
+    ".agents/skills/kimweaver/bootstrap/voice-bootstrap.json": "45399197cfb2d70560dc964c18a6bee3bd286df27c03fc421eb9f119038ee29e",
+    ".agents/skills/kimweaver/references/contracts.md": "431a6ece18c91eadd531c483ca7df147a43c65d84e37edd392955e1e9c1def41",
+    ".agents/skills/kimweaver/references/runtime-smoke-test.md": "ebfbb66e760a71de7b7ecd84dd7cd2ab422930f97f7dcf61025e315f2c8b35ca",
+    ".agents/skills/kimweaver/references/v2-contracts.md": "909bf80d542c3a64aaf67732c5afeaed0dc923dacc4e6878a63ac5475dfbd46d",
+    ".agents/skills/kimweaver/schemas/assignment.schema.json": "40ab7b37e58b88b61d9b1444a1f6a02d78530ae9e8726649a967cca23a837787",
+    ".agents/skills/kimweaver/schemas/evidence-receipt.schema.json": "a32be2183237ab75656a5c1448daddd0e0e40c234334642fa3af7593de35844d",
+    ".agents/skills/kimweaver/schemas/review-packet.schema.json": "79acfac494810c91e7d51f00e965b84837cfaa8405d74e727772fb0ff7dc02f2",
+    ".agents/skills/kimweaver/schemas/routing-decision.schema.json": "1757299746b6e6299f9e6100f2803f307c4abf205d1a32e968c312518f464594",
+    ".agents/skills/kimweaver/schemas/task-checkpoint.schema.json": "b492cb0569786e9ff0a60dac4dfe5acb4177c2abec3835fdc9b77a0964211f47",
+    ".agents/skills/kimweaver/schemas/task-envelope.schema.json": "daabbb97467857291432b3e5c5709e76c5ea0346b4c52c19664e0d50d283f674",
+    ".kimmizo/core/runtime/kimmizo_v2/__init__.py": "9ba06cbd3dd5d0988881936a6221570a30b79ee5eb96e5e5e005f414c3500be8",
+    ".kimmizo/core/runtime/kimmizo_v2/capsule.py": "3a98b9eec23e246b5fb845d9c3d54280268740919eee8c7457862458b34b7c20",
+    ".kimmizo/core/runtime/kimmizo_v2/contracts.py": "9a8a06dbde59ea10bb915721f0bfd9d1d81c36b801c18331903b99b18da664dd",
+    ".kimmizo/core/runtime/kimmizo_v2/legacy.py": "e92d07b3de8477c16ce7f27e35a11809bddb20cf75d0d3bb4dc452a26f20d175",
+    ".kimmizo/core/runtime/kimmizo_v2/task_state.py": "d25a71ad854960475f82ba7e481318ff5abe7d706963984dd4a3a272a51e081a",
+    ".kimmizo/voice-bootstrap.json": "c43297e31255f9512f3c864b33f89dfdf42d18ccbf6ddaab004601e488ef78e3"
+  },
+  "legacy_projection": "hash-only-v1",
+  "lifecycle": "active",
+  "migration_sha256": "63de68e15a10862d98a5960816408885f41e8b5c2a03ad57c3576abe46a7cf5c",
+  "policy_sha256": "eb286d03a14db8040fbb2c4f74039c7b21692fccacc195f78c72e6a38dece187",
+  "previous_revision": null,
+  "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+  "provenance": "vendored_project_local_snapshot",
+  "schema": "kimmizo-capsule-v2",
+  "schema_version": 2,
+  "source_provenance": {
+    "kind": "vendored_project_local_snapshot",
+    "runtime": "stdlib_only"
+  },
+  "source_revision": "f19143b3ec30cd5eb49588b19db8115a662bf96abbce300af34c801128243a58"
+}

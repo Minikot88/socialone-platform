@@ -1,0 +1,1 @@
+export{Pr as default,Fr as yearLabel}from"./locale-zh-hant-8jVvnOle.js";

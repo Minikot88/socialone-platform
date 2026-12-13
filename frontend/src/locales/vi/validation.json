@@ -1,0 +1,7 @@
+{
+  "required": "Vui lòng điền mục này.",
+  "email": "Nhập địa chỉ email hợp lệ.",
+  "invalid": "Kiểm tra giá trị đã nhập.",
+  "passwordMismatch": "Mật khẩu không khớp.",
+  "minimumLength": "Nhập ít nhất {count} ký tự."
+}

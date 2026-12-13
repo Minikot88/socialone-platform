@@ -1,0 +1,1 @@
+export{td as default,nd as tabAssets,rd as tabProviders,id as tabSeo,ad as tabSupport}from"./locale-ar-D1geTCO1.js";

@@ -1,0 +1,1 @@
+export{Ns as default}from"./locale-id-BmJGGfnv.js";

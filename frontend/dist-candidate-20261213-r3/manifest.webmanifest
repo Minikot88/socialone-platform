@@ -1,0 +1,22 @@
+{
+  "id": "/v4/",
+  "name": "SocialOne",
+  "short_name": "SocialOne",
+  "description": "ร้านเติมเกมและรหัสเกม พร้อมข่าวและกิจกรรม",
+  "lang": "th",
+  "start_url": "/v4/",
+  "scope": "/v4/",
+  "display": "standalone",
+  "background_color": "#091426",
+  "theme_color": "#091426",
+  "icons": [
+    { "src": "/v4/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/v4/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/v4/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "เติมเกม", "url": "/v4/th/games" },
+    { "name": "ซื้อรหัสเกม", "url": "/v4/th/shop" },
+    { "name": "ศูนย์ช่วยเหลือ", "url": "/v4/th/help" }
+  ]
+}

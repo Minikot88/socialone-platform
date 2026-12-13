@@ -1,0 +1,1 @@
+export{Yn as default}from"./locale-ar-BM0_mkVc.js";

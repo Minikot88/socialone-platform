@@ -1,0 +1,38 @@
+{
+  "bell": "Notifikasi, {count} belum dibaca",
+  "unread": "{count} belum dibaca",
+  "empty": "Belum ada notifikasi",
+  "refresh": "Muat ulang",
+  "more": "Tampilkan notifikasi sebelumnya",
+  "saved": "Preferensi tersimpan",
+  "required": "Notifikasi pesanan, pembayaran, pengiriman, dan keamanan akun selalu tersedia di aplikasi. Atur kategori opsional, termasuk balasan dukungan, di bawah.",
+  "follow": "Ikuti game ini",
+  "unfollow": "Berhenti mengikuti game ini",
+  "preferences": {
+    "game_updates": "Skin dan acara baru dari game yang diikuti",
+    "restock": "Produk yang diikuti kembali tersedia",
+    "new_products": "Produk baru untuk game yang diikuti",
+    "price_changes": "Perubahan harga produk yang diikuti",
+    "promotions": "Promosi",
+    "game_reminders": "Pengingat sebelum acara game dan peluncuran skin",
+    "support": "Balasan dukungan",
+    "security": "Keamanan akun"
+  },
+  "admin": {
+    "title": "Pengiriman notifikasi dalam aplikasi",
+    "status": "Status",
+    "queued": "Dalam antrean",
+    "retrying": "Percobaan ulang dijadwalkan",
+    "delivered": "Terkirim",
+    "skipped": "Tidak ada penerima yang memenuhi syarat",
+    "failed": "Gagal",
+    "deliveredCount": "Penerima",
+    "failures": "Jumlah kegagalan dalam siklus ini",
+    "created": "Waktu kejadian",
+    "actions": "Tindakan",
+    "writeError": "Gagal menyimpan notifikasi dalam aplikasi",
+    "retry": "Coba kirim kembali dalam aplikasi",
+    "requeued": "Pengiriman dimasukkan kembali ke antrean"
+  },
+  "securityAlwaysOn": "Selalu aktif · hanya dalam aplikasi"
+}

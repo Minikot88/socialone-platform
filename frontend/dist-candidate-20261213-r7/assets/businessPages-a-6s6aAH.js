@@ -1,0 +1,1 @@
+export{qc as default,Jc as page,Yc as saveFailure,Xc as saveSuccess}from"./locale-zh-hant-bOKpL2j4.js";

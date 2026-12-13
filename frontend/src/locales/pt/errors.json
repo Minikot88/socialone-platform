@@ -1,0 +1,6 @@
+{
+  "unauthorized": "Entre para continuar.",
+  "forbidden": "Sua conta não pode realizar esta ação.",
+  "rateLimited": "Muitas solicitações. Tente novamente mais tarde.",
+  "conflict": "O item foi alterado ou não foi possível concluir. Revise os detalhes e tente novamente."
+}

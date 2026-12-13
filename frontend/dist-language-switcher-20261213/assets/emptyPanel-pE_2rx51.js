@@ -1,0 +1,1 @@
+export{Br as default}from"./locale-id-BmJGGfnv.js";

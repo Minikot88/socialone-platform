@@ -1,0 +1,1 @@
+export{Qc as default}from"./locale-fr-Pyr2DMoF.js";

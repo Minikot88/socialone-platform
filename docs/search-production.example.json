@@ -1,0 +1,27 @@
+{
+  "publicOrigin": null,
+  "publicIndexingEnabled": false,
+  "sitemapPath": "/sitemap.xml",
+  "googleSearchConsole": {
+    "enabled": false,
+    "domainProperty": null,
+    "verificationMethod": "dns-txt"
+  },
+  "bingWebmasterTools": {
+    "enabled": false,
+    "verifiedSite": null,
+    "verificationMethod": null
+  },
+  "indexNow": {
+    "enabled": false,
+    "keyReference": null,
+    "keyLocation": null,
+    "submitOn": ["published", "updated", "removed"]
+  },
+  "analytics": {
+    "enabled": false,
+    "ga4MeasurementId": null,
+    "requiresAnalyticsConsent": true,
+    "includeQueryString": false
+  }
+}

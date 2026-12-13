@@ -1,0 +1,51 @@
+{
+  "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+  "schema": "kimmizo-v2-migration",
+  "schema_version": 1,
+  "v1_artifacts": [
+    {
+      "relative_path": ".kimmizo/capabilities/receipts/README.md",
+      "sha256": "b83ee90d471565f71447838a28ebcc63eb28129312b4bd12a78b5b8c6ddf0698"
+    },
+    {
+      "relative_path": ".kimmizo/manifest.json",
+      "sha256": "fdb69e0435d7f18e875d6fb640d148e176d07d3706f6ea395b9f0e8f06888609"
+    },
+    {
+      "relative_path": ".kimmizo/memory/current.md",
+      "sha256": "fee7cd87bcfb26be4b815272aec04bddb509634b107e171c913f2c778aeacef4"
+    },
+    {
+      "relative_path": ".kimmizo/runtime/checkpoints/latest.json",
+      "sha256": "a34d1d0bfa9da7e519f9ec3f5a0c87ea086b84ec5084890b7f5102db2688defe"
+    },
+    {
+      "relative_path": ".kimmizo/team/active.json",
+      "sha256": "43204efaf83113dd8949a43ffc2fca0b75cc4fbeba5874c432b17f5a32f6aff2"
+    },
+    {
+      "relative_path": ".kimmizo/team/identities.json",
+      "sha256": "7510013cb4c3ffccc5826c70b0e9784297253c9bcae5126215b59a03b4fce984"
+    },
+    {
+      "relative_path": ".kimmizo/team/profiles/arin/v001.json",
+      "sha256": "4d7a90d8ad10a63e7a83add39ce0d0f32ac419faa3e31928cf3b1e46926745d5"
+    },
+    {
+      "relative_path": ".kimmizo/team/profiles/mira/v001.json",
+      "sha256": "b4551280c8db1496f9c1b68bad2b5d8628970299e3a6c0ffd43119a1413aa946"
+    },
+    {
+      "relative_path": ".kimmizo/team/profiles/nami/v001.json",
+      "sha256": "4c3db7f66350a412bfaf28bc3608fe6e4e867785bcb716d9f01d8b9020169bc3"
+    },
+    {
+      "relative_path": ".kimmizo/team/profiles/vera/v001.json",
+      "sha256": "d2ee336b4185ba63081a1f0f77395681ede5da8ceb5e149b0794250d511fd5f3"
+    },
+    {
+      "relative_path": "AGENTS.md#user-content",
+      "sha256": "f28e5b2204927d0df260ad3d7737994db423c39c461e2a49c0be00fc845d1a72"
+    }
+  ]
+}

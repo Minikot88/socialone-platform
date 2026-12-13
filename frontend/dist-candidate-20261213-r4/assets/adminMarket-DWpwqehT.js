@@ -1,0 +1,1 @@
+export{$u as default,ed as tabAssets,td as tabProviders,nd as tabSeo,rd as tabSupport}from"./locale-es-DOYlNNVV.js";

@@ -1,0 +1,7 @@
+packages:
+  - '.'
+
+# Patched transitive dev tools; compatibility is checked by Vitest/typecheck/build.
+overrides:
+  'minimatch@10.2.6': '11.0.12'
+  'glob@13.0.7': '14.0.6'

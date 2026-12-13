@@ -1,0 +1,1 @@
+export{Yc as default,Xc as page,Zc as saveFailure,Qc as saveSuccess}from"./locale-es-BjkhNmHF.js";

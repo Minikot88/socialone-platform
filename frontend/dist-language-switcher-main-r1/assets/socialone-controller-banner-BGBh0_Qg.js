@@ -1,0 +1,1 @@
+var e=`/v4/assets/socialone-controller-banner-AN7WQNUU.webp`;export{e as t};

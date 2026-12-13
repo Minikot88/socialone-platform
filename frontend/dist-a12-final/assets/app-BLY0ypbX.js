@@ -1,0 +1,1 @@
+export{$c as default,el as paymentUnavailable}from"./locale-fr-CoMftHVS.js";

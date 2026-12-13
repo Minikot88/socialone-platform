@@ -1,0 +1,1 @@
+export{fr as default,dr as gameGuides,pr as knowledge,mr as noResults,hr as paymentGuides,gr as search}from"./locale-zh-hant-bOKpL2j4.js";

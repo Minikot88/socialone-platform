@@ -1,0 +1,7 @@
+{
+  "required": "Füllen Sie dieses Feld aus.",
+  "email": "Geben Sie eine gültige E-Mail-Adresse ein.",
+  "invalid": "Prüfen Sie den eingegebenen Wert.",
+  "passwordMismatch": "Die Passwörter stimmen nicht überein.",
+  "minimumLength": "Geben Sie mindestens {count} Zeichen ein."
+}

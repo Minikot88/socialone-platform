@@ -1,0 +1,1 @@
+export{yr as default}from"./locale-zh-hans-BkIUxWCI.js";

@@ -1,0 +1,1 @@
+export{Dt as default}from"./locale-ja-5TjkGBTf.js";

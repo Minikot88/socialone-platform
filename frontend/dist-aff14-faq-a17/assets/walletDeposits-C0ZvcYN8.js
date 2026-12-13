@@ -1,0 +1,1 @@
+export{t as default}from"./locale-zh-hans-VYg5bc07.js";

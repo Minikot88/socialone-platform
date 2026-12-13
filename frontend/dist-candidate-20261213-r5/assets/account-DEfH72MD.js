@@ -1,0 +1,1 @@
+export{Yf as default}from"./locale-ar-CzCrYUpT.js";

@@ -1,0 +1,1 @@
+export{Xc as default}from"./locale-en-Dif6v2XH.js";

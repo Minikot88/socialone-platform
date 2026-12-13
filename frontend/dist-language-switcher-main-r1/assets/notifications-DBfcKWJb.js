@@ -1,0 +1,1 @@
+export{Vn as bell,Hn as default}from"./locale-vi-CLUVXetx.js";

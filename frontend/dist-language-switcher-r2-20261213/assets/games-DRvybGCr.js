@@ -1,0 +1,1 @@
+export{yr as default}from"./locale-de-B3TLdaaT.js";

@@ -1,0 +1,1 @@
+export{Qn as default}from"./locale-ar-Dec0ln8i.js";

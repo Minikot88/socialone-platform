@@ -1,0 +1,1 @@
+export{mt as default}from"./locale-ms-BXFcTV4Y.js";

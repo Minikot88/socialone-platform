@@ -1,0 +1,1 @@
+export{Xn as default}from"./locale-en-FBve493h.js";

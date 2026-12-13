@@ -1,0 +1,1 @@
+export{Fr as conflict,Ir as default,Lr as forbidden,Rr as rateLimited,zr as unauthorized}from"./locale-zh-hant-CG3Gvbu7.js";

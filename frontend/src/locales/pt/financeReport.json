@@ -1,0 +1,62 @@
+{
+  "period": {
+    "label": "Período do relatório",
+    "day": "Diário",
+    "week": "Semanal (segunda-feira–domingo)",
+    "month": "Mensal",
+    "year": "Anual",
+    "custom": "Intervalo personalizado"
+  },
+  "date": {
+    "label": "Data dentro do período do relatório"
+  },
+  "submit": "Ver relatório",
+  "bounds": "De {first} até antes de {next}, horário da Tailândia (Asia/Bangkok)",
+  "range": {
+    "start": "Data inicial",
+    "end": "Data final",
+    "invalid": "Insira datas inicial e final válidas, na ordem correta.",
+    "tooLong": "O intervalo não pode exceder 366 dias."
+  },
+  "title": "Contabilidade e conciliação",
+  "metrics": {
+    "testSales": "Vendas de teste",
+    "testRefunds": "Reembolsos de teste",
+    "testRevenue": "Receita líquida de teste",
+    "inventoryCost": "Custo dos códigos entregues",
+    "estimatedTestCost": "Custo estimado de serviços sociais e jogos",
+    "estimatedTestGrossProfit": "Lucro bruto estimado de teste",
+    "reservedWallet": "Saldo de teste reservado no encerramento do período",
+    "actualPayments": "Pagamentos reais",
+    "actualRefunds": "Reembolsos reais",
+    "actualProviderCost": "Custo líquido real do fornecedor"
+  },
+  "provider": {
+    "balance": "Saldo de {provider}",
+    "empty": "Não há observação de saldo até o fim deste período"
+  },
+  "stock": {
+    "reserve": "Estoque reservado",
+    "capture": "Retirado do estoque reservado",
+    "release": "Reserva liberada",
+    "expire": "Reserva expirada"
+  },
+  "anomalies": {
+    "title": "Todos os problemas ainda detectados",
+    "differences": "Diferenças do razão",
+    "review": "Aguardando revisão",
+    "account": "Conta do usuário nº {id}"
+  },
+  "journal": {
+    "title": "Diário de partidas dobradas · {count} lançamentos",
+    "time": "Horário",
+    "accountReference": "Conta e referência",
+    "debit": "Débito",
+    "credit": "Crédito",
+    "amount": "Valor"
+  },
+  "pagination": {
+    "previous": "Página anterior",
+    "next": "Próxima página"
+  }
+}

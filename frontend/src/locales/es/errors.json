@@ -1,0 +1,6 @@
+{
+  "unauthorized": "Inicia sesión para continuar.",
+  "forbidden": "Tu cuenta no puede realizar esta acción.",
+  "rateLimited": "Demasiadas solicitudes. Inténtalo más tarde.",
+  "conflict": "El elemento cambió o no se pudo completar. Revisa los detalles e inténtalo de nuevo."
+}

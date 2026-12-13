@@ -1,0 +1,1 @@
+export{vr as default}from"./locale-en-FBve493h.js";

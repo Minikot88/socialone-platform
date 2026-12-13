@@ -1,0 +1,1 @@
+export{vr as default}from"./locale-zh-hant-Bv2yPcEK.js";

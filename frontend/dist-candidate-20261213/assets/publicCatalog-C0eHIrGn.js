@@ -1,0 +1,1 @@
+export{Yn as default}from"./locale-zh-hant-C4HsAVEB.js";

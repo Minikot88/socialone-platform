@@ -1,0 +1,1 @@
+export{Dt as default}from"./locale-zh-hant-C4HsAVEB.js";

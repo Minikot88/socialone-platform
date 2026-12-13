@@ -1,0 +1,1 @@
+export{Ni as default}from"./locale-ko-BpXxg8YV.js";

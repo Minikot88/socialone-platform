@@ -1,0 +1,1 @@
+export{_r as default}from"./locale-ms-C8t3wEnl.js";

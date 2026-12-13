@@ -1,0 +1,1 @@
+export{Ns as default}from"./locale-zh-hans-Ct0hub3l.js";

@@ -1,0 +1,1 @@
+export{Mr as default,Nr as yearLabel}from"./locale-zh-hant-bOKpL2j4.js";

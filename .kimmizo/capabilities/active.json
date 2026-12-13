@@ -1,0 +1,27 @@
+{
+  "baseline": [
+    "multi-agent",
+    "skill-discovery",
+    "skill-installer",
+    "skill-creator",
+    "openai-docs",
+    "imagegen",
+    "git",
+    "python",
+    "model-catalog",
+    "browser",
+    "computer-use",
+    "documents",
+    "pdf",
+    "spreadsheets",
+    "presentations",
+    "visualize"
+  ],
+  "project_recommended": [
+    "sites",
+    "build-web-apps",
+    "agent-browser"
+  ],
+  "routing_policy": "load_metadata_then_only_selected_capability",
+  "schema_version": 1
+}

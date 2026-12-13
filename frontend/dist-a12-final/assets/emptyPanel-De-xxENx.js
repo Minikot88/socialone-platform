@@ -1,0 +1,1 @@
+export{Br as default}from"./locale-zh-hant-CG3Gvbu7.js";

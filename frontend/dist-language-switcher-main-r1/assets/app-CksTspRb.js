@@ -1,0 +1,1 @@
+export{Tc as default,Ec as paymentUnavailable}from"./locale-en-BN_EH8ZY.js";

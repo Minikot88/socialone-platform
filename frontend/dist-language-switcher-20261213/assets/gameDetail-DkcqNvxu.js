@@ -1,0 +1,1 @@
+export{yr as default}from"./locale-ar-D1geTCO1.js";

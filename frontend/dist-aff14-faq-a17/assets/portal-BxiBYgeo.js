@@ -1,0 +1,1 @@
+export{Qn as default}from"./locale-fr-DtMfa_sj.js";

@@ -1,0 +1,1 @@
+export{St as default}from"./locale-ja-BrQ_CQnE.js";

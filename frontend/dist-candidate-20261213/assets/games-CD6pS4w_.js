@@ -1,0 +1,1 @@
+export{_r as default}from"./locale-ja-DVDPtYm_.js";

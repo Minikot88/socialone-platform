@@ -1,0 +1,1 @@
+export{$c as default}from"./locale-zh-hant-8jVvnOle.js";

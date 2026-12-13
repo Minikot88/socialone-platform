@@ -1,0 +1,1 @@
+export{St as default}from"./locale-ms-D5LVjoWI.js";

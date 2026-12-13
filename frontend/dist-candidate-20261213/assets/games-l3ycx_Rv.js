@@ -1,0 +1,1 @@
+export{_r as default}from"./locale-es-DNVPaq-R.js";

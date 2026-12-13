@@ -1,0 +1,1 @@
+export{js as default}from"./locale-ar-BC-biUT0.js";

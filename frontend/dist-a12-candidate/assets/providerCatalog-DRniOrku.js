@@ -1,0 +1,1 @@
+export{Zn as default}from"./locale-de-GUdsCJUN.js";

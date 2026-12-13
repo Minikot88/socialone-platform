@@ -1,0 +1,1 @@
+export{yr as default}from"./locale-zh-hant-b6Il2ArO.js";

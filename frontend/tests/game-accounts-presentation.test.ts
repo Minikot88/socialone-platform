@@ -1,0 +1,63 @@
+import { flushPromises, mount } from '@vue/test-utils'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { createMemoryHistory, createRouter } from 'vue-router'
+import { makeI18n } from '../src/i18n'
+import GameAccounts from '../src/pages/GameAccounts.vue'
+import LocaleLink from '../src/components/LocaleLink.vue'
+
+const api = vi.hoisted(() => vi.fn())
+vi.mock('../src/services/api', () => ({ api }))
+
+const game = { id: 42, name: 'Test game', source: 'live', image: 'https://unapproved.example/test.png' }
+const listing = {
+  id: 27, game_id: game.id, game_name: game.name, title: 'Test listing',
+  price_minor: 3000, currency: 'THB', rank: 'Gold', level: 3, skin_count: 0,
+  image_url: 'https://cdn.24term.in.th/qa/listing.png', image_alt: 'Test screenshot',
+  seller_contact_kind: 'facebook', seller_contact_url: 'https://www.facebook.com/abc',
+}
+let view: ReturnType<typeof mount>
+
+beforeEach(async () => {
+  vi.stubGlobal('matchMedia', () => ({ matches: true, addEventListener: vi.fn(), removeEventListener: vi.fn() }))
+  api.mockImplementation(async (path: string) => path === 'market/catalog'
+    ? { games: [game] }
+    : { items: [listing], total: 1, page: 1, page_size: 24, available_currencies: ['THB'] })
+  const router = createRouter({ history: createMemoryHistory(), routes: [{ path: '/:locale/game-accounts', component: GameAccounts }] })
+  await router.push('/th/game-accounts')
+  view = mount(GameAccounts, { global: { plugins: [router, await makeI18n('th')], components: { LocaleLink } } })
+  await flushPromises()
+})
+
+afterEach(() => {
+  view.unmount()
+  vi.unstubAllGlobals()
+})
+
+describe('Game account mobile market presentation', () => {
+  it('falls back to decorative art for missing screenshots and unapproved game icons without changing the seller channel', async () => {
+    const card = view.get('article')
+    expect(card.get('img').attributes('src')).toBe(listing.image_url)
+    await card.get('img').trigger('error')
+    expect(card.find('img').exists()).toBe(false)
+    expect(card.get('.game-account-art--fallback').attributes('aria-hidden')).toBe('true')
+    expect(view.get('[role="toolbar"]').find('img').exists()).toBe(false)
+    expect(card.findAll('a[target="_blank"]')).toHaveLength(1)
+    const contact = card.get('a[target="_blank"]')
+    expect(contact.attributes('data-channel')).toBe('facebook')
+    expect(contact.attributes('href')).toBe(listing.seller_contact_url)
+    expect(contact.text()).not.toContain('LINE')
+  })
+
+  it('keeps mobile search and filters together and resets the applied game from results', async () => {
+    const controls = view.get('.game-accounts-search-row')
+    expect(controls.get('input').attributes('type')).toBe('search')
+    expect(controls.get('[aria-haspopup="dialog"]').attributes('aria-expanded')).toBe('false')
+    await view.get('[role="toolbar"] li:last-child button').trigger('click')
+    await flushPromises()
+    expect(api).toHaveBeenLastCalledWith(expect.stringContaining('game_id=42'))
+    await view.get('.game-accounts-clear').trigger('click')
+    await flushPromises()
+    expect(api).toHaveBeenLastCalledWith('market/game-accounts/listings?page=1&page_size=24')
+    expect(view.find('.game-accounts-clear').exists()).toBe(false)
+  })
+})

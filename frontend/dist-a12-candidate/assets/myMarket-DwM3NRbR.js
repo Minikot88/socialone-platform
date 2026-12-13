@@ -1,0 +1,1 @@
+export{dr as default}from"./locale-ko-Bib0otak.js";

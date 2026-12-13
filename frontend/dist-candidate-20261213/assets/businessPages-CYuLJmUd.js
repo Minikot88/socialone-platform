@@ -1,0 +1,1 @@
+export{Kc as default,qc as page,Jc as saveFailure,Yc as saveSuccess}from"./locale-zh-hant-C4HsAVEB.js";

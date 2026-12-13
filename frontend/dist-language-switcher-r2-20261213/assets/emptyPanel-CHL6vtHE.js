@@ -1,0 +1,1 @@
+export{Vr as default}from"./locale-zh-hans-BkIUxWCI.js";

@@ -1,0 +1,1 @@
+export{fr as default}from"./locale-es-BjkhNmHF.js";

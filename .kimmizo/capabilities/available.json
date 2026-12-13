@@ -1,0 +1,500 @@
+{
+  "approval_required": [
+    "chrome",
+    "github",
+    "data-analytics",
+    "codex-security"
+  ],
+  "approved_capabilities": [],
+  "capabilities": [
+    {
+      "id": "multi-agent",
+      "kind": "host_feature",
+      "observed_versions": [],
+      "state": "available",
+      "tier": 0
+    },
+    {
+      "id": "skill-discovery",
+      "kind": "host_feature",
+      "observed_versions": [],
+      "state": "available",
+      "tier": 0
+    },
+    {
+      "id": "skill-installer",
+      "kind": "skill",
+      "observed_versions": [],
+      "state": "installed",
+      "tier": 0
+    },
+    {
+      "id": "skill-creator",
+      "kind": "skill",
+      "observed_versions": [],
+      "state": "installed",
+      "tier": 0
+    },
+    {
+      "id": "plugin-creator",
+      "kind": "skill",
+      "observed_versions": [],
+      "state": "missing",
+      "tier": 0
+    },
+    {
+      "id": "openai-docs",
+      "kind": "skill",
+      "observed_versions": [],
+      "state": "installed",
+      "tier": 0
+    },
+    {
+      "id": "imagegen",
+      "kind": "skill",
+      "observed_versions": [],
+      "state": "installed",
+      "tier": 0
+    },
+    {
+      "id": "git",
+      "kind": "cli",
+      "observed_versions": [],
+      "state": "installed",
+      "tier": 0
+    },
+    {
+      "id": "python",
+      "kind": "cli",
+      "observed_versions": [],
+      "state": "installed",
+      "tier": 0
+    },
+    {
+      "id": "model-catalog",
+      "kind": "host_feature",
+      "observed_versions": [],
+      "state": "configured",
+      "tier": 0
+    },
+    {
+      "id": "superpowers",
+      "kind": "plugin",
+      "observed_versions": [],
+      "selector": "superpowers@openai-curated",
+      "state": "missing",
+      "tier": 1
+    },
+    {
+      "id": "grill-me",
+      "integrity": {
+        "expected_sha256": "6189dfceb7304a6e5558f75d87e68fa3bc7fcf7ba120e44f21f8a61fe01eba54",
+        "observed_sha256": {
+          "C:\\Users\\root-kot\\.agents\\skills\\grill-me\\SKILL.md": "8a4a55b8bb744ac42a3dec2db0eb944b64e4e5c3577a9ff04445572148f74b4f"
+        },
+        "verified_paths": []
+      },
+      "kind": "skill",
+      "observed_versions": [],
+      "state": "integrity_drift",
+      "tier": 1
+    },
+    {
+      "id": "adhd",
+      "integrity": {
+        "expected_sha256": "06debe68a370206acd93e0b2ee54d6395bc367fdfbc079f2348e3ce2966dac0a",
+        "observed_sha256": {
+          "C:\\Users\\root-kot\\.agents\\skills\\adhd\\SKILL.md": "c7c707de531e8325f33676d854a51ee622b590fc29f5fea54d412e8c66f70315"
+        },
+        "verified_paths": []
+      },
+      "kind": "skill",
+      "observed_versions": [],
+      "state": "integrity_drift",
+      "tier": 1
+    },
+    {
+      "id": "browser",
+      "kind": "plugin",
+      "observed_versions": [
+        "26.1201.41126"
+      ],
+      "selector": "browser@openai-bundled",
+      "state": "enabled",
+      "tier": 1
+    },
+    {
+      "id": "chrome",
+      "kind": "plugin",
+      "observed_versions": [],
+      "selector": "chrome@openai-bundled",
+      "state": "missing",
+      "tier": 1
+    },
+    {
+      "id": "computer-use",
+      "kind": "plugin",
+      "observed_versions": [
+        "26.1201.41126"
+      ],
+      "selector": "computer-use@openai-bundled",
+      "state": "enabled",
+      "tier": 1
+    },
+    {
+      "id": "documents",
+      "kind": "plugin",
+      "observed_versions": [
+        "26.1208.11412"
+      ],
+      "selector": "documents@openai-primary-runtime",
+      "state": "enabled",
+      "tier": 1
+    },
+    {
+      "id": "pdf",
+      "kind": "plugin",
+      "observed_versions": [
+        "26.1208.11412"
+      ],
+      "selector": "pdf@openai-primary-runtime",
+      "state": "enabled",
+      "tier": 1
+    },
+    {
+      "id": "spreadsheets",
+      "kind": "plugin",
+      "observed_versions": [
+        "26.1208.11412"
+      ],
+      "selector": "spreadsheets@openai-primary-runtime",
+      "state": "enabled",
+      "tier": 1
+    },
+    {
+      "id": "presentations",
+      "kind": "plugin",
+      "observed_versions": [
+        "26.1208.11412"
+      ],
+      "selector": "presentations@openai-primary-runtime",
+      "state": "enabled",
+      "tier": 1
+    },
+    {
+      "id": "visualize",
+      "kind": "plugin",
+      "observed_versions": [
+        "1.0.130"
+      ],
+      "selector": "visualize@openai-bundled",
+      "state": "enabled",
+      "tier": 1
+    },
+    {
+      "id": "github",
+      "kind": "plugin",
+      "observed_versions": [
+        "0.1.13-77c10e110b37"
+      ],
+      "selector": "github@openai-curated",
+      "state": "missing",
+      "tier": 1
+    },
+    {
+      "id": "data-analytics",
+      "kind": "plugin",
+      "observed_versions": [],
+      "selector": "data-analytics@openai-curated",
+      "state": "missing",
+      "tier": 1
+    },
+    {
+      "id": "codex-security",
+      "kind": "plugin",
+      "observed_versions": [],
+      "selector": "codex-security@openai-curated",
+      "state": "missing",
+      "tier": 1
+    },
+    {
+      "id": "agent-browser",
+      "kind": "skill_cli",
+      "observed_versions": [],
+      "state": "missing",
+      "tier": 2
+    },
+    {
+      "id": "sites",
+      "kind": "plugin",
+      "observed_versions": [],
+      "selector": "sites@openai-bundled",
+      "state": "missing",
+      "tier": 2
+    },
+    {
+      "id": "build-web-apps",
+      "kind": "plugin",
+      "observed_versions": [],
+      "selector": "build-web-apps@openai-curated",
+      "state": "missing",
+      "tier": 2
+    },
+    {
+      "id": "supabase",
+      "kind": "plugin",
+      "observed_versions": [],
+      "selector": "supabase@openai-curated",
+      "state": "missing",
+      "tier": 2
+    },
+    {
+      "id": "vercel",
+      "kind": "plugin",
+      "observed_versions": [
+        "0.54.1"
+      ],
+      "selector": "vercel@openai-curated",
+      "state": "missing",
+      "tier": 2
+    },
+    {
+      "id": "figma",
+      "kind": "plugin",
+      "observed_versions": [],
+      "selector": "figma@openai-curated",
+      "state": "missing",
+      "tier": 2
+    },
+    {
+      "id": "canva",
+      "kind": "plugin",
+      "observed_versions": [],
+      "selector": "canva@openai-curated",
+      "state": "missing",
+      "tier": 2
+    },
+    {
+      "id": "heygen",
+      "kind": "plugin",
+      "observed_versions": [],
+      "selector": "heygen@openai-curated",
+      "state": "missing",
+      "tier": 2
+    },
+    {
+      "id": "openai-developers",
+      "kind": "plugin",
+      "observed_versions": [],
+      "selector": "openai-developers@openai-curated",
+      "state": "missing",
+      "tier": 2
+    },
+    {
+      "id": "codex-reviewer",
+      "kind": "plugin",
+      "observed_versions": [],
+      "selector": "codex-reviewer@awesome-codex-plugins",
+      "state": "missing",
+      "tier": 2
+    },
+    {
+      "id": "neon-postgres",
+      "kind": "plugin",
+      "observed_versions": [],
+      "selector": "neon-postgres@openai-curated",
+      "state": "missing",
+      "tier": 2
+    },
+    {
+      "id": "cloudflare",
+      "kind": "plugin",
+      "observed_versions": [],
+      "selector": "cloudflare@openai-curated",
+      "state": "missing",
+      "tier": 2
+    },
+    {
+      "id": "sentry",
+      "kind": "plugin",
+      "observed_versions": [],
+      "selector": "sentry@openai-curated",
+      "state": "missing",
+      "tier": 2
+    },
+    {
+      "id": "datadog",
+      "kind": "plugin",
+      "observed_versions": [],
+      "selector": "datadog@openai-curated",
+      "state": "missing",
+      "tier": 2
+    },
+    {
+      "id": "remotion",
+      "kind": "plugin",
+      "observed_versions": [],
+      "selector": "remotion@openai-curated",
+      "state": "missing",
+      "tier": 2
+    },
+    {
+      "id": "google-drive",
+      "kind": "plugin",
+      "observed_versions": [
+        "0.1.28"
+      ],
+      "selector": "google-drive@openai-curated",
+      "state": "missing",
+      "tier": 2
+    },
+    {
+      "id": "notion",
+      "kind": "plugin",
+      "observed_versions": [],
+      "selector": "notion@openai-curated",
+      "state": "missing",
+      "tier": 2
+    },
+    {
+      "id": "gmail",
+      "kind": "plugin",
+      "observed_versions": [
+        "0.1.10"
+      ],
+      "selector": "gmail@openai-curated",
+      "state": "missing",
+      "tier": 2
+    },
+    {
+      "id": "slack",
+      "kind": "plugin",
+      "observed_versions": [
+        "0.1.7"
+      ],
+      "selector": "slack@openai-curated",
+      "state": "missing",
+      "tier": 2
+    },
+    {
+      "id": "codebase-recon",
+      "kind": "plugin",
+      "observed_versions": [],
+      "selector": "codebase-recon@awesome-codex-plugins",
+      "state": "missing",
+      "tier": 2
+    },
+    {
+      "id": "domain-trading",
+      "kind": "domain_policy",
+      "observed_versions": [],
+      "state": "missing",
+      "tier": 2
+    },
+    {
+      "id": "domain-content",
+      "kind": "domain_policy",
+      "observed_versions": [],
+      "state": "missing",
+      "tier": 2
+    },
+    {
+      "id": "domain-finance",
+      "kind": "domain_policy",
+      "observed_versions": [],
+      "state": "missing",
+      "tier": 2
+    }
+  ],
+  "conflicts": [],
+  "install_plan": [
+    {
+      "action": "auto_install",
+      "current_state": "missing",
+      "id": "superpowers",
+      "restart": false
+    },
+    {
+      "action": "repair_integrity",
+      "current_state": "integrity_drift",
+      "id": "grill-me",
+      "restart": true
+    },
+    {
+      "action": "repair_integrity",
+      "current_state": "integrity_drift",
+      "id": "adhd",
+      "restart": true
+    },
+    {
+      "action": "request_system_approval",
+      "current_state": "missing",
+      "id": "chrome",
+      "restart": true
+    },
+    {
+      "action": "request_system_approval",
+      "current_state": "missing",
+      "id": "github",
+      "restart": false
+    },
+    {
+      "action": "request_system_approval",
+      "current_state": "missing",
+      "id": "data-analytics",
+      "restart": false
+    },
+    {
+      "action": "request_system_approval",
+      "current_state": "missing",
+      "id": "codex-security",
+      "restart": false
+    },
+    {
+      "action": "auto_install",
+      "current_state": "missing",
+      "id": "sites",
+      "project_reason": true,
+      "restart": false
+    },
+    {
+      "action": "auto_install",
+      "current_state": "missing",
+      "id": "build-web-apps",
+      "project_reason": true,
+      "restart": false
+    },
+    {
+      "action": "auto_install",
+      "current_state": "missing",
+      "id": "agent-browser",
+      "project_reason": true,
+      "restart": false
+    }
+  ],
+  "policy_guards": [
+    {
+      "action": "disable_implicit_routing",
+      "id": "implicit-using-superpowers",
+      "reason": "Load only the workflow subskill needed for the current task."
+    },
+    {
+      "action": "disable_unless_benchmarked",
+      "id": "duplicate-context-manager",
+      "reason": "Avoid duplicate checkpoint systems and context growth."
+    },
+    {
+      "action": "block",
+      "id": "untrusted-install",
+      "reason": "Unknown or unpinned sources may not be installed automatically."
+    },
+    {
+      "action": "require_boss_approval",
+      "id": "authority-change",
+      "reason": "New authority requires an explicit system approval."
+    }
+  ],
+  "schema_version": 1,
+  "setup_version": "1.0.0",
+  "status": "degraded"
+}

@@ -1,0 +1,1 @@
+export{Yn as default}from"./locale-es-DU1cSxvE.js";

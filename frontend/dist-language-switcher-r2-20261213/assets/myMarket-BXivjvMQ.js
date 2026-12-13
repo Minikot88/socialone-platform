@@ -1,0 +1,1 @@
+export{fr as default}from"./locale-de-B3TLdaaT.js";

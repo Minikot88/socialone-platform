@@ -1,0 +1,19 @@
+# Roadmap
+
+## ลำดับงานต่อจาก V4
+
+1. ย้ายหน้าที่ยังพึ่ง compatibility UI ไป Vue และกำหนด OpenAPI ให้ครอบคลุมเส้นทางธุรกิจ
+2. ปิดช่องว่าง financial recovery, coverage และ ASVS/WCAG ตาม [Task Register](TASK_REGISTER.md)
+3. ยืนยันหน้าหลังเข้าสู่ระบบและ Live Read-Only เมื่อเข้าถึง session/คีย์ที่ได้รับอนุญาต
+4. ซ้อม freeze, import, reconciliation และ rollback จาก snapshot ใหม่ก่อนพิจารณา cutover ที่พอร์ต 8000
+
+1. เปิดการสำรวจ Browser ด้านข้างแบบอ่านอย่างเดียวและยืนยันรายการทุกหน้าหลัง Login
+2. ปิด gap ใน Admin pricing, provider mapping, permissions, settings และ mock fault scenarios
+3. ขยาย browser coverage ทุกหน้า แล้วเปิดรอบ Local Acceptance ของบอส
+4. Redesign อยู่ในสถานะ HOLD ตาม V3
+
+
+
+## 24TERM งานค้าง
+
+ทดสอบ read-only เมื่อได้รับคีย์, ตรวจสิทธิ์ภาพ, ยืนยัน discrepancy/low funds จากข้อมูลจริง และทดสอบ recovery บางกรณี. Live Purchase รอ spend guarantee และอนุมัติรายรายการ.

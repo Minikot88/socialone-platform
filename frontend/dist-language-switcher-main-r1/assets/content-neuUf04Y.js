@@ -1,0 +1,1 @@
+export{Ni as default}from"./locale-ar-BM0_mkVc.js";

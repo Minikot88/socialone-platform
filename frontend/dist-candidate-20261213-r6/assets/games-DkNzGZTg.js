@@ -1,0 +1,1 @@
+export{_r as default}from"./locale-zh-hant-bOKpL2j4.js";

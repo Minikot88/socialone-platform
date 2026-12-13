@@ -1,0 +1,1 @@
+export{Ps as default}from"./locale-zh-hans-BkIUxWCI.js";

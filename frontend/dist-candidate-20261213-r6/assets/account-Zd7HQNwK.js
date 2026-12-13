@@ -1,0 +1,1 @@
+export{Yf as default}from"./locale-fr-CITGfxYI.js";

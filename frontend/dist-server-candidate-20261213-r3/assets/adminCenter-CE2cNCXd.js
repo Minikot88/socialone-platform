@@ -1,0 +1,247 @@
+// src/locales/de/adminCenter.json
+var group = {
+	"business": "Geschäftsübersicht",
+	"customers": "Kunden und Zugriffe",
+	"catalog": "Katalog",
+	"orders": "Bestellungen und Finanzen",
+	"content": "Inhalte und System"
+};
+var menu = {
+	"dashboard": "Geschäftsübersicht",
+	"reports": "Berichte",
+	"customers": "Kundenverwaltung",
+	"roles": "Rollen und Berechtigungen",
+	"membership": "Mitgliedschaft",
+	"support": "Support",
+	"providers": "Anbieter",
+	"games": "Spiele",
+	"packages": "Pakete",
+	"services": "Dienste",
+	"products": "Produkte",
+	"inventory": "Lagerbestand",
+	"orders": "Bestellungen",
+	"payments": "Zahlungen",
+	"wallets": "Geldbörsen",
+	"refunds": "Rückerstattungen",
+	"pricing": "Preise",
+	"promotions": "Aktionen",
+	"content": "Inhalte",
+	"seo": "SEO",
+	"notifications": "Benachrichtigungen",
+	"system": "Systemverwaltung",
+	"reviews": "Entwurfsprüfung",
+	"images": "Bilder"
+};
+var field = {
+	"id": "ID",
+	"label": "Eintrag",
+	"status": "Status",
+	"price": "Verkaufspreis",
+	"cost": "Kosten",
+	"previousPrice": "Vorheriger Preis",
+	"total": "Anzahl",
+	"amount": "Betrag",
+	"balance": "Guthaben",
+	"stock": "Bestand",
+	"updated": "Aktualisiert",
+	"markup": "Aufschlag (Basispunkte)",
+	"interval": "Intervall (Minuten)",
+	"nextRun": "Nächster Lauf",
+	"lastAttempt": "Letzter Versuch",
+	"lastOutcome": "Letztes Ergebnis",
+	"productId": "Produkt-ID",
+	"actorId": "ID der ausführenden Person",
+	"submitted": "Zur Prüfung eingereicht",
+	"decided": "Entscheidungszeitpunkt",
+	"publishAt": "Geplante Veröffentlichung",
+	"channel": "Kanal",
+	"recipients": "Empfänger",
+	"attempts": "Versuche in diesem Zyklus",
+	"lastError": "Letzter Fehler",
+	"lastFailure": "Letzter Fehlschlag"
+};
+var status = {
+	"active": "Aktiv",
+	"suspended": "Gesperrt",
+	"published": "Veröffentlicht",
+	"draft": "Entwurf",
+	"scheduled": "Geplant",
+	"pending": "Prüfung ausstehend",
+	"approved": "Genehmigt",
+	"rejected": "Zurückgegeben",
+	"superseded": "Ersetzt",
+	"disabled": "Deaktiviert",
+	"archived": "Archiviert",
+	"ok": "Erfolgreich"
+};
+var bulk = {
+	"suspend": "Konto sperren",
+	"unpublish": "Veröffentlichung zurücknehmen",
+	"archive": "Archivieren",
+	"disablePromotion": "Werbeaktion deaktivieren",
+	"disableImages": "Bilder deaktivieren"
+};
+var title = "SocialOne-Verwaltungszentrale";
+var subtitle = "Geschäft verwalten · Lokal / Test-Wallet";
+var navigation = "Einträge werden geladen…";
+var openManager = "Verwaltungstools öffnen";
+var review24Social = "24Social-Dienste prüfen";
+var create = "Eintrag erstellen";
+var exportCsv = "Als CSV exportieren";
+var imported = "In die Datenbank importiert";
+var notImported = "Weiter";
+var chooseAuthorizedMenu = "Wählen Sie einen Menüpunkt, für den Sie berechtigt sind.";
+var search = "Suchen";
+var all = "Alle";
+var sortBy = "Sortieren nach";
+var order = "Sortierreihenfolge";
+var ascending = "Aufsteigend";
+var descending = "Absteigend";
+var loading = "Einträge pro Seite";
+var empty = "Keine Einträge gefunden";
+var select = "Auswählen";
+var actions = "Aktionen";
+var open = "Öffnen";
+var itemCount = "Einträge";
+var page = "Seite";
+var itemsPerPage = "Datenbankimport ausstehend";
+var previous = "Zurück";
+var next = "Verwaltungsmenü";
+var scheduleLocal = "Veröffentlichung in Ortszeit planen";
+var submitDraft = "Entwurf zur Prüfung einreichen";
+var draftChanged = "Der aktuelle Entwurf weicht von der eingereichten Fassung ab.";
+var imagePreview = "Bildvorschau";
+var approvePublish = "Veröffentlichung freigeben";
+var returnDraft = "Entwurf zur Überarbeitung zurückgeben";
+var saved = "Gespeichert";
+var requeued = "Erneut zur Zustellung eingeplant";
+var refreshPartial = "Änderung gespeichert, Liste konnte nicht aktualisiert werden.";
+var retryRefresh = "Liste erneut laden";
+var metrics = {
+	"audit": "Systemaktivität",
+	"customers": "Aktive Kunden",
+	"catalog": "Veröffentlichte Produkte",
+	"payments": "Sandbox-Zahlungen",
+	"sales": "Nettoumsatz des Digitalshops (Test)",
+	"support": "Offene Supportanfragen"
+};
+var securityCenter = {
+	"menu": "Sicherheitscenter",
+	"title": "Sicherheitscenter",
+	"description": "Letzte Anmeldungen und Sicherheitsereignisse. Kontodaten und Zugangsdaten werden hier nicht angezeigt.",
+	"loading": "Sicherheitsprotokoll wird geladen…",
+	"empty": "Keine Sicherheitsereignisse gefunden.",
+	"denied": "Du darfst das Sicherheitsprotokoll nicht anzeigen.",
+	"event": "Ereignis",
+	"outcome": "Ergebnis",
+	"time": "Zeit",
+	"login": "Anmeldung",
+	"success": "Erfolgreich",
+	"failure": "Fehlgeschlagen"
+};
+var analytics = {
+	"intro": "Bestellvolumen und Beliebtheit abgeschlossener Artikel auf Basis eigener Datensätze.",
+	"startDate": "Startdatum",
+	"endDate": "Enddatum",
+	"market": "Markt",
+	"compare": "Mit einem anderen Zeitraum vergleichen",
+	"comparisonStart": "Beginn des Vergleichszeitraums",
+	"comparisonEnd": "Ende des Vergleichszeitraums",
+	"apply": "Filter anwenden",
+	"sourceClass": "Datenquellenklasse",
+	"simulatedNotice": "Simulierte Anbieter- oder Bestelldaten. Kein echter Umsatz.",
+	"fixtureNotice": "QA-Testdaten. Kein echter Umsatz.",
+	"scopeNotice": "Dieser Bericht enthält nur Bestellzahlen. Finanzsummen sind für berechtigte Mitarbeitende im Finanzbericht verfügbar.",
+	"statusSemantics": "Statuswerte zeigen den aktuellen Zustand der Bestellungen, die im gewählten Zeitraum erstellt wurden.",
+	"totalOrders": "Bestellungen insgesamt",
+	"comparisonTotal": "Bestellungen im Vergleich",
+	"orders": "Bestellungen",
+	"completedOrders": "Abgeschlossen",
+	"cancelledOrders": "Storniert",
+	"comparisonOrders": "Bestellungen im Vergleich",
+	"comparisonCompleted": "Im Vergleich abgeschlossen",
+	"comparisonCancelled": "Im Vergleich storniert",
+	"details": "Details",
+	"showDetails": "Beliebte Artikel anzeigen",
+	"hideDetails": "Beliebte Artikel ausblenden",
+	"popularItems": "Meist abgeschlossene Artikel",
+	"noItems": "Für diesen Markt und Zeitraum gibt es keine abgeschlossenen Artikel.",
+	"unavailable": "Nicht verfügbare Kennzahlen",
+	"unavailableReason": "Für diese Kennzahlen liegt keine verifizierte Quelle vor. Nicht verfügbar bedeutet unbekannt, nicht null.",
+	"excludedSources": "Bestellungen im digitalen Shop werden ausgeschlossen, da den Datensätzen eine verifizierte Quellenklassifizierung fehlt.",
+	"empty": "Keine Bestelldaten für diesen Zeitraum.",
+	"invalidRange": "Wählen Sie einen gültigen Zeitraum.",
+	"invalidComparisonRange": "Wählen Sie einen gültigen Vergleichszeitraum.",
+	"rangeLimit": "Jeder Zeitraum darf höchstens 366 Tage umfassen.",
+	"exportCsv": "Bericht als CSV exportieren",
+	"exporting": "CSV wird vorbereitet…",
+	"exported": "CSV heruntergeladen.",
+	"tableLabel": "Bestellübersicht nach Markt",
+	"financialReportLink": "Finanzbericht öffnen",
+	"markets": {
+		"all": "Alle Märkte",
+		"game": "Spiele",
+		"social": "Soziale Dienste",
+		"shop": "Digitaler Shop"
+	},
+	"metrics": {
+		"customerGrowth": "Kundenwachstum",
+		"activeCustomers": "Aktive Kunden",
+		"searchKeywords": "Suchbegriffe",
+		"conversionFunnel": "Conversion-Trichter",
+		"failedCheckoutEvents": "Fehlgeschlagene Checkout-Ereignisse",
+		"contentPerformance": "Inhaltsaufrufe und Conversions",
+		"affiliateClicks": "Affiliate-Klicks",
+		"confirmedAffiliateConversions": "Vom Anbieter bestätigte Affiliate-Conversions",
+		"affiliateCommission": "Bestätigte Affiliate-Provision",
+		"shopOrderMetrics": "Kennzahlen für Bestellungen im digitalen Shop"
+	},
+	"loading": "Bericht wird geladen…"
+};
+var adminCenter_default = {
+	group,
+	menu,
+	field,
+	status,
+	bulk,
+	title,
+	subtitle,
+	navigation,
+	openManager,
+	review24Social,
+	create,
+	exportCsv,
+	imported,
+	notImported,
+	chooseAuthorizedMenu,
+	search,
+	all,
+	sortBy,
+	order,
+	ascending,
+	descending,
+	loading,
+	empty,
+	select,
+	actions,
+	open,
+	itemCount,
+	page,
+	itemsPerPage,
+	previous,
+	next,
+	scheduleLocal,
+	submitDraft,
+	draftChanged,
+	imagePreview,
+	approvePublish,
+	returnDraft,
+	saved,
+	requeued,
+	refreshPartial,
+	retryRefresh,
+	metrics,
+	securityCenter,
+	analytics
+};
+export { actions, all, analytics, approvePublish, ascending, bulk, chooseAuthorizedMenu, create, adminCenter_default as default, descending, draftChanged, empty, exportCsv, field, group, imagePreview, imported, itemCount, itemsPerPage, loading, menu, metrics, navigation, next, notImported, open, openManager, order, page, previous, refreshPartial, requeued, retryRefresh, returnDraft, review24Social, saved, scheduleLocal, search, securityCenter, select, sortBy, status, submitDraft, subtitle, title };

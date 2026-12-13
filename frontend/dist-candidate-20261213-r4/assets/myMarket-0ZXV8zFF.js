@@ -1,0 +1,1 @@
+export{ur as default}from"./locale-de-C5SAANvG.js";

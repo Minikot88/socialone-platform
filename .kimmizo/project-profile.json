@@ -1,0 +1,22 @@
+{
+  "domains": [],
+  "git_commit_count": 0,
+  "git_repository": false,
+  "language_file_counts": {
+    "javascript": 49,
+    "python": 197,
+    "typescript": 4
+  },
+  "languages": [
+    "python",
+    "javascript",
+    "typescript"
+  ],
+  "name": "socialone-platform",
+  "schema_version": 1,
+  "tier2_recommendations": [
+    "sites",
+    "build-web-apps",
+    "agent-browser"
+  ]
+}

@@ -1,0 +1,1 @@
+export{Nr as default,Pr as yearLabel}from"./locale-zh-hans-VYg5bc07.js";

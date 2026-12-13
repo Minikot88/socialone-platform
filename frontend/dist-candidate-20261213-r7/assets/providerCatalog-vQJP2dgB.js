@@ -1,0 +1,1 @@
+export{Xn as default}from"./locale-ko-D6jXbDi_.js";

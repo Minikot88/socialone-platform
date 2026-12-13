@@ -1,0 +1,1 @@
+export{Pr as default,Fr as yearLabel}from"./locale-id-4d-5ZhMF.js";

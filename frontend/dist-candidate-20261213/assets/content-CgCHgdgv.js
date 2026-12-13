@@ -1,0 +1,1 @@
+export{js as default}from"./locale-zh-hans-DOsefjCQ.js";

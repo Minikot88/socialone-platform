@@ -1,0 +1,1 @@
+export{dr as default}from"./locale-es-BHTm-SUZ.js";

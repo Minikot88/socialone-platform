@@ -1,0 +1,1 @@
+export{Vn as bell,Hn as default}from"./locale-ja-BrQ_CQnE.js";

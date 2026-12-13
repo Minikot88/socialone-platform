@@ -1,0 +1,1 @@
+export{br as default}from"./locale-ja-CyxxqpiQ.js";

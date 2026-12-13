@@ -1,0 +1,1 @@
+export{yr as default}from"./locale-es-Bckpzxp7.js";

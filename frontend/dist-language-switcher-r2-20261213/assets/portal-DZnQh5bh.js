@@ -1,0 +1,1 @@
+export{Qn as default}from"./locale-ja-CyxxqpiQ.js";

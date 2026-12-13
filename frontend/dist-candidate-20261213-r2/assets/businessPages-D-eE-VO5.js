@@ -1,0 +1,1 @@
+export{Kc as default,qc as page,Jc as saveFailure,Yc as saveSuccess}from"./locale-fr-D_DM0GkB.js";

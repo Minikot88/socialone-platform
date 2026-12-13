@@ -1,0 +1,28 @@
+name: SocialOne validation
+
+# Owner approval is required for each use of GitHub Actions.
+# Local Windows and Docker checks are the current validation path.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Run prototype regressions
+        env:
+          SOCIAL_API_ENABLED: "0"
+          SOCIALONE_24TERM_ENABLED: "0"
+        run: python3 -B -m unittest discover -s tests -v
+      - name: Build local images
+        env:
+          SOCIALONE_DATABASE_URL: postgresql+psycopg://socialone_app:validation-only@postgres/socialone_db
+          SOCIALONE_POSTGRES_PASSWORD: validation-only
+        run: docker compose build backend nginx postgres redis

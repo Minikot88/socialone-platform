@@ -1,0 +1,1 @@
+export{el as default,tl as paymentUnavailable}from"./locale-id-4d-5ZhMF.js";

@@ -1,0 +1,1 @@
+export{Jc as default,Yc as page,Xc as saveFailure,Zc as saveSuccess}from"./locale-zh-hans-Ct0hub3l.js";

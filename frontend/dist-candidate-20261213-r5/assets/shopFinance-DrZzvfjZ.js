@@ -1,0 +1,1 @@
+export{Dt as default}from"./locale-de-C5SAANvG.js";

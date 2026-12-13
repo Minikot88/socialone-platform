@@ -1,0 +1,1 @@
+export{Ot as default}from"./locale-ko-DfraW2Nk.js";

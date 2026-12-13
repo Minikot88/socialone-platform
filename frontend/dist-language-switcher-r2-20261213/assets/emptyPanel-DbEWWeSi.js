@@ -1,0 +1,1 @@
+export{Vr as default}from"./locale-en-BjTA8LNs.js";

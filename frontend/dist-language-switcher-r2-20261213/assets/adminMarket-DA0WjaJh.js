@@ -1,0 +1,1 @@
+export{nd as default,rd as tabAssets,id as tabProviders,ad as tabSeo,od as tabSupport}from"./locale-ja-CyxxqpiQ.js";

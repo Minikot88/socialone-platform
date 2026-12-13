@@ -1,0 +1,19 @@
+meta {
+  name: Local live catalog visibility
+  type: http
+  seq: 2
+}
+
+get {
+  url: http://127.0.0.1:18014/api/v1/market/catalog
+  body: none
+  auth: none
+}
+
+tests {
+  test("Read real imported catalog from local PostgreSQL", function () {
+    expect(res.status).to.equal(200);
+    expect(res.body.games.some(game => game.source === "live")).to.equal(true);
+    expect(res.body.services.some(service => service.source === "24social")).to.equal(true);
+  });
+}

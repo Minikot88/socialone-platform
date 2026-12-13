@@ -1,0 +1,1 @@
+export{Ni as default}from"./locale-fr-Da1xJyJr.js";

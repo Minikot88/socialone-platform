@@ -1,0 +1,49 @@
+{
+  "faq": {
+    "heading": "Preguntas frecuentes",
+    "price": {
+      "question": "¿Dónde puedo consultar el precio final y la disponibilidad?",
+      "answer": "Consulta el sitio de la tienda o del proveedor antes de comprar o suscribirte. Si aparece un precio aquí, es el último que ha comunicado la fuente."
+    },
+    "gear": {
+      "question": "¿Cómo puedo comparar equipos para jugar?",
+      "answer": "Filtra por categoría y añade ofertas a la comparación. Contrasta las plataformas y especificaciones indicadas con tu equipo y confirma la compatibilidad con la tienda."
+    },
+    "membership": {
+      "question": "¿Qué debo comprobar antes de suscribirme?",
+      "answer": "Revisa la duración de la suscripción, las condiciones de renovación y los detalles de cancelación si están disponibles. Confirma con el proveedor las condiciones vigentes y si el plan está disponible en tu región."
+    }
+  },
+  "eyebrow": "SOCIALONE · MERCADO DE AFILIADOS",
+  "titleGear": "Equipos gaming",
+  "titleMembership": "Membresías y servicios digitales",
+  "intro": "Compara ofertas con fuentes verificadas y visita al proveedor para consultar las condiciones actuales.",
+  "search": "Buscar ofertas",
+  "category": "Categoría",
+  "all": "Todas las categorías",
+  "loading": "Cargando ofertas verificadas…",
+  "emptyTitle": "Todavía no hay ofertas verificadas",
+  "empty": "Los anuncios aparecerán cuando se registre una fuente autorizada y se complete la revisión de publicación. No se muestran productos ni precios de ejemplo.",
+  "noMatches": "Ninguna oferta coincide con estos filtros.",
+  "disclosureTitle": "Aviso de afiliación",
+  "disclosure": "SocialOne puede recibir una comisión por los enlaces de referencia que cumplan los requisitos. El precio final y las condiciones dependen del proveedor.",
+  "details": "Detalles de la oferta",
+  "price": "Último precio comunicado por la fuente",
+  "priceDisclaimer": "El proveedor determina el precio final y la disponibilidad.",
+  "updated": "Fuente comprobada",
+  "provider": "Proveedor",
+  "period": "Periodo de suscripción",
+  "renewal": "Condiciones de renovación",
+  "cancellation": "Cancelación",
+  "source": "Fuente",
+  "viewMerchant": "Ver en la tienda",
+  "viewProvider": "Ver en el proveedor",
+  "destinationUnavailable": "El enlace de salida aún no está disponible o verificado.",
+  "error": "No se pudieron cargar las ofertas verificadas. Inténtalo de nuevo más tarde.",
+  "filters": {"brand":"Marca","merchant":"Comercio","minPrice":"Precio mínimo","maxPrice":"Precio máximo","platform":"Plataforma","specification":"Especificación","specificationValue":"Valor de la especificación","availableOnly":"Solo disponibles","sort":"Ordenar por","latest":"Más recientes","priceAsc":"Precio: de menor a mayor","priceDesc":"Precio: de mayor a menor","chooseCurrency":"Selecciona una moneda antes de filtrar u ordenar por precio si hay ofertas en varias monedas.","clear":"Borrar filtros","results":"Resultados"},
+  "comparison": {"add":"Añadir a la comparación","remove":"Quitar de la comparación","heading":"Comparar ofertas","selectedCount":"{count} seleccionadas","limit":"Compara hasta {count} ofertas","clear":"Borrar comparación","offer":"Oferta","category":"Categoría","brand":"Marca","merchant":"Comercio","price":"Precio","currency":"Moneda","region":"Región","platforms":"Plataformas compatibles","subscriptionPeriod":"Periodo de suscripción","features":"Características","renewal":"Condiciones de renovación","cancellation":"Cancelación","availability":"Disponibilidad","empty":"Selecciona ofertas para empezar a comparar"},
+  "categories": {
+    "gear_mouse": "Ratón gaming", "gear_keyboard": "Teclado gaming", "gear_headset": "Auriculares gaming", "gear_controller": "Mando de juego", "gear_monitor": "Monitor gaming", "gear_pc": "PC gaming", "gear_laptop": "Portátil gaming", "gear_chair": "Silla gaming", "gear_streaming": "Equipo de streaming", "gear_accessories": "Accesorios gaming", "gear_components": "Componentes de ordenador",
+    "membership_gaming": "Suscripciones de juegos", "membership_console": "Membresía de consola", "membership_cloud": "Juegos en la nube", "membership_community": "Membresía de comunidad", "membership_licenses": "Licencias de software", "membership_productivity": "Herramientas de productividad", "membership_design": "Herramientas de diseño", "membership_creator": "Herramientas para creadores", "membership_streaming": "Herramientas de streaming", "membership_video": "Software de edición de vídeo"
+  }
+}

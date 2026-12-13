@@ -1,0 +1,7 @@
+{
+  "required": "Preencha este campo.",
+  "email": "Digite um endereço de e-mail válido.",
+  "invalid": "Confira o valor digitado.",
+  "passwordMismatch": "As senhas não correspondem.",
+  "minimumLength": "Digite pelo menos {count} caracteres."
+}

@@ -1,0 +1,23 @@
+{
+  "001": "Solo favoritos",
+  "002": "Compra realizada",
+  "003": "Ver código en Mis productos",
+  "004": "Revisar pedido",
+  "005": "Precio verificado",
+  "006": "Pagar el precio actual del servidor",
+  "007": "Comprar con TEST WALLET",
+  "008": "Ningún producto coincide con los filtros.",
+  "009": "Garantía",
+  "010": "Seleccionar producto",
+  "011": "Inicia sesión para comprar",
+  "012": "Quitar de favoritos",
+  "013": "Añadir a favoritos",
+  "quoteChanged": "El precio o los detalles del producto han cambiado. Revísalos y vuelve a confirmar.",
+  "retryQuote": "Volver a comprobar el precio",
+  "retryCheckout": "Consultar de nuevo el resultado de la compra",
+  "categoriesRedeem": "Códigos de canje",
+  "categoriesLicense": "Claves de juegos",
+  "categoriesGift": "Tarjetas de regalo",
+  "recommendedProducts": "Productos recomendados",
+  "recentlyViewed": "Vistos recientemente"
+}

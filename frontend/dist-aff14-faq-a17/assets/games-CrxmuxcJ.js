@@ -1,0 +1,1 @@
+export{vr as default}from"./locale-pt-BPc3cPz6.js";

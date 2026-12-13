@@ -1,0 +1,1 @@
+export{Yn as default}from"./locale-vi-U5M2BfWZ.js";

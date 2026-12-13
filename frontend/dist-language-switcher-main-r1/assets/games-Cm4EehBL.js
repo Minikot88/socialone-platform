@@ -1,0 +1,1 @@
+export{Yn as default}from"./locale-ja-BrQ_CQnE.js";

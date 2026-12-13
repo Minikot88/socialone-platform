@@ -1,0 +1,1 @@
+export{Ni as default}from"./locale-de-D9xGqNxx.js";

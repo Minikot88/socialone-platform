@@ -1,0 +1,1 @@
+export{Yn as default}from"./locale-zh-hans-Di5yzWKA.js";
