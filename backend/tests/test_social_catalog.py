@@ -3,20 +3,28 @@ import json
 import sqlite3
 from contextlib import contextmanager
 from datetime import datetime, timezone
+from importlib import import_module
 from types import SimpleNamespace
 from uuid import uuid4
 
+import provider_payload
 import pytest
+from alembic.migration import MigrationContext
+from alembic.operations import Operations
 from sqlalchemy import text
 from test_commerce_runtime import post
 from test_marketplace_runtime import admin_login
 from test_postgres_runtime import create_customer
 
-import provider_payload
-from app.database.legacy_contract import DomainConnection
+import game_topup
+import server
+import term24
 from app.api.v1 import social_catalog
+from app.database.connection import REVISION, SOCIAL_REJECTION_REVISION
+from app.database.legacy_contract import DomainConnection
 from app.main import app
 from app.providers import social_sync
+from app.workers.celery_app import run_social_snapshot
 
 
 def staff_row(service_id, **changes):
@@ -51,7 +59,8 @@ def test_staff_catalog_counts_eligible_only_with_valid_review_evidence(monkeypat
         staff_row('33', source_name='Buy YouTube likes', reviewer=None),
         staff_row('44', available=0),
     ]
-    db = SimpleNamespace(execute=lambda _statement: SimpleNamespace(mappings=lambda: rows))
+    db = SimpleNamespace(execute=lambda _statement: SimpleNamespace(mappings=lambda: rows),
+                         scalar=lambda _statement: '0031_social_catalog_metadata')
 
     @contextmanager
     def marketplace(_request, *, staff):
@@ -62,7 +71,10 @@ def test_staff_catalog_counts_eligible_only_with_valid_review_evidence(monkeypat
     summary = social_catalog.list_catalog(SimpleNamespace())['summary']
     assert summary['imported'] == 4 and summary['available'] == 3
     assert summary['reviewed'] == 2 and summary['restricted'] == 1
+    assert summary['pending'] == 0 and summary['approved'] == 1
+    assert summary['published'] == 1 and summary['rejected'] == 0
     assert summary['eligible'] == 1 and summary['held'] == 2
+    assert not summary['rejection_enabled']
 
 
 def test_source_price_history_survives_newer_unrelated_receipts():
@@ -110,10 +122,54 @@ def test_source_price_history_survives_newer_unrelated_receipts():
         assert result['source_price_history'] == [{'sync_id': 1, 'created': 'first', 'change': json.dumps(change)}]
 
 
+def test_social_rejection_forward_migration(rehearsal_migration_engine):
+    migration = import_module('migrations.versions.0032_social_catalog_rejected')
+    assert (migration.down_revision, migration.revision) == (REVISION, SOCIAL_REJECTION_REVISION)
+    external = str(uuid4().int % 10**16 + 1)
+    with rehearsal_migration_engine.connect() as db, db.begin() as transaction:
+        revision_sql = text('SELECT version_num FROM alembic_version')
+        assert db.scalar(revision_sql) == REVISION
+        assert not social_catalog.rejection_enabled(db)
+        with Operations.context(MigrationContext.configure(db)):
+            migration.upgrade()
+        db.execute(text('UPDATE alembic_version SET version_num=:revision'), {'revision': migration.revision})
+        assert social_catalog.rejection_enabled(db)
+        db.execute(text("""INSERT INTO provider_drafts(external_id,name,category,payload)
+            VALUES(:id,'Synthetic migration check','Editing','{}')"""), {'id': external})
+        db.execute(text("""INSERT INTO social_catalog(external_id,state,review_note)
+            VALUES(:id,'Rejected','Synthetic migration check')"""), {'id': external})
+        assert db.scalar(text('SELECT state FROM social_catalog WHERE external_id=:id'), {'id': external}) == 'Rejected'
+        transaction.rollback()
+    with rehearsal_migration_engine.connect() as db:
+        assert db.scalar(revision_sql) == REVISION
+        assert not db.scalar(text('SELECT 1 FROM provider_drafts WHERE external_id=:id'), {'id': external})
+
+
+def test_provider_catalog_locks_block_overlapping_imports(client, monkeypatch):
+    monkeypatch.setattr(server.socialone, 'provider_allowed', lambda db: True)
+
+    def unexpected_read(*args):
+        pytest.fail(f'A busy catalog attempted an upstream read with {len(args)} arguments')
+
+    monkeypatch.setattr(server, 'provider_read', unexpected_read)
+    monkeypatch.setattr(term24.Term24ReadOnly, 'catalog', unexpected_read)
+    with app.state.engine.connect() as owner, app.state.engine.connect() as contender:
+        first, second = DomainConnection(owner), DomainConnection(contender)
+        assert first.try_catalog_sync('24term')
+        assert second.try_catalog_sync('24social')
+        with pytest.raises(term24.ProviderError) as term_busy:
+            game_topup.process_provider(second, 'sync')
+        assert term_busy.value.status == 409
+        with pytest.raises(server.ApiError) as social_busy:
+            run_social_snapshot(first, 'manual')
+        assert social_busy.value.code == 409
+        assert second.try_catalog_sync('24term')
+
+
 def test_social_catalog_publication_and_price_history(isolated_catalog_client, monkeypatch):
     client = isolated_catalog_client
     root = 'market/staff/social-catalog'
-    sid, restricted = (str(uuid4().int % 10**16 + 1) for _ in range(2))
+    sid, restricted, unpriced = (str(uuid4().int % 10**16 + 1) for _ in range(3))
     assert client.get('/api/v1/' + root).status_code == 401
     assert client.get(f'/api/v1/{root}/{sid}').status_code == 401
     customer = create_customer(client)
@@ -125,12 +181,14 @@ def test_social_catalog_publication_and_price_history(isolated_catalog_client, m
               'type': 'Default', 'rate': '1.0123', 'currency': 'THB', 'rate_unit': '1000',
               'min': '1', 'max': '10', 'description': 'Editing a supplied video', 'refill': False}
     restricted_fields = {**fields, 'service': restricted, 'name': 'Buy YouTube likes'}
+    unpriced_fields = {key: value for key, value in fields.items() if key not in ('currency', 'rate_unit')}
+    unpriced_fields.update(service=unpriced, name='Video caption editing')
     monkeypatch.setattr(social_sync.socialone, 'provider_allowed', lambda db: True)
     monkeypatch.setattr(social_sync.server, 'provider_key', lambda: None)
 
     def sync(*items):
         # This fixture owns an outer rollback transaction. Only complete snapshots may publish changes.
-        snapshot = provider_payload.validate('services', list(items), 'fixture-key')
+        snapshot = provider_payload.validate('services', [*items, unpriced_fields], 'fixture-key')
         def read(action):
             if action == 'services':
                 return snapshot
@@ -143,7 +201,7 @@ def test_social_catalog_publication_and_price_history(isolated_catalog_client, m
     with app.state.engine.connect() as db:
         previous_count = db.scalar(text('SELECT count(*) FROM provider_drafts WHERE available=1'))
     result = sync(fields, restricted_fields)
-    assert result['new'] == 2 and result['removed'] == previous_count and result['complete']
+    assert result['new'] == 3 and result['removed'] == previous_count and result['complete']
     with app.state.engine.connect() as db:
         assert db.scalar(text('SELECT count(*) FROM social_catalog WHERE external_id IN (:sid,:restricted)'),
                          {'sid': sid, 'restricted': restricted}) == 0
@@ -153,7 +211,7 @@ def test_social_catalog_publication_and_price_history(isolated_catalog_client, m
                                     if key not in ('service', 'name', 'category')}
     assert staged[sid]['source_category'] == fields['category']
     repeat = sync(fields, restricted_fields)
-    assert repeat['unchanged'] == 2 and repeat['removed'] == 0
+    assert repeat['unchanged'] == 3 and repeat['removed'] == 0
     initial = client.get(f'/api/v1/{root}/{sid}').json()
     assert initial['version'] == staged[sid]['version']
     assert len(initial['source_price_history']) == 1
@@ -163,6 +221,32 @@ def test_social_catalog_publication_and_price_history(isolated_catalog_client, m
                 'note': 'Reviewer confirmed editing deliverable from written scope.'}
     def public():
         return client.get('/api/v1/market/catalog').json()['services']
+
+    path = f'{root}/{unpriced}'
+    row = client.get('/api/v1/' + path).json()
+    post(client, path, {**settings, 'version': row['version']}, admin['csrf'], 409)
+    metadata = {key: value for key, value in settings.items() if key not in ('price', 'rate_unit')}
+    saved = post(client, path, {**metadata, 'version': row['version']}, admin['csrf'])
+    assert saved['price'] is None and saved['rate_unit'] is None and not saved['pricing_verified']
+    assert all(item['service_id'] != unpriced for item in public())
+    reject = {'version': saved['version'], 'action': 'reject', 'note': 'Insufficient evidence to validate this service.'}
+    post(client, path + '/status', {**reject, 'note': 'short'}, admin['csrf'], 422)
+    summary = client.get('/api/v1/' + root).json()['summary']
+    if summary['rejection_enabled']:
+        rejected = post(client, path + '/status', reject, admin['csrf'])
+        assert rejected['state'] == 'Rejected' and rejected['reviewer'] == admin['id']
+        assert all(item['service_id'] != unpriced for item in public())
+        saved = post(client, path + '/status', {'version': rejected['version'], 'action': 'draft'}, admin['csrf'])
+    else:
+        post(client, path + '/status', reject, admin['csrf'], 409)
+        assert client.get('/api/v1/' + path).json()['version'] == saved['version']
+    approved = post(client, path + '/status', {'version': saved['version'], 'action': 'approve', **evidence}, admin['csrf'])
+    published = post(client, path + '/status', {'version': approved['version'], 'action': 'publish'}, admin['csrf'])
+    assert published['state'] == 'Published' and published['history'] == []
+    item = next(item for item in public() if item['service_id'] == unpriced)
+    assert item['catalog_visible'] and not item['pricing_verified'] and not item['purchasable']
+    assert item['price'] is None and item['rate_unit'] is None and item['service_type'] == 'Default'
+    assert (item['minimum'], item['maximum']) == (1, 10)
 
     for code in (sid, restricted):
         path = f'{root}/{code}'
@@ -186,7 +270,9 @@ def test_social_catalog_publication_and_price_history(isolated_catalog_client, m
         assert published['state'] == 'Published'
         visible = next(x for x in public() if x['service_id'] == sid)
         assert set(visible) == {'id', 'service_id', 'name', 'category', 'description', 'platform', 'price',
-                                'unit', 'rate_unit', 'minimum', 'maximum', 'available', 'source', 'featured'}
+                                'unit', 'rate_unit', 'minimum', 'maximum', 'available', 'source', 'featured',
+                                'catalog_visible', 'pricing_verified', 'purchasable', 'service_type'}
+        assert visible['catalog_visible'] and visible['pricing_verified'] and not visible['purchasable']
         assert visible['price'] == 250 and visible['rate_unit'] == 1000
         assert visible['featured'] is False
         with monkeypatch.context() as env:

@@ -5,7 +5,7 @@ from uuid import UUID
 
 from fastapi import APIRouter, HTTPException, Request, Response
 from pydantic import BaseModel, ConfigDict, Field, SecretStr
-from sqlalchemy import String, column, exists, func, select, table, text
+from sqlalchemy import String, case, column, exists, func, or_, select, table, text
 
 from app.api.v1.business_settings import read_values
 from app.api.v1.market_access import marketplace
@@ -35,6 +35,14 @@ SKU_PATTERN = r"^[A-Z0-9][A-Z0-9_-]{1,39}$"
 
 def _published(query):
     query = query.where(PRODUCT_TABLE.c.state == 'published', PRODUCT_TABLE.c.price >= PRODUCT_TABLE.c.cost)
+    # These exact markers are reserved for synthetic QA samples. They remain
+    # usable by guarded rehearsal flows, but never enter the Main storefront
+    # catalog or direct checkout (including native QA preview).
+    if not fixture_mode() or native_preview():
+        query = query.where(or_(
+            PRODUCT_TABLE.c.resale_record.is_(None),
+            ~PRODUCT_TABLE.c.resale_record.in_(('SYNTHETIC', 'QA_SAMPLE_FIXTURE_V1')),
+        ))
     if not fixture_mode() or native_preview():
         query = query.where(PRODUCT_TABLE.c.content_origin == 'admin', PRODUCT_TABLE.c.publication_verified.is_(True))
     if native_preview():
@@ -62,7 +70,14 @@ def public_product_query(*, in_stock_only: bool = False, customer_visible_only: 
     selected = [PRODUCT_TABLE.c[name] for name in PUBLIC_PRODUCT_FIELDS if name not in ('category', 'featured')]
     selected += [func.coalesce(merchandising.c.category, PRODUCT_TABLE.c.category).label('category'),
                  func.coalesce(merchandising.c.featured, PRODUCT_TABLE.c.featured).label('featured')]
-    query = _published(select(*selected, stock,
+    # This exact reserved metadata value is written only by the isolated QA
+    # regression fixture. Keep the product eligible only through the existing
+    # reviewed-catalog guard, while making its sample status explicit to clients.
+    is_sample = case(
+        (PRODUCT_TABLE.c.resale_record.in_(('SYNTHETIC', 'QA_SAMPLE_FIXTURE_V1')), True),
+        else_=False,
+    ).label('is_sample')
+    query = _published(select(*selected, stock, is_sample,
                               text(f'(SELECT a.url {cover}) AS image'),
                               text(f'(SELECT a.owner_name {cover}) AS image_credit'),
                               text(f'(SELECT a.alt {cover}) AS image_alt')).select_from(join))
@@ -86,9 +101,23 @@ def public_product_query(*, in_stock_only: bool = False, customer_visible_only: 
 
 
 def public_product_id_query(product_id: int):
-    """Check direct cart and wishlist requests against the exact catalog rules."""
+    """Check checkout requests against the exact published catalog rules."""
     column_id = PRODUCT_TABLE.c.id
     return public_product_query().with_only_columns(column_id).where(column_id == product_id).order_by(None)
+
+
+def customer_wishlist_products_query(product_ids):
+    """Return only products eligible for customer-facing catalog surfaces."""
+    return public_product_query(customer_visible_only=True).where(
+        PRODUCT_TABLE.c.id.in_(product_ids),
+    )
+
+
+def customer_wishlist_product_id_query(product_id: int):
+    """Apply customer visibility rules when saving an item to a wishlist."""
+    return public_product_query(customer_visible_only=True).with_only_columns(
+        PRODUCT_TABLE.c.id,
+    ).where(PRODUCT_TABLE.c.id == product_id).order_by(None)
 
 
 class Product(BaseModel):
@@ -389,7 +418,7 @@ def wishlist(request: Request):
         saved = text("SELECT product_id FROM market_wishlist WHERE user_id=:user")
         params = {"user": user["id"]}
         ids = db.scalars(saved, params).all()
-        products = db.execute(public_product_query().where(PRODUCT_TABLE.c.id.in_(ids))
+        products = db.execute(customer_wishlist_products_query(ids)
                               .order_by(PRODUCT_TABLE.c.id.desc())).mappings() if ids else ()
         return {"ids": list(ids), "products": [dict(row) for row in products]}
 
@@ -399,7 +428,7 @@ def update_wishlist(request: Request, product_id: int, body: Wishlist):
     with marketplace(request) as (db, user):
         params = {"id": product_id, "user": user["id"]}
         if body.enabled:
-            if db.scalar(public_product_id_query(product_id)) is None:
+            if db.scalar(customer_wishlist_product_id_query(product_id)) is None:
                 raise HTTPException(404, "ไม่พบสินค้า")
             db.execute(text("""
                 INSERT INTO market_wishlist(user_id,product_id) VALUES (:user,:id) ON CONFLICT DO NOTHING

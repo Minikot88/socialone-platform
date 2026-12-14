@@ -49,5 +49,19 @@
   "048": "ページ",
   "049": "次へ",
   "050": "制限理由を保存",
-  "sourcePriceHistory": "プロバイダーの価格履歴"
+  "sourcePriceHistory": "プロバイダーの価格履歴",
+  "pending": "審査待ち",
+  "approved": "承認済み",
+  "published": "公開済み",
+  "rejected": "却下",
+  "reviewed": "確認済み",
+  "rejectAction": "サービスを却下",
+  "state": {
+    "draft": "下書き",
+    "approved": "承認済み",
+    "published": "公開済み",
+    "disabled": "無効",
+    "restricted": "制限",
+    "rejected": "却下"
+  }
 }

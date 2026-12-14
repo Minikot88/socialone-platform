@@ -49,5 +49,19 @@
   "048": "หน้า",
   "049": "ถัดไป",
   "050": "บันทึกเหตุผลที่จำกัด",
-  "sourcePriceHistory": "ประวัติราคาต้นทาง"
+  "sourcePriceHistory": "ประวัติราคาต้นทาง",
+  "pending": "รอตรวจ",
+  "approved": "อนุมัติแล้ว",
+  "published": "เผยแพร่แล้ว",
+  "rejected": "ปฏิเสธแล้ว",
+  "reviewed": "ตรวจแล้ว",
+  "rejectAction": "ปฏิเสธบริการ",
+  "state": {
+    "draft": "ฉบับร่าง",
+    "approved": "อนุมัติแล้ว",
+    "published": "เผยแพร่แล้ว",
+    "disabled": "ปิดใช้งาน",
+    "restricted": "จำกัด",
+    "rejected": "ปฏิเสธแล้ว"
+  }
 }

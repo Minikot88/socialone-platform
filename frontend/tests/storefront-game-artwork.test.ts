@@ -102,8 +102,16 @@ describe('approved game artwork', () => {
       expect(wrapper.findAll('.storefront-game-card')).toHaveLength(3)
       const pendingCard = wrapper.findAll('.storefront-game-card')[1]!
       expect(pendingCard.text()).toContain(withoutArtwork.name)
-      expect(pendingCard.find('.media-cover--compact [data-image-status="pending"]').exists()).toBe(true)
+      expect(pendingCard.find('.media-cover--compact [data-image-status="unavailable"]').exists()).toBe(true)
       expect(pendingCard.find('img').exists()).toBe(false)
+
+      const featuredCover = wrapper.get('.featured-game-card .storefront-game-cover')
+      expect(featuredCover.classes()).not.toContain('media-cover--compact')
+      await featuredCover.get('img').trigger('error')
+      await featuredCover.get('img').trigger('error')
+      expect(featuredCover.classes()).toContain('media-cover--compact')
+      expect(featuredCover.get('[data-image-status="unavailable"]').exists()).toBe(true)
+      expect(featuredCover.find('.media-cover-credit').exists()).toBe(false)
     } finally {
       wrapper.unmount()
     }

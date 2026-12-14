@@ -6,6 +6,8 @@ child environment. Ownership and graceful shutdown use local, per-run markers.
 """
 import argparse
 import asyncio
+import ctypes
+import errno
 import json
 import os
 import re
@@ -14,17 +16,19 @@ import subprocess
 import sys
 import time
 import uuid
-from contextlib import asynccontextmanager, suppress
+from contextlib import asynccontextmanager, contextmanager, suppress
 from pathlib import Path
 
 import httpx
 
 ROOT = Path(__file__).resolve().parents[1]
 STATE = ROOT / ".local-tools" / "qa-runtime" / "runtime.json"
+WRITER_LOCK = STATE.parent / "writer-18015-55433.lock"
+WRITER_MUTEX = r"Local\SocialOne-QA-18015-55433"
 HOST, HTTP_PORT = "127.0.0.1", 18015
 ORIGIN = f"http://{HOST}:{HTTP_PORT}"
-REVISION = "0030_notif_support_pref"
-PREVIOUS_REVISION = "0029_security_audit"
+REVISION = "0031_social_catalog_metadata"
+PREVIOUS_REVISION = "0030_notif_support_pref"
 DB, ROLE = "socialone_r2_rehearsal", "socialone_app"
 EXPECTED = {
     "database": DB, "role": ROLE, "schema": "public", "revision": REVISION,
@@ -146,6 +150,160 @@ def read_owner():
             or owner["pid"] <= 0 or not re.fullmatch("[a-f0-9]{32}", owner["instance"])):
         raise RuntimeError("invalid_qa_owner")
     return owner
+
+
+@contextmanager
+def qa_writer_lock():
+    """Take the same non-blocking QA mutex and exclusive lock file as qa-local.ps1."""
+    if os.name == "nt":
+        from ctypes import wintypes
+
+        kernel = ctypes.WinDLL("kernel32", use_last_error=True)
+        create_mutex = kernel.CreateMutexW
+        create_mutex.argtypes = (wintypes.LPVOID, wintypes.BOOL, wintypes.LPCWSTR)
+        create_mutex.restype = wintypes.HANDLE
+        wait = kernel.WaitForSingleObject
+        wait.argtypes = (wintypes.HANDLE, wintypes.DWORD)
+        wait.restype = wintypes.DWORD
+        release = kernel.ReleaseMutex
+        release.argtypes = (wintypes.HANDLE,)
+        release.restype = wintypes.BOOL
+        close = kernel.CloseHandle
+        close.argtypes = (wintypes.HANDLE,)
+        close.restype = wintypes.BOOL
+        mutex = create_mutex(None, False, WRITER_MUTEX)
+        if not mutex:
+            raise RuntimeError("qa_writer_lock_unavailable")
+        file_handle = None
+        try:
+            result = wait(mutex, 0)
+            if result not in (0, 0x80):  # WAIT_OBJECT_0 or WAIT_ABANDONED
+                raise RuntimeError("qa_writer_busy")
+            create_file = kernel.CreateFileW
+            create_file.argtypes = (wintypes.LPCWSTR, wintypes.DWORD, wintypes.DWORD,
+                                    wintypes.LPVOID, wintypes.DWORD, wintypes.DWORD,
+                                    wintypes.HANDLE)
+            create_file.restype = wintypes.HANDLE
+            file_handle = create_file(str(WRITER_LOCK), 0xC0000000, 0, None, 4, 0x80, None)
+            if file_handle == wintypes.HANDLE(-1).value:
+                raise RuntimeError("qa_writer_lock_unavailable")
+            yield
+        finally:
+            if file_handle is not None and file_handle != wintypes.HANDLE(-1).value:
+                close(file_handle)
+            # Release only if this call actually acquired the mutex.
+            if 'result' in locals() and result in (0, 0x80):
+                release(mutex)
+            close(mutex)
+        return
+
+    import fcntl
+
+    WRITER_LOCK.parent.mkdir(parents=True, exist_ok=True)
+    with WRITER_LOCK.open("a+b") as lock_file:
+        try:
+            fcntl.flock(lock_file.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError as exc:
+            raise RuntimeError("qa_writer_busy") from exc
+        try:
+            yield
+        finally:
+            fcntl.flock(lock_file.fileno(), fcntl.LOCK_UN)
+
+
+def _windows_process_query(pid):
+    """Query process existence without sending a signal or changing its state."""
+    from ctypes import wintypes
+
+    kernel = ctypes.WinDLL("kernel32", use_last_error=True)
+    open_process = kernel.OpenProcess
+    open_process.argtypes = (wintypes.DWORD, wintypes.BOOL, wintypes.DWORD)
+    open_process.restype = wintypes.HANDLE
+    handle = open_process(0x1000, False, pid)  # PROCESS_QUERY_LIMITED_INFORMATION
+    if not handle:
+        return False, ctypes.get_last_error()
+    close = kernel.CloseHandle
+    close.argtypes = (wintypes.HANDLE,)
+    close.restype = wintypes.BOOL
+    close(handle)
+    return True, 0
+
+
+def pid_is_absent(pid, *, platform=None):
+    """Return true only for a definitive no-such-process response."""
+    if (platform or os.name) == "nt":
+        present, error = _windows_process_query(pid)
+        # ERROR_INVALID_PARAMETER means the PID does not exist. Access denied,
+        # invalid handles and every other result are ambiguous and fail closed.
+        return not present and error == 87
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return True
+    except PermissionError:
+        return False
+    except OSError as exc:
+        return exc.errno == errno.ESRCH
+    return False
+
+
+@contextmanager
+def exclusive_qa_port():
+    """Reserve the QA loopback port without listening or starting a service."""
+    probe = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    try:
+        if hasattr(socket, "SO_EXCLUSIVEADDRUSE"):
+            probe.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+        probe.bind((HOST, HTTP_PORT))
+    except OSError as exc:
+        probe.close()
+        raise RuntimeError("qa_port_not_exclusive") from exc
+    try:
+        yield
+    finally:
+        probe.close()
+
+
+def recover_orphan():
+    """Clear only unchanged, valid QA owner state after PID and port proofs."""
+    with qa_writer_lock():
+        try:
+            original = STATE.read_bytes()
+        except FileNotFoundError:
+            return {"recovered": False, "reason": "owner_marker_absent"}
+        try:
+            owner = json.loads(original.decode("utf-8"), object_pairs_hook=_unique_object)
+        except (UnicodeDecodeError, json.JSONDecodeError, ValueError) as exc:
+            raise RuntimeError("invalid_qa_owner") from exc
+        if (not isinstance(owner, dict) or set(owner) != {"instance", "pid"}
+                or type(owner["pid"]) is not int or owner["pid"] <= 0
+                or not isinstance(owner["instance"], str)
+                or not re.fullmatch("[a-f0-9]{32}", owner["instance"])):
+            raise RuntimeError("invalid_qa_owner")
+        if not pid_is_absent(owner["pid"]):
+            raise RuntimeError("qa_owner_pid_present_or_ambiguous")
+        with exclusive_qa_port():
+            try:
+                current = STATE.read_bytes()
+            except FileNotFoundError as exc:
+                raise RuntimeError("qa_owner_changed") from exc
+            if current != original:
+                raise RuntimeError("qa_owner_changed")
+            # Repeat immediately before unlink to fail closed if the PID became
+            # live/reused while the port was being checked.
+            if not pid_is_absent(owner["pid"]):
+                raise RuntimeError("qa_owner_pid_present_or_ambiguous")
+            STATE.unlink()
+        return {"recovered": True, "instance": owner["instance"]}
+
+
+def _unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("duplicate_json_key")
+        result[key] = value
+    return result
 
 
 def verify_launcher(*, allow_previous_revision=False):
@@ -321,10 +479,12 @@ def stop():
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", type=str.lower, choices=("start", "health", "stop", "_serve"))
+    parser.add_argument("action", type=str.lower,
+                        choices=("start", "health", "stop", "recover-orphan", "_serve"))
     action = parser.parse_args(argv).action
     with RedactedFailure() as failure:
-        result = {"start": start, "health": verify_launcher, "stop": stop, "_serve": serve}[action]()
+        result = {"start": start, "health": verify_launcher, "stop": stop,
+                  "recover-orphan": recover_orphan, "_serve": serve}[action]()
         if result is not None:
             print(json.dumps(result, sort_keys=True))
         return 0

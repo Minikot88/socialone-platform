@@ -72,11 +72,8 @@ def _ranked_matches(candidates: Iterable[dict], query: str) -> Iterator[tuple[tu
     terms = needle.split()
     for candidate in candidates:
         search_text = normalize_search_text(candidate["search"])
-        if needle not in search_text:
-            if candidate["kind"] not in AFFILIATE_SEARCH_KINDS.values() or not all(
-                term in search_text for term in terms
-            ):
-                continue
+        if needle not in search_text and not all(term in search_text for term in terms):
+            continue
         exact = any(needle == normalize_search_text(value) for value in candidate["exact"] if value)
         name = normalize_search_text(candidate["name"])
         yield (not exact, not name.startswith(needle), name, candidate["kind"], candidate["ref"]), candidate
@@ -228,13 +225,16 @@ def _product_candidate(row: Mapping[str, Any], current: dict[tuple[str, str], di
     localized_slug = current.get(("product", reference), {}).get("slug", "")
     name = translation["title"] if translation else row["name"]
     route_slug = localized_slug or row["sku"]
-    return _item(
+    candidate = _item(
         "product", name,
         [name, row["name"], row["sku"], row["game"], row["platform"], row["category"],
          row["description"], row["region"], localized_slug],
         [name, row["sku"], localized_slug],
         _detail_route("shop", route_slug, bool(localized_slug)), row["sku"],
     )
+    if row.get("is_sample") is True:
+        candidate["is_sample"] = True
+    return candidate
 
 
 def _faq_candidates(faq: list[dict], current: dict[tuple[str, str], dict],
@@ -310,6 +310,7 @@ def _public_candidates(db: Connection, locale: str, request: Request) -> Iterato
         shop.PRODUCT_TABLE.c.id, shop.PRODUCT_TABLE.c.sku, shop.PRODUCT_TABLE.c.name,
         shop.PRODUCT_TABLE.c.game, shop.PRODUCT_TABLE.c.platform, shop.PRODUCT_TABLE.c.category,
         shop.PRODUCT_TABLE.c.description, shop.PRODUCT_TABLE.c.region,
+        shop.PRODUCT_TABLE.c.resale_record.in_(('SYNTHETIC', 'QA_SAMPLE_FIXTURE_V1')).label('is_sample'),
     ).order_by(shop.PRODUCT_TABLE.c.id.desc())
     for row in db.execute(product_query.execution_options(yield_per=ROW_BATCH_SIZE)).mappings():
         yield _product_candidate(row, current, thai)

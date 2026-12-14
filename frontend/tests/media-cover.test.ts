@@ -28,3 +28,24 @@ it('creates no gallery or fictional artwork when approved assets are absent', ()
   expect(status.text()).toContain('realContent.imagePending')
   expect(status.find('span, i').exists()).toBe(false)
 })
+
+it('uses the public unavailable label for a compact game cover with no source', () => {
+  const cover = mount(MediaCover, { props: { title: 'Game', variant: 'game', compactMissing: true }, global })
+  const status = cover.get('[data-image-status="unavailable"]')
+  expect(status.text()).toBe('realContent.imageUnavailable')
+})
+
+it('keeps the reserved game image area when a responsive image and its original both fail', async () => {
+  const src = `/v4/assets/game-media/${'a'.repeat(64)}-640.webp`
+  const cover = mount(MediaCover, { props: { src, title: 'Game', variant: 'game', compactMissing: true }, global })
+  expect(cover.get('img').attributes('srcset')).toContain('160.webp 160w')
+  await cover.get('img').trigger('error')
+  expect(cover.get('img').attributes('src')).toBe(src)
+  expect(cover.get('img').attributes('srcset')).toBeUndefined()
+  await cover.get('img').trigger('error')
+  expect(cover.find('img').exists()).toBe(false)
+  expect(cover.get('[data-image-status="unavailable"]').text()).toBe('realContent.imageUnavailable')
+  expect(cover.classes()).toContain('media-cover--compact')
+  await cover.setProps({ src: null })
+  expect(cover.classes()).toContain('media-cover--compact')
+})

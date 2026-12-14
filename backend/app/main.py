@@ -50,7 +50,7 @@ from app.api.v1.social_catalog import router as social_catalog_router
 from app.api.v1.storefront_search import router as storefront_search_router
 from app.api.v1.studio import router as studio_router
 from app.api.v1.website import router as website_router
-from app.database.connection import REVISION, build_engine
+from app.database.connection import RUNTIME_REVISIONS, build_engine
 from app.local_sitemap import router as sitemap_router
 from app.publication import fixture_mode
 from app.search_knowledge import KNOWLEDGE_PAGES
@@ -152,7 +152,7 @@ def readiness(request: Request) -> Health:
             imported = connection.scalar(text("SELECT count(*) FROM sqlite_imports"))
     except SQLAlchemyError:
         raise HTTPException(503, "PostgreSQL ยังไม่พร้อม") from None
-    if revision != REVISION or imported != 1:
+    if revision not in RUNTIME_REVISIONS or imported != 1:
         raise HTTPException(503, "ยังไม่พร้อมใช้งานหลัง Migration")
     return Health(fixtures=fixture_mode())
 

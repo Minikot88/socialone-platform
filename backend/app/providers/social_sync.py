@@ -3,6 +3,7 @@ import json
 import os
 
 import provider_sync
+
 import server
 import socialone
 
@@ -18,15 +19,15 @@ def sync_interval_seconds():
 def sync_social(db, origin='cli'):
     if not socialone.provider_allowed(db):
         raise server.ApiError(400, 'Provider ถูกปิดจากการตั้งค่า Local')
+    if not provider_sync.catalog_sync_available(db, '24social'):
+        raise server.ApiError(409, 'กำลังซิงก์แค็ตตาล็อก 24Social')
     snapshot = server.provider_read('services')
     complete, _ = provider_sync.snapshot_completeness(snapshot)
     if not complete:
         raise server.ApiError(502, 'แค็ตตาล็อก Provider ที่ได้รับไม่ครบถ้วน')
-    balance = server.provider_read('balance')
     db.execute('BEGIN IMMEDIATE')
     rate_changes = {}
     summary = provider_sync.sync_catalog(db, snapshot, rate_changes=rate_changes)
-    provider_sync.store_balance(db, balance)
     receipt = {**summary, 'origin': origin, 'categories': len({r.get('category', '') for r in snapshot['services']})}
     receipt['source_hashes'] = provider_sync.source_fingerprints(snapshot['services'])
     if rate_changes:
@@ -34,9 +35,13 @@ def sync_social(db, origin='cli'):
     db.execute("INSERT INTO provider_sync_log(action,outcome,summary) VALUES('services','ok',?)",
                (json.dumps(receipt),))
     db.commit()
-    return {**summary, 'services': len(snapshot['services']),
-            'categories': len({r.get('category', '') for r in snapshot['services']}),
-            'balance_read': True, 'currency': balance['currency']}
+    return {**summary, 'services': len(snapshot['services']), 'categories': receipt['categories']}
+
+
+def record_failure(db, origin, status):
+    summary = json.dumps({'origin': origin, 'http_status': status})
+    db.execute("INSERT INTO provider_sync_log(action,outcome,summary) VALUES('services','read_failed',?)", (summary,))
+    db.commit()
 
 
 def main():
@@ -48,10 +53,8 @@ def main():
                 result = sync_social(db)
             except server.ApiError as error:
                 db.rollback()
-                summary = json.dumps({'origin': 'cli', 'http_status': error.code})
-                db.execute("INSERT INTO provider_sync_log(action,outcome,summary) VALUES('services','read_failed',?)",
-                           (summary,))
-                db.commit()
+                if error.code != 409:
+                    record_failure(db, 'cli', error.code)
                 raise
         print(json.dumps({'provider': '24social', 'mode': 'LIVE_READ_ONLY', **result}))
     except server.ApiError as error:

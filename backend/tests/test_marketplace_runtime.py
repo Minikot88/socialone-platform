@@ -3,10 +3,13 @@ from uuid import uuid4
 
 import pytest
 from sqlalchemy import text
+from sqlalchemy.dialects import postgresql
 from test_commerce_runtime import checkout_quote, post
 from test_postgres_runtime import create_customer
 
+from app.api.v1.shop import public_product_query
 from app.main import app
+from app.publication import fixture_mode
 
 
 def admin_login(client):
@@ -14,18 +17,69 @@ def admin_login(client):
 
 
 def product_fixture(client, owner, **changes):
-    product = {'sku': 'QA-' + uuid4().hex[:12].upper(), 'name': 'Synthetic regression product', 'game': 'Rehearsal',
+    if not fixture_mode():
+        raise RuntimeError('Synthetic reviewed product fixtures require the isolated QA 18015 rehearsal')
+    reviewed = changes.pop('reviewed', False)
+    product = {'sku': 'LICENSE-' + uuid4().hex[:12].upper(), 'name': 'Synthetic regression product', 'game': 'Rehearsal',
                'category': 'license', 'description': 'Synthetic inventory', 'platform': 'Local', 'region': 'Test',
-               'warranty': 'Original terms', 'resale_record': 'SYNTHETIC', 'price': 1500, 'cost': 500,
-               'state': 'published', 'featured': True, **changes}
-    return post(client, 'shop/staff/products', product, owner['csrf'])['id'], product
+               'warranty': 'Original terms', 'resale_record': 'QA_SAMPLE_FIXTURE_V1', 'price': 1500, 'cost': 500,
+               'state': 'published', 'featured': True, 'publication_verified': False, **changes}
+    product_id = post(client, 'shop/staff/products', product, owner['csrf'])['id']
+    if reviewed:
+        with app.state.engine.begin() as db:
+            result = db.execute(text("""UPDATE shop_products
+                SET content_origin='admin', publication_verified=true
+                WHERE id=:id"""), {'id': product_id})
+            if result.rowcount != 1:
+                raise AssertionError('reviewed synthetic product fixture update failed')
+    return product_id, product
+
+
+def test_product_fixture_requires_verified_qa_runtime(monkeypatch):
+    monkeypatch.setattr('test_marketplace_runtime.fixture_mode', lambda: False)
+
+    def fail_if_api_called(*_args, **_kwargs):
+        raise AssertionError('QA API must not be called')
+
+    monkeypatch.setattr('test_marketplace_runtime.post', fail_if_api_called)
+
+    with pytest.raises(RuntimeError, match='isolated QA 18015 rehearsal'):
+        product_fixture(object(), {'csrf': 'unused'})
+
+
+def test_product_fixture_defaults_to_unreviewed_and_does_not_promote(monkeypatch):
+    monkeypatch.setattr('test_marketplace_runtime.fixture_mode', lambda: True)
+    payloads = []
+
+    def capture(_client, _path, product, _csrf):
+        payloads.append(product)
+        return {'id': 17}
+
+    monkeypatch.setattr('test_marketplace_runtime.post', capture)
+    product_id, _ = product_fixture(object(), {'csrf': 'unused'})
+    assert product_id == 17
+    assert payloads[0]['publication_verified'] is False
+
+
+def test_customer_product_projection_marks_only_reserved_sample_metadata():
+    sql = str(public_product_query(customer_visible_only=True).compile(
+        dialect=postgresql.dialect(), compile_kwargs={'literal_binds': True},
+    ))
+    assert "resale_record IN ('SYNTHETIC', 'QA_SAMPLE_FIXTURE_V1')" in sql
+
+
+def test_unreviewed_test_origin_product_stays_hidden_from_customer_catalog(isolated_catalog_client):
+    owner = admin_login(isolated_catalog_client)
+    product_id, product = product_fixture(isolated_catalog_client, owner, reviewed=False)
+    assert all(item['id'] != product_id for item in isolated_catalog_client.get('/api/v1/shop/products').json()['products'])
+    assert isolated_catalog_client.get(f"/api/v1/shop/products/{product['sku']}").status_code == 404
 
 
 @pytest.fixture
 def isolated_published_product(isolated_catalog_client):
     """Keep this regression product inside the QA transaction and archive it on failure."""
     owner = admin_login(isolated_catalog_client)
-    product_id, product = product_fixture(isolated_catalog_client, owner, featured=False)
+    product_id, product = product_fixture(isolated_catalog_client, owner, featured=False, reviewed=True)
     try:
         yield isolated_catalog_client, owner, product_id, product
     finally:
@@ -63,6 +117,11 @@ def test_inventory_duplicate_batch_wishlist_delivery_and_price_boundaries(
     post(client, 'shop/staff/products/9999999/stock', {'codes': ['UNUSED']}, owner['csrf'], 404)
     assert next(p for p in client.get('/api/v1/shop/staff/products').json()['products'] if p['id'] == pid)['stock'] == 1
     user = login_customer(client, account)
+    visible_fixture = next(
+        item for item in client.get('/api/v1/shop/products').json()['products'] if item['id'] == pid
+    )
+    assert visible_fixture['is_sample'] is True
+    assert client.get(f"/api/v1/shop/products/{product['sku']}").json()['is_sample'] is True
     post(client, f'shop/products/{pid}/wishlist', {'enabled': True}, user['csrf'])
     assert pid in client.get('/api/v1/shop/wishlist').json()['ids']
     post(client, f'shop/products/{pid}/wishlist', {'enabled': False}, user['csrf'])

@@ -4,7 +4,9 @@ import os
 from sqlalchemy import create_engine, make_url
 from sqlalchemy.engine import URL, Engine
 
-REVISION = "0030_notif_support_pref"
+REVISION = "0031_social_catalog_metadata"
+SOCIAL_REJECTION_REVISION = "0032_social_catalog_rejected"
+RUNTIME_REVISIONS = frozenset({REVISION, SOCIAL_REJECTION_REVISION})
 
 
 def database_url(variable: str = "SOCIALONE_DATABASE_URL") -> URL:

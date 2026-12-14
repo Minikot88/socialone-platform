@@ -30,6 +30,26 @@ def test_private_cart_quote_depends_on_server_key_and_stays_stable(monkeypatch):
     assert all('cost' not in item for item in changed['items'])
 
 
+def test_sample_disclosure_does_not_change_legacy_quote_digest(monkeypatch):
+    monkeypatch.setenv('SOCIALONE_SHOP_KEY', 'SYNTHETIC-quote-contract-secret-A')
+    monkeypatch.setattr(commerce, 'fixture_mode', lambda: True)
+    monkeypatch.setattr(commerce, 'native_preview', lambda: False)
+    db = CartFixture([(100, 20, 1)])
+    db.rows[0].update(resale_record='QA_SAMPLE_FIXTURE_V1', is_sample=True)
+    receipt, rows = commerce.cart_quote(db, {'id': 1, 'membership': 'fixture'}, '')
+    prior_receipt_shape = {key: value for key, value in receipt.items() if key != 'quote_hash'}
+    prior_receipt_shape['items'] = [
+        {key: value for key, value in item.items() if key != 'is_sample'}
+        for item in prior_receipt_shape['items']
+    ]
+    prior_identity = {**prior_receipt_shape, 'costs': [row['cost'] for row in rows]}
+    assert receipt['items'][0]['is_sample'] is True
+    assert receipt['quote_hash'] == private_quote_digest(
+        prior_identity,
+        secret='SYNTHETIC-quote-contract-secret-A',
+    )
+
+
 def test_new_private_cart_quote_requires_key(monkeypatch):
     monkeypatch.delenv('SOCIALONE_SHOP_KEY', raising=False)
     with pytest.raises(HTTPException) as error:

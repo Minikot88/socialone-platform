@@ -6,6 +6,7 @@ from datetime import UTC, datetime
 from unittest.mock import MagicMock, Mock
 
 import pytest
+from app.database.connection import REVISION as SNAPSHOT_REVISION
 
 from scripts import native_rehearsal as qa
 from scripts import verify_qa_snapshot as restore
@@ -37,13 +38,13 @@ def test_snapshot_writes_a_new_archive_from_a_single_read_only_snapshot(monkeypa
     old_archive.write_bytes(b'earlier synthetic archive')
     admin = MagicMock()
     conn = admin.return_value.__enter__.return_value
-    conn.execute.side_effect = [None, Mock(fetchall=Mock(return_value=[(qa.SNAPSHOT_REVISION,)])),
+    conn.execute.side_effect = [None, Mock(fetchall=Mock(return_value=[(SNAPSHOT_REVISION,)])),
                                 Mock(fetchone=Mock(return_value=('SNAPSHOT-ID', CAPTURED, 1, 0, 0, 4, 8, 0)))]
     monkeypatch.setattr(qa, 'admin', admin)
     checked = Mock(side_effect=[ARCHIVE, CATALOG])
     monkeypatch.setattr(qa, 'checked', checked)
 
-    receipt = qa.snapshot('synthetic-only')
+    receipt = qa.snapshot('synthetic-only', SNAPSHOT_REVISION)
 
     statements = [call.args[0] for call in conn.execute.call_args_list]
     assert statements[0] == 'SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY'
@@ -62,15 +63,15 @@ def test_snapshot_writes_a_new_archive_from_a_single_read_only_snapshot(monkeypa
     assert old_archive.read_bytes() == b'earlier synthetic archive'
     assert receipt == {
         'verified_dump': receipt['verified_dump'], 'sha256': hashlib.sha256(ARCHIVE).hexdigest(),
-        'database': qa.DB, 'revision': qa.SNAPSHOT_REVISION, 'port': qa.PORT,
+        'database': qa.DB, 'revision': SNAPSHOT_REVISION, 'port': qa.PORT,
         'snapshot_utc': CAPTURED.isoformat(), 'tables': 4, 'ledger_rows': 8, 'interest_rows': 0,
     }
 
 
 @pytest.mark.parametrize(('revision', 'differences', 'catalog', 'error'), [
     (restore.PRE_UPGRADE, 0, CATALOG, 'Unexpected QA snapshot revision'),
-    (qa.SNAPSHOT_REVISION, 1, CATALOG, 'QA snapshot reconciliation failed'),
-    (qa.SNAPSHOT_REVISION, 0, CATALOG.replace(b'affiliate_interests', b'unsupported'), 'Incomplete QA snapshot'),
+    (SNAPSHOT_REVISION, 1, CATALOG, 'QA snapshot reconciliation failed'),
+    (SNAPSHOT_REVISION, 0, CATALOG.replace(b'affiliate_interests', b'unsupported'), 'Incomplete QA snapshot'),
 ])
 def test_invalid_source_never_creates_a_backup(monkeypatch, private_backups, revision, differences, catalog, error):
     admin = MagicMock()
@@ -82,10 +83,10 @@ def test_invalid_source_never_creates_a_backup(monkeypatch, private_backups, rev
     monkeypatch.setattr(qa, 'checked', checked)
 
     with pytest.raises(RuntimeError, match=error):
-        qa.snapshot('synthetic-only')
+        qa.snapshot('synthetic-only', SNAPSHOT_REVISION)
 
     assert not list(private_backups.iterdir())
-    assert checked.call_count == (2 if revision == qa.SNAPSHOT_REVISION and differences == 0 else 0)
+    assert checked.call_count == (2 if revision == SNAPSHOT_REVISION and differences == 0 else 0)
 
 
 @pytest.mark.parametrize('local_suffix,accepted', [
@@ -115,7 +116,7 @@ def test_redirected_backup_root_is_rejected_before_source_io(monkeypatch, privat
     monkeypatch.setattr(qa_backup_paths, 'backup_directory', Mock(side_effect=ValueError('redirected path')))
 
     with pytest.raises(RuntimeError, match='Unexpected QA backup directory'):
-        qa.snapshot('synthetic-only')
+        qa.snapshot('synthetic-only', SNAPSHOT_REVISION)
 
     admin.assert_not_called()
 

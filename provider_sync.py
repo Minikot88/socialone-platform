@@ -7,6 +7,12 @@ from threading import Lock
 read_lock = Lock()
 
 
+def catalog_sync_available(db, provider):
+    """Acquire the provider's transaction lock where the database supports it."""
+    acquire = getattr(db, 'try_catalog_sync', None)
+    return acquire is None or acquire(provider)
+
+
 def snapshot_completeness(snapshot):
     """Pure preflight for a complete service snapshot and its source identifiers."""
     if not isinstance(snapshot, dict):

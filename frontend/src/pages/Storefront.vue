@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useDuplicateGameNames } from '../services/game-name-index'
-import { ArrowRight, Gamepad2, Gift, ShieldCheck, Sparkles } from 'lucide-vue-next'
+import { ArrowRight, Gamepad2, ShieldCheck, Sparkles } from 'lucide-vue-next'
 import { useI18n } from 'vue-i18n'
 import { usePublicData, type PublicData } from '../public-data'
 import { computed, onMounted, ref, watch } from 'vue'
@@ -18,6 +18,7 @@ import StorefrontSearch from '../components/StorefrontSearch.vue'
 import { websiteSettings } from '../services/website'
 import { marketNavigation, marketSettingByHref, isMarketPathActive } from '../components/market-navigation'
 import HomepageMarketCards from '../components/HomepageMarketCards.vue'
+import { sampleLabel } from '../services/sample-label'
 type Item = PublicData['catalog']['games'][number]
 function normalizeGames(value: unknown): Item[] {
  return Array.isArray(value)
@@ -87,7 +88,10 @@ const results = computed(() => {
  const source = snapshot.value
  if (!search.value || source?.locale !== locale.value) return []
  const index = buildStorefrontSearchResults(normalizeGames(source.catalog?.games), source.catalog?.services || [], source.shop, normalizeArticles(source.articles), t)
- return filterStorefrontSearchResults(index, search.value, locale.value)
+ const sampleProductRoutes = new Set((source.shop?.products ?? []).filter(product => product.is_sample === true)
+  .map(product => publicDetailRoute('shop', product.sku, product.localized_slug).path))
+ return filterStorefrontSearchResults(index, search.value, locale.value).map(item =>
+  sampleProductRoutes.has(item.to.path) ? { ...item, is_sample: true as const } : item)
 })
 async function load() {
  loading.value = true; error.value = ''
@@ -112,7 +116,10 @@ watch(snapshot, data => { if (data) { games.value = normalizeGames(data.catalog?
   <div class="hero-copy">
    <h1 v-if="hero.title || block.title">{{ hero.title || block.title }}</h1><h1 v-else-if="snapshot?.translation?.title">{{ snapshot.translation.title }}</h1><h1 v-else>{{ t('common.headline1') }} <em>{{ t('common.headline2') }}</em></h1>
    <p>{{ hero.subtitle || block.subtitle || snapshot?.translation?.description || t('common.subtitle') }}</p>
-   <div class="hero-actions"><Button v-if="heroTargetEnabled" as-child size="lg"><LocaleLink :to="hero.link">{{ t('common.cta') }} <ArrowRight :size="18" /></LocaleLink></Button><LocaleLink class="hero-secondary" to="/shop">{{ $t('storefront.001') }} <Gift :size="17" /></LocaleLink></div>
+   <div class="hero-actions">
+    <Button v-if="heroTargetEnabled" as-child size="lg"><LocaleLink :to="hero.link">{{ t('common.cta') }} <ArrowRight :size="18" /></LocaleLink></Button>
+    <LocaleLink v-if="websiteSettings.markets.accounts" class="hero-secondary" to="/game-accounts">{{ t('common.marketGameAccounts') }} <Gamepad2 :size="17" aria-hidden="true" /></LocaleLink>
+   </div>
    <span class="hero-trust"><ShieldCheck :size="16" /> {{ $t('storefront.paymentUnavailable') }}</span>
   </div>
  </section>
@@ -156,7 +163,7 @@ watch(snapshot, data => { if (data) { games.value = normalizeGames(data.catalog?
    </div>
   </details>
  </section>
- <section v-if="block.id === 'featured_products' && !error && featuredProducts.length" class="discovery-section product-gallery"><div class="section-heading"><h2>{{ block.title || $t('storefront.010') }}</h2><p v-if="block.subtitle">{{ block.subtitle }}</p><LocaleLink class="section-link" to="/shop">{{ $t('ui.viewAll') }} <ArrowRight :size="17" /></LocaleLink></div><div class="game-card-grid"><LocaleLink v-for="p in featuredProducts" :key="p.id" class="visual-card shop-gallery-card" :to="publicDetailRoute('shop', p.sku, p.localized_slug)"><MediaCover variant="banner" :sizes="catalogCoverSizes" :src="p.image" :alt="p.image_alt" :title="p.name" :credit="p.image_credit" :kind="p.platform" /><div class="visual-card-body"><h3>{{ p.name }}</h3><p>{{ money(p.price) }}</p></div></LocaleLink></div></section>
+ <section v-if="block.id === 'featured_products' && !error && featuredProducts.length" class="discovery-section product-gallery"><div class="section-heading"><h2>{{ block.title || $t('storefront.010') }}</h2><p v-if="block.subtitle">{{ block.subtitle }}</p><LocaleLink class="section-link" to="/shop">{{ $t('ui.viewAll') }} <ArrowRight :size="17" /></LocaleLink></div><div class="game-card-grid"><LocaleLink v-for="p in featuredProducts" :key="p.id" class="visual-card shop-gallery-card" :to="publicDetailRoute('shop', p.sku, p.localized_slug)"><MediaCover variant="banner" :sizes="catalogCoverSizes" :src="p.image" :alt="p.image_alt" :title="p.name" :credit="p.image_credit" :kind="p.platform" /><div class="visual-card-body"><h3>{{ p.name }}</h3><small v-if="p.is_sample" class="product-sample-label">{{ sampleLabel(locale) }}</small><p>{{ money(p.price) }}</p></div></LocaleLink></div></section>
  <section v-if="block.id === 'promotions' && !error" class="discovery-section">
   <div class="section-heading"><div><p class="eyebrow">{{ $t('storefront.heroOffersEyebrow') }}</p><h2>{{ block.title || $t('common.promotions') }}</h2><p v-if="block.subtitle">{{ block.subtitle }}</p></div><LocaleLink class="section-link" to="/promotions">{{ $t('ui.viewAll') }} <ArrowRight :size="17" /></LocaleLink></div>
   <div v-if="promotions.length" class="tile-grid">
@@ -219,7 +226,7 @@ watch(snapshot, data => { if (data) { games.value = normalizeGames(data.catalog?
 .featured-game-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-grid); }
 .featured-game-card { display: flex; flex-direction: column; }
 .featured-game-card :deep(.storefront-game-cover:not(.media-cover--compact) > .media-cover-frame) { aspect-ratio: 3 / 4; }
-.featured-game-card :deep(.storefront-game-cover.media-cover--game > .media-cover-frame) { aspect-ratio: 3 / 4 !important; }
+.featured-game-card :deep(.storefront-game-cover.media-cover--game:not(.media-cover--compact) > .media-cover-frame) { aspect-ratio: 3 / 4 !important; }
 .featured-game-card :deep(.storefront-game-cover .media-cover-frame > .media-cover-image.asset-contain) { object-fit: cover; }
 .featured-game-card .visual-card-body { flex: 1; display: flex; flex-direction: column; gap: .35rem; }
 .featured-game-card h3 { padding-inline: 0; }
@@ -230,8 +237,10 @@ watch(snapshot, data => { if (data) { games.value = normalizeGames(data.catalog?
 .all-games-disclosure[open] > summary { margin-bottom: .75rem; background: var(--soft); }
 .home-editorial-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .electric-hero {
- display: block;
- min-block-size: 0;
+ position: relative;
+ display: grid;
+ grid-template-columns: minmax(0, 1fr);
+ min-block-size: clamp(18rem, 25vw, 23rem);
  padding: 0;
  overflow: hidden;
  border: 1px solid color-mix(in srgb, var(--cyber-cyan) 42%, var(--electric));
@@ -239,23 +248,30 @@ watch(snapshot, data => { if (data) { games.value = normalizeGames(data.catalog?
  background: #142c50;
 }
 .hero-visual {
- position: relative;
+ position: absolute;
+ inset: 0;
  display: block;
- aspect-ratio: 16 / 9;
- max-block-size: 26rem;
+ aspect-ratio: auto;
+ max-block-size: none;
  overflow: hidden;
  border-radius: inherit;
 }
 .hero-artwork { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; object-position: center; display: block; }
 .electric-hero .hero-copy {
+ position: relative;
+ z-index: 1;
+ grid-area: 1 / 1;
  display: grid;
+ align-content: center;
  justify-items: start;
+ inline-size: 100%;
  gap: .5rem;
- padding: clamp(.75rem, 1.6vw, 1.25rem);
- background: #142c50;
+ padding: clamp(1.25rem, 4vw, 3rem);
+ background: linear-gradient(90deg, #142c50 0%, color-mix(in srgb, #142c50 96%, transparent) 34%, color-mix(in srgb, #142c50 72%, transparent) 54%, transparent 82%);
  color: #f3f7ff;
 }
-.electric-hero .hero-copy > h1 { font-size: clamp(1.4rem, 2.4vw, 2rem); line-height: 1.2; margin: 0; overflow-wrap: anywhere; }
+.electric-hero .hero-copy > :is(h1, p, .hero-actions, .hero-trust) { max-inline-size: min(58%, 42rem); }
+.electric-hero .hero-copy > h1 { font-size: clamp(1.7rem, 3vw, 2.8rem); line-height: 1.1; margin: 0; overflow-wrap: anywhere; text-wrap: balance; }
 .electric-hero .hero-copy > p { color: #c5d9f2; margin: 0; line-height: 1.5; }
 .electric-hero .hero-trust { margin: 0; line-height: 1.45; }
 .hero-trust svg { flex: none; }
@@ -263,11 +279,16 @@ watch(snapshot, data => { if (data) { games.value = normalizeGames(data.catalog?
 .hero-actions > a { min-block-size: var(--touch-control); block-size: auto; white-space: normal; text-align: center; justify-content: center; }
 .electric-hero .hero-secondary { background: #22d3ee; color: #102342; border-radius: var(--radius-control); padding: .5rem .85rem; font-weight: 700; }
 .storefront-homepage-markets:deep(.market-nav-card) {
+ min-block-size: clamp(4.75rem, 6.5vw, 5.5rem);
  position: relative;
  overflow: hidden;
- border-color: color-mix(in srgb, var(--electric) 16%, var(--border));
  background: var(--surface-raised);
+ border-color: color-mix(in srgb, var(--electric) 16%, var(--border));
  box-shadow: 0 3px 12px color-mix(in srgb, var(--electric) 8%, transparent);
+}
+.storefront-homepage-markets:deep(.homepage-market-navigation) {
+ grid-template-columns: repeat(5, minmax(0, 1fr));
+ grid-auto-rows: 1fr;
 }
 .storefront-homepage-markets:deep(.market-nav-icon) {
  border-color: color-mix(in srgb, var(--electric) 32%, var(--cyber-cyan));
@@ -281,42 +302,53 @@ watch(snapshot, data => { if (data) { games.value = normalizeGames(data.catalog?
  box-shadow: 0 7px 18px color-mix(in srgb, var(--electric) 15%, transparent);
 }
 [data-hero-layout="responsive"] {
- display: block;
- min-block-size: 0;
+ display: grid;
+ grid-template-columns: minmax(0, 1fr);
+ min-block-size: clamp(18rem, 25vw, 23rem);
 }
 [data-hero-layout="responsive"] > .hero-visual {
- position: relative;
+ position: absolute;
+ inset: 0;
  display: block;
  inline-size: 100%;
- block-size: auto;
- aspect-ratio: 16 / 6;
+ block-size: 100%;
+ aspect-ratio: auto;
 }
 [data-hero-layout="responsive"] > .hero-visual .hero-artwork { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; object-position: center; }
-[data-hero-layout="responsive"] .hero-copy { inline-size: 100%; max-inline-size: none; padding: clamp(1rem, 2.5vw, 1.75rem); background: #142c50; }
+[data-hero-layout="responsive"] .hero-copy { inline-size: 100%; max-inline-size: none; padding: clamp(1.25rem, 4vw, 3rem); }
 [data-hero-layout="responsive"] .hero-copy > h1 { font-size: clamp(1.7rem, 3.1vw, 2.6rem); line-height: 1.1; text-wrap: balance; }
 @media (min-width: 64rem) {
  [data-hero-layout="responsive"] {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-columns: minmax(0, 1fr);
  }
  [data-hero-layout="responsive"] > .hero-visual {
-  align-self: stretch;
+  grid-area: 1 / 1 / 2 / -1;
   aspect-ratio: auto;
-  min-block-size: clamp(13.5rem, 20vw, 16rem);
+  min-block-size: 100%;
   max-block-size: none;
-  border-radius: 0;
+  border-radius: inherit;
  }
- [data-hero-layout="responsive"] .hero-copy { order: -1; padding: 1rem clamp(1.5rem, 3vw, 2.5rem); }
- [data-hero-layout="responsive"] .hero-copy > h1 { font-size: clamp(1.7rem, 3vw, 2.25rem); }
+ [data-hero-layout="responsive"] .hero-copy { grid-area: 1 / 1 / 2 / -1; order: 0; padding: 1.5rem clamp(1.5rem, 4vw, 3.5rem); }
+ [data-hero-layout="responsive"] .hero-copy > h1 { font-size: clamp(1.9rem, 3.5vw, 3.1rem); }
 }
 @media (max-width: 47.99rem) {
- [data-hero-layout="responsive"] > .hero-visual { aspect-ratio: 16 / 9; }
- [data-hero-layout="responsive"] .hero-copy { padding: clamp(1rem, 5vw, 1.5rem); }
+ [data-hero-layout="responsive"] { min-block-size: clamp(17rem, 70vw, 19rem); }
+ [data-hero-layout="responsive"] > .hero-visual { block-size: 100%; aspect-ratio: auto; }
+ [data-hero-layout="responsive"] .hero-copy {
+  align-content: end;
+  padding: clamp(1rem, 5vw, 1.5rem);
+  background: linear-gradient(0deg, #142c50 0%, color-mix(in srgb, #142c50 96%, transparent) 44%, color-mix(in srgb, #142c50 58%, transparent) 72%, transparent 100%);
+ }
+ .electric-hero .hero-copy > :is(h1, p, .hero-actions, .hero-trust) { max-inline-size: 100%; }
  [data-hero-layout="responsive"] .hero-copy > h1 { font-size: clamp(1.5rem, 7vw, 2.2rem); }
  .featured-game-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
  .featured-game-card .visual-card-body { padding: var(--space-grid); }
 }
 @media (max-width: 35.99rem) {
  .home-editorial-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 56.25rem) {
+ .storefront-homepage-markets:deep(.homepage-market-navigation) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 }
 </style>

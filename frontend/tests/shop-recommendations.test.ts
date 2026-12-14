@@ -9,6 +9,7 @@ import { makeI18n } from '../src/i18n'
 import { createPinia } from 'pinia'
 import { PublicKey, type PublicData } from '../src/public-data'
 import { api } from '../src/services/api'
+import { sampleLabel } from '../src/services/sample-label'
 import type { Product } from '../src/services/market'
 
 vi.mock('../src/services/api', () => ({ api: vi.fn(), money: (amount: number) => `฿${amount}` }))
@@ -51,17 +52,20 @@ describe('Shop curated product recommendations', () => {
 
   it('shows localized published-slug and source-qualified SKU links with real product details', async () => {
     const localized = product({ id: 22, sku: 'GER-22', name: 'Localized alias item', localized_slug: 'lokalisierter-artikel' })
-    const raw = product()
+    const raw = product({ is_sample: true })
     const { wrapper } = await mountShop('/de/shop', [localized, raw])
 
     const section = wrapper.get('[data-test="shop-recommendations"]')
     expect(section.attributes('aria-labelledby')).toBe('shop-recommended-heading')
     expect(section.text()).toContain('Localized alias item')
+    expect(section.text()).toContain(sampleLabel('de'))
     expect(section.text()).toContain('฿490')
     expect(section.findAll('.media-cover')).toHaveLength(2)
     expect(section.find('a[href="/de/shop/lokalisierter-artikel"]').text()).toBe('Localized alias item')
     expect(section.find('a[href="/de/shop/SKU_CODE-21?source_ref=1"]').text()).toBe('Recommended item')
     expect(wrapper.get('.shop-product-grid a[href="/de/shop/SKU_CODE-21?source_ref=1"]').text()).toBe('Recommended item')
+    expect(wrapper.findAll('.shop-product-grid .product-sample-label')).toHaveLength(1)
+    expect(wrapper.get('.shop-product-grid .product-sample-label').text()).toBe(sampleLabel('de'))
     wrapper.unmount()
   })
 

@@ -332,6 +332,7 @@ watch(visible, items => {
 }
 .topup-chooser .topup-game-card button[aria-pressed="true"] strong { padding-inline-end: 0; }
 .topup-game-icon { position: relative; min-inline-size: 0; }
+.topup-game-icon:has(.media-cover--compact) { inline-size: 2.75rem; max-inline-size: 100%; margin-inline: auto; }
 .topup-game-icon .topup-game-cover { outline: none; }
 .topup-game-icon .media-cover-credit,
 .topup-flow .topup-summary-cover .media-cover-credit {
@@ -380,7 +381,7 @@ watch(visible, items => {
   inset-block-start: .2rem;
   inset-inline-end: .2rem;
 }
-.topup-chooser .game-options.expanded .topup-game-icon .cover-status {
+.topup-chooser .game-options.expanded .topup-game-icon:not(:has(.media-cover--compact)) .cover-status {
   position: static;
   inline-size: auto;
   block-size: auto;

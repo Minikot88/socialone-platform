@@ -101,7 +101,11 @@ function savePackagePrice() {
     <template v-if="social">
       <h3>24Social · Live Read-Only</h3><p>{{ social.count }} {{ $t('providerCatalog.003') }} · {{ social.categories }} {{ $t('providerCatalog.004') }} {{ social.read_enabled ? $t('providerCatalog.005') : $t('common.close') }}</p>
       <p v-for="balance in social.balance" :key="balance.currency">{{ $t('providerCatalog.006') }} {{ balance.balance }} {{ balance.currency }} · {{ balance.checked }}</p>
-      <button :disabled="busy || !social.read_enabled" @click="send('market/staff/social-provider', {})">Sync 24Social</button><button :disabled="busy" @click="refresh">{{ $t('providerCatalog.007') }}</button>
+      <button :disabled="busy || !social.read_enabled" @click="send('market/staff/social-provider', {})">Sync 24Social</button>
+      <button type="button" :disabled="busy || !social.read_enabled" @click="send('admin/provider', { action: 'balance' })">
+        {{ $t('providerCatalog.007') }} · {{ $t('providerCatalog.006') }}
+      </button>
+      <button :disabled="busy" @click="refresh">{{ $t('providerCatalog.007') }}</button>
       <p v-for="run in social.sync.slice(0, 5)" :key="run.id">{{ run.created }} · {{ run.action }} · {{ run.outcome }}</p>
       <form class="surface space-y-3" @submit.prevent="inspectOrder"><h4>{{ $t('providerCatalog.008') }}</h4><label>24Social Order ID<input v-model="providerOrderId" pattern="[1-9][0-9]{0,19}" maxlength="20" required></label><label class="inline-choice"><input v-model="orderAuthorized" type="checkbox" required>{{ $t('providerCatalog.009') }}</label><p>{{ $t('providerCatalog.010') }}</p><button :disabled="busy || !orderAuthorized">{{ $t('providerCatalog.011') }}</button><p v-if="orderStatus" class="prose-text">{{ orderStatus }}</p></form>
     </template>

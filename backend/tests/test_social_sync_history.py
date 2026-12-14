@@ -3,10 +3,10 @@ import json
 import sqlite3
 from contextlib import closing
 
-import pytest
-
 import provider_payload
 import provider_sync
+import pytest
+
 import server
 from app.providers import social_sync
 
@@ -18,8 +18,11 @@ def test_sync_receipts_record_rate_deltas_without_guessing_or_leaking(monkeypatc
 
     def sync(db, item):
         snapshot = provider_payload.validate('services', [item], 'fixture-key')
-        monkeypatch.setattr(social_sync.server, 'provider_read',
-                            lambda action: snapshot if action == 'services' else {'currency': 'THB', 'balance': '0'})
+        def provider_read(action):
+            assert action == 'services'
+            return snapshot
+
+        monkeypatch.setattr(social_sync.server, 'provider_read', provider_read)
         return social_sync.sync_social(db, origin='contract_fixture')
 
     with closing(sqlite3.connect(':memory:')) as db:
@@ -30,12 +33,16 @@ def test_sync_receipts_record_rate_deltas_without_guessing_or_leaking(monkeypatc
                 imported TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
             CREATE TABLE provider_sync_log(id INTEGER PRIMARY KEY, action TEXT, outcome TEXT);''')
         provider_sync.migrate(db)
+        provider_sync.store_balance(db, {'currency': 'THB', 'balance': '17.25'})
+        db.commit()
+        balance = tuple(db.execute('SELECT * FROM provider_balance_snapshots').fetchone())
         first = sync(db, service)
         second = sync(db, confirmed)
         repeat = sync(db, confirmed)
         descriptive_edit = sync(db, {**confirmed, 'description': 'Editing source files'})
         receipts = [json.loads(row['summary']) for row in db.execute(
             "SELECT summary FROM provider_sync_log WHERE action='services' AND outcome='ok' ORDER BY id")]
+        assert tuple(db.execute('SELECT * FROM provider_balance_snapshots').fetchone()) == balance
 
     assert all('rate_changes' not in response for response in (first, second, repeat, descriptive_edit))
     assert all(receipt['origin'] == 'contract_fixture' for receipt in receipts)

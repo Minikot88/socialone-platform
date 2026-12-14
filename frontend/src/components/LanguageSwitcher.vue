@@ -89,6 +89,8 @@ async function select(code: string) {
   }
   rememberLocale(code)
   expanded.value = false
+  // Let the page's route focus and the locale render finish before restoring the opener.
+  await nextTick()
   trigger.value?.focus()
   if (session.account) {
    await api('market/account/locale', { body: { locale: code }, csrf: session.account.csrf })

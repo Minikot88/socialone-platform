@@ -49,5 +49,19 @@
   "048": "Page",
   "049": "Next",
   "050": "Save reason for restriction",
-  "sourcePriceHistory": "Provider price history"
+  "sourcePriceHistory": "Provider price history",
+  "pending": "Pending review",
+  "approved": "Approved",
+  "published": "Published",
+  "rejected": "Rejected",
+  "reviewed": "Reviewed",
+  "rejectAction": "Reject service",
+  "state": {
+    "draft": "Draft",
+    "approved": "Approved",
+    "published": "Published",
+    "disabled": "Disabled",
+    "restricted": "Restricted",
+    "rejected": "Rejected"
+  }
 }

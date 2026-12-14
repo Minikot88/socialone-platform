@@ -15,12 +15,12 @@ import psycopg
 ROOT = Path(__file__).resolve().parents[1]
 BIN = ROOT / '.local-tools/v4-postgres/pgsql/bin'
 DATA = ROOT / '.local-tools/v4-postgres/qa-resume-18015'
+STARTUP_LOG = DATA.with_suffix('.log')
 BASELINE = ROOT / 'data/socialone-qa-18015-initialized.sqlite3'
 DIGEST = 'dd4e27af0e8e4183a63eddc67d20fff751197fd444c84370302acb901e09700b'
 DB = 'socialone_r2_rehearsal'
 HOST = '127.0.0.1'
 PORT = 55433
-SNAPSHOT_REVISION = '0030_notif_support_pref'
 
 
 def preflight(folder, snapshot):
@@ -85,7 +85,7 @@ def runtime_environment():
     return {name: os.environ[name] for name in names if name in os.environ}
 
 
-def snapshot(password):
+def snapshot(password, revision):
     if __package__:
         from .qa_backup_paths import backup_directory
     else:
@@ -97,7 +97,7 @@ def snapshot(password):
     clean = runtime_environment()
     with admin(DB, password) as conn, conn.transaction():
         conn.execute('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY')
-        if conn.execute('SELECT version_num FROM alembic_version').fetchall() != [(SNAPSHOT_REVISION,)]:
+        if conn.execute('SELECT version_num FROM alembic_version').fetchall() != [(revision,)]:
             raise RuntimeError('Unexpected QA snapshot revision')
         snapshot_id, captured_at, imports, differences, mismatches, tables, ledger_rows, interest_rows = conn.execute(
             """SELECT pg_export_snapshot(), transaction_timestamp(),
@@ -132,7 +132,7 @@ def snapshot(password):
         stream.flush()
         os.fsync(stream.fileno())
     return {'verified_dump': folder.name, 'sha256': hashlib.sha256(dump).hexdigest(), 'database': DB,
-            'revision': SNAPSHOT_REVISION, 'port': PORT, 'snapshot_utc': captured_at.astimezone(UTC).isoformat(),
+            'revision': revision, 'port': PORT, 'snapshot_utc': captured_at.astimezone(UTC).isoformat(),
             'tables': tables, 'ledger_rows': ledger_rows, 'interest_rows': interest_rows}
 
 
@@ -144,9 +144,9 @@ def run(action):
     if action == 'snapshot':
         url = database_url('SOCIALONE_MIGRATION_DATABASE_URL')
         if ((url.host, url.port, url.database, url.username) != (HOST, PORT, DB, 'socialone_migrator')
-                or os.getenv('SOCIALONE_FIXTURES') != '1' or REVISION != SNAPSHOT_REVISION):
+                or os.getenv('SOCIALONE_FIXTURES') != '1'):
             raise RuntimeError('Refusing non-rehearsal snapshot target')
-        print(json.dumps(snapshot(url.password)), flush=True)
+        print(json.dumps(snapshot(url.password, REVISION)), flush=True)
         return
     urls = [database_url(key) for key in ['SOCIALONE_DATABASE_URL', 'SOCIALONE_MIGRATION_DATABASE_URL']]
     for url, role in zip(urls, ['socialone_app', 'socialone_migrator'], strict=True):
@@ -175,7 +175,8 @@ def run(action):
         if DATA.resolve() != DATA or not (DATA / 'PG_VERSION').is_file():
             raise RuntimeError('Missing native QA cluster')
         print('Starting native QA PostgreSQL', flush=True)
-        checked([BIN / 'pg_ctl.exe', '-D', DATA, '-l', DATA / 'qa.log', '-w', '-t', '20',
+        # Crash recovery must be able to sync every file inside PGDATA on Windows.
+        checked([BIN / 'pg_ctl.exe', '-D', DATA, '-l', STARTUP_LOG, '-w', '-t', '20',
                  '-o', '-h 127.0.0.1 -p 55433 -c log_statement=none -c log_min_error_statement=panic',
                  'start'], env=clean, stdin=subprocess.DEVNULL)
     if action == 'start':
@@ -198,12 +199,12 @@ def run(action):
             if len(revision_rows) != 1:
                 raise RuntimeError('Expected exactly one verified previous QA revision')
             current = revision_rows[0][0]
-            if REVISION != '0030_notif_support_pref':
+            if REVISION != '0031_social_catalog_metadata':
                 raise RuntimeError('Unexpected QA migration target')
             expected_revisions = {
                 '0021_game_account_listings', '0023_affiliate_sources', '0024_order_coupon_receipts',
                 '0025_affiliate_interests', '0026_control_center', '0027_studio_locales', '0028_source_registry',
-                '0029_security_audit',
+                '0029_security_audit', '0030_notif_support_pref',
             }
             if current not in expected_revisions:
                 print(json.dumps({'current_qa_revision': current}), flush=True)

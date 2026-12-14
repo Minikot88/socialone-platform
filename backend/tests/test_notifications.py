@@ -1,6 +1,7 @@
 """Exercise the notification contract against the isolated V4 database."""
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
 from datetime import UTC, datetime, timedelta
 from uuid import uuid4
 
@@ -12,12 +13,34 @@ from test_postgres_runtime import create_customer
 
 from app.main import app
 from app.workers.celery_app import market_notifications
+from app.workers.marketplace import deliver_notifications
 
 
 def inbox(client):
     response = client.get('/api/v1/market/notifications')
     assert response.status_code == 200
     return response.json()
+
+
+def deliver_notifications_in_test_transaction():
+    """Run delivery against the isolated_catalog_client savepoint, not a second engine."""
+    with app.state.engine.begin() as db:
+        deliver_notifications(db)
+
+
+def test_isolated_notification_delivery_uses_the_test_engine(monkeypatch):
+    marker = object()
+    received = []
+
+    class Engine:
+        @contextmanager
+        def begin(self):
+            yield marker
+
+    monkeypatch.setattr(app.state, 'engine', Engine(), raising=False)
+    monkeypatch.setattr(__import__(__name__), 'deliver_notifications', received.append)
+    deliver_notifications_in_test_transaction()
+    assert received == [marker]
 
 
 def test_transactional_events_and_customer_isolation(client):
@@ -49,25 +72,26 @@ def test_transactional_events_and_customer_isolation(client):
     assert inbox(client)['items'] == []
 
 
-def test_catalog_audience_and_preferences(client):
+def test_catalog_audience_and_preferences(isolated_catalog_client):
+    client = isolated_catalog_client
     customer = create_customer(client)
     game = 'Local-' + uuid4().hex[:12]
     post(client, 'market/follows', {'game': game, 'enabled': True}, customer['csrf'])
     owner = admin_login(client)
-    product_id, product = product_fixture(client, owner, game=game)
+    product_id, product = product_fixture(client, owner, game=game, reviewed=True)
     customer = login_customer(client, customer)
     post(client, f'shop/products/{product_id}/wishlist', {'enabled': True}, customer['csrf'])
     owner = admin_login(client)
     changed = {**product, 'price': product['price'] + 100}
     post(client, 'shop/staff/products', changed, owner['csrf'])
     post(client, 'shop/staff/products', changed, owner['csrf'])
-    market_notifications()
+    deliver_notifications_in_test_transaction()
     customer = login_customer(client, customer)
     assert sorted(item['kind'] for item in inbox(client)['items']) == ['NEW_PRODUCT', 'PRICE_CHANGE']
     post(client, 'market/preferences', {'price_changes': False}, customer['csrf'])
     owner = admin_login(client)
     post(client, 'shop/staff/products', {**changed, 'price': 1800}, owner['csrf'])
-    market_notifications()
+    deliver_notifications_in_test_transaction()
     login_customer(client, customer)
     assert len(inbox(client)['items']) == 2
 
@@ -113,7 +137,8 @@ def test_celery_worker_restart_processes_events_created_while_offline(client):
     assert inbox(client)['unread'] == 2
 
 
-def test_checkout_restock_orders_support_and_security_events(client, monkeypatch):
+def test_checkout_restock_orders_support_and_security_events(isolated_catalog_client, monkeypatch):
+    client = isolated_catalog_client
     monkeypatch.setenv('SOCIALONE_SHOP_KEY', 'local-fixture-shop-key-unused-outside-test')
     customer = create_customer(client)
     post(client, 'payment', {'amount': 50000, 'channel': 'demo-wallet', 'request_id': str(uuid4())}, customer['csrf'])
@@ -121,7 +146,7 @@ def test_checkout_restock_orders_support_and_security_events(client, monkeypatch
     social_order = post(client, 'order', {'service_id': 101, 'target': 'https://example.invalid/local',
                                         'quantity': 1, 'request_id': uuid4().hex}, customer['csrf'])['order']
     owner = admin_login(client)
-    product_id, product = product_fixture(client, owner)
+    product_id, product = product_fixture(client, owner, reviewed=True)
     stock = f'shop/staff/products/{product_id}/stock'
     code = 'LOCAL-FIXTURE-' + uuid4().hex
     post(client, stock, {'codes': [code]}, owner['csrf'])
@@ -148,8 +173,8 @@ def test_checkout_restock_orders_support_and_security_events(client, monkeypatch
     new_password = 'RotatedLocalTest123!'
     post(client, 'password', {'current': 'OnlyForLocalTest123!', 'password': new_password}, customer['csrf'])
     post(client, 'login', {'email': customer['email'], 'password': new_password}, '')
-    market_notifications()
-    market_notifications()
+    deliver_notifications_in_test_transaction()
+    deliver_notifications_in_test_transaction()
     notices = inbox(client)['items']
     kinds = Counter(notice['kind'] for notice in notices)
     assert kinds['ORDER_STATUS'] == 4 and kinds['GAME_TOPUP'] == 2

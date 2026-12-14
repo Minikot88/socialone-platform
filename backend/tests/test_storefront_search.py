@@ -93,6 +93,7 @@ def test_search_product_query_requires_customer_publication_even_in_fixture_mode
     assert "shop_products.content_origin = 'admin'" in sql
     assert "shop_products.publication_verified IS true" in sql
     assert "^QA-" in sql
+    assert "shop_products.resale_record IN ('SYNTHETIC', 'QA_SAMPLE_FIXTURE_V1')" in sql
     assert product_query.get_execution_options()["yield_per"] == search_module.ROW_BATCH_SIZE
 
 
@@ -109,6 +110,43 @@ def test_public_product_search_uses_category_description_and_region_only():
     assert rank_public_candidates([candidate], "JP")[0]["ref"] == "MEMBER-ANNUAL"
     assert "PRIVATE-COST-MUST-NOT-BE-SEARCHED" not in candidate["search"]
     assert set(candidate) == {"kind", "name", "route", "ref", "search", "exact"}
+
+    sample = _product_candidate({**row, "is_sample": True}, {}, {})
+    assert sample["is_sample"] is True
+
+
+def test_non_affiliate_search_matches_whitespace_terms_in_any_order():
+    row = {
+        "id": 81, "sku": "MEMBER-ANNUAL", "name": "Digital membership", "game": "Game One",
+        "platform": "PC", "category": "license", "description": "Annual access for Japan region",
+        "region": "JP", "cost": "PRIVATE-COST-MUST-NOT-BE-SEARCHED",
+    }
+    candidate = _product_candidate(row, {}, {})
+
+    assert rank_public_candidates([candidate], "Japan Annual")[0]["ref"] == "MEMBER-ANNUAL"
+    assert rank_public_candidates([candidate], "JP license")[0]["ref"] == "MEMBER-ANNUAL"
+
+
+@pytest.mark.parametrize("kind", [
+    "game", "package", "social", "product", "news", "skin", "event", "promotion", "help", "faq",
+    "affiliate_gear", "affiliate_membership",
+])
+def test_shared_search_matcher_accepts_reversed_terms_for_every_kind(kind):
+    candidate = {
+        "kind": kind, "name": "Wired monitor", "search": "wired monitor 240", "exact": [], "ref": kind,
+    }
+
+    assert [item["ref"] for item in rank_public_candidates([candidate], "240 wired")] == [kind]
+
+
+def test_single_token_thai_and_cjk_search_remains_substring_based():
+    candidates = [
+        {"kind": "game", "name": "เติมเกมฟรี", "search": "เติมเกมฟรี", "exact": [], "ref": "thai"},
+        {"kind": "news", "name": "夏祭り", "search": "夏祭りイベント", "exact": [], "ref": "cjk"},
+    ]
+
+    assert rank_public_candidates(candidates, "เติมเกม")[0]["ref"] == "thai"
+    assert rank_public_candidates(candidates, "夏祭り")[0]["ref"] == "cjk"
 
 
 def test_public_social_search_includes_only_public_description_and_category():
@@ -680,7 +718,8 @@ def test_search_includes_public_guides_and_only_published_locale_aliases(client)
                 assert (dict(restored) if restored else None) == previous[reference]
 
 
-def test_source_ref_bypasses_competing_product_alias_and_seo_redirect(client):
+def test_source_ref_bypasses_competing_product_alias_and_seo_redirect(isolated_catalog_client):
+    client = isolated_catalog_client
     token = uuid4().hex[:10].upper()
     source_sku = f"SRC-{token}"
     competitor_sku = f"ALIAS-{token}"
@@ -690,8 +729,8 @@ def test_source_ref_bypasses_competing_product_alias_and_seo_redirect(client):
     source_id = competitor_id = None
     redirect_path = f"/v4/en/shop/{source_sku}"
     try:
-        source_id, _ = product_fixture(client, admin, sku=source_sku, name=f"Source product {token}")
-        competitor_id, _ = product_fixture(client, admin, sku=competitor_sku, name=competitor_name)
+        source_id, _ = product_fixture(client, admin, sku=source_sku, name=f"Source product {token}", reviewed=True)
+        competitor_id, _ = product_fixture(client, admin, sku=competitor_sku, name=competitor_name, reviewed=True)
         with app.state.engine.begin() as db:
             # This test exercises customer-facing search and canonical routes,
             # so use transient reviewed products rather than hidden test-origin

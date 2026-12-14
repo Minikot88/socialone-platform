@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { pendingLabel, sampleLabel, syncLabel, syncedPackagesLabel, unavailableLabel } from '../src/services/sample-label'
+import { pendingLabel, priceReviewLabel, sampleLabel, syncLabel, syncedPackagesLabel, unavailableLabel } from '../src/services/sample-label'
 
 const locales = ['th', 'en', 'zh-Hans', 'zh-Hant', 'ja', 'ko', 'id', 'ms', 'vi', 'es', 'pt', 'fr', 'de', 'ar']
-const labels = [sampleLabel, syncLabel, unavailableLabel, pendingLabel]
+const labels = [sampleLabel, syncLabel, unavailableLabel, pendingLabel, priceReviewLabel]
 
 describe('localized status labels', () => {
   it('returns concise non-empty strings for all 14 locales', () => {
@@ -19,6 +19,7 @@ describe('localized status labels', () => {
     expect(syncLabel('th')).toBe('ซิงก์ล่าสุด')
     expect(unavailableLabel('th')).toBe('ยังไม่พร้อมให้บริการ')
     expect(pendingLabel('th')).toBe('รอตรวจสอบก่อนเผยแพร่')
+    expect(priceReviewLabel('th')).toBe('กำลังตรวจสอบราคา')
     expect(syncedPackagesLabel('th', 12)).toBe('12 แพ็กเกจ · รออนุมัติราคา')
   })
 

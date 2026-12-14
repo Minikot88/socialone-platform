@@ -13,10 +13,11 @@ vi.mock('../src/services/api', async (importOriginal) => ({
   api: vi.fn(),
 }))
 
-const socialSync = { at: '2026-12-12T06:01:21Z', services: 340, categories: 75 }
-const published: SocialOffer = {
+const importOnlyMetadata = { at: '2026-12-12T06:01:21Z', services: 340, categories: 75 }
+const catalogOnlyOffer: SocialOffer = {
   id: '1', service_id: '1', name: 'Policy consultation', platform: 'Web', category: 'Consulting',
-  price: 5000, rate_unit: 1, minimum: 1, maximum: 1, description: 'QA fixture', available: true, source: '24social',
+  price: 5000, rate_unit: 1, minimum: 1, maximum: 1, description: 'Public catalog entry', available: true,
+  source: '24social', catalog_visible: true, pricing_verified: false, purchasable: false,
 }
 
 async function renderCatalog(locale: string, catalog?: PublicData['catalog']) {
@@ -31,59 +32,63 @@ async function renderCatalog(locale: string, catalog?: PublicData['catalog']) {
   return wrapper
 }
 
-describe('Public social sync summary', () => {
+describe('Public social catalog', () => {
   beforeEach(() => { vi.mocked(api).mockReset() })
 
-  it('shows the synced totals and zero published services from the Thai snapshot', async () => {
-    const wrapper = await renderCatalog('th', { games: [], services: [], social_sync: socialSync })
-    const summary = wrapper.get('.social-sync-summary')
-    expect(summary.get('h2').text()).toBe('ยังไม่พร้อมให้บริการ')
-    expect(summary.text()).toContain('รอตรวจสอบก่อนเผยแพร่')
-    expect(summary.text()).toContain('ซิงก์ล่าสุด')
-    expect(summary.get('time').attributes('datetime')).toBe(socialSync.at)
-    expect(summary.get('time').text()).toContain('13:01')
-    expect(summary.findAll('dd').map((item) => item.text())).toEqual(['340', '75', '0'])
-    expect(wrapper.find('input[type="search"]').exists()).toBe(false)
+  it('keeps search and a safe empty state when there are no published services', async () => {
+    const wrapper = await renderCatalog('th', { games: [], services: [], social_sync: importOnlyMetadata })
+    expect(wrapper.get('input[type="search"]').exists()).toBe(true)
+    expect(wrapper.get('.social-search').text()).toContain('ค้นหาบริการ')
+    expect(wrapper.get('.empty-panel h3').text()).toBe('ยังไม่มีบริการที่เผยแพร่')
+    expect(wrapper.get('.empty-panel').text()).toContain('ผ่านการตรวจข้อกำหนด')
     expect(wrapper.find('.social-offer').exists()).toBe(false)
+    expect(wrapper.text()).not.toContain('340')
+    expect(wrapper.text()).not.toContain('75')
+    expect(wrapper.text()).not.toContain('ซิงก์ล่าสุด')
+    expect(wrapper.find('.social-sync-summary').exists()).toBe(false)
     expect(api).not.toHaveBeenCalled()
     wrapper.unmount()
   })
 
-  it('uses aggregate metadata from the client API and omits an absent timestamp', async () => {
+  it('does not expose import totals or timestamps from the public catalog API', async () => {
     vi.mocked(api).mockResolvedValue({
       services: [],
-      social_sync: { ...socialSync, at: null, provider_cost: 'PRIVATE_AMOUNT' },
+      social_sync: { ...importOnlyMetadata, provider_cost: 'PRIVATE_AMOUNT' },
     })
     const wrapper = await renderCatalog('en')
-    const summary = wrapper.get('.social-sync-summary')
     expect(api).toHaveBeenCalledWith('market/catalog')
-    expect(summary.get('h2').text()).toBe('Not yet available')
-    expect(summary.findAll('dt').map((item) => item.text())).toEqual(['Services', 'All categories', 'Published'])
-    expect(summary.findAll('dd').map((item) => item.text())).toEqual(['340', '75', '0'])
-    expect(summary.find('time').exists()).toBe(false)
+    expect(wrapper.get('input[type="search"]').exists()).toBe(true)
+    expect(wrapper.get('.empty-panel h3').text()).toBe('No services have been published')
+    expect(wrapper.text()).not.toContain('340')
+    expect(wrapper.text()).not.toContain('75')
+    expect(wrapper.text()).not.toContain('PRIVATE_AMOUNT')
+    expect(wrapper.find('time').exists()).toBe(false)
     expect(wrapper.text()).not.toContain('PRIVATE_AMOUNT')
     wrapper.unmount()
   })
 
-  it('keeps published rows and search-empty results separate from the sync summary', async () => {
-    const wrapper = await renderCatalog('en', { games: [], services: [published], social_sync: socialSync })
-    expect(wrapper.get('.social-offer h3').text()).toBe(published.name)
+  it('separates catalog visibility, price review and disabled transactions', async () => {
+    const wrapper = await renderCatalog('en', { games: [], services: [catalogOnlyOffer], social_sync: importOnlyMetadata })
+    expect(wrapper.get('.social-offer h3').text()).toBe(catalogOnlyOffer.name)
+    expect(wrapper.get('.social-offer-price').text()).toContain('Price under review')
+    expect(wrapper.get('.social-offer-price').text()).not.toContain('50.00')
+    expect(wrapper.get('.social-offer').text()).toContain('In catalog')
+    expect(wrapper.get('.social-offer').text()).toContain('Catalog information only. Orders are not available.')
+    expect(wrapper.get('.social-offer .social-transaction-state.is-available').exists()).toBe(true)
+    expect(wrapper.get('.social-offer .social-transaction-state.is-disabled').exists()).toBe(true)
+    expect(wrapper.text()).not.toContain('340')
+    expect(wrapper.find('.social-sync-summary').exists()).toBe(false)
     await wrapper.get('input[type="search"]').setValue('Unmatched search')
     expect(wrapper.get('.empty-panel h3').text()).toBe('No services match your search')
-    expect(wrapper.find('.social-sync-summary').exists()).toBe(false)
     wrapper.unmount()
   })
 
-  it('keeps missing metadata and load errors distinct from a successful sync', async () => {
-    const legacy = await renderCatalog('en', { games: [], services: [] })
-    expect(legacy.get('.empty-panel h3').text()).toBe('No services have been published')
-    expect(legacy.find('.social-sync-summary').exists()).toBe(false)
-    legacy.unmount()
-
+  it('keeps load errors distinct from an empty public catalog', async () => {
     vi.mocked(api).mockRejectedValue(new Error('offline'))
     const failure = await renderCatalog('en')
     expect(failure.get('[role="alert"]').text()).toContain('unavailable right now')
     expect(failure.find('.social-sync-summary').exists()).toBe(false)
+    expect(failure.find('.empty-panel').exists()).toBe(false)
     failure.unmount()
   })
 })

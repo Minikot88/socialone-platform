@@ -8,7 +8,7 @@ vi.mock('../src/services/api', async importOriginal => ({
   ...await importOriginal<typeof import('../src/services/api')>(),
   api: vi.fn(),
 }))
-vi.mock('../src/stores/session', () => ({ useSession: () => ({ account: { permissions: ['publish'] } }) }))
+vi.mock('../src/stores/session', () => ({ useSession: () => ({ account: { permissions: ['publish', 'catalog'] } }) }))
 
 const catalogPath = 'market/staff/social-catalog'
 const service = {
@@ -64,6 +64,38 @@ describe('24Social provider price history in the staff reviewer', () => {
       expect(wrapper.text()).toContain('Provider price history')
       expect(wrapper.text().match(/No price history yet/g)).toHaveLength(2)
       expect(wrapper.find('.social-source-price-history').exists()).toBe(false)
+    } finally { wrapper.unmount() }
+  })
+
+  it('records a reasoned rejection as its own review decision', async () => {
+    const detail = { ...service, version: 'a'.repeat(64), history: [], is_fixture: false }
+    apiMock.mockImplementation(async (path, options) => {
+      if (path === catalogPath) return { services: [service], summary: {
+        imported: 1, available: 1, screened: 0, reviewed: 0, eligible: 0, restricted: 0, held: 1,
+        pending: 1, approved: 0, published: 0, rejected: 0, rejection_enabled: true, states: { Draft: 1 },
+      } }
+      if (path === `${catalogPath}/123`) return detail
+      if (path === `${catalogPath}/123/status`) {
+        expect(options?.body).toMatchObject({ action: 'reject', note: 'Terms and pricing could not be verified.' })
+        return { ...detail, state: 'Rejected', review_note: 'Terms and pricing could not be verified.' }
+      }
+      throw new Error(`Unexpected API call: ${path}`)
+    })
+    const wrapper = mount(SocialCatalogAdmin, {
+      props: { providerAccess: false, readEnabled: false, serviceId: '123' },
+      global: { plugins: [await makeI18n('en')] },
+    })
+    await flushPromises()
+    try {
+      expect(wrapper.text()).toContain('Pending review')
+      expect(wrapper.text()).toContain('Rejected')
+      const notes = wrapper.findAll('textarea')
+      await notes.at(1)?.setValue('Terms and pricing could not be verified.')
+      const reject = wrapper.findAll('button').find(button => button.text().includes('Reject service'))
+      expect(reject).toBeDefined()
+      await reject?.trigger('click')
+      await flushPromises()
+      expect(apiMock.mock.calls.some(([path]) => path === `${catalogPath}/123/status`)).toBe(true)
     } finally { wrapper.unmount() }
   })
 })

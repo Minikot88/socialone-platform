@@ -91,9 +91,10 @@ def test_anonymous_render_snapshot_has_no_private_or_test_data(client, monkeypat
     assert client.get('/api/v1/market/render-snapshot?path=games/not-found').status_code == 404
 
 
-def test_reviewed_product_alias_preserves_source_sku_price_and_private_boundary(client):
+def test_reviewed_product_alias_preserves_source_sku_price_and_private_boundary(isolated_catalog_client):
+    client = isolated_catalog_client
     admin = admin_login(client)
-    pid, product = product_fixture(client, admin, sku='LICENSE-' + uuid4().hex[:10].upper())
+    pid, product = product_fixture(client, admin, sku='LICENSE-' + uuid4().hex[:10].upper(), reviewed=True)
     # Publication is simulated only in the physically isolated fixture database.
     with app.state.engine.begin() as db:
         db.execute(text("UPDATE shop_products SET content_origin='admin',publication_verified=true WHERE id=:id"), {'id': pid})

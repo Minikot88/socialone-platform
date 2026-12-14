@@ -49,5 +49,19 @@
   "048": "Página",
   "049": "Siguiente",
   "050": "Guardar motivo de la restricción",
-  "sourcePriceHistory": "Historial de precios del proveedor"
+  "sourcePriceHistory": "Historial de precios del proveedor",
+  "pending": "Pendiente",
+  "approved": "Aprobado",
+  "published": "Publicado",
+  "rejected": "Rechazado",
+  "reviewed": "Revisado",
+  "rejectAction": "Rechazar servicio",
+  "state": {
+    "draft": "Borrador",
+    "approved": "Aprobado",
+    "published": "Publicado",
+    "disabled": "Desactivado",
+    "restricted": "Restringido",
+    "rejected": "Rechazado"
+  }
 }

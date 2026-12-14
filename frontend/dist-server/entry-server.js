@@ -1,9 +1,9 @@
 import { renderToString } from "@vue/server-renderer";
 import { Comment, Fragment, Text, cloneVNode, computed, createApp, createBlock, createCommentVNode, createElementBlock, createElementVNode, createSSRApp, createTextVNode, createVNode, defineAsyncComponent, defineComponent, effectScope, getCurrentInstance as getCurrentInstance$1, getCurrentScope, h, inject, isRef, isVNode as isVNode$1, mergeProps, nextTick, normalizeClass, normalizeProps, normalizeStyle, onBeforeUnmount, onMounted, onScopeDispose, onUnmounted, openBlock, ref, renderList, renderSlot, resolveComponent, resolveDynamicComponent, shallowRef, toDisplayString as toDisplayString$1, toRaw, unref, useAttrs, useId, useSSRContext, watch, watchEffect, withCtx } from "vue";
-import { ssrIncludeBooleanAttr, ssrInterpolate, ssrRenderAttr, ssrRenderAttrs, ssrRenderClass, ssrRenderComponent, ssrRenderList, ssrRenderSlot, ssrRenderStyle, ssrRenderVNode } from "vue/server-renderer";
+import { ssrIncludeBooleanAttr, ssrInterpolate, ssrRenderAttr, ssrRenderAttrs, ssrRenderClass, ssrRenderComponent, ssrRenderDynamicAttr, ssrRenderList, ssrRenderSlot, ssrRenderStyle, ssrRenderVNode } from "vue/server-renderer";
 import { RouterLink, RouterView, createMemoryHistory, createRouter, createWebHistory, useRoute, useRouter } from "vue-router";
 import { createPinia, defineStore } from "pinia";
-import { ArrowRight, Bell, ChevronDown, CircleHelp, Gamepad2, Gift, Globe, Headset, House, LayoutDashboard, LogIn, Moon, PackageOpen, Radio, Search, ShieldCheck, ShoppingBag, ShoppingCart, Sparkles, Sun, Tag, UserRound, UsersRound, Wallet, Wifi, WifiOff, X } from "lucide-vue-next";
+import { ArrowRight, Bell, ChevronDown, CircleHelp, Gamepad2, Globe, Headset, House, LayoutDashboard, LogIn, Moon, PackageOpen, Radio, Search, ShieldCheck, ShoppingBag, ShoppingCart, Sparkles, Sun, Tag, UserRound, UsersRound, Wallet, Wifi, WifiOff, X } from "lucide-vue-next";
 import { clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { cva } from "class-variance-authority";
@@ -7232,6 +7232,153 @@ PublishedPages_vue_vue_type_script_setup_true_lang_default.setup = (props, ctx) 
 	return _sfc_setup$18 ? _sfc_setup$18(props, ctx) : void 0;
 };
 var PublishedPages_default = /*#__PURE__*/ _plugin_vue_export_helper_default(PublishedPages_vue_vue_type_script_setup_true_lang_default, [["__scopeId", "data-v-1d668f2d"]]);
+// src/services/sample-label.ts
+var labels = {
+	th: {
+		sample: "ข้อมูลตัวอย่าง · ภาพประกอบ",
+		sync: "ซิงก์ล่าสุด",
+		unavailable: "ยังไม่พร้อมให้บริการ",
+		pending: "รอตรวจสอบก่อนเผยแพร่",
+		priceReview: "กำลังตรวจสอบราคา",
+		syncedPackages: "{count} แพ็กเกจ · รออนุมัติราคา"
+	},
+	en: {
+		sample: "Sample data · Illustrative image",
+		sync: "Last synced",
+		unavailable: "Not yet available",
+		pending: "Pending review before publishing",
+		priceReview: "Price under review",
+		syncedPackages: "{count} packages · retail approval pending"
+	},
+	"zh-hans": {
+		sample: "示例数据 · 示意图片",
+		sync: "最近同步",
+		unavailable: "暂未提供",
+		pending: "发布前待审核",
+		priceReview: "价格审核中",
+		syncedPackages: "{count} 个套餐 · 等待零售价审批"
+	},
+	"zh-hant": {
+		sample: "範例資料 · 示意圖片",
+		sync: "最近同步",
+		unavailable: "尚未提供",
+		pending: "發布前待審核",
+		priceReview: "價格審核中",
+		syncedPackages: "{count} 個方案 · 等待零售價審核"
+	},
+	ja: {
+		sample: "サンプルデータ · イメージ画像",
+		sync: "最終同期",
+		unavailable: "現在ご利用いただけません",
+		pending: "公開前の確認待ち",
+		priceReview: "価格を確認中",
+		syncedPackages: "{count} パッケージ · 販売価格の承認待ち"
+	},
+	ko: {
+		sample: "샘플 데이터 · 참고 이미지",
+		sync: "마지막 동기화",
+		unavailable: "아직 이용할 수 없습니다",
+		pending: "게시 전 검토 대기 중",
+		priceReview: "가격 검토 중",
+		syncedPackages: "{count}개 패키지 · 판매가 승인 대기 중"
+	},
+	id: {
+		sample: "Data contoh · Gambar ilustrasi",
+		sync: "Terakhir disinkronkan",
+		unavailable: "Belum tersedia",
+		pending: "Menunggu tinjauan sebelum diterbitkan",
+		priceReview: "Harga sedang ditinjau",
+		syncedPackages: "{count} paket · menunggu persetujuan harga jual"
+	},
+	ms: {
+		sample: "Data contoh · Gambar ilustrasi",
+		sync: "Kali terakhir disegerakkan",
+		unavailable: "Belum tersedia",
+		pending: "Menunggu semakan sebelum diterbitkan",
+		priceReview: "Harga sedang disemak",
+		syncedPackages: "{count} pakej · menunggu kelulusan harga runcit"
+	},
+	vi: {
+		sample: "Dữ liệu mẫu · Hình ảnh minh họa",
+		sync: "Đồng bộ lần cuối",
+		unavailable: "Chưa khả dụng",
+		pending: "Chờ duyệt trước khi xuất bản",
+		priceReview: "Đang xác minh giá",
+		syncedPackages: "{count} gói · chờ duyệt giá bán lẻ"
+	},
+	es: {
+		sample: "Datos de ejemplo · Imagen ilustrativa",
+		sync: "Última sincronización",
+		unavailable: "Aún no disponible",
+		pending: "Pendiente de revisión antes de publicar",
+		priceReview: "Precio en revisión",
+		syncedPackages: "{count} paquetes · pendiente de aprobación del precio"
+	},
+	pt: {
+		sample: "Dados de exemplo · Imagem ilustrativa",
+		sync: "Última sincronização",
+		unavailable: "Ainda não disponível",
+		pending: "Aguardando revisão antes da publicação",
+		priceReview: "Preço em análise",
+		syncedPackages: "{count} pacotes · aguardando aprovação do preço"
+	},
+	fr: {
+		sample: "Données exemple · Image illustrative",
+		sync: "Dernière synchronisation",
+		unavailable: "Pas encore disponible",
+		pending: "En attente de validation avant publication",
+		priceReview: "Prix en cours de vérification",
+		syncedPackages: "{count} forfaits · prix de vente en attente d’approbation"
+	},
+	de: {
+		sample: "Beispieldaten · Beispielbild",
+		sync: "Zuletzt synchronisiert",
+		unavailable: "Noch nicht verfügbar",
+		pending: "Prüfung vor Veröffentlichung ausstehend",
+		priceReview: "Preis wird geprüft",
+		syncedPackages: "{count} Pakete · Freigabe des Verkaufspreises ausstehend"
+	},
+	ar: {
+		sample: "بيانات تجريبية · صورة توضيحية",
+		sync: "آخر مزامنة",
+		unavailable: "غير متاح بعد",
+		pending: "بانتظار المراجعة قبل النشر",
+		priceReview: "السعر قيد المراجعة",
+		syncedPackages: "{count} باقات · بانتظار اعتماد سعر البيع"
+	}
+};
+function forLocale(locale, key) {
+	const parts = locale.trim().replaceAll("_", "-").toLowerCase().split("-").filter(Boolean);
+	let language = parts[0] ?? "";
+	if (language === "zh") {
+		const script = parts.find((part) => part === "hans" || part === "hant");
+		const region = parts.find((part) => part.length === 2);
+		language = script === "hant" || !script && region && [
+			"tw",
+			"hk",
+			"mo"
+		].includes(region) ? "zh-hant" : "zh-hans";
+	}
+	return (labels[language] ?? labels.en)[key];
+}
+function sampleLabel(locale) {
+	return forLocale(locale, "sample");
+}
+function syncLabel(locale) {
+	return forLocale(locale, "sync");
+}
+function unavailableLabel(locale) {
+	return forLocale(locale, "unavailable");
+}
+function pendingLabel(locale) {
+	return forLocale(locale, "pending");
+}
+function priceReviewLabel(locale) {
+	return forLocale(locale, "priceReview");
+}
+function syncedPackagesLabel(locale, count) {
+	return forLocale(locale, "syncedPackages").replace("{count}", new Intl.NumberFormat(locale).format(count));
+}
 // src/services/storefront-search.ts
 var storefrontSearchPageLimit = 1e4;
 function storefrontSearchPage(value) {
@@ -7883,10 +8030,6 @@ var SharedHeader_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ def
 				market: "membership"
 			},
 			{
-				href: "/shop",
-				label: "common.shop"
-			},
-			{
 				href: "/promotions",
 				label: "common.promotions"
 			},
@@ -7907,12 +8050,72 @@ var SharedHeader_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ def
 		}));
 		const dark = ref(false);
 		const searchQuery = ref("");
+		const searchSuggestions = ref([]);
+		const suggestionsOpen = ref(false);
+		const suggestionIndex = ref(-1);
+		const suggestionsLoading = ref(false);
+		const suggestionsId = `header-search-suggestions-${useId()}`;
+		let suggestionRequest = 0;
 		const mobileMenu = ref(false);
 		const menuButton = ref();
 		const accountMenu = ref();
 		const accountTrigger = ref();
 		ref();
 		const navigationPanel = ref();
+		const suggestionKindLabel = {
+			affiliate_gear: "common.marketGear",
+			affiliate_membership: "common.marketMembership",
+			game: "common.games",
+			social: "common.services",
+			product: "common.shop",
+			news: "common.news",
+			skin: "common.skins",
+			event: "common.events",
+			promotion: "common.promotions",
+			help: "common.help",
+			faq: "common.faq",
+			package: "ui.package"
+		};
+		const activeSuggestionId = computed(() => suggestionIndex.value >= 0 ? `${suggestionsId}-option-${suggestionIndex.value}` : void 0);
+		function closeSuggestions(invalidatePending = false) {
+			if (invalidatePending) {
+				suggestionRequest += 1;
+				suggestionsLoading.value = false;
+			}
+			suggestionsOpen.value = false;
+			suggestionIndex.value = -1;
+		}
+		watch([searchQuery, locale], ([value, language], _previous, onCleanup) => {
+			const query = value.trim();
+			const requestId = ++suggestionRequest;
+			searchSuggestions.value = [];
+			closeSuggestions();
+			suggestionsLoading.value = false;
+			if ([...query].length < 2) return;
+			const timer = setTimeout(async () => {
+				if (requestId !== suggestionRequest) return;
+				suggestionsLoading.value = true;
+				try {
+					const page = await api(`market/search?${new URLSearchParams({
+						q: query,
+						locale: language,
+						page: "1",
+						size: "5"
+					})}`);
+					if (requestId !== suggestionRequest) return;
+					searchSuggestions.value = page.items.slice(0, 5);
+					suggestionsOpen.value = searchSuggestions.value.length > 0;
+				} catch {
+					if (requestId === suggestionRequest) closeSuggestions();
+				} finally {
+					if (requestId === suggestionRequest) suggestionsLoading.value = false;
+				}
+			}, 180);
+			onCleanup(() => {
+				clearTimeout(timer);
+				if (suggestionRequest === requestId) suggestionRequest += 1;
+			});
+		}, { flush: "post" });
 		function currentServiceLocation(href) {
 			const path = currentPath.value;
 			if (path === href) return "page";
@@ -7921,14 +8124,19 @@ var SharedHeader_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ def
 		function dismissHeaderMenus(event) {
 			const target = event.target;
 			if (!(target instanceof Node)) return;
-			if (!navigationPanel.value?.contains(target) && !menuButton.value?.contains(target)) mobileMenu.value = false;
+			if (!navigationPanel.value?.contains(target) && !menuButton.value?.contains(target)) {
+				mobileMenu.value = false;
+				closeSuggestions(true);
+			}
 			if (!accountMenu.value?.contains(target)) closeAccountMenu();
 		}
 		watch(() => route.path, () => {
 			mobileMenu.value = false;
+			closeSuggestions(true);
 			closeAccountMenu();
 		});
 		function closeMenu() {
+			closeSuggestions(true);
 			if (!mobileMenu.value) return;
 			mobileMenu.value = false;
 			menuButton.value?.focus();
@@ -7961,7 +8169,7 @@ var SharedHeader_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ def
 		});
 		return (_ctx, _push, _parent, _attrs) => {
 			const _component_LocaleLink = resolveComponent("LocaleLink");
-			_push(`<!--[--><aside class="fixture-banner">${ssrInterpolate(_ctx.$t("app.001"))}</aside><header class="${ssrRenderClass([{ "store-sticky": !currentPath.value.startsWith("/admin") }, "store-header"])}"><div class="store-heading">`);
+			_push(`<!--[--><aside class="fixture-banner" data-v-7c0d34b3>${ssrInterpolate(_ctx.$t("app.001"))}</aside><header class="${ssrRenderClass([{ "store-sticky": !currentPath.value.startsWith("/admin") }, "store-header"])}" data-v-7c0d34b3><div class="store-heading" data-v-7c0d34b3>`);
 			_push(ssrRenderComponent(_component_LocaleLink, {
 				class: "wordmark",
 				to: "/",
@@ -7969,14 +8177,14 @@ var SharedHeader_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ def
 			}, {
 				default: withCtx((_, _push, _parent, _scopeId) => {
 					if (_push) {
-						if (unref(websiteSettings).brand.logo_url) _push(`<img${ssrRenderAttr("src", unref(websiteSettings).brand.logo_url)}${ssrRenderAttr("alt", unref(websiteSettings).brand.name)} width="140" height="40"${_scopeId}>`);
+						if (unref(websiteSettings).brand.logo_url) _push(`<img${ssrRenderAttr("src", unref(websiteSettings).brand.logo_url)}${ssrRenderAttr("alt", unref(websiteSettings).brand.name)} width="140" height="40" data-v-7c0d34b3${_scopeId}>`);
 						else {
 							_push(`<!--[-->`);
 							_push(ssrRenderComponent(unref(Gamepad2), {
 								size: 22,
 								"aria-hidden": "true"
 							}, null, _parent, _scopeId));
-							_push(`<span${_scopeId}>${ssrInterpolate(unref(websiteSettings).brand.name)}</span><!--]-->`);
+							_push(`<span data-v-7c0d34b3${_scopeId}>${ssrInterpolate(unref(websiteSettings).brand.name)}</span><!--]-->`);
 						}
 					} else return [unref(websiteSettings).brand.logo_url ? (openBlock(), createBlock("img", {
 						key: 0,
@@ -7991,7 +8199,7 @@ var SharedHeader_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ def
 				}),
 				_: 1
 			}, _parent));
-			_push(`<div class="account-links">`);
+			_push(`<div class="account-links" data-v-7c0d34b3>`);
 			_push(ssrRenderComponent(LanguageSwitcher_default, null, null, _parent));
 			if (!unref(session).account || unref(session).account.role === "customer") _push(ssrRenderComponent(_component_LocaleLink, {
 				class: "header-icon-link",
@@ -8022,7 +8230,7 @@ var SharedHeader_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ def
 							size: 20,
 							"aria-hidden": "true"
 						}, null, _parent, _scopeId));
-						_push(`<span${_scopeId}>${ssrInterpolate(unref(money)(unref(session).account.balance))}</span>`);
+						_push(`<span data-v-7c0d34b3${_scopeId}>${ssrInterpolate(unref(money)(unref(session).account.balance))}</span>`);
 					} else return [createVNode(unref(Wallet), {
 						size: 20,
 						"aria-hidden": "true"
@@ -8042,7 +8250,7 @@ var SharedHeader_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ def
 							size: 20,
 							"aria-hidden": "true"
 						}, null, _parent, _scopeId));
-						if (unref(session).unreadNotifications) _push(`<span class="notification-count" aria-hidden="true"${_scopeId}>${ssrInterpolate(unref(session).unreadNotifications > 99 ? "99+" : unref(session).unreadNotifications)}</span>`);
+						if (unref(session).unreadNotifications) _push(`<span class="notification-count" aria-hidden="true" data-v-7c0d34b3${_scopeId}>${ssrInterpolate(unref(session).unreadNotifications > 99 ? "99+" : unref(session).unreadNotifications)}</span>`);
 						else _push(`<!---->`);
 					} else return [createVNode(unref(Bell), {
 						size: 20,
@@ -8055,7 +8263,7 @@ var SharedHeader_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ def
 				}),
 				_: 1
 			}, _parent));
-			_push(`<button class="icon-button" type="button"${ssrRenderAttr("aria-label", dark.value ? _ctx.$t("ui.lightMode") : _ctx.$t("ui.darkMode"))}>`);
+			_push(`<button class="icon-button" type="button"${ssrRenderAttr("aria-label", dark.value ? _ctx.$t("ui.lightMode") : _ctx.$t("ui.darkMode"))} data-v-7c0d34b3>`);
 			if (dark.value) _push(ssrRenderComponent(unref(Sun), {
 				size: 20,
 				"aria-hidden": "true"
@@ -8076,7 +8284,7 @@ var SharedHeader_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ def
 							size: 20,
 							"aria-hidden": "true"
 						}, null, _parent, _scopeId));
-						_push(`<span${_scopeId}>${ssrInterpolate(unref(t)("common.login"))}</span>`);
+						_push(`<span data-v-7c0d34b3${_scopeId}>${ssrInterpolate(unref(t)("common.login"))}</span>`);
 					} else return [createVNode(unref(LogIn), {
 						size: 20,
 						"aria-hidden": "true"
@@ -8085,7 +8293,7 @@ var SharedHeader_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ def
 				_: 1
 			}, _parent));
 			else {
-				_push(`<details class="header-account"><summary>`);
+				_push(`<details class="header-account" data-v-7c0d34b3><summary data-v-7c0d34b3>`);
 				_push(ssrRenderComponent(unref(UserRound), {
 					size: 20,
 					"aria-hidden": "true"
@@ -8094,7 +8302,7 @@ var SharedHeader_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ def
 					size: 13,
 					"aria-hidden": "true"
 				}, null, _parent));
-				_push(`<span class="sr-only">${ssrInterpolate(_ctx.$t("ui.accountNavigation"))}</span></summary><nav class="account-nav"${ssrRenderAttr("aria-label", _ctx.$t("ui.accountNavigation"))}><span>${ssrInterpolate(unref(session).account.name)}</span>`);
+				_push(`<span class="sr-only" data-v-7c0d34b3>${ssrInterpolate(_ctx.$t("ui.accountNavigation"))}</span></summary><nav class="account-nav"${ssrRenderAttr("aria-label", _ctx.$t("ui.accountNavigation"))} data-v-7c0d34b3><span data-v-7c0d34b3>${ssrInterpolate(unref(session).account.name)}</span>`);
 				if (unref(session).account.role === "customer") {
 					_push(`<!--[-->`);
 					_push(ssrRenderComponent(_component_LocaleLink, {
@@ -8190,9 +8398,9 @@ var SharedHeader_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ def
 					}),
 					_: 1
 				}, _parent));
-				_push(`<button type="button">${ssrInterpolate(_ctx.$t("common.logout"))}</button></nav></details>`);
+				_push(`<button type="button" data-v-7c0d34b3>${ssrInterpolate(_ctx.$t("common.logout"))}</button></nav></details>`);
 			}
-			_push(`<button class="mobile-menu-toggle" type="button"${ssrRenderAttr("aria-expanded", mobileMenu.value)}${ssrRenderAttr("aria-label", unref(t)("common.search") + " · " + unref(t)("common.menu"))} aria-controls="site-navigation">`);
+			_push(`<button class="mobile-menu-toggle" type="button"${ssrRenderAttr("aria-expanded", mobileMenu.value)}${ssrRenderAttr("aria-label", unref(t)("common.search") + " · " + unref(t)("common.menu"))} aria-controls="site-navigation" data-v-7c0d34b3>`);
 			if (mobileMenu.value) _push(ssrRenderComponent(unref(X), {
 				size: 20,
 				"aria-hidden": "true"
@@ -8204,17 +8412,24 @@ var SharedHeader_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ def
 			_push(`</button></div></div><div id="site-navigation" class="${ssrRenderClass({
 				"mobile-open": mobileMenu.value,
 				"internal-navigation": currentPath.value !== "/"
-			})}"><form class="header-search" role="search"><label class="sr-only" for="header-search-input">${ssrInterpolate(_ctx.$t("app.002"))}</label><input id="header-search-input"${ssrRenderAttr("value", searchQuery.value)} type="search"${ssrRenderAttr("maxlength", unref(120))}${ssrRenderAttr("placeholder", _ctx.$t("app.003"))}><button type="submit"${ssrRenderAttr("aria-label", _ctx.$t("common.search"))}>`);
+			})}" data-v-7c0d34b3><form class="header-search" role="search" data-v-7c0d34b3><label class="sr-only" for="header-search-input" data-v-7c0d34b3>${ssrInterpolate(_ctx.$t("app.002"))}</label><input id="header-search-input"${ssrRenderAttr("value", searchQuery.value)} type="search"${ssrRenderAttr("maxlength", unref(120))}${ssrRenderAttr("placeholder", _ctx.$t("app.003"))} role="combobox" aria-autocomplete="list"${ssrRenderAttr("aria-expanded", suggestionsOpen.value)}${ssrRenderAttr("aria-controls", suggestionsId)}${ssrRenderAttr("aria-activedescendant", activeSuggestionId.value)}${ssrRenderAttr("aria-busy", suggestionsLoading.value)} data-v-7c0d34b3><button type="submit"${ssrRenderAttr("aria-label", _ctx.$t("common.search"))} data-v-7c0d34b3>`);
 			_push(ssrRenderComponent(unref(Search), {
 				size: 20,
 				"aria-hidden": "true"
 			}, null, _parent));
-			_push(`</button></form>`);
+			_push(`</button><ul${ssrRenderAttr("id", suggestionsId)} class="header-search-suggestions" role="listbox"${ssrRenderAttr("aria-label", _ctx.$t("ui.searchResults"))}${ssrRenderDynamicAttr("hidden", !suggestionsOpen.value || !searchSuggestions.value.length)} data-v-7c0d34b3><!--[-->`);
+			ssrRenderList(searchSuggestions.value, (item, index) => {
+				_push(`<li${ssrRenderAttr("id", `${suggestionsId}-option-${index}`)} role="option"${ssrRenderAttr("aria-selected", index === suggestionIndex.value)} data-v-7c0d34b3><span data-v-7c0d34b3>${ssrInterpolate(item.name)} <small data-v-7c0d34b3>${ssrInterpolate(unref(t)(suggestionKindLabel[item.kind]))}</small></span>`);
+				if (item.is_sample) _push(`<small data-v-7c0d34b3>${ssrInterpolate(unref(sampleLabel)(unref(locale)))}</small>`);
+				else _push(`<!---->`);
+				_push(`</li>`);
+			});
+			_push(`<!--]--></ul></form>`);
 			if (currentPath.value !== "/") _push(ssrRenderComponent(CompactMarketNavigation_default, { onNavigate: closeMenu }, null, _parent));
 			else _push(`<!---->`);
 			_push(`</div>`);
 			if (showStorefrontNavigation.value) {
-				_push(`<nav class="header-service-nav"${ssrRenderAttr("aria-label", unref(t)("common.menu"))}><!--[-->`);
+				_push(`<nav class="header-service-nav"${ssrRenderAttr("aria-label", unref(t)("common.menu"))} data-v-7c0d34b3><!--[-->`);
 				ssrRenderList(visibleServiceLinks.value, (link) => {
 					_push(ssrRenderComponent(_component_LocaleLink, {
 						key: link.href,
@@ -8247,7 +8462,7 @@ SharedHeader_vue_vue_type_script_setup_true_lang_default.setup = (props, ctx) =>
 	(ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("src/components/SharedHeader.vue");
 	return _sfc_setup$15 ? _sfc_setup$15(props, ctx) : void 0;
 };
-var SharedHeader_default = SharedHeader_vue_vue_type_script_setup_true_lang_default;
+var SharedHeader_default = /*#__PURE__*/ _plugin_vue_export_helper_default(SharedHeader_vue_vue_type_script_setup_true_lang_default, [["__scopeId", "data-v-7c0d34b3"]]);
 // src/brand-icon.svg
 var brand_icon_default = "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3e%3crect%20width='64'%20height='64'%20rx='14'%20fill='%231d4ed8'/%3e%3cpath%20d='M46%2017H27a10%2010%200%200%200%200%2020h10a4%204%200%200%201%200%208H17v9h20a13%2013%200%200%200%200-26H27a1%201%200%200%201%200-2h19z'%20fill='%23fff'/%3e%3c/svg%3e";
 // src/components/PwaInstallPrompt.vue?vue&type=script&setup=true&lang.ts
@@ -10247,7 +10462,7 @@ var App_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defineCompon
 		initialLocaleImplicit: { type: Boolean }
 	},
 	setup(__props) {
-		const PublicCatalog = defineAsyncComponent(() => import("./assets/PublicCatalog-DAudsm_P.js").then((n) => n.n));
+		const PublicCatalog = defineAsyncComponent(() => import("./assets/PublicCatalog-CqaLXV7w.js").then((n) => n.n));
 		const props = __props;
 		const session = useSession();
 		const route = useRoute();
@@ -10830,136 +11045,6 @@ var sample_team_voice_etiquette_default = "/v4/assets/sample-team-voice-etiquett
 var sample_weekend_savings_320_default = "/v4/assets/sample-weekend-savings-320-CdpNYa1i.webp";
 // src/assets/editorial/sample-weekend-savings.webp?url
 var sample_weekend_savings_default = "/v4/assets/sample-weekend-savings-DieAGgIz.webp";
-// src/services/sample-label.ts
-var labels = {
-	th: {
-		sample: "ข้อมูลตัวอย่าง · ภาพประกอบ",
-		sync: "ซิงก์ล่าสุด",
-		unavailable: "ยังไม่พร้อมให้บริการ",
-		pending: "รอตรวจสอบก่อนเผยแพร่",
-		syncedPackages: "{count} แพ็กเกจ · รออนุมัติราคา"
-	},
-	en: {
-		sample: "Sample data · Illustrative image",
-		sync: "Last synced",
-		unavailable: "Not yet available",
-		pending: "Pending review before publishing",
-		syncedPackages: "{count} packages · retail approval pending"
-	},
-	"zh-hans": {
-		sample: "示例数据 · 示意图片",
-		sync: "最近同步",
-		unavailable: "暂未提供",
-		pending: "发布前待审核",
-		syncedPackages: "{count} 个套餐 · 等待零售价审批"
-	},
-	"zh-hant": {
-		sample: "範例資料 · 示意圖片",
-		sync: "最近同步",
-		unavailable: "尚未提供",
-		pending: "發布前待審核",
-		syncedPackages: "{count} 個方案 · 等待零售價審核"
-	},
-	ja: {
-		sample: "サンプルデータ · イメージ画像",
-		sync: "最終同期",
-		unavailable: "現在ご利用いただけません",
-		pending: "公開前の確認待ち",
-		syncedPackages: "{count} パッケージ · 販売価格の承認待ち"
-	},
-	ko: {
-		sample: "샘플 데이터 · 참고 이미지",
-		sync: "마지막 동기화",
-		unavailable: "아직 이용할 수 없습니다",
-		pending: "게시 전 검토 대기 중",
-		syncedPackages: "{count}개 패키지 · 판매가 승인 대기 중"
-	},
-	id: {
-		sample: "Data contoh · Gambar ilustrasi",
-		sync: "Terakhir disinkronkan",
-		unavailable: "Belum tersedia",
-		pending: "Menunggu tinjauan sebelum diterbitkan",
-		syncedPackages: "{count} paket · menunggu persetujuan harga jual"
-	},
-	ms: {
-		sample: "Data contoh · Gambar ilustrasi",
-		sync: "Kali terakhir disegerakkan",
-		unavailable: "Belum tersedia",
-		pending: "Menunggu semakan sebelum diterbitkan",
-		syncedPackages: "{count} pakej · menunggu kelulusan harga runcit"
-	},
-	vi: {
-		sample: "Dữ liệu mẫu · Hình ảnh minh họa",
-		sync: "Đồng bộ lần cuối",
-		unavailable: "Chưa khả dụng",
-		pending: "Chờ duyệt trước khi xuất bản",
-		syncedPackages: "{count} gói · chờ duyệt giá bán lẻ"
-	},
-	es: {
-		sample: "Datos de ejemplo · Imagen ilustrativa",
-		sync: "Última sincronización",
-		unavailable: "Aún no disponible",
-		pending: "Pendiente de revisión antes de publicar",
-		syncedPackages: "{count} paquetes · pendiente de aprobación del precio"
-	},
-	pt: {
-		sample: "Dados de exemplo · Imagem ilustrativa",
-		sync: "Última sincronização",
-		unavailable: "Ainda não disponível",
-		pending: "Aguardando revisão antes da publicação",
-		syncedPackages: "{count} pacotes · aguardando aprovação do preço"
-	},
-	fr: {
-		sample: "Données exemple · Image illustrative",
-		sync: "Dernière synchronisation",
-		unavailable: "Pas encore disponible",
-		pending: "En attente de validation avant publication",
-		syncedPackages: "{count} forfaits · prix de vente en attente d’approbation"
-	},
-	de: {
-		sample: "Beispieldaten · Beispielbild",
-		sync: "Zuletzt synchronisiert",
-		unavailable: "Noch nicht verfügbar",
-		pending: "Prüfung vor Veröffentlichung ausstehend",
-		syncedPackages: "{count} Pakete · Freigabe des Verkaufspreises ausstehend"
-	},
-	ar: {
-		sample: "بيانات تجريبية · صورة توضيحية",
-		sync: "آخر مزامنة",
-		unavailable: "غير متاح بعد",
-		pending: "بانتظار المراجعة قبل النشر",
-		syncedPackages: "{count} باقات · بانتظار اعتماد سعر البيع"
-	}
-};
-function forLocale(locale, key) {
-	const parts = locale.trim().replaceAll("_", "-").toLowerCase().split("-").filter(Boolean);
-	let language = parts[0] ?? "";
-	if (language === "zh") {
-		const script = parts.find((part) => part === "hans" || part === "hant");
-		const region = parts.find((part) => part.length === 2);
-		language = script === "hant" || !script && region && [
-			"tw",
-			"hk",
-			"mo"
-		].includes(region) ? "zh-hant" : "zh-hans";
-	}
-	return (labels[language] ?? labels.en)[key];
-}
-function sampleLabel(locale) {
-	return forLocale(locale, "sample");
-}
-function syncLabel(locale) {
-	return forLocale(locale, "sync");
-}
-function unavailableLabel(locale) {
-	return forLocale(locale, "unavailable");
-}
-function pendingLabel(locale) {
-	return forLocale(locale, "pending");
-}
-function syncedPackagesLabel(locale, count) {
-	return forLocale(locale, "syncedPackages").replace("{count}", new Intl.NumberFormat(locale).format(count));
-}
 // src/components/EditorialSample.vue?vue&type=script&setup=true&lang.ts
 var EditorialSample_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defineComponent({
 	__name: "EditorialSample",
@@ -11079,14 +11164,14 @@ var MediaCover_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 			_push(`<div${ssrRenderAttrs(mergeProps({ class: ["media-cover", {
 				"media-cover--game": __props.variant === "game",
 				"media-cover--banner": __props.variant === "banner",
-				"media-cover--compact": __props.compactMissing && !hasImage.value
-			}] }, _attrs))} data-v-1950d145><div class="media-cover-frame" data-v-1950d145>`);
-			if (hasImage.value) _push(`<img${ssrRenderAttr("src", __props.src || void 0)}${ssrRenderAttr("srcset", srcset.value)}${ssrRenderAttr("sizes", srcset.value ? __props.sizes || "auto, 100vw" : void 0)}${ssrRenderAttr("alt", __props.alt || __props.title)} class="${ssrRenderClass([{ "asset-contain": __props.contain || __props.variant }, "media-cover-image"])}" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-v-1950d145>`);
-			else _push(`<div class="cover-placeholder" role="img"${ssrRenderAttr("aria-label", __props.title + ": " + _ctx.$t(statusKey.value))}${ssrRenderAttr("data-image-status", imageStatus.value)} data-v-1950d145><small class="cover-status" data-v-1950d145>${ssrInterpolate(_ctx.$t(statusKey.value))}</small></div>`);
-			if (__props.kind && (!__props.compactMissing || hasImage.value)) _push(`<span class="cover-kind" data-v-1950d145>${ssrInterpolate(__props.kind)}</span>`);
+				"media-cover--compact": __props.compactMissing && !__props.src
+			}] }, _attrs))} data-v-8098fed3><div class="media-cover-frame" data-v-8098fed3>`);
+			if (hasImage.value) _push(`<img${ssrRenderAttr("src", __props.src || void 0)}${ssrRenderAttr("srcset", srcset.value)}${ssrRenderAttr("sizes", srcset.value ? __props.sizes || "auto, 100vw" : void 0)}${ssrRenderAttr("alt", __props.alt || __props.title)} class="${ssrRenderClass([{ "asset-contain": __props.contain || __props.variant }, "media-cover-image"])}" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-v-8098fed3>`);
+			else _push(`<div class="cover-placeholder" role="img"${ssrRenderAttr("aria-label", __props.title + ": " + _ctx.$t(statusKey.value))}${ssrRenderAttr("data-image-status", imageStatus.value)} data-v-8098fed3><small class="cover-status" data-v-8098fed3>${ssrInterpolate(_ctx.$t(statusKey.value))}</small></div>`);
+			if (__props.kind && (!__props.compactMissing || hasImage.value)) _push(`<span class="cover-kind" data-v-8098fed3>${ssrInterpolate(__props.kind)}</span>`);
 			else _push(`<!---->`);
 			_push(`</div>`);
-			if (hasImage.value && __props.credit) _push(`<small class="media-cover-credit" data-v-1950d145>${ssrInterpolate(__props.credit)}</small>`);
+			if (hasImage.value && __props.credit) _push(`<small class="media-cover-credit" data-v-8098fed3>${ssrInterpolate(__props.credit)}</small>`);
 			else _push(`<!---->`);
 			_push(`</div>`);
 		};
@@ -11099,7 +11184,7 @@ MediaCover_vue_vue_type_script_setup_true_lang_default.setup = (props, ctx) => {
 	(ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("src/components/MediaCover.vue");
 	return _sfc_setup$6 ? _sfc_setup$6(props, ctx) : void 0;
 };
-var MediaCover_default = /*#__PURE__*/ _plugin_vue_export_helper_default(MediaCover_vue_vue_type_script_setup_true_lang_default, [["__scopeId", "data-v-1950d145"]]);
+var MediaCover_default = /*#__PURE__*/ _plugin_vue_export_helper_default(MediaCover_vue_vue_type_script_setup_true_lang_default, [["__scopeId", "data-v-8098fed3"]]);
 // node_modules/.pnpm/reka-ui@2.12.0_vue@3.5.47_typescript@5.9.3_/node_modules/reka-ui/dist/shared/disabledAttr.js
 /**
 * Whether `disabled: false` can be dropped on this tag: a plain element without the property would
@@ -11721,7 +11806,12 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 		const results = computed(() => {
 			const source = snapshot.value;
 			if (!search.value || source?.locale !== locale.value) return [];
-			return filterStorefrontSearchResults(buildStorefrontSearchResults(normalizeGames(source.catalog?.games), source.catalog?.services || [], source.shop, normalizeArticles(source.articles), t), search.value, locale.value);
+			const index = buildStorefrontSearchResults(normalizeGames(source.catalog?.games), source.catalog?.services || [], source.shop, normalizeArticles(source.articles), t);
+			const sampleProductRoutes = new Set((source.shop?.products ?? []).filter((product) => product.is_sample === true).map((product) => publicDetailRoute("shop", product.sku, product.localized_slug).path));
+			return filterStorefrontSearchResults(index, search.value, locale.value).map((item) => sampleProductRoutes.has(item.to.path) ? {
+				...item,
+				is_sample: true
+			} : item);
 		});
 		async function load() {
 			loading.value = true;
@@ -11762,22 +11852,22 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 				articles: articles.value
 			}, null, _parent));
 			else _push(`<!---->`);
-			if (error.value) _push(`<p role="alert" data-v-3a46aed7>${ssrInterpolate(error.value)} <button data-v-3a46aed7>${ssrInterpolate(_ctx.$t("ui.retry"))}</button></p>`);
+			if (error.value) _push(`<p role="alert" data-v-03f3abee>${ssrInterpolate(error.value)} <button data-v-03f3abee>${ssrInterpolate(_ctx.$t("ui.retry"))}</button></p>`);
 			else _push(`<!---->`);
 			_push(`<!--[-->`);
 			ssrRenderList(enabledSections.value, (block) => {
 				_push(`<!--[-->`);
 				if (block.id === "hero") {
-					_push(`<section class="electric-hero" data-hero-layout="responsive" data-v-3a46aed7><picture class="hero-visual" data-v-3a46aed7>`);
-					if (!hero.value.image_url) _push(`<source${ssrRenderAttr("srcset", socialone_controller_banner_default)} type="image/webp" data-v-3a46aed7>`);
+					_push(`<section class="electric-hero" data-hero-layout="responsive" data-v-03f3abee><picture class="hero-visual" data-v-03f3abee>`);
+					if (!hero.value.image_url) _push(`<source${ssrRenderAttr("srcset", socialone_controller_banner_default)} type="image/webp" data-v-03f3abee>`);
 					else _push(`<!---->`);
-					if (hero.value.image_url) _push(`<img class="hero-artwork"${ssrRenderAttr("src", hero.value.image_url)} width="1672" height="941" alt="" fetchpriority="high" data-v-3a46aed7>`);
-					else _push(`<img class="hero-artwork"${ssrRenderAttr("src", socialone_hero_controller_default)} width="1672" height="941" alt="" fetchpriority="high" data-v-3a46aed7>`);
-					_push(`</picture><div class="hero-copy" data-v-3a46aed7>`);
-					if (hero.value.title || block.title) _push(`<h1 data-v-3a46aed7>${ssrInterpolate(hero.value.title || block.title)}</h1>`);
-					else if (unref(snapshot)?.translation?.title) _push(`<h1 data-v-3a46aed7>${ssrInterpolate(unref(snapshot).translation.title)}</h1>`);
-					else _push(`<h1 data-v-3a46aed7>${ssrInterpolate(unref(t)("common.headline1"))} <em data-v-3a46aed7>${ssrInterpolate(unref(t)("common.headline2"))}</em></h1>`);
-					_push(`<p data-v-3a46aed7>${ssrInterpolate(hero.value.subtitle || block.subtitle || unref(snapshot)?.translation?.description || unref(t)("common.subtitle"))}</p><div class="hero-actions" data-v-3a46aed7>`);
+					if (hero.value.image_url) _push(`<img class="hero-artwork"${ssrRenderAttr("src", hero.value.image_url)} width="1672" height="941" alt="" fetchpriority="high" data-v-03f3abee>`);
+					else _push(`<img class="hero-artwork"${ssrRenderAttr("src", socialone_hero_controller_default)} width="1672" height="941" alt="" fetchpriority="high" data-v-03f3abee>`);
+					_push(`</picture><div class="hero-copy" data-v-03f3abee>`);
+					if (hero.value.title || block.title) _push(`<h1 data-v-03f3abee>${ssrInterpolate(hero.value.title || block.title)}</h1>`);
+					else if (unref(snapshot)?.translation?.title) _push(`<h1 data-v-03f3abee>${ssrInterpolate(unref(snapshot).translation.title)}</h1>`);
+					else _push(`<h1 data-v-03f3abee>${ssrInterpolate(unref(t)("common.headline1"))} <em data-v-03f3abee>${ssrInterpolate(unref(t)("common.headline2"))}</em></h1>`);
+					_push(`<p data-v-03f3abee>${ssrInterpolate(hero.value.subtitle || block.subtitle || unref(snapshot)?.translation?.description || unref(t)("common.subtitle"))}</p><div class="hero-actions" data-v-03f3abee>`);
 					if (heroTargetEnabled.value) _push(ssrRenderComponent(unref(Button_default), {
 						"as-child": "",
 						size: "lg"
@@ -11800,36 +11890,43 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 						_: 2
 					}, _parent));
 					else _push(`<!---->`);
-					_push(ssrRenderComponent(_component_LocaleLink, {
+					if (unref(websiteSettings).markets.accounts) _push(ssrRenderComponent(_component_LocaleLink, {
 						class: "hero-secondary",
-						to: "/shop"
+						to: "/game-accounts"
 					}, {
 						default: withCtx((_, _push, _parent, _scopeId) => {
 							if (_push) {
-								_push(`${ssrInterpolate(_ctx.$t("storefront.001"))} `);
-								_push(ssrRenderComponent(unref(Gift), { size: 17 }, null, _parent, _scopeId));
-							} else return [createTextVNode(toDisplayString$1(_ctx.$t("storefront.001")) + " ", 1), createVNode(unref(Gift), { size: 17 })];
+								_push(`${ssrInterpolate(unref(t)("common.marketGameAccounts"))} `);
+								_push(ssrRenderComponent(unref(Gamepad2), {
+									size: 17,
+									"aria-hidden": "true"
+								}, null, _parent, _scopeId));
+							} else return [createTextVNode(toDisplayString$1(unref(t)("common.marketGameAccounts")) + " ", 1), createVNode(unref(Gamepad2), {
+								size: 17,
+								"aria-hidden": "true"
+							})];
 						}),
 						_: 2
 					}, _parent));
-					_push(`</div><span class="hero-trust" data-v-3a46aed7>`);
+					else _push(`<!---->`);
+					_push(`</div><span class="hero-trust" data-v-03f3abee>`);
 					_push(ssrRenderComponent(unref(ShieldCheck), { size: 16 }, null, _parent));
 					_push(` ${ssrInterpolate(_ctx.$t("storefront.paymentUnavailable"))}</span></div></section>`);
 				} else _push(`<!---->`);
 				if (block.id === "markets" && Object.values(unref(websiteSettings).markets).some(Boolean)) {
 					_push(`<!--[-->`);
-					if (block.title) _push(`<h2 data-v-3a46aed7>${ssrInterpolate(block.title)}</h2>`);
+					if (block.title) _push(`<h2 data-v-03f3abee>${ssrInterpolate(block.title)}</h2>`);
 					else _push(`<!---->`);
-					if (block.subtitle) _push(`<p data-v-3a46aed7>${ssrInterpolate(block.subtitle)}</p>`);
+					if (block.subtitle) _push(`<p data-v-03f3abee>${ssrInterpolate(block.subtitle)}</p>`);
 					else _push(`<!---->`);
 					_push(ssrRenderComponent(HomepageMarketCards_default, { class: "storefront-homepage-markets" }, null, _parent));
 					_push(`<!--]-->`);
 				} else _push(`<!---->`);
 				if (block.id === "featured_games" && unref(websiteSettings).markets.games && !error.value && featuredGames.value.length) {
-					_push(`<section class="discovery-section featured-games-section" data-v-3a46aed7><div class="section-heading" data-v-3a46aed7><h2 class="home-game-heading" data-v-3a46aed7>`);
+					_push(`<section class="discovery-section featured-games-section" data-v-03f3abee><div class="section-heading" data-v-03f3abee><h2 class="home-game-heading" data-v-03f3abee>`);
 					_push(ssrRenderComponent(unref(Gamepad2), { "aria-hidden": "true" }, null, _parent));
 					_push(`${ssrInterpolate(block.title || _ctx.$t("storefront.featuredGamesTitle"))}</h2>`);
-					if (block.subtitle) _push(`<p data-v-3a46aed7>${ssrInterpolate(block.subtitle)}</p>`);
+					if (block.subtitle) _push(`<p data-v-03f3abee>${ssrInterpolate(block.subtitle)}</p>`);
 					else _push(`<!---->`);
 					_push(ssrRenderComponent(_component_LocaleLink, {
 						class: "section-link",
@@ -11843,7 +11940,7 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 						}),
 						_: 2
 					}, _parent));
-					_push(`</div><div class="game-card-grid featured-game-grid" data-v-3a46aed7><!--[-->`);
+					_push(`</div><div class="game-card-grid featured-game-grid" data-v-03f3abee><!--[-->`);
 					ssrRenderList(featuredGames.value, (g) => {
 						_push(ssrRenderComponent(_component_LocaleLink, {
 							key: g.id,
@@ -11862,14 +11959,14 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 										title: g.name,
 										credit: g.image_credit
 									}, null, _parent, _scopeId));
-									_push(`<div class="visual-card-body" data-v-3a46aed7${_scopeId}><h3 data-v-3a46aed7${_scopeId}>${ssrInterpolate(g.name)}</h3><p data-v-3a46aed7${_scopeId}>${ssrInterpolate(g.price !== null ? _ctx.$t("common.fromPrice") + " " + unref(money)(g.price) : _ctx.$t("common.details"))}</p>`);
+									_push(`<div class="visual-card-body" data-v-03f3abee${_scopeId}><h3 data-v-03f3abee${_scopeId}>${ssrInterpolate(g.name)}</h3><p data-v-03f3abee${_scopeId}>${ssrInterpolate(g.price !== null ? _ctx.$t("common.fromPrice") + " " + unref(money)(g.price) : _ctx.$t("common.details"))}</p>`);
 									if (unref(isDuplicateGame)(g.name)) {
-										_push(`<small class="game-offer-identity" data-v-3a46aed7${_scopeId}>#${ssrInterpolate(g.id)}`);
+										_push(`<small class="game-offer-identity" data-v-03f3abee${_scopeId}>#${ssrInterpolate(g.id)}`);
 										if (g.category) _push(`<!--[--> · ${ssrInterpolate(g.category)}<!--]-->`);
 										else _push(`<!---->`);
 										_push(`</small>`);
 									} else _push(`<!---->`);
-									_push(`<span class="featured-topup-cta" data-v-3a46aed7${_scopeId}>${ssrInterpolate(_ctx.$t("common.cta"))}</span></div>`);
+									_push(`<span class="featured-topup-cta" data-v-03f3abee${_scopeId}>${ssrInterpolate(_ctx.$t("common.cta"))}</span></div>`);
 								} else return [createVNode(MediaCover_default, {
 									class: "storefront-game-cover",
 									variant: "game",
@@ -11900,7 +11997,7 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 					_push(`<!--]--></div></section>`);
 				} else _push(`<!---->`);
 				if (block.id === "featured_games" && unref(websiteSettings).markets.games && !error.value) {
-					_push(`<section class="discovery-section all-games-section" data-v-3a46aed7><div class="section-heading" data-v-3a46aed7><div data-v-3a46aed7><h2 data-v-3a46aed7>${ssrInterpolate(_ctx.$t("storefront.allGamesTitle"))}</h2></div>`);
+					_push(`<section class="discovery-section all-games-section" data-v-03f3abee><div class="section-heading" data-v-03f3abee><div data-v-03f3abee><h2 data-v-03f3abee>${ssrInterpolate(_ctx.$t("storefront.allGamesTitle"))}</h2></div>`);
 					_push(ssrRenderComponent(_component_LocaleLink, {
 						class: "section-link",
 						to: "/games"
@@ -11913,19 +12010,19 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 						}),
 						_: 2
 					}, _parent));
-					_push(`</div><details class="all-games-disclosure" data-v-3a46aed7><summary data-v-3a46aed7>${ssrInterpolate(_ctx.$t("ui.viewAll"))} · ${ssrInterpolate(games.value.length)}</summary>`);
+					_push(`</div><details class="all-games-disclosure" data-v-03f3abee><summary data-v-03f3abee>${ssrInterpolate(_ctx.$t("ui.viewAll"))} · ${ssrInterpolate(games.value.length)}</summary>`);
 					if (categories.value.length) {
-						_push(`<div class="category-tabs" data-v-3a46aed7><button${ssrRenderAttr("aria-pressed", !category.value)} data-v-3a46aed7>${ssrInterpolate(_ctx.$t("common.all"))} `);
-						if (games.value.length) _push(`<span data-v-3a46aed7>${ssrInterpolate(games.value.length)}</span>`);
+						_push(`<div class="category-tabs" data-v-03f3abee><button${ssrRenderAttr("aria-pressed", !category.value)} data-v-03f3abee>${ssrInterpolate(_ctx.$t("common.all"))} `);
+						if (games.value.length) _push(`<span data-v-03f3abee>${ssrInterpolate(games.value.length)}</span>`);
 						else _push(`<!---->`);
 						_push(`</button><!--[-->`);
 						ssrRenderList(categories.value, (c) => {
-							_push(`<button${ssrRenderAttr("aria-pressed", category.value === c)} data-v-3a46aed7>${ssrInterpolate(c)}</button>`);
+							_push(`<button${ssrRenderAttr("aria-pressed", category.value === c)} data-v-03f3abee>${ssrInterpolate(c)}</button>`);
 						});
 						_push(`<!--]--></div>`);
 					} else _push(`<!---->`);
 					if (loading.value) {
-						_push(`<div class="game-card-grid" role="status"${ssrRenderAttr("aria-label", _ctx.$t("ui.loadingGames"))} data-v-3a46aed7><!--[-->`);
+						_push(`<div class="game-card-grid" role="status"${ssrRenderAttr("aria-label", _ctx.$t("ui.loadingGames"))} data-v-03f3abee><!--[-->`);
 						ssrRenderList(8, (n) => {
 							_push(ssrRenderComponent(unref(Skeleton_default), {
 								key: n,
@@ -11934,7 +12031,7 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 						});
 						_push(`<!--]--></div>`);
 					} else {
-						_push(`<div class="game-card-grid" data-v-3a46aed7><!--[-->`);
+						_push(`<div class="game-card-grid" data-v-03f3abee><!--[-->`);
 						ssrRenderList(visibleGames.value, (g) => {
 							_push(ssrRenderComponent(_component_LocaleLink, {
 								key: g.id,
@@ -11954,14 +12051,14 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 											credit: g.image_credit
 										}, null, _parent, _scopeId));
 										else _push(`<!---->`);
-										_push(`<div class="visual-card-body" data-v-3a46aed7${_scopeId}><h3 data-v-3a46aed7${_scopeId}>${ssrInterpolate(g.name)}</h3><p data-v-3a46aed7${_scopeId}>${ssrInterpolate(g.price !== null ? _ctx.$t("common.fromPrice") + " " + unref(money)(g.price) : _ctx.$t("common.details"))}</p>`);
+										_push(`<div class="visual-card-body" data-v-03f3abee${_scopeId}><h3 data-v-03f3abee${_scopeId}>${ssrInterpolate(g.name)}</h3><p data-v-03f3abee${_scopeId}>${ssrInterpolate(g.price !== null ? _ctx.$t("common.fromPrice") + " " + unref(money)(g.price) : _ctx.$t("common.details"))}</p>`);
 										if (unref(isDuplicateGame)(g.name)) {
-											_push(`<small class="game-offer-identity" data-v-3a46aed7${_scopeId}>#${ssrInterpolate(g.id)}`);
+											_push(`<small class="game-offer-identity" data-v-03f3abee${_scopeId}>#${ssrInterpolate(g.id)}`);
 											if (g.category) _push(`<!--[--> · ${ssrInterpolate(g.category)}<!--]-->`);
 											else _push(`<!---->`);
 											_push(`</small>`);
 										} else _push(`<!---->`);
-										_push(`<span class="card-arrow" data-v-3a46aed7${_scopeId}>`);
+										_push(`<span class="card-arrow" data-v-03f3abee${_scopeId}>`);
 										_push(ssrRenderComponent(unref(ArrowRight), { size: 17 }, null, _parent, _scopeId));
 										_push(`</span></div>`);
 									} else return [catalogOpened.value ? (openBlock(), createBlock(MediaCover_default, {
@@ -11997,8 +12094,8 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 					_push(`</details></section>`);
 				} else _push(`<!---->`);
 				if (block.id === "featured_products" && !error.value && featuredProducts.value.length) {
-					_push(`<section class="discovery-section product-gallery" data-v-3a46aed7><div class="section-heading" data-v-3a46aed7><h2 data-v-3a46aed7>${ssrInterpolate(block.title || _ctx.$t("storefront.010"))}</h2>`);
-					if (block.subtitle) _push(`<p data-v-3a46aed7>${ssrInterpolate(block.subtitle)}</p>`);
+					_push(`<section class="discovery-section product-gallery" data-v-03f3abee><div class="section-heading" data-v-03f3abee><h2 data-v-03f3abee>${ssrInterpolate(block.title || _ctx.$t("storefront.010"))}</h2>`);
+					if (block.subtitle) _push(`<p data-v-03f3abee>${ssrInterpolate(block.subtitle)}</p>`);
 					else _push(`<!---->`);
 					_push(ssrRenderComponent(_component_LocaleLink, {
 						class: "section-link",
@@ -12012,7 +12109,7 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 						}),
 						_: 2
 					}, _parent));
-					_push(`</div><div class="game-card-grid" data-v-3a46aed7><!--[-->`);
+					_push(`</div><div class="game-card-grid" data-v-03f3abee><!--[-->`);
 					ssrRenderList(featuredProducts.value, (p) => {
 						_push(ssrRenderComponent(_component_LocaleLink, {
 							key: p.id,
@@ -12030,7 +12127,10 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 										credit: p.image_credit,
 										kind: p.platform
 									}, null, _parent, _scopeId));
-									_push(`<div class="visual-card-body" data-v-3a46aed7${_scopeId}><h3 data-v-3a46aed7${_scopeId}>${ssrInterpolate(p.name)}</h3><p data-v-3a46aed7${_scopeId}>${ssrInterpolate(unref(money)(p.price))}</p></div>`);
+									_push(`<div class="visual-card-body" data-v-03f3abee${_scopeId}><h3 data-v-03f3abee${_scopeId}>${ssrInterpolate(p.name)}</h3>`);
+									if (p.is_sample) _push(`<small class="product-sample-label" data-v-03f3abee${_scopeId}>${ssrInterpolate(unref(sampleLabel)(unref(locale)))}</small>`);
+									else _push(`<!---->`);
+									_push(`<p data-v-03f3abee${_scopeId}>${ssrInterpolate(unref(money)(p.price))}</p></div>`);
 								} else return [createVNode(MediaCover_default, {
 									variant: "banner",
 									sizes: catalogCoverSizes,
@@ -12045,7 +12145,14 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 									"title",
 									"credit",
 									"kind"
-								]), createVNode("div", { class: "visual-card-body" }, [createVNode("h3", null, toDisplayString$1(p.name), 1), createVNode("p", null, toDisplayString$1(unref(money)(p.price)), 1)])];
+								]), createVNode("div", { class: "visual-card-body" }, [
+									createVNode("h3", null, toDisplayString$1(p.name), 1),
+									p.is_sample ? (openBlock(), createBlock("small", {
+										key: 0,
+										class: "product-sample-label"
+									}, toDisplayString$1(unref(sampleLabel)(unref(locale))), 1)) : createCommentVNode("", true),
+									createVNode("p", null, toDisplayString$1(unref(money)(p.price)), 1)
+								])];
 							}),
 							_: 2
 						}, _parent));
@@ -12053,8 +12160,8 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 					_push(`<!--]--></div></section>`);
 				} else _push(`<!---->`);
 				if (block.id === "promotions" && !error.value) {
-					_push(`<section class="discovery-section" data-v-3a46aed7><div class="section-heading" data-v-3a46aed7><div data-v-3a46aed7><p class="eyebrow" data-v-3a46aed7>${ssrInterpolate(_ctx.$t("storefront.heroOffersEyebrow"))}</p><h2 data-v-3a46aed7>${ssrInterpolate(block.title || _ctx.$t("common.promotions"))}</h2>`);
-					if (block.subtitle) _push(`<p data-v-3a46aed7>${ssrInterpolate(block.subtitle)}</p>`);
+					_push(`<section class="discovery-section" data-v-03f3abee><div class="section-heading" data-v-03f3abee><div data-v-03f3abee><p class="eyebrow" data-v-03f3abee>${ssrInterpolate(_ctx.$t("storefront.heroOffersEyebrow"))}</p><h2 data-v-03f3abee>${ssrInterpolate(block.title || _ctx.$t("common.promotions"))}</h2>`);
+					if (block.subtitle) _push(`<p data-v-03f3abee>${ssrInterpolate(block.subtitle)}</p>`);
 					else _push(`<!---->`);
 					_push(`</div>`);
 					_push(ssrRenderComponent(_component_LocaleLink, {
@@ -12071,9 +12178,9 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 					}, _parent));
 					_push(`</div>`);
 					if (promotions.value.length) {
-						_push(`<div class="tile-grid" data-v-3a46aed7><!--[-->`);
+						_push(`<div class="tile-grid" data-v-03f3abee><!--[-->`);
 						ssrRenderList(promotions.value, (promotion) => {
-							_push(`<article class="surface" data-v-3a46aed7>`);
+							_push(`<article class="surface" data-v-03f3abee>`);
 							if (promotion.is_sample === true) _push(ssrRenderComponent(EditorialSample_default, { slug: promotion.slug }, null, _parent));
 							else if (promotion.image) _push(ssrRenderComponent(MediaCover_default, {
 								variant: "banner",
@@ -12083,7 +12190,7 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 								credit: promotion.image_credit
 							}, null, _parent));
 							else _push(`<!---->`);
-							_push(`<h3 data-v-3a46aed7>${ssrInterpolate(promotion.title)}</h3><p data-v-3a46aed7>${ssrInterpolate(promotion.summary)}</p>`);
+							_push(`<h3 data-v-03f3abee>${ssrInterpolate(promotion.title)}</h3><p data-v-03f3abee>${ssrInterpolate(promotion.summary)}</p>`);
 							_push(ssrRenderComponent(_component_LocaleLink, { to: {
 								path: "/promotions",
 								query: { article: promotion.slug }
@@ -12106,8 +12213,8 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 					_push(`</section>`);
 				} else _push(`<!---->`);
 				if (block.id === "skins" && !error.value) {
-					_push(`<section class="discovery-section" data-v-3a46aed7><div class="section-heading" data-v-3a46aed7><div data-v-3a46aed7><h2 data-v-3a46aed7>${ssrInterpolate(block.title || _ctx.$t("common.skins"))}</h2>`);
-					if (block.subtitle) _push(`<p data-v-3a46aed7>${ssrInterpolate(block.subtitle)}</p>`);
+					_push(`<section class="discovery-section" data-v-03f3abee><div class="section-heading" data-v-03f3abee><div data-v-03f3abee><h2 data-v-03f3abee>${ssrInterpolate(block.title || _ctx.$t("common.skins"))}</h2>`);
+					if (block.subtitle) _push(`<p data-v-03f3abee>${ssrInterpolate(block.subtitle)}</p>`);
 					else _push(`<!---->`);
 					_push(`</div>`);
 					_push(ssrRenderComponent(_component_LocaleLink, {
@@ -12124,7 +12231,7 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 					}, _parent));
 					_push(`</div>`);
 					if (skins.value.length) {
-						_push(`<div class="tile-grid home-editorial-grid" data-v-3a46aed7><!--[-->`);
+						_push(`<div class="tile-grid home-editorial-grid" data-v-03f3abee><!--[-->`);
 						ssrRenderList(skins.value, (a) => {
 							_push(ssrRenderComponent(_component_LocaleLink, {
 								key: a.slug,
@@ -12144,7 +12251,7 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 											title: a.game || a.title,
 											credit: a.image_credit
 										}, null, _parent, _scopeId));
-										_push(`<div class="visual-card-body" data-v-3a46aed7${_scopeId}><h3 data-v-3a46aed7${_scopeId}>${ssrInterpolate(a.title)}</h3><p data-v-3a46aed7${_scopeId}>${ssrInterpolate(a.summary)}</p></div>`);
+										_push(`<div class="visual-card-body" data-v-03f3abee${_scopeId}><h3 data-v-03f3abee${_scopeId}>${ssrInterpolate(a.title)}</h3><p data-v-03f3abee${_scopeId}>${ssrInterpolate(a.summary)}</p></div>`);
 									} else return [a.is_sample === true ? (openBlock(), createBlock(EditorialSample_default, {
 										key: 0,
 										slug: a.slug,
@@ -12176,8 +12283,8 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 					_push(`</section>`);
 				} else _push(`<!---->`);
 				if (block.id === "events" && !error.value) {
-					_push(`<section class="discovery-section" data-v-3a46aed7><div class="section-heading" data-v-3a46aed7><div data-v-3a46aed7><h2 data-v-3a46aed7>${ssrInterpolate(block.title || _ctx.$t("common.events"))}</h2>`);
-					if (block.subtitle) _push(`<p data-v-3a46aed7>${ssrInterpolate(block.subtitle)}</p>`);
+					_push(`<section class="discovery-section" data-v-03f3abee><div class="section-heading" data-v-03f3abee><div data-v-03f3abee><h2 data-v-03f3abee>${ssrInterpolate(block.title || _ctx.$t("common.events"))}</h2>`);
+					if (block.subtitle) _push(`<p data-v-03f3abee>${ssrInterpolate(block.subtitle)}</p>`);
 					else _push(`<!---->`);
 					_push(`</div>`);
 					_push(ssrRenderComponent(_component_LocaleLink, {
@@ -12194,7 +12301,7 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 					}, _parent));
 					_push(`</div>`);
 					if (events.value.length) {
-						_push(`<div class="tile-grid home-editorial-grid" data-v-3a46aed7><!--[-->`);
+						_push(`<div class="tile-grid home-editorial-grid" data-v-03f3abee><!--[-->`);
 						ssrRenderList(events.value, (a) => {
 							_push(ssrRenderComponent(_component_LocaleLink, {
 								key: a.slug,
@@ -12214,7 +12321,7 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 											title: a.game || a.title,
 											credit: a.image_credit
 										}, null, _parent, _scopeId));
-										_push(`<div class="visual-card-body" data-v-3a46aed7${_scopeId}><h3 data-v-3a46aed7${_scopeId}>${ssrInterpolate(a.title)}</h3><p data-v-3a46aed7${_scopeId}>${ssrInterpolate(a.summary)}</p></div>`);
+										_push(`<div class="visual-card-body" data-v-03f3abee${_scopeId}><h3 data-v-03f3abee${_scopeId}>${ssrInterpolate(a.title)}</h3><p data-v-03f3abee${_scopeId}>${ssrInterpolate(a.summary)}</p></div>`);
 									} else return [a.is_sample === true ? (openBlock(), createBlock(EditorialSample_default, {
 										key: 0,
 										slug: a.slug,
@@ -12246,8 +12353,8 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 					_push(`</section>`);
 				} else _push(`<!---->`);
 				if (block.id === "news" && !error.value) {
-					_push(`<section class="discovery-section" data-v-3a46aed7><div class="section-heading" data-v-3a46aed7><div data-v-3a46aed7><p class="eyebrow" data-v-3a46aed7>${ssrInterpolate(_ctx.$t("storefront.heroNewsEyebrow"))}</p><h2 data-v-3a46aed7>${ssrInterpolate(block.title || _ctx.$t("storefront.023"))}</h2>`);
-					if (block.subtitle) _push(`<p data-v-3a46aed7>${ssrInterpolate(block.subtitle)}</p>`);
+					_push(`<section class="discovery-section" data-v-03f3abee><div class="section-heading" data-v-03f3abee><div data-v-03f3abee><p class="eyebrow" data-v-03f3abee>${ssrInterpolate(_ctx.$t("storefront.heroNewsEyebrow"))}</p><h2 data-v-03f3abee>${ssrInterpolate(block.title || _ctx.$t("storefront.023"))}</h2>`);
+					if (block.subtitle) _push(`<p data-v-03f3abee>${ssrInterpolate(block.subtitle)}</p>`);
 					else _push(`<!---->`);
 					_push(`</div>`);
 					_push(ssrRenderComponent(_component_LocaleLink, {
@@ -12264,7 +12371,7 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 					}, _parent));
 					_push(`</div>`);
 					if (news.value.length) {
-						_push(`<div class="tile-grid home-editorial-grid" data-v-3a46aed7><!--[-->`);
+						_push(`<div class="tile-grid home-editorial-grid" data-v-03f3abee><!--[-->`);
 						ssrRenderList(news.value, (a) => {
 							_push(ssrRenderComponent(_component_LocaleLink, {
 								key: a.slug,
@@ -12284,7 +12391,7 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 											title: a.game || a.title,
 											credit: a.image_credit
 										}, null, _parent, _scopeId));
-										_push(`<div class="visual-card-body" data-v-3a46aed7${_scopeId}><h3 data-v-3a46aed7${_scopeId}>${ssrInterpolate(a.title)}</h3><p data-v-3a46aed7${_scopeId}>${ssrInterpolate(a.summary)}</p></div>`);
+										_push(`<div class="visual-card-body" data-v-03f3abee${_scopeId}><h3 data-v-03f3abee${_scopeId}>${ssrInterpolate(a.title)}</h3><p data-v-03f3abee${_scopeId}>${ssrInterpolate(a.summary)}</p></div>`);
 									} else return [a.is_sample === true ? (openBlock(), createBlock(EditorialSample_default, {
 										key: 0,
 										slug: a.slug,
@@ -12316,25 +12423,25 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 					_push(`</section>`);
 				} else _push(`<!---->`);
 				if (block.id === "contact" && (block.title || block.subtitle || contactLinks.value.length || unref(websiteSettings).contact.email || unref(websiteSettings).contact.phone)) {
-					_push(`<section class="surface" data-v-3a46aed7><h2 data-v-3a46aed7>${ssrInterpolate(block.title || _ctx.$t("app.012"))}</h2>`);
-					if (block.subtitle) _push(`<p data-v-3a46aed7>${ssrInterpolate(block.subtitle)}</p>`);
+					_push(`<section class="surface" data-v-03f3abee><h2 data-v-03f3abee>${ssrInterpolate(block.title || _ctx.$t("app.012"))}</h2>`);
+					if (block.subtitle) _push(`<p data-v-03f3abee>${ssrInterpolate(block.subtitle)}</p>`);
 					else _push(`<!---->`);
-					if (unref(websiteSettings).contact.email) _push(`<p data-v-3a46aed7><a${ssrRenderAttr("href", "mailto:" + unref(websiteSettings).contact.email)} data-v-3a46aed7>${ssrInterpolate(unref(websiteSettings).contact.email)}</a></p>`);
+					if (unref(websiteSettings).contact.email) _push(`<p data-v-03f3abee><a${ssrRenderAttr("href", "mailto:" + unref(websiteSettings).contact.email)} data-v-03f3abee>${ssrInterpolate(unref(websiteSettings).contact.email)}</a></p>`);
 					else _push(`<!---->`);
 					_push(`<!--[-->`);
 					ssrRenderList(contactLinks.value, ([label, href]) => {
-						_push(`<p data-v-3a46aed7><a${ssrRenderAttr("href", href)} rel="noopener noreferrer" target="_blank" data-v-3a46aed7>${ssrInterpolate(label)}</a></p>`);
+						_push(`<p data-v-03f3abee><a${ssrRenderAttr("href", href)} rel="noopener noreferrer" target="_blank" data-v-03f3abee>${ssrInterpolate(label)}</a></p>`);
 					});
 					_push(`<!--]-->`);
-					if (unref(websiteSettings).contact.phone) _push(`<p data-v-3a46aed7><a${ssrRenderAttr("href", "tel:" + unref(websiteSettings).contact.phone)} data-v-3a46aed7>${ssrInterpolate(unref(websiteSettings).contact.phone)}</a></p>`);
+					if (unref(websiteSettings).contact.phone) _push(`<p data-v-03f3abee><a${ssrRenderAttr("href", "tel:" + unref(websiteSettings).contact.phone)} data-v-03f3abee>${ssrInterpolate(unref(websiteSettings).contact.phone)}</a></p>`);
 					else _push(`<!---->`);
 					_push(`</section>`);
 				} else _push(`<!---->`);
 				_push(`<!--]-->`);
 			});
-			_push(`<!--]--><section class="help-strip" data-v-3a46aed7>`);
+			_push(`<!--]--><section class="help-strip" data-v-03f3abee>`);
 			_push(ssrRenderComponent(unref(ShieldCheck), { size: 28 }, null, _parent));
-			_push(`<div data-v-3a46aed7><h2 data-v-3a46aed7>${ssrInterpolate(_ctx.$t("common.faq"))} · ${ssrInterpolate(_ctx.$t("storefront.031"))}</h2><p data-v-3a46aed7>${ssrInterpolate(_ctx.$t("storefront.032"))}</p></div>`);
+			_push(`<div data-v-03f3abee><h2 data-v-03f3abee>${ssrInterpolate(_ctx.$t("common.faq"))} · ${ssrInterpolate(_ctx.$t("storefront.031"))}</h2><p data-v-03f3abee>${ssrInterpolate(_ctx.$t("storefront.032"))}</p></div>`);
 			_push(ssrRenderComponent(_component_LocaleLink, { to: "/faq" }, {
 				default: withCtx((_, _push, _parent, _scopeId) => {
 					if (_push) _push(`${ssrInterpolate(_ctx.$t("common.faq"))}`);
@@ -12366,7 +12473,7 @@ Storefront_vue_vue_type_script_setup_true_lang_default.setup = (props, ctx) => {
 	(ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("src/pages/Storefront.vue");
 	return _sfc_setup ? _sfc_setup(props, ctx) : void 0;
 };
-var Storefront_default = /*#__PURE__*/ _plugin_vue_export_helper_default(Storefront_vue_vue_type_script_setup_true_lang_default, [["__scopeId", "data-v-3a46aed7"]]);
+var Storefront_default = /*#__PURE__*/ _plugin_vue_export_helper_default(Storefront_vue_vue_type_script_setup_true_lang_default, [["__scopeId", "data-v-03f3abee"]]);
 var business_pages_default = {
 	about: {
 		"title": "เกี่ยวกับ SocialOne",
@@ -12478,10 +12585,10 @@ async function createApplication(url, snapshot, server = false, browserLocation 
 		websiteLocale = "th";
 	}
 	const preferredLocale = savedLocale || websiteLocale;
-	const gamePage = () => import("./assets/Games-BnH4G_0f.js");
+	const gamePage = () => import("./assets/Games-Umy62AWd.js");
 	if (!server && /^\/games\/?(?:[?#]|$)/.test(stripLocale(url))) {
 		gamePage().catch(() => void 0);
-		import("./assets/PublicCatalog-DAudsm_P.js").then((n) => n.n).catch(() => void 0);
+		import("./assets/PublicCatalog-CqaLXV7w.js").then((n) => n.n).catch(() => void 0);
 	}
 	const initialIdentity = !server && !snapshot ? api("me") : void 0;
 	initialIdentity?.catch(() => void 0);
@@ -12501,8 +12608,8 @@ async function createApplication(url, snapshot, server = false, browserLocation 
 		account: true,
 		customer: true
 	};
-	const accountPage = () => import("./assets/CustomerAccount-DPcXZGT5.js");
-	const historyPage = () => import("./assets/CustomerHistory-D2dSkKAu.js");
+	const accountPage = () => import("./assets/CustomerAccount-DH7eNQvM.js");
+	const historyPage = () => import("./assets/CustomerHistory-Dj3HClMp.js");
 	const router = createRouter({
 		history: server ? createMemoryHistory(storefrontBase) : createStorefrontHistory(),
 		routes: [{
@@ -12515,26 +12622,26 @@ async function createApplication(url, snapshot, server = false, browserLocation 
 				},
 				{
 					path: "shop/:sku",
-					component: () => import("./assets/DocumentDetail-C_w54hjG.js"),
+					component: () => import("./assets/DocumentDetail-zV3K3m0j.js"),
 					props: { domain: "shop" }
 				},
 				{
 					path: "offers/gear",
-					component: () => import("./assets/AffiliateMarketplace-BQnggKSx.js"),
+					component: () => import("./assets/AffiliateMarketplace-BcDmoERt.js"),
 					props: { market: "gear" }
 				},
 				{
 					path: "offers/membership",
-					component: () => import("./assets/AffiliateMarketplace-BQnggKSx.js"),
+					component: () => import("./assets/AffiliateMarketplace-BcDmoERt.js"),
 					props: { market: "membership" }
 				},
 				{
 					path: "game-accounts",
-					component: () => import("./assets/GameAccounts-D4yu6clc.js")
+					component: () => import("./assets/GameAccounts-CMzAQCmS.js")
 				},
 				{
 					path: "news/:slug",
-					component: () => import("./assets/DocumentDetail-C_w54hjG.js"),
+					component: () => import("./assets/DocumentDetail-zV3K3m0j.js"),
 					props: { domain: "news" }
 				},
 				{
@@ -12548,11 +12655,11 @@ async function createApplication(url, snapshot, server = false, browserLocation 
 				},
 				{
 					path: "games/:id",
-					component: () => import("./assets/GameDetail-rkNFeUxd.js")
+					component: () => import("./assets/GameDetail-D0CA_aOf.js")
 				},
 				{
 					path: "events",
-					component: () => import("./assets/EventCalendar-DhEtPHzx.js")
+					component: () => import("./assets/EventCalendar-BmHm_P2E.js")
 				},
 				{
 					path: "account",
@@ -12570,11 +12677,11 @@ async function createApplication(url, snapshot, server = false, browserLocation 
 				},
 				{
 					path: "recovery",
-					component: () => import("./assets/CustomerRecovery-BH8wKgOu.js")
+					component: () => import("./assets/CustomerRecovery-BUDV9iF0.js")
 				},
 				{
 					path: "dashboard",
-					component: () => import("./assets/CustomerDashboard-C7EgT5jx.js"),
+					component: () => import("./assets/CustomerDashboard-BIOwLc31.js"),
 					meta: customer
 				},
 				{
@@ -12615,93 +12722,93 @@ async function createApplication(url, snapshot, server = false, browserLocation 
 				},
 				{
 					path: "deposit",
-					component: () => import("./assets/CustomerDeposit-BPsUNzp-.js"),
+					component: () => import("./assets/CustomerDeposit-CcUnT2j9.js"),
 					meta: customer
 				},
 				{
 					path: "cart",
-					component: () => import("./assets/ShopCart-BBCAOF2f.js").then((n) => n.n),
+					component: () => import("./assets/ShopCart-B34UCqoQ.js").then((n) => n.n),
 					props: { standalone: true },
 					meta: customer
 				},
 				{
 					path: "wishlist",
-					component: () => import("./assets/CustomerSaved-DYikke88.js"),
+					component: () => import("./assets/CustomerSaved-dcsemofe.js"),
 					props: { page: "wishlist" },
 					meta: customer
 				},
 				{
 					path: "followed-games",
-					component: () => import("./assets/CustomerSaved-DYikke88.js"),
+					component: () => import("./assets/CustomerSaved-dcsemofe.js"),
 					props: { page: "followedGames" },
 					meta: customer
 				},
 				{
 					path: "shop",
-					component: () => import("./assets/Shop-C_chku02.js")
+					component: () => import("./assets/Shop-DtfEklv_.js")
 				},
 				{
 					path: "news",
-					component: () => import("./assets/Content-C2cnsxFK.js"),
+					component: () => import("./assets/Content-DSlBbfAU.js"),
 					props: { section: "news" }
 				},
 				{
 					path: "skins",
-					component: () => import("./assets/Content-C2cnsxFK.js"),
+					component: () => import("./assets/Content-DSlBbfAU.js"),
 					props: { section: "skins" }
 				},
 				{
 					path: "promotions",
-					component: () => import("./assets/Content-C2cnsxFK.js"),
+					component: () => import("./assets/Content-DSlBbfAU.js"),
 					props: { section: "promotions" }
 				},
 				{
 					path: "help",
-					component: () => import("./assets/Help-B5K116rq.js")
+					component: () => import("./assets/Help-CcCiNBFd.js")
 				},
 				{
 					path: "support",
-					component: () => import("./assets/SupportDesk-C0WNQlJD.js").then((n) => n.n),
+					component: () => import("./assets/SupportDesk-DgnlA8us.js").then((n) => n.n),
 					props: { standalone: true },
 					meta: customer
 				},
 				...["policies", ...Object.keys(business_pages_default)].map((path) => ({
 					path,
-					component: () => import("./assets/BusinessPages-CtnztblW.js")
+					component: () => import("./assets/BusinessPages-Cugflktz.js")
 				})),
 				{
 					path: "faq",
-					component: () => import("./assets/Help-B5K116rq.js")
+					component: () => import("./assets/Help-CcCiNBFd.js")
 				},
 				{
 					path: "knowledge",
-					component: () => import("./assets/Help-B5K116rq.js")
+					component: () => import("./assets/Help-CcCiNBFd.js")
 				},
 				{
 					path: "guides",
-					component: () => import("./assets/Help-B5K116rq.js")
+					component: () => import("./assets/Help-CcCiNBFd.js")
 				},
 				{
 					path: "guides/:slug",
-					component: () => import("./assets/Help-B5K116rq.js")
+					component: () => import("./assets/Help-CcCiNBFd.js")
 				},
 				{
 					path: "game-guides",
-					component: () => import("./assets/Help-B5K116rq.js")
+					component: () => import("./assets/Help-CcCiNBFd.js")
 				},
 				{
 					path: "payment-guides",
-					component: () => import("./assets/Help-B5K116rq.js")
+					component: () => import("./assets/Help-CcCiNBFd.js")
 				},
 				{
 					path: "purchases",
-					component: () => import("./assets/MyMarket-CX2Ysf_r.js"),
+					component: () => import("./assets/MyMarket-BWmobnxQ.js"),
 					props: { page: "purchases" },
 					meta: customer
 				},
 				{
 					path: "notifications",
-					component: () => import("./assets/MyMarket-CX2Ysf_r.js"),
+					component: () => import("./assets/MyMarket-BWmobnxQ.js"),
 					props: { page: "notifications" },
 					meta: account
 				},
@@ -12713,7 +12820,7 @@ async function createApplication(url, snapshot, server = false, browserLocation 
 				},
 				{
 					path: "history/:kind(social|game|shop)/:id(\\d+)",
-					component: () => import("./assets/CustomerOrder-DqiP2ZAE.js"),
+					component: () => import("./assets/CustomerOrder-Jx5Uhxcd.js"),
 					meta: customer
 				},
 				{
@@ -12730,21 +12837,21 @@ async function createApplication(url, snapshot, server = false, browserLocation 
 				},
 				{
 					path: "admin-market",
-					component: () => import("./assets/AdminMarket-CQETOcuk.js"),
+					component: () => import("./assets/AdminMarket-DbT6nD9C.js"),
 					meta: account
 				},
 				{
 					path: "admin/affiliate",
-					component: () => import("./assets/AffiliateAdmin-IyBPhbnO.js"),
+					component: () => import("./assets/AffiliateAdmin-BE2Uj7bA.js"),
 					meta: account
 				},
 				{
 					path: "services",
-					component: () => import("./assets/SocialCatalog-BQ83Ql9O.js")
+					component: () => import("./assets/SocialCatalog-CUdbGPmU.js")
 				},
 				{
 					path: "service-simulation",
-					component: () => import("./assets/Portal-BU5hoWzy.js"),
+					component: () => import("./assets/Portal-BjEoizBx.js"),
 					props: { page: "services" },
 					meta: account
 				},
@@ -12759,7 +12866,7 @@ async function createApplication(url, snapshot, server = false, browserLocation 
 				},
 				{
 					path: "admin",
-					component: () => import("./assets/AdminCenter-CuW7GiPh.js"),
+					component: () => import("./assets/AdminCenter-CYp2yjYu.js"),
 					meta: account
 				},
 				{
@@ -12783,7 +12890,7 @@ async function createApplication(url, snapshot, server = false, browserLocation 
 				},
 				{
 					path: ":pathMatch(.*)*",
-					component: () => import("./assets/NotFound-DdH0kHt0.js")
+					component: () => import("./assets/NotFound-B5N7vkqF.js")
 				}
 			]
 		}]
@@ -12903,4 +13010,4 @@ async function render(url, snapshot, context = {}) {
 	const { app } = await createApplication(url, snapshot, true);
 	return renderToString(app, context);
 }
-export { api as A, normalizeWebsiteSettings as C, publicDetailRoute as D, matchesSocialOfferSearch as E, locales$1 as F, stripLocale as I, remembersDisplay as L, money as M, requestError as N, _plugin_vue_export_helper_default as O, localeCode as P, usePublicData as R, defaultWebsiteSettings as S, useRecentShopViews as T, intersectsMonth as _, EmptyPanel_default as a, cn$1 as b, businessMeta, renderSlotFragments as c, pendingLabel as d, sampleLabel as f, contentStatus as g, unavailableLabel as h, business_pages_default as i, displayLocale as j, LocaleLink_default as k, MediaCover_default as l, syncedPackagesLabel as m, productCategories as n, Button_default as o, syncLabel as p, thaiDate as r, render, Primitive as s, isValidShopSku as t, EditorialSample_default as u, promotionStatus as v, useSession as w, render$5 as x, useDuplicateGameNames as y, useI18n as z };
+export { LocaleLink_default as A, useI18n as B, pendingLabel as C, syncedPackagesLabel as D, syncLabel as E, localeCode as F, locales$1 as I, stripLocale as L, displayLocale as M, money as N, unavailableLabel as O, requestError as P, remembersDisplay as R, publicDetailRoute as S, sampleLabel as T, defaultWebsiteSettings as _, EmptyPanel_default as a, useRecentShopViews as b, businessMeta, renderSlotFragments as c, contentStatus as d, intersectsMonth as f, render$5 as g, cn$1 as h, business_pages_default as i, api as j, _plugin_vue_export_helper_default as k, MediaCover_default as l, useDuplicateGameNames as m, productCategories as n, Button_default as o, promotionStatus as p, thaiDate as r, render, Primitive as s, isValidShopSku as t, EditorialSample_default as u, normalizeWebsiteSettings as v, priceReviewLabel as w, matchesSocialOfferSearch as x, useSession as y, usePublicData as z };

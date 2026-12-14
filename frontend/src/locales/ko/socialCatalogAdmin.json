@@ -49,5 +49,19 @@
   "048": "페이지",
   "049": "다음",
   "050": "제한 사유 저장",
-  "sourcePriceHistory": "공급업체 가격 이력"
+  "sourcePriceHistory": "공급업체 가격 이력",
+  "pending": "검토 대기",
+  "approved": "승인됨",
+  "published": "게시됨",
+  "rejected": "거부됨",
+  "reviewed": "검토 완료",
+  "rejectAction": "서비스 거부",
+  "state": {
+    "draft": "초안",
+    "approved": "승인됨",
+    "published": "게시됨",
+    "disabled": "비활성화됨",
+    "restricted": "제한됨",
+    "rejected": "거부됨"
+  }
 }

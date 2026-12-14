@@ -20,7 +20,8 @@
 .topup-game-card:has(.media-cover--compact) button { padding: .4rem; text-align: start; }
 .topup-game-card:has(.media-cover--compact) button[aria-pressed=true] strong { padding-inline-end: 1.5rem; }
 .topup-game-card:has(.media-cover--compact) a { padding-inline: .5rem; }
-.topup-game-card .topup-game-cover.media-cover--compact { order: 1; box-shadow: none; outline: none; }
+.topup-game-card .topup-game-cover.media-cover--compact { order: 1; inline-size: 2.75rem; box-shadow: none; outline: none; }
+.topup-game-card .topup-game-cover.media-cover--compact .cover-status { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 .topup-flow {
   display: grid;

@@ -4,6 +4,7 @@ from contextlib import contextmanager, nullcontext
 from types import SimpleNamespace
 
 import pytest
+from celery.exceptions import Retry
 
 from app.providers import social_sync
 from app.workers import celery_app as worker
@@ -110,6 +111,41 @@ def test_term_snapshot_does_not_query_balance_after_catalog_rate_limit(monkeypat
     monkeypatch.setattr(worker.game_topup, 'process_provider', process)
     assert worker.run_term_snapshot(object()) == 'read_failed'
     assert calls == ['scheduled-sync']
+
+
+@pytest.mark.parametrize(('task_name', 'kwargs', 'delay'), [
+    ('sync_catalog', {'force': True}, 60),
+    ('sync_social_catalog', {'origin': 'manual'}, 30),
+])
+def test_busy_manual_sync_retries_and_records_terminal_failure(monkeypatch, task_name, kwargs, delay):
+    failures = []
+    db = SimpleNamespace(try_catalog_sync=lambda _provider: False, rollback=lambda: None,
+                         commit=lambda: None, execute=lambda _query, params: failures.append(json.loads(params[0])))
+    monkeypatch.setattr(worker, 'domain', lambda: nullcontext(SimpleNamespace(db=lambda: nullcontext(db))))
+    monkeypatch.setattr(worker.legacy, 'provider_enabled', lambda: True)
+    monkeypatch.setattr(worker.legacy.socialone, 'provider_allowed', lambda _db: True)
+    monkeypatch.setattr(worker.game_topup, 'record_sync',
+                        lambda _db, action, outcome, _started: failures.append((action, outcome)))
+    task = getattr(worker, task_name)
+    retries = []
+
+    def retry(*, countdown):
+        retries.append(countdown)
+        return Retry()
+
+    monkeypatch.setattr(task, 'retry', retry)
+    with pytest.raises(Retry):
+        task(**kwargs)
+    assert retries == [delay] and failures == []
+
+    task.push_request(retries=task.max_retries)
+    try:
+        with pytest.raises(RuntimeError):
+            task.run(**kwargs)
+    finally:
+        task.pop_request()
+    expected = ('sync', 'SYNC_IN_PROGRESS') if task_name == 'sync_catalog' else {'origin': 'manual', 'http_status': 409}
+    assert retries == [delay] and failures == [expected]
 
 
 def test_admin_social_schedule_records_a_redacted_failure_once(monkeypatch):

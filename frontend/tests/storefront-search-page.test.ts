@@ -8,9 +8,10 @@ import { makeI18n, messagesFor } from '../src/i18n'
 import Storefront from '../src/pages/Storefront.vue'
 import { PublicKey, type PublicData } from '../src/public-data'
 import type { StorefrontSearchPage, StorefrontSearchResult } from '../src/services/storefront-search'
+import { sampleLabel } from '../src/services/sample-label'
 
 const apiMock = vi.hoisted(() => vi.fn())
-vi.mock('../src/services/api', () => ({ api: apiMock }))
+vi.mock('../src/services/api', () => ({ api: apiMock, money: (amount: number) => `฿${amount}` }))
 const dummyPage = defineComponent({ template: '<div />' })
 
 function reply(name: string, page = 1, total = 26): StorefrontSearchPage {
@@ -67,6 +68,29 @@ it('keeps snapshot preview links source-qualified while waiting for the server r
   expect(wrapper.attributes('aria-busy')).toBe('false')
   expect(wrapper.text()).toContain('Confirmed result')
   expect(wrapper.text()).not.toContain('Preview game')
+  wrapper.unmount()
+})
+
+it('keeps the sample label on local product search previews', async () => {
+  apiMock.mockReset().mockImplementation(() => new Promise(() => {}))
+  const router = createRouter({ history: createMemoryHistory(), routes: [
+    { path: '/:locale/:rest(.*)*', component: dummyPage },
+  ] })
+  await router.push('/en/?q=sample')
+  const snapshot: PublicData = {
+    locale: 'en', page: 'home', fixtures: false,
+    catalog: { games: [], services: [] },
+    shop: { products: [{ id: 9, sku: 'LICENSE-SAMPLE-9', name: 'Sample product', category: 'license',
+      game: 'Game', platform: 'PC', description: 'Sample product description', region: 'Global',
+      warranty: 'Sample terms', price: 100, stock: 0, featured: false, is_sample: true }], recommended: [] },
+    articles: [], faq: [], locales: [],
+  }
+  const wrapper = mount(Storefront, { global: {
+    plugins: [router, await makeI18n('en')], components: { LocaleLink },
+    provide: { [PublicKey]: shallowRef(snapshot) },
+  } })
+  const search = wrapper.getComponent(StorefrontSearch)
+  expect(search.get('.search-result-sample').text()).toBe(sampleLabel('en'))
   wrapper.unmount()
 })
 

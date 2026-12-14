@@ -1,11 +1,11 @@
 """Periodic read-only provider work and wallet reconciliation."""
-import json
 import os
 import time
 from collections.abc import Iterator
 from contextlib import contextmanager
 from types import SimpleNamespace
 
+import provider_sync
 from celery import Celery
 from sqlalchemy import text
 
@@ -75,12 +75,20 @@ def poll_existing() -> None:
         game_topup.poll_once(api, int(time.time()))
 
 
-@celery_app.task(name="socialone.sync_catalog", soft_time_limit=600, time_limit=660)
-def sync_catalog(force: bool = False) -> None:
+@celery_app.task(name="socialone.sync_catalog", bind=True, max_retries=12, soft_time_limit=600, time_limit=660)
+def sync_catalog(task, force: bool = False) -> None:
     interval = game_topup.sync_interval()
     if not force and (not interval or not term24.enabled()):
         return
     with domain() as api, api.db() as db:
+        if not provider_sync.catalog_sync_available(db, '24term'):
+            if force:
+                if task.request.retries < task.max_retries:
+                    raise task.retry(countdown=60)
+                game_topup.record_sync(db, 'sync', 'SYNC_IN_PROGRESS', time.monotonic())
+                db.commit()
+                raise RuntimeError('24term manual sync remained busy')
+            return
         if force:
             game_topup.process_provider(db, 'sync')
             return
@@ -96,7 +104,9 @@ def run_term_snapshot(db):
     try:
         game_topup.process_provider(db, 'scheduled-sync')
         game_topup.process_provider(db, 'balance')
-    except term24.ProviderError:
+    except term24.ProviderError as error:
+        if error.code == 'SYNC_IN_PROGRESS':
+            return 'busy'
         # The domain records the outcome for each read before raising.
         return 'read_failed'
     return 'ok'
@@ -116,15 +126,19 @@ def reconcile_wallet() -> None:
         engine.dispose()
 
 
-@celery_app.task(name='socialone.sync_social', soft_time_limit=90, time_limit=100)
-def sync_social_catalog(origin='manual'):
-    if not legacy.provider_enabled():
+@celery_app.task(name='socialone.sync_social', bind=True, max_retries=4, soft_time_limit=90, time_limit=100)
+def sync_social_catalog(task, origin='manual'):
+    configured = legacy.provider_enabled()
+    if not configured and origin == 'scheduled':
         return
     with domain() as api, api.db() as db:
+        if not configured:
+            social_sync.record_failure(db, origin, 503)
+            raise RuntimeError('24Social read-only worker is unconfigured')
         if origin == 'scheduled':
-            if not legacy.socialone.provider_allowed(db) or db.execute(
-                "SELECT 1 FROM admin_provider_schedules WHERE provider='24social'"
-            ).fetchone():
+            if not legacy.socialone.provider_allowed(db) or not provider_sync.catalog_sync_available(db, '24social'):
+                return
+            if db.execute("SELECT 1 FROM admin_provider_schedules WHERE provider='24social'").fetchone():
                 return
             # The durable receipt also spaces attempts after an upstream failure.
             if db.execute("""SELECT 1 FROM provider_sync_log WHERE action='services'
@@ -132,7 +146,13 @@ def sync_social_catalog(origin='manual'):
                 return
         try:
             return run_social_snapshot(db, origin)
-        except legacy.ApiError:
+        except legacy.ApiError as error:
+            if error.code == 409:
+                if origin == 'scheduled':
+                    return None
+                if task.request.retries < task.max_retries:
+                    raise task.retry(countdown=30) from None
+                social_sync.record_failure(db, origin, 409)
             raise RuntimeError('24Social read-only sync failed') from None
 
 
@@ -141,9 +161,8 @@ def run_social_snapshot(db, origin):
         return social_sync.sync_social(db, origin=origin)
     except legacy.ApiError as error:
         db.rollback()
-        summary = json.dumps({'origin': origin, 'http_status': error.code})
-        db.execute("INSERT INTO provider_sync_log(action,outcome,summary) VALUES('services','read_failed',?)", (summary,))
-        db.commit()
+        if error.code != 409:
+            social_sync.record_failure(db, origin, error.code)
         raise
 
 
@@ -158,8 +177,8 @@ def read_provider_snapshot(provider):
                 return 'unconfigured'
             try:
                 run_social_snapshot(db, 'admin_schedule')
-            except legacy.ApiError:
-                return 'read_failed'
+            except legacy.ApiError as error:
+                return 'busy' if error.code == 409 else 'read_failed'
     return 'ok'
 
 
@@ -180,7 +199,8 @@ def admin_provider_schedules(provider):
             except (legacy.ApiError, term24.ProviderError):
                 outcome = 'read_failed'
             db.execute(text("""UPDATE admin_provider_schedules SET last_attempt_at=clock_timestamp(),
-                next_run_at=clock_timestamp()+make_interval(mins=>interval_minutes),last_outcome=:outcome
+                next_run_at=clock_timestamp()+make_interval(mins=>CASE WHEN :outcome='busy'
+                    THEN 1 ELSE interval_minutes END),last_outcome=:outcome
                 WHERE provider=:provider"""), {'provider': provider, 'outcome': outcome})
     finally:
         engine.dispose()

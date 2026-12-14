@@ -3,6 +3,7 @@ export const isValidShopSku = (value: unknown): value is string =>
   typeof value === 'string' && /^[A-Z0-9][A-Z0-9_-]{1,39}$/.test(value)
 
 export interface Product {
+  is_sample?: boolean
   image_credit?: string | null
   localized_slug?: string
   image_alt?: string

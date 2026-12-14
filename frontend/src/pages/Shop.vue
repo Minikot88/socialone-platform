@@ -11,6 +11,7 @@ import MediaCover from '../components/MediaCover.vue'
 import { useSession } from '../stores/session'
 import { useRecentShopViews } from '../stores/recent-shop-views'
 import ShopCart from '../components/ShopCart.vue'
+import { sampleLabel } from '../services/sample-label'
 
 interface CheckoutQuote {
   product_id: number
@@ -263,6 +264,7 @@ watch(() => session.account?.id, (id) => {
     <h2 id="shop-recommended-heading">{{ $t('shop.recommendedProducts') }}</h2>
     <div class="tile-grid shop-recommended-grid">
       <article v-for="item in recommendedProducts" :key="item.id" class="surface product-tile">
+        <small v-if="item.is_sample" class="product-sample-label">{{ sampleLabel(locale) }}</small>
         <MediaCover :src="item.image" :alt="item.image_alt" :title="item.name" :kind="item.platform" />
         <h3><LocaleLink :to="productDestination(item)">{{ item.name }}</LocaleLink></h3>
         <p>{{ item.game }} · {{ item.platform }} · {{ item.region }}</p>
@@ -274,6 +276,7 @@ watch(() => session.account?.id, (id) => {
     <h2 id="shop-recently-viewed-heading">{{ $t('shop.recentlyViewed') }}</h2>
     <div class="tile-grid shop-recommended-grid">
       <article v-for="item in recentProducts" :key="item.id" class="surface product-tile">
+        <small v-if="item.is_sample" class="product-sample-label">{{ sampleLabel(locale) }}</small>
         <MediaCover :src="item.image" :alt="item.image_alt" :title="item.name" :kind="item.platform" />
         <h3><LocaleLink :to="productDestination(item)">{{ item.name }}</LocaleLink></h3>
         <p>{{ item.game }} · {{ item.platform }} · {{ item.region }}</p>
@@ -304,6 +307,7 @@ watch(() => session.account?.id, (id) => {
   <p v-else-if="catalog && !items.length" role="status">{{ $t('shop.008') }}</p>
   <section v-else class="tile-grid shop-product-grid">
     <article v-for="item in items" :key="item.id" class="surface product-tile">
+      <small v-if="item.is_sample" class="product-sample-label">{{ sampleLabel(locale) }}</small>
       <MediaCover :src="item.image" :alt="item.image_alt" :title="item.name" :kind="item.platform" />
       <h2><LocaleLink :to="productDestination(item)">{{ item.name }}</LocaleLink></h2><p>{{ item.game }} · {{ item.platform }} · {{ item.region }}</p>
       <p>{{ item.description }}</p>
@@ -323,6 +327,7 @@ watch(() => session.account?.id, (id) => {
 
 <style scoped>
 .commerce-toolbar { border-radius: var(--radius-card); border-color: var(--border); background: var(--surface-raised); }
+.product-sample-label { display: block; width: fit-content; color: var(--secondary); font-size: .8rem; font-weight: 700; }
 .shop-recommendations { margin-block: var(--space-grid); padding: var(--space-panel); min-inline-size: 0; }
 .shop-recommendations h2 { margin: 0 0 .75rem; }
 .shop-recommended-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr)); gap: var(--space-grid); }

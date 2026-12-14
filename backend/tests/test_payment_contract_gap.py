@@ -49,3 +49,36 @@ def test_retrieved_charge_must_have_a_matching_test_source(tmp_path, source_chan
     else:
         with pytest.raises(PaymentVerificationError):
             validate_charge(row, retrieved, row['merchant'])
+
+
+@pytest.mark.parametrize('field', ['amount', 'refunded_amount'])
+def test_retrieved_charge_rejects_boolean_minor_unit_amounts(tmp_path, field):
+    reference = UUID('f91dd6c1-bdb8-44d3-8a8d-805fdd5a2914')
+    row = {'merchant': 'account_test_fixture', 'charge_id': 'chrg_test_fixture',
+           'amount': 1, 'currency': 'THB', 'method': 'promptpay', 'reference': reference}
+    charge = {'object': 'charge', 'id': row['charge_id'], 'amount': 1,
+              'currency': 'THB', 'livemode': False, 'status': 'successful', 'paid': True,
+              'refunded_amount': 0, 'metadata': {'socialone_reference': str(reference)},
+              'source': {'object': 'source', 'type': 'promptpay', 'id': 'src_test_fixture',
+                         'amount': 1, 'currency': 'THB', 'livemode': False}}
+    charge[field] = True
+    key_file = tmp_path / 'fixture-key'
+    key_file.write_text('skey_test_fixture')
+    requests = []
+    expected_url = 'https://api.omise.co/charges/chrg_test_fixture'
+
+    def respond(request):
+        requests.append((request.method, str(request.url)))
+        assert request.method == 'GET'
+        assert str(request.url) == expected_url
+        return httpx.Response(200, json=charge)
+
+    adapter = OmiseSandbox(key_file, transport=httpx.MockTransport(respond))
+    try:
+        retrieved = adapter.retrieve_charge(row['charge_id'])
+    finally:
+        adapter.close()
+
+    with pytest.raises(PaymentVerificationError):
+        validate_charge(row, retrieved, row['merchant'])
+    assert requests == [('GET', expected_url)]

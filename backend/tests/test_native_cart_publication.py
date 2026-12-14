@@ -78,3 +78,17 @@ def test_native_quote_rechecks_all_cart_items_before_confirmation(lock, monkeypa
     assert ('FOR UPDATE OF p' in str(db.execute.call_args.args[0])) is lock
     db.execute.assert_called_once()
     db.scalar.assert_not_called()
+
+
+def test_native_quote_rejects_reserved_sample_marker(monkeypatch):
+    db = Mock()
+    row = dict(name='Synthetic', price=100, cost=20, warranty='test', state='published',
+               content_origin='admin', publication_verified=True, resale_record='QA_SAMPLE_FIXTURE_V1',
+               is_sample=True, quantity=1, stock=1, id=PRODUCT)
+    db.execute.return_value.mappings.return_value.all.return_value = [row]
+    monkeypatch.setattr(commerce, 'require_visible', Mock(return_value=None))
+    with pytest.raises(HTTPException) as error:
+        commerce.cart_quote(db, CUSTOMER, '')
+    assert error.value.status_code == 409
+    assert 'ตัวอย่าง' in error.value.detail
+    db.scalar.assert_not_called()

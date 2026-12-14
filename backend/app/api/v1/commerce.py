@@ -100,13 +100,15 @@ def apply_checkout_fee(charges, fee: int):
 
 def cart_quote(db, user, coupon, *, lock=False):
     query = """
-        SELECT p.id,p.name,p.price,p.cost,p.warranty,p.state,p.content_origin,p.publication_verified,c.quantity,
+        SELECT p.id,p.name,p.price,p.cost,p.warranty,p.state,p.content_origin,p.publication_verified,p.resale_record,
+            (p.resale_record IN ('SYNTHETIC','QA_SAMPLE_FIXTURE_V1')) AS is_sample,c.quantity,
             (SELECT count(*) FROM shop_inventory i WHERE i.product_id=p.id AND i.order_id IS NULL AND NOT i.withdrawn
               AND NOT EXISTS(SELECT 1 FROM shop_reservations r WHERE r.inventory_id=i.id AND r.expires_at>now() AND r.user_id<>:uid)) AS stock
         FROM shop_cart c JOIN shop_products p ON p.id=c.product_id
         WHERE c.user_id=:uid ORDER BY p.id FOR UPDATE OF p
     """ if lock else """
-        SELECT p.id,p.name,p.price,p.cost,p.warranty,p.state,p.content_origin,p.publication_verified,c.quantity,
+        SELECT p.id,p.name,p.price,p.cost,p.warranty,p.state,p.content_origin,p.publication_verified,p.resale_record,
+            (p.resale_record IN ('SYNTHETIC','QA_SAMPLE_FIXTURE_V1')) AS is_sample,c.quantity,
             (SELECT count(*) FROM shop_inventory i WHERE i.product_id=p.id AND i.order_id IS NULL AND NOT i.withdrawn
               AND NOT EXISTS(SELECT 1 FROM shop_reservations r WHERE r.inventory_id=i.id AND r.expires_at>now() AND r.user_id<>:uid)) AS stock
         FROM shop_cart c JOIN shop_products p ON p.id=c.product_id
@@ -119,6 +121,8 @@ def cart_quote(db, user, coupon, *, lock=False):
         raise HTTPException(409, 'ตะกร้ารองรับไม่เกิน 20 ชิ้น')
     for row in rows:
         require_visible(db, 'product', row['id'])
+        if (not fixture_mode() or native_preview()) and row.get('is_sample', False):
+            raise HTTPException(409, 'ตะกร้ามีสินค้าตัวอย่างที่ไม่พร้อมจำหน่าย')
         if row['state'] != 'published' or row['stock'] < row['quantity'] or (not fixture_mode() and (row['content_origin'] != 'admin' or not row['publication_verified'])):
             raise HTTPException(409, 'สินค้าปิดขายหรือสต็อกไม่เพียงพอ: ' + row['name'])
         if row['price'] < max(1, row['cost']):
@@ -148,12 +152,17 @@ def cart_quote(db, user, coupon, *, lock=False):
     fee_bps = read_values(db)['checkout_fee_bps']
     fee = checkout_fee(discounted_total, fee_bps)
     total = discounted_total + fee
-    items = [{k: r[k] for k in ('id', 'name', 'price', 'quantity', 'warranty')} for r in rows]
+    items = [{**{k: r[k] for k in ('id', 'name', 'price', 'quantity', 'warranty')},
+              'is_sample': bool(r.get('is_sample', False))} for r in rows]
     receipt = {'items': items, 'subtotal': subtotal, 'total': total, 'discount': subtotal-discounted_total,
                'fee': fee,
                'discount_percent': percent, 'coupon': coupon}
-    # Bind costs/terms and applied discounts, not volatile stock counts, to confirmation.
-    identity = {**receipt, 'costs': [r['cost'] for r in rows]}
+    # Bind costs/terms and applied discounts, not volatile stock counts or
+    # presentation-only disclosure metadata, to confirmation. Omitting
+    # `is_sample` keeps outstanding quotes compatible with the prior receipt
+    # shape when no purchase term changed.
+    identity_items = [{key: value for key, value in item.items() if key != 'is_sample'} for item in items]
+    identity = {**receipt, 'items': identity_items, 'costs': [r['cost'] for r in rows]}
     if len({row['unit_discount_percent'] for row in rows}) > 1:
         # Two scopes can have the same total but different per-unit refund amounts.
         identity['unit_charges'] = [charge for _, charge in charges]
@@ -165,7 +174,8 @@ def cart_quote(db, user, coupon, *, lock=False):
 def read_cart(request: Request):
     with marketplace(request) as (db, user):
         rows = db.execute(text("""
-            SELECT p.id,p.name,p.price,p.state,c.quantity,
+            SELECT p.id,p.name,p.price,p.state,
+                (p.resale_record IN ('SYNTHETIC','QA_SAMPLE_FIXTURE_V1')) AS is_sample,c.quantity,
                 (SELECT count(*) FROM shop_inventory i WHERE i.product_id=p.id AND i.order_id IS NULL AND NOT i.withdrawn
                   AND NOT EXISTS(SELECT 1 FROM shop_reservations r WHERE r.inventory_id=i.id AND r.expires_at>now() AND r.user_id<>:uid)) AS stock
             FROM shop_cart c JOIN shop_products p ON p.id=c.product_id

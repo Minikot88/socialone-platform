@@ -7,6 +7,7 @@ import { makeI18n } from '../src/i18n'
 import CustomerSaved from '../src/pages/CustomerSaved.vue'
 import type { User } from '../src/services/api'
 import { useSession } from '../src/stores/session'
+import { sampleLabel } from '../src/services/sample-label'
 
 const request = vi.hoisted(() => vi.fn())
 vi.mock('../src/services/api', async importOriginal => ({
@@ -46,6 +47,15 @@ it('localizes failed reads without leaking details or claiming the list is empty
   expect(wrapper.find('[role="alert"]').exists()).toBe(false)
   expect(wrapper.get('li a').attributes('href')).toBe('/en/shop/TEST-12')
   expect(wrapper.findAll('li')).toHaveLength(2)
+})
+
+it('discloses saved sample products with the active locale', async () => {
+  request.mockResolvedValueOnce({
+    ids: [12], products: [{ id: 12, name: 'Sample item', sku: 'LICENSE-12', price: 800, is_sample: true }],
+  })
+  const { wrapper } = await openPage('wishlist', 'en')
+  expect(wrapper.get('li').text()).toContain(sampleLabel('en'))
+  expect(wrapper.text()).not.toContain('QA_SAMPLE_FIXTURE_V1')
 })
 
 it('retries the failed removal of the unavailable ID and keeps the published item', async () => {

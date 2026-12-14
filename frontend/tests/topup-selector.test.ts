@@ -96,7 +96,7 @@ it('selects a specific offer, credits API artwork and links its selected price t
   expect(buttons[1]!.text()).toContain('#13')
   expect(buttons[0]!.get('.topup-card-availability').text()).toContain(money(456))
   expect(buttons[1]!.get('.topup-card-availability').text()).toContain('ยังไม่มีแพ็กเกจที่เปิดขาย')
-  expect(buttons[1]!.find('[data-image-status="pending"]').exists()).toBe(true)
+  expect(buttons[1]!.find('[data-image-status="unavailable"]').exists()).toBe(true)
   const allGamesToggle = wrapper.get('.topup-game-heading button[aria-controls="game-options"]')
   await allGamesToggle.trigger('click')
   expect(allGamesToggle.attributes('aria-expanded')).toBe('true')

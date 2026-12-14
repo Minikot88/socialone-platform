@@ -4,6 +4,7 @@ import { createMemoryHistory, createRouter } from 'vue-router'
 import { createPinia, getActivePinia, setActivePinia } from 'pinia'
 import { shallowRef } from 'vue'
 import { makeI18n } from '../src/i18n'
+import { sampleLabel } from '../src/services/sample-label'
 import LocaleLink from '../src/components/LocaleLink.vue'
 import DocumentDetail from '../src/pages/DocumentDetail.vue'
 import Shop from '../src/pages/Shop.vue'
@@ -73,6 +74,14 @@ describe('recent product view integration', () => {
     expect(apiMock).not.toHaveBeenCalled()
   })
 
+  it('labels a sample direct shop detail', async () => {
+    const page = await mountDetail('/th/shop/SKU_SAMPLE', publicSnapshot({
+      detail: { id: 22, sku: 'SKU_SAMPLE', name: 'Sample product', is_sample: true },
+    }))
+    expect(page.get('.product-sample-label').text()).toBe(sampleLabel('th'))
+    page.unmount()
+  })
+
   it('clears views through real session identity and logout transitions', async () => {
     const session = useSession()
     const recent = useRecentShopViews()
@@ -129,7 +138,7 @@ describe('recent product view integration', () => {
 
     const browse = product(2, 'SKU_2', 'Fresh browse name', 4)
     const recommended = product(2, 'SKU_2', 'Recommended duplicate name', 4)
-    const availableOnlyInRecommendations = product(1, 'SKU_1', 'Recommended product', 1)
+    const availableOnlyInRecommendations = { ...product(1, 'SKU_1', 'Recommended product', 1), is_sample: true }
     const unavailable = product(3, 'SKU_3', 'Out of stock', 0)
     const archived = product(4, 'SKU_4', 'Archived product', 5)
     expect(recent.productIds).toContain(archived.id)
@@ -156,6 +165,7 @@ describe('recent product view integration', () => {
 
     const shelf = wrapper.get('[data-test="shop-recently-viewed"]')
     expect(shelf.findAll('h3').map(heading => heading.text())).toEqual(['Fresh browse name', 'Recommended product'])
+    expect(shelf.findAll('.product-sample-label').map(label => label.text())).toEqual([sampleLabel('th')])
     expect(shelf.findAll('a').map(link => link.attributes('href'))).toEqual([
       '/th/shop/SKU_2?source_ref=1', '/th/shop/SKU_1?source_ref=1',
     ])

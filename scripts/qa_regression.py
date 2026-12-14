@@ -200,7 +200,7 @@ def run(directory):
         launcher = proof.verify_launcher()
         if (not database or not launcher or launcher.get('http_port') != 18015
                 or any(launcher.get(key) != value for key, value in database.items())
-                or database.get('revision') != '0030_notif_support_pref'):
+                or database.get('revision') != proof.REVISION):
             raise RuntimeError('Rehearsal identity mismatch')
         report['identity_verified'] = True
         report['stage'] = 'pytest'

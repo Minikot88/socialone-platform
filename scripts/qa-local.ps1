@@ -1,6 +1,6 @@
 # Dedicated isolated PostgreSQL and API only. Run in a child pwsh process.
 param(
-    [Parameter(Mandatory)][ValidateSet('Provision','InitializeDb','UpgradeDb','Snapshot','StartDb','StopDb','VerifyDb','Start','Health','Stop','Regression','SecurityRegression','Browser','BuyerReceipts','Responsive','Commerce','ControlCenter','ControlCenterFocus','SourceFlow','SourceAudit','FunctionalRoles','FunctionalActions','Functional','SyncCatalog','PreviewMedia')]
+    [Parameter(Mandatory)][ValidateSet('Provision','InitializeDb','UpgradeDb','Snapshot','StartDb','StopDb','VerifyDb','Start','Health','Stop','RecoverOrphan','Regression','SecurityRegression','SocialCatalog','Browser','BuyerReceipts','Responsive','Commerce','ControlCenter','ControlCenterFocus','SourceFlow','SourceAudit','FunctionalRoles','FunctionalActions','Functional','SyncCatalog','PreviewMedia')]
     [string]$Action,
     [ValidatePattern('^[a-z0-9][a-z0-9-]{1,62}$')][string]$RunId,
     [ValidateSet('analytics','seo','page','banner')][string[]]$Only
@@ -52,6 +52,19 @@ $qaWriter = $null
 $qaOwner = $false
 Push-Location -LiteralPath $root
 try {
+    if ($Action -eq 'RecoverOrphan') {
+        # The Python recovery command acquires the QA writer mutex and exclusive
+        # lock itself. It needs no DB URL, DPAPI key, or provider configuration.
+        foreach ($name in @((Get-ChildItem Env:).Name | Where-Object { $_ -match '^(SOCIAL|PG|TERM24_|PYTHON)' })) {
+            $restore[$name] = [Environment]::GetEnvironmentVariable($name)
+            [Environment]::SetEnvironmentVariable($name,$null)
+        }
+        $env:PYTHONPATH = "$root\backend;$root"
+        $env:PYTHONUTF8 = '1'
+        $qaEnvironment = $true
+        Invoke-QACommand scripts/qa_runtime.py recover-orphan
+        return
+    }
     if ($Action -notin 'Health','VerifyDb') {
         $qaMutex = [Threading.Mutex]::new($false, 'Local\SocialOne-QA-18015-55433')
         try { $qaOwner = $qaMutex.WaitOne(0) }
@@ -239,6 +252,13 @@ try {
             $env:SOCIALONE_V4_HTTPX = '1'
             $env:COVERAGE_FILE = (Join-Path $root '.local-tools\qa-runtime\security-regression.coverage')
             Invoke-QACommand -B -m pytest -p scripts.qa_regression -p no:cacheprovider -q --tb=no backend/tests/test_security_center.py backend/tests/test_customer_portal.py backend/tests/test_admin_center.py
+        }
+        SocialCatalog {
+            Invoke-QACommand scripts/native_rehearsal.py verify
+            Invoke-QACommand -m pytest -p no:cacheprovider -q --tb=short backend/tests/test_social_catalog.py -k social_rejection_forward_migration
+            Remove-Item Env:SOCIALONE_MIGRATION_DATABASE_URL
+            Invoke-QACommand -m pytest -p no:cacheprovider -q --tb=short backend/tests/test_social_catalog_contract.py backend/tests/test_social_catalog.py -k 'not social_rejection_forward_migration'
+            Invoke-QACommand -m pytest -p no:cacheprovider -q --tb=short backend/tests/test_workers.py -k read_only_workers_commit_snapshots_and_failures
         }
     }
 } finally {

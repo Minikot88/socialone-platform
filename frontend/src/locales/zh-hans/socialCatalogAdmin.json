@@ -49,5 +49,19 @@
   "048": "页码",
   "049": "下一页",
   "050": "保存限制原因",
-  "sourcePriceHistory": "供应商价格历史"
+  "sourcePriceHistory": "供应商价格历史",
+  "pending": "待审核",
+  "approved": "已批准",
+  "published": "已发布",
+  "rejected": "已拒绝",
+  "reviewed": "已审核",
+  "rejectAction": "拒绝服务",
+  "state": {
+    "draft": "草稿",
+    "approved": "已批准",
+    "published": "已发布",
+    "disabled": "已停用",
+    "restricted": "受限",
+    "rejected": "已拒绝"
+  }
 }

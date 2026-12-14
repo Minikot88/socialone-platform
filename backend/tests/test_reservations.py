@@ -20,7 +20,7 @@ def test_hold_excludes_other_buyers_and_owner_can_checkout(client):
     one = create_customer(client)
     two = create_customer(client)
     owner = admin_login(client)
-    pid, _ = product_fixture(client, owner, price=1000)
+    pid, _ = product_fixture(client, owner, price=1000, reviewed=False)
     post(client, f'shop/staff/products/{pid}/stock', {'codes': ['SYNTH-' + uuid4().hex]}, owner['csrf'])
     first = login_customer(client, one)
     post(client, 'payment', {'amount': 2000, 'channel': 'demo-wallet', 'request_id': str(uuid4())}, first['csrf'])

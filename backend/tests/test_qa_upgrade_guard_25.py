@@ -9,8 +9,8 @@ from unittest.mock import MagicMock, Mock
 import pytest
 from scripts import native_rehearsal as qa
 
-BEFORE = "0029_security_audit"
-AFTER = "0030_notif_support_pref"
+BEFORE = "0030_notif_support_pref"
+AFTER = "0031_social_catalog_metadata"
 HOST, PG_PORT, DB = "127.0.0.1", 55433, "socialone_r2_rehearsal"
 USER, PASSWORD = "socialone_migrator", "synthetic-test"
 APP_URL = f"postgresql+psycopg://socialone_app:{PASSWORD}@{HOST}:{PG_PORT}/{DB}"

@@ -10,16 +10,17 @@ from math import ceil
 from typing import Literal
 from urllib.parse import urlsplit
 
+import provider_payload
 from fastapi import APIRouter, HTTPException, Request
-from pydantic import BaseModel, ConfigDict, Field, HttpUrl
+from pydantic import BaseModel, ConfigDict, Field, HttpUrl, model_validator
 from sqlalchemy import text
 from sqlalchemy.engine import Connection, RowMapping
 
-import provider_payload
 import server
 from app.api.v1.business_settings import read_values
 from app.api.v1.market_access import marketplace
 from app.api.v1.shop import _audit
+from app.database.connection import SOCIAL_REJECTION_REVISION
 from app.merchandising import visibility_predicate
 from app.publication import fixture_mode, native_preview, synthetic
 from app.site_policy import market_enabled
@@ -62,15 +63,21 @@ class CatalogEdit(BaseModel):
     category: str = Field(min_length=1, max_length=100)
     platform: str = Field(min_length=1, max_length=30)
     description: str = Field(min_length=1, max_length=1000)
-    price: int = Field(strict=True, ge=1, le=10000000)
+    price: int | None = Field(default=None, strict=True, ge=1, le=10000000)
     markup_bps: int | None = Field(default=None, strict=True, ge=0, le=100000)
-    rate_unit: int = Field(strict=True, ge=1, le=1000000)
+    rate_unit: int | None = Field(default=None, strict=True, ge=1, le=1000000)
+
+    @model_validator(mode='after')
+    def validate_price_input(self):
+        if (self.price is not None or self.markup_bps is not None) != (self.rate_unit is not None):
+            raise ValueError('A selling price or markup requires a rate unit')
+        return self
 
 
 class StatusChange(BaseModel):
     model_config = ConfigDict(extra='forbid', str_strip_whitespace=True)
     version: str = Field(pattern=r'^[0-9a-f]{64}$')
-    action: Literal['approve', 'publish', 'disable', 'restrict', 'draft']
+    action: Literal['approve', 'publish', 'disable', 'restrict', 'reject', 'draft']
     policy_url: HttpUrl | None = None
     note: str | None = Field(default=None, min_length=10, max_length=1000)
 
@@ -114,7 +121,7 @@ def restriction(row: RowMapping, fields: dict) -> str | None:
     return None
 
 
-def provider_cost_satang(fields: dict, retail_unit: int) -> Fraction | None:
+def provider_cost_satang(fields: dict, retail_unit: int | None) -> Fraction | None:
     source_unit = str(fields.get('rate_unit'))
     # A denomination on the balance is independent of a catalog rate. Match the
     # service's explicit pricing quantity without interpreting free-form unit text.
@@ -125,6 +132,21 @@ def provider_cost_satang(fields: dict, retail_unit: int) -> Fraction | None:
         return Fraction(provider_payload.decimal_text(fields.get('rate'))) * 100
     except ValueError:
         return None
+
+
+def verified_price(fields: dict, price: int | None, rate_unit: int | None) -> bool:
+    cost = provider_cost_satang(fields, rate_unit)
+    return price is not None and cost is not None and price >= cost
+
+
+def quantity_range(fields: dict) -> tuple[int, int] | None:
+    if fields.get('type') != 'Default':
+        return None
+    bounds = [str(fields.get(key)) for key in ('min', 'max')]
+    if not all(re.fullmatch(r'[0-9]{1,10}', bound) for bound in bounds):
+        return None
+    minimum, maximum = map(int, bounds)
+    return (minimum, maximum) if 1 <= minimum <= maximum <= 2147483647 else None
 
 
 def version_for(row: RowMapping) -> str:
@@ -146,6 +168,7 @@ def staff_view(row: RowMapping) -> dict:
         'suggested_platform': source_platform(row['source_category']), 'available': bool(row['available']),
         'imported': row['imported'], 'state': state, 'restriction': blocked, 'version': version_for(row),
         'compliance': compliance,
+        'pricing_verified': verified_price(fields, row['price'], row['rate_unit']),
         'fields': {key: fields[key] for key in SOURCE_FIELDS if key in fields},
         **{key: row[key] for key in ('name', 'category', 'platform', 'description', 'price', 'rate_unit',
                                      'policy_url', 'review_note', 'reviewed_at', 'reviewer', 'is_fixture')},
@@ -178,6 +201,10 @@ def detail(db: Connection, row: RowMapping) -> dict:
             'source_price_history': [dict(entry) for entry in source_history]}
 
 
+def rejection_enabled(db: Connection) -> bool:
+    return db.scalar(text('SELECT version_num FROM alembic_version')) == SOCIAL_REJECTION_REVISION
+
+
 @router.get('')
 def list_catalog(request: Request):
     with marketplace(request, staff=True) as (db, actor):
@@ -189,9 +216,12 @@ def list_catalog(request: Request):
         counts = Counter(row['state'] for row in active)
         eligible = sum(row['compliance'] == 'Compliant' for row in active)
         return {'services': services, 'summary': {'imported': len(services), 'available': len(active),
+                'rejection_enabled': rejection_enabled(db),
                 'categories': len({row['source_category'] for row in active}),
                 'screened': len(active), 'reviewed': sum(row['reviewer'] is not None for row in active),
                 'eligible': eligible,
+                'pending': counts['Draft'], 'approved': counts['Approved'],
+                'published': counts['Published'], 'rejected': counts['Rejected'],
                 'restricted': counts['Restricted'], 'held': len(active) - eligible,
                 'states': dict(counts)}}
 
@@ -214,18 +244,21 @@ def edit_catalog(request: Request, service_id: str, body: CatalogEdit):
             raise HTTPException(409, 'ข้อมูลเปลี่ยนแล้ว กรุณาเปิดบริการใหม่ก่อนบันทึก')
         if body.platform not in {*PLATFORM_ALIASES.values(), 'Other'}:
             raise HTTPException(422, 'เลือกแพลตฟอร์มจากรายการ')
+        fields = json.loads(row['payload'])
         price = body.price
         if body.markup_bps is not None:
-            cost = provider_cost_satang(json.loads(row['payload']), body.rate_unit)
+            cost = provider_cost_satang(fields, body.rate_unit)
             if cost is None:
                 raise HTTPException(409, 'ต้องยืนยันต้นทุนเป็น THB และใช้หน่วยราคาตรงกับ Provider ก่อนคำนวณ Markup')
             price = ceil(cost * (10000 + body.markup_bps) / 10000)
             if not 1 <= price <= 10_000_000:
                 raise HTTPException(422, 'ราคาที่คำนวณเกินช่วงที่รองรับ')
-        content_changed = any(getattr(body, key) != row[key] for key in ('name', 'platform', 'category', 'description', 'rate_unit'))
+        content_changed = any(getattr(body, key) != row[key] for key in ('name', 'platform', 'category', 'description'))
         priced = (price, body.rate_unit) != (row['price'], row['rate_unit'])
         if not content_changed and not priced:
             return detail(db, row)
+        if priced and price is not None and not verified_price(fields, price, body.rate_unit):
+            raise HTTPException(409, 'ราคาขายต้องอ้างอิงต้นทุน THB และหน่วยที่ยืนยันแล้ว และไม่ต่ำกว่าต้นทุน')
         state = row['state'] or 'Draft'
         reset_review = state in ('Approved', 'Published')
         state = 'Draft' if reset_review else state
@@ -238,9 +271,7 @@ def edit_catalog(request: Request, service_id: str, body: CatalogEdit):
                 reviewed_at=CASE WHEN :reset THEN NULL ELSE reviewed_at END WHERE external_id=:id'''),
                    {**body.model_dump(), 'price': price, 'id': service_id, 'state': state, 'reset': reset_review})
         updated = catalog_row(db, service_id)
-        if reset_review and not content_changed:
-            ensure_eligible(updated)
-        if priced:
+        if priced and price is not None:
             db.execute(text('''INSERT INTO social_catalog_prices(external_id,price,rate_unit,actor_id)
                 VALUES(:id,:price,:unit,:actor)'''), {'id': service_id, 'price': price, 'unit': body.rate_unit, 'actor': user['id']})
         _audit(db, user['id'], 'social_catalog_edit', service_id)
@@ -251,8 +282,8 @@ def ensure_eligible(row: RowMapping):
     fields = json.loads(row['payload'])
     if not row['available'] or restriction(row, fields) or row['state'] == 'Restricted':
         raise HTTPException(409, 'รายการถูกจำกัดหรือไม่อยู่ในข้อมูล Provider ล่าสุด')
-    if any(row[key] is None for key in ('name', 'platform', 'category', 'description', 'price', 'rate_unit')):
-        raise HTTPException(409, 'บันทึกข้อมูลสาธารณะ ราคา และหน่วยก่อนตรวจ')
+    if any(row[key] is None for key in ('name', 'platform', 'category', 'description')):
+        raise HTTPException(409, 'บันทึกข้อมูลสาธารณะก่อนตรวจ')
     inferred = source_platform(row['source_category'])
     if inferred != row['platform'] or inferred not in POLICY_HOSTS:
         raise HTTPException(409, 'ยังยืนยันแพลตฟอร์มจากแหล่งต้นทางไม่ได้')
@@ -262,15 +293,8 @@ def ensure_eligible(row: RowMapping):
         not fixture_mode() and synthetic(content, row['source_name'], row['source_category'])
     ):
         raise HTTPException(409, 'รายละเอียดมีสัญญาณของบริการจำกัดหรือข้อมูลทดสอบ')
-    if fields.get('type') != 'Default' or not all(key in fields for key in ('min', 'max', 'rate')):
-        raise HTTPException(409, 'ข้อมูลประเภท ราคา หรือช่วงจำนวนยังไม่รองรับการเผยแพร่')
-    if not 1 <= int(fields['min']) <= int(fields['max']) <= 2147483647:
-        raise HTTPException(409, 'ช่วงจำนวนของ Provider อยู่นอกขอบเขตที่รองรับ')
-    cost = provider_cost_satang(fields, row['rate_unit'])
-    if cost is None:
-        raise HTTPException(409, 'ข้อมูลบริการจาก Provider ต้องระบุต้นทุนเป็น THB และหน่วยราคาที่ตรงกับราคาขาย')
-    if row['price'] < cost:
-        raise HTTPException(409, 'ราคาขายต่ำกว่าต้นทุนของบริการจาก Provider')
+    if quantity_range(fields) is None:
+        raise HTTPException(409, 'ข้อมูลประเภทหรือช่วงจำนวนยังไม่รองรับการเผยแพร่')
 
 
 @router.post('/{service_id}/status')
@@ -279,11 +303,12 @@ def change_status(request: Request, service_id: str, body: StatusChange):
         row = catalog_row(db, service_id, lock=True)
         if body.version != version_for(row):
             raise HTTPException(409, 'ข้อมูลเปลี่ยนแล้ว กรุณาเปิดบริการใหม่ก่อนบันทึก')
-        states = {'approve': 'Approved', 'publish': 'Published', 'disable': 'Disabled', 'restrict': 'Restricted', 'draft': 'Draft'}
+        states = {'approve': 'Approved', 'publish': 'Published', 'disable': 'Disabled', 'restrict': 'Restricted',
+                  'reject': 'Rejected', 'draft': 'Draft'}
         state = states[body.action]
         policy = row['policy_url'] if state == 'Published' else None
         note = row['review_note'] if state == 'Published' else body.note
-        reviewer = row['reviewer'] if state == 'Published' else user['id'] if state in ('Approved', 'Restricted') else None
+        reviewer = row['reviewer'] if state == 'Published' else user['id'] if state in ('Approved', 'Restricted', 'Rejected') else None
         if state in ('Approved', 'Published'):
             ensure_eligible(row)
             editor = db.scalar(text("""SELECT actor_id FROM audit_log WHERE action='social_catalog_edit'
@@ -299,6 +324,11 @@ def change_status(request: Request, service_id: str, body: StatusChange):
             raise HTTPException(409, 'ต้องผ่านการอนุมัติก่อนเผยแพร่')
         if state == 'Restricted' and not body.note:
             raise HTTPException(409, 'ระบุเหตุผลที่จำกัดบริการ')
+        if state == 'Rejected':
+            if not rejection_enabled(db):
+                raise HTTPException(409, 'ยังใช้การปฏิเสธบริการไม่ได้จนกว่า Migration จะเสร็จ')
+            if row['state'] not in ('Draft', 'Approved') or not body.note:
+                raise HTTPException(409, 'ปฏิเสธได้เฉพาะรายการรอตรวจหรืออนุมัติแล้ว พร้อมระบุเหตุผล')
         db.execute(text('INSERT INTO social_catalog(external_id) VALUES(:id) ON CONFLICT DO NOTHING'), {'id': service_id})
         db.execute(text('''UPDATE social_catalog SET state=:state,policy_url=:policy,review_note=:note,reviewer=:reviewer,
             reviewed_at=CASE WHEN :state='Published' THEN reviewed_at
@@ -348,19 +378,21 @@ def public_services(db: Connection, *, request=None) -> list[dict]:
             continue
         if not isinstance(fields, dict):
             continue
-        if not fixtures and (not matches_host_source(fields, row['external_id'], hashes)
-                             or fields.get('type') != 'Default'
-                             or not all(key in fields for key in ('min', 'max', 'rate'))):
+        if not fixtures and not matches_host_source(fields, row['external_id'], hashes):
             continue
-        cost = provider_cost_satang(fields, row['rate_unit'])
-        if (cost is None or row['price'] < cost or restriction(row, fields)
+        quantities = quantity_range(fields)
+        if (quantities is None or restriction(row, fields)
                 or restricted_engagement_text(row['name'], row['category'], row['description'])
                 or (not fixtures and synthetic(row['name'], row['category'], row['description']))
                 or (key and any(key in row[field] for field in ('name', 'category', 'description')))):
             continue
+        minimum, maximum = quantities
+        priced = verified_price(fields, row['price'], row['rate_unit'])
         services.append({'id': row['external_id'], 'service_id': row['external_id'], 'source': '24social',
-                         'available': True, 'minimum': int(fields['min']), 'maximum': int(fields['max']),
-                         'unit': str(row['rate_unit']) + ' หน่วย',
+                         'available': True, 'minimum': minimum, 'maximum': maximum, 'service_type': fields['type'],
+                         'catalog_visible': True, 'pricing_verified': priced, 'purchasable': False,
+                         'price': row['price'] if priced else None, 'rate_unit': row['rate_unit'] if priced else None,
+                         'unit': str(row['rate_unit']) + ' หน่วย' if priced else None,
                          'featured': bool(row['merchandising_featured']),
-                         **{key: row[key] for key in ('name', 'category', 'platform', 'description', 'price', 'rate_unit')}})
+                         **{key: row[key] for key in ('name', 'category', 'platform', 'description')}})
     return services

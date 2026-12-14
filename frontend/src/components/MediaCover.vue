@@ -14,7 +14,7 @@ const props = defineProps<{
 }>()
 const imageMode = ref<'responsive' | 'original' | 'unavailable'>('responsive')
 const hasImage = computed(() => !!props.src && imageMode.value !== 'unavailable')
-const imageStatus = computed(() => imageMode.value === 'unavailable' ? 'unavailable' : 'pending')
+const imageStatus = computed(() => (props.compactMissing && props.variant === 'game' && !hasImage.value) || imageMode.value === 'unavailable' ? 'unavailable' : 'pending')
 const statusKey = computed(() => imageStatus.value === 'unavailable' ? 'realContent.imageUnavailable' : 'realContent.imagePending')
 const srcset = computed(() => {
   if (!props.src || imageMode.value !== 'responsive') return undefined

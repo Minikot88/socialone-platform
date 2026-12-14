@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import ShopCart from '../src/components/ShopCart.vue'
 import { api } from '../src/services/api'
 import { makeI18n } from '../src/i18n'
+import { sampleLabel } from '../src/services/sample-label'
 
 vi.mock('../src/services/api', () => ({
   api: vi.fn(),
@@ -275,6 +276,14 @@ describe('Customer cart confirmation', () => {
     expect((increase.element as HTMLButtonElement).disabled).toBe(true)
     await increase.trigger('click')
     expect(mockApi).toHaveBeenCalledTimes(1)
+    page.unmount()
+  })
+  it('discloses sample cart items with the active locale', async () => {
+    mockApi.mockResolvedValueOnce({ items: [{ ...cart.items[0], is_sample: true }] })
+    const page = await mountCart({}, 'en')
+    await flushPromises()
+    expect(page.text()).toContain(sampleLabel('en'))
+    expect(page.text()).not.toContain('QA_SAMPLE_FIXTURE_V1')
     page.unmount()
   })
 })

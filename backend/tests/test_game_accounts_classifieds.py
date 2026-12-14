@@ -272,6 +272,8 @@ def test_public_listing_query_searches_before_pagination_and_returns_page_contra
             if self.statement.startswith("SELECT DISTINCT l.currency"):
                 # Simulates an eligible listing found only beyond the current page.
                 return [{"currency": "JPY"}]
+            if self.statement.startswith("SELECT DISTINCT g.id, g.code, g.name"):
+                return [{"id": 82, "code": "CAMPUS", "name": "Campus"}]
             return []
 
     class DB:
@@ -295,11 +297,13 @@ def test_public_listing_query_searches_before_pagination_and_returns_page_contra
     assert result == {
         "items": [], "total": 27, "page": 2, "page_size": 24,
         "available_currencies": ["JPY"],
+        "available_games": [{"id": 82, "code": "CAMPUS", "name": "Campus"}],
     }
-    assert len(captured) == 3
+    assert len(captured) == 4
     count_sql, count_params = captured[0]
     listing_sql, listing_params = captured[1]
     currencies_sql, currencies_params = captured[2]
+    games_sql, games_params = captured[3]
     assert count_sql.startswith("SELECT COUNT(*)")
     assert "strpos(lower(l.title),lower(:q))>0" in count_sql
     assert "ORDER BY" not in count_sql
@@ -328,6 +332,10 @@ def test_public_listing_query_searches_before_pagination_and_returns_page_contra
     assert "LIMIT" not in currencies_sql and "OFFSET" not in currencies_sql
     assert ":q" not in currencies_sql and ":currency" not in currencies_sql
     assert currencies_params == {}
+    assert games_sql.split(" FROM ", 1)[1].split(" ORDER BY ", 1)[0] == (
+        currencies_sql.split(" FROM ", 1)[1].split(" ORDER BY ", 1)[0]
+    )
+    assert "concat_ws(" in games_sql and games_params == {}
 
 
 def test_available_currency_query_excludes_hidden_rows_and_ignores_current_filters():

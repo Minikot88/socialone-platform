@@ -49,5 +49,19 @@
   "048": "頁次",
   "049": "下一頁",
   "050": "儲存限制原因",
-  "sourcePriceHistory": "供應商價格紀錄"
+  "sourcePriceHistory": "供應商價格紀錄",
+  "pending": "待審核",
+  "approved": "已核准",
+  "published": "已發布",
+  "rejected": "已拒絕",
+  "reviewed": "已審核",
+  "rejectAction": "拒絕服務",
+  "state": {
+    "draft": "草稿",
+    "approved": "已核准",
+    "published": "已發布",
+    "disabled": "已停用",
+    "restricted": "受限",
+    "rejected": "已拒絕"
+  }
 }

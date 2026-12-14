@@ -2,6 +2,7 @@
 import { computed, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { api, money } from '../services/api'
+import { sampleLabel } from '../services/sample-label'
 import { useSession } from '../stores/session'
 import { thaiDate } from '../services/market'
 const session = useSession()
@@ -13,7 +14,7 @@ const emit = defineEmits<{
   'cart-mutated': [quantity: number]
   'mutation-busy': [busy: boolean]
 }>()
-interface Item { id: number; name: string; price: number; quantity: number; stock: number; state?: string }
+interface Item { id: number; name: string; price: number; quantity: number; stock: number; state?: string; is_sample?: boolean }
 interface Quote { quote_hash: string; subtotal: number; discount: number; fee?: number; total: number; coupon: string; items: Item[] }
 const feeLabels: Record<string, string> = {
   ar: 'رسوم الدفع', de: 'Gebühr', en: 'Checkout fee', es: 'Cargo de pago', fr: 'Frais de paiement',
@@ -178,7 +179,7 @@ async function reserve() {
       {{ $t(reservationExpires ? 'shopCart.heldTestCredit' : 'shopCart.lastReportedHeldTestCredit', { amount: money(heldCredit) }) }}
     </p>
     <article v-for="item in items" :key="item.id" class="cart-item">
-      <div class="cart-item-info"><h3>{{ item.name }}</h3><p><bdi class="cart-price">{{ money(item.price) }}</bdi> × <bdi>{{ item.quantity }}</bdi> · {{ $t('ui.stock') }} <bdi>{{ item.stock }}</bdi> <span v-if="item.state && item.state !== 'published'">· {{ $t('assetManager.007') }} {{ item.state }}</span></p></div>
+      <div class="cart-item-info"><h3>{{ item.name }}</h3><span v-if="item.is_sample" class="sample-label">{{ sampleLabel(locale) }}</span><p><bdi class="cart-price">{{ money(item.price) }}</bdi> × <bdi>{{ item.quantity }}</bdi> · {{ $t('ui.stock') }} <bdi>{{ item.stock }}</bdi> <span v-if="item.state && item.state !== 'published'">· {{ $t('assetManager.007') }} {{ item.state }}</span></p></div>
       <div class="cart-actions"><button :disabled="controlsBusy || item.quantity <= 1" :aria-label="$t('shopCart.005') + ' ' + item.name" @click="quantity(item.id, item.quantity - 1)">−</button><button :disabled="controlsBusy || cartQuantity >= 20" :aria-label="$t('shopCart.006') + ' ' + item.name" @click="quantity(item.id, item.quantity + 1)">+</button><button :disabled="controlsBusy" @click="quantity(item.id, 0)">{{ $t('ui.remove') }}</button></div>
     </article>
     <template v-if="items.length">
@@ -202,6 +203,7 @@ async function reserve() {
 .cart-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--space-grid); padding-block: var(--space-grid); border-block-end: 1px solid var(--border); }
 .cart-item h3, .cart-item p { margin: 0; overflow-wrap: anywhere; }
 .cart-item p { color: var(--secondary); }
+.sample-label { color: var(--secondary); font-size: .875rem; }
 .cart-price, .quote-prices bdi { white-space: nowrap; unicode-bidi: isolate; }
 .cart-actions { display: flex; flex-wrap: wrap; gap: .35rem; }
 .cart-actions button { min-inline-size: var(--touch-control); min-block-size: var(--touch-control); padding-inline: .65rem; }

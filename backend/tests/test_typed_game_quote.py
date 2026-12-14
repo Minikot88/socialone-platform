@@ -4,9 +4,12 @@ from unittest.mock import MagicMock, Mock
 
 import pytest
 from fastapi import FastAPI
+from fastapi.exceptions import RequestValidationError
 from fastapi.testclient import TestClient
+from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from app.api.v1 import compatibility, game_quote
+from app.api.v1 import compatibility, domain_routes, game_quote
+from app.main import http_error, validation_error
 from socialone import session_digest
 
 PATH = "/api/v1/game-quote"
@@ -15,6 +18,9 @@ PATH = "/api/v1/game-quote"
 @pytest.fixture
 def browser(monkeypatch):
     app = FastAPI()
+    app.add_exception_handler(StarletteHTTPException, http_error)
+    app.add_exception_handler(RequestValidationError, validation_error)
+    app.include_router(domain_routes.router)
     app.include_router(game_quote.router)
     app.state.engine = MagicMock()
     db = Mock()
@@ -101,4 +107,45 @@ def test_quote_keeps_compatibility_body_guards(browser):
     assert browser.post(PATH, content=b"{", headers=headers).status_code == 400
     assert browser.post(PATH, json=[]).status_code == 400
     assert browser.post(PATH, content=b" " * 65537, headers=headers).status_code == 413
+    browser.app.state.engine.connect.assert_not_called()
+
+
+def test_legacy_and_typed_quote_aliases_return_the_same_valid_payload(browser):
+    legacy = browser.post("/api/game-quote", json={"package_id": 7})
+    typed = browser.post(PATH, json={"package_id": 7})
+
+    assert legacy.status_code == typed.status_code == 200
+    assert legacy.json() == typed.json() == {"total": 950, "coupon": ""}
+
+
+def test_legacy_and_typed_quote_aliases_enforce_the_same_session_and_csrf(browser):
+    for path in ("/api/game-quote", PATH):
+        assert browser.post(path, json={"package_id": 7}, headers={"X-CSRF-Token": "wrong"}).status_code == 403
+        del browser.headers["X-CSRF-Token"]
+        assert browser.post(path, json={"package_id": 7}).status_code == 403
+        browser.headers["X-CSRF-Token"] = "fixture-csrf"
+        browser.cookies.clear()
+        assert browser.post(path, json={"package_id": 7}).status_code == 401
+        browser.cookies.set(compatibility.COOKIE_NAME, "fixture-session")
+
+
+def test_legacy_and_typed_quote_aliases_keep_their_validation_status_contracts(browser):
+    legacy = browser.post("/api/game-quote", json={"package_id": True})
+    typed = browser.post(PATH, json={"package_id": True})
+
+    # The legacy bridge preserves its pre-migration 400 response; the typed route
+    # exposes FastAPI's request-schema 422 response.
+    assert legacy.status_code == 400
+    assert typed.status_code == 422
+    assert legacy.json() == typed.json() == {"error": "ข้อมูลคำขอไม่ถูกต้อง"}
+    browser.app.state.engine.connect.assert_not_called()
+
+
+def test_legacy_and_typed_quote_aliases_share_content_type_and_body_size_guards(browser):
+    invalid_json_headers = {"Content-Type": "application/json"}
+    for path in ("/api/game-quote", PATH):
+        assert browser.post(path, content="{}").status_code == 415
+        assert browser.post(path, content=b"{", headers=invalid_json_headers).status_code == 400
+        assert browser.post(path, json=[]).status_code == 400
+        assert browser.post(path, content=b" " * 65537, headers=invalid_json_headers).status_code == 413
     browser.app.state.engine.connect.assert_not_called()

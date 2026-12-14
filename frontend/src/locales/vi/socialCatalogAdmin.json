@@ -49,5 +49,19 @@
   "048": "Trang",
   "049": "Tiếp theo",
   "050": "Lưu lý do hạn chế",
-  "sourcePriceHistory": "Lịch sử giá của nhà cung cấp"
+  "sourcePriceHistory": "Lịch sử giá của nhà cung cấp",
+  "pending": "Chờ duyệt",
+  "approved": "Đã duyệt",
+  "published": "Đã xuất bản",
+  "rejected": "Bị từ chối",
+  "reviewed": "Đã xem xét",
+  "rejectAction": "Từ chối dịch vụ",
+  "state": {
+    "draft": "Bản nháp",
+    "approved": "Đã duyệt",
+    "published": "Đã xuất bản",
+    "disabled": "Đã tắt",
+    "restricted": "Bị hạn chế",
+    "rejected": "Bị từ chối"
+  }
 }

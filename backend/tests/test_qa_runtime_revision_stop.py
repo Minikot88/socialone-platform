@@ -10,10 +10,10 @@ from scripts import qa_runtime
 @pytest.mark.parametrize(
     ("revision", "allow_previous", "accepted"),
     [
-        ("0030_notif_support_pref", False, True),
-        ("0029_security_audit", False, False),
-        ("0029_security_audit", True, True),
-        ("0028_source_registry", True, False),
+        ("0031_social_catalog_metadata", False, True),
+        ("0030_notif_support_pref", False, False),
+        ("0030_notif_support_pref", True, True),
+        ("0029_security_audit", True, False),
     ],
 )
 def test_launcher_revision_policy_is_strict_except_for_scoped_stop(

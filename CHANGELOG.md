@@ -1,3 +1,16 @@
+## 13 ธันวาคม 2569 · Social metadata ก่อนยืนยันราคา
+
+- แยกการอนุมัติและเผยแพร่ข้อมูลบริการ 24Social ออกจากการยืนยันราคาใน schema 0031 เพิ่มประเภทและช่วงจำนวนพร้อมข้อความราคากำลังตรวจสอบ 14 ภาษา ภายใต้กฎแหล่งข้อมูล นโยบาย และสิทธิ์เดิม
+- แก้การเปรียบเทียบราคาสูงสุดให้รวมราคาที่ตรงเพดาน ทดสอบ ฿0.29, ฿0.30 และล้างตัวกรองใน Chrome ด้วย R7 ที่ A24 รับรองเฉพาะขอบเขต QA/PWA
+- คืน Main รุ่น c098 หลัง Docker Desktop หยุด ตรวจ Chrome หกหน้าและซ้อมอัปเกรด กู้คืน และสลับ PWA ของ R5 ในระบบแยก
+- เพิ่มเครื่องมือกระทบยอด provider IDs และแยกหลักฐานของรุ่น Social metadata ออกจาก R5. [รายละเอียดและไฟล์](reports/private/socialone-2230/REPORT.md)
+
+## 13 ธันวาคม 2569 · Restored Main and classified listings facet
+
+- Restored access to the existing c098 Local runtime by starting Docker Desktop. Independently checked six public routes and reconciled provider-to-public counts read-only.
+- Updated MKT-05 to cover contact-only classifieds. Added the eligible-games facet and preserved cover layout on image failure. Added scoped regressions and recorded integrated artifacts and the A24 release hold.
+- [Execution evidence](reports/private/socialone-resume-1213/REPORT.md)
+
 ## 13 ธันวาคม 2569 · AFF-14 FAQ and SSR metadata slice
 
 - A17 added visible affiliate FAQ copy for Gear and Membership to all 14 locales; SSR FAQPage structured data matches visible answers and respects existing publication/indexing gates.

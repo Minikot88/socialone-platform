@@ -9,6 +9,7 @@ import MediaCover from '../components/MediaCover.vue'
 import MediaGallery from '../components/MediaGallery.vue'
 import { useSession } from '../stores/session'
 import { useRecentShopViews } from '../stores/recent-shop-views'
+import { sampleLabel } from '../services/sample-label'
 import type { PublicAsset } from '../services/market'
 interface Detail { slug?: string; id?: number; name?: string; title?: string; description?: string; summary?: string; body?: string; source_url?: string | null; publish_at?: string; price?: number; stock?: number; warranty?: string; sku?: string; platform?: string; region?: string; image?: string | null; image_alt?: string; image_credit?: string | null; assets?: PublicAsset[]; is_sample?: boolean }
 const props = defineProps<{ domain: 'shop' | 'news' }>()
@@ -18,6 +19,7 @@ const session = useSession()
 const recentViews = useRecentShopViews()
 const detail = computed(() => snapshot.value?.detail as Detail | undefined)
 const isSampleArticle = computed(() => props.domain === 'news' && detail.value?.is_sample === true)
+const isSampleProduct = computed(() => props.domain === 'shop' && detail.value?.is_sample === true)
 const activeLocale = computed(() => String(route.params.locale || 'th'))
 const candidateProductId = computed(() => {
   const data = snapshot.value
@@ -50,6 +52,7 @@ if (!import.meta.env.SSR) {
   <article class="surface detail-panel space-y-4">
     <EditorialSample :slug="detail?.slug" v-if="isSampleArticle" />
     <h1>{{ detail?.name || detail?.title || $t('common.notFound') }}</h1>
+    <small v-if="isSampleProduct" class="product-sample-label">{{ sampleLabel(activeLocale) }}</small>
     <MediaCover v-if="!isSampleArticle && detail?.image" :src="detail.image" :alt="detail.image_alt" :title="detail.name || detail.title || 'SocialOne'" :credit="detail.image_credit || undefined" />
     <MediaGallery v-if="!isSampleArticle" :assets="detail?.assets" :title="detail?.name || detail?.title || 'SocialOne'" />
     <p>{{ detail?.description || detail?.summary }}</p>
@@ -66,6 +69,7 @@ if (!import.meta.env.SSR) {
 
 <style scoped>
 .detail-panel { min-inline-size: 0; }
+.product-sample-label { display: block; width: fit-content; color: var(--secondary); font-size: .85rem; font-weight: 700; }
 .detail-panel > * { min-inline-size: 0; max-inline-size: 100%; overflow-wrap: anywhere; }
 .detail-price { white-space: nowrap; unicode-bidi: isolate; }
 .detail-source { overflow-wrap: anywhere; word-break: break-word; }

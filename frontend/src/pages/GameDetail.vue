@@ -116,7 +116,7 @@ watch(() => session.account?.id, loadFollows)
 .detail-header h1 { margin: 0; color: inherit; font-size: clamp(1.35rem, 3vw, 2rem); }
 .detail-banner { max-inline-size: min(100%, 40rem); border-radius: var(--radius-card); }
 .detail-cover { inline-size: clamp(4rem, 12vw, 7.5rem); border-radius: var(--radius-control); }
-.detail-cover.media-cover--compact { order: 1; inline-size: auto; max-inline-size: 100%; }
+.detail-cover.media-cover--compact { order: 1; flex: 0 1 7.5rem; inline-size: min(100%, 7.5rem); max-inline-size: min(100%, 7.5rem); }
 .detail-logo { max-inline-size: min(100%, 8rem); }
 .game-detail-page > p { margin: 0; max-inline-size: 72ch; color: var(--secondary); }
 .detail-sync { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin: .2rem 0 0; font-size: .85rem; }

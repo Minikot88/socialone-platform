@@ -15,12 +15,8 @@ def main():
     try:
         with domain() as api, api.db() as db:
             counts = game_topup.process_provider(db, 'sync')
-            balance = game_topup.process_provider(db, 'balance')
-            if not isinstance(balance, dict) or 'currency' not in balance:
-                raise term24.ProviderError('INVALID_RESPONSE')
         print(json.dumps({'provider': '24term', 'mode': 'LIVE_READ_ONLY',
-                          'imported': counts, 'balance_read': True,
-                          'currency': balance['currency']}))
+                          'imported': counts, 'balance_read': False}))
     except term24.ProviderError as error:
         print(json.dumps({'provider': '24term', 'result': 'FAILED', 'code': error.code}))
         raise SystemExit(1) from None

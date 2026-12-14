@@ -56,6 +56,9 @@ def sample_browser(monkeypatch):
             eligible = [row for row in rows if "concat_ws(" not in sql or not row["game_code"].startswith("QA-")]
             if sql.startswith("SELECT DISTINCT l.currency"):
                 return Result([{"currency": c} for c in sorted({row["currency"] for row in eligible})])
+            if sql.startswith("SELECT DISTINCT g.id, g.code, g.name"):
+                games = {(row["game_id"], row["game_code"], row["game_name"]) for row in eligible}
+                return Result([{"id": id_, "code": code, "name": name} for id_, code, name in sorted(games)])
             if "id" in params:
                 return Result([row for row in eligible if row["id"] == params["id"]])
             if query := params.get("q"):
@@ -97,6 +100,7 @@ def test_dynamic_managed_account_without_game_id_lists_and_renders_detail(sample
     item = next(row for row in response.json()['items'] if row['id'] == 8_800_000_000_000_104)
     assert item['game_id'] is None and item['is_sample'] is True
     assert item['seller_contact_url'] is None and item['can_contact'] is False
+    assert all(game['id'] is not None for game in response.json()['available_games'])
 
     detail = browser.get(f"{LISTINGS}/{item['id']}")
     assert detail.status_code == 200
@@ -157,8 +161,27 @@ def test_unfiltered_real_catalog_prevents_sample_fallback_and_detail(sample_brow
     assert real["items"][0]["seller_contact_url"] == row["seller_contact_url"]
     no_match = browser.get(LISTINGS, params={"q": "Diamond unavailable title"}).json()
     assert no_match["items"] == [] and no_match["total"] == 0
-    assert no_match["available_currencies"] == ["THB"] and "available_games" not in no_match
+    assert no_match["available_currencies"] == ["THB"]
+    assert real["available_games"] == no_match["available_games"] == [{"id": 12, "code": "ARENA", "name": "Arena"}]
     assert browser.get(f"{LISTINGS}/{sample_id}").status_code == 404
+
+
+def test_archiving_the_last_visible_sample_for_a_game_removes_its_filter_option(sample_browser):
+    browser, _ = sample_browser
+    catalog = browser.get(LISTINGS, params={"page_size": 100}).json()
+    game_id = catalog["available_games"][0]["id"]
+    for item in catalog["items"]:
+        if item["game_id"] == game_id:
+            browser.dynamic_samples.append({
+                "id": item["id"], "entity_type": "game_account", "title": item["title"],
+                "description": item["description"], "price_minor": item["price_minor"],
+                "game_id": game_id, "state": "archived", "converted_id": None,
+                "version": 1, "updated_at": datetime(2026, 12, 12, tzinfo=timezone.utc),
+            })
+
+    filtered = browser.get(LISTINGS, params={"game_id": game_id}).json()
+    assert filtered["total"] == 0 and filtered["items"] == []
+    assert game_id not in {game["id"] for game in filtered["available_games"]}
 
 
 def test_legacy_qa_listing_is_hidden_from_browse_but_remains_exercisable(sample_browser):

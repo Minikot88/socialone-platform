@@ -49,5 +49,19 @@
   "048": "الصفحة",
   "049": "التالي",
   "050": "حفظ سبب التقييد",
-  "sourcePriceHistory": "سجل أسعار المزوّد"
+  "sourcePriceHistory": "سجل أسعار المزوّد",
+  "pending": "قيد المراجعة",
+  "approved": "معتمد",
+  "published": "منشور",
+  "rejected": "مرفوض",
+  "reviewed": "مراجَع",
+  "rejectAction": "رفض الخدمة",
+  "state": {
+    "draft": "مسودة",
+    "approved": "معتمد",
+    "published": "منشور",
+    "disabled": "معطّل",
+    "restricted": "مقيّد",
+    "rejected": "مرفوض"
+  }
 }

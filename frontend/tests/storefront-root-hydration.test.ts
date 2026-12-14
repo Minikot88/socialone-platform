@@ -51,6 +51,7 @@ it('hydrates the Thai root in place and preserves locale deep links and browser 
 
   await router.push('/th/shop?ref=local#main-content')
   expect(location.pathname + location.search + location.hash).toBe('/v4/th/shop?ref=local#main-content')
+  await vi.waitFor(() => expect(document.activeElement?.id).toBe('main-content'))
   history.back()
   await vi.waitFor(() => expect(router.currentRoute.value.fullPath).toBe('/th/?ref=local#main-content'))
   expect(location.pathname).toBe('/')
@@ -65,6 +66,7 @@ it('hydrates the Thai root in place and preserves locale deep links and browser 
   await vi.waitFor(() => expect(i18n.global.locale.value).toBe('ar'))
   expect(document.documentElement.dir).toBe('rtl')
   expect(location.pathname + location.search + location.hash).toBe('/v4/ar/?ref=local#main-content')
+  expect(document.activeElement?.matches('.language-control > button')).toBe(true)
 })
 
 it('hydrates a Thai root before restoring an explicitly selected guest locale', async () => {

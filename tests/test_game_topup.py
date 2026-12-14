@@ -1,15 +1,16 @@
 import os
+import uuid
 from concurrent.futures import ThreadPoolExecutor
+from time import time
 from unittest import TestCase
 from unittest.mock import patch
 from urllib.parse import parse_qs
-import uuid
 
-import term24
+import test_panel
+
 import game_topup
 import server
-from time import time
-import test_panel
+import term24
 
 
 def envelope(data):
@@ -90,6 +91,25 @@ class GameTests(TestCase):
             self.assertEqual(pkg['image_url'],GAME['image'])
             self.assertEqual(pkg['published'],0)
             self.sell(owner,oa,pkg['id'],1500)
+            def empty_detail(method,path,headers,body):
+                if path=='/api/v1/products': return envelope([GAME])
+                return envelope({**DETAIL,'product_detail':[]})
+            with patch('term24.read_transport',side_effect=empty_detail):
+                for action in ('sync','incremental'):
+                    response=call(owner,'admin/game-provider',{'action':action,'code':GAME['product_code']},oa)
+                    self.assertEqual(response[0],502,response)
+                    kept=next(p for p in call(owner,'admin/game-catalog')[1]['packages'] if p['id']==pkg['id'])
+                    self.assertEqual((kept['available'],kept['published'],kept['cost']),(1,1,'12.50'))
+            another_game=dict(GAME,product_code='2-GAME')
+            def missing_game(method,path,headers,body):
+                if path=='/api/v1/products': return envelope([another_game])
+                return envelope(dict(DETAIL,product=another_game))
+            with patch('term24.read_transport',side_effect=missing_game):
+                response=call(owner,'admin/game-provider',{'action':'sync'},oa)
+                self.assertEqual(response[0],502,response)
+                after=call(owner,'admin/game-catalog')[1]['packages']
+                self.assertEqual([p['id'] for p in after if p['source']=='live'],[pkg['id']])
+                self.assertEqual(next(p['published'] for p in after if p['id']==pkg['id']),1)
             self.assertEqual(call(owner,'admin/game-live-intent',{'package_id':pkg['id'],'uid':'0007',
                              'cap':'10','reason':'Fixture only, small cap'},oa)[0],409)
             request={'package_id':pkg['id'],'uid':'0007','cap':'12.50','reason':'Fixture scope only'}
@@ -119,6 +139,32 @@ class GameTests(TestCase):
                 self.assertEqual(call(owner,'admin/game-existing-status',cargs,oa)[0],200)
             self.assertEqual({x['kind']:x['amount'] for x in call(owner,'admin/game-orders')[1]['provider_ledger']},
                              {'debit':'12.50','refund':'12.50'})
+            # A single status lookup may discover an order only after it has
+            # already been canceled. Preserve the provider debit/refund pair.
+            terminal={'id':'72','status':'canceled','product_code':GAME['product_code'],
+                      'package_id':'0042','uid':'0008','price':'12.50','refunded':True}
+            transport.return_value=envelope({'order':terminal})
+            self.assertTrue(call(owner,'admin/game-existing-status',
+                                 {'provider_order_id':'72','reason':'Fixture terminal observation'},oa)[1]['tracked'])
+            admin_orders=call(owner,'admin/game-orders')[1]
+            observed=next(row for row in admin_orders['orders'] if row['provider_order_id']=='72')
+            self.assertEqual({x['kind']:x['amount'] for x in admin_orders['provider_ledger']
+                              if x['order_id']==observed['id']}, {'debit':'12.50','refund':'12.50'})
+            self.assertTrue(call(owner,'admin/game-existing-status',
+                                 {'provider_order_id':'72','reason':'Fixture repeated terminal observation'},oa)[1]['tracked'])
+            repeated=call(owner,'admin/game-orders')[1]
+            self.assertEqual(sum(x['order_id']==observed['id'] for x in repeated['provider_ledger']),2)
+            unrefunded={'id':'73','status':'canceled','product_code':GAME['product_code'],
+                        'package_id':'0042','uid':'0009','price':'12.50','refunded':False}
+            transport.return_value=envelope({'order':unrefunded})
+            self.assertTrue(call(owner,'admin/game-existing-status',
+                                 {'provider_order_id':'73','reason':'Fixture refund not confirmed'},oa)[1]['tracked'])
+            finance=call(owner,'admin/game-orders')[1]
+            unrefunded_order=next(row for row in finance['orders'] if row['provider_order_id']=='73')
+            self.assertEqual([x['kind'] for x in finance['provider_ledger']
+                              if x['order_id']==unrefunded_order['id']],['debit'])
+            self.assertTrue(any(x['id']==unrefunded_order['id'] and x['reason']=='refund_unconfirmed'
+                                for x in finance['discrepancies']))
             transport.return_value=envelope({'product':GAME,'product_detail':[dict(DETAIL['product_detail'][0],price='13.00')]})
             transport.side_effect=lambda method,path,*args: envelope([GAME]) if path=='/api/v1/products' else transport.return_value
             self.assertEqual(call(owner,'admin/game-provider',{'action':'sync'},oa)[0],200)

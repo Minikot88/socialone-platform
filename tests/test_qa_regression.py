@@ -5,6 +5,9 @@ from unittest.mock import Mock
 import pytest
 
 from scripts import qa_regression as runner
+from scripts import qa_runtime
+
+QA_REVISION = qa_runtime.REVISION
 
 
 def environment():
@@ -45,8 +48,9 @@ def test_proof_failure_never_runs_pytest_or_echoes_exception(stage, monkeypatch,
     for key, value in environment().items():
         monkeypatch.setenv(key, value)
     proof = Mock()
-    proof.verify_database.return_value = {'revision': '0030_notif_support_pref'}
-    proof.verify_launcher.return_value = {'revision': '0030_notif_support_pref', 'http_port': 18015}
+    proof.REVISION = QA_REVISION
+    proof.verify_database.return_value = {'revision': QA_REVISION}
+    proof.verify_launcher.return_value = {'revision': QA_REVISION, 'http_port': 18015}
     monkeypatch.setattr(runner, 'proof_module', lambda: proof)
     migrator = Mock()
     monkeypatch.setattr(runner, 'verify_migrator', migrator)
@@ -89,8 +93,9 @@ def test_verified_run_preserves_skips_and_failing_gates(monkeypatch, tmp_path, e
     for key, value in environment().items():
         monkeypatch.setenv(key, value)
     proof = Mock()
-    proof.verify_database.return_value = {'revision': '0030_notif_support_pref'}
-    proof.verify_launcher.return_value = {'revision': '0030_notif_support_pref', 'http_port': 18015}
+    proof.REVISION = QA_REVISION
+    proof.verify_database.return_value = {'revision': QA_REVISION}
+    proof.verify_launcher.return_value = {'revision': QA_REVISION, 'http_port': 18015}
     monkeypatch.setattr(runner, 'proof_module', lambda: proof)
     monkeypatch.setattr(runner, 'verify_migrator', Mock())
     gates = {'full_backend_gate': 'PASS', 'backend_app_gate': 'PASS',
@@ -119,8 +124,9 @@ def test_full_regression_requires_verified_database_and_http_launcher(monkeypatc
     for key, value in environment().items():
         monkeypatch.setenv(key, value)
     proof = Mock()
-    proof.verify_database.return_value = {'revision': '0030_notif_support_pref'}
-    proof.verify_launcher.return_value = {'revision': '0030_notif_support_pref', 'http_port': 18015}
+    proof.REVISION = QA_REVISION
+    proof.verify_database.return_value = {'revision': QA_REVISION}
+    proof.verify_launcher.return_value = {'revision': QA_REVISION, 'http_port': 18015}
     monkeypatch.setattr(runner, 'proof_module', lambda: proof)
     monkeypatch.setattr(runner, 'verify_migrator', Mock())
     gates = {'full_backend_gate': 'PASS', 'backend_app_gate': 'PASS',

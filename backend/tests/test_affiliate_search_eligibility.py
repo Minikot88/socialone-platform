@@ -344,7 +344,7 @@ def test_search_matches_multiple_affiliate_terms_and_preserves_exact_ranking(aff
     assert [item["ref"] for item in search(browser, "２４０ wired")["items"]] == ["32", "31"]
     assert [item["ref"] for item in search(browser, "Wired refresh rate 240")["items"]] == ["32", "31"]
     other = {"kind": "product", "name": "Wired monitor", "ref": "p", "search": "wired monitor 240", "exact": []}
-    assert storefront_search.rank_public_candidates([other], "240 wired") == []
+    assert [item["ref"] for item in storefront_search.rank_public_candidates([other], "240 wired")] == ["p"]
 
 
 @pytest.mark.parametrize(("locale", "term"), [("ja", "ゲーミングマウス"), ("th", "เมาส์เกมมิ่ง"), ("ar", "فأرة ألعاب")])

@@ -57,13 +57,18 @@ beforeEach(() => {
 afterEach(() => vi.useRealTimers())
 
 it('shows active samples in each homepage section in the browser and SSR', async () => {
+  const sampleProduct = {
+    id: 701, sku: 'LICENSE-SAMPLE-701', name: 'Sample shop product', category: 'license',
+    game: 'Example Game', platform: 'PC', description: 'Illustrative product', region: 'Global',
+    warranty: 'Sample terms', price: 100, stock: 0, featured: true, is_sample: true,
+  }
   const data = { articles: [
     realPromotion, article('promotion'), article('event'), article('skin'), article('news'),
     article('promotion', { slug: 'ended', title: 'Ended sample promotion', availability: 'ended' }),
     article('promotion', { slug: 'upcoming', title: 'Upcoming sample promotion', availability: 'upcoming' }),
     article('event', { slug: 'ended-event', title: 'Ended sample event', availability: 'ended' }),
     { ...realPromotion, slug: 'unverified', title: 'Unverified real promotion', verified: false },
-  ] }
+  ], shop: { products: [sampleProduct], recommended: [] } }
   const { global } = await setup('/en/', data)
   const page = mount(Storefront, { global })
   const { plugins, snapshot } = await setup('/en/', data)
@@ -73,6 +78,7 @@ it('shows active samples in each homepage section in the browser and SSR', async
   ssr.innerHTML = await renderToString(server)
 
   for (const root of [page.element, ssr]) {
+    expect(root.querySelector('.shop-gallery-card .product-sample-label')?.textContent?.trim()).toBe(sampleLabel('en'))
     const headingsWithLabels = Array.from(root.querySelectorAll('.editorial-sample'), badge => {
       expect(badge.textContent?.trim()).toBe(sampleLabel('en'))
       return badge.closest('.tile-grid article, .tile-grid .visual-card')?.querySelector('h3')?.textContent

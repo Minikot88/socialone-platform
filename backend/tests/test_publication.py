@@ -15,7 +15,7 @@ from app.publication import fixture_mode
 def test_fixture_publication_and_direct_purchase_fail_closed(client, monkeypatch):
     admin = admin_login(client)
     assert client.get('/api/v1/ready').headers['X-SocialOne-Fixtures'] == '1'
-    pid, product = product_fixture(client, admin)
+    pid, product = product_fixture(client, admin, reviewed=False)
     # QA regression products may support isolated checkout exercises, but are
     # not part of the public customer catalog or its direct product routes.
     assert pid not in [p['id'] for p in client.get('/api/v1/shop/products').json()['products']]
@@ -64,7 +64,7 @@ def test_editorial_provenance_and_assets_review(isolated_catalog_client, monkeyp
         saved_article, = client.get('/api/v1/market/staff/articles', params={'slug': slug}).json()['articles']
         assert saved_article['title'] == 'Revised archived draft'
         assert saved_article['state'] == 'draft'
-    pid, _ = product_fixture(client, admin, sku='LICENSE-' + uuid4().hex[:10].upper())
+    pid, _ = product_fixture(client, admin, sku='LICENSE-' + uuid4().hex[:10].upper(), reviewed=True)
     with app.state.engine.begin() as db:
         db.execute(text("""UPDATE shop_products
             SET content_origin='admin', publication_verified=true

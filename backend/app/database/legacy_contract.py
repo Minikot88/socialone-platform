@@ -101,6 +101,11 @@ class DomainConnection:
             # Existing route handlers convert expected constraint rejections to API errors.
             raise sqlite3.IntegrityError("PostgreSQL rejected the constraint") from error
 
+    def try_catalog_sync(self, provider: str) -> bool:
+        return self.connection.exec_driver_sql(
+            "SELECT pg_try_advisory_xact_lock(246271319, hashtext(%s))", (provider,),
+        ).scalar_one()
+
     def executemany(self, sql: str, params) -> None:
         rows = [tuple(row) for row in params]
         if rows:

@@ -464,10 +464,13 @@ class Handler(BaseHTTPRequestHandler):
             if not socialone.limits.accept(('provider',action),4,60):
                 raise ApiError(429,'กรุณารอก่อนอ่านข้อมูล Provider อีกครั้ง')
             with game_topup.provider_read_lock(c, provider_sync.read_lock) as defer_commit:
+                importing = action=='services' and d.get('import_drafts') is True
+                if importing and not provider_sync.catalog_sync_available(c, '24social'):
+                    raise ApiError(409,'กำลังซิงก์แค็ตตาล็อก 24Social')
                 try:
                     result=ReadOnlyProvider().read(action)
                     summary=None
-                    if action=='services' and d.get('import_drafts') is True:
+                    if importing:
                         c.execute('BEGIN IMMEDIATE')
                         summary=provider_sync.sync_catalog(c,result)
                         if not summary['complete']:

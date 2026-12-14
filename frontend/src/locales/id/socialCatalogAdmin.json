@@ -49,5 +49,19 @@
   "048": "Halaman",
   "049": "Berikutnya",
   "050": "Simpan alasan pembatasan",
-  "sourcePriceHistory": "Riwayat harga penyedia"
+  "sourcePriceHistory": "Riwayat harga penyedia",
+  "pending": "Menunggu",
+  "approved": "Disetujui",
+  "published": "Dipublikasikan",
+  "rejected": "Ditolak",
+  "reviewed": "Ditinjau",
+  "rejectAction": "Tolak layanan",
+  "state": {
+    "draft": "Draf",
+    "approved": "Disetujui",
+    "published": "Dipublikasikan",
+    "disabled": "Dinonaktifkan",
+    "restricted": "Dibatasi",
+    "rejected": "Ditolak"
+  }
 }

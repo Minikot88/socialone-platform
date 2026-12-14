@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { BadgeCheck, ChevronRight, Clock3, Grid2X2, Layers3, Network, RefreshCw, Search, ShieldCheck, SlidersHorizontal } from 'lucide-vue-next'
+import { BadgeCheck, ChevronRight, Grid2X2, Layers3, Network, Search, ShieldCheck, SlidersHorizontal } from 'lucide-vue-next'
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
@@ -10,7 +10,7 @@ import { Button } from '../components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '../components/ui/dialog'
 import { usePublicData, type PublicData } from '../public-data'
 import { api, displayLocale, money } from '../services/api'
-import { pendingLabel, syncLabel, unavailableLabel } from '../services/sample-label'
+import { priceReviewLabel } from '../services/sample-label'
 import type { SocialOffer } from '../services/social-catalog'
 import { matchesSocialOfferSearch } from '../services/storefront-search'
 import '../social-catalog.css'
@@ -28,59 +28,73 @@ const platform = ref('')
 const platformsExpanded = ref(false)
 const category = ref('')
 const serviceId = ref('')
+const minPrice = ref('')
+const minPriceError = ref('')
 const maxPrice = ref('')
-const priceError = ref('')
+const maxPriceError = ref('')
 const priceSort = ref<'' | 'asc' | 'desc'>('')
+const page = ref(1)
+const pageSize = 12
 const hasFilters = computed(() => Boolean(query.value || exactId.value || platform.value || category.value || serviceId.value ||
-  maxPrice.value || priceError.value || priceSort.value))
+  minPrice.value || maxPrice.value || minPriceError.value || maxPriceError.value || priceSort.value))
 const picked = ref<SocialOffer>()
 const open = ref(false)
 let detailButton: HTMLButtonElement | undefined
 const catalog = computed(() => snapshot.value?.catalog ?? fallback.value)
 const rows = computed(() => catalog.value?.services)
-const syncSummary = computed(() => rows.value?.length === 0 ? catalog.value?.social_sync : undefined)
-const syncedAt = computed(() => {
-  const at = syncSummary.value?.at
-  if (!at) return undefined
-  const date = new Date(at)
-  if (Number.isNaN(date.getTime())) return undefined
-  const display = new Intl.DateTimeFormat(locale.value, {
-    year: 'numeric', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit',
-    hourCycle: 'h23', timeZone: 'Asia/Bangkok', timeZoneName: 'short',
-  }).format(date)
-  return { at, display }
-})
-const platforms = computed(() => [...new Set(rows.value?.map(x => x.platform))].sort())
-const platformRows = computed(() => (rows.value ?? []).filter(x => !platform.value || x.platform === platform.value))
+const catalogRows = computed(() => (rows.value ?? []).filter(x => x.catalog_visible !== false))
+const platforms = computed(() => [...new Set(catalogRows.value.map(x => x.platform))].sort())
+const platformRows = computed(() => catalogRows.value.filter(x => !platform.value || x.platform === platform.value))
 const categories = computed(() => [...new Set(platformRows.value.map(x => x.category))].sort())
 const serviceOptions = computed(() => platformRows.value
   .filter(x => !category.value || x.category === category.value)
   .slice()
   .sort((a, b) => a.name.localeCompare(b.name) || a.service_id.localeCompare(b.service_id)))
-const visible = computed(() => {
+const offerPrice = (offer: SocialOffer) => offer.pricing_verified === false ? null : offer.price
+const hasPrices = computed(() => rows.value?.some(offer => offerPrice(offer) !== null))
+const filtered = computed(() => {
   // Filter the displayed retail amount in THB. Each card retains its own rate unit.
-  const ceiling = !maxPrice.value || priceError.value ? Infinity : Number(maxPrice.value)
-  const matches = platformRows.value.filter(x => (!category.value || x.category === category.value) &&
-    (!serviceId.value || x.id === serviceId.value) &&
-    x.price / 100 <= ceiling &&
-    matchesSocialOfferSearch(x, query.value, exactId.value))
+  const floor = minPrice.value && !minPriceError.value ? Number(minPrice.value) : null
+  const ceiling = maxPrice.value && !maxPriceError.value ? Number(maxPrice.value) : null
+  const matches = platformRows.value.filter(offer => {
+    const price = offerPrice(offer)
+    return (!category.value || offer.category === category.value) &&
+      (!serviceId.value || offer.id === serviceId.value) &&
+      (floor === null || (price !== null && price / 100 >= floor)) &&
+      (ceiling === null || (price !== null && price / 100 <= ceiling)) &&
+      matchesSocialOfferSearch(offer, query.value, exactId.value)
+  })
   if (!priceSort.value) return matches
   const direction = priceSort.value === 'asc' ? 1 : -1
-  return matches.sort((a, b) => direction * (a.price - b.price))
+  return matches.sort((a, b) => {
+    const first = offerPrice(a), second = offerPrice(b)
+    if (first === null || second === null) return Number(first === null) - Number(second === null)
+    return direction * (first - second)
+  })
 })
+const pageCount = computed(() => Math.max(1, Math.ceil(filtered.value.length / pageSize)))
+const visible = computed(() => filtered.value.slice((page.value - 1) * pageSize, page.value * pageSize))
 
 watch(platform, () => { category.value = ''; serviceId.value = '' })
 watch(category, () => { serviceId.value = '' })
+watch([platform, category, serviceId, query, exactId, minPrice, maxPrice, minPriceError, maxPriceError, priceSort], () => { page.value = 1 })
+watch(pageCount, count => { if (page.value > count) page.value = count })
 watch([() => route.query.q, () => route.query.exact_id], ([value, exact]) => {
   clearFilters()
   query.value = typeof value === 'string' ? value : ''
   exactId.value = exact === 'true'
 })
 const number = (value: number) => new Intl.NumberFormat(displayLocale()).format(value)
+const displayPrice = (offer: SocialOffer) => {
+  const price = offerPrice(offer)
+  return price === null ? priceReviewLabel(locale.value) : money(price)
+}
+const displayRate = (offer: SocialOffer) => offer.rate_unit === null || offerPrice(offer) === null
+  ? displayPrice(offer)
+  : `${displayPrice(offer)} ${t('socialCatalog.008')} ${number(offer.rate_unit)} ${t('socialCatalog.unit')}`
 const heroTrust = computed(() => {
   if (!rows.value) return undefined
   const catalogOnly = { icon: ShieldCheck, label: t('socialCatalog.018') }
-  if (syncSummary.value) return [catalogOnly]
   return [{ icon: Network, label: t('socialCatalog.resultsCount', { count: number(rows.value.length) }) }, catalogOnly]
 })
 function pick(item: SocialOffer, event: MouseEvent) {
@@ -94,14 +108,19 @@ function restoreDetailFocus(event: Event) {
   else searchInput.value?.focus()
   detailButton = undefined
 }
-function updateCeiling(event: Event) {
+function updatePriceLimit(event: Event, bound: 'min' | 'max') {
   const input = event.currentTarget as HTMLInputElement
-  maxPrice.value = input.value
-  priceError.value = input.validationMessage
+  if (bound === 'min') {
+    minPrice.value = input.value
+    minPriceError.value = input.validationMessage
+  } else {
+    maxPrice.value = input.value
+    maxPriceError.value = input.validationMessage
+  }
 }
 function clearFilters() {
   platform.value = ''; category.value = ''; serviceId.value = ''; query.value = ''; exactId.value = false
-  maxPrice.value = ''; priceError.value = ''; priceSort.value = ''
+  minPrice.value = ''; minPriceError.value = ''; maxPrice.value = ''; maxPriceError.value = ''; priceSort.value = ''; page.value = 1
 }
 async function resetFromButton() {
   clearFilters()
@@ -118,31 +137,8 @@ onMounted(async () => {
 
 <template>
   <MarketHero class="social-catalog-hero" market="social" :title="snapshot?.translation?.title || $t('socialCatalog.001')"
-    :description="syncSummary ? undefined : $t('socialCatalog.002')" :trust="heroTrust" trust-class="social-hero-meta" />
-  <section v-if="syncSummary" class="social-sync-summary" aria-labelledby="social-sync-heading">
-    <div class="social-sync-header">
-      <span class="social-sync-icon"><ShieldCheck :size="26" aria-hidden="true" /></span>
-      <div class="social-sync-heading">
-        <h2 id="social-sync-heading">{{ unavailableLabel(locale) }}</h2>
-        <p>{{ $t('socialCatalog.014') }}</p>
-      </div>
-      <span class="social-sync-review"><Clock3 :size="16" aria-hidden="true" /> {{ pendingLabel(locale) }}</span>
-    </div>
-    <div class="social-sync-metrics">
-      <div class="social-sync-source">
-        <h3><RefreshCw :size="16" aria-hidden="true" /> {{ syncLabel(locale) }}</h3>
-        <time v-if="syncedAt" :datetime="syncedAt.at">{{ syncedAt.display }}</time>
-        <dl>
-          <div><dt>{{ $t('adminCenter.menu.services') }}</dt><dd>{{ number(syncSummary.services) }}</dd></div>
-          <div><dt>{{ $t('socialCatalog.005') }}</dt><dd>{{ number(syncSummary.categories) }}</dd></div>
-        </dl>
-      </div>
-      <dl class="social-sync-publication">
-        <div><dt>{{ $t('adminCenter.status.published') }}</dt><dd>{{ number(0) }}</dd></div>
-      </dl>
-    </div>
-  </section>
-  <div v-else class="social-catalog-shell">
+    :description="$t('socialCatalog.002')" :trust="heroTrust" trust-class="social-hero-meta" />
+  <div class="social-catalog-shell">
   <div v-if="platforms.length" class="social-platform-heading">
     <p><Layers3 :size="21" aria-hidden="true" />{{ $t('socialCatalog.platformLabel') }}</p>
     <Button v-if="platforms.length > 2" class="social-platform-toggle" type="button" variant="ghost"
@@ -176,11 +172,16 @@ onMounted(async () => {
         <option v-for="item in serviceOptions" :key="item.id" :value="item.id">{{ item.name }} · #{{ item.service_id }}</option>
       </select>
     </label>
-    <div v-if="rows?.length" class="social-price-controls">
+    <div v-if="hasPrices" class="social-price-controls">
+      <label class="social-price-filter">
+        <span>{{ $t('common.gameAccountMinimumPrice') }} (THB)</span>
+        <input name="minPrice" type="number" inputmode="decimal" min="0" step="0.01" :value="minPrice"
+          :aria-invalid="Boolean(minPriceError)" :aria-describedby="minPriceError ? 'social-min-price-error' : undefined" @input="updatePriceLimit($event, 'min')">
+      </label>
       <label class="social-price-filter">
         <span>{{ $t('common.gameAccountMaximumPrice') }} (THB)</span>
         <input name="maxPrice" type="number" inputmode="decimal" min="0" step="0.01" :value="maxPrice"
-          :aria-invalid="Boolean(priceError)" :aria-describedby="priceError ? 'social-price-error' : undefined" @input="updateCeiling">
+          :aria-invalid="Boolean(maxPriceError)" :aria-describedby="maxPriceError ? 'social-max-price-error' : undefined" @input="updatePriceLimit($event, 'max')">
       </label>
       <label class="social-category">
         <span>{{ $t('socialCatalog.016') }}</span>
@@ -190,7 +191,8 @@ onMounted(async () => {
           <option value="desc">{{ $t('affiliateMarketplace.filters.priceDesc') }}</option>
         </select>
       </label>
-      <small v-if="priceError" id="social-price-error" role="alert">{{ priceError }}</small>
+      <small v-if="minPriceError" id="social-min-price-error" role="alert">{{ minPriceError }}</small>
+      <small v-if="maxPriceError" id="social-max-price-error" role="alert">{{ maxPriceError }}</small>
     </div>
     <Button v-if="hasFilters" class="social-reset" type="button" variant="outline" @click="resetFromButton(); close()">{{ $t('socialCatalog.015') }}</Button>
     </div>
@@ -202,7 +204,7 @@ onMounted(async () => {
   <template v-else>
     <div class="section-heading social-results-heading">
       <h2><Layers3 v-if="rows.length" :size="23" aria-hidden="true" />{{ $t('socialCatalog.resultsHeading') }}</h2>
-      <span role="status">{{ $t('socialCatalog.resultsCount', { count: number(visible.length) }) }}</span>
+      <span role="status">{{ $t('socialCatalog.resultsCount', { count: number(filtered.length) }) }}</span>
     </div>
     <div v-if="visible.length" class="social-offer-grid">
       <article v-for="item in visible" :key="item.id" class="social-offer" :data-brand="item.platform">
@@ -223,9 +225,11 @@ onMounted(async () => {
               <BadgeCheck v-if="item.available" :size="15" aria-hidden="true" /><ShieldCheck v-else :size="15" aria-hidden="true" />
               {{ item.available ? $t('socialCatalog.009') : $t('socialCatalog.010') }}
             </span>
+            <span v-if="item.catalog_visible !== false" class="social-transaction-state is-available">{{ $t('socialCatalog.009') }}</span>
+            <span v-if="item.purchasable !== true" class="social-transaction-state is-disabled">{{ $t('socialCatalog.018') }}</span>
           </div>
           <div class="social-offer-footer">
-            <div class="social-offer-price"><strong>{{ money(item.price) }}</strong><small>{{ $t('socialCatalog.008') }} {{ number(item.rate_unit) }} {{ $t('socialCatalog.unit') }}</small></div>
+            <div class="social-offer-price"><strong>{{ displayPrice(item) }}</strong><small v-if="offerPrice(item) !== null && item.rate_unit !== null">{{ $t('socialCatalog.008') }} {{ number(item.rate_unit) }} {{ $t('socialCatalog.unit') }}</small></div>
             <Button class="social-detail-button" type="button" variant="outline" size="icon" aria-haspopup="dialog"
               :aria-label="[$t('socialCatalog.details'), item.name, $t('socialCatalog.serviceId', { id: item.service_id })].join(' · ')"
               @click="pick(item, $event)">
@@ -236,19 +240,25 @@ onMounted(async () => {
       </article>
     </div>
     <div v-else class="empty-panel"><ShieldCheck :size="35" aria-hidden="true" /><div>
-      <h3>{{ rows.length ? $t('socialCatalog.011') : $t('socialCatalog.012') }}</h3>
-      <p>{{ rows.length ? $t('socialCatalog.013') : $t('socialCatalog.014') }}</p></div>
-      <Button v-if="rows.length" variant="outline" @click="resetFromButton">{{ $t('socialCatalog.015') }}</Button></div>
+      <h3>{{ catalogRows.length ? $t('socialCatalog.011') : $t('socialCatalog.012') }}</h3>
+      <p>{{ catalogRows.length ? $t('socialCatalog.013') : $t('socialCatalog.014') }}</p></div>
+      <Button v-if="catalogRows.length && hasFilters" variant="outline" @click="resetFromButton">{{ $t('socialCatalog.015') }}</Button></div>
+    <nav v-if="filtered.length > pageSize" class="social-pagination" :aria-label="$t('common.gameAccountPagination')">
+      <Button type="button" variant="outline" :disabled="page <= 1" @click="page--">{{ $t('common.gameAccountPreviousPage') }}</Button>
+      <span role="status"><bdi>{{ number(page) }} / {{ number(pageCount) }}</bdi></span>
+      <Button type="button" variant="outline" :disabled="page >= pageCount" @click="page++">{{ $t('common.gameAccountNextPage') }}</Button>
+    </nav>
   </template>
   </section>
   </div>
   </div>
   <Dialog v-model:open="open"><DialogContent v-if="picked" class="max-h-[85vh] overflow-y-auto [overflow-wrap:anywhere]" @close-auto-focus="restoreDetailFocus">
-    <DialogHeader><DialogTitle>{{ picked.name }}</DialogTitle><DialogDescription>{{ picked.platform }} · {{ picked.category }} · {{ $t('socialCatalog.serviceId', { id: picked.service_id }) }}</DialogDescription></DialogHeader>
+    <DialogHeader><DialogTitle>{{ picked.name }}</DialogTitle><DialogDescription>{{ picked.platform }} · {{ picked.category }}<template v-if="picked.service_type"> · {{ picked.service_type }}</template> · {{ $t('socialCatalog.serviceId', { id: picked.service_id }) }}</DialogDescription></DialogHeader>
     <p class="prose-text">{{ picked.description }}</p>
-    <dl class="social-facts"><div><dt>{{ $t('socialCatalog.016') }}</dt><dd>{{ money(picked.price) }} {{ $t('socialCatalog.008') }} {{ number(picked.rate_unit) }} {{ $t('socialCatalog.unit') }}</dd></div>
+    <dl class="social-facts"><div><dt>{{ $t('socialCatalog.016') }}</dt><dd>{{ displayRate(picked) }}</dd></div>
       <div><dt>{{ $t('socialCatalog.minimum') }}</dt><dd>{{ number(picked.minimum) }}</dd></div><div><dt>{{ $t('socialCatalog.maximum') }}</dt><dd>{{ number(picked.maximum) }}</dd></div>
-      <div><dt>{{ $t('socialCatalog.017') }}</dt><dd>{{ $t('socialCatalog.018') }}</dd></div></dl>
+      <div><dt>{{ $t('socialCatalog.017') }}</dt><dd>{{ picked.purchasable === true ? (picked.available ? $t('socialCatalog.009') : $t('socialCatalog.010')) : $t('socialCatalog.018') }}</dd></div></dl>
+    <p v-if="picked.purchasable !== true" class="social-transaction-notice">{{ $t('socialCatalog.018') }}</p>
   </DialogContent></Dialog>
 </template>
 

@@ -81,6 +81,8 @@ def worker_catalog_transaction(client, monkeypatch):
 def test_read_only_workers_commit_snapshots_and_failures(worker_catalog_transaction, monkeypatch):
     db = worker_catalog_transaction
     code = 'WORKER-' + uuid4().hex[:8]
+    # This test's rollback transaction owns a synthetic provider snapshot.
+    db.execute(text("UPDATE game_products SET available=0 WHERE provider_id='24term' AND source='live'"))
     monkeypatch.setattr(term24.Term24ReadOnly, 'catalog', lambda _: [{'code': code, 'name': 'Synthetic worker game',
         'description': 'Fixture', 'image': None, 'kind': 'gtopup', 'packages': [{'id': '1', 'name': 'Fixture', 'cost': '1.00001'}]}])
     sync_catalog(force=True)
@@ -89,7 +91,10 @@ def test_read_only_workers_commit_snapshots_and_failures(worker_catalog_transact
     sync_catalog(force=False)
     poll_existing()
     monkeypatch.setenv('SOCIAL_API_ENABLED', '0')
-    assert sync_social_catalog() is None
+    assert sync_social_catalog(origin='scheduled') is None
+    with pytest.raises(RuntimeError, match='worker is unconfigured'):
+        sync_social_catalog()
+    assert db.scalar(text("SELECT outcome FROM provider_sync_log WHERE action='services' ORDER BY id DESC LIMIT 1")) == 'read_failed'
     monkeypatch.setenv('SOCIAL_API_ENABLED', '1')
     monkeypatch.setenv('SOCIAL_API_KEY', 'fixture-worker-key')
     external = str(uuid4().int % 10**15 + 1)

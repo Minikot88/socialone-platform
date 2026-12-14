@@ -8,6 +8,7 @@ from decimal import ROUND_CEILING, ROUND_HALF_UP, Decimal
 from threading import Lock
 from time import monotonic, time
 
+import provider_sync
 import term24
 
 sync_lock=Lock()
@@ -99,10 +100,20 @@ def preserved_source_entities(c):
 def sync_games(c, catalog, full=True, *, preserve=None):
     if not catalog:
         raise term24.ProviderError('EMPTY_SNAPSHOT')
+    c.execute('BEGIN IMMEDIATE')
+    offered = {game['code'] for game in catalog if game['packages']}
+    listed = {game['code'] for game in catalog}
+    previously_offered = {row[0] for row in c.execute("""SELECT DISTINCT g.code FROM game_packages p
+        JOIN game_products g ON g.id=p.game_id WHERE g.provider_id='24term' AND g.source='live'
+          AND g.available=1 AND p.available=1""")}
+    if not full:
+        previously_offered &= listed
+    if previously_offered - offered:
+        # A missing or empty game does not confirm retirement of its full package set.
+        raise term24.ProviderError('INCOMPLETE_SNAPSHOT')
     preserve = preserve if preserve is not None else preserved_source_entities(c)
     preserve_games = preserve.get('game', set())
     preserve_packages = preserve.get('package', set())
-    c.execute('BEGIN IMMEDIATE')
     seen_games=set()
     total=0
     for game in catalog:
@@ -249,7 +260,8 @@ def quote(c,u,data,api):
 def package_coupon_price(c, u, item, code, api, *, lock=False):
     from socialone import purchase_coupon_discount
 
-    game_id = item['game_id'] if 'game_id' in item.keys() else None
+    # sqlite3.Row membership checks values, so inspect its column names explicitly.
+    game_id = item['game_id'] if 'game_id' in item.keys() else None  # noqa: SIM118
     discount = purchase_coupon_discount(c, u, code, package_base_price(item), game_id=game_id, lock=lock)
     if discount is None:
         raise api.ApiError(400,'คูปองใช้ไม่ได้')
@@ -562,7 +574,10 @@ def record_observation(c,u,data,result,api):
         set_state(c,oid,result['status'])
         c.execute('UPDATE game_orders SET provider_status=?,provider_snapshot=? WHERE id=?',
                   (result['provider_status'],json.dumps(result,ensure_ascii=False),oid))
-        if result['status'] in ('paid','pending','success') and result['price'] is not None:
+        # A first observation may already be terminal. 24term cancels by
+        # refunding the charged amount, so keep both sides of that settlement
+        # even when we never observed the intermediate paid/pending state.
+        if result['status'] in ('paid','pending','success','canceled') and result['price'] is not None:
             c.execute("INSERT OR IGNORE INTO game_provider_ledger VALUES(?,'debit',?,'THB',CURRENT_TIMESTAMP)",(oid,result['price']))
         debit=c.execute("SELECT amount FROM game_provider_ledger WHERE order_id=? AND kind='debit'",(oid,)).fetchone()
         if result['status']=='canceled' and result['refunded'] and debit and result['price'] is not None and Decimal(debit[0])==Decimal(result['price']):
@@ -670,6 +685,8 @@ def provider_read_lock(c, lock, *, blocking=True):
 
 
 def process_provider(c, action, code=None, *, commit_success=True):
+    if action in ('sync', 'scheduled-sync', 'incremental') and not provider_sync.catalog_sync_available(c, '24term'):
+        raise term24.ProviderError('SYNC_IN_PROGRESS', 409)
     start=monotonic()
     adapter=term24.Term24ReadOnly()
     try:

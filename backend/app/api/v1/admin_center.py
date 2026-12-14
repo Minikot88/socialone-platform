@@ -35,7 +35,7 @@ from app.api.v1.admin_data import BUSINESS, REPORT_SOURCE, RESOURCES
 from app.api.v1.market_access import marketplace
 from app.api.v1.shop import _audit
 from app.coupons import ADMIN_COUPON_FIELDS, COUPON_FIELDS
-from app.database.connection import REVISION
+from app.database.connection import RUNTIME_REVISIONS
 from app.database.legacy_contract import DomainConnection
 from app.game_content import asset_publishable
 from app.publication import fixture_mode, synthetic, test_financial_data_class
@@ -350,7 +350,7 @@ def _system_database_checks(request: Request) -> tuple[str | None, bool | None, 
                                    status='UNAVAILABLE', reason='probe_failed')
         else:
             reason = None
-            if revision != REVISION:
+            if revision not in RUNTIME_REVISIONS:
                 reason = 'schema_mismatch'
             elif not imported:
                 reason = 'import_incomplete'

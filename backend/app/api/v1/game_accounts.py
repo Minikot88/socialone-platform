@@ -22,7 +22,6 @@ from sqlalchemy import text
 from app.api.v1.market_access import marketplace
 from app.publication import fixture_mode, local_storefront, native_preview, synthetic
 from app.sample_accounts import _matches as sample_matches
-from app.sample_accounts import sample_listings
 from app.sample_market import list_samples
 
 router = APIRouter(prefix="/api/v1/market/game-accounts", tags=["Game account classifieds"])
@@ -284,14 +283,24 @@ def _listing_filter_query(*, game_id: int | None = None, min_price_minor: int | 
     return sql, params
 
 
-def _available_currencies_query(*, include_qa: bool = False) -> str:
-    """Return currency metadata across every currently eligible public listing."""
-    return ("SELECT DISTINCT l.currency FROM game_account_listings l "
+def _catalog_facet_source(*, include_qa: bool) -> str:
+    return (" FROM game_account_listings l "
             "JOIN game_products g ON g.id=l.game_id "
             "LEFT JOIN market_merchandising mm ON mm.entity_type='game_account' AND mm.entity_id=l.id::text WHERE "
             + _public_predicate(include_qa=include_qa)
-            + " AND (mm.visible IS NULL OR mm.visible) AND (mm.visible_from IS NULL OR mm.visible_from<=CURRENT_TIMESTAMP)"
+            + " AND (mm.visible IS NULL OR mm.visible) AND (mm.visible_from IS NULL OR mm.visible_from<=CURRENT_TIMESTAMP)")
+
+
+def _available_currencies_query(*, include_qa: bool = False) -> str:
+    """Return currency metadata across every currently eligible public listing."""
+    return ("SELECT DISTINCT l.currency" + _catalog_facet_source(include_qa=include_qa)
             + " ORDER BY l.currency")
+
+
+def _available_games_query(*, include_qa: bool = False) -> str:
+    """Return all games with eligible listings, independent of filters and pagination."""
+    return ("SELECT DISTINCT g.id, g.code, g.name" + _catalog_facet_source(include_qa=include_qa)
+            + " ORDER BY g.name, g.id")
 
 
 def _public_listing_detail_query(*, include_qa: bool) -> str:
@@ -358,16 +367,27 @@ def public_listings(
             row["currency"] for row in db.execute(text(_available_currencies_query(include_qa=include_qa))).mappings()
         ]
         if (rehearsal or local_samples) and not include_qa and not available_currencies and not total:
-            samples = sample_listings(params, page=page)
-            filtered_samples = [item for item in list_samples(db, 'game_account') if sample_matches(item, params)]
-            offset, limit = params['offset'], params['limit']
-            samples['items'] = filtered_samples[offset:offset + limit]
-            samples['total'] = len(filtered_samples)
+            catalog = list_samples(db, 'game_account')
+            filtered_samples = [item for item in catalog if sample_matches(item, params)]
+            sample_games = {}
+            for item in catalog:
+                if item['game_id'] is not None:
+                    game_id = item['game_id']
+                    sample_games.setdefault(game_id, {'id': game_id, 'code': item['game_code'], 'name': item['game_name']})
+            samples = {
+                'items': filtered_samples[offset:offset + page_size], 'total': len(filtered_samples),
+                'page': page, 'page_size': page_size,
+                'available_currencies': sorted({item['currency'] for item in catalog}),
+                'available_games': sorted(sample_games.values(), key=lambda game: (game['name'], game['id'])),
+            }
             if local_samples and not rehearsal:
                 samples["status"] = "sample"
             return samples
+        available_games = [
+            dict(row) for row in db.execute(text(_available_games_query(include_qa=include_qa))).mappings()
+        ] if available_currencies else []
         return {"items": items, "total": total, "page": page, "page_size": page_size,
-                "available_currencies": available_currencies}
+                "available_currencies": available_currencies, "available_games": available_games}
 
 
 @router.get("/listings/{listing_id}")

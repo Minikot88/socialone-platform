@@ -2,10 +2,13 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { api, money } from '../services/api'
 import type { Catalog } from '../services/market'
+import { sampleLabel } from '../services/sample-label'
 import { usePublicData } from '../public-data'
 import { useSession } from '../stores/session'
+import { useI18n } from 'vue-i18n'
 
 const props = defineProps<{ page: 'wishlist' | 'followedGames' }>()
+const { locale } = useI18n()
 const session = useSession()
 const publicData = usePublicData()
 const customerId = computed(() => session.account?.role === 'customer' ? session.account.id : null)
@@ -110,6 +113,7 @@ onBeforeUnmount(() => { revision++ })
       <li v-for="{ id, product } in savedItems" :key="id">
         <div v-if="product" class="customer-saved-product">
           <LocaleLink :to="'/shop/' + product.sku">{{ product.name }}</LocaleLink>
+          <span v-if="product.is_sample" class="sample-label">{{ sampleLabel(locale) }}</span>
           <strong>{{ money(product.price) }}</strong>
         </div>
         <span v-else>#{{ id }} · {{ $t('customer.unavailable') }}</span>
@@ -145,6 +149,7 @@ onBeforeUnmount(() => { revision++ })
 .customer-saved-panel :is(a, button, select):focus-visible { outline: 3px solid var(--electric); outline-offset: 2px; }
 .customer-saved-panel .customer-list li { gap: .4rem var(--space-grid); padding-block: .5rem; }
 .customer-saved-product { display: grid; justify-items: start; flex: 1 1 12rem; min-inline-size: 0; }
+.sample-label { color: var(--secondary); font-size: .875rem; }
 .customer-follow-form { gap: var(--space-grid); }
 .customer-follow-form select { inline-size: 100%; }
 </style>

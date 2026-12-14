@@ -4,7 +4,6 @@ from types import SimpleNamespace
 from unittest.mock import Mock
 
 import pytest
-from fastapi import HTTPException
 
 import provider_sync
 from app.api.v1 import social_catalog
@@ -74,6 +73,7 @@ def offline_catalog(monkeypatch):
 ])
 def test_review_accepts_confirmed_matching_price(source_price, retail_unit, price):
     social_catalog.ensure_eligible(catalog_row(source_price, retail_unit, price))
+    assert social_catalog.verified_price(source_price, price, retail_unit)
 
 
 @pytest.mark.parametrize(('source_price', 'retail_unit', 'price'), [
@@ -86,13 +86,12 @@ def test_review_accepts_confirmed_matching_price(source_price, retail_unit, pric
     ({**SOURCE_PRICE, 'rate_unit': '1'}, 1000, 102),
     (SOURCE_PRICE, 1000, 101),
 ])
-def test_review_blocks_unconfirmed_mismatched_or_below_cost_price(source_price, retail_unit, price):
-    with pytest.raises(HTTPException) as error:
-        social_catalog.ensure_eligible(catalog_row(source_price, retail_unit, price))
-    assert error.value.status_code == 409
+def test_metadata_review_does_not_verify_unconfirmed_or_below_cost_price(source_price, retail_unit, price):
+    social_catalog.ensure_eligible(catalog_row(source_price, retail_unit, price))
+    assert not social_catalog.verified_price(source_price, price, retail_unit)
 
 
-def test_public_catalog_filters_historical_rows_with_unconfirmed_pricing():
+def test_public_catalog_shows_approved_metadata_and_suppresses_unverified_prices():
     candidates = [
         approved_row(), approved_row('22', source_price={'rate': '1.0123'}),
         approved_row('33', retail_unit=1), approved_row('44', price=101),
@@ -105,15 +104,26 @@ def test_public_catalog_filters_historical_rows_with_unconfirmed_pricing():
         approved_row('104', policy_url='https://support.google.com/'),
         approved_row('105', name='YouTube followers'), approved_row('106', category='Buy likes'),
         approved_row('107', description='Get 1000 views'), approved_row('108', name='Synthetic QA video editing'),
+        approved_row('109', price=None, retail_unit=None, source_price={}),
+        approved_row('110', source_price={'type': 'Unsupported', 'rate': '1.0123'}),
+        approved_row('111', source_price={'min': '11', 'max': '10', 'rate': '1.0123'}),
+        approved_row('112', source_price={'min': True, 'rate': '1.0123'}),
     ]
     db = public_catalog_db(candidates, source_receipt(candidates))
 
-    public, = social_catalog.public_services(db)
+    public = {row['service_id']: row for row in social_catalog.public_services(db)}
 
-    assert public['service_id'] == '11'
-    assert public['price'] == 102 and public['rate_unit'] == 1000
-    assert public['featured'] is False
-    assert {'rate', 'payload', 'currency', 'balance'}.isdisjoint(public)
+    assert set(public) == {'11', '22', '33', '44', '109'}
+    assert public['11']['pricing_verified'] and public['11']['price'] == 102 and public['11']['rate_unit'] == 1000
+    assert public['11']['featured'] is False
+    for row in public.values():
+        assert row['catalog_visible'] and not row['purchasable']
+        assert (row['service_type'], row['minimum'], row['maximum']) == ('Default', 1, 10000)
+        assert {'rate', 'payload', 'currency', 'balance', 'review_note'}.isdisjoint(row)
+    for service_id in ('22', '33', '44', '109'):
+        row = public[service_id]
+        assert not row['pricing_verified'] and row['price'] is None
+        assert row['rate_unit'] is None and row['unit'] is None
 
 
 def test_explicit_isolated_fixture_keeps_public_projection_without_real_review_evidence(monkeypatch):
