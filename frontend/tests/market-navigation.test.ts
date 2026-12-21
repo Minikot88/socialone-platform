@@ -122,13 +122,19 @@ describe('five-market navigation', () => {
     }
   })
 
-  it('registers the account market as an honest empty route and keeps it out of indexing', () => {
+  it('keeps the sample classifieds and published listings on the existing unindexed account route', () => {
     const appFactory = source('../src/app-factory.ts')
     const page = source('../src/pages/GameAccounts.vue')
+    const sample = source('../src/components/GameAccountClassifieds.vue')
+    const published = source('../src/pages/PublishedGameAccounts.vue')
     const backend = source('../../backend/app/api/v1/international.py')
     const ssr = source('../ssr-server.mjs')
     expect(appFactory).toContain("path: 'game-accounts'")
-    expect(page).toContain("t('common.gameAccountsUnavailable')")
+    expect(page).toContain('<GameAccountClassifieds v-else />')
+    expect(page).toContain('<PublishedGameAccounts v-if="usePublishedListings" />')
+    expect(sample).toContain('labels.sampleNotice')
+    expect(sample).toContain("query: { view: 'published' }")
+    expect(published).toContain("t('common.gameAccountsUnavailable')")
     expect(storefront).not.toContain("$t('common.gameAccountsUnavailable')")
     expect(backend).toContain("if path == 'game-accounts':")
     expect(backend).toContain("'search_published': False")
@@ -208,7 +214,13 @@ describe('desktop header services', () => {
       await flushPromises()
       expect(row.find(accountsSelector).exists()).toBe(false)
 
-      for (const path of ['/admin-market', '/login/', '/register']) {
+      for (const path of ['/login/', '/register', '/recovery']) {
+        await router.push(`/${locale}${path}`)
+        expect(header.find('.store-header--auth').exists()).toBe(true)
+        expect(header.find('.header-service-nav').exists()).toBe(true)
+        expect(header.find('.mobile-market-dock').exists()).toBe(false)
+      }
+      for (const path of ['/admin-market']) {
         await router.push(`/${locale}${path}`)
         expect(header.find('.header-service-nav').exists()).toBe(false)
       }

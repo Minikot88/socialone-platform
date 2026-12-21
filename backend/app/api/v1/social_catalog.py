@@ -215,13 +215,18 @@ def list_catalog(request: Request):
         active = [row for row in services if row['available']]
         counts = Counter(row['state'] for row in active)
         eligible = sum(row['compliance'] == 'Compliant' for row in active)
+        catalog_visible = len(public_services(db, request=request))
         return {'services': services, 'summary': {'imported': len(services), 'available': len(active),
                 'rejection_enabled': rejection_enabled(db),
                 'categories': len({row['source_category'] for row in active}),
                 'screened': len(active), 'reviewed': sum(row['reviewer'] is not None for row in active),
                 'eligible': eligible,
+                'catalog_visible': catalog_visible,
                 'pending': counts['Draft'], 'approved': counts['Approved'],
                 'published': counts['Published'], 'rejected': counts['Rejected'],
+                # Disabled rows can also be unavailable at the provider. Keep
+                # their workflow count independent of the active-only buckets.
+                'disabled': sum(row['state'] == 'Disabled' for row in services),
                 'restricted': counts['Restricted'], 'held': len(active) - eligible,
                 'states': dict(counts)}}
 

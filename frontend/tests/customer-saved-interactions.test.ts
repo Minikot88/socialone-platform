@@ -173,5 +173,6 @@ it('dismisses a failed follow when the customer chooses a different game', async
   await wrapper.get('form').trigger('submit')
   await flushPromises()
   expect(request).toHaveBeenNthCalledWith(4, 'market/follows', { body: { game: 'Second', enabled: true }, csrf: 'test-1' })
-  expect(wrapper.get('li a').text()).toBe('Second')
+  expect(wrapper.get('li a > span').text()).toBe('Second')
+  expect(wrapper.get('li a .game-typography-name').text()).toBe('Second')
 })

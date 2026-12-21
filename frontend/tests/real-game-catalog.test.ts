@@ -5,8 +5,9 @@ import { createApplication } from '../src/app-factory'
 
 const assetBase = `/v4/assets/game-media/${'a'.repeat(64)}`
 const cover = `${assetBase}-960.webp`
+const logo = { role: 'logo', url: '/skyward-quest-logo.webp', alt: 'Skyward Quest logo', owner_name: 'Test rights holder' }
 const first = { id: 17, name: 'Skyward Quest', source: 'live', category: 'Adventure', price: null, synced_packages: 12,
-  image: cover, image_alt: 'Skyward Quest artwork', image_credit: 'Test rights holder', packages: [] }
+  image: cover, image_alt: 'Skyward Quest artwork', image_credit: 'Test rights holder', assets: [logo], packages: [] }
 const second = { id: 24, name: 'Track City', source: 'live', category: 'Racing', price: null, packages: [] }
 const exerciseGame = { id: 50, name: 'QA Arena', source: 'mock', category: 'Local', price: 100,
   packages: [{ id: 60, name: 'Fixture package', retail: 100 }] }
@@ -17,10 +18,12 @@ const calls: string[] = []
 let app: App | undefined
 let account: typeof customer | null
 let snapshotAvailable: boolean
+let extraCatalogGames: (typeof second)[]
 
 beforeEach(() => {
   account = null
   snapshotAvailable = true
+  extraCatalogGames = []
   calls.length = 0
   localStorage.clear()
   document.body.innerHTML = '<div id="app"></div>'
@@ -36,7 +39,7 @@ beforeEach(() => {
       if (!snapshotAvailable) return respond({}, 503)
       const path = url.searchParams.get('path')
       const detail = path === 'games/17' ? first : path === 'games/24' ? second : null
-      return respond({ locale: 'en', page: 'games', fixtures: true, catalog, detail,
+      return respond({ locale: 'en', page: 'games', fixtures: true, catalog: { ...catalog, games: [...catalog.games, ...extraCatalogGames] }, detail,
         shop: { products: [], recommended: [] }, articles: [], faq: [], locales: [] })
     }
     if (endpoint === 'market/catalog') return respond(catalog)
@@ -66,59 +69,65 @@ async function open(path = '/en/games') {
   return application.router
 }
 
-const visibleGames = () => [...document.querySelectorAll('main .topup-game-card strong')].map(item => item.textContent)
+const visibleGames = () => [...document.querySelectorAll('main .catalog-game-tile h3')].map(item => item.textContent?.trim())
 
 it.each(['guest', 'customer'])('shows only real unpriced games with sync status to a QA %s', async (role) => {
   if (role === 'customer') account = customer
   const router = await open()
   await vi.waitFor(() => expect(visibleGames()).toEqual([first.name, second.name]))
   await vi.waitFor(() => expect(document.querySelector('main .topup-selection h2')?.textContent).toBe(first.name))
-  expect(document.querySelectorAll('main .market-hero[data-market="games"] h1')).toHaveLength(1)
+  expect(document.querySelectorAll('main .catalog-game-heading h1')).toHaveLength(1)
   expect(calls).not.toContain('game-store')
   expect(document.querySelector('main time')?.getAttribute('datetime')).toBe(syncedAt)
-  expect(document.querySelector('.topup-game-card .synced-package-status')?.textContent).toContain('12')
-  expect(document.querySelectorAll('.topup-game-card')[1]?.textContent).toContain('Not yet available')
-  const [approved, pending] = document.querySelectorAll('main .topup-game-card')
-  expect(approved?.querySelector('img')?.getAttribute('src')).toBe(cover)
-  expect(approved?.querySelector('img')?.getAttribute('alt')).toBe(first.image_alt)
-  expect(approved?.querySelector('img')?.getAttribute('loading')).toBe('lazy')
-  expect(approved?.querySelector('img')?.getAttribute('srcset')).toContain(`${assetBase}-320.webp 320w`)
-  expect(approved?.querySelector('img')?.getAttribute('sizes')).toBeTruthy()
-  expect(approved?.textContent).toContain(first.image_credit)
-  expect(pending?.querySelector('img, bdi')).toBeNull()
-  expect(pending?.querySelector('.media-cover--compact')).not.toBeNull()
-  expect(pending?.querySelector('[data-image-status="pending"]')?.textContent).toContain('Image awaiting permission review')
+  expect(document.querySelector('.catalog-game-tile .catalog-game-tile-info p')?.textContent).toContain('12')
+  expect(document.querySelectorAll('.catalog-game-tile')[1]?.textContent).toContain('Not yet available')
+  const [published, unpriced] = document.querySelectorAll('main .catalog-game-tile')
+  expect(published?.querySelector('.game-typography-cover')?.textContent).toContain(first.name)
+  expect(unpriced?.querySelector('.game-typography-cover')?.textContent).toContain(second.name)
+  expect(document.querySelector('.catalog-game-grid img, .catalog-game-grid [data-image-status]')).toBeNull()
   expect(document.querySelector('main .checkout-panel')).toBeNull()
 
-  const search = document.querySelector<HTMLInputElement>('main .catalog-tools input')!
+  const search = document.querySelector<HTMLInputElement>('main .catalog-game-toolbar input')!
   search.value = 'track'
   search.dispatchEvent(new Event('input', { bubbles: true }))
   await vi.waitFor(() => expect(visibleGames()).toEqual([second.name]))
   search.value = ''
   search.dispatchEvent(new Event('input', { bubbles: true }))
-  const category = document.querySelector<HTMLSelectElement>('main .catalog-tools select')!
+  const category = document.querySelector<HTMLSelectElement>('main .catalog-category-select select')!
   category.value = first.category
   category.dispatchEvent(new Event('change', { bubbles: true }))
   await vi.waitFor(() => expect(visibleGames()).toEqual([first.name]))
 
-  document.querySelector<HTMLButtonElement>('main .topup-game-card button')!.click()
-  await vi.waitFor(() => expect(document.querySelector('main .topup-selection .synced-package-status')?.textContent).toContain('12'))
-  expect(document.querySelector('main .topup-selection header img')?.getAttribute('src')).toBe(cover)
-  expect(document.activeElement).toBe(document.querySelector('main .topup-selection'))
-  expect(document.querySelector('main .topup-selection input[type=radio]')).toBeNull()
-
-  await router.push('/en/games/17')
+  expect(published?.querySelector('a')?.getAttribute('href')).toMatch(/^\/v4\/en\/games\/17(?:\?|$)/)
+  published?.querySelector('a')?.click()
   await vi.waitFor(() => expect(document.querySelector('main h1')?.textContent).toBe(first.name))
   expect(document.querySelector('main time')?.getAttribute('datetime')).toBe(syncedAt)
   expect(document.querySelector('main [role=status]')?.textContent).toContain('12')
   expect(document.querySelector('main a[href*="game=17"]')).toBeNull()
-  expect(document.querySelector('main .game-detail-page img')?.getAttribute('src')).toBe(cover)
-  expect(document.querySelector('main .game-detail-page img')?.getAttribute('srcset')).toContain(`${assetBase}-640.webp 640w`)
+  expect(document.querySelector('main .game-detail-page .game-preview__mark')?.textContent).toContain(first.name)
+  expect(document.querySelector(`main .game-detail-page img[src="${cover}"]`)).toBeNull()
 
   await router.push('/en/games/24')
   await vi.waitFor(() => expect(document.querySelector('main h1')?.textContent).toBe(second.name))
-  expect(document.querySelector('main .game-detail-page img')).toBeNull()
-  expect(document.querySelector('main .game-detail-page [data-image-status="pending"]')?.textContent).toContain('Image awaiting permission review')
+  expect(document.querySelector('main .game-detail-page .game-preview__mark img')).toBeNull()
+  expect(document.querySelector('main .game-detail-page .game-preview__mark')?.textContent).toContain(second.name)
+  expect(document.querySelector('main .game-detail-page .game-preview__mark [data-image-status]')).toBeNull()
+  expect(document.querySelector('main .game-detail-page .game-preview__art-status')).toBeNull()
+})
+
+it('keeps game covers and catalog counts in sync when moving between pages and searching', async () => {
+  extraCatalogGames = Array.from({ length: 9 }, (_, index) => ({ ...second, id: 80 + index, name: `Track City ${index + 1}` }))
+  await open()
+  await vi.waitFor(() => expect(visibleGames()).toHaveLength(10))
+  expect(document.querySelectorAll('main .catalog-game-grid .game-typography-cover')).toHaveLength(10)
+  expect(document.querySelector('main .catalog-game-pagination p')?.textContent).toContain('of 11 games')
+  document.querySelector<HTMLButtonElement>('main .catalog-game-pagination nav button:last-child')?.click()
+  await vi.waitFor(() => expect(visibleGames()).toEqual(['Track City 9']))
+  const search = document.querySelector<HTMLInputElement>('main .catalog-game-toolbar input')!
+  search.value = 'skyward'
+  search.dispatchEvent(new Event('input', { bubbles: true }))
+  await vi.waitFor(() => expect(visibleGames()).toEqual([first.name]))
+  expect(document.querySelector('main .catalog-game-pagination p')?.textContent).toContain('1 – 1 of 1 games')
 })
 
 it('keeps a query-selected game ahead of synced package auto-selection', async () => {
@@ -126,7 +135,7 @@ it('keeps a query-selected game ahead of synced package auto-selection', async (
   await vi.waitFor(() => expect(document.querySelector('main .topup-selection h2')?.textContent).toBe(second.name))
   expect(document.querySelector('main .topup-game-card button[aria-pressed="true"] strong')?.textContent).toBe(second.name)
   expect(document.querySelector('main .topup-selection header img')).toBeNull()
-  expect(document.querySelector('main .topup-selection header [data-image-status="pending"]')).not.toBeNull()
+  expect(document.querySelector('main .topup-selection input[type=radio]')).toBeNull()
   await router.push('/en/games')
   await vi.waitFor(() => expect(document.querySelector('main .topup-selection h2')?.textContent).toBe(first.name))
 })
@@ -137,7 +146,7 @@ it.each(['guest', 'customer'])('uses the real-first market catalog when a %s sna
   await open()
   await vi.waitFor(() => expect(visibleGames()).toEqual([first.name, second.name]))
   expect(calls).toContain('market/catalog')
-  expect(document.querySelectorAll('main .market-hero[data-market="games"] h1')).toHaveLength(1)
+  expect(document.querySelectorAll('main .catalog-game-heading h1')).toHaveLength(1)
   expect(calls).not.toContain('game-store')
   expect(document.querySelector('main time')?.getAttribute('datetime')).toBe(syncedAt)
 })

@@ -70,48 +70,39 @@ describe('approved game artwork', () => {
     }
   })
 
-  it('uses the provided artwork and credit in both homepage game grids', async () => {
+  it('uses the same hand-drawn cover in both homepage grids regardless of catalog media', async () => {
     const router = createRouter({ history: createMemoryHistory(), routes: [{ path: '/:locale/:rest(.*)*', component: Storefront }] })
     await router.push('/en/')
+    const logoURL = '/v4/assets/official-game-logo.webp'
     const featured = { id: 17, name: 'Game with artwork', category: 'Live', source: 'live', price: 3900, popular: 1,
-      image: localCover, image_alt: 'Game artwork', image_credit: 'Rights holder' }
-    const withoutArtwork = { id: 18, name: 'Game awaiting artwork', category: 'Live', source: 'live', price: null, popular: false }
-    const duplicateCover = { ...featured, id: 19, popular: true }
+      image: localCover, image_alt: 'Game artwork', image_credit: 'Rights holder',
+      assets: [{ role: 'logo', url: logoURL, alt: 'Game logo' }] }
+    const coverOnly = { id: 18, name: 'Game without a logo', category: 'Live', source: 'live', price: null, popular: true,
+      image: localCover }
+    const duplicateGame = { ...featured, id: 19, popular: true }
     const wrapper = mount(Storefront, { global: {
       plugins: [router, await makeI18n('en')],
       components: { LocaleLink },
       provide: { [PublicKey]: shallowRef({ page: 'home', locale: 'en', fixtures: false,
-        catalog: { games: [featured, withoutArtwork, duplicateCover], services: [] },
+        catalog: { games: [coverOnly, featured, duplicateGame], services: [] },
         shop: { products: [], recommended: [] }, articles: [], faq: [], locales: [],
       }) },
     } })
     try {
       const disclosure = wrapper.get<HTMLDetailsElement>('.all-games-disclosure')
-      expect(disclosure.find('img').exists()).toBe(false)
+      expect(disclosure.find('.game-typography-cover').exists()).toBe(false)
       expect(disclosure.findAll('.category-tabs button')).toHaveLength(2)
       disclosure.element.open = true
       await disclosure.trigger('toggle')
       for (const section of ['.featured-games-section', '.all-games-section']) {
         const grid = wrapper.get(section)
-        expect(grid.get('.media-cover--game img').attributes()).toMatchObject({
-          alt: 'Game artwork', loading: 'lazy', srcset: expectedSrcset,
-        })
-        expect(grid.get('.media-cover--game .media-cover-credit').text()).toBe('Rights holder')
+        expect(grid.get('.game-typography-cover').attributes('aria-hidden')).toBe('true')
+        expect(grid.find('img').exists()).toBe(false)
+        expect(grid.find('[data-image-status]').exists()).toBe(false)
       }
-      expect(wrapper.findAll('.featured-game-card')).toHaveLength(1)
-      expect(wrapper.findAll('.storefront-game-card')).toHaveLength(3)
-      const pendingCard = wrapper.findAll('.storefront-game-card')[1]!
-      expect(pendingCard.text()).toContain(withoutArtwork.name)
-      expect(pendingCard.find('.media-cover--compact [data-image-status="unavailable"]').exists()).toBe(true)
-      expect(pendingCard.find('img').exists()).toBe(false)
-
-      const featuredCover = wrapper.get('.featured-game-card .storefront-game-cover')
-      expect(featuredCover.classes()).not.toContain('media-cover--compact')
-      await featuredCover.get('img').trigger('error')
-      await featuredCover.get('img').trigger('error')
-      expect(featuredCover.classes()).toContain('media-cover--compact')
-      expect(featuredCover.get('[data-image-status="unavailable"]').exists()).toBe(true)
-      expect(featuredCover.find('.media-cover-credit').exists()).toBe(false)
+      expect(wrapper.findAll('.featured-game-card .game-typography-name').map(node => node.text())).toEqual([coverOnly.name, featured.name])
+      expect(wrapper.findAll('.storefront-game-card .game-typography-name').map(node => node.text())).toEqual([coverOnly.name, featured.name, duplicateGame.name])
+      expect(wrapper.get('a.storefront-game-card[href="/en/games/19?source_ref=1"]').text()).toContain('#19')
     } finally {
       wrapper.unmount()
     }

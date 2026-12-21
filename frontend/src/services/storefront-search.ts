@@ -25,6 +25,7 @@ export interface StorefrontSearchResult {
   kind: string
   to: SearchRoute
   is_sample?: true
+  gameRef?: string
 }
 
 const editorialKindKey: Record<string, string> = {
@@ -39,6 +40,17 @@ export function publicDetailRoute(page: 'games' | 'shop' | 'news', reference: nu
   return slug ? { path } : { path, query: { source_ref: '1' } }
 }
 
+export function gameSearchCoverName(item: StorefrontSearchPage['items'][number], games?: readonly Omit<GameSearchItem, 'category'>[]) {
+  if (item.kind === 'game') return games?.find(entry => String(entry.id) === item.ref)?.name ?? item.name
+  if (item.kind !== 'package') return undefined
+
+  const reference = item.route.query?.source_ref === '1' ? /^\/games\/(\d+)$/.exec(item.route.path)?.[1] : undefined
+  const game = reference ? games?.find(entry => String(entry.id) === reference)
+    : games?.find(entry => publicDetailRoute('games', entry.id, entry.localized_slug).path === item.route.path)
+  // Search supplies package names as "package · game" even before the catalog arrives.
+  return game?.name ?? item.name.split(' · ').at(-1)
+}
+
 export function buildStorefrontSearchResults(
   games: GameSearchItem[],
   services: SocialOffer[],
@@ -47,7 +59,7 @@ export function buildStorefrontSearchResults(
   translate: (key: string) => string,
 ): StorefrontSearchResult[] {
   return [
-    ...games.map(x => ({ name: x.name, search: [x.name, x.category, x.localized_slug, x.id].join(' '), exactTerms: [x.name, x.localized_slug || '', String(x.id)], kind: translate('common.games'), to: publicDetailRoute('games', x.id, x.localized_slug) })),
+    ...games.map(x => ({ name: x.name, search: [x.name, x.category, x.localized_slug, x.id].join(' '), exactTerms: [x.name, x.localized_slug || '', String(x.id)], kind: translate('common.games'), to: publicDetailRoute('games', x.id, x.localized_slug), gameRef: String(x.id) })),
     ...services.map(x => ({ name: x.name, search: x.service_id + ' ' + x.name + ' ' + x.category + ' ' + x.platform, exactTerms: [x.name, x.service_id], kind: translate('common.services'), to: { path: '/services', query: { q: x.service_id, exact_id: 'true' } } })),
     ...(catalog?.products ?? []).map(x => ({ name: x.name, search: [x.name, x.sku, x.game, x.platform, x.localized_slug].join(' '), exactTerms: [x.name, x.sku, x.localized_slug || ''], kind: translate('common.shop'), to: publicDetailRoute('shop', x.sku, x.localized_slug) })),
     ...articles.map(x => ({

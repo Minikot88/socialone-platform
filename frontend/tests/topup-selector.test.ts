@@ -67,10 +67,11 @@ it('starts the 390px game rail at its first card after route return and exposes 
 })
 
 const coverBase = `/v4/assets/game-media/${'b'.repeat(64)}`
+const logo = { role: 'logo', url: '/test-title-logo.webp', alt: 'Test title logo', owner_name: 'Logo owner' }
 const first = { id: 12, name: 'Test title', category: 'Zone A', source: 'live', price: 456,
-  localized_slug: 'test-title', image: `${coverBase}-960.webp`, image_credit: 'Cover owner' }
-const second = { ...first, id: 13, category: 'Zone B', localized_slug: 'test-title-b', image: null, price: null }
-const detail = { id: 12, description: 'Package info', assets: [{ role: 'banner', url: '/banner.webp', alt: 'Scene', owner_name: 'Banner owner' }],
+  localized_slug: 'test-title', image: `${coverBase}-960.webp`, image_credit: 'Cover owner', assets: [logo] }
+const second = { ...first, id: 13, category: 'Zone B', localized_slug: 'test-title-b', image: null, price: null, assets: [] }
+const detail = { id: 12, description: 'Package info', assets: [logo, { role: 'banner', url: '/banner.webp', alt: 'Scene', owner_name: 'Banner owner' }],
   packages: [{ id: 21, name: 'Small pack', retail: 456 },
     { id: 22, name: 'Large pack', retail: 1234, image: '/pack.webp', image_alt: 'Pack artwork', image_credit: 'Pack owner' }] }
 
@@ -87,7 +88,7 @@ async function setup(port = '18014', fixtures = false, path = '/th/games', liveS
   return { plugins: [router, createPinia(), await makeI18n('th')], components: { LocaleLink }, provide: { [PublicKey]: snapshot } }
 }
 
-it('selects a specific offer, credits API artwork and links its selected price to the localized package anchor', async () => {
+it('selects a specific offer, uses the approved game cover and links its selected price to the localized package anchor', async () => {
   vi.mocked(api).mockResolvedValue(detail)
   const wrapper = mount(PublicCatalog, { props: { domain: 'games' }, global: await setup() })
   const buttons = wrapper.findAll('.topup-game-card button[aria-pressed]')
@@ -96,7 +97,8 @@ it('selects a specific offer, credits API artwork and links its selected price t
   expect(buttons[1]!.text()).toContain('#13')
   expect(buttons[0]!.get('.topup-card-availability').text()).toContain(money(456))
   expect(buttons[1]!.get('.topup-card-availability').text()).toContain('ยังไม่มีแพ็กเกจที่เปิดขาย')
-  expect(buttons[1]!.find('[data-image-status="unavailable"]').exists()).toBe(true)
+  expect(buttons[1]!.find('img').exists()).toBe(false)
+  expect(buttons[1]!.get('.topup-game-cover').text()).toContain(second.name)
   const allGamesToggle = wrapper.get('.topup-game-heading button[aria-controls="game-options"]')
   await allGamesToggle.trigger('click')
   expect(allGamesToggle.attributes('aria-expanded')).toBe('true')
@@ -105,13 +107,16 @@ it('selects a specific offer, credits API artwork and links its selected price t
   await flushPromises()
   expect(allGamesToggle.attributes('aria-expanded')).toBe('false')
   expect(buttons[0]!.attributes('aria-pressed')).toBe('true')
-  const summary = wrapper.get('.topup-game-summary.has-summary-banner')
+  const summary = wrapper.get('.topup-game-summary')
   expect(summary.get('h2').text()).toBe(first.name)
-  expect(summary.get('.topup-summary-banner img').attributes('alt')).toBe('Scene')
-  expect(summary.text()).toContain('Banner owner')
+  expect(summary.get('.topup-summary-cover').text()).toContain(first.name)
+  expect(summary.find('img').exists()).toBe(false)
+  expect(summary.attributes('data-game-id')).toBe('12')
+  expect(summary.find('img[data-game-art-role="banner"], img[data-game-art-role="cover"]').exists()).toBe(false)
   expect(wrapper.text()).toContain('Pack owner')
   const packs = wrapper.findAll('.topup-package input[type="radio"]')
   expect(packs).toHaveLength(2)
+  expect(wrapper.get('.topup-package:has(input[value="21"])').find('img, .lucide-package-open').exists()).toBe(false)
   await packs[1]!.setValue(true)
   expect(wrapper.get('.topup-package:has(input[value="22"])').text()).toContain(money(1234))
   expect(wrapper.find('a[href="/th/games/test-title#package-22"]').exists()).toBe(true)
@@ -193,9 +198,9 @@ it('uses the selected fixture radio for the quote and clears review on a package
   vi.mocked(api).mockResolvedValueOnce({ games: [{ ...first, ...detail }] }).mockResolvedValueOnce({ total: 1234 })
   const wrapper = mount(Games, { global: await setup('18015', true) })
   await flushPromises()
-  expect(wrapper.get('.topup-game-cover img').attributes('srcset')).toContain(`${coverBase}-320.webp 320w`)
-  expect(wrapper.get('.checkout-panel header img').attributes('src')).toBe(first.image)
-  expect(wrapper.get('.checkout-panel header img').attributes('loading')).toBe('lazy')
+  expect(wrapper.get('.topup-game-cover').text()).toContain(first.name)
+  expect(wrapper.get('.checkout-panel header .topup-summary-cover').text()).toContain(first.name)
+  expect(wrapper.find('.checkout-panel header img').exists()).toBe(false)
   await wrapper.get('.topup-game-card button').trigger('click')
   const packs = wrapper.findAll('.topup-package input[type="radio"]')
   expect(packs).toHaveLength(2)
@@ -217,7 +222,8 @@ it('does not show mismatched package data and clears a failed search locally', a
   await flushPromises()
   expect(wrapper.find('.topup-package').exists()).toBe(false)
   expect(wrapper.get('[role="alert"]').text()).toContain('เชื่อมต่อไม่สำเร็จ')
-  expect(wrapper.get('.topup-selection header img').attributes('src')).toBe(first.image)
+  expect(wrapper.get('.topup-selection header .topup-summary-cover').text()).toContain(first.name)
+  expect(wrapper.find('.topup-selection header img').exists()).toBe(false)
   expect(wrapper.find('img[src="/different-game.webp"], img[src="/banner.webp"]').exists()).toBe(false)
   await wrapper.get('input[type="search"]').setValue('absent')
   expect(wrapper.find('.topup-selection').exists()).toBe(false)
@@ -247,7 +253,7 @@ it('keeps read-only detail browsing for synced games without a published price',
   expect(wrapper.get('.topup-selection h2').text()).toBe(pending.name)
   expect(wrapper.get('.topup-selection').text()).toContain('4')
   expect(wrapper.find('form, a[href*="/login"]').exists()).toBe(false)
-  expect(wrapper.get('.topup-game-card button').attributes('disabled')).toBeUndefined()
+  expect(wrapper.get('.catalog-game-tile[data-game-id="12"] a').attributes('href')).toBe('/th/games/test-title')
   expect(wrapper.get('.synced-package-status').text()).toContain('4')
 })
 

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import MediaCover from './MediaCover.vue'
+import GameTypographyCover from './GameTypographyCover.vue'
 import { ArrowRight } from 'lucide-vue-next'
 import { computed, onMounted, ref, shallowRef, useId, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -8,17 +9,16 @@ import { usePublicData } from '../public-data'
 import { localizedPath } from '../i18n'
 import { api } from '../services/api'
 import { sampleLabel } from '../services/sample-label'
-import { storefrontSearchPage, storefrontSearchPageLimit, storefrontSearchQueryLimit,
+import { gameSearchCoverName, storefrontSearchPage, storefrontSearchPageLimit, storefrontSearchQueryLimit,
   type StorefrontSearchPage, type StorefrontSearchResult } from '../services/storefront-search'
 
 type SearchCover = { image?: string | null; image_alt?: string | null }
 const props = defineProps<{
   query: string
   fallback: StorefrontSearchResult[]
-  games?: (SearchCover & { id: number; name: string })[]
+  games?: { id: number; name: string; localized_slug?: string }[]
   articles?: (SearchCover & { slug: string })[]
 }>()
-const gameCovers = computed(() => new Map(props.games?.map(game => [String(game.id), game])))
 const articleCovers = computed(() => new Map(props.articles?.map(article => [article.slug, article])))
 const { locale, t } = useI18n()
 const route = useRoute()
@@ -44,11 +44,13 @@ const kindLabel = { affiliate_gear: 'common.marketGear', affiliate_membership: '
   skin: 'common.skins', event: 'common.events', promotion: 'common.promotions', help: 'common.help', faq: 'common.faq', package: 'ui.package' } as const
 const items = computed(() => {
   if (result.value) return result.value.items.map(item => ({
-    cover: item.kind === 'game' ? gameCovers.value.get(item.ref)
-      : ['news', 'skin', 'event', 'promotion'].includes(item.kind) && !item.is_sample ? articleCovers.value.get(item.ref) : undefined,
+    cover: ['news', 'skin', 'event', 'promotion'].includes(item.kind) && !item.is_sample ? articleCovers.value.get(item.ref) : undefined,
+    gameName: gameSearchCoverName(item, props.games),
     name: item.name, kind: t(kindLabel[item.kind]), to: item.route, is_sample: item.is_sample,
   }))
-  return pending.value && page.value === 1 ? props.fallback.map(item => ({ ...item, cover: undefined })) : []
+  return pending.value && page.value === 1 ? props.fallback.map(item => ({ ...item, cover: undefined,
+    gameName: item.gameRef ? item.name : undefined,
+  })) : []
 })
 const pageCount = computed(() => result.value ? Math.max(1, Math.ceil(result.value.total / result.value.size)) : 1)
 const hasNext = computed(() => page.value < Math.min(pageCount.value, storefrontSearchPageLimit))
@@ -90,7 +92,8 @@ onMounted(() => {
     <ul v-if="items.length" class="search-results">
       <li v-for="(item, index) in items" :key="`${item.to.path}:${index}`">
         <LocaleLink :to="item.to">
-          <MediaCover v-if="item.cover?.image" class="search-cover" :src="item.cover.image" :title="item.name"
+          <GameTypographyCover v-if="item.gameName" class="search-cover game-search-cover" :name="item.gameName" compact />
+          <MediaCover v-else-if="item.cover?.image" class="search-cover" :src="item.cover.image" :title="item.name"
             :alt="item.cover.image_alt" variant="game" sizes="52px" />
           <div class="result-name">
             {{ item.name }}
@@ -118,13 +121,15 @@ onMounted(() => {
 .search-results li, .search-results li > a { min-inline-size: 0; }
 .search-results li > a { min-block-size: var(--touch-control, 2.75rem); gap: .55rem; }
 .search-results li > a > span { max-inline-size: 38%; overflow-wrap: anywhere; }
-.search-results .search-cover { width: 3.25rem; flex: 0 0 3.25rem; border-radius: .6rem; overflow: hidden; }
+.search-results .search-cover { --search-cover-size: 3.25rem; inline-size: var(--search-cover-size); flex: 0 0 var(--search-cover-size); border-radius: .6rem; overflow: hidden; }
+.search-results .game-search-cover { --search-cover-size: 4.8rem; align-self: center; }
 .search-results .result-name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .search-result-sample { display: block; color: var(--secondary); }
 .search-pages { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; margin-block-start: .75rem; }
 .search-pages a { display: inline-flex; align-items: center; min-height: var(--touch-control, 2.75rem); max-width: 100%; padding-inline: .6rem; overflow-wrap: anywhere; }
 @media (max-width: 22rem) {
-  .search-results .search-cover { width: 2.75rem; flex-basis: 2.75rem; }
+  .search-results .search-cover { --search-cover-size: 2.75rem; }
+  .search-results .game-search-cover { --search-cover-size: 3.8rem; }
   .search-results li > a { gap: .4rem; }
   .search-results li > a > span { max-inline-size: 34%; font-size: .8rem; }
 }

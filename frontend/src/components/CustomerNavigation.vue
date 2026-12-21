@@ -1,11 +1,14 @@
 <script setup lang="ts">
-import { ChevronDown, CircleHelp, LayoutDashboard, ShieldCheck, ShoppingBag, Wallet } from 'lucide-vue-next'
+import { ChevronDown, CircleHelp, LayoutDashboard, ShoppingBag, Wallet } from 'lucide-vue-next'
 import { ref, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
+import { myAccountCopy } from '../account/my-account-copy'
 import { stripLocale } from '../i18n'
 import { useSession } from '../stores/session'
 
 const route = useRoute()
+const { locale } = useI18n()
 const session = useSession()
 const expanded = ref(false)
 const toggle = ref<HTMLButtonElement>()
@@ -25,10 +28,9 @@ function isCurrent(path: string) {
 watch(() => stripLocale(route.path), closeMenu)
 
 const groups = [
-  { icon: LayoutDashboard, links: [['dashboard', 'dashboard'], ['notifications', 'notifications']] },
+  { icon: LayoutDashboard, links: [['account', 'account'], ['notifications', 'notifications']] },
   { icon: Wallet, links: [['wallet', 'wallet'], ['deposit', 'deposit'], ['history', 'history'], ['payments', 'payments'], ['refunds', 'refunds']] },
   { icon: ShoppingBag, links: [['cart', 'cart'], ['purchases', 'purchases'], ['wishlist', 'wishlist'], ['followed-games', 'followedGames'], ['membership', 'membership']] },
-  { icon: ShieldCheck, links: [['profile', 'profile'], ['settings', 'settings'], ['security', 'security'], ['sessions', 'sessions'], ['change-password', 'changePassword']] },
   { icon: CircleHelp, links: [['support', 'support']] },
 ] as const
 </script>
@@ -45,7 +47,7 @@ const groups = [
         <LocaleLink v-for="[path, key] in group.links" :key="path" :to="'/' + path"
           :aria-current="isCurrent(path) ? 'page' : undefined"
           :aria-label="path === 'notifications' ? $t('notifications.bell', { count: session.unreadNotifications }) : undefined">
-          <span>{{ $t('customer.' + key) }}</span>
+          <span>{{ key === 'account' ? myAccountCopy(locale).title : $t('customer.' + key) }}</span>
           <span v-if="path === 'notifications' && session.unreadNotifications" class="customer-menu-badge" aria-hidden="true">
             {{ session.unreadNotifications > 99 ? '99+' : session.unreadNotifications }}
           </span>

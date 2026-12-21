@@ -60,9 +60,9 @@ it('keeps snapshot preview links source-qualified while waiting for the server r
   let respond: (value: StorefrontSearchPage) => void = () => undefined
   apiMock.mockReset().mockReturnValueOnce(new Promise<StorefrontSearchPage>(resolve => { respond = resolve }))
   const { wrapper } = await mountSearch(undefined, undefined, [{ name: 'Preview game', search: 'game',
-    exactTerms: ['game'], kind: 'Games', to: { path: '/games/8', query: { source_ref: '1' } } }])
+    exactTerms: ['game'], kind: 'Games', to: { path: '/games/8', query: { source_ref: '1' } }, gameRef: '8' }])
   expect(wrapper.attributes('aria-busy')).toBe('true')
-  expect(wrapper.get('a[href="/en/games/8?source_ref=1"]').text()).toContain('Preview game')
+  expect(wrapper.get('a[href="/en/games/8?source_ref=1"] .game-typography-name').text()).toBe('Preview game')
   respond(reply('Confirmed result'))
   await flushPromises()
   expect(wrapper.attributes('aria-busy')).toBe('false')
@@ -150,11 +150,19 @@ it('retries errors and discards a late response after the query changes', async 
   wrapper.unmount()
 })
 
-it('joins artwork by game ID even when display names are identical and results are reversed', async () => {
-  const items = ['11', '10', '12'].map(ref => ({ name: 'Game', kind: 'game' as const, route: { path: '/games/' + ref }, ref }))
+it('renders typography for game and package results without requesting game media', async () => {
+  const items: StorefrontSearchPage['items'] = [
+    { name: 'Game', kind: 'game', route: { path: '/games/11' }, ref: '11' },
+    { name: '100 coins · Game', kind: 'package', route: { path: '/games/10', query: { source_ref: '1' } }, ref: 'pack' },
+    { name: 'Game without media', kind: 'game', route: { path: '/games/12' }, ref: '12' },
+  ]
   const { wrapper } = await mountSearch('/en/?q=game', { q: 'game', page: 1, result: { items, total: 3, size: 20, page: 1 } })
-  await wrapper.setProps({ games: [10, 11].map(id => ({ id, name: 'Game', image: '/cover-' + id + '.webp' })) })
-  expect(wrapper.findAll('li img').map(node => node.attributes('src'))).toEqual(['/cover-11.webp', '/cover-10.webp'])
-  expect(wrapper.get('a[href="/en/games/12"]').find('img').exists()).toBe(false)
+  expect(wrapper.get('a[href="/en/games/10?source_ref=1"] .game-typography-name').text()).toBe('Game')
+  const games = [{ id: 10, name: 'Package parent', image: '/old-cover.webp' }, { id: 11, name: 'Game Eleven' }]
+  await wrapper.setProps({ games })
+  expect(wrapper.findAll('.game-search-cover .game-typography-name').map(node => node.text())).toEqual([
+    'Game Eleven', 'Package parent', 'Game without media',
+  ])
+  expect(wrapper.find('li img').exists()).toBe(false)
   wrapper.unmount()
 })

@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createMemoryHistory, createRouter } from 'vue-router'
 import LocaleLink from '../src/components/LocaleLink.vue'
 import { makeI18n } from '../src/i18n'
-import GameAccounts from '../src/pages/GameAccounts.vue'
+import GameAccounts from '../src/pages/PublishedGameAccounts.vue'
 
 const api = vi.hoisted(() => vi.fn())
 vi.mock('../src/services/api', () => ({ api }))

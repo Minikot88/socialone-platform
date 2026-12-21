@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createMemoryHistory, createRouter } from 'vue-router'
 import LocaleLink from '../src/components/LocaleLink.vue'
 import { makeI18n } from '../src/i18n'
-import GameAccounts from '../src/pages/GameAccounts.vue'
+import GameAccounts from '../src/pages/PublishedGameAccounts.vue'
 
 const api = vi.hoisted(() => vi.fn())
 vi.mock('../src/services/api', () => ({ api }))
@@ -25,9 +25,10 @@ const valorant = {
   ...otherSample, id: 53, game_id: 9000000000001001, game_code: 'VALORANT', game_name: 'VALORANT',
   image_url: 'https://seller.example/account.png', image_alt: 'Seller screenshot',
 }
-const cover = `/v4/assets/game-media/${'a'.repeat(64)}-180.webp`
-const liveGame = { name: 'Valorant', source: 'live', image: cover, image_alt: 'VALORANT game artwork', image_credit: '24term', image_preview: true }
-const alternateCover = `/v4/assets/game-media/${'b'.repeat(64)}-180.webp`
+const logo = `/v4/assets/game-media/${'a'.repeat(64)}-180.webp`
+const alternateArt = `/v4/assets/game-media/${'b'.repeat(64)}-180.webp`
+const brandedLogo = { role: 'logo', url: logo, alt: 'VALORANT logo', owner_name: 'Riot Games' }
+const liveGame = { id: 30, name: 'Valorant', source: 'live', assets: [brandedLogo] }
 const availableGames = [{ id: 8, code: 'real', name: 'Real game' }, { id: 22, code: 'fixture', name: 'Fixture game' }]
 let catalogGames: object[]
 
@@ -65,14 +66,14 @@ afterEach(() => {
 })
 
 describe('Game account examples', () => {
-  it('keeps real contact and renders clearly marked sample art without any sample seller action', async () => {
+  it('keeps real contact and labels sample listings without any sample seller action', async () => {
     const view = await openMarket()
     const [realCard, sampleCard, guardedSampleCard] = view.findAll('article')
     expect(realCard!.get('a[target="_blank"]').attributes('href')).toBe(real.seller_contact_url)
     expect(realCard!.find('.game-account-sample-label').exists()).toBe(false)
     for (const card of [sampleCard!, guardedSampleCard!]) {
       expect(card.get('.game-account-sample-label').text()).toContain('ตัวอย่าง')
-      expect(card.get('.game-account-art--sample .game-account-motif').attributes('aria-hidden')).toBe('true')
+      expect(card.get('.game-account-cover .game-typography-name').text()).toBe(sample.game_name)
       expect(card.find('img').exists()).toBe(false)
       expect(card.find('a[target="_blank"], button').exists()).toBe(false)
       const details = card.get('a')
@@ -98,45 +99,32 @@ describe('Game account examples', () => {
     expect(detail.querySelector('a[href], time')).toBeNull()
   })
 
-  it('shows one credited brand image for exact catalog matches in both the sample card and direct detail', async () => {
-    catalogGames = [{ ...liveGame, id: 999 }, { ...liveGame, id: 1000 }, { ...liveGame, id: 53, name: 'Valorant Mobile', image: alternateCover }]
+  it('shows the same game title in the sample card and direct detail when old assets exist', async () => {
+    catalogGames = [{ ...liveGame, id: 15, assets: [{ ...brandedLogo, url: alternateArt }] }, liveGame, { ...liveGame, id: 53, name: 'Valorant Mobile', image: alternateArt }]
     const view = await openMarket('?listing=53')
     const card = view.findAll('article').at(-1)!
-    expect(card.get('img').attributes('src')).toBe(cover)
-    expect(card.get('.game-account-sample-label').text()).toContain('ภาพประกอบ')
-    expect(card.get('.media-cover-credit').text()).toBe('24term')
+    expect(card.get('.game-account-cover .game-typography-name').text()).toBe(valorant.game_name)
+    expect(card.get('.game-account-sample-label').text()).toContain('ตัวอย่าง')
+    expect(card.find('img, [data-image-status]').exists()).toBe(false)
     expect(card.find('a[target="_blank"]').exists()).toBe(false)
     expect(view.findAll('article')[0]!.find('img').exists()).toBe(false)
     const detail = document.querySelector('[role="dialog"]')!
-    expect(detail.querySelector('img')?.getAttribute('src')).toBe(cover)
-    expect(detail.querySelector('img')?.getAttribute('alt')).toBe(liveGame.image_alt)
+    expect(detail.querySelector('.game-account-cover .game-typography-name')?.textContent).toBe(valorant.game_name)
+    expect(detail.querySelector('img, [data-image-status]')).toBeNull()
     expect(detail.querySelector('a[href]')).toBeNull()
   })
 
-  it.each([
-    [{ ...liveGame, id: 1 }, { ...liveGame, id: 2, image: alternateCover }],
-    [{ ...liveGame, id: 1, image: 'https://seller.example/account.png' }],
-    [{ ...liveGame, id: 1, name: 'VALORANT Mobile' }],
-    [{ ...liveGame, id: 1, source: 'mock' }],
-    [{ ...liveGame, id: 1, image_preview: false }],
-  ].map(games => [games]))('uses the disclosed fallback when catalog art is ambiguous or unapproved', async games => {
-    catalogGames = games
-    const view = await openMarket()
-    const card = view.findAll('article').at(-1)!
-    expect(card.get('.game-account-sample-label').text()).toContain('ภาพประกอบ')
-    expect(card.get('.game-account-motif').exists()).toBe(true)
-    expect(card.find('img').exists()).toBe(false)
-  })
-
-  it('keeps pending catalog art when the customer refreshes listing filters', async () => {
+  it('keeps the shared cover while a delayed catalog request resolves during filtering', async () => {
     let resolveCatalog!: (value: { games: object[] }) => void
     api.mockImplementationOnce(() => new Promise(resolve => { resolveCatalog = resolve }))
     const view = await openMarket()
-    expect(view.findAll('article').at(-1)!.find('img').exists()).toBe(false)
+    expect(view.findAll('article').at(-1)!.get('.game-typography-name').text()).toBe(valorant.game_name)
     await view.get('.game-accounts-game-option').trigger('click')
-    resolveCatalog({ games: [{ ...liveGame, id: 999 }] })
+    resolveCatalog({ games: [liveGame] })
     await flushPromises()
-    expect(view.findAll('article').at(-1)!.get('img').attributes('src')).toBe(cover)
+    const card = view.findAll('article').at(-1)!
+    expect(card.get('.game-typography-name').text()).toBe(valorant.game_name)
+    expect(card.find('img').exists()).toBe(false)
   })
 
   it('uses the global listings games in both filters and immediately applies a gallery selection', async () => {

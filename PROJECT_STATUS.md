@@ -1,3 +1,15 @@
+## 15 ธ.ค. 2569 · Provider preflight, คิวจริง และ QA Commerce
+
+Main ใช้ backend/worker/scheduler `local-provider-flow-20261215` บน schema `0032` และฐานเดิม. ทดสอบจากคิวเดิมแล้วทั้งสองงานจบและเขียน receipt: 24term 62 เกม / 660 แพ็กเกจ, 24Social 345 บริการ / 75 หมวด. Scheduled receipts ของทั้งสอง Provider มีอยู่ใน Main ก่อนอัปเดตรอบนี้. Chromium ตรวจหน้าแรก, เกม, Magic Chess และ Social ผ่าน 4/4, ส่วน Wallet/History/Admin ที่ไม่ล็อกอินถูกปฏิเสธตามสิทธิ์. [Browser](reports/private/provider-api-continuation-20261214/dec15-team-browser.json) · [Worker](reports/private/provider-api-continuation-20261214/dec15-team-worker-jobs.log)
+
+24term ตรวจรายการและรายละเอียดเป้าหมายก่อนสร้าง hold; Whiteout ยังเก็บแพ็กเกจเดิม 1 รายการและเวลาเดิม. 24Social ยัง Draft 345, แสดง 0, ไม่เปิดซื้อ เพราะขาดการตรวจรายรายการและหลักฐานสกุลเงิน/หน่วย/API VAT. Wallet/Ledger Main ต่าง 0. QA Commerce `0031` ผ่านกับ Test Wallet และ provider/payment ปิด, ตรวจ checkout, stale quote, concurrent replay, ownership และคืนเครดิตครั้งเดียว ผลต่าง 0 หลังรันและหยุดบริการ QA ที่เปิดสำหรับงานนี้แล้ว. [QA receipt](reports/private/commerce-qa/a21-commerce-20261215-r1.json)
+
+## 15 ธ.ค. 2569 · 24term และ 24Social บน Local Main
+
+- Main schema `0032` ใช้ฐานเดิม อัปเดต backend, worker และ scheduler เท่านั้น 24term Manual Sync นำเข้า 62 เกมและ 660 แพ็กเกจ เก็บ snapshot เดิมของ Whiteout Survival ที่ตอบรายการแพ็กเกจว่างไว้พร้อมเวลาเดิม และ response แบบ typed รองรับจำนวนเกมที่เก็บชุดเดิมแล้ว
+- 24Social Manual Sync ได้ 345 บริการ / 75 หมวด และเผยแพร่ 0 เพราะ feed ไม่มีสกุลเงิน หน่วยราคา หรือ VAT ที่ยืนยันสำหรับ API ตรวจ Wallet/Ledger ต่าง 0 และ financial differences 0 ตรวจ Chromium ที่หน้าแรก เกม รายละเอียด Magic Chess และ Social แล้ว HTTP 200 ครบ
+- ทดสอบ 24term เฉพาะขอบเขต 69 tests + 16 subtests ไม่มีออเดอร์จริงหรือคำสั่งชำระเงิน รายการเสนอทดสอบ Magic Chess: Go Go / 5 Diamonds / ID 319 ต้นทุนสด 2.80 บาท ราคาขาย 3.08 บาท ต้องได้ UID ที่ได้รับอนุญาต เครดิต Provider เพียงพอ และกลไกจำกัดยอดตัดจริงก่อนขออนุมัติส่ง [หลักฐาน](reports/private/provider-api-continuation-20261214/20261215-main-browser.json)
+
 ## 14 ธ.ค. 2569 · โหมดพัฒนา Local ปกติ
 
 ใช้ source และประวัติ Git ปัจจุบัน, `SOCIALONE_MASTER_V4.md` เดิม และ Main `localhost:8000` เป็นจุดตรวจจริง แก้ไปข้างหน้า ทดสอบเฉพาะส่วนที่เสี่ยง และ build/restart เฉพาะบริการที่เปลี่ยน ใช้ QA เมื่อจำเป็น เช่น migration หรือธุรกรรม ลำดับคือ 24term/24Social, ภาพเกมที่มีสิทธิ์ใช้งาน และงาน UI ที่เหลือ Main เก็บข้อมูลเดิมและการอนุญาต Local ไม่เปิดสิทธิ์ซื้อจาก Provider
@@ -1979,3 +1991,62 @@ A24 independent review returned Local Runtime Cutover **PARTIAL / not accepted**
 A02 provider-contract clarification: `/api/v1/ready` `mode=mock` is the Health contract's hard-coded/default label (`backend/app/api/v1/contracts.py::Health`), not a live provider connectivity check; do not use it alone to claim provider access is mocked. Historical read-only evidence records 24Social **357/77**, with **0/357** carrying both explicit THB currency and numeric rate unit required by current pricing approval; Main stored snapshot remains **339/75**. Historical 24term read-only evidence records 62 games / 662 packages, 36 packages pending publication. This turn made no external API call or key access, so current provider connectivity/mounts remain NOT RECHECKED. Live sync requires verification of the active worker secret mount/read-only flags; no transaction/purchase path was enabled.
 
 QA Browser direct check `http://localhost:18015/v4/th/services` confirms the Social UI candidate is served on QA: search and category filter remain visible at 0 published services; storefront omits import totals/timestamps; transaction status says catalog-only/no orders. A browser update banner is visible; it was left untouched. This is observed QA rendering, not transaction/API test or A24 Full Acceptance. Main still serves the older distinct asset hash and its sync-only Social state. QA and Main findings are kept separate.
+
+
+## 15 ธ.ค. 2569 · Interactive UI Preview บน Main
+
+เปิดจากลิงก์ “ทดลองหน้าตา SocialOne” บนหน้าแรก หรือเข้า [Preview](http://localhost:8000/v4/th/preview) โดยตรง มี 76 เส้นทางในหน้าแรก ห้าตลาด Customer, Admin, CMS และ Help. ร้านเติมเกมอ่านเกมและราคาแพ็กเกจที่เผยแพร่ผ่าน Public API ของ Main. ปฏิสัมพันธ์ตัวอย่างใช้ข้อมูลในหน่วยความจำของหน้า Preview.
+
+Main ใช้ local-ui-preview-20261215-r2 สำหรับ nginx และ renderer และเสิร์ฟ /v4/assets/index-DHdR37-L.js. ตรวจ Chromium 237 กรณี รวม Desktop 76/76 และ Mobile 390px 76/76. ไม่มี root overflow หลังแก้ footer ที่กระทบ Admin 3 หน้า. ตรวจ Dark, RTL, 320/768/1920px อย่างละ 17 หน้า. A24 ตรวจอิสระ 11/11 กรณีและ PWA. Visual Acceptance ยัง PARTIAL เพราะภาพเกมและโลโก้ที่เผยแพร่ได้ยังขาด รายละเอียดบางส่วนยังต่างจากต้นแบบ และเนื้อหา Preview ยังแปลไม่ครบ. [ภาพและหลักฐานรายหน้า](reports/private/ui-preview-20261215/UI_GALLERY.md) · [UI Completion Matrix](reports/private/ui-preview-20261215/UI_COMPLETION_MATRIX.md)
+
+
+## 15 ธ.ค. 2569 · Visual Polish บน SocialOne Main
+
+[Preview](http://localhost:8000/v4/th/preview) เสิร์ฟ /v4/assets/index-zXMCjUP_.js จาก renderer และ nginx รุ่น local-ui-polish-20261215-r2. ปรับ Design System, Template เติมเกม, ห้าตลาด, Customer, Admin, CMS และ Help ใน 76 เส้นทางเดิม. Chromium ตรวจ 532 กรณีผ่าน 532 โดยครอบคลุม 76 หน้าในแต่ละแบบ Desktop, 390px, 320px, Tablet, Wide, Dark และ Arabic RTL. ปรับการ์ด Social ให้ไอคอน ข้อความ และลูกศรอยู่แถวเดียว และลดความสูงแบนเนอร์เกม Desktop ที่วัดได้จาก 286px เหลือประมาณ 220px.
+
+Main ซิงก์ 62 เกมและแสดง 61 เกมผ่าน Public API. Template แสดงได้ครบ 61 เกมสาธารณะ โดย 54 เกมมีแพ็กเกจเผยแพร่และ 7 เกมแสดงสถานะยังไม่มีแพ็กเกจ. ใช้ภาพประกอบ Preview Asset 61 เกม พร้อมเกมจริงที่มีภาพหรือโลโก้เผยแพร่ 0 เกม. สลับเส้นทางภาษาได้ 14 ภาษาและเพิ่มคำแปลเมนูและ UI หลัก. ป้ายกำกับเฉพาะบางหน้าและเนื้อหาตัวอย่างยังมีภาษาไทย. ผล A24 เป็น PARTIAL ในการตรวจรับภาพรวมด้านสื่อ ความครบถ้วนของคำแปล และรายละเอียดเทียบต้นแบบ. [แกลเลอรี](reports/private/ui-polish-20261215/gallery/index.html) · [ภาพก่อนและหลัง A24](reports/private/ui-polish-20261215/a24/compare.html) · [Matrix เดิม](reports/private/ui-preview-20261215/UI_COMPLETION_MATRIX.md)
+
+
+## 15 ธ.ค. 2569 · Final Visual Completion บน Main
+
+[SocialOne Preview](http://localhost:8000/v4/th/preview) ใช้ /v4/assets/index-BSJkasF4.js. ผล A24 ขยับจาก 5/8 เป็น 6/8 ในขอบเขตที่ตรวจ โดยเพิ่ม Translation Completeness. ภาพเกมจริงและ Reference Design Parity ยัง PARTIAL. Template เปิดได้ครบ 61 รายการสาธารณะ จาก 54 ชื่อเกม มีคู่มือ UID ครบ 61 รายการ และ 7 รายการที่ไม่มีแพ็กเกจจริงแสดงตัวอย่างแบบไม่มีราคาและกดสั่งซื้อไม่ได้. ภาพชั่วคราวแยกสีครบ 61 คู่ฉากและสี. ภาพปกและโลโก้เกมจริงที่ยืนยันสิทธิ์ได้ 0 รายการ.
+
+ผ่าน Vitest เฉพาะงาน 37 กรณี. รอบ shared polish ตรวจ Browser 237/237 รอบแก้สีและ validation ตรวจซ้ำ 30/30 และ A24 ตรวจจุดเปลี่ยน 24/24 บน build สุดท้าย. ใช้คอนเทนเนอร์ Backend, Worker, Scheduler และ PostgreSQL ตัวเดิม. [A24](reports/private/ui-final-20261215/a24/REPORT.md) · [ภาพก่อนและหลัง](reports/private/ui-final-20261215/a24/compare.html)
+
+## 15 ธ.ค. 2569 · Interactive Prototype บน Main
+
+[SocialOne Preview](http://localhost:8000/v4/th/preview) เสิร์ฟ `/v4/assets/index-BYpru5jz.js`. เพิ่มตะกร้าและหน้าเติมเครดิต TEST เป็น 78 เส้นทาง ปรับหน้าแรกและห้าตลาดให้ทดลองต่อเนื่องได้ รวมถึงรีวิว หน้าเติมเกมแบบขยายแพ็กเกจ ศูนย์ Social ตัวอย่าง เปรียบเทียบข้อเสนอ และจัดการข้อมูลตัวอย่างใน Admin.
+
+ผลตรวจบน Main ครอบคลุม Chromium 192/192 กรณีและ 8 เส้นทางโต้ตอบ หน้าเติมเกม 61/61 มีคู่มือ UID ทั้งหมด โดย 54 มีแพ็กเกจเผยแพร่และ 7 แสดงตัวอย่างแบบปิดการสั่งซื้อ. TypeScript, ESLint, Client และ SSR build ผ่าน พร้อม Vitest 55/55. ใช้ renderer/nginx รุ่นล่าสุดและตรวจยืนยัน Backend, Worker, Scheduler และ PostgreSQL ด้วย container IDs เดิม. [หลักฐานรอบล่าสุด](reports/private/ui-prototype-20261215/r2/browser-routes.json) · [ภาพก่อนและหลัง](reports/private/ui-prototype-20261215/a24/gallery.html)
+
+A24 ให้ Visual Acceptance 6/8 ภายในขอบเขตที่ตรวจ. ปกและโลโก้เกมจริงที่ยืนยันสิทธิ์ได้ 0 รายการ จึงใช้ Preview Asset 61 รายการ และยังเปิดเกณฑ์ภาพกับความตรงต้นแบบ. ทะเบียน Functional คง 6 DONE / 30 PARTIAL / 3 BLOCKED จาก 39 ID. [A24](reports/private/ui-prototype-20261215/a24/REPORT.md) · [UI Completion Matrix](reports/private/ui-preview-20261215/UI_COMPLETION_MATRIX.md)
+
+## 15 ธ.ค. 2569 · ตลาดไอดีเกม M03
+
+[หน้าร้านเดิม](http://localhost:8000/v4/th/game-accounts) และ [Interactive Preview](http://localhost:8000/v4/th/preview/accounts/listings) ใช้รุ่น `index-C-5JiTah.js` พร้อมประกาศตัวอย่าง 60 รายการจาก 6 เกม. ใช้ Shared Header, ตัวกรองบน Desktop และแผงตัวกรองจากด้านล่างบนมือถือ. เปิดรายละเอียด ขยายและเปลี่ยนภาพ บันทึกรายการโปรด และทดลองติดต่อหรือรายงานได้.
+
+Vitest ผ่าน 59/59 กรณี. Chromium ตรวจขนาดหน้าจอและภาษา 22/22 กรณี. A24 ตรวจรุ่นแก้ไข 15/15 กรณีและการโต้ตอบ 62/62 ข้อ. ภาพประกอบ 8 ไฟล์ผูกกับ 6 เกม มีปก 6 ภาพและแกลเลอรี 2 ภาพต่อเกม. ปกและโลโก้จริงที่มีหลักฐานสิทธิ์เผยแพร่ 0/6 เกม. Visual Acceptance ของ M03 ยัง PARTIAL และไม่ได้เปลี่ยน Functional MKT-05. [ภาพก่อนและหลัง](reports/private/m03-classifieds/a24/gallery.html) · [A24](reports/private/m03-classifieds/a24/REPORT.md)
+
+## 15 ธ.ค. 2569 · Authentication UI
+
+หน้า [เข้าสู่ระบบ](http://localhost:8000/v4/th/login), [สมัครสมาชิก](http://localhost:8000/v4/th/register) และ [กู้รหัสผ่าน](http://localhost:8000/v4/th/recovery) รวมถึงโหมดตั้งรหัสผ่านจากลิงก์เดิม ใช้เลย์เอาต์ Authentication ร่วมบนรุ่น `index-BDJXxMX6.js`. เพิ่ม [Verification Preview](http://localhost:8000/v4/th/preview/customer/verification) สำหรับ Email, Phone, OTP, 2FA และสถานะบัญชีจำลอง.
+
+Vitest ผ่าน 67/67 กรณี. Chromium รุ่นสุดท้ายผ่าน 9/9 กรณีสำหรับ Header และสัดส่วนหน้า และ 7/7 กรณีสำหรับสัญญาฟอร์มด้วยคำตอบจำลอง. A24 ตรวจรุ่นสุดท้าย 13/13 กรณีและไม่พบข้อผิดพลาดในตัวอย่าง axe 13 ตัวอย่าง. ที่ 1440px และ 1536px เมนูแสดงครบ. Backend, Worker, Scheduler และ PostgreSQL ใช้คอนเทนเนอร์เดิม. OAuth และ Remember Me แสดงว่ายังไม่พร้อม และไม่มี Functional Task ID ปิดเพิ่ม. [ภาพก่อนและหลัง](reports/private/auth-redesign/a24/gallery.html) · [A24](reports/private/auth-redesign/a24/REPORT.md) · [Browser contract](reports/private/auth-redesign/browser-contracts/results.json)
+
+## 15 ธ.ค. 2569 · บัญชีของฉัน
+
+[บัญชีของฉัน](http://localhost:8000/v4/th/account) และ [บัญชีตัวอย่าง](http://localhost:8000/v4/th/preview/customer/profile) ใช้รุ่น `index-BcEEMVoY.js` บน Main. หน้าเดียวรวมข้อมูลส่วนตัว ความปลอดภัย การตั้งค่า การแจ้งเตือน และความเป็นส่วนตัวโดยใช้เส้นทางเดิม ลิงก์บัญชีเดิมเปิดที่ส่วนที่เกี่ยวข้อง.
+
+A24 ตรวจผ่าน 9 กรณีเลย์เอาต์และ 12 การโต้ตอบ รวม Light, Dark และ Arabic RTL. Vitest ผ่าน 25 กรณีและ Backend account contracts ผ่าน 27 กรณี. การทดสอบส่วนที่ต้องเข้าสู่ระบบใช้คำตอบ API จำลองใน Chromium แยก. การเปลี่ยนรูป แก้เบอร์ติดต่อ ตั้ง 2FA และเชื่อมผู้ให้บริการทดลองได้ใน Preview. การขอข้อมูลและปิดบัญชีบน Main ใช้ฝ่ายช่วยเหลือ. ทะเบียน Functional 39 รายการคงเดิม. [ภาพก่อนและหลัง](reports/private/unified-account-20261215/a24/gallery.html) · [ผล A24](reports/private/unified-account-20261215/a24/REPORT.md)
+
+## 15 ธ.ค. 2569 · ภาพเกมจริงบน Main
+
+[หน้าแรก](http://localhost:8000/) และ [Interactive Preview](http://localhost:8000/v4/th/preview) ใช้รุ่น `index-C2PKJtbT.js`. Main แสดงภาพจริงจาก 0 เป็น 16 จาก 61 รหัสที่เปิดแสดง โดยมีโลโก้ 16 รหัส ภาพปก 2 รหัส และแบนเนอร์ 2 รหัส จากไฟล์จริง 16 ไฟล์. ภาพปกและแบนเนอร์ของ PUBG MOBILE และ Overwatch 2 มาจากวิดีโอที่ตรวจสิทธิ์ CC BY 3.0. ภาพสกุลเงินยังไม่มีหลักฐานรายไฟล์ จึงใช้ชื่อแพ็กเกจและราคาจากแค็ตตาล็อก.
+
+Chromium ตรวจรุ่นสุดท้าย 40/40 กรณี ถอดรหัสภาพ 296 ครั้ง และจับคู่เกมกับประเภทภาพครบ 20/20. อีก 45 รหัสยังต้องมีหลักฐานสิทธิ์ และ Whiteout Survival อยู่ในชุดซิงก์แต่ยังไม่ปรากฏในแค็ตตาล็อกที่เปิดแสดง. สถานะภาพรวมยัง PARTIAL. [ผลตรวจ Browser](reports/private/p0-game-images/a21/r2/after.json) · [ตารางรายเกม](reports/private/p0-game-images/game-mapping.csv) · [สิทธิ์และคำขอที่ร่างไว้](reports/private/p0-game-images/a12/priority-permissions.md)
+
+## 15 ธ.ค. 2569 · ตลาดสมาชิก M05 และภาพเกมเพิ่มเติม
+
+[สมาชิกดิจิทัล](http://localhost:8000/v4/th/offers/membership) และ [Preview](http://localhost:8000/v4/th/preview/memberships/catalog) ใช้รุ่น `index-5O5_ypcr.js` บน Main. เดสก์ท็อปแบ่ง 3 คอลัมน์และมือถือเรียงเป็นขั้นตอน. มี 10 แพลตฟอร์มและ 17 แพ็กเกจตัวอย่าง เทียบได้สูงสุด 3 รายการ. ป้ายราคาและส่วนลดตัวอย่างปรากฏในหน้าที่เกี่ยวข้อง. ปุ่มเปิดเว็บไซต์ผู้ให้บริการ และแค็ตตาล็อก Affiliate เดิมกับลิงก์ข้อเสนอโดยตรงยังใช้ได้.
+
+โลโก้เกมที่แสดงจริงเพิ่มจาก 16/61 เป็น 24/61 จากไฟล์โลโก้ใหม่ 5 ไฟล์. ปกและแบนเนอร์จริงยังอยู่ที่ 2/61 รายการ. อีก 37 ID ขาดภาพที่ยืนยันสิทธิ์. แค็ตตาล็อกแยกการ์ดที่มีภาพออกจากการ์ดข้อความจึงลดช่องว่างโดยรักษาตัวกรองและลำดับแถบเลือกเกม. A21 ตรวจ 14 กรณี M05/Gear และ 48 กรณีภาพเกมผ่าน. A24 ตรวจ M05 ผ่านตามโครงสร้างและการโต้ตอบ ส่วนความตรงกับภาพอ้างอิงทั้งภาพและความครบของภาพเกมยัง PARTIAL. ทะเบียน Functional 39 รายการคงเดิม. [ภาพและผล A24](reports/private/complete-real-game-assets/a24/REPORT.md) · [สิทธิ์ภาพเพิ่มเติม](reports/private/complete-real-game-assets/a12/rights.md)

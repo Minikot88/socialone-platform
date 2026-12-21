@@ -22,9 +22,11 @@ const fetchApi = vi.fn(async (input: string, request?: RequestInit) => {
   if (endpoint === '/api/v1/market/account/locale') return json({ configured: false })
   if (endpoint === '/api/v1/market/notifications/unread') return json({ unread: 0 })
   if (endpoint === '/api/v1/customer/dashboard') {
-    return json({ metrics: { name: customer.name, membership: customer.membership, orders: 0, unread: 0 },
+    return json({ metrics: { name: customer.name, membership: customer.membership, orders: 0, unread: 0, balance: 0, spent: 0 },
       recent: [], announcements: [] })
   }
+  if (endpoint === '/api/v1/market/account/benefits') return json({ activity_points: 0 })
+  if (endpoint === '/api/v1/market/preferences') return json({ game_updates: true, promotions: false })
   if (endpoint === '/api/v1/customer/history/orders') return json({ items: [], more: false })
   if (endpoint === '/api/v1/admin-center/menus') return json({ menus: [], review: false, approve: false })
   if (endpoint === '/api/v1/admin-center/lists/dashboard') return json({ rows: [], total: 0, page: 1, size: 25 })
@@ -61,11 +63,11 @@ it('keeps login disabled on an early identity failure and retries with a fresh r
   fetchApi.mockRejectedValueOnce(new Error('connection lost'))
   await open('/th/login')
   const checks = () => fetchApi.mock.calls.filter(([url]) => url === '/api/v1/me').length
-  const submit = document.querySelector<HTMLButtonElement>('.login-panel form button')!
+  const submit = document.querySelector<HTMLButtonElement>('.login-panel form button[type="submit"]')!
   expect(checks()).toBe(1)
   expect(submit.disabled).toBe(true)
   expect(document.querySelector('.login-panel [role="alert"]')).toBeTruthy()
-  document.querySelector<HTMLButtonElement>('.login-panel > button:last-child')!.click()
+  document.querySelector<HTMLButtonElement>('.login-panel [data-auth-retry]')!.click()
   await flushPromises()
   expect(checks()).toBe(2)
   expect(submit.disabled).toBe(false)
@@ -74,7 +76,7 @@ it('keeps login disabled on an early identity failure and retries with a fresh r
 
 function submitLogin() {
   const form = document.querySelector<HTMLFormElement>('.login-panel form')!
-  expect(form.querySelector('button')?.disabled).toBe(false)
+  expect(form.querySelector<HTMLButtonElement>('button[type="submit"]')?.disabled).toBe(false)
   form.dispatchEvent(new Event('submit', { cancelable: true }))
 }
 
@@ -89,7 +91,8 @@ it('keeps customer sign-in and Social order history in Vue even with an old dest
   const previousDestination = encodeURIComponent('http://localhost:18014/legacy/')
   const router = await open('/th/login?next=' + previousDestination)
   submitLogin()
-  await vi.waitFor(() => expect(router.currentRoute.value.fullPath).toBe('/th/dashboard'))
+  await vi.waitFor(() => expect(router.currentRoute.value.fullPath).toBe('/th/account'))
+  expect(accountLinks('th').some(link => link.getAttribute('href') === '/v4/th/account')).toBe(true)
   const orders = accountLinks('th').find(link => link.getAttribute('href') === '/v4/th/orders')
   expect(orders).toBeDefined()
   orders!.click()

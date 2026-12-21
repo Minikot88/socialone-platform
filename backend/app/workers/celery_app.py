@@ -103,12 +103,16 @@ def sync_catalog(task, force: bool = False) -> None:
 def run_term_snapshot(db):
     try:
         game_topup.process_provider(db, 'scheduled-sync')
-        game_topup.process_provider(db, 'balance')
     except term24.ProviderError as error:
         if error.code == 'SYNC_IN_PROGRESS':
             return 'busy'
-        # The domain records the outcome for each read before raising.
         return 'read_failed'
+    try:
+        game_topup.process_provider(db, 'balance')
+    except term24.ProviderError:
+        # Balance has its own durable receipt. An unavailable balance does not
+        # invalidate an already committed catalog snapshot.
+        pass
     return 'ok'
 
 

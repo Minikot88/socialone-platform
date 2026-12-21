@@ -11,6 +11,7 @@ import {
 import { Button } from '../components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '../components/ui/dialog'
 import LocaleLink from '../components/LocaleLink.vue'
+import MembershipWorkspace from '../components/MembershipWorkspace.vue'
 import { affiliateBrowseCopy } from '../i18n/affiliate-browse'
 import { affiliateCollectionCopy } from '../i18n/affiliate-collection'
 import { api } from '../services/api'
@@ -49,6 +50,8 @@ const props = defineProps<{ market: Market }>()
 const { locale, t } = useI18n()
 const route = inject(routeLocationKey, null)
 const targetOfferId = computed(() => affiliateRouteOfferId(route?.query.offer))
+const showMembershipWorkspace = computed(() => props.market === 'membership' && !targetOfferId.value)
+const membershipDirectory = ref<HTMLDetailsElement>()
 const targetOffer = ref<AffiliateOffer>()
 const targetLoading = ref(!!targetOfferId.value)
 const targetHeading = ref<HTMLHeadingElement[]>()
@@ -62,6 +65,15 @@ function publicOffers(rows: AffiliateOffer[]) {
       specifications: Object.fromEntries(Object.entries(offer.specifications ?? {}).filter(([key, value]) =>
         isPublicSpecificationKey(key) && ['string', 'number', 'boolean'].includes(typeof value) && String(value).trim())),
     }))
+}
+
+async function openMembershipDirectory(event: MouseEvent) {
+  const directory = membershipDirectory.value
+  if (!directory) return
+  event.preventDefault()
+  directory.open = true
+  await nextTick()
+  directory.querySelector('summary')?.focus()
 }
 function offersFromSnapshot() {
   const data = snapshot.value
@@ -491,11 +503,19 @@ onScopeDispose(() => {
 </script>
 
 <template>
-  <section class="affiliate-market">
+  <section class="affiliate-market" :class="{ 'affiliate-market--membership': showMembershipWorkspace }">
+    <MembershipWorkspace v-if="showMembershipWorkspace">
+      <template #directory>
+        <a href="#membership-directory" @click="openMembershipDirectory">{{ locale === 'th' ? 'ดูแค็ตตาล็อกและรายการบันทึก' : 'Browse catalog and saved offers' }}</a>
+      </template>
+    </MembershipWorkspace>
+    <component :is="showMembershipWorkspace ? 'details' : 'div'" :id="showMembershipWorkspace ? 'membership-directory' : undefined"
+      ref="membershipDirectory" class="affiliate-directory">
+    <summary v-if="showMembershipWorkspace">{{ locale === 'th' ? 'แค็ตตาล็อกข้อเสนอและรายการบันทึก' : 'Offer catalog and saved offers' }}</summary>
     <header class="affiliate-hero">
       <div class="affiliate-hero__copy">
         <p class="affiliate-eyebrow">{{ t('affiliateMarketplace.eyebrow') }}</p>
-        <h1>{{ labels.title }}</h1>
+        <component :is="showMembershipWorkspace ? 'h2' : 'h1'">{{ labels.title }}</component>
         <p v-if="!hasSamples" class="affiliate-intro">{{ t('affiliateMarketplace.intro') }}</p>
       </div>
       <div class="affiliate-hero__mark" aria-hidden="true"><PackageSearch :size="50" :stroke-width="1.35" /></div>
@@ -707,15 +727,19 @@ onScopeDispose(() => {
         <a v-else href="#affiliate-results">{{ t('affiliateMarketplace.details') }}</a>
       </div>
     </section>
+    </component>
   </section>
 </template>
 
 <style scoped>
 .affiliate-market { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-grid); }
+.affiliate-directory:not(details), .affiliate-directory[open] { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-grid); }
+.affiliate-directory > summary { cursor: pointer; padding: .8rem 1rem; font-weight: 700; border: 1px solid var(--border); border-radius: var(--radius-control); background: var(--surface-raised); }
+.affiliate-directory > summary:focus-visible { outline: 2px solid var(--electric); outline-offset: 2px; }
 .affiliate-hero { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: clamp(1.5rem, 4vw, 3.25rem); border: 1px solid color-mix(in srgb, var(--electric, #2563eb) 30%, transparent); border-radius: 1.35rem; color: #f6f9ff; background: radial-gradient(ellipse at 84% 12%, #22d3ee40, transparent 39%), radial-gradient(ellipse at 8% 100%, #7c3aed52, transparent 42%), linear-gradient(125deg, #102646, #142c50 58%, #111b35); box-shadow: 0 1rem 3rem #1224401b; }
 .affiliate-hero__copy { max-width: 48rem; }
 .affiliate-eyebrow { margin: 0 0 .6rem; color: #a5d9ff; font-size: .75rem; font-weight: 800; letter-spacing: .14em; }
-.affiliate-hero h1 { margin: 0; font-size: clamp(2rem, 4.5vw, 3.5rem); line-height: 1.1; }
+.affiliate-hero :is(h1, h2) { margin: 0; font-size: clamp(2rem, 4.5vw, 3.5rem); line-height: 1.1; }
 .affiliate-intro { max-width: 46rem; margin: .85rem 0 0; color: #d8e7fa; font-size: 1.05rem; line-height: 1.65; }
 .affiliate-hero__mark { display: grid; width: 6rem; height: 6rem; flex: 0 0 auto; place-items: center; border: 1px solid #8ddfff65; border-radius: 1.5rem; color: #8ce5ff; background: #ffffff0d; }
 .affiliate-disclosure { display: flex; align-items: flex-start; gap: .75rem; padding: 1rem 1.15rem; border: 1px solid color-mix(in srgb, var(--electric, #2563eb) 25%, var(--border, #dce5f2)); border-radius: 1rem; color: var(--ink); background: color-mix(in srgb, var(--electric, #2563eb) 6%, var(--surface-raised, #fff)); }

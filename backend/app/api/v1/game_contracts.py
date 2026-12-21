@@ -144,6 +144,10 @@ class GameProviderSyncCounts(GameContract):
     packages: int
 
 
+class GameProviderSyncResult(GameProviderSyncCounts):
+    preserved_incomplete: int | None = Field(default=None, ge=1)
+
+
 class GameProviderWallet(GameContract):
     balance: str
     currency: Literal["THB"]
@@ -163,7 +167,7 @@ class GameProviderService(GameContract):
 
 
 class GameProviderActionResponse(GameContract):
-    result: GameProviderSyncCounts | GameProviderWallet | list[GameProviderService]
+    result: GameProviderSyncResult | GameProviderWallet | list[GameProviderService]
 
 
 class GameExistingStatusRequest(GameContract):

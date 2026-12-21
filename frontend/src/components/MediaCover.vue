@@ -11,6 +11,8 @@ const props = defineProps<{
   variant?: 'game' | 'banner'
   sizes?: string
   compactMissing?: boolean
+  gameId?: number
+  gameArtRole?: string
 }>()
 const imageMode = ref<'responsive' | 'original' | 'unavailable'>('responsive')
 const hasImage = computed(() => !!props.src && imageMode.value !== 'unavailable')
@@ -41,6 +43,7 @@ function handleImageError() {
     <div class="media-cover-frame">
       <img v-if="hasImage" :key="srcset ?? src ?? undefined" :src="src || undefined" :srcset="srcset"
         :sizes="srcset ? sizes || 'auto, 100vw' : undefined" :alt="alt || title"
+        :data-game-id="gameId" :data-game-art-role="gameArtRole"
         class="media-cover-image" :class="{ 'asset-contain': contain || variant }"
         loading="lazy" decoding="async" referrerpolicy="no-referrer" @error="handleImageError">
       <div v-else class="cover-placeholder" role="img" :aria-label="title + ': ' + $t(statusKey)" :data-image-status="imageStatus">
@@ -54,6 +57,8 @@ function handleImageError() {
 <style scoped>
 .media-cover { display: flex; flex-direction: column; }
 .media-cover-frame { position: relative; flex: 1; min-block-size: 0; }
+.media-cover[data-art-background="dark"] .media-cover-frame { background: #121b2a; }
+.media-cover[data-art-background="light"] .media-cover-frame { background: #fff; }
 .media-cover-frame > :is(.media-cover-image, .cover-placeholder) { position: absolute; inset: 0; }
 .media-cover-image { display: block; }
 .media-cover .media-cover-frame > .media-cover-image.asset-contain { object-fit: contain; transform: none; }

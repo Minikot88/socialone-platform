@@ -3,13 +3,13 @@ import { readFileSync } from 'node:fs'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createMemoryHistory, createRouter } from 'vue-router'
 import { makeI18n } from '../src/i18n'
-import GameAccounts from '../src/pages/GameAccounts.vue'
+import GameAccounts from '../src/pages/PublishedGameAccounts.vue'
 import LocaleLink from '../src/components/LocaleLink.vue'
 
 const apiMock = vi.hoisted(() => vi.fn())
 vi.mock('../src/services/api', () => ({ api: apiMock }))
 const globalStyles = readFileSync('src/styles.css', 'utf8')
-const pageSource = readFileSync('src/pages/GameAccounts.vue', 'utf8')
+const pageSource = readFileSync('src/pages/PublishedGameAccounts.vue', 'utf8')
 
 describe('Game Accounts mobile filter sheet', () => {
   let wrapper: ReturnType<typeof mount> | undefined

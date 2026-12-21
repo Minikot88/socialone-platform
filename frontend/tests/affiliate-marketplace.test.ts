@@ -46,7 +46,11 @@ describe('Affiliate marketplace pages', () => {
     try {
       await flushPromises()
       expect(apiMock).toHaveBeenCalledWith(`affiliate/offers?type=${market}`)
-      expect(wrapper.get('h1').text()).toMatch(market === 'gear' ? /อุปกรณ์เกมมิ่ง/i : /สมาชิกและบริการดิจิทัล/i)
+      expect(wrapper.get('h1').text()).toMatch(market === 'gear' ? /อุปกรณ์เกมมิ่ง/i : /บริการแพลตฟอร์ม.*สมาชิกดิจิทัล/i)
+      if (market === 'membership') {
+        expect(wrapper.get('#membership-directory .affiliate-hero h2').text()).toContain('สมาชิกและบริการดิจิทัล')
+        expect(wrapper.get('#membership-directory summary').text()).toContain('แค็ตตาล็อก')
+      }
       expect(wrapper.get('.affiliate-empty h2').text()).toMatch(/ยังไม่มี/i)
       expect(wrapper.text()).toMatch(/การเปิดเผยลิงก์แนะนำ/i)
       expect(wrapper.find('form').exists()).toBe(false)
@@ -92,7 +96,8 @@ describe('Affiliate marketplace pages', () => {
       expect(wrapper.get('[role="alert"]').text()).toMatch(/โหลดข้อเสนอที่ตรวจสอบแหล่งข้อมูลแล้วไม่สำเร็จ/i)
       expect(wrapper.find('.affiliate-empty').exists()).toBe(false)
       expect(wrapper.find('.affiliate-results-heading').exists()).toBe(false)
-      expect(wrapper.find('a[href]').exists()).toBe(false)
+      expect(wrapper.find('#membership-directory a[href]').exists()).toBe(false)
+      expect(wrapper.get('[data-membership-provider]').attributes('href')).toBe('https://www.hbomax.com/th/th')
     } finally { wrapper.unmount() }
   })
 

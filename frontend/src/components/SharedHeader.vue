@@ -5,12 +5,15 @@ import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 import { localizedPath, stripLocale } from '../i18n'
 import { api, money } from '../services/api'
-import { remembersDisplay } from '../services/browser-preferences'
+import { changeDisplayTheme, readDisplayTheme, type DisplayTheme } from '../services/browser-preferences'
+import { myAccountCopy } from '../account/my-account-copy'
 import { sampleLabel } from '../services/sample-label'
-import { storefrontSearchQueryLimit, type StorefrontSearchKind, type StorefrontSearchPage } from '../services/storefront-search'
+import { gameSearchCoverName, storefrontSearchQueryLimit, type StorefrontSearchKind, type StorefrontSearchPage } from '../services/storefront-search'
+import { usePublicData } from '../public-data'
 import { useSession } from '../stores/session'
 import CompactMarketNavigation from './CompactMarketNavigation.vue'
 import LanguageSwitcher from './LanguageSwitcher.vue'
+import GameTypographyCover from './GameTypographyCover.vue'
 import { isMarketPathActive } from './market-navigation'
 import { loadWebsiteSettings, websiteSettings } from '../services/website'
 
@@ -27,16 +30,22 @@ const serviceLinks = [
 
 const emit = defineEmits<{ logout: [] }>()
 const session = useSession()
+const publicData = usePublicData()
 const route = useRoute()
 const router = useRouter()
 const { t, locale } = useI18n()
 const currentPath = computed(() => stripLocale(route.path).replace(/\/$/, '') || '/')
-const showStorefrontNavigation = computed(() => !currentPath.value.startsWith('/admin') && !['/login', '/register'].includes(currentPath.value))
+const gamesHeader = computed(() => currentPath.value === '/games' || currentPath.value.startsWith('/games/'))
+const compactMarketHeader = computed(() => currentPath.value === '/' || gamesHeader.value || currentPath.value.startsWith('/game-accounts'))
+const authSurface = computed(() => ['/login', '/register', '/recovery'].includes(currentPath.value))
+const showStorefrontNavigation = computed(() => !currentPath.value.startsWith('/admin'))
 const visibleServiceLinks = computed(() => serviceLinks.filter(link => {
   if (!('market' in link)) return true
   return websiteSettings.value.header[link.market] && websiteSettings.value.markets[link.market]
 }))
 const dark = ref(false)
+let displayMode: DisplayTheme | undefined
+let systemTheme: MediaQueryList | undefined
 const searchQuery = ref('')
 const searchSuggestions = ref<StorefrontSearchPage['items']>([])
 const suggestionsOpen = ref(false)
@@ -138,14 +147,18 @@ function applyTheme() {
   document.documentElement.dataset.theme = dark.value ? 'dark' : 'light'
   document.documentElement.classList.toggle('dark', dark.value)
 }
-function toggleTheme() {
-  dark.value = !dark.value
-  if (remembersDisplay()) {
-    try { localStorage.setItem('socialone-theme', dark.value ? 'dark' : 'light') }
-    catch { /* The active page still uses the selected theme. */ }
-  }
+function syncTheme() {
+  dark.value = displayMode === 'system' ? !!systemTheme?.matches
+    : (displayMode ?? websiteSettings.value.appearance.theme) === 'dark'
   applyTheme()
 }
+function onDisplayTheme(event: Event) {
+  const { mode, preview } = (event as CustomEvent<{ mode: DisplayTheme; preview: boolean }>).detail
+  if (preview) return
+  displayMode = mode
+  syncTheme()
+}
+function toggleTheme() { changeDisplayTheme(dark.value ? 'light' : 'dark', false) }
 function submitSearch() {
   if (suggestionsOpen.value && suggestionIndex.value >= 0) {
     selectSearchSuggestion(suggestionIndex.value)
@@ -188,19 +201,18 @@ function onSearchKeydown(event: KeyboardEvent) {
   }
 }
 onMounted(() => {
-  const saved = remembersDisplay() ? localStorage.getItem('socialone-theme') : null
-  dark.value = saved ? saved === 'dark' : websiteSettings.value.appearance.theme === 'dark'
-  applyTheme()
-  void loadWebsiteSettings().then(settings => {
-    if (!remembersDisplay() || !localStorage.getItem('socialone-theme')) {
-      dark.value = settings.appearance.theme === 'dark'
-      applyTheme()
-    }
-  }).catch(() => undefined)
+  systemTheme = window.matchMedia?.('(prefers-color-scheme: dark)')
+  displayMode = readDisplayTheme(false)
+  syncTheme()
+  systemTheme?.addEventListener?.('change', syncTheme)
+  window.addEventListener('socialone:display-theme', onDisplayTheme)
+  void loadWebsiteSettings().then(syncTheme).catch(() => undefined)
   document.addEventListener('pointerdown', dismissHeaderMenus)
   document.addEventListener('focusin', dismissHeaderMenus)
 })
 onUnmounted(() => {
+  systemTheme?.removeEventListener?.('change', syncTheme)
+  window.removeEventListener('socialone:display-theme', onDisplayTheme)
   document.removeEventListener('pointerdown', dismissHeaderMenus)
   document.removeEventListener('focusin', dismissHeaderMenus)
 })
@@ -208,7 +220,7 @@ onUnmounted(() => {
 
 <template>
   <aside class="fixture-banner">{{ $t('app.001') }}</aside>
-  <header class="store-header" :class="{ 'store-sticky': !currentPath.startsWith('/admin') }" @keydown.esc="closeMenu">
+  <header class="store-header" :class="{ 'store-sticky': !currentPath.startsWith('/admin'), 'store-header--class-market': currentPath === '/game-accounts' || gamesHeader, 'store-header--compact-market': compactMarketHeader, 'store-header--auth': authSurface }" @keydown.esc="closeMenu">
     <div class="store-heading">
       <LocaleLink class="wordmark" to="/" :aria-label="websiteSettings.brand.name"><img v-if="websiteSettings.brand.logo_url" :src="websiteSettings.brand.logo_url" :alt="websiteSettings.brand.name" width="140" height="40"><template v-else><Gamepad2 :size="22" aria-hidden="true" /><span>{{ websiteSettings.brand.name }}</span></template></LocaleLink>
       <div class="account-links"><LanguageSwitcher />
@@ -228,12 +240,11 @@ onUnmounted(() => {
             <span>{{ session.account.name }}</span>
             <template v-if="session.account.role === 'customer'">
               <LocaleLink class="compact-wallet" to="/wallet">{{ $t('common.testWallet') }} · {{ money(session.account.balance) }}</LocaleLink>
-              <LocaleLink to="/dashboard">{{ $t('customer.dashboard') }}</LocaleLink>
+              <LocaleLink to="/account">{{ myAccountCopy(locale).title }}</LocaleLink>
               <LocaleLink to="/history">{{ $t('ui.orderHistory') }}</LocaleLink>
               <LocaleLink to="/purchases">{{ $t('ui.myPurchases') }}</LocaleLink>
               <LocaleLink to="/orders">{{ $t('ui.socialHistory') }}</LocaleLink>
               <LocaleLink to="/game-history">{{ $t('ui.topupHistory') }}</LocaleLink>
-              <LocaleLink to="/account">{{ $t('ui.accountBenefits') }}</LocaleLink>
               <LocaleLink to="/support">{{ $t('app.004') }}</LocaleLink>
             </template>
             <template v-else>
@@ -267,7 +278,11 @@ onUnmounted(() => {
           :hidden="!suggestionsOpen || !searchSuggestions.length">
           <li v-for="(item, index) in searchSuggestions" :id="`${suggestionsId}-option-${index}`" :key="`${item.kind}:${item.ref}`"
             role="option" :aria-selected="index === suggestionIndex" @mousedown.prevent @click="selectSearchSuggestion(index)">
-            <span>{{ item.name }} <small>{{ t(suggestionKindLabel[item.kind]) }}</small></span>
+            <div class="header-suggestion-name">
+              <GameTypographyCover v-if="item.kind === 'game' || item.kind === 'package'" class="header-suggestion-cover"
+                :name="gameSearchCoverName(item, publicData?.catalog.games) ?? item.name" compact />
+              <span>{{ item.name }} <small>{{ t(suggestionKindLabel[item.kind]) }}</small></span>
+            </div>
             <small v-if="item.is_sample">{{ sampleLabel(locale) }}</small>
           </li>
         </ul>
@@ -280,12 +295,66 @@ onUnmounted(() => {
       </LocaleLink>
     </nav>
   </header>
-  <CompactMarketNavigation v-if="showStorefrontNavigation"
+  <CompactMarketNavigation v-if="showStorefrontNavigation && !authSurface"
     class="mobile-market-dock" :aria-label="$t('ui.mainNavigation')" />
 </template>
 
 <style scoped>
+@media (width > 50rem) {
+  .store-header.store-header--auth {
+    --header-height: 3.6rem;
+    --header-gutter: clamp(1rem, 3.3vw, 3.75rem);
+    border-block-end: 1px solid #3069a9;
+    background: #0d2347;
+  }
+  .store-header--auth #site-navigation.internal-navigation { display: contents; }
+  .store-header--auth :deep(.internal-navigation .store-nav) { display: none; }
+  .store-header--auth .header-search { width: min(24rem, calc(100% - 1.5rem)); border-radius: .95rem; }
+  .store-header--auth .header-search button { border-radius: .95rem; }
+  .store-header--auth .header-service-nav { background: #112b54; border-color: #234772; }
+  .store-header--auth .header-service-nav a { min-block-size: 2.1rem; color: #f2f6fc; }
+  .store-header--auth .header-service-nav a:hover { background: #244676; }
+}
+@media (min-width: 90rem) {
+  .store-header.store-header--auth:lang(th) {
+    grid-template-columns: var(--header-gutter) auto minmax(9rem, clamp(11rem, calc(50vw - 32rem), 16rem)) minmax(0, 1fr) auto var(--header-gutter);
+    column-gap: .65rem;
+    --header-height: 3.85rem;
+  }
+  .store-header--auth:lang(th) .header-search { inline-size: 100%; }
+  .store-header--auth:lang(th) .account-links { grid-area: 1 / 5; }
+  .store-header--auth:lang(th) .header-service-nav {
+    grid-area: 1 / 4;
+    flex-wrap: wrap;
+    justify-content: safe center;
+    gap: .1rem;
+    min-inline-size: 0;
+    padding-inline: 0;
+    border: 0;
+    background: transparent;
+  }
+  .store-header--auth:lang(th) .header-service-nav a { padding-inline: clamp(.25rem, .38vw, .62rem); white-space: nowrap; }
+  :global(html:has(.store-header--auth:lang(th))) { scroll-padding-block-start: 4rem; }
+}
+
+@media (min-width: 73.75rem) {
+  .store-header--class-market #site-navigation.internal-navigation { display: contents; }
+  .store-header--class-market :deep(.internal-navigation .store-nav) { display: none; }
+  .store-header--class-market .header-search { justify-self: start; margin-inline-start: clamp(.75rem, 3vw, 2.6rem); border-radius: 2rem; }
+  .store-header--class-market .header-search button { border-radius: 2rem; }
+  .store-header--class-market .header-service-nav { border-color: #3c648f; background: #112c52; }
+  .store-header--class-market .header-service-nav a { min-block-size: 2.2rem; color: #f2f6fc; }
+  .store-header--class-market .header-service-nav a:hover { background: #1d4574; }
+  .store-header--class-market .header-service-nav a[aria-current] { color: #65e5ff; text-decoration-thickness: 2px; }
+  :global(html:has(.store-header--class-market.store-sticky)) { scroll-padding-block-start: 6.2rem; }
+}
+
 .header-search { position: relative; }
+.header-suggestion-name { display: flex; align-items: center; gap: .42rem; min-inline-size: 0; }
+.header-suggestion-cover { inline-size: 4rem; flex: 0 0 4rem; }
+@media (max-width: 29rem) {
+  .store-header--compact-market :deep(.language-control > button :is(.language-name, .lucide-chevron-down)) { display: none; }
+}
 .header-search-suggestions {
   position: absolute;
   z-index: 100;

@@ -62,7 +62,7 @@ describe('expired browser session', () => {
       await router.push('/en/membership')
       await flushPromises()
       expect(page.find('.login-panel [role="alert"]').exists()).toBe(true)
-      expect(page.get('.login-panel [role="alert"]').text()).toBe('Sign in to continue.')
+      expect(page.get('.login-panel [role="alert"]').text()).toBe('Your session expired. Sign in again to continue.')
       expect(page.find('.header-account').exists()).toBe(false)
       expect(page.find('.customer-main').exists()).toBe(false)
       expect(session.unreadNotifications).toBe(0)

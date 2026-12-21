@@ -3,6 +3,7 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { api, money } from '../services/api'
 import type { Catalog } from '../services/market'
 import { sampleLabel } from '../services/sample-label'
+import GameTypographyCover from '../components/GameTypographyCover.vue'
 import { usePublicData } from '../public-data'
 import { useSession } from '../stores/session'
 import { useI18n } from 'vue-i18n'
@@ -56,7 +57,7 @@ async function update(change?: Change) {
       followed.value = list.games
       const verifiedSnapshot = publicData.value?.catalog
       if (verifiedSnapshot?.term_sync && verifiedSnapshot.games.length) {
-        games.value = verifiedSnapshot.games.map(({ id, name }) => ({ id, name }))
+        games.value = verifiedSnapshot.games
       } else if (catalog?.games.length) {
         games.value = catalog.games
       } else {
@@ -134,7 +135,10 @@ onBeforeUnmount(() => { revision++ })
     </form>
     <p v-if="!followed.length && failure !== 'read'">{{ $t('customer.empty') }}</p>
     <ul v-else-if="followed.length" class="customer-list"><li v-for="game in followed" :key="game">
-      <LocaleLink v-if="nameFor(game)" :to="{ path: '/games', query: { game: nameFor(game)?.id } }">{{ nameFor(game)?.name }}</LocaleLink>
+      <LocaleLink v-if="nameFor(game)" class="customer-followed-game" :to="{ path: '/games', query: { game: nameFor(game)?.id } }">
+        <GameTypographyCover class="customer-followed-cover" :name="nameFor(game)?.name ?? game" compact />
+        <span>{{ nameFor(game)?.name }}</span>
+      </LocaleLink>
       <span v-else>{{ game }}</span><button :disabled="busy" :aria-label="$t('customer.unfollow') + ' ' + (nameFor(game)?.name || game)" @click="changeFollow(game, false)">{{ $t('customer.unfollow') }}</button>
     </li></ul>
     <LocaleLink to="/games">{{ $t('common.marketTopup') }}</LocaleLink>
@@ -152,4 +156,6 @@ onBeforeUnmount(() => { revision++ })
 .sample-label { color: var(--secondary); font-size: .875rem; }
 .customer-follow-form { gap: var(--space-grid); }
 .customer-follow-form select { inline-size: 100%; }
+.customer-followed-game { gap: .55rem; }
+.customer-followed-cover { inline-size: 4.8rem; flex: 0 0 4.8rem; }
 </style>

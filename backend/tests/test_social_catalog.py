@@ -58,6 +58,8 @@ def test_staff_catalog_counts_eligible_only_with_valid_review_evidence(monkeypat
         staff_row('22', policy_url='https://example.test/policy', state='Published'),
         staff_row('33', source_name='Buy YouTube likes', reviewer=None),
         staff_row('44', available=0),
+        staff_row('55', state='Published'),
+        staff_row('66', state='Disabled', available=0),
     ]
     db = SimpleNamespace(execute=lambda _statement: SimpleNamespace(mappings=lambda: rows),
                          scalar=lambda _statement: '0031_social_catalog_metadata')
@@ -68,12 +70,14 @@ def test_staff_catalog_counts_eligible_only_with_valid_review_evidence(monkeypat
         yield db, {'permissions': ['catalog']}
 
     monkeypatch.setattr(social_catalog, 'marketplace', marketplace)
+    monkeypatch.setattr(social_catalog, 'public_services', lambda _db, *, request: [{'id': '55'}])
     summary = social_catalog.list_catalog(SimpleNamespace())['summary']
-    assert summary['imported'] == 4 and summary['available'] == 3
-    assert summary['reviewed'] == 2 and summary['restricted'] == 1
+    assert summary['imported'] == 6 and summary['available'] == 4
+    assert summary['reviewed'] == 3 and summary['restricted'] == 1
     assert summary['pending'] == 0 and summary['approved'] == 1
-    assert summary['published'] == 1 and summary['rejected'] == 0
-    assert summary['eligible'] == 1 and summary['held'] == 2
+    assert summary['published'] == 2 and summary['catalog_visible'] == 1 and summary['rejected'] == 0
+    assert summary['disabled'] == 1
+    assert summary['eligible'] == 2 and summary['held'] == 2
     assert not summary['rejection_enabled']
 
 
@@ -247,6 +251,7 @@ def test_social_catalog_publication_and_price_history(isolated_catalog_client, m
     assert item['catalog_visible'] and not item['pricing_verified'] and not item['purchasable']
     assert item['price'] is None and item['rate_unit'] is None and item['service_type'] == 'Default'
     assert (item['minimum'], item['maximum']) == (1, 10)
+    assert client.get('/api/v1/' + root).json()['summary']['catalog_visible'] == len(public())
 
     for code in (sid, restricted):
         path = f'{root}/{code}'

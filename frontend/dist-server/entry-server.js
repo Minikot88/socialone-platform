@@ -1,9 +1,9 @@
 import { renderToString } from "@vue/server-renderer";
-import { Comment, Fragment, Text, cloneVNode, computed, createApp, createBlock, createCommentVNode, createElementBlock, createElementVNode, createSSRApp, createTextVNode, createVNode, defineAsyncComponent, defineComponent, effectScope, getCurrentInstance as getCurrentInstance$1, getCurrentScope, h, inject, isRef, isVNode as isVNode$1, mergeProps, nextTick, normalizeClass, normalizeProps, normalizeStyle, onBeforeUnmount, onMounted, onScopeDispose, onUnmounted, openBlock, ref, renderList, renderSlot, resolveComponent, resolveDynamicComponent, shallowRef, toDisplayString as toDisplayString$1, toRaw, unref, useAttrs, useId, useSSRContext, watch, watchEffect, withCtx } from "vue";
-import { ssrIncludeBooleanAttr, ssrInterpolate, ssrRenderAttr, ssrRenderAttrs, ssrRenderClass, ssrRenderComponent, ssrRenderDynamicAttr, ssrRenderList, ssrRenderSlot, ssrRenderStyle, ssrRenderVNode } from "vue/server-renderer";
+import { Comment, Fragment, Text, cloneVNode, computed, createApp, createBlock, createCommentVNode, createElementBlock, createElementVNode, createSSRApp, createTextVNode, createVNode, defineAsyncComponent, defineComponent, effectScope, getCurrentInstance as getCurrentInstance$1, getCurrentScope, h, inject, isRef, isVNode as isVNode$1, mergeModels, mergeProps, nextTick, normalizeClass, normalizeProps, normalizeStyle, onBeforeUnmount, onMounted, onScopeDispose, onUnmounted, openBlock, ref, renderList, renderSlot, resolveComponent, resolveDynamicComponent, shallowRef, toDisplayString as toDisplayString$1, toRaw, unref, useAttrs, useId, useModel, useSSRContext, watch, watchEffect, withCtx } from "vue";
+import { ssrIncludeBooleanAttr, ssrInterpolate, ssrRenderAttr, ssrRenderAttrs, ssrRenderClass, ssrRenderComponent, ssrRenderDynamicAttr, ssrRenderDynamicModel, ssrRenderList, ssrRenderSlot, ssrRenderStyle, ssrRenderVNode } from "vue/server-renderer";
 import { RouterLink, RouterView, createMemoryHistory, createRouter, createWebHistory, useRoute, useRouter } from "vue-router";
 import { createPinia, defineStore } from "pinia";
-import { ArrowRight, Bell, ChevronDown, CircleHelp, Gamepad2, Globe, Headset, House, LayoutDashboard, LogIn, Moon, PackageOpen, Radio, Search, ShieldCheck, ShoppingBag, ShoppingCart, Sparkles, Sun, Tag, UserRound, UsersRound, Wallet, Wifi, WifiOff, X } from "lucide-vue-next";
+import { ArrowRight, AtSign, Bell, Camera, ChevronDown, CircleAlert, CircleHelp, Eye, EyeOff, Gamepad2, Globe, Headphones, Headset, House, LayoutDashboard, LoaderCircle, LockKeyhole, LogIn, Mail, Moon, Music2, PackageOpen, Radio, Search, ShieldCheck, ShoppingBag, ShoppingCart, Sparkles, Sun, Tag, UserRound, UsersRound, Video, Wallet, Wifi, WifiOff, X, Zap } from "lucide-vue-next";
 import { clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { cva } from "class-variance-authority";
@@ -6117,10 +6117,24 @@ var socialCatalogAdmin_default = {
 	"048": "หน้า",
 	"049": "ถัดไป",
 	"050": "บันทึกเหตุผลที่จำกัด",
-	sourcePriceHistory: "ประวัติราคาต้นทาง"
+	sourcePriceHistory: "ประวัติราคาต้นทาง",
+	pending: "รอตรวจ",
+	approved: "อนุมัติแล้ว",
+	published: "เผยแพร่แล้ว",
+	rejected: "ปฏิเสธแล้ว",
+	reviewed: "ตรวจแล้ว",
+	rejectAction: "ปฏิเสธบริการ",
+	state: {
+		"draft": "ฉบับร่าง",
+		"approved": "อนุมัติแล้ว",
+		"published": "เผยแพร่แล้ว",
+		"disabled": "ปิดใช้งาน",
+		"restricted": "จำกัด",
+		"rejected": "ปฏิเสธแล้ว"
+	}
 };
 var storefront_default = {
-	"001": "สำรวจร้านรหัสเกม",
+	"001": "สำรวจตลาดไอดีเกม",
 	"002": "ราคาจากแค็ตตาล็อกจริง · สั่งผ่าน Test Wallet",
 	"003": "ค้นหา SocialOne",
 	"004": "เกม บริการ รหัสเกม หรือข่าวที่คุณกำลังมองหา",
@@ -6370,6 +6384,18 @@ var manifest_default = [
 ];
 // src/services/browser-preferences.ts
 var preferenceKey = "socialone-display-preferences";
+function displayThemeKey(preview) {
+	return preview ? "socialone-preview-dark" : "socialone-theme";
+}
+function readDisplayTheme(preview) {
+	if (!preview && !remembersDisplay()) return;
+	try {
+		const value = localStorage.getItem(displayThemeKey(preview));
+		if (value === "system") return value;
+		if (value === "dark" || value === "true") return "dark";
+		if (value === "light" || value === "false") return "light";
+	} catch {}
+}
 function remembersDisplay() {
 	try {
 		return localStorage.getItem(preferenceKey) === "allow";
@@ -6446,7 +6472,7 @@ var packs = /* #__PURE__ */ Object.assign({
 	"./locales/ar/shopCart.json": () => import("./assets/shopCart-BBSaWEBF.js"),
 	"./locales/ar/shopFinance.json": () => import("./assets/shopFinance-DcF0A07W.js"),
 	"./locales/ar/socialCatalog.json": () => import("./assets/socialCatalog-BSHJ7-56.js"),
-	"./locales/ar/socialCatalogAdmin.json": () => import("./assets/socialCatalogAdmin-B5y0q1_-.js"),
+	"./locales/ar/socialCatalogAdmin.json": () => import("./assets/socialCatalogAdmin-BLsmQf3Z.js"),
 	"./locales/ar/storefront.json": () => import("./assets/storefront-BDOjyzkl.js"),
 	"./locales/ar/supportDesk.json": () => import("./assets/supportDesk-CIwxSkDq.js"),
 	"./locales/ar/ui.json": () => import("./assets/ui-C-DenRtQ.js"),
@@ -6481,7 +6507,7 @@ var packs = /* #__PURE__ */ Object.assign({
 	"./locales/de/shopCart.json": () => import("./assets/shopCart-B37kZ7yn.js"),
 	"./locales/de/shopFinance.json": () => import("./assets/shopFinance-BL2GmbcO.js"),
 	"./locales/de/socialCatalog.json": () => import("./assets/socialCatalog-Gd6CUWR5.js"),
-	"./locales/de/socialCatalogAdmin.json": () => import("./assets/socialCatalogAdmin-ZDOw4jwE.js"),
+	"./locales/de/socialCatalogAdmin.json": () => import("./assets/socialCatalogAdmin-Cylgnz05.js"),
 	"./locales/de/storefront.json": () => import("./assets/storefront-BWipGsCs.js"),
 	"./locales/de/supportDesk.json": () => import("./assets/supportDesk-dT30Zf0S.js"),
 	"./locales/de/ui.json": () => import("./assets/ui-DZIr2_GX.js"),
@@ -6516,7 +6542,7 @@ var packs = /* #__PURE__ */ Object.assign({
 	"./locales/en/shopCart.json": () => import("./assets/shopCart-BSQ9outT.js"),
 	"./locales/en/shopFinance.json": () => import("./assets/shopFinance-B5vu2ORo.js"),
 	"./locales/en/socialCatalog.json": () => import("./assets/socialCatalog-BtaGjfHk.js"),
-	"./locales/en/socialCatalogAdmin.json": () => import("./assets/socialCatalogAdmin-DeiSGd-2.js"),
+	"./locales/en/socialCatalogAdmin.json": () => import("./assets/socialCatalogAdmin-7mvBRcWx.js"),
 	"./locales/en/storefront.json": () => import("./assets/storefront-BcgascZK.js"),
 	"./locales/en/supportDesk.json": () => import("./assets/supportDesk-Dvwr92Vb.js"),
 	"./locales/en/ui.json": () => import("./assets/ui-DNb4iJzq.js"),
@@ -6551,7 +6577,7 @@ var packs = /* #__PURE__ */ Object.assign({
 	"./locales/es/shopCart.json": () => import("./assets/shopCart-QLYzFJ1V.js"),
 	"./locales/es/shopFinance.json": () => import("./assets/shopFinance-CGb1r4q3.js"),
 	"./locales/es/socialCatalog.json": () => import("./assets/socialCatalog-BbC0uQJb.js"),
-	"./locales/es/socialCatalogAdmin.json": () => import("./assets/socialCatalogAdmin-PHGf233s.js"),
+	"./locales/es/socialCatalogAdmin.json": () => import("./assets/socialCatalogAdmin-DaBpsdDk.js"),
 	"./locales/es/storefront.json": () => import("./assets/storefront-JdFOkGpg.js"),
 	"./locales/es/supportDesk.json": () => import("./assets/supportDesk-BktUXASD.js"),
 	"./locales/es/ui.json": () => import("./assets/ui-DNdpU4aZ.js"),
@@ -6586,7 +6612,7 @@ var packs = /* #__PURE__ */ Object.assign({
 	"./locales/fr/shopCart.json": () => import("./assets/shopCart-BrNBUX45.js"),
 	"./locales/fr/shopFinance.json": () => import("./assets/shopFinance-CSTkhbpX.js"),
 	"./locales/fr/socialCatalog.json": () => import("./assets/socialCatalog-CGwY6vme.js"),
-	"./locales/fr/socialCatalogAdmin.json": () => import("./assets/socialCatalogAdmin-BET3h0B2.js"),
+	"./locales/fr/socialCatalogAdmin.json": () => import("./assets/socialCatalogAdmin--Ua9qDiF.js"),
 	"./locales/fr/storefront.json": () => import("./assets/storefront-DmiTVawA.js"),
 	"./locales/fr/supportDesk.json": () => import("./assets/supportDesk-DgTZoI5N.js"),
 	"./locales/fr/ui.json": () => import("./assets/ui-DfM_SsZu.js"),
@@ -6621,7 +6647,7 @@ var packs = /* #__PURE__ */ Object.assign({
 	"./locales/id/shopCart.json": () => import("./assets/shopCart-D4rhASgs.js"),
 	"./locales/id/shopFinance.json": () => import("./assets/shopFinance-Cjq_yfU-.js"),
 	"./locales/id/socialCatalog.json": () => import("./assets/socialCatalog-DP9wlJNJ.js"),
-	"./locales/id/socialCatalogAdmin.json": () => import("./assets/socialCatalogAdmin-B7NteNHG.js"),
+	"./locales/id/socialCatalogAdmin.json": () => import("./assets/socialCatalogAdmin-DUwA9kZ7.js"),
 	"./locales/id/storefront.json": () => import("./assets/storefront-C0ShydM3.js"),
 	"./locales/id/supportDesk.json": () => import("./assets/supportDesk-UWwEMWLf.js"),
 	"./locales/id/ui.json": () => import("./assets/ui-IzP0ImcU.js"),
@@ -6656,7 +6682,7 @@ var packs = /* #__PURE__ */ Object.assign({
 	"./locales/ja/shopCart.json": () => import("./assets/shopCart-ClUlHsP9.js"),
 	"./locales/ja/shopFinance.json": () => import("./assets/shopFinance-Cz8HSQDQ.js"),
 	"./locales/ja/socialCatalog.json": () => import("./assets/socialCatalog-BflrwYoC.js"),
-	"./locales/ja/socialCatalogAdmin.json": () => import("./assets/socialCatalogAdmin-CVeL3D2D.js"),
+	"./locales/ja/socialCatalogAdmin.json": () => import("./assets/socialCatalogAdmin-C7iWHDHv.js"),
 	"./locales/ja/storefront.json": () => import("./assets/storefront-wuGrN4dq.js"),
 	"./locales/ja/supportDesk.json": () => import("./assets/supportDesk-zHqQdQGC.js"),
 	"./locales/ja/ui.json": () => import("./assets/ui-Buv6hzL6.js"),
@@ -6691,7 +6717,7 @@ var packs = /* #__PURE__ */ Object.assign({
 	"./locales/ko/shopCart.json": () => import("./assets/shopCart--U-3ocgD.js"),
 	"./locales/ko/shopFinance.json": () => import("./assets/shopFinance-DqbKWSMV.js"),
 	"./locales/ko/socialCatalog.json": () => import("./assets/socialCatalog-B1wD_v_4.js"),
-	"./locales/ko/socialCatalogAdmin.json": () => import("./assets/socialCatalogAdmin-BAxPElOl.js"),
+	"./locales/ko/socialCatalogAdmin.json": () => import("./assets/socialCatalogAdmin-BKF3aqz3.js"),
 	"./locales/ko/storefront.json": () => import("./assets/storefront-CJa3z2oc.js"),
 	"./locales/ko/supportDesk.json": () => import("./assets/supportDesk-T4LDJpjt.js"),
 	"./locales/ko/ui.json": () => import("./assets/ui-CBxCHq-V.js"),
@@ -6726,7 +6752,7 @@ var packs = /* #__PURE__ */ Object.assign({
 	"./locales/ms/shopCart.json": () => import("./assets/shopCart-UU2q7hhU.js"),
 	"./locales/ms/shopFinance.json": () => import("./assets/shopFinance-DTWag2ur.js"),
 	"./locales/ms/socialCatalog.json": () => import("./assets/socialCatalog-DRaFQ900.js"),
-	"./locales/ms/socialCatalogAdmin.json": () => import("./assets/socialCatalogAdmin-BGNF3xbC.js"),
+	"./locales/ms/socialCatalogAdmin.json": () => import("./assets/socialCatalogAdmin-BNUHKf4g.js"),
 	"./locales/ms/storefront.json": () => import("./assets/storefront-CkNnulIM.js"),
 	"./locales/ms/supportDesk.json": () => import("./assets/supportDesk-DuMilgxT.js"),
 	"./locales/ms/ui.json": () => import("./assets/ui-ByMmXFpG.js"),
@@ -6761,7 +6787,7 @@ var packs = /* #__PURE__ */ Object.assign({
 	"./locales/pt/shopCart.json": () => import("./assets/shopCart-ClpiT2X-.js"),
 	"./locales/pt/shopFinance.json": () => import("./assets/shopFinance-CobywRHg.js"),
 	"./locales/pt/socialCatalog.json": () => import("./assets/socialCatalog-DYDzEVQS.js"),
-	"./locales/pt/socialCatalogAdmin.json": () => import("./assets/socialCatalogAdmin-jnu87JT1.js"),
+	"./locales/pt/socialCatalogAdmin.json": () => import("./assets/socialCatalogAdmin-Lt0XNFne.js"),
 	"./locales/pt/storefront.json": () => import("./assets/storefront-B4i9cVVi.js"),
 	"./locales/pt/supportDesk.json": () => import("./assets/supportDesk-BomQ3T1u.js"),
 	"./locales/pt/ui.json": () => import("./assets/ui-Cimqfu2F.js"),
@@ -6796,7 +6822,7 @@ var packs = /* #__PURE__ */ Object.assign({
 	"./locales/vi/shopCart.json": () => import("./assets/shopCart-CmAw-ZS0.js"),
 	"./locales/vi/shopFinance.json": () => import("./assets/shopFinance-ODRhFWa_.js"),
 	"./locales/vi/socialCatalog.json": () => import("./assets/socialCatalog-Ps2KzlrT.js"),
-	"./locales/vi/socialCatalogAdmin.json": () => import("./assets/socialCatalogAdmin-CLyM9jbM.js"),
+	"./locales/vi/socialCatalogAdmin.json": () => import("./assets/socialCatalogAdmin-DuwC00jU.js"),
 	"./locales/vi/storefront.json": () => import("./assets/storefront-awJ8Xyq1.js"),
 	"./locales/vi/supportDesk.json": () => import("./assets/supportDesk-CqwtUQb7.js"),
 	"./locales/vi/ui.json": () => import("./assets/ui-DqRecyEi.js"),
@@ -6831,7 +6857,7 @@ var packs = /* #__PURE__ */ Object.assign({
 	"./locales/zh-hans/shopCart.json": () => import("./assets/shopCart-ClcS9JS3.js"),
 	"./locales/zh-hans/shopFinance.json": () => import("./assets/shopFinance-CJR_ABG0.js"),
 	"./locales/zh-hans/socialCatalog.json": () => import("./assets/socialCatalog-CFfl5rd5.js"),
-	"./locales/zh-hans/socialCatalogAdmin.json": () => import("./assets/socialCatalogAdmin--Ab5K7bb.js"),
+	"./locales/zh-hans/socialCatalogAdmin.json": () => import("./assets/socialCatalogAdmin-DrGvHRwU.js"),
 	"./locales/zh-hans/storefront.json": () => import("./assets/storefront-CbkgL4En.js"),
 	"./locales/zh-hans/supportDesk.json": () => import("./assets/supportDesk-DqBUVFWZ.js"),
 	"./locales/zh-hans/ui.json": () => import("./assets/ui-CgDfYQBv.js"),
@@ -6866,7 +6892,7 @@ var packs = /* #__PURE__ */ Object.assign({
 	"./locales/zh-hant/shopCart.json": () => import("./assets/shopCart-azP_Uzuh.js"),
 	"./locales/zh-hant/shopFinance.json": () => import("./assets/shopFinance-C0j0Ce9U.js"),
 	"./locales/zh-hant/socialCatalog.json": () => import("./assets/socialCatalog-BwaPPiVO.js"),
-	"./locales/zh-hant/socialCatalogAdmin.json": () => import("./assets/socialCatalogAdmin-BIOy2DX2.js"),
+	"./locales/zh-hant/socialCatalogAdmin.json": () => import("./assets/socialCatalogAdmin-DKJNIKzM.js"),
 	"./locales/zh-hant/storefront.json": () => import("./assets/storefront-DPqaULAH.js"),
 	"./locales/zh-hant/supportDesk.json": () => import("./assets/supportDesk-ChW0hpjU.js"),
 	"./locales/zh-hant/ui.json": () => import("./assets/ui-BzcvB11p.js"),
@@ -7020,11 +7046,11 @@ var LocaleLink_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 	}
 });
 // src/components/LocaleLink.vue
-var _sfc_setup$19 = LocaleLink_vue_vue_type_script_setup_true_lang_default.setup;
+var _sfc_setup$28 = LocaleLink_vue_vue_type_script_setup_true_lang_default.setup;
 LocaleLink_vue_vue_type_script_setup_true_lang_default.setup = (props, ctx) => {
 	const ssrContext = useSSRContext();
 	(ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("src/components/LocaleLink.vue");
-	return _sfc_setup$19 ? _sfc_setup$19(props, ctx) : void 0;
+	return _sfc_setup$28 ? _sfc_setup$28(props, ctx) : void 0;
 };
 var LocaleLink_default = LocaleLink_vue_vue_type_script_setup_true_lang_default;
 // src/components/PublishedPages.vue?vue&type=script&setup=true&lang.ts
@@ -7225,15 +7251,1351 @@ var _plugin_vue_export_helper_default = (sfc, props) => {
 	return target;
 };
 // src/components/PublishedPages.vue
-var _sfc_setup$18 = PublishedPages_vue_vue_type_script_setup_true_lang_default.setup;
+var _sfc_setup$27 = PublishedPages_vue_vue_type_script_setup_true_lang_default.setup;
 PublishedPages_vue_vue_type_script_setup_true_lang_default.setup = (props, ctx) => {
 	const ssrContext = useSSRContext();
 	(ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("src/components/PublishedPages.vue");
-	return _sfc_setup$18 ? _sfc_setup$18(props, ctx) : void 0;
+	return _sfc_setup$27 ? _sfc_setup$27(props, ctx) : void 0;
 };
 var PublishedPages_default = /*#__PURE__*/ _plugin_vue_export_helper_default(PublishedPages_vue_vue_type_script_setup_true_lang_default, [["__scopeId", "data-v-1d668f2d"]]);
+// src/account/my-account-copy.ts
+var messages$2 = {
+	th: {
+		title: "บัญชีของฉัน",
+		avatar: "รูปโปรไฟล์",
+		changeAvatar: "เปลี่ยนรูปโปรไฟล์",
+		memberSince: "สมาชิกตั้งแต่",
+		verificationUnknown: "ยังไม่มีข้อมูลการยืนยัน",
+		verified: "ยืนยันแล้ว",
+		unverified: "ยังไม่ยืนยัน",
+		sampleMember: "สมาชิกทั่วไป",
+		personal: "ข้อมูลส่วนตัว",
+		displayName: "ชื่อที่แสดง",
+		username: "ชื่อผู้ใช้",
+		email: "อีเมล",
+		phone: "เบอร์โทรศัพท์",
+		unavailable: "ไม่มีข้อมูล",
+		security: "ความปลอดภัย",
+		password: "เปลี่ยนรหัสผ่าน",
+		passwordHint: "จัดการรหัสผ่านของคุณ",
+		twoFactor: "การยืนยันตัวตนสองขั้นตอน",
+		twoFactorHint: "เพิ่มการยืนยันเมื่อเข้าสู่ระบบ",
+		connections: "บัญชีที่เชื่อมต่อ",
+		connectionsHint: "Google, Discord และ Apple",
+		devices: "อุปกรณ์และเซสชัน",
+		devicesHint: "ตรวจสอบอุปกรณ์ที่เข้าสู่ระบบ",
+		signOutEverywhere: "ออกจากระบบทุกอุปกรณ์",
+		general: "การตั้งค่าทั่วไป",
+		language: "ภาษา",
+		appearance: "รูปแบบการแสดงผล",
+		light: "สว่าง",
+		dark: "มืด",
+		system: "ตามระบบ",
+		notifications: "การแจ้งเตือน",
+		orderAlerts: "สถานะคำสั่งซื้อ",
+		walletAlerts: "กระเป๋าเงินและธุรกรรม",
+		securityAlerts: "ความปลอดภัยของบัญชี",
+		requiredAlerts: "เปิดเสมอเพื่อความปลอดภัยของบัญชี",
+		newsAlerts: "ข่าวสารเกม",
+		promotionAlerts: "โปรโมชัน",
+		emailAlerts: "แจ้งเตือนทางอีเมล",
+		pushAlerts: "แจ้งเตือนผ่านอุปกรณ์",
+		privacy: "ความเป็นส่วนตัวและการจัดการบัญชี",
+		privacySettings: "การตั้งค่าความเป็นส่วนตัว",
+		terms: "ข้อกำหนดการให้บริการ",
+		privacyPolicy: "นโยบายความเป็นส่วนตัว",
+		copyData: "ขอสำเนาข้อมูลส่วนตัว",
+		closeAccount: "ขอปิดบัญชี",
+		logout: "ออกจากระบบ",
+		save: "บันทึกการเปลี่ยนแปลง",
+		saving: "กำลังบันทึก…",
+		saved: "บันทึกการเปลี่ยนแปลงแล้ว",
+		error: "ทำรายการไม่สำเร็จ ลองอีกครั้ง",
+		retry: "ลองอีกครั้ง",
+		nameInvalid: "กรอกชื่อที่แสดงให้ถูกต้อง",
+		phoneInvalid: "กรอกหมายเลขโทรศัพท์ให้ถูกต้อง",
+		preview: "บัญชีตัวอย่าง",
+		testCredit: "เครดิต TEST",
+		orders: "คำสั่งซื้อ",
+		points: "คะแนนสะสม",
+		spent: "ยอดใช้จ่ายสะสม",
+		deposit: "เติมเครดิต",
+		orderHistory: "ประวัติคำสั่งซื้อ",
+		transactions: "ประวัติธุรกรรม",
+		favorites: "รายการโปรด",
+		rewards: "คูปองและสิทธิพิเศษ",
+		support: "ติดต่อฝ่ายช่วยเหลือ",
+		baht: "บาท (THB)",
+		chooseImage: "เลือกรูป",
+		removeImage: "นำรูปออก",
+		invalidImage: "เลือกรูป JPG, PNG หรือ WebP ขนาดไม่เกิน 2 MB",
+		savePartial: "บันทึกการตั้งค่าแล้ว โปรดลองบันทึกข้อมูลส่วนตัวอีกครั้ง",
+		confirmAction: "ยืนยัน",
+		liveUnavailable: "ทดลองใช้ได้ในบัญชีตัวอย่าง",
+		connectProvider: "เชื่อมต่อ",
+		disconnectProvider: "ยกเลิกการเชื่อมต่อ",
+		confirmDisconnect: "ยกเลิกการเชื่อมต่อบัญชีนี้ใช่ไหม",
+		connectedProvider: "เชื่อมต่อแล้ว",
+		disconnectedProvider: "ยังไม่เชื่อมต่อ",
+		enableTwoFactor: "เปิดใช้งาน 2FA",
+		disableTwoFactor: "ปิดใช้งาน 2FA",
+		twoFactorEnabled: "เปิดการยืนยันตัวตนสองขั้นตอนแล้ว",
+		twoFactorDisabled: "ปิดการยืนยันตัวตนสองขั้นตอนอยู่",
+		signOutEverywhereConfirm: "ออกจากระบบทุกอุปกรณ์ รวมถึงเครื่องนี้ใช่ไหม",
+		revokeSessionConfirm: "ออกจากระบบเซสชันนี้ใช่ไหม",
+		revokeOthersConfirm: "ออกจากระบบทุกเซสชันยกเว้นเครื่องนี้ใช่ไหม",
+		requestCopyConfirm: "ขอสำเนาข้อมูลส่วนตัวใช่ไหม",
+		requestCloseConfirm: "ส่งคำขอปิดบัญชีใช่ไหม",
+		requestSupport: "ติดต่อฝ่ายช่วยเหลือเพื่อส่งคำขอนี้",
+		previewNoWrites: "การเปลี่ยนแปลงมีผลในบัญชีตัวอย่างนี้เท่านั้น",
+		securityLoadFailed: "โหลดเซสชันหรือประวัติการเข้าสู่ระบบไม่สำเร็จ โปรดลองอีกครั้ง",
+		confirmPasswordLength: "ใช้รหัสผ่านใหม่อย่างน้อย 10 อักขระ",
+		verificationState: "สถานะการยืนยันบัญชี",
+		sampleLogout: "ออกจากบัญชีตัวอย่างแล้ว",
+		avatarHint: "รูปจะแสดงในบัญชีตัวอย่างบนอุปกรณ์นี้เท่านั้น",
+		additionalNotifications: "การแจ้งเตือนเพิ่มเติม"
+	},
+	en: {
+		title: "My account",
+		avatar: "Profile photo",
+		changeAvatar: "Change profile photo",
+		memberSince: "Member since",
+		verificationUnknown: "Verification status unavailable",
+		verified: "Verified",
+		unverified: "Unverified",
+		sampleMember: "Standard member",
+		personal: "Personal information",
+		displayName: "Display name",
+		username: "Username",
+		email: "Email",
+		phone: "Phone number",
+		unavailable: "Unavailable",
+		security: "Security",
+		password: "Change password",
+		passwordHint: "Manage your account password",
+		twoFactor: "Two-factor authentication",
+		twoFactorHint: "Add a verification step at sign-in",
+		connections: "Linked accounts",
+		connectionsHint: "Google, Discord and Apple",
+		devices: "Devices and sessions",
+		devicesHint: "Review devices signed in to your account",
+		signOutEverywhere: "Sign out of all devices",
+		general: "General settings",
+		language: "Language",
+		appearance: "Appearance",
+		light: "Light",
+		dark: "Dark",
+		system: "System",
+		notifications: "Notifications",
+		orderAlerts: "Order updates",
+		walletAlerts: "Wallet and transactions",
+		securityAlerts: "Account security",
+		requiredAlerts: "Always on for your account security",
+		newsAlerts: "Game news",
+		promotionAlerts: "Promotions",
+		emailAlerts: "Email notifications",
+		pushAlerts: "Push notifications",
+		privacy: "Privacy and account management",
+		privacySettings: "Privacy settings",
+		terms: "Terms of service",
+		privacyPolicy: "Privacy policy",
+		copyData: "Request a copy of my data",
+		closeAccount: "Request account closure",
+		logout: "Sign out",
+		save: "Save changes",
+		saving: "Saving…",
+		saved: "Your changes were saved",
+		error: "Something went wrong. Try again.",
+		retry: "Try again",
+		nameInvalid: "Enter a valid display name.",
+		phoneInvalid: "Enter a valid phone number.",
+		preview: "Interactive preview",
+		testCredit: "TEST credit",
+		orders: "Orders",
+		points: "Loyalty points",
+		spent: "Total spending",
+		deposit: "Add credit",
+		orderHistory: "Order history",
+		transactions: "Transaction history",
+		favorites: "Favorites",
+		rewards: "Coupons and rewards",
+		support: "Contact support",
+		baht: "Thai baht (THB)",
+		chooseImage: "Choose photo",
+		removeImage: "Remove photo",
+		invalidImage: "Choose a JPG, PNG or WebP image up to 2 MB.",
+		savePartial: "Your preferences were saved. Please try saving your personal information again.",
+		confirmAction: "Confirm",
+		liveUnavailable: "Available in the interactive preview",
+		connectProvider: "Connect",
+		disconnectProvider: "Disconnect",
+		confirmDisconnect: "Disconnect this linked account?",
+		connectedProvider: "Connected",
+		disconnectedProvider: "Not connected",
+		enableTwoFactor: "Enable 2FA",
+		disableTwoFactor: "Disable 2FA",
+		twoFactorEnabled: "Two-factor authentication is enabled.",
+		twoFactorDisabled: "Two-factor authentication is off.",
+		signOutEverywhereConfirm: "Sign out of all sessions, including this device?",
+		revokeSessionConfirm: "Sign out of this session?",
+		revokeOthersConfirm: "Sign out of every other session?",
+		requestCopyConfirm: "Request a copy of your personal data?",
+		requestCloseConfirm: "Request account closure?",
+		requestSupport: "Contact support to submit this request.",
+		previewNoWrites: "Changes apply only to this interactive preview.",
+		securityLoadFailed: "Could not load sessions or login events. Try again.",
+		confirmPasswordLength: "Use at least 10 characters for the new password.",
+		verificationState: "Account verification status",
+		sampleLogout: "Signed out of the sample account.",
+		avatarHint: "Your photo appears only in this preview on this device.",
+		additionalNotifications: "Additional notifications"
+	},
+	"zh-hans": {
+		title: "我的账户",
+		avatar: "个人头像",
+		changeAvatar: "更换头像",
+		memberSince: "注册于",
+		verificationUnknown: "暂无验证状态",
+		verified: "已验证",
+		unverified: "未验证",
+		sampleMember: "普通会员",
+		personal: "个人信息",
+		displayName: "显示名称",
+		username: "用户名",
+		email: "邮箱",
+		phone: "手机号码",
+		unavailable: "暂无信息",
+		security: "账户安全",
+		password: "更改密码",
+		passwordHint: "管理账户密码",
+		twoFactor: "双重验证",
+		twoFactorHint: "登录时增加验证步骤",
+		connections: "关联账户",
+		connectionsHint: "Google、Discord 和 Apple",
+		devices: "设备和会话",
+		devicesHint: "查看已登录账户的设备",
+		signOutEverywhere: "退出所有设备",
+		general: "常规设置",
+		language: "语言",
+		appearance: "外观",
+		light: "浅色",
+		dark: "深色",
+		system: "跟随系统",
+		notifications: "通知",
+		orderAlerts: "订单动态",
+		walletAlerts: "钱包和交易",
+		securityAlerts: "账户安全",
+		requiredAlerts: "始终开启以保护账户安全",
+		newsAlerts: "游戏资讯",
+		promotionAlerts: "优惠活动",
+		emailAlerts: "邮件通知",
+		pushAlerts: "推送通知",
+		privacy: "隐私与账户管理",
+		privacySettings: "隐私设置",
+		terms: "服务条款",
+		privacyPolicy: "隐私政策",
+		copyData: "申请个人数据副本",
+		closeAccount: "申请关闭账户",
+		logout: "退出登录",
+		save: "保存更改",
+		saving: "正在保存…",
+		saved: "更改已保存",
+		error: "操作未成功，请重试。",
+		retry: "重试",
+		nameInvalid: "请输入有效的显示名称。",
+		phoneInvalid: "请输入有效的手机号码。",
+		preview: "交互预览",
+		testCredit: "测试余额 (TEST)",
+		orders: "订单",
+		points: "会员积分",
+		spent: "累计消费",
+		deposit: "充值",
+		orderHistory: "订单记录",
+		transactions: "交易记录",
+		favorites: "收藏夹",
+		rewards: "优惠券与会员福利",
+		support: "联系客服",
+		baht: "泰铢 (THB)",
+		chooseImage: "选择照片",
+		removeImage: "移除照片",
+		invalidImage: "请选择不超过 2 MB 的 JPG、PNG 或 WebP 图片。",
+		savePartial: "偏好设置已保存，请重试保存个人信息。",
+		confirmAction: "确认",
+		liveUnavailable: "可在交互预览中试用",
+		connectProvider: "关联",
+		disconnectProvider: "解除关联",
+		confirmDisconnect: "要解除此账户的关联吗？",
+		connectedProvider: "已关联",
+		disconnectedProvider: "未关联",
+		enableTwoFactor: "开启双重验证",
+		disableTwoFactor: "关闭双重验证",
+		twoFactorEnabled: "双重验证已开启。",
+		twoFactorDisabled: "双重验证已关闭。",
+		signOutEverywhereConfirm: "要退出所有会话（包括此设备）吗？",
+		revokeSessionConfirm: "要退出此会话吗？",
+		revokeOthersConfirm: "要退出所有其他会话吗？",
+		requestCopyConfirm: "要申请个人数据副本吗？",
+		requestCloseConfirm: "要申请关闭账户吗？",
+		requestSupport: "请联系客服提交此请求。",
+		previewNoWrites: "更改仅在此交互预览中生效。",
+		securityLoadFailed: "无法加载会话或登录记录，请重试。",
+		confirmPasswordLength: "新密码至少需要 10 个字符。",
+		verificationState: "账户验证状态",
+		sampleLogout: "已退出示例账户。",
+		avatarHint: "照片仅显示在此设备的预览中。",
+		additionalNotifications: "更多通知设置"
+	},
+	"zh-hant": {
+		title: "我的帳戶",
+		avatar: "個人頭像",
+		changeAvatar: "更換頭像",
+		memberSince: "加入日期",
+		verificationUnknown: "暫無驗證狀態",
+		verified: "已驗證",
+		unverified: "未驗證",
+		sampleMember: "一般會員",
+		personal: "個人資料",
+		displayName: "顯示名稱",
+		username: "使用者名稱",
+		email: "電子郵件",
+		phone: "手機號碼",
+		unavailable: "暫無資料",
+		security: "帳戶安全",
+		password: "變更密碼",
+		passwordHint: "管理帳戶密碼",
+		twoFactor: "雙重驗證",
+		twoFactorHint: "登入時增加驗證步驟",
+		connections: "連結的帳戶",
+		connectionsHint: "Google、Discord 和 Apple",
+		devices: "裝置與工作階段",
+		devicesHint: "檢視已登入帳戶的裝置",
+		signOutEverywhere: "從所有裝置登出",
+		general: "一般設定",
+		language: "語言",
+		appearance: "外觀",
+		light: "淺色",
+		dark: "深色",
+		system: "依系統設定",
+		notifications: "通知",
+		orderAlerts: "訂單進度",
+		walletAlerts: "錢包與交易",
+		securityAlerts: "帳戶安全",
+		requiredAlerts: "一律開啟以保護帳戶安全",
+		newsAlerts: "遊戲消息",
+		promotionAlerts: "優惠活動",
+		emailAlerts: "電子郵件通知",
+		pushAlerts: "推播通知",
+		privacy: "隱私權與帳戶管理",
+		privacySettings: "隱私權設定",
+		terms: "服務條款",
+		privacyPolicy: "隱私權政策",
+		copyData: "申請個人資料副本",
+		closeAccount: "申請關閉帳戶",
+		logout: "登出",
+		save: "儲存變更",
+		saving: "正在儲存…",
+		saved: "變更已儲存",
+		error: "操作未成功，請再試一次。",
+		retry: "再試一次",
+		nameInvalid: "請輸入有效的顯示名稱。",
+		phoneInvalid: "請輸入有效的手機號碼。",
+		preview: "互動預覽",
+		testCredit: "測試餘額 (TEST)",
+		orders: "訂單",
+		points: "會員點數",
+		spent: "累計消費",
+		deposit: "儲值",
+		orderHistory: "訂單記錄",
+		transactions: "交易記錄",
+		favorites: "收藏清單",
+		rewards: "優惠券與會員福利",
+		support: "聯絡客服",
+		baht: "泰銖 (THB)",
+		chooseImage: "選擇照片",
+		removeImage: "移除照片",
+		invalidImage: "請選擇不超過 2 MB 的 JPG、PNG 或 WebP 圖片。",
+		savePartial: "偏好設定已儲存，請重新儲存個人資料。",
+		confirmAction: "確認",
+		liveUnavailable: "可在互動預覽中試用",
+		connectProvider: "連結",
+		disconnectProvider: "解除連結",
+		confirmDisconnect: "要解除此帳戶的連結嗎？",
+		connectedProvider: "已連結",
+		disconnectedProvider: "未連結",
+		enableTwoFactor: "開啟雙重驗證",
+		disableTwoFactor: "關閉雙重驗證",
+		twoFactorEnabled: "雙重驗證已開啟。",
+		twoFactorDisabled: "雙重驗證已關閉。",
+		signOutEverywhereConfirm: "要結束所有工作階段（包含此裝置）嗎？",
+		revokeSessionConfirm: "要結束此工作階段嗎？",
+		revokeOthersConfirm: "要結束所有其他工作階段嗎？",
+		requestCopyConfirm: "要申請個人資料副本嗎？",
+		requestCloseConfirm: "要申請關閉帳戶嗎？",
+		requestSupport: "請聯絡客服提交此申請。",
+		previewNoWrites: "變更僅在此互動預覽中生效。",
+		securityLoadFailed: "無法載入工作階段或登入記錄，請再試一次。",
+		confirmPasswordLength: "新密碼至少需要 10 個字元。",
+		verificationState: "帳戶驗證狀態",
+		sampleLogout: "已從示範帳戶登出。",
+		avatarHint: "照片僅顯示於此裝置的預覽中。",
+		additionalNotifications: "更多通知設定"
+	},
+	ja: {
+		title: "マイアカウント",
+		avatar: "プロフィール画像",
+		changeAvatar: "プロフィール画像を変更",
+		memberSince: "登録日",
+		verificationUnknown: "認証状況を取得できません",
+		verified: "認証済み",
+		unverified: "未認証",
+		sampleMember: "一般会員",
+		personal: "個人情報",
+		displayName: "表示名",
+		username: "ユーザー名",
+		email: "メールアドレス",
+		phone: "電話番号",
+		unavailable: "利用できません",
+		security: "セキュリティ",
+		password: "パスワード変更",
+		passwordHint: "アカウントのパスワードを管理",
+		twoFactor: "二段階認証",
+		twoFactorHint: "ログイン時の認証手順を追加",
+		connections: "連携済みアカウント",
+		connectionsHint: "Google、Discord、Apple",
+		devices: "端末とセッション",
+		devicesHint: "ログイン中の端末を確認",
+		signOutEverywhere: "すべての端末からログアウト",
+		general: "一般設定",
+		language: "言語",
+		appearance: "表示テーマ",
+		light: "ライト",
+		dark: "ダーク",
+		system: "システム設定に従う",
+		notifications: "通知",
+		orderAlerts: "注文状況",
+		walletAlerts: "ウォレットと取引",
+		securityAlerts: "アカウントのセキュリティ",
+		requiredAlerts: "アカウント保護のため常にオン",
+		newsAlerts: "ゲームニュース",
+		promotionAlerts: "キャンペーン",
+		emailAlerts: "メール通知",
+		pushAlerts: "プッシュ通知",
+		privacy: "プライバシーとアカウント管理",
+		privacySettings: "プライバシー設定",
+		terms: "利用規約",
+		privacyPolicy: "プライバシーポリシー",
+		copyData: "個人データのコピーを請求",
+		closeAccount: "アカウントの閉鎖を申請",
+		logout: "ログアウト",
+		save: "変更を保存",
+		saving: "保存中…",
+		saved: "変更を保存しました",
+		error: "操作できませんでした。もう一度お試しください。",
+		retry: "再試行",
+		nameInvalid: "有効な表示名を入力してください。",
+		phoneInvalid: "有効な電話番号を入力してください。",
+		preview: "操作できるプレビュー",
+		testCredit: "テスト用残高 (TEST)",
+		orders: "注文",
+		points: "会員ポイント",
+		spent: "累計利用額",
+		deposit: "残高をチャージ",
+		orderHistory: "注文履歴",
+		transactions: "取引履歴",
+		favorites: "お気に入り",
+		rewards: "クーポンと特典",
+		support: "サポートに問い合わせる",
+		baht: "タイバーツ (THB)",
+		chooseImage: "画像を選択",
+		removeImage: "画像を削除",
+		invalidImage: "2 MB 以下の JPG、PNG、または WebP を選んでください。",
+		savePartial: "環境設定を保存しました。個人情報の保存をもう一度お試しください。",
+		confirmAction: "確認",
+		liveUnavailable: "プレビューで試せます",
+		connectProvider: "連携する",
+		disconnectProvider: "連携を解除",
+		confirmDisconnect: "このアカウントとの連携を解除しますか？",
+		connectedProvider: "連携済み",
+		disconnectedProvider: "未連携",
+		enableTwoFactor: "二段階認証を有効にする",
+		disableTwoFactor: "二段階認証を無効にする",
+		twoFactorEnabled: "二段階認証は有効です。",
+		twoFactorDisabled: "二段階認証は無効です。",
+		signOutEverywhereConfirm: "この端末を含め、すべてのセッションからログアウトしますか？",
+		revokeSessionConfirm: "このセッションからログアウトしますか？",
+		revokeOthersConfirm: "他のすべてのセッションからログアウトしますか？",
+		requestCopyConfirm: "個人データのコピーを請求しますか？",
+		requestCloseConfirm: "アカウントの閉鎖を申請しますか？",
+		requestSupport: "申請するにはサポートにお問い合わせください。",
+		previewNoWrites: "変更はこのプレビュー内でのみ有効です。",
+		securityLoadFailed: "セッションやログイン履歴を読み込めませんでした。もう一度お試しください。",
+		confirmPasswordLength: "新しいパスワードは 10 文字以上にしてください。",
+		verificationState: "アカウントの認証状況",
+		sampleLogout: "サンプルアカウントからログアウトしました。",
+		avatarHint: "画像はこの端末のプレビューにのみ表示されます。",
+		additionalNotifications: "その他の通知設定"
+	},
+	ko: {
+		title: "내 계정",
+		avatar: "프로필 사진",
+		changeAvatar: "프로필 사진 변경",
+		memberSince: "가입일",
+		verificationUnknown: "인증 상태를 확인할 수 없음",
+		verified: "인증됨",
+		unverified: "미인증",
+		sampleMember: "일반 회원",
+		personal: "개인정보",
+		displayName: "표시 이름",
+		username: "사용자 이름",
+		email: "이메일",
+		phone: "전화번호",
+		unavailable: "정보 없음",
+		security: "보안",
+		password: "비밀번호 변경",
+		passwordHint: "계정 비밀번호 관리",
+		twoFactor: "2단계 인증",
+		twoFactorHint: "로그인 시 인증 단계 추가",
+		connections: "연결된 계정",
+		connectionsHint: "Google, Discord 및 Apple",
+		devices: "기기 및 세션",
+		devicesHint: "계정에 로그인한 기기 확인",
+		signOutEverywhere: "모든 기기에서 로그아웃",
+		general: "일반 설정",
+		language: "언어",
+		appearance: "화면 테마",
+		light: "라이트",
+		dark: "다크",
+		system: "시스템 설정 사용",
+		notifications: "알림",
+		orderAlerts: "주문 상태",
+		walletAlerts: "지갑 및 거래",
+		securityAlerts: "계정 보안",
+		requiredAlerts: "계정 보호를 위해 항상 켜짐",
+		newsAlerts: "게임 소식",
+		promotionAlerts: "프로모션",
+		emailAlerts: "이메일 알림",
+		pushAlerts: "푸시 알림",
+		privacy: "개인정보 보호 및 계정 관리",
+		privacySettings: "개인정보 보호 설정",
+		terms: "서비스 이용약관",
+		privacyPolicy: "개인정보 처리방침",
+		copyData: "내 데이터 사본 요청",
+		closeAccount: "계정 폐쇄 요청",
+		logout: "로그아웃",
+		save: "변경사항 저장",
+		saving: "저장 중…",
+		saved: "변경사항을 저장했습니다",
+		error: "문제가 발생했습니다. 다시 시도해 주세요.",
+		retry: "다시 시도",
+		nameInvalid: "올바른 표시 이름을 입력해 주세요.",
+		phoneInvalid: "올바른 전화번호를 입력해 주세요.",
+		preview: "미리보기 체험",
+		testCredit: "테스트 잔액 (TEST)",
+		orders: "주문",
+		points: "적립 포인트",
+		spent: "누적 사용 금액",
+		deposit: "잔액 충전",
+		orderHistory: "주문 내역",
+		transactions: "거래 내역",
+		favorites: "즐겨찾기",
+		rewards: "쿠폰 및 혜택",
+		support: "고객지원에 문의",
+		baht: "태국 바트 (THB)",
+		chooseImage: "사진 선택",
+		removeImage: "사진 제거",
+		invalidImage: "2 MB 이하의 JPG, PNG 또는 WebP 이미지를 선택해 주세요.",
+		savePartial: "환경설정을 저장했습니다. 개인정보 저장을 다시 시도해 주세요.",
+		confirmAction: "확인",
+		liveUnavailable: "미리보기에서 체험할 수 있습니다",
+		connectProvider: "연결",
+		disconnectProvider: "연결 해제",
+		confirmDisconnect: "이 계정의 연결을 해제하시겠어요?",
+		connectedProvider: "연결됨",
+		disconnectedProvider: "연결되지 않음",
+		enableTwoFactor: "2단계 인증 켜기",
+		disableTwoFactor: "2단계 인증 끄기",
+		twoFactorEnabled: "2단계 인증이 켜져 있습니다.",
+		twoFactorDisabled: "2단계 인증이 꺼져 있습니다.",
+		signOutEverywhereConfirm: "이 기기를 포함한 모든 세션에서 로그아웃하시겠어요?",
+		revokeSessionConfirm: "이 세션에서 로그아웃하시겠어요?",
+		revokeOthersConfirm: "다른 모든 세션에서 로그아웃하시겠어요?",
+		requestCopyConfirm: "개인정보 사본을 요청하시겠어요?",
+		requestCloseConfirm: "계정 폐쇄를 요청하시겠어요?",
+		requestSupport: "요청을 제출하려면 고객지원에 문의해 주세요.",
+		previewNoWrites: "변경사항은 이 미리보기에서만 적용됩니다.",
+		securityLoadFailed: "세션 또는 로그인 기록을 불러오지 못했습니다. 다시 시도해 주세요.",
+		confirmPasswordLength: "새 비밀번호는 10자 이상이어야 합니다.",
+		verificationState: "계정 인증 상태",
+		sampleLogout: "샘플 계정에서 로그아웃했습니다.",
+		avatarHint: "사진은 이 기기의 미리보기에서만 표시됩니다.",
+		additionalNotifications: "추가 알림 설정"
+	},
+	id: {
+		title: "Akun saya",
+		avatar: "Foto profil",
+		changeAvatar: "Ganti foto profil",
+		memberSince: "Anggota sejak",
+		verificationUnknown: "Status verifikasi tidak tersedia",
+		verified: "Terverifikasi",
+		unverified: "Belum terverifikasi",
+		sampleMember: "Anggota reguler",
+		personal: "Informasi pribadi",
+		displayName: "Nama tampilan",
+		username: "Nama pengguna",
+		email: "Email",
+		phone: "Nomor telepon",
+		unavailable: "Tidak tersedia",
+		security: "Keamanan",
+		password: "Ubah kata sandi",
+		passwordHint: "Kelola kata sandi akun",
+		twoFactor: "Autentikasi dua faktor",
+		twoFactorHint: "Tambahkan langkah verifikasi saat masuk",
+		connections: "Akun tertaut",
+		connectionsHint: "Google, Discord, dan Apple",
+		devices: "Perangkat dan sesi",
+		devicesHint: "Lihat perangkat yang masuk ke akun Anda",
+		signOutEverywhere: "Keluar dari semua perangkat",
+		general: "Pengaturan umum",
+		language: "Bahasa",
+		appearance: "Tampilan",
+		light: "Terang",
+		dark: "Gelap",
+		system: "Ikuti sistem",
+		notifications: "Notifikasi",
+		orderAlerts: "Status pesanan",
+		walletAlerts: "Dompet dan transaksi",
+		securityAlerts: "Keamanan akun",
+		requiredAlerts: "Selalu aktif untuk melindungi akun Anda",
+		newsAlerts: "Berita gim",
+		promotionAlerts: "Promosi",
+		emailAlerts: "Notifikasi email",
+		pushAlerts: "Notifikasi push",
+		privacy: "Privasi dan pengelolaan akun",
+		privacySettings: "Pengaturan privasi",
+		terms: "Ketentuan layanan",
+		privacyPolicy: "Kebijakan privasi",
+		copyData: "Minta salinan data saya",
+		closeAccount: "Ajukan penutupan akun",
+		logout: "Keluar",
+		save: "Simpan perubahan",
+		saving: "Menyimpan…",
+		saved: "Perubahan Anda telah disimpan",
+		error: "Terjadi masalah. Coba lagi.",
+		retry: "Coba lagi",
+		nameInvalid: "Masukkan nama tampilan yang valid.",
+		phoneInvalid: "Masukkan nomor telepon yang valid.",
+		preview: "Pratinjau interaktif",
+		testCredit: "Saldo uji (TEST)",
+		orders: "Pesanan",
+		points: "Poin loyalitas",
+		spent: "Total pengeluaran",
+		deposit: "Isi saldo",
+		orderHistory: "Riwayat pesanan",
+		transactions: "Riwayat transaksi",
+		favorites: "Favorit",
+		rewards: "Kupon dan hadiah",
+		support: "Hubungi dukungan",
+		baht: "Baht Thailand (THB)",
+		chooseImage: "Pilih foto",
+		removeImage: "Hapus foto",
+		invalidImage: "Pilih gambar JPG, PNG, atau WebP berukuran maksimal 2 MB.",
+		savePartial: "Preferensi Anda telah disimpan. Coba simpan kembali informasi pribadi Anda.",
+		confirmAction: "Konfirmasi",
+		liveUnavailable: "Tersedia di pratinjau interaktif",
+		connectProvider: "Tautkan",
+		disconnectProvider: "Putuskan tautan",
+		confirmDisconnect: "Putuskan tautan akun ini?",
+		connectedProvider: "Tertaut",
+		disconnectedProvider: "Belum tertaut",
+		enableTwoFactor: "Aktifkan 2FA",
+		disableTwoFactor: "Nonaktifkan 2FA",
+		twoFactorEnabled: "Autentikasi dua faktor aktif.",
+		twoFactorDisabled: "Autentikasi dua faktor nonaktif.",
+		signOutEverywhereConfirm: "Keluar dari semua sesi, termasuk perangkat ini?",
+		revokeSessionConfirm: "Keluar dari sesi ini?",
+		revokeOthersConfirm: "Keluar dari semua sesi lain?",
+		requestCopyConfirm: "Minta salinan data pribadi Anda?",
+		requestCloseConfirm: "Ajukan penutupan akun?",
+		requestSupport: "Hubungi dukungan untuk mengirim permintaan ini.",
+		previewNoWrites: "Perubahan hanya berlaku di pratinjau interaktif ini.",
+		securityLoadFailed: "Sesi atau riwayat masuk gagal dimuat. Coba lagi.",
+		confirmPasswordLength: "Gunakan setidaknya 10 karakter untuk kata sandi baru.",
+		verificationState: "Status verifikasi akun",
+		sampleLogout: "Anda telah keluar dari akun contoh.",
+		avatarHint: "Foto Anda hanya muncul di pratinjau pada perangkat ini.",
+		additionalNotifications: "Notifikasi tambahan"
+	},
+	ms: {
+		title: "Akaun saya",
+		avatar: "Gambar profil",
+		changeAvatar: "Tukar gambar profil",
+		memberSince: "Ahli sejak",
+		verificationUnknown: "Status pengesahan tidak tersedia",
+		verified: "Disahkan",
+		unverified: "Belum disahkan",
+		sampleMember: "Ahli biasa",
+		personal: "Maklumat peribadi",
+		displayName: "Nama paparan",
+		username: "Nama pengguna",
+		email: "E-mel",
+		phone: "Nombor telefon",
+		unavailable: "Tidak tersedia",
+		security: "Keselamatan",
+		password: "Tukar kata laluan",
+		passwordHint: "Urus kata laluan akaun anda",
+		twoFactor: "Pengesahan dua faktor",
+		twoFactorHint: "Tambah langkah pengesahan semasa log masuk",
+		connections: "Akaun terpaut",
+		connectionsHint: "Google, Discord dan Apple",
+		devices: "Peranti dan sesi",
+		devicesHint: "Semak peranti yang dilog masuk ke akaun anda",
+		signOutEverywhere: "Log keluar daripada semua peranti",
+		general: "Tetapan umum",
+		language: "Bahasa",
+		appearance: "Rupa",
+		light: "Cerah",
+		dark: "Gelap",
+		system: "Ikut sistem",
+		notifications: "Pemberitahuan",
+		orderAlerts: "Status pesanan",
+		walletAlerts: "Dompet dan transaksi",
+		securityAlerts: "Keselamatan akaun",
+		requiredAlerts: "Sentiasa dihidupkan untuk melindungi akaun anda",
+		newsAlerts: "Berita permainan",
+		promotionAlerts: "Promosi",
+		emailAlerts: "Pemberitahuan e-mel",
+		pushAlerts: "Pemberitahuan tolak",
+		privacy: "Privasi dan pengurusan akaun",
+		privacySettings: "Tetapan privasi",
+		terms: "Terma perkhidmatan",
+		privacyPolicy: "Dasar privasi",
+		copyData: "Minta salinan data saya",
+		closeAccount: "Mohon penutupan akaun",
+		logout: "Log keluar",
+		save: "Simpan perubahan",
+		saving: "Sedang menyimpan…",
+		saved: "Perubahan anda disimpan",
+		error: "Operasi gagal. Cuba lagi.",
+		retry: "Cuba lagi",
+		nameInvalid: "Masukkan nama paparan yang sah.",
+		phoneInvalid: "Masukkan nombor telefon yang sah.",
+		preview: "Pratonton interaktif",
+		testCredit: "Baki ujian (TEST)",
+		orders: "Pesanan",
+		points: "Mata ganjaran",
+		spent: "Jumlah perbelanjaan",
+		deposit: "Tambah nilai",
+		orderHistory: "Sejarah pesanan",
+		transactions: "Sejarah transaksi",
+		favorites: "Kegemaran",
+		rewards: "Kupon dan ganjaran",
+		support: "Hubungi khidmat sokongan",
+		baht: "Baht Thailand (THB)",
+		chooseImage: "Pilih gambar",
+		removeImage: "Buang gambar",
+		invalidImage: "Pilih imej JPG, PNG atau WebP sehingga 2 MB.",
+		savePartial: "Keutamaan anda telah disimpan. Cuba simpan semula maklumat peribadi anda.",
+		confirmAction: "Sahkan",
+		liveUnavailable: "Tersedia dalam pratonton interaktif",
+		connectProvider: "Pautkan",
+		disconnectProvider: "Nyahpaut",
+		confirmDisconnect: "Nyahpaut akaun ini?",
+		connectedProvider: "Terpaut",
+		disconnectedProvider: "Belum terpaut",
+		enableTwoFactor: "Aktifkan 2FA",
+		disableTwoFactor: "Nyahaktifkan 2FA",
+		twoFactorEnabled: "Pengesahan dua faktor diaktifkan.",
+		twoFactorDisabled: "Pengesahan dua faktor dinyahaktifkan.",
+		signOutEverywhereConfirm: "Log keluar daripada semua sesi, termasuk peranti ini?",
+		revokeSessionConfirm: "Log keluar daripada sesi ini?",
+		revokeOthersConfirm: "Log keluar daripada semua sesi lain?",
+		requestCopyConfirm: "Minta salinan data peribadi anda?",
+		requestCloseConfirm: "Mohon penutupan akaun?",
+		requestSupport: "Hubungi khidmat sokongan untuk menghantar permintaan ini.",
+		previewNoWrites: "Perubahan hanya terpakai dalam pratonton interaktif ini.",
+		securityLoadFailed: "Sesi atau sejarah log masuk tidak dapat dimuatkan. Cuba lagi.",
+		confirmPasswordLength: "Gunakan sekurang-kurangnya 10 aksara untuk kata laluan baharu.",
+		verificationState: "Status pengesahan akaun",
+		sampleLogout: "Anda telah log keluar daripada akaun contoh.",
+		avatarHint: "Gambar anda hanya kelihatan dalam pratonton pada peranti ini.",
+		additionalNotifications: "Pemberitahuan tambahan"
+	},
+	vi: {
+		title: "Tài khoản của tôi",
+		avatar: "Ảnh hồ sơ",
+		changeAvatar: "Đổi ảnh hồ sơ",
+		memberSince: "Tham gia từ",
+		verificationUnknown: "Chưa có thông tin xác minh",
+		verified: "Đã xác minh",
+		unverified: "Chưa xác minh",
+		sampleMember: "Thành viên thường",
+		personal: "Thông tin cá nhân",
+		displayName: "Tên hiển thị",
+		username: "Tên người dùng",
+		email: "Email",
+		phone: "Số điện thoại",
+		unavailable: "Không có thông tin",
+		security: "Bảo mật",
+		password: "Đổi mật khẩu",
+		passwordHint: "Quản lý mật khẩu tài khoản",
+		twoFactor: "Xác thực hai yếu tố",
+		twoFactorHint: "Thêm bước xác minh khi đăng nhập",
+		connections: "Tài khoản liên kết",
+		connectionsHint: "Google, Discord và Apple",
+		devices: "Thiết bị và phiên đăng nhập",
+		devicesHint: "Xem các thiết bị đã đăng nhập vào tài khoản",
+		signOutEverywhere: "Đăng xuất khỏi mọi thiết bị",
+		general: "Cài đặt chung",
+		language: "Ngôn ngữ",
+		appearance: "Giao diện",
+		light: "Sáng",
+		dark: "Tối",
+		system: "Theo hệ thống",
+		notifications: "Thông báo",
+		orderAlerts: "Cập nhật đơn hàng",
+		walletAlerts: "Ví và giao dịch",
+		securityAlerts: "Bảo mật tài khoản",
+		requiredAlerts: "Luôn bật để bảo vệ tài khoản của bạn",
+		newsAlerts: "Tin tức trò chơi",
+		promotionAlerts: "Khuyến mãi",
+		emailAlerts: "Thông báo qua email",
+		pushAlerts: "Thông báo đẩy",
+		privacy: "Quyền riêng tư và quản lý tài khoản",
+		privacySettings: "Cài đặt quyền riêng tư",
+		terms: "Điều khoản dịch vụ",
+		privacyPolicy: "Chính sách quyền riêng tư",
+		copyData: "Yêu cầu bản sao dữ liệu của tôi",
+		closeAccount: "Yêu cầu đóng tài khoản",
+		logout: "Đăng xuất",
+		save: "Lưu thay đổi",
+		saving: "Đang lưu…",
+		saved: "Đã lưu thay đổi",
+		error: "Đã xảy ra lỗi. Hãy thử lại.",
+		retry: "Thử lại",
+		nameInvalid: "Nhập tên hiển thị hợp lệ.",
+		phoneInvalid: "Nhập số điện thoại hợp lệ.",
+		preview: "Bản xem trước tương tác",
+		testCredit: "Số dư thử nghiệm (TEST)",
+		orders: "Đơn hàng",
+		points: "Điểm tích lũy",
+		spent: "Tổng chi tiêu",
+		deposit: "Nạp tiền",
+		orderHistory: "Lịch sử đơn hàng",
+		transactions: "Lịch sử giao dịch",
+		favorites: "Yêu thích",
+		rewards: "Phiếu giảm giá và ưu đãi",
+		support: "Liên hệ bộ phận hỗ trợ",
+		baht: "Baht Thái Lan (THB)",
+		chooseImage: "Chọn ảnh",
+		removeImage: "Xóa ảnh",
+		invalidImage: "Chọn ảnh JPG, PNG hoặc WebP tối đa 2 MB.",
+		savePartial: "Đã lưu tùy chọn. Hãy thử lưu lại thông tin cá nhân của bạn.",
+		confirmAction: "Xác nhận",
+		liveUnavailable: "Có trong bản xem trước tương tác",
+		connectProvider: "Liên kết",
+		disconnectProvider: "Hủy liên kết",
+		confirmDisconnect: "Hủy liên kết tài khoản này?",
+		connectedProvider: "Đã liên kết",
+		disconnectedProvider: "Chưa liên kết",
+		enableTwoFactor: "Bật xác thực hai yếu tố",
+		disableTwoFactor: "Tắt xác thực hai yếu tố",
+		twoFactorEnabled: "Xác thực hai yếu tố đang bật.",
+		twoFactorDisabled: "Xác thực hai yếu tố đang tắt.",
+		signOutEverywhereConfirm: "Đăng xuất khỏi mọi phiên, bao gồm cả thiết bị này?",
+		revokeSessionConfirm: "Đăng xuất khỏi phiên này?",
+		revokeOthersConfirm: "Đăng xuất khỏi mọi phiên khác?",
+		requestCopyConfirm: "Yêu cầu bản sao dữ liệu cá nhân của bạn?",
+		requestCloseConfirm: "Yêu cầu đóng tài khoản?",
+		requestSupport: "Liên hệ bộ phận hỗ trợ để gửi yêu cầu này.",
+		previewNoWrites: "Thay đổi chỉ áp dụng trong bản xem trước tương tác này.",
+		securityLoadFailed: "Không thể tải phiên hoặc lịch sử đăng nhập. Hãy thử lại.",
+		confirmPasswordLength: "Mật khẩu mới phải có ít nhất 10 ký tự.",
+		verificationState: "Trạng thái xác minh tài khoản",
+		sampleLogout: "Đã đăng xuất khỏi tài khoản mẫu.",
+		avatarHint: "Ảnh của bạn chỉ hiển thị trong bản xem trước trên thiết bị này.",
+		additionalNotifications: "Thông báo bổ sung"
+	},
+	es: {
+		title: "Mi cuenta",
+		avatar: "Foto de perfil",
+		changeAvatar: "Cambiar foto de perfil",
+		memberSince: "Miembro desde",
+		verificationUnknown: "Estado de verificación no disponible",
+		verified: "Verificado",
+		unverified: "Sin verificar",
+		sampleMember: "Miembro estándar",
+		personal: "Información personal",
+		displayName: "Nombre visible",
+		username: "Nombre de usuario",
+		email: "Correo electrónico",
+		phone: "Teléfono",
+		unavailable: "No disponible",
+		security: "Seguridad",
+		password: "Cambiar contraseña",
+		passwordHint: "Gestiona la contraseña de tu cuenta",
+		twoFactor: "Autenticación de dos factores",
+		twoFactorHint: "Añade un paso de verificación al iniciar sesión",
+		connections: "Cuentas vinculadas",
+		connectionsHint: "Google, Discord y Apple",
+		devices: "Dispositivos y sesiones",
+		devicesHint: "Revisa los dispositivos con sesión iniciada en tu cuenta",
+		signOutEverywhere: "Cerrar sesión en todos los dispositivos",
+		general: "Ajustes generales",
+		language: "Idioma",
+		appearance: "Apariencia",
+		light: "Claro",
+		dark: "Oscuro",
+		system: "Según el sistema",
+		notifications: "Notificaciones",
+		orderAlerts: "Estado de pedidos",
+		walletAlerts: "Monedero y transacciones",
+		securityAlerts: "Seguridad de la cuenta",
+		requiredAlerts: "Siempre activadas para proteger tu cuenta",
+		newsAlerts: "Noticias de juegos",
+		promotionAlerts: "Promociones",
+		emailAlerts: "Notificaciones por correo",
+		pushAlerts: "Notificaciones push",
+		privacy: "Privacidad y gestión de la cuenta",
+		privacySettings: "Ajustes de privacidad",
+		terms: "Condiciones del servicio",
+		privacyPolicy: "Política de privacidad",
+		copyData: "Solicitar una copia de mis datos",
+		closeAccount: "Solicitar el cierre de la cuenta",
+		logout: "Cerrar sesión",
+		save: "Guardar cambios",
+		saving: "Guardando…",
+		saved: "Tus cambios se han guardado",
+		error: "Ha ocurrido un error. Inténtalo de nuevo.",
+		retry: "Inténtalo de nuevo",
+		nameInvalid: "Escribe un nombre visible válido.",
+		phoneInvalid: "Escribe un número de teléfono válido.",
+		preview: "Vista previa interactiva",
+		testCredit: "Saldo de prueba (TEST)",
+		orders: "Pedidos",
+		points: "Puntos de fidelidad",
+		spent: "Gasto total",
+		deposit: "Añadir saldo",
+		orderHistory: "Historial de pedidos",
+		transactions: "Historial de transacciones",
+		favorites: "Favoritos",
+		rewards: "Cupones y recompensas",
+		support: "Contactar con soporte",
+		baht: "Baht tailandés (THB)",
+		chooseImage: "Elegir foto",
+		removeImage: "Quitar foto",
+		invalidImage: "Elige una imagen JPG, PNG o WebP de hasta 2 MB.",
+		savePartial: "Se han guardado tus preferencias. Intenta guardar de nuevo tu información personal.",
+		confirmAction: "Confirmar",
+		liveUnavailable: "Disponible en la vista previa interactiva",
+		connectProvider: "Vincular",
+		disconnectProvider: "Desvincular",
+		confirmDisconnect: "¿Desvincular esta cuenta?",
+		connectedProvider: "Vinculada",
+		disconnectedProvider: "Sin vincular",
+		enableTwoFactor: "Activar la autenticación de dos factores",
+		disableTwoFactor: "Desactivar la autenticación de dos factores",
+		twoFactorEnabled: "La autenticación de dos factores está activada.",
+		twoFactorDisabled: "La autenticación de dos factores está desactivada.",
+		signOutEverywhereConfirm: "¿Cerrar todas las sesiones, incluida la de este dispositivo?",
+		revokeSessionConfirm: "¿Cerrar esta sesión?",
+		revokeOthersConfirm: "¿Cerrar todas las demás sesiones?",
+		requestCopyConfirm: "¿Solicitar una copia de tus datos personales?",
+		requestCloseConfirm: "¿Solicitar el cierre de la cuenta?",
+		requestSupport: "Contacta con soporte para enviar esta solicitud.",
+		previewNoWrites: "Los cambios solo se aplican a esta vista previa interactiva.",
+		securityLoadFailed: "No se pudieron cargar las sesiones o el historial de acceso. Inténtalo de nuevo.",
+		confirmPasswordLength: "Usa al menos 10 caracteres para la nueva contraseña.",
+		verificationState: "Estado de verificación de la cuenta",
+		sampleLogout: "Has cerrado sesión en la cuenta de muestra.",
+		avatarHint: "Tu foto solo aparece en esta vista previa en este dispositivo.",
+		additionalNotifications: "Notificaciones adicionales"
+	},
+	pt: {
+		title: "Minha conta",
+		avatar: "Foto de perfil",
+		changeAvatar: "Alterar foto de perfil",
+		memberSince: "Membro desde",
+		verificationUnknown: "Status da verificação indisponível",
+		verified: "Verificado",
+		unverified: "Não verificado",
+		sampleMember: "Membro padrão",
+		personal: "Informações pessoais",
+		displayName: "Nome de exibição",
+		username: "Nome de usuário",
+		email: "E-mail",
+		phone: "Número de telefone",
+		unavailable: "Indisponível",
+		security: "Segurança",
+		password: "Alterar senha",
+		passwordHint: "Gerencie a senha da sua conta",
+		twoFactor: "Autenticação de dois fatores",
+		twoFactorHint: "Adicione uma etapa de verificação no acesso",
+		connections: "Contas vinculadas",
+		connectionsHint: "Google, Discord e Apple",
+		devices: "Dispositivos e sessões",
+		devicesHint: "Veja os dispositivos conectados à sua conta",
+		signOutEverywhere: "Sair de todos os dispositivos",
+		general: "Configurações gerais",
+		language: "Idioma",
+		appearance: "Aparência",
+		light: "Claro",
+		dark: "Escuro",
+		system: "Usar tema do sistema",
+		notifications: "Notificações",
+		orderAlerts: "Atualizações de pedidos",
+		walletAlerts: "Carteira e transações",
+		securityAlerts: "Segurança da conta",
+		requiredAlerts: "Sempre ativas para proteger sua conta",
+		newsAlerts: "Notícias de jogos",
+		promotionAlerts: "Promoções",
+		emailAlerts: "Notificações por e-mail",
+		pushAlerts: "Notificações push",
+		privacy: "Privacidade e gerenciamento da conta",
+		privacySettings: "Configurações de privacidade",
+		terms: "Termos de serviço",
+		privacyPolicy: "Política de privacidade",
+		copyData: "Solicitar uma cópia dos meus dados",
+		closeAccount: "Solicitar encerramento da conta",
+		logout: "Sair",
+		save: "Salvar alterações",
+		saving: "Salvando…",
+		saved: "Suas alterações foram salvas",
+		error: "Algo deu errado. Tente novamente.",
+		retry: "Tente novamente",
+		nameInvalid: "Digite um nome de exibição válido.",
+		phoneInvalid: "Digite um número de telefone válido.",
+		preview: "Prévia interativa",
+		testCredit: "Saldo de teste (TEST)",
+		orders: "Pedidos",
+		points: "Pontos de fidelidade",
+		spent: "Total gasto",
+		deposit: "Adicionar saldo",
+		orderHistory: "Histórico de pedidos",
+		transactions: "Histórico de transações",
+		favorites: "Favoritos",
+		rewards: "Cupons e recompensas",
+		support: "Falar com o suporte",
+		baht: "Baht tailandês (THB)",
+		chooseImage: "Escolher foto",
+		removeImage: "Remover foto",
+		invalidImage: "Escolha uma imagem JPG, PNG ou WebP de até 2 MB.",
+		savePartial: "Suas preferências foram salvas. Tente salvar suas informações pessoais novamente.",
+		confirmAction: "Confirmar",
+		liveUnavailable: "Disponível na prévia interativa",
+		connectProvider: "Vincular",
+		disconnectProvider: "Desvincular",
+		confirmDisconnect: "Desvincular esta conta?",
+		connectedProvider: "Vinculada",
+		disconnectedProvider: "Não vinculada",
+		enableTwoFactor: "Ativar a autenticação de dois fatores",
+		disableTwoFactor: "Desativar a autenticação de dois fatores",
+		twoFactorEnabled: "A autenticação de dois fatores está ativada.",
+		twoFactorDisabled: "A autenticação de dois fatores está desativada.",
+		signOutEverywhereConfirm: "Sair de todas as sessões, inclusive deste dispositivo?",
+		revokeSessionConfirm: "Sair desta sessão?",
+		revokeOthersConfirm: "Sair de todas as outras sessões?",
+		requestCopyConfirm: "Solicitar uma cópia dos seus dados pessoais?",
+		requestCloseConfirm: "Solicitar encerramento da conta?",
+		requestSupport: "Fale com o suporte para enviar esta solicitação.",
+		previewNoWrites: "As alterações se aplicam somente a esta prévia interativa.",
+		securityLoadFailed: "Não foi possível carregar as sessões ou o histórico de acesso. Tente novamente.",
+		confirmPasswordLength: "Use pelo menos 10 caracteres na nova senha.",
+		verificationState: "Status de verificação da conta",
+		sampleLogout: "Você saiu da conta de exemplo.",
+		avatarHint: "Sua foto aparece somente na prévia deste dispositivo.",
+		additionalNotifications: "Notificações adicionais"
+	},
+	fr: {
+		title: "Mon compte",
+		avatar: "Photo de profil",
+		changeAvatar: "Modifier la photo de profil",
+		memberSince: "Membre depuis",
+		verificationUnknown: "Statut de vérification indisponible",
+		verified: "Vérifié",
+		unverified: "Non vérifié",
+		sampleMember: "Membre standard",
+		personal: "Informations personnelles",
+		displayName: "Nom affiché",
+		username: "Nom d’utilisateur",
+		email: "Adresse e-mail",
+		phone: "Numéro de téléphone",
+		unavailable: "Indisponible",
+		security: "Sécurité",
+		password: "Modifier le mot de passe",
+		passwordHint: "Gérez le mot de passe de votre compte",
+		twoFactor: "Authentification à deux facteurs",
+		twoFactorHint: "Ajoutez une étape de vérification à la connexion",
+		connections: "Comptes associés",
+		connectionsHint: "Google, Discord et Apple",
+		devices: "Appareils et sessions",
+		devicesHint: "Vérifiez quels appareils sont connectés à votre compte",
+		signOutEverywhere: "Se déconnecter de tous les appareils",
+		general: "Paramètres généraux",
+		language: "Langue",
+		appearance: "Apparence",
+		light: "Clair",
+		dark: "Sombre",
+		system: "Utiliser le thème du système",
+		notifications: "Notifications",
+		orderAlerts: "Suivi des commandes",
+		walletAlerts: "Portefeuille et transactions",
+		securityAlerts: "Sécurité du compte",
+		requiredAlerts: "Toujours activées pour protéger votre compte",
+		newsAlerts: "Actualités des jeux",
+		promotionAlerts: "Promotions",
+		emailAlerts: "Notifications par e-mail",
+		pushAlerts: "Notifications push",
+		privacy: "Confidentialité et gestion du compte",
+		privacySettings: "Paramètres de confidentialité",
+		terms: "Conditions d’utilisation",
+		privacyPolicy: "Politique de confidentialité",
+		copyData: "Demander une copie de mes données",
+		closeAccount: "Demander la fermeture du compte",
+		logout: "Se déconnecter",
+		save: "Enregistrer les modifications",
+		saving: "Enregistrement…",
+		saved: "Vos modifications ont été enregistrées",
+		error: "Une erreur est survenue. Réessayez.",
+		retry: "Réessayer",
+		nameInvalid: "Saisissez un nom affiché valide.",
+		phoneInvalid: "Saisissez un numéro de téléphone valide.",
+		preview: "Aperçu interactif",
+		testCredit: "Crédit de test (TEST)",
+		orders: "Commandes",
+		points: "Points de fidélité",
+		spent: "Dépenses totales",
+		deposit: "Ajouter du crédit",
+		orderHistory: "Historique des commandes",
+		transactions: "Historique des transactions",
+		favorites: "Favoris",
+		rewards: "Coupons et récompenses",
+		support: "Contacter l’assistance",
+		baht: "Baht thaïlandais (THB)",
+		chooseImage: "Choisir une photo",
+		removeImage: "Retirer la photo",
+		invalidImage: "Choisissez une image JPG, PNG ou WebP de 2 Mo maximum.",
+		savePartial: "Vos préférences ont été enregistrées. Réessayez d’enregistrer vos informations personnelles.",
+		confirmAction: "Confirmer",
+		liveUnavailable: "Disponible dans l’aperçu interactif",
+		connectProvider: "Associer",
+		disconnectProvider: "Dissocier",
+		confirmDisconnect: "Dissocier ce compte ?",
+		connectedProvider: "Associé",
+		disconnectedProvider: "Non associé",
+		enableTwoFactor: "Activer l’authentification à deux facteurs",
+		disableTwoFactor: "Désactiver l’authentification à deux facteurs",
+		twoFactorEnabled: "L’authentification à deux facteurs est activée.",
+		twoFactorDisabled: "L’authentification à deux facteurs est désactivée.",
+		signOutEverywhereConfirm: "Fermer toutes les sessions, y compris celle de cet appareil ?",
+		revokeSessionConfirm: "Fermer cette session ?",
+		revokeOthersConfirm: "Fermer toutes les autres sessions ?",
+		requestCopyConfirm: "Demander une copie de vos données personnelles ?",
+		requestCloseConfirm: "Demander la fermeture du compte ?",
+		requestSupport: "Contactez l’assistance pour envoyer cette demande.",
+		previewNoWrites: "Les modifications s’appliquent uniquement à cet aperçu interactif.",
+		securityLoadFailed: "Impossible de charger les sessions ou l’historique de connexion. Réessayez.",
+		confirmPasswordLength: "Utilisez au moins 10 caractères pour le nouveau mot de passe.",
+		verificationState: "Statut de vérification du compte",
+		sampleLogout: "Vous êtes déconnecté du compte d’exemple.",
+		avatarHint: "Votre photo n’apparaît que dans l’aperçu sur cet appareil.",
+		additionalNotifications: "Notifications supplémentaires"
+	},
+	de: {
+		title: "Mein Konto",
+		avatar: "Profilfoto",
+		changeAvatar: "Profilfoto ändern",
+		memberSince: "Mitglied seit",
+		verificationUnknown: "Verifizierungsstatus nicht verfügbar",
+		verified: "Verifiziert",
+		unverified: "Nicht verifiziert",
+		sampleMember: "Standardmitglied",
+		personal: "Persönliche Daten",
+		displayName: "Anzeigename",
+		username: "Benutzername",
+		email: "E-Mail-Adresse",
+		phone: "Telefonnummer",
+		unavailable: "Nicht verfügbar",
+		security: "Sicherheit",
+		password: "Passwort ändern",
+		passwordHint: "Verwalte das Passwort für dein Konto",
+		twoFactor: "Zwei-Faktor-Authentifizierung",
+		twoFactorHint: "Füge bei der Anmeldung einen Prüfschritt hinzu",
+		connections: "Verknüpfte Konten",
+		connectionsHint: "Google, Discord und Apple",
+		devices: "Geräte und Sitzungen",
+		devicesHint: "Prüfe, welche Geräte in deinem Konto angemeldet sind",
+		signOutEverywhere: "Auf allen Geräten abmelden",
+		general: "Allgemeine Einstellungen",
+		language: "Sprache",
+		appearance: "Darstellung",
+		light: "Hell",
+		dark: "Dunkel",
+		system: "Systemeinstellung",
+		notifications: "Benachrichtigungen",
+		orderAlerts: "Bestellstatus",
+		walletAlerts: "Guthaben und Transaktionen",
+		securityAlerts: "Kontosicherheit",
+		requiredAlerts: "Zum Schutz deines Kontos immer aktiv",
+		newsAlerts: "Spielenachrichten",
+		promotionAlerts: "Angebote",
+		emailAlerts: "E-Mail-Benachrichtigungen",
+		pushAlerts: "Push-Benachrichtigungen",
+		privacy: "Datenschutz und Kontoverwaltung",
+		privacySettings: "Datenschutzeinstellungen",
+		terms: "Nutzungsbedingungen",
+		privacyPolicy: "Datenschutzerklärung",
+		copyData: "Kopie meiner Daten anfordern",
+		closeAccount: "Kontoschließung beantragen",
+		logout: "Abmelden",
+		save: "Änderungen speichern",
+		saving: "Wird gespeichert…",
+		saved: "Deine Änderungen wurden gespeichert",
+		error: "Ein Fehler ist aufgetreten. Versuch es erneut.",
+		retry: "Erneut versuchen",
+		nameInvalid: "Gib einen gültigen Anzeigenamen ein.",
+		phoneInvalid: "Gib eine gültige Telefonnummer ein.",
+		preview: "Interaktive Vorschau",
+		testCredit: "Testguthaben (TEST)",
+		orders: "Bestellungen",
+		points: "Treuepunkte",
+		spent: "Gesamtausgaben",
+		deposit: "Guthaben aufladen",
+		orderHistory: "Bestellverlauf",
+		transactions: "Transaktionsverlauf",
+		favorites: "Favoriten",
+		rewards: "Gutscheine und Prämien",
+		support: "Support kontaktieren",
+		baht: "Thailändischer Baht (THB)",
+		chooseImage: "Foto auswählen",
+		removeImage: "Foto entfernen",
+		invalidImage: "Wähle eine JPG-, PNG- oder WebP-Datei bis 2 MB.",
+		savePartial: "Deine Einstellungen wurden gespeichert. Versuche erneut, deine persönlichen Daten zu speichern.",
+		confirmAction: "Bestätigen",
+		liveUnavailable: "In der interaktiven Vorschau verfügbar",
+		connectProvider: "Verknüpfen",
+		disconnectProvider: "Verknüpfung aufheben",
+		confirmDisconnect: "Verknüpfung mit diesem Konto aufheben?",
+		connectedProvider: "Verknüpft",
+		disconnectedProvider: "Nicht verknüpft",
+		enableTwoFactor: "Zwei-Faktor-Authentifizierung aktivieren",
+		disableTwoFactor: "Zwei-Faktor-Authentifizierung deaktivieren",
+		twoFactorEnabled: "Die Zwei-Faktor-Authentifizierung ist aktiviert.",
+		twoFactorDisabled: "Die Zwei-Faktor-Authentifizierung ist deaktiviert.",
+		signOutEverywhereConfirm: "Alle Sitzungen einschließlich dieses Geräts beenden?",
+		revokeSessionConfirm: "Diese Sitzung beenden?",
+		revokeOthersConfirm: "Alle anderen Sitzungen beenden?",
+		requestCopyConfirm: "Eine Kopie deiner persönlichen Daten anfordern?",
+		requestCloseConfirm: "Kontoschließung beantragen?",
+		requestSupport: "Wende dich für diesen Antrag an den Support.",
+		previewNoWrites: "Änderungen gelten nur in dieser interaktiven Vorschau.",
+		securityLoadFailed: "Sitzungen oder Anmeldeverlauf konnten nicht geladen werden. Versuch es erneut.",
+		confirmPasswordLength: "Verwende für das neue Passwort mindestens 10 Zeichen.",
+		verificationState: "Verifizierungsstatus des Kontos",
+		sampleLogout: "Du bist vom Beispielkonto abgemeldet.",
+		avatarHint: "Dein Foto erscheint nur in der Vorschau auf diesem Gerät.",
+		additionalNotifications: "Weitere Benachrichtigungen"
+	},
+	ar: {
+		title: "حسابي",
+		avatar: "صورة الملف الشخصي",
+		changeAvatar: "تغيير صورة الملف الشخصي",
+		memberSince: "عضو منذ",
+		verificationUnknown: "حالة التحقق غير متاحة",
+		verified: "تم التحقق",
+		unverified: "لم يتم التحقق",
+		sampleMember: "عضو عادي",
+		personal: "المعلومات الشخصية",
+		displayName: "الاسم الظاهر",
+		username: "اسم المستخدم",
+		email: "البريد الإلكتروني",
+		phone: "رقم الهاتف",
+		unavailable: "غير متاح",
+		security: "الأمان",
+		password: "تغيير كلمة المرور",
+		passwordHint: "إدارة كلمة مرور حسابك",
+		twoFactor: "المصادقة الثنائية",
+		twoFactorHint: "أضف خطوة تحقق عند تسجيل الدخول",
+		connections: "الحسابات المرتبطة",
+		connectionsHint: "Google وDiscord وApple",
+		devices: "الأجهزة والجلسات",
+		devicesHint: "راجع الأجهزة المتصلة بحسابك",
+		signOutEverywhere: "تسجيل الخروج من جميع الأجهزة",
+		general: "الإعدادات العامة",
+		language: "اللغة",
+		appearance: "المظهر",
+		light: "فاتح",
+		dark: "داكن",
+		system: "حسب النظام",
+		notifications: "الإشعارات",
+		orderAlerts: "مستجدات الطلبات",
+		walletAlerts: "المحفظة والمعاملات",
+		securityAlerts: "أمان الحساب",
+		requiredAlerts: "مفعّلة دائمًا لحماية حسابك",
+		newsAlerts: "أخبار الألعاب",
+		promotionAlerts: "العروض الترويجية",
+		emailAlerts: "إشعارات البريد الإلكتروني",
+		pushAlerts: "الإشعارات الفورية",
+		privacy: "الخصوصية وإدارة الحساب",
+		privacySettings: "إعدادات الخصوصية",
+		terms: "شروط الخدمة",
+		privacyPolicy: "سياسة الخصوصية",
+		copyData: "طلب نسخة من بياناتي",
+		closeAccount: "طلب إغلاق الحساب",
+		logout: "تسجيل الخروج",
+		save: "حفظ التغييرات",
+		saving: "جارٍ الحفظ…",
+		saved: "تم حفظ تغييراتك",
+		error: "حدث خطأ. حاول مرة أخرى.",
+		retry: "حاول مرة أخرى",
+		nameInvalid: "أدخل اسمًا ظاهرًا صالحًا.",
+		phoneInvalid: "أدخل رقم هاتف صالحًا.",
+		preview: "معاينة تفاعلية",
+		testCredit: "رصيد تجريبي (TEST)",
+		orders: "الطلبات",
+		points: "نقاط الولاء",
+		spent: "إجمالي الإنفاق",
+		deposit: "إضافة رصيد",
+		orderHistory: "سجل الطلبات",
+		transactions: "سجل المعاملات",
+		favorites: "المفضلة",
+		rewards: "القسائم والمكافآت",
+		support: "التواصل مع الدعم",
+		baht: "بات تايلاندي (THB)",
+		chooseImage: "اختيار صورة",
+		removeImage: "إزالة الصورة",
+		invalidImage: "اختر صورة JPG أو PNG أو WebP بحجم لا يتجاوز 2 ميغابايت.",
+		savePartial: "تم حفظ تفضيلاتك. حاول حفظ معلوماتك الشخصية مرة أخرى.",
+		confirmAction: "تأكيد",
+		liveUnavailable: "متاح في المعاينة التفاعلية",
+		connectProvider: "ربط",
+		disconnectProvider: "إلغاء الربط",
+		confirmDisconnect: "هل تريد إلغاء ربط هذا الحساب؟",
+		connectedProvider: "مرتبط",
+		disconnectedProvider: "غير مرتبط",
+		enableTwoFactor: "تفعيل المصادقة الثنائية",
+		disableTwoFactor: "إيقاف المصادقة الثنائية",
+		twoFactorEnabled: "المصادقة الثنائية مفعّلة.",
+		twoFactorDisabled: "المصادقة الثنائية متوقفة.",
+		signOutEverywhereConfirm: "هل تريد إنهاء جميع الجلسات، بما فيها جلسة هذا الجهاز؟",
+		revokeSessionConfirm: "هل تريد إنهاء هذه الجلسة؟",
+		revokeOthersConfirm: "هل تريد إنهاء جميع الجلسات الأخرى؟",
+		requestCopyConfirm: "هل تريد طلب نسخة من بياناتك الشخصية؟",
+		requestCloseConfirm: "هل تريد طلب إغلاق الحساب؟",
+		requestSupport: "تواصل مع الدعم لتقديم هذا الطلب.",
+		previewNoWrites: "تُطبَّق التغييرات في هذه المعاينة التفاعلية فقط.",
+		securityLoadFailed: "تعذّر تحميل الجلسات أو سجل تسجيل الدخول. حاول مرة أخرى.",
+		confirmPasswordLength: "استخدم 10 أحرف على الأقل لكلمة المرور الجديدة.",
+		verificationState: "حالة التحقق من الحساب",
+		sampleLogout: "تم تسجيل الخروج من الحساب التجريبي.",
+		avatarHint: "تظهر صورتك في هذه المعاينة على هذا الجهاز فقط.",
+		additionalNotifications: "إشعارات إضافية"
+	}
+};
+function myAccountCopy(locale) {
+	return messages$2[localeCode(locale)] ?? messages$2.th;
+}
 // src/services/sample-label.ts
-var labels = {
+var labels$1 = {
 	th: {
 		sample: "ข้อมูลตัวอย่าง · ภาพประกอบ",
 		sync: "ซิงก์ล่าสุด",
@@ -7359,7 +8721,7 @@ function forLocale(locale, key) {
 			"mo"
 		].includes(region) ? "zh-hant" : "zh-hans";
 	}
-	return (labels[language] ?? labels.en)[key];
+	return (labels$1[language] ?? labels$1.en)[key];
 }
 function sampleLabel(locale) {
 	return forLocale(locale, "sample");
@@ -7370,14 +8732,138 @@ function syncLabel(locale) {
 function unavailableLabel(locale) {
 	return forLocale(locale, "unavailable");
 }
-function pendingLabel(locale) {
-	return forLocale(locale, "pending");
-}
 function priceReviewLabel(locale) {
 	return forLocale(locale, "priceReview");
 }
 function syncedPackagesLabel(locale, count) {
 	return forLocale(locale, "syncedPackages").replace("{count}", new Intl.NumberFormat(locale).format(count));
+}
+// src/services/game-art.ts
+var mediaRoot = "/v4/assets/game-media-local/";
+var artworkRoles = [
+	"cover",
+	"logo",
+	"banner",
+	"currency"
+];
+var sampleGameIds = Object.freeze({
+	"free-fire": 29,
+	"genshin-impact": 51,
+	"mobile-legends": 31,
+	"pubg-mobile": 22,
+	rov: 28,
+	valorant: 30
+});
+var localGames = shallowRef(/* @__PURE__ */ new Map());
+var requested = false;
+var localGameArtCredits = mediaRoot + "credits.html";
+function hasLocalGameArt() {
+	return localGames.value.size > 0;
+}
+function canLoadLocalMedia() {
+	return typeof window !== "undefined" && [
+		"localhost",
+		"127.0.0.1",
+		"[::1]"
+	].includes(window.location.hostname);
+}
+function isHttps(value) {
+	return typeof value === "string" && /^https:\/\/[^\s]+$/.test(value);
+}
+function parseLocalGames(value) {
+	const entries = value?.games;
+	const games = /* @__PURE__ */ new Map();
+	if (!Array.isArray(entries)) return games;
+	for (const game of entries) {
+		if (!game || !Number.isSafeInteger(game.id) || game.id <= 0 || typeof game.name !== "string" || !game.name || typeof game.productCode !== "string" || !game.productCode || !game.assets) continue;
+		games.set(game.id, game);
+	}
+	return games;
+}
+function loadLocalGameArt() {
+	if (requested || !canLoadLocalMedia()) return;
+	requested = true;
+	fetch(mediaRoot + "manifest.json", {
+		cache: "no-store",
+		credentials: "omit"
+	}).then((response) => response.ok && response.headers.get("content-type")?.includes("application/json") ? response.json() : null).then((value) => {
+		localGames.value = parseLocalGames(value);
+	}).catch(() => {
+		requested = false;
+	});
+}
+function localArt(game) {
+	if (!game) return {};
+	const result = {};
+	for (const role of artworkRoles) {
+		const asset = game.assets[role];
+		if (!asset || asset.localReview !== true || asset.production !== false || !/^[a-z0-9][a-z0-9-]*\.(?:webp|png|jpe?g|avif)$/.test(asset.file) || !/^[a-f0-9]{64}$/.test(asset.sha256) || !isHttps(asset.sourceUrl) || !isHttps(asset.permissionUrl) || !asset.credit?.trim() || !asset.permission?.trim()) continue;
+		result[role] = {
+			role,
+			scope: "localReview",
+			gameId: game.id,
+			url: mediaRoot + asset.file + "?v=" + asset.sha256.slice(0, 16),
+			alt: game.name,
+			owner_name: asset.credit,
+			background: asset.background === "dark" || asset.background === "light" ? asset.background : void 0
+		};
+	}
+	return result;
+}
+var titleKey = (value) => value?.normalize("NFKC").trim().toLowerCase();
+function resolveGameArt(game) {
+	loadLocalGameArt();
+	const local = localGames.value.get(game.id);
+	const result = local && game.source !== "mock" && titleKey(local.name) === titleKey(game.name) ? localArt(local) : {};
+	for (const role of artworkRoles) {
+		const approved = game.assets?.filter((item) => item.role === role && item.url);
+		const asset = (role === "cover" ? approved?.find((item) => item.url === game.image) : void 0) ?? approved?.at(-1);
+		if (asset) result[role] = {
+			...asset,
+			role,
+			scope: "public",
+			gameId: game.id
+		};
+	}
+	const isolatedQa = typeof window !== "undefined" && window.location.hostname === "127.0.0.1" && window.location.port === "18015" && document.documentElement.dataset.fixtures === "true";
+	if (game.image && (!game.image_preview || isolatedQa) && result.cover?.scope !== "public") result.cover = {
+		role: "cover",
+		scope: game.image_preview ? "localReview" : "public",
+		gameId: game.id,
+		url: game.image,
+		alt: game.image_alt || game.name || "",
+		owner_name: game.image_credit || void 0
+	};
+	return result;
+}
+function catalogGameIdForSample(key) {
+	return Object.hasOwn(sampleGameIds, key) ? sampleGameIds[key] : void 0;
+}
+function resolveSampleGameArt(key) {
+	loadLocalGameArt();
+	const id = catalogGameIdForSample(key);
+	return id === void 0 ? {} : localArt(localGames.value.get(id));
+}
+function featuredGamesWithArt(preferred, catalog, limit = 4, role) {
+	const result = [];
+	const seen = /* @__PURE__ */ new Set();
+	const offers = [...preferred, ...catalog].map((game) => ({
+		game,
+		art: resolveGameArt(game)
+	}));
+	const ordered = role === "logo" ? [...offers.filter(({ art }) => art.logo), ...offers] : [
+		...offers.filter(({ art }) => art.cover),
+		...offers.filter(({ art }) => !art.cover && art.logo),
+		...offers
+	];
+	for (const { game } of ordered) {
+		const identity = titleKey(game.name) || game.id;
+		if (seen.has(identity)) continue;
+		result.push(game);
+		seen.add(identity);
+		if (result.length === limit) break;
+	}
+	return result;
 }
 // src/services/storefront-search.ts
 var storefrontSearchPageLimit = 1e4;
@@ -7399,6 +8885,26 @@ function publicDetailRoute(page, reference, slug) {
 		query: { source_ref: "1" }
 	};
 }
+function gameSearchLogo(item, games) {
+	if (item.kind !== "game" && item.kind !== "package") return void 0;
+	if (item.kind === "package") {
+		const reference = item.route.query?.source_ref === "1" ? /^\/games\/(\d+)$/.exec(item.route.path)?.[1] : void 0;
+		const game = reference ? games?.find((entry) => entry.id === Number(reference)) : games?.find((entry) => publicDetailRoute("games", entry.id, entry.localized_slug).path === item.route.path);
+		if (game) return resolveGameArt(game).logo;
+		const separator = item.name.lastIndexOf(" · ");
+		if (!reference || separator < 0) return void 0;
+		return resolveGameArt({
+			id: Number(reference),
+			name: item.name.slice(separator + 3)
+		}).logo;
+	}
+	if (!/^[1-9]\d*$/.test(item.ref)) return void 0;
+	const id = Number(item.ref);
+	return resolveGameArt(games?.find((entry) => entry.id === id) ?? {
+		id,
+		name: item.name
+	}).logo;
+}
 function buildStorefrontSearchResults(games, services, catalog, articles, translate) {
 	return [
 		...games.map((x) => ({
@@ -7415,7 +8921,8 @@ function buildStorefrontSearchResults(games, services, catalog, articles, transl
 				String(x.id)
 			],
 			kind: translate("common.games"),
-			to: publicDetailRoute("games", x.id, x.localized_slug)
+			to: publicDetailRoute("games", x.id, x.localized_slug),
+			gameRef: String(x.id)
 		})),
 		...services.map((x) => ({
 			name: x.name,
@@ -7910,11 +9417,11 @@ var CompactMarketNavigation_vue_vue_type_script_setup_true_lang_default = /*@__P
 	}
 });
 // src/components/CompactMarketNavigation.vue
-var _sfc_setup$17 = CompactMarketNavigation_vue_vue_type_script_setup_true_lang_default.setup;
+var _sfc_setup$26 = CompactMarketNavigation_vue_vue_type_script_setup_true_lang_default.setup;
 CompactMarketNavigation_vue_vue_type_script_setup_true_lang_default.setup = (props, ctx) => {
 	const ssrContext = useSSRContext();
 	(ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("src/components/CompactMarketNavigation.vue");
-	return _sfc_setup$17 ? _sfc_setup$17(props, ctx) : void 0;
+	return _sfc_setup$26 ? _sfc_setup$26(props, ctx) : void 0;
 };
 var CompactMarketNavigation_default = CompactMarketNavigation_vue_vue_type_script_setup_true_lang_default;
 // src/components/LanguageSwitcher.vue?vue&type=script&setup=true&lang.ts
@@ -7986,13 +9493,50 @@ var LanguageSwitcher_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/
 	}
 });
 // src/components/LanguageSwitcher.vue
-var _sfc_setup$16 = LanguageSwitcher_vue_vue_type_script_setup_true_lang_default.setup;
+var _sfc_setup$25 = LanguageSwitcher_vue_vue_type_script_setup_true_lang_default.setup;
 LanguageSwitcher_vue_vue_type_script_setup_true_lang_default.setup = (props, ctx) => {
 	const ssrContext = useSSRContext();
 	(ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("src/components/LanguageSwitcher.vue");
-	return _sfc_setup$16 ? _sfc_setup$16(props, ctx) : void 0;
+	return _sfc_setup$25 ? _sfc_setup$25(props, ctx) : void 0;
 };
 var LanguageSwitcher_default = LanguageSwitcher_vue_vue_type_script_setup_true_lang_default;
+// src/components/OfficialGameLogo.vue?vue&type=script&setup=true&lang.ts
+var OfficialGameLogo_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defineComponent({
+	__name: "OfficialGameLogo",
+	__ssrInlineRender: true,
+	props: {
+		logo: {},
+		name: {},
+		eager: { type: Boolean },
+		decorative: { type: Boolean }
+	},
+	emits: ["unavailable"],
+	setup(__props, { emit: __emit }) {
+		const props = __props;
+		const failed = ref(false);
+		const mark = computed(() => props.logo?.role === "logo" && props.logo.url ? props.logo : void 0);
+		watch(() => mark.value?.url, () => {
+			failed.value = false;
+		});
+		return (_ctx, _push, _parent, _attrs) => {
+			_push(`<div${ssrRenderAttrs(mergeProps({
+				class: "official-game-logo",
+				"data-logo-background": mark.value && !failed.value ? mark.value.background : void 0
+			}, _attrs))} data-v-dec05f1e>`);
+			if (mark.value && !failed.value) _push(`<img${ssrRenderAttr("src", mark.value.url)}${ssrRenderAttr("alt", __props.decorative ? "" : mark.value.alt || __props.name)} data-game-art-role="logo"${ssrRenderAttr("data-game-art-scope", mark.value.scope)}${ssrRenderAttr("data-game-id", mark.value.gameId)}${ssrRenderAttr("loading", __props.eager ? "eager" : "lazy")} decoding="async" referrerpolicy="no-referrer" data-v-dec05f1e>`);
+			else _push(`<span class="official-game-logo__empty"${ssrRenderAttr("data-image-status", failed.value ? "unavailable" : "pending")}${ssrRenderAttr("aria-hidden", __props.decorative ? true : void 0)}${ssrRenderAttr("role", __props.decorative ? void 0 : "img")}${ssrRenderAttr("aria-label", __props.decorative ? void 0 : __props.name + " · " + _ctx.$t(failed.value ? "realContent.imageUnavailable" : "realContent.imagePending"))} data-v-dec05f1e></span>`);
+			_push(`</div>`);
+		};
+	}
+});
+// src/components/OfficialGameLogo.vue
+var _sfc_setup$24 = OfficialGameLogo_vue_vue_type_script_setup_true_lang_default.setup;
+OfficialGameLogo_vue_vue_type_script_setup_true_lang_default.setup = (props, ctx) => {
+	const ssrContext = useSSRContext();
+	(ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("src/components/OfficialGameLogo.vue");
+	return _sfc_setup$24 ? _sfc_setup$24(props, ctx) : void 0;
+};
+var OfficialGameLogo_default = /*#__PURE__*/ _plugin_vue_export_helper_default(OfficialGameLogo_vue_vue_type_script_setup_true_lang_default, [["__scopeId", "data-v-dec05f1e"]]);
 // src/components/SharedHeader.vue?vue&type=script&setup=true&lang.ts
 var SharedHeader_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defineComponent({
 	__name: "SharedHeader",
@@ -8039,16 +9583,26 @@ var SharedHeader_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ def
 			}
 		];
 		const session = useSession();
+		const publicData = usePublicData();
 		const route = useRoute();
 		useRouter();
 		const { t, locale } = useI18n();
 		const currentPath = computed(() => stripLocale(route.path).replace(/\/$/, "") || "/");
-		const showStorefrontNavigation = computed(() => !currentPath.value.startsWith("/admin") && !["/login", "/register"].includes(currentPath.value));
+		const gamesHeader = computed(() => currentPath.value === "/games" || currentPath.value.startsWith("/games/"));
+		const compactMarketHeader = computed(() => currentPath.value === "/" || gamesHeader.value || currentPath.value.startsWith("/game-accounts"));
+		const authSurface = computed(() => [
+			"/login",
+			"/register",
+			"/recovery"
+		].includes(currentPath.value));
+		const showStorefrontNavigation = computed(() => !currentPath.value.startsWith("/admin"));
 		const visibleServiceLinks = computed(() => serviceLinks.filter((link) => {
 			if (!("market" in link)) return true;
 			return websiteSettings.value.header[link.market] && websiteSettings.value.markets[link.market];
 		}));
 		const dark = ref(false);
+		let displayMode;
+		let systemTheme;
 		const searchQuery = ref("");
 		const searchSuggestions = ref([]);
 		const suggestionsOpen = ref(false);
@@ -8150,26 +9704,40 @@ var SharedHeader_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ def
 			document.documentElement.dataset.theme = dark.value ? "dark" : "light";
 			document.documentElement.classList.toggle("dark", dark.value);
 		}
-		onMounted(() => {
-			const saved = remembersDisplay() ? localStorage.getItem("socialone-theme") : null;
-			dark.value = saved ? saved === "dark" : websiteSettings.value.appearance.theme === "dark";
+		function syncTheme() {
+			dark.value = displayMode === "system" ? !!systemTheme?.matches : (displayMode ?? websiteSettings.value.appearance.theme) === "dark";
 			applyTheme();
-			loadWebsiteSettings().then((settings) => {
-				if (!remembersDisplay() || !localStorage.getItem("socialone-theme")) {
-					dark.value = settings.appearance.theme === "dark";
-					applyTheme();
-				}
-			}).catch(() => void 0);
+		}
+		function onDisplayTheme(event) {
+			const { mode, preview } = event.detail;
+			if (preview) return;
+			displayMode = mode;
+			syncTheme();
+		}
+		onMounted(() => {
+			systemTheme = window.matchMedia?.("(prefers-color-scheme: dark)");
+			displayMode = readDisplayTheme(false);
+			syncTheme();
+			systemTheme?.addEventListener?.("change", syncTheme);
+			window.addEventListener("socialone:display-theme", onDisplayTheme);
+			loadWebsiteSettings().then(syncTheme).catch(() => void 0);
 			document.addEventListener("pointerdown", dismissHeaderMenus);
 			document.addEventListener("focusin", dismissHeaderMenus);
 		});
 		onUnmounted(() => {
+			systemTheme?.removeEventListener?.("change", syncTheme);
+			window.removeEventListener("socialone:display-theme", onDisplayTheme);
 			document.removeEventListener("pointerdown", dismissHeaderMenus);
 			document.removeEventListener("focusin", dismissHeaderMenus);
 		});
 		return (_ctx, _push, _parent, _attrs) => {
 			const _component_LocaleLink = resolveComponent("LocaleLink");
-			_push(`<!--[--><aside class="fixture-banner" data-v-7c0d34b3>${ssrInterpolate(_ctx.$t("app.001"))}</aside><header class="${ssrRenderClass([{ "store-sticky": !currentPath.value.startsWith("/admin") }, "store-header"])}" data-v-7c0d34b3><div class="store-heading" data-v-7c0d34b3>`);
+			_push(`<!--[--><aside class="fixture-banner" data-v-0417043c>${ssrInterpolate(_ctx.$t("app.001"))}</aside><header class="${ssrRenderClass([{
+				"store-sticky": !currentPath.value.startsWith("/admin"),
+				"store-header--class-market": currentPath.value === "/game-accounts" || gamesHeader.value,
+				"store-header--compact-market": compactMarketHeader.value,
+				"store-header--auth": authSurface.value
+			}, "store-header"])}" data-v-0417043c><div class="store-heading" data-v-0417043c>`);
 			_push(ssrRenderComponent(_component_LocaleLink, {
 				class: "wordmark",
 				to: "/",
@@ -8177,14 +9745,14 @@ var SharedHeader_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ def
 			}, {
 				default: withCtx((_, _push, _parent, _scopeId) => {
 					if (_push) {
-						if (unref(websiteSettings).brand.logo_url) _push(`<img${ssrRenderAttr("src", unref(websiteSettings).brand.logo_url)}${ssrRenderAttr("alt", unref(websiteSettings).brand.name)} width="140" height="40" data-v-7c0d34b3${_scopeId}>`);
+						if (unref(websiteSettings).brand.logo_url) _push(`<img${ssrRenderAttr("src", unref(websiteSettings).brand.logo_url)}${ssrRenderAttr("alt", unref(websiteSettings).brand.name)} width="140" height="40" data-v-0417043c${_scopeId}>`);
 						else {
 							_push(`<!--[-->`);
 							_push(ssrRenderComponent(unref(Gamepad2), {
 								size: 22,
 								"aria-hidden": "true"
 							}, null, _parent, _scopeId));
-							_push(`<span data-v-7c0d34b3${_scopeId}>${ssrInterpolate(unref(websiteSettings).brand.name)}</span><!--]-->`);
+							_push(`<span data-v-0417043c${_scopeId}>${ssrInterpolate(unref(websiteSettings).brand.name)}</span><!--]-->`);
 						}
 					} else return [unref(websiteSettings).brand.logo_url ? (openBlock(), createBlock("img", {
 						key: 0,
@@ -8199,7 +9767,7 @@ var SharedHeader_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ def
 				}),
 				_: 1
 			}, _parent));
-			_push(`<div class="account-links" data-v-7c0d34b3>`);
+			_push(`<div class="account-links" data-v-0417043c>`);
 			_push(ssrRenderComponent(LanguageSwitcher_default, null, null, _parent));
 			if (!unref(session).account || unref(session).account.role === "customer") _push(ssrRenderComponent(_component_LocaleLink, {
 				class: "header-icon-link",
@@ -8230,7 +9798,7 @@ var SharedHeader_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ def
 							size: 20,
 							"aria-hidden": "true"
 						}, null, _parent, _scopeId));
-						_push(`<span data-v-7c0d34b3${_scopeId}>${ssrInterpolate(unref(money)(unref(session).account.balance))}</span>`);
+						_push(`<span data-v-0417043c${_scopeId}>${ssrInterpolate(unref(money)(unref(session).account.balance))}</span>`);
 					} else return [createVNode(unref(Wallet), {
 						size: 20,
 						"aria-hidden": "true"
@@ -8250,7 +9818,7 @@ var SharedHeader_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ def
 							size: 20,
 							"aria-hidden": "true"
 						}, null, _parent, _scopeId));
-						if (unref(session).unreadNotifications) _push(`<span class="notification-count" aria-hidden="true" data-v-7c0d34b3${_scopeId}>${ssrInterpolate(unref(session).unreadNotifications > 99 ? "99+" : unref(session).unreadNotifications)}</span>`);
+						if (unref(session).unreadNotifications) _push(`<span class="notification-count" aria-hidden="true" data-v-0417043c${_scopeId}>${ssrInterpolate(unref(session).unreadNotifications > 99 ? "99+" : unref(session).unreadNotifications)}</span>`);
 						else _push(`<!---->`);
 					} else return [createVNode(unref(Bell), {
 						size: 20,
@@ -8263,7 +9831,7 @@ var SharedHeader_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ def
 				}),
 				_: 1
 			}, _parent));
-			_push(`<button class="icon-button" type="button"${ssrRenderAttr("aria-label", dark.value ? _ctx.$t("ui.lightMode") : _ctx.$t("ui.darkMode"))} data-v-7c0d34b3>`);
+			_push(`<button class="icon-button" type="button"${ssrRenderAttr("aria-label", dark.value ? _ctx.$t("ui.lightMode") : _ctx.$t("ui.darkMode"))} data-v-0417043c>`);
 			if (dark.value) _push(ssrRenderComponent(unref(Sun), {
 				size: 20,
 				"aria-hidden": "true"
@@ -8284,7 +9852,7 @@ var SharedHeader_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ def
 							size: 20,
 							"aria-hidden": "true"
 						}, null, _parent, _scopeId));
-						_push(`<span data-v-7c0d34b3${_scopeId}>${ssrInterpolate(unref(t)("common.login"))}</span>`);
+						_push(`<span data-v-0417043c${_scopeId}>${ssrInterpolate(unref(t)("common.login"))}</span>`);
 					} else return [createVNode(unref(LogIn), {
 						size: 20,
 						"aria-hidden": "true"
@@ -8293,7 +9861,7 @@ var SharedHeader_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ def
 				_: 1
 			}, _parent));
 			else {
-				_push(`<details class="header-account" data-v-7c0d34b3><summary data-v-7c0d34b3>`);
+				_push(`<details class="header-account" data-v-0417043c><summary data-v-0417043c>`);
 				_push(ssrRenderComponent(unref(UserRound), {
 					size: 20,
 					"aria-hidden": "true"
@@ -8302,7 +9870,7 @@ var SharedHeader_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ def
 					size: 13,
 					"aria-hidden": "true"
 				}, null, _parent));
-				_push(`<span class="sr-only" data-v-7c0d34b3>${ssrInterpolate(_ctx.$t("ui.accountNavigation"))}</span></summary><nav class="account-nav"${ssrRenderAttr("aria-label", _ctx.$t("ui.accountNavigation"))} data-v-7c0d34b3><span data-v-7c0d34b3>${ssrInterpolate(unref(session).account.name)}</span>`);
+				_push(`<span class="sr-only" data-v-0417043c>${ssrInterpolate(_ctx.$t("ui.accountNavigation"))}</span></summary><nav class="account-nav"${ssrRenderAttr("aria-label", _ctx.$t("ui.accountNavigation"))} data-v-0417043c><span data-v-0417043c>${ssrInterpolate(unref(session).account.name)}</span>`);
 				if (unref(session).account.role === "customer") {
 					_push(`<!--[-->`);
 					_push(ssrRenderComponent(_component_LocaleLink, {
@@ -8315,10 +9883,10 @@ var SharedHeader_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ def
 						}),
 						_: 1
 					}, _parent));
-					_push(ssrRenderComponent(_component_LocaleLink, { to: "/dashboard" }, {
+					_push(ssrRenderComponent(_component_LocaleLink, { to: "/account" }, {
 						default: withCtx((_, _push, _parent, _scopeId) => {
-							if (_push) _push(`${ssrInterpolate(_ctx.$t("customer.dashboard"))}`);
-							else return [createTextVNode(toDisplayString$1(_ctx.$t("customer.dashboard")), 1)];
+							if (_push) _push(`${ssrInterpolate(unref(myAccountCopy)(unref(locale)).title)}`);
+							else return [createTextVNode(toDisplayString$1(unref(myAccountCopy)(unref(locale)).title), 1)];
 						}),
 						_: 1
 					}, _parent));
@@ -8347,13 +9915,6 @@ var SharedHeader_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ def
 						default: withCtx((_, _push, _parent, _scopeId) => {
 							if (_push) _push(`${ssrInterpolate(_ctx.$t("ui.topupHistory"))}`);
 							else return [createTextVNode(toDisplayString$1(_ctx.$t("ui.topupHistory")), 1)];
-						}),
-						_: 1
-					}, _parent));
-					_push(ssrRenderComponent(_component_LocaleLink, { to: "/account" }, {
-						default: withCtx((_, _push, _parent, _scopeId) => {
-							if (_push) _push(`${ssrInterpolate(_ctx.$t("ui.accountBenefits"))}`);
-							else return [createTextVNode(toDisplayString$1(_ctx.$t("ui.accountBenefits")), 1)];
 						}),
 						_: 1
 					}, _parent));
@@ -8398,9 +9959,9 @@ var SharedHeader_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ def
 					}),
 					_: 1
 				}, _parent));
-				_push(`<button type="button" data-v-7c0d34b3>${ssrInterpolate(_ctx.$t("common.logout"))}</button></nav></details>`);
+				_push(`<button type="button" data-v-0417043c>${ssrInterpolate(_ctx.$t("common.logout"))}</button></nav></details>`);
 			}
-			_push(`<button class="mobile-menu-toggle" type="button"${ssrRenderAttr("aria-expanded", mobileMenu.value)}${ssrRenderAttr("aria-label", unref(t)("common.search") + " · " + unref(t)("common.menu"))} aria-controls="site-navigation" data-v-7c0d34b3>`);
+			_push(`<button class="mobile-menu-toggle" type="button"${ssrRenderAttr("aria-expanded", mobileMenu.value)}${ssrRenderAttr("aria-label", unref(t)("common.search") + " · " + unref(t)("common.menu"))} aria-controls="site-navigation" data-v-0417043c>`);
 			if (mobileMenu.value) _push(ssrRenderComponent(unref(X), {
 				size: 20,
 				"aria-hidden": "true"
@@ -8412,15 +9973,23 @@ var SharedHeader_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ def
 			_push(`</button></div></div><div id="site-navigation" class="${ssrRenderClass({
 				"mobile-open": mobileMenu.value,
 				"internal-navigation": currentPath.value !== "/"
-			})}" data-v-7c0d34b3><form class="header-search" role="search" data-v-7c0d34b3><label class="sr-only" for="header-search-input" data-v-7c0d34b3>${ssrInterpolate(_ctx.$t("app.002"))}</label><input id="header-search-input"${ssrRenderAttr("value", searchQuery.value)} type="search"${ssrRenderAttr("maxlength", unref(120))}${ssrRenderAttr("placeholder", _ctx.$t("app.003"))} role="combobox" aria-autocomplete="list"${ssrRenderAttr("aria-expanded", suggestionsOpen.value)}${ssrRenderAttr("aria-controls", suggestionsId)}${ssrRenderAttr("aria-activedescendant", activeSuggestionId.value)}${ssrRenderAttr("aria-busy", suggestionsLoading.value)} data-v-7c0d34b3><button type="submit"${ssrRenderAttr("aria-label", _ctx.$t("common.search"))} data-v-7c0d34b3>`);
+			})}" data-v-0417043c><form class="header-search" role="search" data-v-0417043c><label class="sr-only" for="header-search-input" data-v-0417043c>${ssrInterpolate(_ctx.$t("app.002"))}</label><input id="header-search-input"${ssrRenderAttr("value", searchQuery.value)} type="search"${ssrRenderAttr("maxlength", unref(120))}${ssrRenderAttr("placeholder", _ctx.$t("app.003"))} role="combobox" aria-autocomplete="list"${ssrRenderAttr("aria-expanded", suggestionsOpen.value)}${ssrRenderAttr("aria-controls", suggestionsId)}${ssrRenderAttr("aria-activedescendant", activeSuggestionId.value)}${ssrRenderAttr("aria-busy", suggestionsLoading.value)} data-v-0417043c><button type="submit"${ssrRenderAttr("aria-label", _ctx.$t("common.search"))} data-v-0417043c>`);
 			_push(ssrRenderComponent(unref(Search), {
 				size: 20,
 				"aria-hidden": "true"
 			}, null, _parent));
-			_push(`</button><ul${ssrRenderAttr("id", suggestionsId)} class="header-search-suggestions" role="listbox"${ssrRenderAttr("aria-label", _ctx.$t("ui.searchResults"))}${ssrRenderDynamicAttr("hidden", !suggestionsOpen.value || !searchSuggestions.value.length)} data-v-7c0d34b3><!--[-->`);
+			_push(`</button><ul${ssrRenderAttr("id", suggestionsId)} class="header-search-suggestions" role="listbox"${ssrRenderAttr("aria-label", _ctx.$t("ui.searchResults"))}${ssrRenderDynamicAttr("hidden", !suggestionsOpen.value || !searchSuggestions.value.length)} data-v-0417043c><!--[-->`);
 			ssrRenderList(searchSuggestions.value, (item, index) => {
-				_push(`<li${ssrRenderAttr("id", `${suggestionsId}-option-${index}`)} role="option"${ssrRenderAttr("aria-selected", index === suggestionIndex.value)} data-v-7c0d34b3><span data-v-7c0d34b3>${ssrInterpolate(item.name)} <small data-v-7c0d34b3>${ssrInterpolate(unref(t)(suggestionKindLabel[item.kind]))}</small></span>`);
-				if (item.is_sample) _push(`<small data-v-7c0d34b3>${ssrInterpolate(unref(sampleLabel)(unref(locale)))}</small>`);
+				_push(`<li${ssrRenderAttr("id", `${suggestionsId}-option-${index}`)} role="option"${ssrRenderAttr("aria-selected", index === suggestionIndex.value)} data-v-0417043c><span class="header-suggestion-name" data-v-0417043c>`);
+				if (item.kind === "game" || item.kind === "package") _push(ssrRenderComponent(OfficialGameLogo_default, {
+					class: "header-suggestion-logo",
+					logo: unref(gameSearchLogo)(item, unref(publicData)?.catalog.games),
+					name: item.name,
+					decorative: ""
+				}, null, _parent));
+				else _push(`<!---->`);
+				_push(`<span data-v-0417043c>${ssrInterpolate(item.name)} <small data-v-0417043c>${ssrInterpolate(unref(t)(suggestionKindLabel[item.kind]))}</small></span></span>`);
+				if (item.is_sample) _push(`<small data-v-0417043c>${ssrInterpolate(unref(sampleLabel)(unref(locale)))}</small>`);
 				else _push(`<!---->`);
 				_push(`</li>`);
 			});
@@ -8429,7 +9998,7 @@ var SharedHeader_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ def
 			else _push(`<!---->`);
 			_push(`</div>`);
 			if (showStorefrontNavigation.value) {
-				_push(`<nav class="header-service-nav"${ssrRenderAttr("aria-label", unref(t)("common.menu"))} data-v-7c0d34b3><!--[-->`);
+				_push(`<nav class="header-service-nav"${ssrRenderAttr("aria-label", unref(t)("common.menu"))} data-v-0417043c><!--[-->`);
 				ssrRenderList(visibleServiceLinks.value, (link) => {
 					_push(ssrRenderComponent(_component_LocaleLink, {
 						key: link.href,
@@ -8446,7 +10015,7 @@ var SharedHeader_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ def
 				_push(`<!--]--></nav>`);
 			} else _push(`<!---->`);
 			_push(`</header>`);
-			if (showStorefrontNavigation.value) _push(ssrRenderComponent(CompactMarketNavigation_default, {
+			if (showStorefrontNavigation.value && !authSurface.value) _push(ssrRenderComponent(CompactMarketNavigation_default, {
 				class: "mobile-market-dock",
 				"aria-label": _ctx.$t("ui.mainNavigation")
 			}, null, _parent));
@@ -8456,13 +10025,13 @@ var SharedHeader_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ def
 	}
 });
 // src/components/SharedHeader.vue
-var _sfc_setup$15 = SharedHeader_vue_vue_type_script_setup_true_lang_default.setup;
+var _sfc_setup$23 = SharedHeader_vue_vue_type_script_setup_true_lang_default.setup;
 SharedHeader_vue_vue_type_script_setup_true_lang_default.setup = (props, ctx) => {
 	const ssrContext = useSSRContext();
 	(ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("src/components/SharedHeader.vue");
-	return _sfc_setup$15 ? _sfc_setup$15(props, ctx) : void 0;
+	return _sfc_setup$23 ? _sfc_setup$23(props, ctx) : void 0;
 };
-var SharedHeader_default = /*#__PURE__*/ _plugin_vue_export_helper_default(SharedHeader_vue_vue_type_script_setup_true_lang_default, [["__scopeId", "data-v-7c0d34b3"]]);
+var SharedHeader_default = /*#__PURE__*/ _plugin_vue_export_helper_default(SharedHeader_vue_vue_type_script_setup_true_lang_default, [["__scopeId", "data-v-0417043c"]]);
 // src/brand-icon.svg
 var brand_icon_default = "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3e%3crect%20width='64'%20height='64'%20rx='14'%20fill='%231d4ed8'/%3e%3cpath%20d='M46%2017H27a10%2010%200%200%200%200%2020h10a4%204%200%200%201%200%208H17v9h20a13%2013%200%200%200%200-26H27a1%201%200%200%201%200-2h19z'%20fill='%23fff'/%3e%3c/svg%3e";
 // src/components/PwaInstallPrompt.vue?vue&type=script&setup=true&lang.ts
@@ -8628,11 +10197,11 @@ var PwaInstallPrompt_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/
 	}
 });
 // src/components/PwaInstallPrompt.vue
-var _sfc_setup$14 = PwaInstallPrompt_vue_vue_type_script_setup_true_lang_default.setup;
+var _sfc_setup$22 = PwaInstallPrompt_vue_vue_type_script_setup_true_lang_default.setup;
 PwaInstallPrompt_vue_vue_type_script_setup_true_lang_default.setup = (props, ctx) => {
 	const ssrContext = useSSRContext();
 	(ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("src/components/PwaInstallPrompt.vue");
-	return _sfc_setup$14 ? _sfc_setup$14(props, ctx) : void 0;
+	return _sfc_setup$22 ? _sfc_setup$22(props, ctx) : void 0;
 };
 var PwaInstallPrompt_default = /*#__PURE__*/ _plugin_vue_export_helper_default(PwaInstallPrompt_vue_vue_type_script_setup_true_lang_default, [["__scopeId", "data-v-f5dd06b3"]]);
 // src/components/PwaNetworkStatus.vue?vue&type=script&setup=true&lang.ts
@@ -8745,11 +10314,11 @@ var PwaNetworkStatus_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/
 	}
 });
 // src/components/PwaNetworkStatus.vue
-var _sfc_setup$13 = PwaNetworkStatus_vue_vue_type_script_setup_true_lang_default.setup;
+var _sfc_setup$21 = PwaNetworkStatus_vue_vue_type_script_setup_true_lang_default.setup;
 PwaNetworkStatus_vue_vue_type_script_setup_true_lang_default.setup = (props, ctx) => {
 	const ssrContext = useSSRContext();
 	(ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("src/components/PwaNetworkStatus.vue");
-	return _sfc_setup$13 ? _sfc_setup$13(props, ctx) : void 0;
+	return _sfc_setup$21 ? _sfc_setup$21(props, ctx) : void 0;
 };
 var PwaNetworkStatus_default = /*#__PURE__*/ _plugin_vue_export_helper_default(PwaNetworkStatus_vue_vue_type_script_setup_true_lang_default, [["__scopeId", "data-v-4f211c99"]]);
 // src/components/PwaUpdateNotice.vue?vue&type=script&setup=true&lang.ts
@@ -8905,19 +10474,697 @@ var PwaUpdateNotice_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ 
 	}
 });
 // src/components/PwaUpdateNotice.vue
-var _sfc_setup$12 = PwaUpdateNotice_vue_vue_type_script_setup_true_lang_default.setup;
+var _sfc_setup$20 = PwaUpdateNotice_vue_vue_type_script_setup_true_lang_default.setup;
 PwaUpdateNotice_vue_vue_type_script_setup_true_lang_default.setup = (props, ctx) => {
 	const ssrContext = useSSRContext();
 	(ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("src/components/PwaUpdateNotice.vue");
-	return _sfc_setup$12 ? _sfc_setup$12(props, ctx) : void 0;
+	return _sfc_setup$20 ? _sfc_setup$20(props, ctx) : void 0;
 };
 var PwaUpdateNotice_default = /*#__PURE__*/ _plugin_vue_export_helper_default(PwaUpdateNotice_vue_vue_type_script_setup_true_lang_default, [["__scopeId", "data-v-a6e6e346"]]);
+// src/components/auth/auth-credentials-copy.ts
+var labels = [
+	"loginIntro",
+	"registerIntro",
+	"emailHint",
+	"passwordHint",
+	"show",
+	"hide",
+	"remember",
+	"rememberHint",
+	"strength",
+	"basic",
+	"moderate",
+	"strong",
+	"policyAck",
+	"needAck",
+	"noAccount",
+	"hasAccount",
+	"credentialError",
+	"registerError",
+	"working",
+	"sessionExpired"
+];
+var messages$1 = {
+	th: "เข้าสู่บัญชีเพื่อใช้บริการ SocialOne|สร้างบัญชีเพื่อเริ่มใช้บริการ SocialOne|กรอกอีเมล|กรอกรหัสผ่าน|แสดงรหัสผ่าน|ซ่อนรหัสผ่าน|จดจำการเข้าสู่ระบบ|ยังปรับระยะเวลาเข้าสู่ระบบจากตัวเลือกนี้ไม่ได้|ความแข็งแรงของรหัสผ่านโดยประมาณ|พื้นฐาน|ปานกลาง|แข็งแรง|ฉันรับทราบข้อกำหนดการให้บริการและประกาศความเป็นส่วนตัวที่แสดงไว้|กรุณารับทราบข้อกำหนดและความเป็นส่วนตัวก่อนสมัคร|ยังไม่มีบัญชีใช่ไหม?|มีบัญชีแล้วใช่ไหม?|เข้าสู่ระบบไม่สำเร็จ ตรวจสอบอีเมลและรหัสผ่านแล้วลองใหม่|สมัครสมาชิกไม่สำเร็จ ตรวจสอบข้อมูลแล้วลองใหม่|กำลังดำเนินการ…|เซสชันหมดอายุ กรุณาเข้าสู่ระบบอีกครั้ง",
+	en: "Sign in to your account to use SocialOne services|Create an account to get started with SocialOne|Enter your email|Enter your password|Show password|Hide password|Remember me|This option cannot change the session duration yet|Estimated password strength|Basic|Moderate|Strong|I acknowledge the displayed terms of service and privacy notice|Review and acknowledge the terms and privacy notice before registering|New to SocialOne?|Already have an account?|Sign-in failed. Check your email and password, then try again.|Registration failed. Check your information and try again.|Working…|Your session expired. Sign in again to continue.",
+	"zh-hans": "登录账户以使用 SocialOne 服务|创建账户并开始使用 SocialOne|请输入电子邮箱|请输入密码|显示密码|隐藏密码|记住登录状态|此选项目前无法更改会话时长|预计密码强度|基础|中等|强|我已知悉所显示的服务条款和隐私声明|注册前请查阅并确认条款和隐私声明|还没有账户？|已有账户？|登录失败。请核对电子邮箱和密码后重试。|注册失败。请检查填写的信息后重试。|正在处理…|会话已过期。请重新登录。",
+	"zh-hant": "登入帳戶以使用 SocialOne 服務|建立帳戶並開始使用 SocialOne|請輸入電子郵件|請輸入密碼|顯示密碼|隱藏密碼|記住登入狀態|此選項目前無法更改工作階段時間|預估密碼強度|基本|中等|強|我已知悉所顯示的服務條款與隱私權聲明|註冊前請查閱並確認條款與隱私權聲明|還沒有帳戶？|已有帳戶？|登入失敗。請核對電子郵件與密碼後重試。|註冊失敗。請檢查填寫的資料後重試。|正在處理…|工作階段已過期。請重新登入。",
+	ja: "アカウントにサインインして SocialOne のサービスを利用する|アカウントを作成して SocialOne を始める|メールアドレスを入力|パスワードを入力|パスワードを表示|パスワードを非表示|ログイン状態を保持|この項目ではセッションの有効時間を変更できません|パスワードの強度の目安|基本|中程度|強い|表示された利用規約とプライバシー通知を確認しました|登録する前に利用規約とプライバシー通知をご確認ください|アカウントをお持ちでない方|アカウントをお持ちの方|ログインできませんでした。メールアドレスとパスワードを確認してください。|登録できませんでした。入力内容をご確認ください。|処理中…|セッションの有効期限が切れました。再度ログインしてください。",
+	ko: "계정에 로그인하여 SocialOne 서비스를 이용하세요|계정을 만들고 SocialOne을 시작하세요|이메일 입력|비밀번호 입력|비밀번호 표시|비밀번호 숨기기|로그인 상태 기억하기|이 옵션으로 세션 지속 시간을 변경할 수 없습니다|예상 비밀번호 강도|기본|보통|강함|표시된 이용 약관 및 개인정보 안내를 확인했습니다|가입하기 전에 이용 약관과 개인정보 안내를 확인하세요|계정이 없으신가요?|이미 계정이 있나요?|로그인에 실패했습니다. 이메일과 비밀번호를 확인하세요.|가입에 실패했습니다. 입력 정보를 확인한 후 다시 시도하세요.|처리 중…|세션이 만료되었습니다. 다시 로그인하세요.",
+	id: "Masuk ke akun untuk menggunakan layanan SocialOne|Buat akun untuk mulai menggunakan SocialOne|Masukkan email|Masukkan kata sandi|Tampilkan kata sandi|Sembunyikan kata sandi|Ingat saya|Opsi ini belum dapat mengubah durasi sesi|Perkiraan kekuatan kata sandi|Dasar|Sedang|Kuat|Saya telah membaca ketentuan layanan dan pemberitahuan privasi yang ditampilkan|Tinjau dan setujui ketentuan serta pemberitahuan privasi sebelum mendaftar|Belum punya akun?|Sudah punya akun?|Gagal masuk. Periksa email dan kata sandi lalu coba lagi.|Pendaftaran gagal. Periksa informasi Anda dan coba lagi.|Sedang diproses…|Sesi telah berakhir. Masuk kembali untuk melanjutkan.",
+	ms: "Log masuk ke akaun untuk menggunakan perkhidmatan SocialOne|Cipta akaun untuk bermula dengan SocialOne|Masukkan e-mel|Masukkan kata laluan|Tunjukkan kata laluan|Sembunyikan kata laluan|Ingat saya|Pilihan ini belum boleh menukar tempoh sesi|Anggaran kekuatan kata laluan|Asas|Sederhana|Kuat|Saya telah membaca terma perkhidmatan dan notis privasi yang dipaparkan|Semak dan sahkan terma serta notis privasi sebelum mendaftar|Belum ada akaun?|Sudah ada akaun?|Log masuk gagal. Semak e-mel dan kata laluan, kemudian cuba lagi.|Pendaftaran gagal. Semak maklumat anda dan cuba lagi.|Sedang diproses…|Sesi anda telah tamat. Log masuk sekali lagi untuk meneruskan.",
+	vi: "Đăng nhập tài khoản để sử dụng dịch vụ SocialOne|Tạo tài khoản để bắt đầu với SocialOne|Nhập email|Nhập mật khẩu|Hiện mật khẩu|Ẩn mật khẩu|Ghi nhớ đăng nhập|Tùy chọn này chưa thể thay đổi thời hạn phiên|Độ mạnh mật khẩu ước tính|Cơ bản|Trung bình|Mạnh|Tôi đã đọc điều khoản dịch vụ và thông báo quyền riêng tư hiển thị|Hãy đọc và xác nhận điều khoản và thông báo quyền riêng tư trước khi đăng ký|Bạn chưa có tài khoản?|Bạn đã có tài khoản?|Đăng nhập thất bại. Hãy kiểm tra email và mật khẩu rồi thử lại.|Đăng ký thất bại. Hãy kiểm tra thông tin rồi thử lại.|Đang xử lý…|Phiên đã hết hạn. Hãy đăng nhập lại để tiếp tục.",
+	es: "Inicia sesión en tu cuenta para usar los servicios de SocialOne|Crea una cuenta para empezar a usar SocialOne|Introduce tu correo electrónico|Introduce tu contraseña|Mostrar contraseña|Ocultar contraseña|Recordarme|Esta opción aún no permite cambiar la duración de la sesión|Seguridad estimada de la contraseña|Básica|Moderada|Fuerte|Confirmo que he leído las condiciones del servicio y el aviso de privacidad mostrados|Lee y confirma las condiciones y el aviso de privacidad antes de registrarte|¿No tienes una cuenta?|¿Ya tienes una cuenta?|No se pudo iniciar sesión. Comprueba el correo y la contraseña e inténtalo de nuevo.|No se pudo completar el registro. Comprueba tus datos e inténtalo de nuevo.|Procesando…|Tu sesión ha caducado. Vuelve a iniciar sesión para continuar.",
+	pt: "Entre na sua conta para usar os serviços da SocialOne|Crie uma conta para começar a usar a SocialOne|Digite seu e-mail|Digite sua senha|Mostrar senha|Ocultar senha|Lembrar de mim|Esta opção ainda não altera a duração da sessão|Força estimada da senha|Básica|Moderada|Forte|Estou ciente dos termos de serviço e do aviso de privacidade apresentados|Leia e confirme os termos e o aviso de privacidade antes de se cadastrar|Ainda não tem conta?|Já tem uma conta?|Falha ao entrar. Verifique seu e-mail e senha e tente novamente.|Falha no cadastro. Confira seus dados e tente novamente.|Processando…|Sua sessão expirou. Entre novamente para continuar.",
+	fr: "Connectez-vous pour utiliser les services de SocialOne|Créez un compte pour commencer à utiliser SocialOne|Saisissez votre adresse e-mail|Saisissez votre mot de passe|Afficher le mot de passe|Masquer le mot de passe|Se souvenir de moi|Cette option ne modifie pas encore la durée de la session|Robustesse estimée du mot de passe|Basique|Moyenne|Forte|Je reconnais avoir pris connaissance des conditions et de l’avis de confidentialité affichés|Lisez et confirmez les conditions et l’avis de confidentialité avant de vous inscrire|Pas encore de compte ?|Vous avez déjà un compte ?|Connexion impossible. Vérifiez votre adresse e-mail et votre mot de passe.|Inscription impossible. Vérifiez vos informations et réessayez.|Traitement en cours…|Votre session a expiré. Connectez-vous à nouveau pour continuer.",
+	de: "Melde dich an, um SocialOne-Dienste zu nutzen|Erstelle ein Konto, um mit SocialOne loszulegen|E-Mail-Adresse eingeben|Passwort eingeben|Passwort anzeigen|Passwort ausblenden|Angemeldet bleiben|Diese Option kann die Sitzungsdauer noch nicht ändern|Geschätzte Passwortstärke|Einfach|Mittel|Stark|Ich habe die angezeigten Nutzungsbedingungen und Datenschutzhinweise zur Kenntnis genommen|Lies und bestätige die Bedingungen und Datenschutzhinweise vor der Registrierung|Noch kein Konto?|Du hast schon ein Konto?|Anmeldung fehlgeschlagen. Prüfe E-Mail und Passwort und versuche es erneut.|Registrierung fehlgeschlagen. Prüfe deine Angaben und versuche es erneut.|Wird verarbeitet…|Deine Sitzung ist abgelaufen. Melde dich erneut an.",
+	ar: "سجّل الدخول إلى حسابك لاستخدام خدمات SocialOne|أنشئ حسابًا لبدء استخدام SocialOne|أدخل بريدك الإلكتروني|أدخل كلمة المرور|إظهار كلمة المرور|إخفاء كلمة المرور|تذكرني|لا يغيّر هذا الخيار مدة الجلسة حاليًا|القوة المقدّرة لكلمة المرور|أساسية|متوسطة|قوية|أقر بالاطلاع على شروط الخدمة وإشعار الخصوصية المعروضين|اطّلع على الشروط وإشعار الخصوصية وأقر بهما قبل التسجيل|ليس لديك حساب؟|هل لديك حساب بالفعل؟|تعذّر تسجيل الدخول. تحقق من البريد الإلكتروني وكلمة المرور وحاول مجددًا.|تعذّر التسجيل. تحقق من بياناتك وحاول مجددًا.|جارٍ التنفيذ…|انتهت جلستك. سجّل الدخول مرة أخرى للمتابعة."
+};
+function authCredentialsCopy(locale) {
+	const values = (messages$1[localeCode(locale)] ?? messages$1.en).split("|");
+	return Object.fromEntries(labels.map((key, index) => [key, values[index]]));
+}
+// src/components/auth/AuthPasswordInput.vue?vue&type=script&setup=true&lang.ts
+var AuthPasswordInput_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defineComponent({
+	__name: "AuthPasswordInput",
+	__ssrInlineRender: true,
+	props: /*@__PURE__*/ mergeModels({
+		label: {},
+		autocomplete: { default: "current-password" },
+		minlength: { default: 8 },
+		id: {},
+		describedby: {},
+		placeholder: {},
+		name: {}
+	}, {
+		"modelValue": { required: true },
+		"modelModifiers": {}
+	}),
+	emits: ["update:modelValue"],
+	setup(__props) {
+		const props = __props;
+		const value = useModel(__props, "modelValue");
+		const inputId = useId();
+		const { locale } = useI18n();
+		const labels = computed(() => authCredentialsCopy(locale.value));
+		const visible = ref(false);
+		return (_ctx, _push, _parent, _attrs) => {
+			_push(`<div${ssrRenderAttrs(mergeProps({ class: "auth-field" }, _attrs))}><div class="auth-field-label"><label${ssrRenderAttr("for", props.id || unref(inputId))}>${ssrInterpolate(props.label)}</label>`);
+			ssrRenderSlot(_ctx.$slots, "label-end", {}, null, _push, _parent);
+			_push(`</div><div class="auth-input auth-password">`);
+			_push(ssrRenderComponent(unref(LockKeyhole), {
+				size: 19,
+				"aria-hidden": "true"
+			}, null, _parent));
+			_push(`<input${ssrRenderAttr("id", props.id || unref(inputId))}${ssrRenderDynamicModel(visible.value ? "text" : "password", value.value, void 0)}${ssrRenderAttr("type", visible.value ? "text" : "password")}${ssrRenderAttr("name", props.name)}${ssrRenderAttr("autocomplete", props.autocomplete)}${ssrRenderAttr("minlength", props.minlength)}${ssrRenderAttr("placeholder", props.placeholder || labels.value.passwordHint)}${ssrRenderAttr("aria-describedby", props.describedby)} maxlength="128" autocapitalize="off" spellcheck="false" required dir="auto"><button type="button" class="auth-password-toggle"${ssrRenderAttr("aria-label", visible.value ? labels.value.hide : labels.value.show)}${ssrRenderAttr("aria-controls", props.id || unref(inputId))}${ssrRenderAttr("aria-pressed", visible.value)}>`);
+			if (visible.value) _push(ssrRenderComponent(unref(EyeOff), {
+				size: 19,
+				"aria-hidden": "true"
+			}, null, _parent));
+			else _push(ssrRenderComponent(unref(Eye), {
+				size: 19,
+				"aria-hidden": "true"
+			}, null, _parent));
+			_push(`</button></div></div>`);
+		};
+	}
+});
+// src/components/auth/AuthPasswordInput.vue
+var _sfc_setup$19 = AuthPasswordInput_vue_vue_type_script_setup_true_lang_default.setup;
+AuthPasswordInput_vue_vue_type_script_setup_true_lang_default.setup = (props, ctx) => {
+	const ssrContext = useSSRContext();
+	(ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("src/components/auth/AuthPasswordInput.vue");
+	return _sfc_setup$19 ? _sfc_setup$19(props, ctx) : void 0;
+};
+var AuthPasswordInput_default = AuthPasswordInput_vue_vue_type_script_setup_true_lang_default;
+// src/components/auth/AuthPasswordStrength.vue?vue&type=script&setup=true&lang.ts
+var AuthPasswordStrength_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defineComponent({
+	__name: "AuthPasswordStrength",
+	__ssrInlineRender: true,
+	props: {
+		password: {},
+		id: {}
+	},
+	setup(__props) {
+		const props = __props;
+		const { locale } = useI18n();
+		const labels = computed(() => authCredentialsCopy(locale.value));
+		const strength = computed(() => {
+			if (!props.password.length) return 0;
+			if (props.password.length < 8 || /^(.)(\1)+$/su.test(props.password)) return 1;
+			const groups = [
+				/\p{Ll}/u,
+				/\p{Lu}/u,
+				/\p{N}/u,
+				/[^\p{L}\p{N}\s]/u
+			].filter((pattern) => pattern.test(props.password)).length;
+			return props.password.length >= 14 || props.password.length >= 12 && groups >= 3 ? 3 : 2;
+		});
+		const reading = computed(() => [
+			null,
+			labels.value.basic,
+			labels.value.moderate,
+			labels.value.strong
+		][strength.value]);
+		return (_ctx, _push, _parent, _attrs) => {
+			_push(`<div${ssrRenderAttrs(mergeProps({
+				id: props.id,
+				class: "auth-strength"
+			}, _attrs))} data-v-d8dc9a35><div class="auth-strength-label" data-v-d8dc9a35><span data-v-d8dc9a35>${ssrInterpolate(labels.value.strength)}</span>`);
+			if (reading.value) _push(`<strong data-v-d8dc9a35>${ssrInterpolate(reading.value)}</strong>`);
+			else _push(`<!---->`);
+			_push(`</div><meter class="auth-strength-meter"${ssrRenderAttr("value", strength.value)} max="3"${ssrRenderAttr("aria-label", labels.value.strength)}${ssrRenderAttr("aria-valuetext", reading.value || void 0)} data-v-d8dc9a35></meter></div>`);
+		};
+	}
+});
+// src/components/auth/AuthPasswordStrength.vue
+var _sfc_setup$18 = AuthPasswordStrength_vue_vue_type_script_setup_true_lang_default.setup;
+AuthPasswordStrength_vue_vue_type_script_setup_true_lang_default.setup = (props, ctx) => {
+	const ssrContext = useSSRContext();
+	(ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("src/components/auth/AuthPasswordStrength.vue");
+	return _sfc_setup$18 ? _sfc_setup$18(props, ctx) : void 0;
+};
+var AuthPasswordStrength_default = /*#__PURE__*/ _plugin_vue_export_helper_default(AuthPasswordStrength_vue_vue_type_script_setup_true_lang_default, [["__scopeId", "data-v-d8dc9a35"]]);
+// src/components/auth/auth-extra-copy.ts
+var keys = [
+	"providers",
+	"unavailable",
+	"recoveryIntro",
+	"resetIntro",
+	"invalidLink",
+	"anotherLink",
+	"previewSecurity"
+];
+var rows = {
+	th: "เข้าสู่ระบบด้วยบัญชีอื่น|ยังไม่เปิดให้เข้าสู่ระบบด้วย Google, Discord หรือ Apple|กรอกอีเมลของบัญชีเพื่อขอลิงก์ตั้งรหัสผ่านใหม่|ตั้งรหัสผ่านใหม่อย่างน้อย 10 ตัวอักษร|ลิงก์ไม่ถูกต้องหรือหมดอายุ กรุณาขอลิงก์ใหม่|ขอลิงก์ใหม่|ทดลองหน้าการยืนยันบัญชี",
+	en: "Sign in with another account|Google, Discord and Apple sign-in are currently unavailable.|Enter your account email to request a password reset link.|Choose a new password with at least 10 characters.|This link is invalid or expired. Request a new link.|Request another link|Preview account verification",
+	ar: "تسجيل الدخول بحساب آخر|تسجيل الدخول عبر Google أو Discord أو Apple غير متاح حاليًا.|أدخل بريد حسابك لطلب رابط إعادة تعيين كلمة المرور.|اختر كلمة مرور جديدة تتكون من 10 أحرف على الأقل.|هذا الرابط غير صالح أو منتهي الصلاحية. اطلب رابطًا جديدًا.|طلب رابط آخر|معاينة التحقق من الحساب",
+	de: "Mit einem anderen Konto anmelden|Die Anmeldung mit Google, Discord oder Apple ist derzeit nicht verfügbar.|Gib die E-Mail-Adresse deines Kontos an, um einen Link zum Zurücksetzen anzufordern.|Wähle ein neues Passwort mit mindestens 10 Zeichen.|Der Link ist ungültig oder abgelaufen. Fordere einen neuen Link an.|Neuen Link anfordern|Kontobestätigung in der Vorschau ansehen",
+	es: "Inicia sesión con otra cuenta|El acceso con Google, Discord y Apple no está disponible por ahora.|Introduce el correo de tu cuenta para solicitar un enlace de restablecimiento.|Elige una nueva contraseña de al menos 10 caracteres.|El enlace no es válido o ha caducado. Solicita uno nuevo.|Solicitar otro enlace|Vista previa de la verificación de cuenta",
+	fr: "Se connecter avec un autre compte|La connexion via Google, Discord ou Apple est actuellement indisponible.|Saisissez l’adresse e-mail de votre compte pour demander un lien de réinitialisation.|Choisissez un nouveau mot de passe d’au moins 10 caractères.|Le lien est invalide ou a expiré. Demandez-en un nouveau.|Demander un autre lien|Aperçu de la vérification du compte",
+	id: "Masuk dengan akun lain|Masuk dengan Google, Discord, atau Apple belum tersedia.|Masukkan email akun Anda untuk meminta tautan setel ulang kata sandi.|Pilih kata sandi baru dengan setidaknya 10 karakter.|Tautan tidak valid atau kedaluwarsa. Minta tautan baru.|Minta tautan lain|Pratinjau verifikasi akun",
+	ja: "別のアカウントでログイン|Google、Discord、Appleでのログインは現在利用できません。|再設定リンクを受け取るにはアカウントのメールアドレスを入力してください。|新しいパスワードを10文字以上で設定してください。|リンクが無効か期限切れです。新しいリンクをリクエストしてください。|新しいリンクをリクエスト|アカウント認証のプレビュー",
+	ko: "다른 계정으로 로그인|Google, Discord, Apple 로그인은 현재 사용할 수 없습니다.|재설정 링크를 요청하려면 계정 이메일을 입력하세요.|새 비밀번호를 10자 이상으로 설정하세요.|링크가 유효하지 않거나 만료되었습니다. 새 링크를 요청하세요.|새 링크 요청|계정 인증 미리보기",
+	ms: "Log masuk dengan akaun lain|Log masuk melalui Google, Discord atau Apple belum tersedia.|Masukkan e-mel akaun anda untuk meminta pautan tetapan semula.|Pilih kata laluan baharu dengan sekurang-kurangnya 10 aksara.|Pautan ini tidak sah atau telah tamat tempoh. Minta pautan baharu.|Minta pautan lain|Pratonton pengesahan akaun",
+	pt: "Entre com outra conta|O acesso com Google, Discord ou Apple está indisponível no momento.|Informe o e-mail da sua conta para solicitar um link de redefinição.|Escolha uma nova senha com pelo menos 10 caracteres.|O link é inválido ou expirou. Solicite um novo link.|Solicitar outro link|Prévia da verificação de conta",
+	vi: "Đăng nhập bằng tài khoản khác|Hiện chưa thể đăng nhập bằng Google, Discord hoặc Apple.|Nhập email tài khoản để yêu cầu liên kết đặt lại mật khẩu.|Chọn mật khẩu mới có ít nhất 10 ký tự.|Liên kết không hợp lệ hoặc đã hết hạn. Hãy yêu cầu liên kết mới.|Yêu cầu liên kết mới|Xem trước bước xác minh tài khoản",
+	"zh-hans": "使用其他账号登录|暂不支持使用 Google、Discord 或 Apple 登录。|输入账号邮箱，以获取密码重置链接。|请设置至少包含 10 个字符的新密码。|链接无效或已过期。请申请新链接。|申请新链接|预览账号验证",
+	"zh-hant": "使用其他帳號登入|目前無法使用 Google、Discord 或 Apple 登入。|請輸入帳號的電子郵件地址，索取密碼重設連結。|請設定至少包含 10 個字元的新密碼。|連結無效或已過期。請索取新連結。|索取新連結|預覽帳號驗證"
+};
+function authExtraCopy(locale) {
+	const messages = (rows[localeCode(locale)] ?? rows.en).split("|");
+	return Object.fromEntries(keys.map((key, index) => [key, messages[index]]));
+}
+// src/components/auth/AuthSocialPreview.vue?vue&type=script&setup=true&lang.ts
+var AuthSocialPreview_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defineComponent({
+	__name: "AuthSocialPreview",
+	__ssrInlineRender: true,
+	setup(__props) {
+		const { locale } = useI18n();
+		const copy = computed(() => authExtraCopy(locale.value));
+		const noticeId = useId();
+		const providers = [
+			"Google",
+			"Discord",
+			"Apple"
+		];
+		return (_ctx, _push, _parent, _attrs) => {
+			_push(`<section${ssrRenderAttrs(mergeProps({
+				class: "auth-social auth-social-preview",
+				"aria-label": copy.value.providers,
+				"aria-describedby": unref(noticeId)
+			}, _attrs))} data-v-e33adab6><p class="auth-social-heading" data-v-e33adab6>${ssrInterpolate(copy.value.providers)}</p><div class="auth-social-grid" data-v-e33adab6><!--[-->`);
+			ssrRenderList(providers, (provider) => {
+				_push(`<button type="button" class="auth-secondary" disabled${ssrRenderAttr("aria-describedby", unref(noticeId))} data-v-e33adab6>`);
+				_push(ssrRenderComponent(unref(LockKeyhole), {
+					size: 16,
+					"aria-hidden": "true"
+				}, null, _parent));
+				_push(`<bdi data-v-e33adab6>${ssrInterpolate(provider)}</bdi></button>`);
+			});
+			_push(`<!--]--></div><p${ssrRenderAttr("id", unref(noticeId))} class="auth-footnote" data-v-e33adab6>${ssrInterpolate(copy.value.unavailable)}</p></section>`);
+		};
+	}
+});
+// src/components/auth/AuthSocialPreview.vue
+var _sfc_setup$17 = AuthSocialPreview_vue_vue_type_script_setup_true_lang_default.setup;
+AuthSocialPreview_vue_vue_type_script_setup_true_lang_default.setup = (props, ctx) => {
+	const ssrContext = useSSRContext();
+	(ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("src/components/auth/AuthSocialPreview.vue");
+	return _sfc_setup$17 ? _sfc_setup$17(props, ctx) : void 0;
+};
+var AuthSocialPreview_default = /*#__PURE__*/ _plugin_vue_export_helper_default(AuthSocialPreview_vue_vue_type_script_setup_true_lang_default, [["__scopeId", "data-v-e33adab6"]]);
+// src/components/auth/AuthCredentialsForm.vue?vue&type=script&setup=true&lang.ts
+var AuthCredentialsForm_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defineComponent({
+	__name: "AuthCredentialsForm",
+	__ssrInlineRender: true,
+	props: /*@__PURE__*/ mergeModels({
+		busy: { type: Boolean },
+		checked: { type: Boolean },
+		registering: { type: Boolean },
+		expired: { type: Boolean },
+		passwordUpdated: { type: Boolean },
+		error: {},
+		switchTo: {}
+	}, {
+		"email": { required: true },
+		"emailModifiers": {},
+		"password": { required: true },
+		"passwordModifiers": {},
+		"confirmation": { required: true },
+		"confirmationModifiers": {},
+		"name": { required: true },
+		"nameModifiers": {},
+		"referral": { required: true },
+		"referralModifiers": {},
+		"terms": {
+			type: Boolean,
+			required: true
+		},
+		"termsModifiers": {}
+	}),
+	emits: /*@__PURE__*/ mergeModels([
+		"submit",
+		"switchAuth",
+		"retry"
+	], [
+		"update:email",
+		"update:password",
+		"update:confirmation",
+		"update:name",
+		"update:referral",
+		"update:terms"
+	]),
+	setup(__props, { emit: __emit }) {
+		const props = __props;
+		const email = useModel(__props, "email");
+		const password = useModel(__props, "password");
+		const confirmation = useModel(__props, "confirmation");
+		const name = useModel(__props, "name");
+		const referral = useModel(__props, "referral");
+		const terms = useModel(__props, "terms");
+		const { t, locale } = useI18n();
+		const labels = computed(() => authCredentialsCopy(locale.value));
+		const statusId = useId();
+		const strengthId = useId();
+		const rememberId = useId();
+		const alert = computed(() => props.error || (props.expired ? labels.value.sessionExpired : ""));
+		return (_ctx, _push, _parent, _attrs) => {
+			_push(`<div${ssrRenderAttrs(mergeProps({ class: "auth-credentials login-panel" }, _attrs))} data-v-d11859f0>`);
+			if (props.passwordUpdated && !props.registering) _push(`<p class="auth-status" data-kind="success" role="status" data-v-d11859f0>${ssrInterpolate(unref(t)("customer.passwordChanged"))}</p>`);
+			else _push(`<!---->`);
+			_push(`<form class="auth-form"${ssrRenderAttr("data-auth-form", props.registering ? "register" : "login")}${ssrRenderAttr("aria-busy", props.busy)} data-v-d11859f0>`);
+			if (props.registering) {
+				_push(`<label class="auth-field" data-v-d11859f0><span data-v-d11859f0>${ssrInterpolate(unref(t)("ui.name"))}</span><span class="auth-input" data-v-d11859f0>`);
+				_push(ssrRenderComponent(unref(UserRound), {
+					size: 19,
+					"aria-hidden": "true"
+				}, null, _parent));
+				_push(`<input${ssrRenderAttr("value", name.value)} name="name" required minlength="2" maxlength="80" autocomplete="name" data-v-d11859f0></span></label>`);
+			} else _push(`<!---->`);
+			_push(`<label class="auth-field" data-v-d11859f0><span data-v-d11859f0>${ssrInterpolate(unref(t)("ui.email"))}</span><span class="auth-input" data-v-d11859f0>`);
+			_push(ssrRenderComponent(unref(Mail), {
+				size: 19,
+				"aria-hidden": "true"
+			}, null, _parent));
+			_push(`<input${ssrRenderAttr("value", email.value)} name="email" type="email" inputmode="email" autocomplete="username" autocapitalize="off" spellcheck="false" dir="ltr" maxlength="120"${ssrRenderAttr("placeholder", labels.value.emailHint)} required data-v-d11859f0></span></label>`);
+			_push(ssrRenderComponent(AuthPasswordInput_default, {
+				key: unref(locale) + (props.registering ? "-new" : "-existing"),
+				modelValue: password.value,
+				"onUpdate:modelValue": ($event) => password.value = $event,
+				name: "password",
+				label: unref(t)("ui.password"),
+				autocomplete: props.registering ? "new-password" : "current-password",
+				describedby: props.registering ? unref(strengthId) : void 0
+			}, {
+				"label-end": withCtx((_, _push, _parent, _scopeId) => {
+					if (_push) {
+						if (!props.registering) _push(ssrRenderComponent(LocaleLink_default, {
+							class: "auth-inline-link",
+							to: "/recovery"
+						}, {
+							default: withCtx((_, _push, _parent, _scopeId) => {
+								if (_push) _push(`${ssrInterpolate(unref(t)("customer.recovery"))}`);
+								else return [createTextVNode(toDisplayString$1(unref(t)("customer.recovery")), 1)];
+							}),
+							_: 1
+						}, _parent, _scopeId));
+						else _push(`<!---->`);
+					} else return [!props.registering ? (openBlock(), createBlock(LocaleLink_default, {
+						key: 0,
+						class: "auth-inline-link",
+						to: "/recovery"
+					}, {
+						default: withCtx(() => [createTextVNode(toDisplayString$1(unref(t)("customer.recovery")), 1)]),
+						_: 1
+					})) : createCommentVNode("", true)];
+				}),
+				_: 1
+			}, _parent));
+			if (props.registering) {
+				_push(`<!--[-->`);
+				_push(ssrRenderComponent(AuthPasswordStrength_default, {
+					id: unref(strengthId),
+					password: password.value
+				}, null, _parent));
+				_push(ssrRenderComponent(AuthPasswordInput_default, {
+					modelValue: confirmation.value,
+					"onUpdate:modelValue": ($event) => confirmation.value = $event,
+					name: "confirm-password",
+					label: unref(t)("ui.confirmPassword"),
+					autocomplete: "new-password"
+				}, null, _parent));
+				_push(`<label class="auth-field" data-v-d11859f0><span data-v-d11859f0>${ssrInterpolate(unref(t)("ui.referral"))}</span><span class="auth-input" data-v-d11859f0><input${ssrRenderAttr("value", referral.value)} name="referral" maxlength="40" autocomplete="off" dir="auto" data-v-d11859f0></span></label><div class="auth-policy" data-v-d11859f0><label class="auth-consent" data-v-d11859f0><input${ssrRenderDynamicModel("checkbox", terms.value, void 0)} type="checkbox" required data-v-d11859f0> <span data-v-d11859f0>${ssrInterpolate(labels.value.policyAck)}</span></label><div class="auth-policies" data-v-d11859f0>`);
+				_push(ssrRenderComponent(LocaleLink_default, {
+					class: "auth-inline-link",
+					to: "/policies/terms",
+					target: "_blank",
+					rel: "noopener"
+				}, {
+					default: withCtx((_, _push, _parent, _scopeId) => {
+						if (_push) _push(`${ssrInterpolate(unref(t)("businessPages.page.terms.title"))}`);
+						else return [createTextVNode(toDisplayString$1(unref(t)("businessPages.page.terms.title")), 1)];
+					}),
+					_: 1
+				}, _parent));
+				_push(ssrRenderComponent(LocaleLink_default, {
+					class: "auth-inline-link",
+					to: "/policies/privacy",
+					target: "_blank",
+					rel: "noopener"
+				}, {
+					default: withCtx((_, _push, _parent, _scopeId) => {
+						if (_push) _push(`${ssrInterpolate(unref(t)("businessPages.page.privacy.title"))}`);
+						else return [createTextVNode(toDisplayString$1(unref(t)("businessPages.page.privacy.title")), 1)];
+					}),
+					_: 1
+				}, _parent));
+				_push(`</div></div><!--]-->`);
+			} else _push(`<div class="auth-remember" data-v-d11859f0><label class="auth-consent" data-v-d11859f0><input type="checkbox" disabled${ssrRenderAttr("aria-describedby", unref(rememberId))} data-v-d11859f0> <span data-v-d11859f0>${ssrInterpolate(labels.value.remember)}</span></label><small${ssrRenderAttr("id", unref(rememberId))} data-v-d11859f0>${ssrInterpolate(labels.value.rememberHint)}</small></div>`);
+			if (alert.value) {
+				_push(`<p${ssrRenderAttr("id", unref(statusId))} class="auth-status" data-kind="error" role="alert" data-v-d11859f0>`);
+				_push(ssrRenderComponent(unref(CircleAlert), {
+					size: 18,
+					"aria-hidden": "true"
+				}, null, _parent));
+				_push(` ${ssrInterpolate(alert.value)}</p>`);
+			} else _push(`<!---->`);
+			_push(`<button class="auth-primary" type="submit"${ssrIncludeBooleanAttr(props.busy || !props.checked) ? " disabled" : ""}${ssrRenderAttr("aria-describedby", alert.value ? unref(statusId) : void 0)} data-v-d11859f0>`);
+			if (props.busy || !props.checked && !props.error) _push(ssrRenderComponent(unref(LoaderCircle), {
+				size: 20,
+				"aria-hidden": "true"
+			}, null, _parent));
+			else _push(ssrRenderComponent(unref(ArrowRight), {
+				size: 20,
+				"aria-hidden": "true"
+			}, null, _parent));
+			_push(` ${ssrInterpolate(props.busy ? labels.value.working : !props.checked && !props.error ? unref(t)("ui.checkingSession") : props.registering ? unref(t)("ui.register") : unref(t)("common.login"))}</button></form>`);
+			if (!props.checked && props.error) _push(`<button class="auth-secondary" type="button" data-auth-retry data-v-d11859f0>${ssrInterpolate(unref(t)("ui.retry"))}</button>`);
+			else _push(`<!---->`);
+			_push(ssrRenderComponent(AuthSocialPreview_default, null, null, _parent));
+			_push(`<p class="auth-switch" data-v-d11859f0><span data-v-d11859f0>${ssrInterpolate(props.registering ? labels.value.hasAccount : labels.value.noAccount)}</span>`);
+			if (props.switchTo && !props.busy) _push(ssrRenderComponent(LocaleLink_default, {
+				class: "auth-inline-link",
+				to: props.switchTo,
+				replace: ""
+			}, {
+				default: withCtx((_, _push, _parent, _scopeId) => {
+					if (_push) _push(`${ssrInterpolate(props.registering ? unref(t)("ui.backToLogin") : unref(t)("ui.register"))}`);
+					else return [createTextVNode(toDisplayString$1(props.registering ? unref(t)("ui.backToLogin") : unref(t)("ui.register")), 1)];
+				}),
+				_: 1
+			}, _parent));
+			else _push(`<button class="auth-inline-link" type="button"${ssrIncludeBooleanAttr(props.busy) ? " disabled" : ""} data-v-d11859f0>${ssrInterpolate(props.registering ? unref(t)("ui.backToLogin") : unref(t)("ui.register"))}</button>`);
+			_push(`</p></div>`);
+		};
+	}
+});
+// src/components/auth/AuthCredentialsForm.vue
+var _sfc_setup$16 = AuthCredentialsForm_vue_vue_type_script_setup_true_lang_default.setup;
+AuthCredentialsForm_vue_vue_type_script_setup_true_lang_default.setup = (props, ctx) => {
+	const ssrContext = useSSRContext();
+	(ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("src/components/auth/AuthCredentialsForm.vue");
+	return _sfc_setup$16 ? _sfc_setup$16(props, ctx) : void 0;
+};
+var AuthCredentialsForm_default = /*#__PURE__*/ _plugin_vue_export_helper_default(AuthCredentialsForm_vue_vue_type_script_setup_true_lang_default, [["__scopeId", "data-v-d11859f0"]]);
+// src/assets/auth/socialone-auth-hero.jpg
+var socialone_auth_hero_default = "/v4/assets/socialone-auth-hero-CwphjeXb.jpg";
+// src/components/auth/auth-layout-copy.ts
+var messages = {
+	th: [
+		"ศูนย์รวมบริการดิจิทัลและเกม",
+		"เข้าถึงบัญชีได้สะดวก",
+		"จัดการบัญชีและติดตามรายการของคุณ",
+		"บริการหลากหลาย",
+		"เติมเกม โซเชียล และอุปกรณ์เกมมิ่ง",
+		"เลือกตามงบของคุณ",
+		"ดูราคาและโปรโมชันก่อนตัดสินใจ",
+		"นโยบายความเป็นส่วนตัว"
+	],
+	en: [
+		"Your hub for gaming and digital services",
+		"Easy account access",
+		"Manage your account and track your activity",
+		"A range of services",
+		"Game top-ups, social services, and gaming gear",
+		"Find options for your budget",
+		"Review prices and offers before you decide",
+		"Privacy policy"
+	],
+	ar: [
+		"وجهتك للألعاب والخدمات الرقمية",
+		"دخول سهل إلى الحساب",
+		"أدر حسابك وتابع نشاطك",
+		"خدمات متنوعة",
+		"شحن الألعاب وخدمات التواصل ومعدات الألعاب",
+		"خيارات تناسب ميزانيتك",
+		"اطّلع على الأسعار والعروض قبل الاختيار",
+		"سياسة الخصوصية"
+	],
+	de: [
+		"Deine Plattform für Gaming und digitale Dienste",
+		"Einfacher Kontozugriff",
+		"Verwalte dein Konto und behalte deine Aktivitäten im Blick",
+		"Vielfältige Dienste",
+		"Spielguthaben, Social-Media-Dienste und Gaming-Zubehör",
+		"Passende Optionen für dein Budget",
+		"Prüfe Preise und Angebote vor deiner Auswahl",
+		"Datenschutz"
+	],
+	es: [
+		"Tu centro de juegos y servicios digitales",
+		"Acceso sencillo a tu cuenta",
+		"Gestiona tu cuenta y consulta tu actividad",
+		"Servicios variados",
+		"Recargas de juegos, servicios sociales y accesorios de juego",
+		"Opciones para tu presupuesto",
+		"Consulta los precios y las ofertas antes de decidir",
+		"Política de privacidad"
+	],
+	fr: [
+		"Votre espace jeux et services numériques",
+		"Accédez facilement à votre compte",
+		"Gérez votre compte et suivez votre activité",
+		"Des services variés",
+		"Recharges de jeux, services sociaux et accessoires de jeu",
+		"Des options adaptées à votre budget",
+		"Consultez les prix et les offres avant de choisir",
+		"Politique de confidentialité"
+	],
+	id: [
+		"Pusat gim dan layanan digital Anda",
+		"Akses akun dengan mudah",
+		"Kelola akun dan pantau aktivitas Anda",
+		"Beragam layanan",
+		"Isi ulang gim, layanan sosial, dan perlengkapan gim",
+		"Pilihan sesuai anggaran Anda",
+		"Cek harga dan promo sebelum memilih",
+		"Kebijakan privasi"
+	],
+	ja: [
+		"ゲームとデジタルサービスの総合サイト",
+		"アカウントにかんたんアクセス",
+		"アカウントの管理と利用履歴の確認",
+		"幅広いサービス",
+		"ゲームチャージ、SNSサービス、ゲーミング機器",
+		"予算に合ったサービスを探す",
+		"選ぶ前に価格やキャンペーンを確認",
+		"プライバシーポリシー"
+	],
+	ko: [
+		"게임과 디지털 서비스를 한곳에서",
+		"간편한 계정 접근",
+		"계정을 관리하고 이용 내역을 확인하세요",
+		"다양한 서비스",
+		"게임 충전, 소셜 서비스, 게이밍 장비",
+		"예산에 맞는 선택",
+		"결정하기 전에 가격과 혜택을 확인하세요",
+		"개인정보 처리방침"
+	],
+	ms: [
+		"Pusat permainan dan perkhidmatan digital anda",
+		"Akses akaun dengan mudah",
+		"Urus akaun dan pantau aktiviti anda",
+		"Pelbagai perkhidmatan",
+		"Tambah nilai permainan, perkhidmatan sosial dan peralatan permainan",
+		"Pilihan mengikut bajet anda",
+		"Semak harga dan tawaran sebelum memilih",
+		"Dasar privasi"
+	],
+	pt: [
+		"Seu espaço de jogos e serviços digitais",
+		"Acesso fácil à sua conta",
+		"Gerencie sua conta e acompanhe suas atividades",
+		"Diversos serviços",
+		"Recargas de jogos, serviços sociais e acessórios gamer",
+		"Opções para seu orçamento",
+		"Confira preços e ofertas antes de decidir",
+		"Política de privacidade"
+	],
+	vi: [
+		"Trung tâm trò chơi và dịch vụ số của bạn",
+		"Dễ dàng truy cập tài khoản",
+		"Quản lý tài khoản và theo dõi hoạt động",
+		"Dịch vụ đa dạng",
+		"Nạp game, dịch vụ mạng xã hội và thiết bị chơi game",
+		"Lựa chọn phù hợp với ngân sách",
+		"Xem giá và ưu đãi trước khi quyết định",
+		"Chính sách quyền riêng tư"
+	],
+	"zh-hans": [
+		"您的游戏和数字服务平台",
+		"便捷访问账户",
+		"管理账户并查看活动记录",
+		"多种服务可选",
+		"游戏充值、社交服务与游戏装备",
+		"寻找适合预算的选项",
+		"选择前查看价格和优惠",
+		"隐私政策"
+	],
+	"zh-hant": [
+		"您的遊戲與數位服務平台",
+		"輕鬆存取帳戶",
+		"管理帳戶並查看活動記錄",
+		"多種服務可選",
+		"遊戲儲值、社群服務與遊戲裝備",
+		"尋找符合預算的選項",
+		"選擇前查看價格和優惠",
+		"隱私權政策"
+	]
+};
+function authLayoutCopy(locale) {
+	const normalized = localeCode(locale);
+	const [tagline, accessTitle, accessBody, servicesTitle, servicesBody, offersTitle, offersBody, privacy] = Object.hasOwn(messages, normalized) ? messages[normalized] : messages.en;
+	return {
+		tagline,
+		accessTitle,
+		accessBody,
+		servicesTitle,
+		servicesBody,
+		offersTitle,
+		offersBody,
+		privacy
+	};
+}
+// src/components/auth/AuthLayout.vue?vue&type=script&setup=true&lang.ts
+var AuthLayout_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defineComponent({
+	__name: "AuthLayout",
+	__ssrInlineRender: true,
+	props: {
+		title: {},
+		subtitle: {},
+		artwork: {},
+		showFeatures: {
+			type: Boolean,
+			default: true
+		}
+	},
+	setup(__props) {
+		const props = __props;
+		const { locale, t } = useI18n();
+		const headingId = useId();
+		const words = computed(() => authLayoutCopy(locale.value));
+		const brand = computed(() => websiteSettings.value.brand.name);
+		const features = computed(() => [
+			{
+				icon: Zap,
+				title: words.value.accessTitle,
+				detail: words.value.accessBody
+			},
+			{
+				icon: Gamepad2,
+				title: words.value.servicesTitle,
+				detail: words.value.servicesBody
+			},
+			{
+				icon: Tag,
+				title: words.value.offersTitle,
+				detail: words.value.offersBody
+			}
+		]);
+		const helpLinks = computed(() => [
+			{
+				icon: ShieldCheck,
+				label: words.value.privacy,
+				path: "/policies/privacy"
+			},
+			{
+				icon: Headphones,
+				label: t("common.help"),
+				path: "/help"
+			},
+			{
+				icon: ArrowRight,
+				label: t("common.backHome"),
+				path: "/"
+			}
+		]);
+		return (_ctx, _push, _parent, _attrs) => {
+			_push(`<section${ssrRenderAttrs(mergeProps({
+				class: "auth-layout",
+				"aria-labelledby": unref(headingId)
+			}, _attrs))}><img class="auth-layout__artwork"${ssrRenderAttr("src", props.artwork || unref(socialone_auth_hero_default))} alt="" decoding="async" fetchpriority="high"><div class="auth-layout__inner"><div class="auth-layout__brand-panel"><div class="auth-layout__brand"><img${ssrRenderAttr("src", unref(brand_icon_default))} width="35" height="35" alt=""><bdi>${ssrInterpolate(brand.value)}</bdi></div><div class="auth-layout__display-title" aria-hidden="true">${ssrInterpolate(__props.title)} <span><bdi>${ssrInterpolate(brand.value)}</bdi></span></div><p class="auth-layout__tagline">${ssrInterpolate(words.value.tagline)}</p>`);
+			if (__props.showFeatures) {
+				_push(`<ul class="auth-layout__features"><!--[-->`);
+				ssrRenderList(features.value, (feature) => {
+					_push(`<li><span class="auth-layout__feature-icon">`);
+					ssrRenderVNode(_push, createVNode(resolveDynamicComponent(feature.icon), {
+						size: 24,
+						"aria-hidden": "true"
+					}, null), _parent);
+					_push(`</span><span><strong>${ssrInterpolate(feature.title)}</strong><small>${ssrInterpolate(feature.detail)}</small></span></li>`);
+				});
+				_push(`<!--]--></ul>`);
+			} else _push(`<!---->`);
+			_push(`</div><div class="auth-layout__form-column"><div class="auth-layout__card"><header class="auth-layout__card-heading"><div class="auth-layout__card-brand" aria-hidden="true"><img${ssrRenderAttr("src", unref(brand_icon_default))} width="53" height="53" alt="">`);
+			if (brand.value === "SocialOne") _push(`<span><bdi>Social<span>One</span></bdi></span>`);
+			else _push(`<bdi>${ssrInterpolate(brand.value)}</bdi>`);
+			_push(`</div><h1${ssrRenderAttr("id", unref(headingId))}>${ssrInterpolate(__props.title)}</h1>`);
+			if (__props.subtitle) _push(`<p>${ssrInterpolate(__props.subtitle)}</p>`);
+			else _push(`<!---->`);
+			_push(`</header>`);
+			ssrRenderSlot(_ctx.$slots, "default", {}, null, _push, _parent);
+			ssrRenderSlot(_ctx.$slots, "footer", {}, null, _push, _parent);
+			_push(`</div><div class="auth-layout__service-links"><!--[-->`);
+			ssrRenderList(helpLinks.value, (link) => {
+				_push(ssrRenderComponent(LocaleLink_default, {
+					key: link.path,
+					to: link.path
+				}, {
+					default: withCtx((_, _push, _parent, _scopeId) => {
+						if (_push) {
+							ssrRenderVNode(_push, createVNode(resolveDynamicComponent(link.icon), {
+								size: 22,
+								"aria-hidden": "true"
+							}, null), _parent, _scopeId);
+							_push(`<span${_scopeId}>${ssrInterpolate(link.label)}</span>`);
+						} else return [(openBlock(), createBlock(resolveDynamicComponent(link.icon), {
+							size: 22,
+							"aria-hidden": "true"
+						})), createVNode("span", null, toDisplayString$1(link.label), 1)];
+					}),
+					_: 2
+				}, _parent));
+			});
+			_push(`<!--]--></div></div></div></section>`);
+		};
+	}
+});
+// src/components/auth/AuthLayout.vue
+var _sfc_setup$15 = AuthLayout_vue_vue_type_script_setup_true_lang_default.setup;
+AuthLayout_vue_vue_type_script_setup_true_lang_default.setup = (props, ctx) => {
+	const ssrContext = useSSRContext();
+	(ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("src/components/auth/AuthLayout.vue");
+	return _sfc_setup$15 ? _sfc_setup$15(props, ctx) : void 0;
+};
+var AuthLayout_default = AuthLayout_vue_vue_type_script_setup_true_lang_default;
 // src/components/CustomerNavigation.vue?vue&type=script&setup=true&lang.ts
 var CustomerNavigation_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defineComponent({
 	__name: "CustomerNavigation",
 	__ssrInlineRender: true,
 	setup(__props) {
 		const route = useRoute();
+		const { locale } = useI18n();
 		const session = useSession();
 		const expanded = ref(false);
 		const toggle = ref();
@@ -8935,7 +11182,7 @@ var CustomerNavigation_vue_vue_type_script_setup_true_lang_default = /*@__PURE__
 		const groups = [
 			{
 				icon: LayoutDashboard,
-				links: [["dashboard", "dashboard"], ["notifications", "notifications"]]
+				links: [["account", "account"], ["notifications", "notifications"]]
 			},
 			{
 				icon: Wallet,
@@ -8958,16 +11205,6 @@ var CustomerNavigation_vue_vue_type_script_setup_true_lang_default = /*@__PURE__
 				]
 			},
 			{
-				icon: ShieldCheck,
-				links: [
-					["profile", "profile"],
-					["settings", "settings"],
-					["security", "security"],
-					["sessions", "sessions"],
-					["change-password", "changePassword"]
-				]
-			},
-			{
 				icon: CircleHelp,
 				links: [["support", "support"]]
 			}
@@ -8977,14 +11214,14 @@ var CustomerNavigation_vue_vue_type_script_setup_true_lang_default = /*@__PURE__
 			_push(`<nav${ssrRenderAttrs(mergeProps({
 				class: "customer-navigation",
 				"aria-label": _ctx.$t("customer.account")
-			}, _attrs))} data-v-55e87416><button type="button" class="customer-menu-toggle" aria-controls="customer-menu-links"${ssrRenderAttr("aria-expanded", expanded.value)} data-v-55e87416><span data-v-55e87416>${ssrInterpolate(_ctx.$t("customer.account"))}</span>`);
+			}, _attrs))} data-v-58d50e9c><button type="button" class="customer-menu-toggle" aria-controls="customer-menu-links"${ssrRenderAttr("aria-expanded", expanded.value)} data-v-58d50e9c><span data-v-58d50e9c>${ssrInterpolate(_ctx.$t("customer.account"))}</span>`);
 			_push(ssrRenderComponent(unref(ChevronDown), {
 				size: 17,
 				"aria-hidden": "true"
 			}, null, _parent));
-			_push(`</button><div id="customer-menu-links" class="${ssrRenderClass([{ "is-expanded": expanded.value }, "customer-menu"])}" data-v-55e87416><!--[-->`);
+			_push(`</button><div id="customer-menu-links" class="${ssrRenderClass([{ "is-expanded": expanded.value }, "customer-menu"])}" data-v-58d50e9c><!--[-->`);
 			ssrRenderList(groups, (group) => {
-				_push(`<div class="customer-menu-group" data-v-55e87416>`);
+				_push(`<div class="customer-menu-group" data-v-58d50e9c>`);
 				ssrRenderVNode(_push, createVNode(resolveDynamicComponent(group.icon), {
 					class: "customer-menu-icon",
 					size: 17,
@@ -9000,10 +11237,10 @@ var CustomerNavigation_vue_vue_type_script_setup_true_lang_default = /*@__PURE__
 					}, {
 						default: withCtx((_, _push, _parent, _scopeId) => {
 							if (_push) {
-								_push(`<span data-v-55e87416${_scopeId}>${ssrInterpolate(_ctx.$t("customer." + key))}</span>`);
-								if (path === "notifications" && unref(session).unreadNotifications) _push(`<span class="customer-menu-badge" aria-hidden="true" data-v-55e87416${_scopeId}>${ssrInterpolate(unref(session).unreadNotifications > 99 ? "99+" : unref(session).unreadNotifications)}</span>`);
+								_push(`<span data-v-58d50e9c${_scopeId}>${ssrInterpolate(key === "account" ? unref(myAccountCopy)(unref(locale)).title : _ctx.$t("customer." + key))}</span>`);
+								if (path === "notifications" && unref(session).unreadNotifications) _push(`<span class="customer-menu-badge" aria-hidden="true" data-v-58d50e9c${_scopeId}>${ssrInterpolate(unref(session).unreadNotifications > 99 ? "99+" : unref(session).unreadNotifications)}</span>`);
 								else _push(`<!---->`);
-							} else return [createVNode("span", null, toDisplayString$1(_ctx.$t("customer." + key)), 1), path === "notifications" && unref(session).unreadNotifications ? (openBlock(), createBlock("span", {
+							} else return [createVNode("span", null, toDisplayString$1(key === "account" ? unref(myAccountCopy)(unref(locale)).title : _ctx.$t("customer." + key)), 1), path === "notifications" && unref(session).unreadNotifications ? (openBlock(), createBlock("span", {
 								key: 0,
 								class: "customer-menu-badge",
 								"aria-hidden": "true"
@@ -9019,13 +11256,37 @@ var CustomerNavigation_vue_vue_type_script_setup_true_lang_default = /*@__PURE__
 	}
 });
 // src/components/CustomerNavigation.vue
-var _sfc_setup$11 = CustomerNavigation_vue_vue_type_script_setup_true_lang_default.setup;
+var _sfc_setup$14 = CustomerNavigation_vue_vue_type_script_setup_true_lang_default.setup;
 CustomerNavigation_vue_vue_type_script_setup_true_lang_default.setup = (props, ctx) => {
 	const ssrContext = useSSRContext();
 	(ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("src/components/CustomerNavigation.vue");
-	return _sfc_setup$11 ? _sfc_setup$11(props, ctx) : void 0;
+	return _sfc_setup$14 ? _sfc_setup$14(props, ctx) : void 0;
 };
-var CustomerNavigation_default = /*#__PURE__*/ _plugin_vue_export_helper_default(CustomerNavigation_vue_vue_type_script_setup_true_lang_default, [["__scopeId", "data-v-55e87416"]]);
+var CustomerNavigation_default = /*#__PURE__*/ _plugin_vue_export_helper_default(CustomerNavigation_vue_vue_type_script_setup_true_lang_default, [["__scopeId", "data-v-58d50e9c"]]);
+// src/components/GameArtCredits.vue?vue&type=script&setup=true&lang.ts
+var GameArtCredits_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defineComponent({
+	__name: "GameArtCredits",
+	__ssrInlineRender: true,
+	setup(__props) {
+		const { locale } = useI18n();
+		return (_ctx, _push, _parent, _attrs) => {
+			if (unref(hasLocalGameArt)()) _push(`<a${ssrRenderAttrs(mergeProps({
+				href: unref(localGameArtCredits),
+				target: "_blank",
+				rel: "noopener"
+			}, _attrs))}>${ssrInterpolate(unref(locale) === "th" ? "ที่มาและสิทธิ์ภาพเกม" : "Game art credits")}</a>`);
+			else _push(`<!---->`);
+		};
+	}
+});
+// src/components/GameArtCredits.vue
+var _sfc_setup$13 = GameArtCredits_vue_vue_type_script_setup_true_lang_default.setup;
+GameArtCredits_vue_vue_type_script_setup_true_lang_default.setup = (props, ctx) => {
+	const ssrContext = useSSRContext();
+	(ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("src/components/GameArtCredits.vue");
+	return _sfc_setup$13 ? _sfc_setup$13(props, ctx) : void 0;
+};
+var GameArtCredits_default = GameArtCredits_vue_vue_type_script_setup_true_lang_default;
 // node_modules/.pnpm/@radix-icons+vue@1.0.0_vue@3.5.47_typescript@5.9.3_/node_modules/@radix-icons/vue/esm/CheckCircledIcon.js
 function render$6(_ctx, _cache) {
 	return openBlock(), createElementBlock("svg", {
@@ -10363,11 +12624,11 @@ var Sonner_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defineCom
 	}
 });
 // src/components/ui/sonner/Sonner.vue
-var _sfc_setup$10 = Sonner_vue_vue_type_script_setup_true_lang_default.setup;
+var _sfc_setup$12 = Sonner_vue_vue_type_script_setup_true_lang_default.setup;
 Sonner_vue_vue_type_script_setup_true_lang_default.setup = (props, ctx) => {
 	const ssrContext = useSSRContext();
 	(ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("src/components/ui/sonner/Sonner.vue");
-	return _sfc_setup$10 ? _sfc_setup$10(props, ctx) : void 0;
+	return _sfc_setup$12 ? _sfc_setup$12(props, ctx) : void 0;
 };
 var Sonner_default = Sonner_vue_vue_type_script_setup_true_lang_default;
 // src/components/SearchBreadcrumbs.vue?vue&type=script&setup=true&lang.ts
@@ -10445,11 +12706,11 @@ var SearchBreadcrumbs_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*
 	}
 });
 // src/components/SearchBreadcrumbs.vue
-var _sfc_setup$9 = SearchBreadcrumbs_vue_vue_type_script_setup_true_lang_default.setup;
+var _sfc_setup$11 = SearchBreadcrumbs_vue_vue_type_script_setup_true_lang_default.setup;
 SearchBreadcrumbs_vue_vue_type_script_setup_true_lang_default.setup = (props, ctx) => {
 	const ssrContext = useSSRContext();
 	(ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("src/components/SearchBreadcrumbs.vue");
-	return _sfc_setup$9 ? _sfc_setup$9(props, ctx) : void 0;
+	return _sfc_setup$11 ? _sfc_setup$11(props, ctx) : void 0;
 };
 var SearchBreadcrumbs_default = /*#__PURE__*/ _plugin_vue_export_helper_default(SearchBreadcrumbs_vue_vue_type_script_setup_true_lang_default, [["__scopeId", "data-v-2556ff3e"]]);
 // src/App.vue?vue&type=script&setup=true&lang.ts
@@ -10462,7 +12723,7 @@ var App_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defineCompon
 		initialLocaleImplicit: { type: Boolean }
 	},
 	setup(__props) {
-		const PublicCatalog = defineAsyncComponent(() => import("./assets/PublicCatalog-CqaLXV7w.js").then((n) => n.n));
+		const PublicCatalog = defineAsyncComponent(() => import("./assets/PublicCatalog-DERmsZqG.js").then((n) => n.n));
 		const props = __props;
 		const session = useSession();
 		const route = useRoute();
@@ -10486,6 +12747,7 @@ var App_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defineCompon
 			return message;
 		});
 		const currentPath = computed(() => stripLocale(route.path));
+		const previewMode = computed(() => route.meta.preview === true);
 		const marketClosed = computed(() => marketNavigation.some(({ href }) => isMarketPathActive(currentPath.value, href) && !websiteSettings.value.markets[marketSettingByHref[href]]));
 		const maintenancePage = computed(() => websiteSettings.value.maintenance.enabled && (currentPath.value === "/" || /^\/(games|shop|services|offers|game-accounts|cart|checkout)(?:\/|$)/.test(currentPath.value)));
 		const marketPage = computed(() => [
@@ -10497,6 +12759,7 @@ var App_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defineCompon
 		].includes(currentPath.value));
 		const authPage = computed(() => ["/login", "/register"].includes(currentPath.value));
 		const customerPage = computed(() => (route.meta.customer === true || currentPath.value === "/notifications") && session.account?.role === "customer");
+		const unifiedAccount = computed(() => route.meta.unifiedAccount === true && customerPage.value);
 		const quickLinksVisible = ref(currentPath.value !== "/");
 		function syncQuickLinksVisibility() {
 			quickLinksVisible.value = currentPath.value !== "/" || window.scrollY > Math.max(120, window.innerHeight * .55);
@@ -10517,7 +12780,7 @@ var App_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defineCompon
 			const hostname = window.location.hostname.toLowerCase();
 			const localHost = hostname === "localhost" || hostname.endsWith(".localhost") || /^127\./.test(hostname) || hostname === "::1" || hostname === "[::1]";
 			const notFoundRoute = route.matched.at(-1)?.path.includes(":pathMatch") ?? false;
-			const privateRoute = route.meta.account === true || authPage.value || notFoundRoute || Object.keys(route.query).length > 0;
+			const privateRoute = previewMode.value || route.meta.account === true || authPage.value || currentPath.value === "/recovery" || notFoundRoute || Object.keys(route.query).length > 0;
 			const indexable = settings.seo.robots === "index" && !localHost && !privateRoute;
 			let robots = document.querySelector("meta[name=\"robots\"]");
 			if (!robots) {
@@ -10558,22 +12821,35 @@ var App_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defineCompon
 		const name = ref("");
 		const referral = ref("");
 		const confirmation = ref("");
+		const termsAccepted = ref(false);
 		const registering = ref(currentPath.value === "/register");
+		const credentialsLabels = computed(() => authCredentialsCopy(locale.value));
 		const error = ref("");
 		const busy = ref(false);
-		watch(() => route.path, async () => {
+		watch(() => route.path, async (_path, previousPath) => {
 			registering.value = currentPath.value === "/register";
+			if (session.checked && (authPage.value || ["/login", "/register"].includes(stripLocale(previousPath)))) error.value = "";
+			password.value = "";
+			confirmation.value = "";
+			termsAccepted.value = false;
 			await nextTick();
 			syncQuickLinksVisibility();
 			document.querySelector("#main-content")?.focus();
 		});
 		const privatePage = computed(() => route.meta.account === true && !session.account);
+		const credentialsPanel = computed(() => (authPage.value || privatePage.value) && !session.account);
+		const authSurface = computed(() => credentialsPanel.value || currentPath.value === "/recovery");
+		const credentialsSwitch = computed(() => authPage.value ? {
+			path: registering.value ? "/login" : "/register",
+			query: route.query,
+			hash: route.hash
+		} : void 0);
 		const quickLinks = computed(() => {
 			const markets = visibleNavigation.value;
 			const market = markets.find((item) => isMarketPathActive(currentPath.value, item.href));
 			const games = markets.find((item) => item.href === "/games");
 			const accounts = markets.find((item) => item.href === "/game-accounts");
-			if (currentPath.value.startsWith("/admin") || authPage.value || privatePage.value) return [];
+			if (currentPath.value.startsWith("/admin") || authPage.value || authSurface.value) return [];
 			return [
 				{
 					href: "/",
@@ -10583,7 +12859,7 @@ var App_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defineCompon
 				games,
 				market && market.href !== "/games" ? market : accounts,
 				customerPage.value ? {
-					href: "/dashboard",
+					href: "/account",
 					label: "account",
 					icon: UserRound
 				} : {
@@ -10603,14 +12879,14 @@ var App_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defineCompon
 			try {
 				await session.refresh(identity);
 			} catch (failure) {
-				error.value = failure.message;
+				error.value = authSurface.value ? t("common.loadError") : failure.message;
 			}
 		}
 		let unreadTimer;
 		let stopSessionRecovery;
 		const sessionChecks = /* @__PURE__ */ new WeakMap();
 		function updateUnread() {
-			if (!document.hidden) session.refreshUnreadNotifications().catch(() => void 0);
+			if (!previewMode.value && !document.hidden) session.refreshUnreadNotifications().catch(() => void 0);
 		}
 		watch(() => session.account?.id, () => {
 			session.unreadNotifications = 0;
@@ -10634,7 +12910,7 @@ var App_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defineCompon
 			});
 			const viewport = document.querySelector("meta[name=\"viewport\"]");
 			if (viewport && "virtualKeyboard" in navigator && !viewport.content.includes("interactive-widget")) viewport.content += ", interactive-widget=resizes-content";
-			initialize(props.initialIdentity);
+			if (!previewMode.value) initialize(props.initialIdentity);
 			const pathLocale = route.path.split("/")[1];
 			if (props.initialLocaleImplicit || !supportedLocale(pathLocale)) {
 				const path = localizedPath(route.path, storedLocale() || props.initialLocale || "th");
@@ -10644,6 +12920,11 @@ var App_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defineCompon
 					hash: route.hash
 				});
 			}
+			if (!previewMode.value) updateLiveWebsite();
+			unreadTimer = window.setInterval(updateUnread, 3e4);
+			document.addEventListener("visibilitychange", updateUnread);
+		});
+		function updateLiveWebsite() {
 			loadWebsiteSettings().then((settings) => {
 				if (settings.brand.favicon_url) {
 					let icon = document.querySelector("link[rel~=\"icon\"]");
@@ -10655,8 +12936,11 @@ var App_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defineCompon
 					icon.href = settings.brand.favicon_url;
 				}
 			}).catch(() => void 0);
-			unreadTimer = window.setInterval(updateUnread, 3e4);
-			document.addEventListener("visibilitychange", updateUnread);
+		}
+		watch(previewMode, (preview) => {
+			if (preview) return;
+			initialize();
+			updateLiveWebsite();
 		});
 		onUnmounted(() => {
 			stopSessionRecovery?.();
@@ -10665,6 +12949,98 @@ var App_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defineCompon
 			window.clearInterval(unreadTimer);
 			document.removeEventListener("visibilitychange", updateUnread);
 		});
+		async function authenticate() {
+			if (busy.value || !session.checked) return;
+			busy.value = true;
+			error.value = "";
+			const isRegistration = registering.value;
+			try {
+				if (isRegistration) {
+					if (password.value !== confirmation.value) {
+						error.value = t("validation.passwordMismatch");
+						return;
+					}
+					if (!termsAccepted.value) {
+						error.value = credentialsLabels.value.needAck;
+						return;
+					}
+					await session.register(name.value, email.value, password.value, referral.value);
+				} else await session.login(email.value, password.value);
+				password.value = "";
+				confirmation.value = "";
+				termsAccepted.value = false;
+				registering.value = false;
+				if (authPage.value) {
+					const game = route.query.game;
+					const packageHash = route.hash;
+					let language = locale.value;
+					if (!storedLocale()) try {
+						const preference = await api("market/account/locale");
+						if (preference.configured) language = supportedLocale(preference.locale) ?? language;
+					} catch {}
+					const returnTarget = safeAccountReturnTarget(route.query.next, session.account?.role, language);
+					if (returnTarget) await router.replace(returnTarget);
+					else if (session.account?.role === "customer" && typeof game === "string" && /^[1-9]\d{0,14}$/.test(game)) {
+						let hash = "";
+						if (packageHash.startsWith("#package-")) {
+							const id = /^#package-([1-9]\d{0,9})$/.exec(packageHash)?.[1];
+							hash = id && Number(id) <= 2 ** 31 - 1 ? packageHash : "#package-0";
+						}
+						await router.replace({
+							path: localizedPath("/games", language),
+							query: { game },
+							hash
+						});
+					} else await router.replace(localizedPath(session.account?.role === "admin" ? "/admin" : "/account", language));
+				}
+			} catch (failure) {
+				const status = failure?.status;
+				if (status === 429) error.value = t("errors.rateLimited");
+				else if (status && status >= 400 && status < 500) error.value = isRegistration ? credentialsLabels.value.registerError : credentialsLabels.value.credentialError;
+				else error.value = t("common.loadError");
+			} finally {
+				busy.value = false;
+			}
+		}
+		function safeAccountReturnTarget(candidate, role, fallbackLocale) {
+			if (candidate === "support") candidate = localizedPath("/support", fallbackLocale);
+			if (typeof candidate !== "string" || candidate.length > 2048 || !candidate.startsWith("/") || candidate.startsWith("//") || candidate.includes("\\") || /[\u0000-\u001f\u007f]/.test(candidate) || /%(?:2f|5c)/i.test(candidate)) return;
+			let targetUrl;
+			try {
+				targetUrl = new URL(candidate, window.location.origin);
+			} catch {
+				return;
+			}
+			if (targetUrl.origin !== window.location.origin) return;
+			let targetPath = targetUrl.pathname;
+			if (targetPath.startsWith("/v4/")) targetPath = targetPath.slice(3);
+			if (targetPath === "/v4" || targetPath === "/v4/") return;
+			if (!supportedLocale(targetPath.split("/")[1])) targetPath = localizedPath(targetPath, fallbackLocale);
+			let resolved;
+			try {
+				resolved = router.resolve(targetPath + targetUrl.search);
+			} catch {
+				return;
+			}
+			if (!resolved.meta.account) return;
+			const customerOnly = resolved.meta.customer === true || stripLocale(resolved.path) === "/notifications";
+			if (role === "customer" && !customerOnly) return;
+			if (role === "admin" && customerOnly) return;
+			if (role !== "customer" && role !== "admin") return;
+			if (candidate.includes("#")) {
+				if (resolved.meta.unifiedAccount === true && [
+					"#personal",
+					"#security",
+					"#settings",
+					"#password",
+					"#devices",
+					"#notifications",
+					"#privacy"
+				].includes(targetUrl.hash)) return resolved.fullPath + targetUrl.hash;
+				return;
+			}
+			return resolved.fullPath;
+		}
 		async function logout() {
 			error.value = "";
 			try {
@@ -10674,62 +13050,190 @@ var App_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defineCompon
 				error.value = failure.message;
 			}
 		}
+		function switchAuth() {
+			registering.value = !registering.value;
+			error.value = "";
+			password.value = "";
+			confirmation.value = "";
+			termsAccepted.value = false;
+		}
 		return (_ctx, _push, _parent, _attrs) => {
-			const _component_LocaleLink = resolveComponent("LocaleLink");
 			const _component_RouterView = resolveComponent("RouterView");
+			const _component_LocaleLink = resolveComponent("LocaleLink");
 			_push(`<!--[--><a class="skip-link" href="#main-content" tabindex="0">${ssrInterpolate(_ctx.$t("ui.skipContent"))}</a>`);
-			_push(ssrRenderComponent(SharedHeader_default, { onLogout: logout }, null, _parent));
-			_push(ssrRenderComponent(PwaNetworkStatus_default, null, null, _parent));
-			_push(ssrRenderComponent(PwaInstallPrompt_default, null, null, _parent));
-			_push(ssrRenderComponent(PwaUpdateNotice_default, null, null, _parent));
-			if (publicNotice.value) _push(`<p class="site-announcement" role="status">${ssrInterpolate(publicNotice.value)}</p>`);
-			else _push(`<!---->`);
-			_push(`<main id="main-content" tabindex="-1" class="${ssrRenderClass([{
-				"storefront-workspace": currentPath.value === "/",
-				"market-workspace": marketPage.value,
-				"admin-workspace": currentPath.value.startsWith("/admin"),
-				"commerce-workspace": [
-					"/shop",
-					"/games",
-					"/wallet"
-				].includes(currentPath.value),
-				"customer-workspace": customerPage.value
-			}, "workspace"])}">`);
-			if (unref(locale) !== "th") _push(`<p class="translation-notice">${ssrInterpolate(unref(t)("common.preview"))} · ${ssrInterpolate(unref(t)("common.translationPending"))}</p>`);
-			else _push(`<!---->`);
-			if (!customerPage.value) _push(ssrRenderComponent(SearchBreadcrumbs_default, null, null, _parent));
-			else _push(`<!---->`);
-			if (error.value && unref(session).account) _push(`<p role="alert">${ssrInterpolate(error.value)}</p>`);
-			else _push(`<!---->`);
-			if ((authPage.value || privatePage.value) && !unref(session).account) {
-				_push(`<section class="login-panel surface"><h1>${ssrInterpolate(registering.value ? _ctx.$t("ui.register") : _ctx.$t("common.login"))}</h1>`);
-				if (unref(route).query.updated === "1") _push(`<p role="status">${ssrInterpolate(_ctx.$t("customer.passwordChanged"))}</p>`);
+			if (previewMode.value) {
+				_push(`<div id="main-content" tabindex="-1">`);
+				_push(ssrRenderComponent(_component_RouterView, null, null, _parent));
+				_push(`</div>`);
+			} else {
+				_push(`<!--[-->`);
+				_push(ssrRenderComponent(SharedHeader_default, { onLogout: logout }, null, _parent));
+				_push(ssrRenderComponent(PwaNetworkStatus_default, null, null, _parent));
+				_push(ssrRenderComponent(PwaInstallPrompt_default, { style: !authSurface.value ? null : { display: "none" } }, null, _parent));
+				_push(ssrRenderComponent(PwaUpdateNotice_default, null, null, _parent));
+				if (publicNotice.value && !authSurface.value) _push(`<p class="site-announcement" role="status">${ssrInterpolate(publicNotice.value)}</p>`);
 				else _push(`<!---->`);
-				_push(`<form class="space-y-4">`);
-				if (registering.value) _push(`<label>${ssrInterpolate(_ctx.$t("ui.name"))}<input${ssrRenderAttr("value", name.value)} required minlength="2" maxlength="80" autocomplete="name"></label>`);
+				_push(`<main id="main-content" tabindex="-1" class="${ssrRenderClass([{
+					"storefront-workspace": currentPath.value === "/",
+					"market-workspace": marketPage.value,
+					"admin-workspace": currentPath.value.startsWith("/admin"),
+					"commerce-workspace": [
+						"/shop",
+						"/games",
+						"/wallet"
+					].includes(currentPath.value),
+					"customer-workspace": customerPage.value,
+					"auth-workspace": authSurface.value
+				}, "workspace"])}">`);
+				if (unref(locale) !== "th" && !authSurface.value && !unifiedAccount.value) _push(`<p class="translation-notice">${ssrInterpolate(unref(t)("common.preview"))} · ${ssrInterpolate(unref(t)("common.translationPending"))}</p>`);
 				else _push(`<!---->`);
-				_push(`<label>${ssrInterpolate(_ctx.$t("ui.email"))}<input${ssrRenderAttr("value", email.value)} type="email" required maxlength="120" autocomplete="username"></label><label>${ssrInterpolate(_ctx.$t("ui.password"))}<input${ssrRenderAttr("value", password.value)} type="password" required minlength="8" maxlength="128"${ssrRenderAttr("autocomplete", registering.value ? "new-password" : "current-password")}></label>`);
-				if (registering.value) _push(`<label>${ssrInterpolate(_ctx.$t("ui.confirmPassword"))}<input${ssrRenderAttr("value", confirmation.value)} type="password" required minlength="8" maxlength="128" autocomplete="new-password"></label>`);
+				if (!customerPage.value && !authSurface.value) _push(ssrRenderComponent(SearchBreadcrumbs_default, null, null, _parent));
 				else _push(`<!---->`);
-				if (registering.value) _push(`<label>${ssrInterpolate(_ctx.$t("ui.referral"))}<input${ssrRenderAttr("value", referral.value)} maxlength="40" autocomplete="off"></label>`);
+				if (error.value && unref(session).account) _push(`<p role="alert">${ssrInterpolate(error.value)}</p>`);
 				else _push(`<!---->`);
-				if (error.value) _push(`<p role="alert">${ssrInterpolate(error.value)}</p>`);
-				else if (unref(session).expired) _push(`<p role="alert">${ssrInterpolate(_ctx.$t("errors.unauthorized"))}</p>`);
-				else _push(`<!---->`);
-				_push(`<button class="primary" type="submit"${ssrIncludeBooleanAttr(busy.value || !unref(session).checked) ? " disabled" : ""}>${ssrInterpolate(registering.value ? _ctx.$t("ui.register") : _ctx.$t("common.login"))}</button></form><button type="button"${ssrIncludeBooleanAttr(busy.value) ? " disabled" : ""}>${ssrInterpolate(registering.value ? _ctx.$t("ui.backToLogin") : _ctx.$t("ui.register"))}</button>`);
-				if (!registering.value) _push(ssrRenderComponent(_component_LocaleLink, { to: "/recovery" }, {
+				if (credentialsPanel.value) _push(ssrRenderComponent(AuthLayout_default, {
+					title: registering.value ? unref(t)("ui.register") : unref(t)("common.login"),
+					subtitle: registering.value ? credentialsLabels.value.registerIntro : credentialsLabels.value.loginIntro
+				}, {
 					default: withCtx((_, _push, _parent, _scopeId) => {
-						if (_push) _push(`${ssrInterpolate(_ctx.$t("customer.recovery"))}`);
-						else return [createTextVNode(toDisplayString$1(_ctx.$t("customer.recovery")), 1)];
+						if (_push) _push(ssrRenderComponent(AuthCredentialsForm_default, {
+							email: email.value,
+							"onUpdate:email": ($event) => email.value = $event,
+							password: password.value,
+							"onUpdate:password": ($event) => password.value = $event,
+							confirmation: confirmation.value,
+							"onUpdate:confirmation": ($event) => confirmation.value = $event,
+							name: name.value,
+							"onUpdate:name": ($event) => name.value = $event,
+							referral: referral.value,
+							"onUpdate:referral": ($event) => referral.value = $event,
+							terms: termsAccepted.value,
+							"onUpdate:terms": ($event) => termsAccepted.value = $event,
+							registering: registering.value,
+							busy: busy.value,
+							checked: unref(session).checked,
+							expired: unref(session).expired,
+							"password-updated": unref(route).query.updated === "1",
+							error: error.value,
+							"switch-to": credentialsSwitch.value,
+							onSubmit: authenticate,
+							onSwitchAuth: switchAuth,
+							onRetry: ($event) => initialize()
+						}, null, _parent, _scopeId));
+						else return [createVNode(AuthCredentialsForm_default, {
+							email: email.value,
+							"onUpdate:email": ($event) => email.value = $event,
+							password: password.value,
+							"onUpdate:password": ($event) => password.value = $event,
+							confirmation: confirmation.value,
+							"onUpdate:confirmation": ($event) => confirmation.value = $event,
+							name: name.value,
+							"onUpdate:name": ($event) => name.value = $event,
+							referral: referral.value,
+							"onUpdate:referral": ($event) => referral.value = $event,
+							terms: termsAccepted.value,
+							"onUpdate:terms": ($event) => termsAccepted.value = $event,
+							registering: registering.value,
+							busy: busy.value,
+							checked: unref(session).checked,
+							expired: unref(session).expired,
+							"password-updated": unref(route).query.updated === "1",
+							error: error.value,
+							"switch-to": credentialsSwitch.value,
+							onSubmit: authenticate,
+							onSwitchAuth: switchAuth,
+							onRetry: ($event) => initialize()
+						}, null, 8, [
+							"email",
+							"onUpdate:email",
+							"password",
+							"onUpdate:password",
+							"confirmation",
+							"onUpdate:confirmation",
+							"name",
+							"onUpdate:name",
+							"referral",
+							"onUpdate:referral",
+							"terms",
+							"onUpdate:terms",
+							"registering",
+							"busy",
+							"checked",
+							"expired",
+							"password-updated",
+							"error",
+							"switch-to",
+							"onRetry"
+						])];
 					}),
 					_: 1
 				}, _parent));
+				else if (maintenancePage.value || marketClosed.value) {
+					_push(`<section class="surface" role="status"><h1>${ssrInterpolate(unref(websiteSettings).brand.name)}</h1><p>${ssrInterpolate(maintenancePage.value ? unref(websiteSettings).maintenance.message || _ctx.$t("storefront.catalogUnavailable") : _ctx.$t("storefront.catalogUnavailable"))}</p>`);
+					_push(ssrRenderComponent(_component_LocaleLink, { to: "/help" }, {
+						default: withCtx((_, _push, _parent, _scopeId) => {
+							if (_push) _push(`${ssrInterpolate(_ctx.$t("common.help"))}`);
+							else return [createTextVNode(toDisplayString$1(_ctx.$t("common.help")), 1)];
+						}),
+						_: 1
+					}, _parent));
+					_push(`</section>`);
+				} else if (unref(session).checked && !unref(session).account && currentPath.value === "/games") _push(ssrRenderComponent(unref(PublicCatalog), { domain: "games" }, null, _parent));
+				else if (!unref(session).checked && !error.value) _push(`<p role="status">${ssrInterpolate(_ctx.$t("ui.checkingSession"))}</p>`);
+				else if (unifiedAccount.value) _push(ssrRenderComponent(_component_RouterView, { key: "my-account" }, null, _parent));
+				else if (customerPage.value) {
+					_push(`<div class="customer-layout">`);
+					_push(ssrRenderComponent(CustomerNavigation_default, null, null, _parent));
+					_push(`<div class="customer-main">`);
+					_push(ssrRenderComponent(_component_RouterView, { key: unref(stripLocale)(_ctx.$route.path) }, null, _parent));
+					_push(`</div></div>`);
+				} else if (unref(route).meta.customer === true) _push(`<p class="surface" role="alert">${ssrInterpolate(_ctx.$t("customer.accountOnly"))}</p>`);
+				else _push(ssrRenderComponent(_component_RouterView, { key: unref(stripLocale)(_ctx.$route.path) }, null, _parent));
+				_push(`</main><footer class="brand-footer"><div class="footer-brand"><strong>${ssrInterpolate(unref(websiteSettings).brand.name)}</strong><p>${ssrInterpolate(unref(websiteSettings).footer.text || _ctx.$t("app.006"))}</p><small>${ssrInterpolate(_ctx.$t("app.paymentUnavailable"))}</small>`);
+				if (unref(websiteSettings).contact.email) _push(`<span>${ssrInterpolate(unref(websiteSettings).contact.email)}</span>`);
 				else _push(`<!---->`);
-				if (!unref(session).checked && error.value) _push(`<button type="button">${ssrInterpolate(_ctx.$t("ui.retry"))}</button>`);
+				if (unref(websiteSettings).contact.phone) _push(`<span>${ssrInterpolate(unref(websiteSettings).contact.phone)}</span>`);
 				else _push(`<!---->`);
-				_push(`</section>`);
-			} else if (maintenancePage.value || marketClosed.value) {
-				_push(`<section class="surface" role="status"><h1>${ssrInterpolate(unref(websiteSettings).brand.name)}</h1><p>${ssrInterpolate(maintenancePage.value ? unref(websiteSettings).maintenance.message || _ctx.$t("storefront.catalogUnavailable") : _ctx.$t("storefront.catalogUnavailable"))}</p>`);
+				_push(`<!--[-->`);
+				ssrRenderList(contactLinks.value, ([name, href]) => {
+					_push(`<a${ssrRenderAttr("href", href)} target="_blank" rel="noopener noreferrer">${ssrInterpolate(name)}</a>`);
+				});
+				_push(`<!--]--></div><div class="footer-markets"><h2>${ssrInterpolate(_ctx.$t("app.009"))}</h2><!--[-->`);
+				ssrRenderList(visibleNavigation.value, (item) => {
+					_push(ssrRenderComponent(_component_LocaleLink, {
+						key: item.href,
+						to: item.href
+					}, {
+						default: withCtx((_, _push, _parent, _scopeId) => {
+							if (_push) _push(`${ssrInterpolate(unref(t)("common." + item.label))}`);
+							else return [createTextVNode(toDisplayString$1(unref(t)("common." + item.label)), 1)];
+						}),
+						_: 2
+					}, _parent));
+				});
+				_push(`<!--]--></div><div><h2>${ssrInterpolate(_ctx.$t("app.010"))}</h2>`);
+				_push(ssrRenderComponent(_component_LocaleLink, { to: "/news" }, {
+					default: withCtx((_, _push, _parent, _scopeId) => {
+						if (_push) _push(`${ssrInterpolate(_ctx.$t("common.news"))}`);
+						else return [createTextVNode(toDisplayString$1(_ctx.$t("common.news")), 1)];
+					}),
+					_: 1
+				}, _parent));
+				_push(ssrRenderComponent(_component_LocaleLink, { to: "/skins" }, {
+					default: withCtx((_, _push, _parent, _scopeId) => {
+						if (_push) _push(`${ssrInterpolate(_ctx.$t("common.skins"))}`);
+						else return [createTextVNode(toDisplayString$1(_ctx.$t("common.skins")), 1)];
+					}),
+					_: 1
+				}, _parent));
+				_push(ssrRenderComponent(_component_LocaleLink, { to: "/events" }, {
+					default: withCtx((_, _push, _parent, _scopeId) => {
+						if (_push) _push(`${ssrInterpolate(_ctx.$t("common.events"))}`);
+						else return [createTextVNode(toDisplayString$1(_ctx.$t("common.events")), 1)];
+					}),
+					_: 1
+				}, _parent));
+				_push(`</div><div><h2>${ssrInterpolate(_ctx.$t("app.011"))}</h2>`);
 				_push(ssrRenderComponent(_component_LocaleLink, { to: "/help" }, {
 					default: withCtx((_, _push, _parent, _scopeId) => {
 						if (_push) _push(`${ssrInterpolate(_ctx.$t("common.help"))}`);
@@ -10737,168 +13241,104 @@ var App_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defineCompon
 					}),
 					_: 1
 				}, _parent));
-				_push(`</section>`);
-			} else if (unref(session).checked && !unref(session).account && currentPath.value === "/games") _push(ssrRenderComponent(unref(PublicCatalog), { domain: "games" }, null, _parent));
-			else if (!unref(session).checked && !error.value) _push(`<p role="status">${ssrInterpolate(_ctx.$t("ui.checkingSession"))}</p>`);
-			else if (customerPage.value) {
-				_push(`<div class="customer-layout">`);
-				_push(ssrRenderComponent(CustomerNavigation_default, null, null, _parent));
-				_push(`<div class="customer-main">`);
-				_push(ssrRenderComponent(_component_RouterView, { key: unref(stripLocale)(_ctx.$route.path) }, null, _parent));
-				_push(`</div></div>`);
-			} else if (unref(route).meta.customer === true) _push(`<p class="surface" role="alert">${ssrInterpolate(_ctx.$t("customer.accountOnly"))}</p>`);
-			else _push(ssrRenderComponent(_component_RouterView, { key: unref(stripLocale)(_ctx.$route.path) }, null, _parent));
-			_push(`</main><footer class="brand-footer"><div class="footer-brand"><strong>${ssrInterpolate(unref(websiteSettings).brand.name)}</strong><p>${ssrInterpolate(unref(websiteSettings).footer.text || _ctx.$t("app.006"))}</p><small>${ssrInterpolate(_ctx.$t("app.paymentUnavailable"))}</small>`);
-			if (unref(websiteSettings).contact.email) _push(`<span>${ssrInterpolate(unref(websiteSettings).contact.email)}</span>`);
-			else _push(`<!---->`);
-			if (unref(websiteSettings).contact.phone) _push(`<span>${ssrInterpolate(unref(websiteSettings).contact.phone)}</span>`);
-			else _push(`<!---->`);
-			_push(`<!--[-->`);
-			ssrRenderList(contactLinks.value, ([name, href]) => {
-				_push(`<a${ssrRenderAttr("href", href)} target="_blank" rel="noopener noreferrer">${ssrInterpolate(name)}</a>`);
-			});
-			_push(`<!--]--></div><div class="footer-markets"><h2>${ssrInterpolate(_ctx.$t("app.009"))}</h2><!--[-->`);
-			ssrRenderList(visibleNavigation.value, (item) => {
-				_push(ssrRenderComponent(_component_LocaleLink, {
-					key: item.href,
-					to: item.href
-				}, {
+				_push(ssrRenderComponent(_component_LocaleLink, { to: "/account" }, {
 					default: withCtx((_, _push, _parent, _scopeId) => {
-						if (_push) _push(`${ssrInterpolate(unref(t)("common." + item.label))}`);
-						else return [createTextVNode(toDisplayString$1(unref(t)("common." + item.label)), 1)];
+						if (_push) _push(`${ssrInterpolate(_ctx.$t("common.account"))}`);
+						else return [createTextVNode(toDisplayString$1(_ctx.$t("common.account")), 1)];
 					}),
-					_: 2
+					_: 1
 				}, _parent));
-			});
-			_push(`<!--]--></div><div><h2>${ssrInterpolate(_ctx.$t("app.010"))}</h2>`);
-			_push(ssrRenderComponent(_component_LocaleLink, { to: "/news" }, {
-				default: withCtx((_, _push, _parent, _scopeId) => {
-					if (_push) _push(`${ssrInterpolate(_ctx.$t("common.news"))}`);
-					else return [createTextVNode(toDisplayString$1(_ctx.$t("common.news")), 1)];
-				}),
-				_: 1
-			}, _parent));
-			_push(ssrRenderComponent(_component_LocaleLink, { to: "/skins" }, {
-				default: withCtx((_, _push, _parent, _scopeId) => {
-					if (_push) _push(`${ssrInterpolate(_ctx.$t("common.skins"))}`);
-					else return [createTextVNode(toDisplayString$1(_ctx.$t("common.skins")), 1)];
-				}),
-				_: 1
-			}, _parent));
-			_push(ssrRenderComponent(_component_LocaleLink, { to: "/events" }, {
-				default: withCtx((_, _push, _parent, _scopeId) => {
-					if (_push) _push(`${ssrInterpolate(_ctx.$t("common.events"))}`);
-					else return [createTextVNode(toDisplayString$1(_ctx.$t("common.events")), 1)];
-				}),
-				_: 1
-			}, _parent));
-			_push(`</div><div><h2>${ssrInterpolate(_ctx.$t("app.011"))}</h2>`);
-			_push(ssrRenderComponent(_component_LocaleLink, { to: "/help" }, {
-				default: withCtx((_, _push, _parent, _scopeId) => {
-					if (_push) _push(`${ssrInterpolate(_ctx.$t("common.help"))}`);
-					else return [createTextVNode(toDisplayString$1(_ctx.$t("common.help")), 1)];
-				}),
-				_: 1
-			}, _parent));
-			_push(ssrRenderComponent(_component_LocaleLink, { to: "/account" }, {
-				default: withCtx((_, _push, _parent, _scopeId) => {
-					if (_push) _push(`${ssrInterpolate(_ctx.$t("common.account"))}`);
-					else return [createTextVNode(toDisplayString$1(_ctx.$t("common.account")), 1)];
-				}),
-				_: 1
-			}, _parent));
-			_push(ssrRenderComponent(_component_LocaleLink, { to: "/contact" }, {
-				default: withCtx((_, _push, _parent, _scopeId) => {
-					if (_push) _push(`${ssrInterpolate(_ctx.$t("app.012"))}`);
-					else return [createTextVNode(toDisplayString$1(_ctx.$t("app.012")), 1)];
-				}),
-				_: 1
-			}, _parent));
-			_push(ssrRenderComponent(_component_LocaleLink, { to: "/about" }, {
-				default: withCtx((_, _push, _parent, _scopeId) => {
-					if (_push) _push(`${ssrInterpolate(_ctx.$t("app.014"))}`);
-					else return [createTextVNode(toDisplayString$1(_ctx.$t("app.014")), 1)];
-				}),
-				_: 1
-			}, _parent));
-			_push(ssrRenderComponent(_component_LocaleLink, { to: "/pages" }, {
-				default: withCtx((_, _push, _parent, _scopeId) => {
-					if (_push) _push(`${ssrInterpolate(unref(locale) === "th" ? "ข้อมูลเว็บไซต์" : "Site pages")}`);
-					else return [createTextVNode(toDisplayString$1(unref(locale) === "th" ? "ข้อมูลเว็บไซต์" : "Site pages"), 1)];
-				}),
-				_: 1
-			}, _parent));
-			_push(ssrRenderComponent(_component_LocaleLink, { to: "/faq" }, {
-				default: withCtx((_, _push, _parent, _scopeId) => {
-					if (_push) _push(`${ssrInterpolate(_ctx.$t("app.015"))}`);
-					else return [createTextVNode(toDisplayString$1(_ctx.$t("app.015")), 1)];
-				}),
-				_: 1
-			}, _parent));
-			_push(ssrRenderComponent(_component_LocaleLink, { to: "/knowledge" }, {
-				default: withCtx((_, _push, _parent, _scopeId) => {
-					if (_push) _push(`${ssrInterpolate(_ctx.$t("app.016"))}`);
-					else return [createTextVNode(toDisplayString$1(_ctx.$t("app.016")), 1)];
-				}),
-				_: 1
-			}, _parent));
-			_push(`</div><div class="footer-meta"><span>© ${ssrInterpolate(unref(websiteSettings).brand.name)}</span>`);
-			_push(ssrRenderComponent(_component_LocaleLink, { to: "/policies" }, {
-				default: withCtx((_, _push, _parent, _scopeId) => {
-					if (_push) _push(`${ssrInterpolate(_ctx.$t("app.013"))}`);
-					else return [createTextVNode(toDisplayString$1(_ctx.$t("app.013")), 1)];
-				}),
-				_: 1
-			}, _parent));
-			_push(ssrRenderComponent(_component_LocaleLink, { to: "/policies/cookies" }, {
-				default: withCtx((_, _push, _parent, _scopeId) => {
-					if (_push) _push(`${ssrInterpolate(_ctx.$t("app.017"))}`);
-					else return [createTextVNode(toDisplayString$1(_ctx.$t("app.017")), 1)];
-				}),
-				_: 1
-			}, _parent));
-			_push(`</div></footer>`);
-			if (quickLinks.value.length) {
-				_push(`<nav class="market-quick-links"${ssrRenderAttr("aria-label", unref(t)("common.menu"))}${ssrRenderAttr("aria-hidden", !quickLinksVisible.value)}${ssrIncludeBooleanAttr(quickLinksVisible.value ? void 0 : true) ? " inert" : ""}><!--[-->`);
-				ssrRenderList(quickLinks.value, (item) => {
-					_push(ssrRenderComponent(_component_LocaleLink, {
-						key: item.href,
-						to: item.href
-					}, {
-						default: withCtx((_, _push, _parent, _scopeId) => {
-							if (_push) {
-								ssrRenderVNode(_push, createVNode(resolveDynamicComponent(item.icon), {
+				_push(ssrRenderComponent(_component_LocaleLink, { to: "/contact" }, {
+					default: withCtx((_, _push, _parent, _scopeId) => {
+						if (_push) _push(`${ssrInterpolate(_ctx.$t("app.012"))}`);
+						else return [createTextVNode(toDisplayString$1(_ctx.$t("app.012")), 1)];
+					}),
+					_: 1
+				}, _parent));
+				_push(ssrRenderComponent(_component_LocaleLink, { to: "/about" }, {
+					default: withCtx((_, _push, _parent, _scopeId) => {
+						if (_push) _push(`${ssrInterpolate(_ctx.$t("app.014"))}`);
+						else return [createTextVNode(toDisplayString$1(_ctx.$t("app.014")), 1)];
+					}),
+					_: 1
+				}, _parent));
+				_push(ssrRenderComponent(_component_LocaleLink, { to: "/pages" }, {
+					default: withCtx((_, _push, _parent, _scopeId) => {
+						if (_push) _push(`${ssrInterpolate(unref(locale) === "th" ? "ข้อมูลเว็บไซต์" : "Site pages")}`);
+						else return [createTextVNode(toDisplayString$1(unref(locale) === "th" ? "ข้อมูลเว็บไซต์" : "Site pages"), 1)];
+					}),
+					_: 1
+				}, _parent));
+				_push(ssrRenderComponent(_component_LocaleLink, { to: "/faq" }, {
+					default: withCtx((_, _push, _parent, _scopeId) => {
+						if (_push) _push(`${ssrInterpolate(_ctx.$t("app.015"))}`);
+						else return [createTextVNode(toDisplayString$1(_ctx.$t("app.015")), 1)];
+					}),
+					_: 1
+				}, _parent));
+				_push(ssrRenderComponent(_component_LocaleLink, { to: "/knowledge" }, {
+					default: withCtx((_, _push, _parent, _scopeId) => {
+						if (_push) _push(`${ssrInterpolate(_ctx.$t("app.016"))}`);
+						else return [createTextVNode(toDisplayString$1(_ctx.$t("app.016")), 1)];
+					}),
+					_: 1
+				}, _parent));
+				_push(`</div><div class="footer-meta"><span>© ${ssrInterpolate(unref(websiteSettings).brand.name)}</span>`);
+				_push(ssrRenderComponent(GameArtCredits_default, null, null, _parent));
+				_push(ssrRenderComponent(_component_LocaleLink, { to: "/policies" }, {
+					default: withCtx((_, _push, _parent, _scopeId) => {
+						if (_push) _push(`${ssrInterpolate(_ctx.$t("app.013"))}`);
+						else return [createTextVNode(toDisplayString$1(_ctx.$t("app.013")), 1)];
+					}),
+					_: 1
+				}, _parent));
+				_push(ssrRenderComponent(_component_LocaleLink, { to: "/policies/cookies" }, {
+					default: withCtx((_, _push, _parent, _scopeId) => {
+						if (_push) _push(`${ssrInterpolate(_ctx.$t("app.017"))}`);
+						else return [createTextVNode(toDisplayString$1(_ctx.$t("app.017")), 1)];
+					}),
+					_: 1
+				}, _parent));
+				_push(`</div></footer>`);
+				if (quickLinks.value.length) {
+					_push(`<nav class="market-quick-links"${ssrRenderAttr("aria-label", unref(t)("common.menu"))}${ssrRenderAttr("aria-hidden", !quickLinksVisible.value)}${ssrIncludeBooleanAttr(quickLinksVisible.value ? void 0 : true) ? " inert" : ""}><!--[-->`);
+					ssrRenderList(quickLinks.value, (item) => {
+						_push(ssrRenderComponent(_component_LocaleLink, {
+							key: item.href,
+							to: item.href
+						}, {
+							default: withCtx((_, _push, _parent, _scopeId) => {
+								if (_push) {
+									ssrRenderVNode(_push, createVNode(resolveDynamicComponent(item.icon), {
+										size: 22,
+										"aria-hidden": "true"
+									}, null), _parent, _scopeId);
+									_push(`<span${_scopeId}>${ssrInterpolate(unref(t)("common." + item.label))}</span>`);
+								} else return [(openBlock(), createBlock(resolveDynamicComponent(item.icon), {
 									size: 22,
 									"aria-hidden": "true"
-								}, null), _parent, _scopeId);
-								_push(`<span${_scopeId}>${ssrInterpolate(unref(t)("common." + item.label))}</span>`);
-							} else return [(openBlock(), createBlock(resolveDynamicComponent(item.icon), {
-								size: 22,
-								"aria-hidden": "true"
-							})), createVNode("span", null, toDisplayString$1(unref(t)("common." + item.label)), 1)];
-						}),
-						_: 2
-					}, _parent));
-				});
-				_push(`<!--]--></nav>`);
-			} else _push(`<!---->`);
-			_push(ssrRenderComponent(unref(Sonner_default), { "rich-colors": "" }, null, _parent));
+								})), createVNode("span", null, toDisplayString$1(unref(t)("common." + item.label)), 1)];
+							}),
+							_: 2
+						}, _parent));
+					});
+					_push(`<!--]--></nav>`);
+				} else _push(`<!---->`);
+				_push(ssrRenderComponent(unref(Sonner_default), { "rich-colors": "" }, null, _parent));
+				_push(`<!--]-->`);
+			}
 			_push(`<!--]-->`);
 		};
 	}
 });
 // src/App.vue
-var _sfc_setup$8 = App_vue_vue_type_script_setup_true_lang_default.setup;
+var _sfc_setup$10 = App_vue_vue_type_script_setup_true_lang_default.setup;
 App_vue_vue_type_script_setup_true_lang_default.setup = (props, ctx) => {
 	const ssrContext = useSSRContext();
 	(ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("src/App.vue");
-	return _sfc_setup$8 ? _sfc_setup$8(props, ctx) : void 0;
+	return _sfc_setup$10 ? _sfc_setup$10(props, ctx) : void 0;
 };
 var App_default = App_vue_vue_type_script_setup_true_lang_default;
-// src/assets/socialone-controller-banner.webp
-var socialone_controller_banner_default = "/v4/assets/socialone-controller-banner-AN7WQNUU.webp";
-// src/assets/socialone-hero-controller.jpg
-var socialone_hero_controller_default = "/v4/assets/socialone-hero-controller-CvBxb0Fv.jpg";
 // src/services/game-name-index.ts
 var key = (name) => name.trim().toLocaleLowerCase();
 function useDuplicateGameNames(games) {
@@ -11117,11 +13557,11 @@ var EditorialSample_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ 
 	}
 });
 // src/components/EditorialSample.vue
-var _sfc_setup$7 = EditorialSample_vue_vue_type_script_setup_true_lang_default.setup;
+var _sfc_setup$9 = EditorialSample_vue_vue_type_script_setup_true_lang_default.setup;
 EditorialSample_vue_vue_type_script_setup_true_lang_default.setup = (props, ctx) => {
 	const ssrContext = useSSRContext();
 	(ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("src/components/EditorialSample.vue");
-	return _sfc_setup$7 ? _sfc_setup$7(props, ctx) : void 0;
+	return _sfc_setup$9 ? _sfc_setup$9(props, ctx) : void 0;
 };
 var EditorialSample_default = /*#__PURE__*/ _plugin_vue_export_helper_default(EditorialSample_vue_vue_type_script_setup_true_lang_default, [["__scopeId", "data-v-97083aa2"]]);
 // src/components/MediaCover.vue?vue&type=script&setup=true&lang.ts
@@ -11137,13 +13577,15 @@ var MediaCover_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 		contain: { type: Boolean },
 		variant: {},
 		sizes: {},
-		compactMissing: { type: Boolean }
+		compactMissing: { type: Boolean },
+		gameId: {},
+		gameArtRole: {}
 	},
 	setup(__props) {
 		const props = __props;
 		const imageMode = ref("responsive");
 		const hasImage = computed(() => !!props.src && imageMode.value !== "unavailable");
-		const imageStatus = computed(() => imageMode.value === "unavailable" ? "unavailable" : "pending");
+		const imageStatus = computed(() => props.compactMissing && props.variant === "game" && !hasImage.value || imageMode.value === "unavailable" ? "unavailable" : "pending");
 		const statusKey = computed(() => imageStatus.value === "unavailable" ? "realContent.imageUnavailable" : "realContent.imagePending");
 		const srcset = computed(() => {
 			if (!props.src || imageMode.value !== "responsive") return void 0;
@@ -11164,27 +13606,27 @@ var MediaCover_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 			_push(`<div${ssrRenderAttrs(mergeProps({ class: ["media-cover", {
 				"media-cover--game": __props.variant === "game",
 				"media-cover--banner": __props.variant === "banner",
-				"media-cover--compact": __props.compactMissing && !__props.src
-			}] }, _attrs))} data-v-8098fed3><div class="media-cover-frame" data-v-8098fed3>`);
-			if (hasImage.value) _push(`<img${ssrRenderAttr("src", __props.src || void 0)}${ssrRenderAttr("srcset", srcset.value)}${ssrRenderAttr("sizes", srcset.value ? __props.sizes || "auto, 100vw" : void 0)}${ssrRenderAttr("alt", __props.alt || __props.title)} class="${ssrRenderClass([{ "asset-contain": __props.contain || __props.variant }, "media-cover-image"])}" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-v-8098fed3>`);
-			else _push(`<div class="cover-placeholder" role="img"${ssrRenderAttr("aria-label", __props.title + ": " + _ctx.$t(statusKey.value))}${ssrRenderAttr("data-image-status", imageStatus.value)} data-v-8098fed3><small class="cover-status" data-v-8098fed3>${ssrInterpolate(_ctx.$t(statusKey.value))}</small></div>`);
-			if (__props.kind && (!__props.compactMissing || hasImage.value)) _push(`<span class="cover-kind" data-v-8098fed3>${ssrInterpolate(__props.kind)}</span>`);
+				"media-cover--compact": __props.compactMissing && !hasImage.value
+			}] }, _attrs))} data-v-5b46c9cd><div class="media-cover-frame" data-v-5b46c9cd>`);
+			if (hasImage.value) _push(`<img${ssrRenderAttr("src", __props.src || void 0)}${ssrRenderAttr("srcset", srcset.value)}${ssrRenderAttr("sizes", srcset.value ? __props.sizes || "auto, 100vw" : void 0)}${ssrRenderAttr("alt", __props.alt || __props.title)}${ssrRenderAttr("data-game-id", __props.gameId)}${ssrRenderAttr("data-game-art-role", __props.gameArtRole)} class="${ssrRenderClass([{ "asset-contain": __props.contain || __props.variant }, "media-cover-image"])}" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-v-5b46c9cd>`);
+			else _push(`<div class="cover-placeholder" role="img"${ssrRenderAttr("aria-label", __props.title + ": " + _ctx.$t(statusKey.value))}${ssrRenderAttr("data-image-status", imageStatus.value)} data-v-5b46c9cd><small class="cover-status" data-v-5b46c9cd>${ssrInterpolate(_ctx.$t(statusKey.value))}</small></div>`);
+			if (__props.kind && (!__props.compactMissing || hasImage.value)) _push(`<span class="cover-kind" data-v-5b46c9cd>${ssrInterpolate(__props.kind)}</span>`);
 			else _push(`<!---->`);
 			_push(`</div>`);
-			if (hasImage.value && __props.credit) _push(`<small class="media-cover-credit" data-v-8098fed3>${ssrInterpolate(__props.credit)}</small>`);
+			if (hasImage.value && __props.credit) _push(`<small class="media-cover-credit" data-v-5b46c9cd>${ssrInterpolate(__props.credit)}</small>`);
 			else _push(`<!---->`);
 			_push(`</div>`);
 		};
 	}
 });
 // src/components/MediaCover.vue
-var _sfc_setup$6 = MediaCover_vue_vue_type_script_setup_true_lang_default.setup;
+var _sfc_setup$8 = MediaCover_vue_vue_type_script_setup_true_lang_default.setup;
 MediaCover_vue_vue_type_script_setup_true_lang_default.setup = (props, ctx) => {
 	const ssrContext = useSSRContext();
 	(ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("src/components/MediaCover.vue");
-	return _sfc_setup$6 ? _sfc_setup$6(props, ctx) : void 0;
+	return _sfc_setup$8 ? _sfc_setup$8(props, ctx) : void 0;
 };
-var MediaCover_default = /*#__PURE__*/ _plugin_vue_export_helper_default(MediaCover_vue_vue_type_script_setup_true_lang_default, [["__scopeId", "data-v-8098fed3"]]);
+var MediaCover_default = /*#__PURE__*/ _plugin_vue_export_helper_default(MediaCover_vue_vue_type_script_setup_true_lang_default, [["__scopeId", "data-v-5b46c9cd"]]);
 // node_modules/.pnpm/reka-ui@2.12.0_vue@3.5.47_typescript@5.9.3_/node_modules/reka-ui/dist/shared/disabledAttr.js
 /**
 * Whether `disabled: false` can be dropped on this tag: a plain element without the property would
@@ -11367,11 +13809,11 @@ var Button_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defineCom
 	}
 });
 // src/components/ui/button/Button.vue
-var _sfc_setup$5 = Button_vue_vue_type_script_setup_true_lang_default.setup;
+var _sfc_setup$7 = Button_vue_vue_type_script_setup_true_lang_default.setup;
 Button_vue_vue_type_script_setup_true_lang_default.setup = (props, ctx) => {
 	const ssrContext = useSSRContext();
 	(ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("src/components/ui/button/Button.vue");
-	return _sfc_setup$5 ? _sfc_setup$5(props, ctx) : void 0;
+	return _sfc_setup$7 ? _sfc_setup$7(props, ctx) : void 0;
 };
 var Button_default = Button_vue_vue_type_script_setup_true_lang_default;
 // src/components/ui/button/index.ts
@@ -11445,11 +13887,11 @@ var EmptyPanel_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 	}
 });
 // src/components/EmptyPanel.vue
-var _sfc_setup$4 = EmptyPanel_vue_vue_type_script_setup_true_lang_default.setup;
+var _sfc_setup$6 = EmptyPanel_vue_vue_type_script_setup_true_lang_default.setup;
 EmptyPanel_vue_vue_type_script_setup_true_lang_default.setup = (props, ctx) => {
 	const ssrContext = useSSRContext();
 	(ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("src/components/EmptyPanel.vue");
-	return _sfc_setup$4 ? _sfc_setup$4(props, ctx) : void 0;
+	return _sfc_setup$6 ? _sfc_setup$6(props, ctx) : void 0;
 };
 var EmptyPanel_default = EmptyPanel_vue_vue_type_script_setup_true_lang_default;
 // src/components/ui/skeleton/Skeleton.vue?vue&type=script&setup=true&lang.ts
@@ -11474,11 +13916,11 @@ var Skeleton_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defineC
 	}
 });
 // src/components/ui/skeleton/Skeleton.vue
-var _sfc_setup$3 = Skeleton_vue_vue_type_script_setup_true_lang_default.setup;
+var _sfc_setup$5 = Skeleton_vue_vue_type_script_setup_true_lang_default.setup;
 Skeleton_vue_vue_type_script_setup_true_lang_default.setup = (props, ctx) => {
 	const ssrContext = useSSRContext();
 	(ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("src/components/ui/skeleton/Skeleton.vue");
-	return _sfc_setup$3 ? _sfc_setup$3(props, ctx) : void 0;
+	return _sfc_setup$5 ? _sfc_setup$5(props, ctx) : void 0;
 };
 var Skeleton_default = Skeleton_vue_vue_type_script_setup_true_lang_default;
 // src/components/StorefrontSearch.vue?vue&type=script&setup=true&lang.ts
@@ -11493,7 +13935,6 @@ var StorefrontSearch_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/
 	},
 	setup(__props) {
 		const props = __props;
-		const gameCovers = computed(() => new Map(props.games?.map((game) => [String(game.id), game])));
 		const articleCovers = computed(() => new Map(props.articles?.map((article) => [article.slug, article])));
 		const { locale, t } = useI18n();
 		const route = useRoute();
@@ -11533,12 +13974,14 @@ var StorefrontSearch_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/
 		};
 		const items = computed(() => {
 			if (result.value) return result.value.items.map((item) => ({
-				cover: item.kind === "game" ? gameCovers.value.get(item.ref) : [
+				cover: [
 					"news",
 					"skin",
 					"event",
 					"promotion"
 				].includes(item.kind) && !item.is_sample ? articleCovers.value.get(item.ref) : void 0,
+				isGame: item.kind === "game" || item.kind === "package",
+				logo: gameSearchLogo(item, props.games),
 				name: item.name,
 				kind: t(kindLabel[item.kind]),
 				to: item.route,
@@ -11546,7 +13989,14 @@ var StorefrontSearch_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/
 			}));
 			return pending.value && page.value === 1 ? props.fallback.map((item) => ({
 				...item,
-				cover: void 0
+				cover: void 0,
+				isGame: !!item.gameRef,
+				logo: item.gameRef ? gameSearchLogo({
+					kind: "game",
+					ref: item.gameRef,
+					name: item.name,
+					route: item.to
+				}, props.games) : void 0
 			})) : [];
 		});
 		const pageCount = computed(() => result.value ? Math.max(1, Math.ceil(result.value.total / result.value.size)) : 1);
@@ -11589,23 +14039,29 @@ var StorefrontSearch_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/
 				class: "surface storefront-search-results",
 				"aria-labelledby": unref(heading),
 				"aria-busy": pending.value
-			}, _attrs))} data-v-526ad1e2><div class="section-heading" data-v-526ad1e2><h2${ssrRenderAttr("id", unref(heading))} data-v-526ad1e2>${ssrInterpolate(unref(t)("ui.searchResults"))} · ${ssrInterpolate(__props.query)}</h2><button type="button" data-v-526ad1e2>${ssrInterpolate(unref(t)("ui.clearSearch"))}</button></div>`);
-			if (pending.value) _push(`<p role="status" data-v-526ad1e2>${ssrInterpolate(unref(t)("adminCenter.loading"))}</p>`);
+			}, _attrs))} data-v-a8f8c864><div class="section-heading" data-v-a8f8c864><h2${ssrRenderAttr("id", unref(heading))} data-v-a8f8c864>${ssrInterpolate(unref(t)("ui.searchResults"))} · ${ssrInterpolate(__props.query)}</h2><button type="button" data-v-a8f8c864>${ssrInterpolate(unref(t)("ui.clearSearch"))}</button></div>`);
+			if (pending.value) _push(`<p role="status" data-v-a8f8c864>${ssrInterpolate(unref(t)("adminCenter.loading"))}</p>`);
 			else if (error.value) {
-				_push(`<p role="alert" data-v-526ad1e2>${ssrInterpolate(error.value)} `);
-				if (!invalidQuery.value) _push(`<button type="button" data-v-526ad1e2>${ssrInterpolate(unref(t)("ui.retry"))}</button>`);
+				_push(`<p role="alert" data-v-a8f8c864>${ssrInterpolate(error.value)} `);
+				if (!invalidQuery.value) _push(`<button type="button" data-v-a8f8c864>${ssrInterpolate(unref(t)("ui.retry"))}</button>`);
 				else _push(`<!---->`);
 				_push(`</p>`);
-			} else if (!items.value.length) _push(`<p role="status" data-v-526ad1e2>${ssrInterpolate(unref(t)("ui.noResults"))}</p>`);
+			} else if (!items.value.length) _push(`<p role="status" data-v-a8f8c864>${ssrInterpolate(unref(t)("ui.noResults"))}</p>`);
 			else _push(`<!---->`);
 			if (items.value.length) {
-				_push(`<ul class="search-results" data-v-526ad1e2><!--[-->`);
+				_push(`<ul class="search-results" data-v-a8f8c864><!--[-->`);
 				ssrRenderList(items.value, (item, index) => {
-					_push(`<li data-v-526ad1e2>`);
+					_push(`<li data-v-a8f8c864>`);
 					_push(ssrRenderComponent(_component_LocaleLink, { to: item.to }, {
 						default: withCtx((_, _push, _parent, _scopeId) => {
 							if (_push) {
-								if (item.cover?.image) _push(ssrRenderComponent(MediaCover_default, {
+								if (item.isGame) _push(ssrRenderComponent(OfficialGameLogo_default, {
+									class: "search-cover",
+									logo: item.logo,
+									name: item.name,
+									decorative: ""
+								}, null, _parent, _scopeId));
+								else if (item.cover?.image) _push(ssrRenderComponent(MediaCover_default, {
 									class: "search-cover",
 									src: item.cover.image,
 									title: item.name,
@@ -11614,18 +14070,24 @@ var StorefrontSearch_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/
 									sizes: "52px"
 								}, null, _parent, _scopeId));
 								else _push(`<!---->`);
-								_push(`<div class="result-name" data-v-526ad1e2${_scopeId}>${ssrInterpolate(item.name)} `);
-								if (item.is_sample) _push(`<small class="search-result-sample" data-v-526ad1e2${_scopeId}>${ssrInterpolate(unref(sampleLabel)(unref(locale)))}</small>`);
+								_push(`<div class="result-name" data-v-a8f8c864${_scopeId}>${ssrInterpolate(item.name)} `);
+								if (item.is_sample) _push(`<small class="search-result-sample" data-v-a8f8c864${_scopeId}>${ssrInterpolate(unref(sampleLabel)(unref(locale)))}</small>`);
 								else _push(`<!---->`);
-								_push(`</div><span data-v-526ad1e2${_scopeId}>${ssrInterpolate(item.kind)} `);
+								_push(`</div><span data-v-a8f8c864${_scopeId}>${ssrInterpolate(item.kind)} `);
 								_push(ssrRenderComponent(unref(ArrowRight), {
 									size: 14,
 									"aria-hidden": "true"
 								}, null, _parent, _scopeId));
 								_push(`</span>`);
 							} else return [
-								item.cover?.image ? (openBlock(), createBlock(MediaCover_default, {
+								item.isGame ? (openBlock(), createBlock(OfficialGameLogo_default, {
 									key: 0,
+									class: "search-cover",
+									logo: item.logo,
+									name: item.name,
+									decorative: ""
+								}, null, 8, ["logo", "name"])) : item.cover?.image ? (openBlock(), createBlock(MediaCover_default, {
+									key: 1,
 									class: "search-cover",
 									src: item.cover.image,
 									title: item.name,
@@ -11654,7 +14116,7 @@ var StorefrontSearch_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/
 				_push(`<!--]--></ul>`);
 			} else _push(`<!---->`);
 			if (result.value && (page.value > 1 || hasNext.value)) {
-				_push(`<nav class="search-pages"${ssrRenderAttr("aria-label", unref(t)("ui.searchResults"))} data-v-526ad1e2>`);
+				_push(`<nav class="search-pages"${ssrRenderAttr("aria-label", unref(t)("ui.searchResults"))} data-v-a8f8c864>`);
 				if (page.value > 1) _push(ssrRenderComponent(_component_LocaleLink, {
 					to: pageLink(Math.min(page.value - 1, pageCount.value)),
 					"aria-current-value": "false"
@@ -11666,7 +14128,7 @@ var StorefrontSearch_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/
 					_: 1
 				}, _parent));
 				else _push(`<!---->`);
-				if (page.value <= pageCount.value) _push(`<span aria-current="page" data-v-526ad1e2>${ssrInterpolate(page.value)} / ${ssrInterpolate(pageCount.value)}</span>`);
+				if (page.value <= pageCount.value) _push(`<span aria-current="page" data-v-a8f8c864>${ssrInterpolate(page.value)} / ${ssrInterpolate(pageCount.value)}</span>`);
 				else _push(`<!---->`);
 				if (hasNext.value) _push(ssrRenderComponent(_component_LocaleLink, {
 					to: pageLink(page.value + 1),
@@ -11686,36 +14148,48 @@ var StorefrontSearch_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/
 	}
 });
 // src/components/StorefrontSearch.vue
-var _sfc_setup$2 = StorefrontSearch_vue_vue_type_script_setup_true_lang_default.setup;
+var _sfc_setup$4 = StorefrontSearch_vue_vue_type_script_setup_true_lang_default.setup;
 StorefrontSearch_vue_vue_type_script_setup_true_lang_default.setup = (props, ctx) => {
 	const ssrContext = useSSRContext();
 	(ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("src/components/StorefrontSearch.vue");
-	return _sfc_setup$2 ? _sfc_setup$2(props, ctx) : void 0;
+	return _sfc_setup$4 ? _sfc_setup$4(props, ctx) : void 0;
 };
-var StorefrontSearch_default = /*#__PURE__*/ _plugin_vue_export_helper_default(StorefrontSearch_vue_vue_type_script_setup_true_lang_default, [["__scopeId", "data-v-526ad1e2"]]);
+var StorefrontSearch_default = /*#__PURE__*/ _plugin_vue_export_helper_default(StorefrontSearch_vue_vue_type_script_setup_true_lang_default, [["__scopeId", "data-v-a8f8c864"]]);
 // src/components/HomepageMarketCards.vue?vue&type=script&setup=true&lang.ts
 var HomepageMarketCards_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defineComponent({
 	__name: "HomepageMarketCards",
 	__ssrInlineRender: true,
+	props: { preview: { type: Boolean } },
 	setup(__props) {
-		const visibleMarkets = computed(() => marketNavigation.filter(({ href }) => websiteSettings.value.markets[marketSettingByHref[href]]));
+		const props = __props;
+		const previewMarkets = [
+			"/preview/games",
+			"/preview/social",
+			"/preview/accounts",
+			"/preview/gear",
+			"/preview/memberships"
+		];
+		const visibleMarkets = computed(() => marketNavigation.map((market, index) => ({
+			...market,
+			target: props.preview ? previewMarkets[index] : market.href
+		})).filter(({ href }) => props.preview || websiteSettings.value.markets[marketSettingByHref[href]]));
 		return (_ctx, _push, _parent, _attrs) => {
 			if (visibleMarkets.value.length) {
 				_push(`<nav${ssrRenderAttrs(mergeProps({
 					class: "market-nav-grid homepage-market-navigation",
 					"aria-label": _ctx.$t("ui.mainNavigation")
-				}, _attrs))}><!--[-->`);
+				}, _attrs))} data-v-c5c8fc8e><!--[-->`);
 				ssrRenderList(visibleMarkets.value, (item) => {
 					_push(ssrRenderComponent(LocaleLink_default, {
 						key: item.href,
 						class: "market-nav-card",
-						to: item.href
+						to: item.target
 					}, {
 						default: withCtx((_, _push, _parent, _scopeId) => {
 							if (_push) {
-								_push(`<span class="market-nav-icon"${_scopeId}>`);
+								_push(`<span class="market-nav-icon" data-v-c5c8fc8e${_scopeId}>`);
 								ssrRenderVNode(_push, createVNode(resolveDynamicComponent(item.icon), { "aria-hidden": "true" }, null), _parent, _scopeId);
-								_push(`</span><span class="market-nav-label"${_scopeId}>${ssrInterpolate(_ctx.$t(`${item.group}.${item.label}`))}</span>`);
+								_push(`</span><span class="market-nav-label" data-v-c5c8fc8e${_scopeId}>${ssrInterpolate(_ctx.$t(`${item.group}.${item.label}`))}</span>`);
 							} else return [createVNode("span", { class: "market-nav-icon" }, [(openBlock(), createBlock(resolveDynamicComponent(item.icon), { "aria-hidden": "true" }))]), createVNode("span", { class: "market-nav-label" }, toDisplayString$1(_ctx.$t(`${item.group}.${item.label}`)), 1)];
 						}),
 						_: 2
@@ -11727,15 +14201,495 @@ var HomepageMarketCards_vue_vue_type_script_setup_true_lang_default = /*@__PURE_
 	}
 });
 // src/components/HomepageMarketCards.vue
-var _sfc_setup$1 = HomepageMarketCards_vue_vue_type_script_setup_true_lang_default.setup;
+var _sfc_setup$3 = HomepageMarketCards_vue_vue_type_script_setup_true_lang_default.setup;
 HomepageMarketCards_vue_vue_type_script_setup_true_lang_default.setup = (props, ctx) => {
 	const ssrContext = useSSRContext();
 	(ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("src/components/HomepageMarketCards.vue");
+	return _sfc_setup$3 ? _sfc_setup$3(props, ctx) : void 0;
+};
+var HomepageMarketCards_default = /*#__PURE__*/ _plugin_vue_export_helper_default(HomepageMarketCards_vue_vue_type_script_setup_true_lang_default, [["__scopeId", "data-v-c5c8fc8e"]]);
+// src/assets/homepage/socialone-gaming-hero.webp
+var socialone_gaming_hero_default = "/v4/assets/socialone-gaming-hero-C9ycGOBy.webp";
+// src/components/HomepageHero.vue?vue&type=script&setup=true&lang.ts
+var HomepageHero_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defineComponent({
+	__name: "HomepageHero",
+	__ssrInlineRender: true,
+	props: {
+		image: {},
+		subtitle: {}
+	},
+	setup(__props) {
+		return (_ctx, _push, _parent, _attrs) => {
+			_push(`<section${ssrRenderAttrs(mergeProps({
+				class: "homepage-hero",
+				"data-hero-layout": "responsive",
+				"aria-labelledby": "homepage-title"
+			}, _attrs))} data-v-eeb8501c><img class="hero-artwork"${ssrRenderAttr("src", __props.image || unref(socialone_gaming_hero_default))} width="1536" height="1024" alt="" fetchpriority="high" data-v-eeb8501c><div class="homepage-hero-copy" data-v-eeb8501c><h1 id="homepage-title" data-v-eeb8501c>`);
+			ssrRenderSlot(_ctx.$slots, "default", {}, null, _push, _parent, "data-v-eeb8501c-s");
+			_push(`</h1>`);
+			if (__props.subtitle) _push(`<p data-v-eeb8501c>${ssrInterpolate(__props.subtitle)}</p>`);
+			else _push(`<!---->`);
+			_push(`<div class="homepage-hero-actions" data-v-eeb8501c>`);
+			ssrRenderSlot(_ctx.$slots, "actions", {}, null, _push, _parent, "data-v-eeb8501c-s");
+			_push(`</div>`);
+			ssrRenderSlot(_ctx.$slots, "note", {}, null, _push, _parent, "data-v-eeb8501c-s");
+			_push(`</div></section>`);
+		};
+	}
+});
+// src/components/HomepageHero.vue
+var _sfc_setup$2 = HomepageHero_vue_vue_type_script_setup_true_lang_default.setup;
+HomepageHero_vue_vue_type_script_setup_true_lang_default.setup = (props, ctx) => {
+	const ssrContext = useSSRContext();
+	(ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("src/components/HomepageHero.vue");
+	return _sfc_setup$2 ? _sfc_setup$2(props, ctx) : void 0;
+};
+var HomepageHero_default = /*#__PURE__*/ _plugin_vue_export_helper_default(HomepageHero_vue_vue_type_script_setup_true_lang_default, [["__scopeId", "data-v-eeb8501c"]]);
+// src/assets/homepage/line-brand-icon.png
+var line_brand_icon_default = "/v4/assets/line-brand-icon-BNVuasFE.png";
+// src/assets/preview-atlas/headphones.jpg
+var headphones_default = "/v4/assets/headphones-Cx-CaIgV.jpg";
+// src/assets/classifieds/m03-hero.jpg
+var m03_hero_default = "/v4/assets/m03-hero-CA7dGsdv.jpg";
+// src/assets/membership/hbo-max.webp
+var hbo_max_default = "/v4/assets/hbo-max-DX8ggtIf.webp";
+// src/assets/membership/netflix.webp
+var netflix_default = "data:image/webp;base64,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";
+// src/assets/membership/youtube.webp
+var youtube_default = "data:image/webp;base64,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";
+// src/assets/membership/disney-plus.webp
+var disney_plus_default = "data:image/webp;base64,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";
+// src/assets/membership/chatgpt.webp
+var chatgpt_default = "data:image/webp;base64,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";
+// src/assets/membership/gemini.webp
+var gemini_default = "/v4/assets/gemini-DKpdsaly.webp";
+// src/assets/membership/notion.webp
+var notion_default = "/v4/assets/notion-DU_oUTcE.webp";
+// src/assets/membership/figma.webp
+var figma_default = "data:image/webp;base64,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";
+// src/assets/membership/spotify.webp
+var spotify_default = "data:image/webp;base64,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";
+// src/assets/membership/dropbox.webp
+var dropbox_default = "data:image/webp;base64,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";
+// src/services/membership-workspace.ts
+var language = (th, en) => ({
+	th,
+	en
+});
+var workspaceCategories = [
+	{
+		id: "streaming",
+		label: language("สตรีมมิง", "Streaming")
+	},
+	{
+		id: "ai",
+		label: language("AI", "AI")
+	},
+	{
+		id: "productivity",
+		label: language("ทำงาน", "Productivity")
+	},
+	{
+		id: "creative",
+		label: language("งานสร้างสรรค์", "Creative Tools")
+	},
+	{
+		id: "digital",
+		label: language("บริการดิจิทัล", "Digital Services")
+	}
+];
+var month = language("รายเดือน", "Monthly");
+var days30 = language("30 วัน", "30 days");
+var year = language("รายปี", "Yearly");
+var workspacePlatforms = [
+	{
+		id: "hbo-max",
+		name: "HBO Max",
+		category: "streaming",
+		logo: hbo_max_default,
+		destination: "https://www.hbomax.com/th/th",
+		plans: [
+			{
+				id: "hbo-4k",
+				title: "HBO Max 4K",
+				duration: days30,
+				feature: language("ภาพ 4K UHD · โปรไฟล์ส่วนตัว", "4K UHD · Personal profile"),
+				price: 99,
+				regularPrice: 299
+			},
+			{
+				id: "hbo-hd",
+				title: "HBO Max HD",
+				duration: days30,
+				feature: language("ภาพ Full HD · ดูบนอุปกรณ์ที่รองรับ", "Full HD · Supported devices"),
+				price: 59,
+				regularPrice: 199
+			},
+			{
+				id: "hbo-monthly",
+				title: "HBO Max Standard",
+				duration: month,
+				feature: language("เลือกดูซีรีส์และภาพยนตร์", "Film and series library"),
+				price: 149,
+				regularPrice: 199
+			},
+			{
+				id: "hbo-yearly",
+				title: "HBO Max Premium",
+				duration: year,
+				feature: language("ภาพ 4K · เหมาะกับการใช้งานต่อเนื่อง", "4K · Designed for ongoing viewing"),
+				price: 1450
+			}
+		]
+	},
+	{
+		id: "netflix",
+		name: "Netflix",
+		category: "streaming",
+		logo: netflix_default,
+		destination: "https://help.netflix.com/th/node/24926",
+		plans: [{
+			id: "netflix-standard",
+			title: "Netflix Standard",
+			duration: month,
+			feature: language("ภาพ Full HD · ภาพยนตร์และซีรีส์", "Full HD · Movies and series"),
+			price: 179,
+			regularPrice: 219
+		}, {
+			id: "netflix-premium",
+			title: "Netflix Premium",
+			duration: month,
+			feature: language("ภาพ 4K UHD · โปรไฟล์ส่วนตัว", "4K UHD · Personal profile"),
+			price: 289
+		}]
+	},
+	{
+		id: "youtube",
+		name: "YouTube",
+		category: "streaming",
+		logo: youtube_default,
+		destination: "https://www.youtube.com/premium",
+		plans: [{
+			id: "youtube-premium",
+			title: "YouTube Premium",
+			duration: month,
+			feature: language("ดูวิดีโอแบบไม่มีโฆษณา", "Ad-free videos"),
+			price: 129
+		}, {
+			id: "youtube-music",
+			title: "YouTube Music Premium",
+			duration: month,
+			feature: language("เล่นเพลงเบื้องหลังบนอุปกรณ์ที่รองรับ", "Background music on supported devices"),
+			price: 99
+		}]
+	},
+	{
+		id: "disney-plus",
+		name: "Disney+",
+		category: "streaming",
+		logo: disney_plus_default,
+		destination: "https://www.disneyplus.com/",
+		plans: [{
+			id: "disney-monthly",
+			title: "Disney+ Monthly",
+			duration: month,
+			feature: language("รวมภาพยนตร์และซีรีส์สำหรับครอบครัว", "Film and family series library"),
+			price: 159
+		}, {
+			id: "disney-yearly",
+			title: "Disney+ Annual",
+			duration: year,
+			feature: language("รูปแบบสมาชิกระยะ 12 เดือน", "Twelve-month membership format"),
+			price: 1459
+		}]
+	},
+	{
+		id: "chatgpt",
+		name: "ChatGPT",
+		category: "ai",
+		logo: chatgpt_default,
+		destination: "https://chatgpt.com/pricing/",
+		plans: [{
+			id: "chatgpt-plus",
+			title: "ChatGPT Plus",
+			duration: month,
+			feature: language("ตัวอย่างแผนสำหรับเขียนและวิเคราะห์ไฟล์", "Example plan for writing and file analysis"),
+			price: 690
+		}]
+	},
+	{
+		id: "gemini",
+		name: "Google Gemini",
+		category: "ai",
+		logo: gemini_default,
+		destination: "https://one.google.com/about/google-ai-plans/",
+		plans: [{
+			id: "gemini-pro",
+			title: "Google AI Pro",
+			duration: month,
+			feature: language("ตัวอย่างแผนผู้ช่วย AI และพื้นที่จัดเก็บ", "Example AI assistant and storage plan"),
+			price: 649
+		}]
+	},
+	{
+		id: "notion",
+		name: "Notion",
+		category: "productivity",
+		logo: notion_default,
+		destination: "https://www.notion.com/pricing",
+		plans: [{
+			id: "notion-plus",
+			title: "Notion Plus",
+			duration: month,
+			feature: language("พื้นที่ทำงานสำหรับโน้ตและโปรเจกต์", "Workspace for notes and projects"),
+			price: 349
+		}, {
+			id: "notion-business",
+			title: "Notion Business",
+			duration: month,
+			feature: language("สิทธิ์และพื้นที่ทำงานของทีม", "Team access and workspace"),
+			price: 549
+		}]
+	},
+	{
+		id: "figma",
+		name: "Figma",
+		category: "creative",
+		logo: figma_default,
+		destination: "https://www.figma.com/pricing/",
+		plans: [{
+			id: "figma-professional",
+			title: "Figma Professional",
+			duration: month,
+			feature: language("ออกแบบ สร้างต้นแบบ และทำงานร่วมกัน", "Design, prototyping and collaboration"),
+			price: 449
+		}]
+	},
+	{
+		id: "spotify",
+		name: "Spotify",
+		category: "streaming",
+		logo: spotify_default,
+		destination: "https://www.spotify.com/th-th/premium/",
+		plans: [{
+			id: "spotify-individual",
+			title: "Spotify Premium Individual",
+			duration: month,
+			feature: language("ฟังเพลงแบบไม่มีโฆษณาสำหรับผู้ใช้หนึ่งคน", "Ad-free music for one listener"),
+			price: 129
+		}]
+	},
+	{
+		id: "dropbox",
+		name: "Dropbox",
+		category: "digital",
+		logo: dropbox_default,
+		destination: "https://www.dropbox.com/plans",
+		plans: [{
+			id: "dropbox-plus",
+			title: "Dropbox Plus",
+			duration: month,
+			feature: language("พื้นที่จัดเก็บและซิงก์ไฟล์", "Cloud storage and file sync"),
+			price: 319
+		}]
+	}
+];
+var providerPages = new Set(workspacePlatforms.flatMap((platform) => [platform.destination, ...platform.plans.map((plan) => plan.destination)].filter((url) => !!url)));
+function safeWorkspaceDestination(url) {
+	return url && providerPages.has(url) ? url : void 0;
+}
+// src/components/HomepageMarketsShowcase.vue?vue&type=script&setup=true&lang.ts
+var HomepageMarketsShowcase_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defineComponent({
+	__name: "HomepageMarketsShowcase",
+	__ssrInlineRender: true,
+	props: { preview: { type: Boolean } },
+	setup(__props) {
+		const props = __props;
+		const { t } = useI18n();
+		const networks = [
+			{
+				id: "facebook",
+				name: "Facebook",
+				glyph: UsersRound
+			},
+			{
+				id: "instagram",
+				name: "Instagram",
+				glyph: Camera
+			},
+			{
+				id: "tiktok",
+				name: "TikTok",
+				glyph: Music2
+			},
+			{
+				id: "youtube",
+				name: "YouTube",
+				glyph: Video
+			},
+			{
+				id: "x",
+				name: "X",
+				glyph: AtSign
+			},
+			{
+				id: "line",
+				name: "LINE",
+				logo: line_brand_icon_default
+			}
+		];
+		const showcases = [
+			{
+				setting: "accounts",
+				label: "common.marketGameAccounts",
+				live: "/game-accounts",
+				sample: "/preview/accounts/listings",
+				image: m03_hero_default,
+				icon: UsersRound
+			},
+			{
+				setting: "gear",
+				label: "common.marketGear",
+				live: "/offers/gear",
+				sample: "/preview/gear/catalog",
+				image: headphones_default,
+				icon: Headphones
+			},
+			{
+				setting: "membership",
+				label: "common.marketMembership",
+				live: "/offers/membership",
+				sample: "/preview/memberships/catalog",
+				icon: Radio
+			}
+		];
+		const membershipMarks = workspacePlatforms.filter((item) => item.logo && [
+			"hbo-max",
+			"netflix",
+			"disney-plus",
+			"chatgpt"
+		].includes(item.id));
+		const visibleShowcases = computed(() => showcases.filter((item) => props.preview || websiteSettings.value.markets[item.setting]));
+		const isSocialVisible = computed(() => props.preview || websiteSettings.value.markets.social);
+		return (_ctx, _push, _parent, _attrs) => {
+			if (isSocialVisible.value || visibleShowcases.value.length) {
+				_push(`<section${ssrRenderAttrs(mergeProps({
+					class: "homepage-market-showcase",
+					"aria-labelledby": "home-digital-heading"
+				}, _attrs))} data-v-176905b8><h2 id="home-digital-heading" data-v-176905b8>${ssrInterpolate(isSocialVisible.value ? unref(t)("common.marketSocial") : unref(t)("common.marketMembership"))}</h2>`);
+				if (isSocialVisible.value) {
+					_push(`<nav class="home-networks"${ssrRenderAttr("aria-label", unref(t)("common.marketSocial"))} data-v-176905b8><!--[-->`);
+					ssrRenderList(networks, (network) => {
+						_push(ssrRenderComponent(LocaleLink_default, {
+							key: network.id,
+							"data-network": network.id,
+							to: __props.preview ? {
+								path: "/preview/social/catalog",
+								query: { platform: network.id }
+							} : {
+								path: "/services",
+								query: { q: network.name }
+							}
+						}, {
+							default: withCtx((_, _push, _parent, _scopeId) => {
+								if (_push) {
+									if ("logo" in network) _push(`<img${ssrRenderAttr("src", network.logo)} width="40" height="40" alt="" loading="lazy" data-v-176905b8${_scopeId}>`);
+									else {
+										_push(`<span class="home-network-glyph" data-v-176905b8${_scopeId}>`);
+										ssrRenderVNode(_push, createVNode(resolveDynamicComponent(network.glyph), {
+											size: 20,
+											"aria-hidden": "true"
+										}, null), _parent, _scopeId);
+										_push(`</span>`);
+									}
+									_push(`<bdi data-v-176905b8${_scopeId}>${ssrInterpolate(network.name)}</bdi>`);
+								} else return ["logo" in network ? (openBlock(), createBlock("img", {
+									key: 0,
+									src: network.logo,
+									width: "40",
+									height: "40",
+									alt: "",
+									loading: "lazy"
+								}, null, 8, ["src"])) : (openBlock(), createBlock("span", {
+									key: 1,
+									class: "home-network-glyph"
+								}, [(openBlock(), createBlock(resolveDynamicComponent(network.glyph), {
+									size: 20,
+									"aria-hidden": "true"
+								}))])), createVNode("bdi", null, toDisplayString$1(network.name), 1)];
+							}),
+							_: 2
+						}, _parent));
+					});
+					_push(`<!--]--></nav>`);
+				} else _push(`<!---->`);
+				if (visibleShowcases.value.length) {
+					_push(`<div class="home-showcase-grid" data-v-176905b8><!--[-->`);
+					ssrRenderList(visibleShowcases.value, (item) => {
+						_push(ssrRenderComponent(LocaleLink_default, {
+							key: item.setting,
+							to: __props.preview ? item.sample : item.live,
+							class: "home-showcase-card"
+						}, {
+							default: withCtx((_, _push, _parent, _scopeId) => {
+								if (_push) {
+									if ("image" in item) _push(`<img${ssrRenderAttr("src", item.image)} width="508" height="338" alt="" loading="lazy" data-v-176905b8${_scopeId}>`);
+									else {
+										_push(`<span class="home-showcase-platforms" data-v-176905b8${_scopeId}><!--[-->`);
+										ssrRenderList(unref(membershipMarks), (platform) => {
+											_push(`<img${ssrRenderAttr("src", platform.logo)}${ssrRenderAttr("alt", platform.name)} width="48" height="48" loading="lazy" data-v-176905b8${_scopeId}>`);
+										});
+										_push(`<!--]--></span>`);
+									}
+									_push(`<span class="home-showcase-caption" data-v-176905b8${_scopeId}>`);
+									ssrRenderVNode(_push, createVNode(resolveDynamicComponent(item.icon), {
+										size: 18,
+										"aria-hidden": "true"
+									}, null), _parent, _scopeId);
+									_push(`${ssrInterpolate(unref(t)(item.label))}</span>`);
+								} else return ["image" in item ? (openBlock(), createBlock("img", {
+									key: 0,
+									src: item.image,
+									width: "508",
+									height: "338",
+									alt: "",
+									loading: "lazy"
+								}, null, 8, ["src"])) : (openBlock(), createBlock("span", {
+									key: 1,
+									class: "home-showcase-platforms"
+								}, [(openBlock(true), createBlock(Fragment, null, renderList(unref(membershipMarks), (platform) => {
+									return openBlock(), createBlock("img", {
+										key: platform.id,
+										src: platform.logo,
+										alt: platform.name,
+										width: "48",
+										height: "48",
+										loading: "lazy"
+									}, null, 8, ["src", "alt"]);
+								}), 128))])), createVNode("span", { class: "home-showcase-caption" }, [(openBlock(), createBlock(resolveDynamicComponent(item.icon), {
+									size: 18,
+									"aria-hidden": "true"
+								})), createTextVNode(toDisplayString$1(unref(t)(item.label)), 1)])];
+							}),
+							_: 2
+						}, _parent));
+					});
+					_push(`<!--]--></div>`);
+				} else _push(`<!---->`);
+				_push(`</section>`);
+			} else _push(`<!---->`);
+		};
+	}
+});
+// src/components/HomepageMarketsShowcase.vue
+var _sfc_setup$1 = HomepageMarketsShowcase_vue_vue_type_script_setup_true_lang_default.setup;
+HomepageMarketsShowcase_vue_vue_type_script_setup_true_lang_default.setup = (props, ctx) => {
+	const ssrContext = useSSRContext();
+	(ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("src/components/HomepageMarketsShowcase.vue");
 	return _sfc_setup$1 ? _sfc_setup$1(props, ctx) : void 0;
 };
-var HomepageMarketCards_default = HomepageMarketCards_vue_vue_type_script_setup_true_lang_default;
+var HomepageMarketsShowcase_default = /*#__PURE__*/ _plugin_vue_export_helper_default(HomepageMarketsShowcase_vue_vue_type_script_setup_true_lang_default, [["__scopeId", "data-v-176905b8"]]);
 // src/pages/Storefront.vue?vue&type=script&setup=true&lang.ts
-var featuredCoverSizes = "auto, (max-width: 760px) 45vw, (max-width: 1280px) 23vw, 294px";
 var catalogCoverSizes = "auto, (max-width: 640px) 45vw, (max-width: 1000px) 30vw, (max-width: 1280px) 23vw, 294px";
 var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defineComponent({
 	__name: "Storefront",
@@ -11773,6 +14727,7 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 			["YouTube", websiteSettings.value.contact.youtube_url]
 		].filter((item) => !!item[1]));
 		const hero = computed(() => websiteSettings.value.hero);
+		const showShowcaseAfterMarket = computed(() => !enabledSections.value.some(({ id }) => id === "featured_games") || !websiteSettings.value.markets.games);
 		const heroTargetEnabled = computed(() => !marketNavigation.some(({ href }) => isMarketPathActive(hero.value.link.split(/[?#]/)[0] || "/", href) && !websiteSettings.value.markets[marketSettingByHref[href]]));
 		function chosen(items, ids) {
 			const byId = new Map(items.map((item) => [String(item.id), item]));
@@ -11785,15 +14740,11 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 		});
 		const featuredGames = computed(() => {
 			const choices = websiteSettings.value.home.featured_game_ids;
-			if (choices.length) return chosen(games.value, choices);
-			const popular = games.value.filter((g) => g.popular === true || g.popular === 1);
-			const seenImages = /* @__PURE__ */ new Set();
-			return [...popular.filter((game) => {
-				if (!game.image || seenImages.has(game.image)) return false;
-				seenImages.add(game.image);
-				return true;
-			}), ...popular.filter((game) => !game.image)].slice(0, 4);
+			return featuredGamesWithArt(choices.length ? chosen(games.value, choices) : games.value.filter((g) => g.popular === true || g.popular === 1), games.value, 7, "logo");
 		});
+		function cardLogo(game) {
+			return resolveGameArt(game).logo;
+		}
 		const news = computed(() => articles.value.filter((a) => ![
 			"skin",
 			"event",
@@ -11852,81 +14803,112 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 				articles: articles.value
 			}, null, _parent));
 			else _push(`<!---->`);
-			if (error.value) _push(`<p role="alert" data-v-03f3abee>${ssrInterpolate(error.value)} <button data-v-03f3abee>${ssrInterpolate(_ctx.$t("ui.retry"))}</button></p>`);
+			if (error.value) _push(`<p role="alert" data-v-6b1c19fc>${ssrInterpolate(error.value)} <button data-v-6b1c19fc>${ssrInterpolate(_ctx.$t("ui.retry"))}</button></p>`);
 			else _push(`<!---->`);
 			_push(`<!--[-->`);
 			ssrRenderList(enabledSections.value, (block) => {
 				_push(`<!--[-->`);
-				if (block.id === "hero") {
-					_push(`<section class="electric-hero" data-hero-layout="responsive" data-v-03f3abee><picture class="hero-visual" data-v-03f3abee>`);
-					if (!hero.value.image_url) _push(`<source${ssrRenderAttr("srcset", socialone_controller_banner_default)} type="image/webp" data-v-03f3abee>`);
-					else _push(`<!---->`);
-					if (hero.value.image_url) _push(`<img class="hero-artwork"${ssrRenderAttr("src", hero.value.image_url)} width="1672" height="941" alt="" fetchpriority="high" data-v-03f3abee>`);
-					else _push(`<img class="hero-artwork"${ssrRenderAttr("src", socialone_hero_controller_default)} width="1672" height="941" alt="" fetchpriority="high" data-v-03f3abee>`);
-					_push(`</picture><div class="hero-copy" data-v-03f3abee>`);
-					if (hero.value.title || block.title) _push(`<h1 data-v-03f3abee>${ssrInterpolate(hero.value.title || block.title)}</h1>`);
-					else if (unref(snapshot)?.translation?.title) _push(`<h1 data-v-03f3abee>${ssrInterpolate(unref(snapshot).translation.title)}</h1>`);
-					else _push(`<h1 data-v-03f3abee>${ssrInterpolate(unref(t)("common.headline1"))} <em data-v-03f3abee>${ssrInterpolate(unref(t)("common.headline2"))}</em></h1>`);
-					_push(`<p data-v-03f3abee>${ssrInterpolate(hero.value.subtitle || block.subtitle || unref(snapshot)?.translation?.description || unref(t)("common.subtitle"))}</p><div class="hero-actions" data-v-03f3abee>`);
-					if (heroTargetEnabled.value) _push(ssrRenderComponent(unref(Button_default), {
-						"as-child": "",
-						size: "lg"
-					}, {
-						default: withCtx((_, _push, _parent, _scopeId) => {
-							if (_push) _push(ssrRenderComponent(_component_LocaleLink, { to: hero.value.link }, {
+				if (block.id === "hero") _push(ssrRenderComponent(HomepageHero_default, {
+					image: hero.value.image_url,
+					subtitle: hero.value.subtitle || block.subtitle || unref(snapshot)?.translation?.description || unref(t)("common.subtitle")
+				}, {
+					actions: withCtx((_, _push, _parent, _scopeId) => {
+						if (_push) {
+							if (heroTargetEnabled.value) _push(ssrRenderComponent(_component_LocaleLink, { to: hero.value.link }, {
 								default: withCtx((_, _push, _parent, _scopeId) => {
 									if (_push) {
 										_push(`${ssrInterpolate(unref(t)("common.cta"))} `);
-										_push(ssrRenderComponent(unref(ArrowRight), { size: 18 }, null, _parent, _scopeId));
-									} else return [createTextVNode(toDisplayString$1(unref(t)("common.cta")) + " ", 1), createVNode(unref(ArrowRight), { size: 18 })];
+										_push(ssrRenderComponent(unref(ArrowRight), {
+											size: 17,
+											"aria-hidden": "true"
+										}, null, _parent, _scopeId));
+									} else return [createTextVNode(toDisplayString$1(unref(t)("common.cta")) + " ", 1), createVNode(unref(ArrowRight), {
+										size: 17,
+										"aria-hidden": "true"
+									})];
 								}),
 								_: 2
 							}, _parent, _scopeId));
-							else return [createVNode(_component_LocaleLink, { to: hero.value.link }, {
-								default: withCtx(() => [createTextVNode(toDisplayString$1(unref(t)("common.cta")) + " ", 1), createVNode(unref(ArrowRight), { size: 18 })]),
-								_: 1
-							}, 8, ["to"])];
-						}),
-						_: 2
-					}, _parent));
-					else _push(`<!---->`);
-					if (unref(websiteSettings).markets.accounts) _push(ssrRenderComponent(_component_LocaleLink, {
-						class: "hero-secondary",
-						to: "/game-accounts"
-					}, {
-						default: withCtx((_, _push, _parent, _scopeId) => {
-							if (_push) {
-								_push(`${ssrInterpolate(unref(t)("common.marketGameAccounts"))} `);
-								_push(ssrRenderComponent(unref(Gamepad2), {
-									size: 17,
-									"aria-hidden": "true"
-								}, null, _parent, _scopeId));
-							} else return [createTextVNode(toDisplayString$1(unref(t)("common.marketGameAccounts")) + " ", 1), createVNode(unref(Gamepad2), {
+							else _push(`<!---->`);
+							if (unref(websiteSettings).markets.accounts) _push(ssrRenderComponent(_component_LocaleLink, {
+								class: "hero-secondary",
+								to: "/game-accounts"
+							}, {
+								default: withCtx((_, _push, _parent, _scopeId) => {
+									if (_push) {
+										_push(`${ssrInterpolate(unref(t)("common.marketGameAccounts"))} `);
+										_push(ssrRenderComponent(unref(Gamepad2), {
+											size: 17,
+											"aria-hidden": "true"
+										}, null, _parent, _scopeId));
+									} else return [createTextVNode(toDisplayString$1(unref(t)("common.marketGameAccounts")) + " ", 1), createVNode(unref(Gamepad2), {
+										size: 17,
+										"aria-hidden": "true"
+									})];
+								}),
+								_: 2
+							}, _parent, _scopeId));
+							else _push(`<!---->`);
+						} else return [heroTargetEnabled.value ? (openBlock(), createBlock(_component_LocaleLink, {
+							key: 0,
+							to: hero.value.link
+						}, {
+							default: withCtx(() => [createTextVNode(toDisplayString$1(unref(t)("common.cta")) + " ", 1), createVNode(unref(ArrowRight), {
 								size: 17,
 								"aria-hidden": "true"
-							})];
-						}),
-						_: 2
-					}, _parent));
-					else _push(`<!---->`);
-					_push(`</div><span class="hero-trust" data-v-03f3abee>`);
-					_push(ssrRenderComponent(unref(ShieldCheck), { size: 16 }, null, _parent));
-					_push(` ${ssrInterpolate(_ctx.$t("storefront.paymentUnavailable"))}</span></div></section>`);
-				} else _push(`<!---->`);
+							})]),
+							_: 1
+						}, 8, ["to"])) : createCommentVNode("", true), unref(websiteSettings).markets.accounts ? (openBlock(), createBlock(_component_LocaleLink, {
+							key: 1,
+							class: "hero-secondary",
+							to: "/game-accounts"
+						}, {
+							default: withCtx(() => [createTextVNode(toDisplayString$1(unref(t)("common.marketGameAccounts")) + " ", 1), createVNode(unref(Gamepad2), {
+								size: 17,
+								"aria-hidden": "true"
+							})]),
+							_: 1
+						})) : createCommentVNode("", true)];
+					}),
+					note: withCtx((_, _push, _parent, _scopeId) => {
+						if (_push) {
+							_push(`<span class="hero-trust" data-v-6b1c19fc${_scopeId}>`);
+							_push(ssrRenderComponent(unref(ShieldCheck), {
+								size: 16,
+								"aria-hidden": "true"
+							}, null, _parent, _scopeId));
+							_push(` ${ssrInterpolate(_ctx.$t("storefront.paymentUnavailable"))}</span>`);
+						} else return [createVNode("span", { class: "hero-trust" }, [createVNode(unref(ShieldCheck), {
+							size: 16,
+							"aria-hidden": "true"
+						}), createTextVNode(" " + toDisplayString$1(_ctx.$t("storefront.paymentUnavailable")), 1)])];
+					}),
+					default: withCtx((_, _push, _parent, _scopeId) => {
+						if (_push) {
+							if (hero.value.title || block.title) _push(`<!--[-->${ssrInterpolate(hero.value.title || block.title)}<!--]-->`);
+							else if (unref(snapshot)?.translation?.title) _push(`<!--[-->${ssrInterpolate(unref(snapshot).translation.title)}<!--]-->`);
+							else _push(`<!--[-->${ssrInterpolate(unref(t)("common.headline1"))} <em data-v-6b1c19fc${_scopeId}>${ssrInterpolate(unref(t)("common.headline2"))}</em><!--]-->`);
+						} else return [hero.value.title || block.title ? (openBlock(), createBlock(Fragment, { key: 0 }, [createTextVNode(toDisplayString$1(hero.value.title || block.title), 1)], 64)) : unref(snapshot)?.translation?.title ? (openBlock(), createBlock(Fragment, { key: 1 }, [createTextVNode(toDisplayString$1(unref(snapshot).translation.title), 1)], 64)) : (openBlock(), createBlock(Fragment, { key: 2 }, [createTextVNode(toDisplayString$1(unref(t)("common.headline1")) + " ", 1), createVNode("em", null, toDisplayString$1(unref(t)("common.headline2")), 1)], 64))];
+					}),
+					_: 2
+				}, _parent));
+				else _push(`<!---->`);
 				if (block.id === "markets" && Object.values(unref(websiteSettings).markets).some(Boolean)) {
 					_push(`<!--[-->`);
-					if (block.title) _push(`<h2 data-v-03f3abee>${ssrInterpolate(block.title)}</h2>`);
+					if (block.title) _push(`<h2 data-v-6b1c19fc>${ssrInterpolate(block.title)}</h2>`);
 					else _push(`<!---->`);
-					if (block.subtitle) _push(`<p data-v-03f3abee>${ssrInterpolate(block.subtitle)}</p>`);
+					if (block.subtitle) _push(`<p data-v-6b1c19fc>${ssrInterpolate(block.subtitle)}</p>`);
 					else _push(`<!---->`);
-					_push(ssrRenderComponent(HomepageMarketCards_default, { class: "storefront-homepage-markets" }, null, _parent));
+					_push(ssrRenderComponent(HomepageMarketCards_default, null, null, _parent));
+					if (showShowcaseAfterMarket.value) _push(ssrRenderComponent(HomepageMarketsShowcase_default, null, null, _parent));
+					else _push(`<!---->`);
 					_push(`<!--]-->`);
 				} else _push(`<!---->`);
 				if (block.id === "featured_games" && unref(websiteSettings).markets.games && !error.value && featuredGames.value.length) {
-					_push(`<section class="discovery-section featured-games-section" data-v-03f3abee><div class="section-heading" data-v-03f3abee><h2 class="home-game-heading" data-v-03f3abee>`);
+					_push(`<section class="discovery-section featured-games-section" data-v-6b1c19fc><div class="section-heading" data-v-6b1c19fc><h2 class="home-game-heading" data-v-6b1c19fc>`);
 					_push(ssrRenderComponent(unref(Gamepad2), { "aria-hidden": "true" }, null, _parent));
 					_push(`${ssrInterpolate(block.title || _ctx.$t("storefront.featuredGamesTitle"))}</h2>`);
-					if (block.subtitle) _push(`<p data-v-03f3abee>${ssrInterpolate(block.subtitle)}</p>`);
+					if (block.subtitle) _push(`<p data-v-6b1c19fc>${ssrInterpolate(block.subtitle)}</p>`);
 					else _push(`<!---->`);
 					_push(ssrRenderComponent(_component_LocaleLink, {
 						class: "section-link",
@@ -11940,7 +14922,7 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 						}),
 						_: 2
 					}, _parent));
-					_push(`</div><div class="game-card-grid featured-game-grid" data-v-03f3abee><!--[-->`);
+					_push(`</div><div class="home-popular-row" data-v-6b1c19fc><!--[-->`);
 					ssrRenderList(featuredGames.value, (g) => {
 						_push(ssrRenderComponent(_component_LocaleLink, {
 							key: g.id,
@@ -11949,46 +14931,33 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 						}, {
 							default: withCtx((_, _push, _parent, _scopeId) => {
 								if (_push) {
-									_push(ssrRenderComponent(MediaCover_default, {
-										class: "storefront-game-cover",
-										variant: "game",
-										sizes: featuredCoverSizes,
-										"compact-missing": "",
-										src: g.image,
-										alt: g.image_alt,
-										title: g.name,
-										credit: g.image_credit
+									_push(ssrRenderComponent(OfficialGameLogo_default, {
+										logo: cardLogo(g),
+										name: g.name,
+										eager: "",
+										decorative: ""
 									}, null, _parent, _scopeId));
-									_push(`<div class="visual-card-body" data-v-03f3abee${_scopeId}><h3 data-v-03f3abee${_scopeId}>${ssrInterpolate(g.name)}</h3><p data-v-03f3abee${_scopeId}>${ssrInterpolate(g.price !== null ? _ctx.$t("common.fromPrice") + " " + unref(money)(g.price) : _ctx.$t("common.details"))}</p>`);
+									_push(`<div class="home-popular-copy" data-v-6b1c19fc${_scopeId}><h3 data-v-6b1c19fc${_scopeId}>${ssrInterpolate(g.name)}</h3><p data-v-6b1c19fc${_scopeId}>${ssrInterpolate(g.price !== null ? _ctx.$t("common.fromPrice") + " " + unref(money)(g.price) : _ctx.$t("common.details"))}</p><small class="home-game-logo-status" data-v-6b1c19fc${_scopeId}>${ssrInterpolate(_ctx.$t("realContent.imageUnavailable"))}</small>`);
 									if (unref(isDuplicateGame)(g.name)) {
-										_push(`<small class="game-offer-identity" data-v-03f3abee${_scopeId}>#${ssrInterpolate(g.id)}`);
+										_push(`<small class="game-offer-identity" data-v-6b1c19fc${_scopeId}>#${ssrInterpolate(g.id)}`);
 										if (g.category) _push(`<!--[--> · ${ssrInterpolate(g.category)}<!--]-->`);
 										else _push(`<!---->`);
 										_push(`</small>`);
 									} else _push(`<!---->`);
-									_push(`<span class="featured-topup-cta" data-v-03f3abee${_scopeId}>${ssrInterpolate(_ctx.$t("common.cta"))}</span></div>`);
-								} else return [createVNode(MediaCover_default, {
-									class: "storefront-game-cover",
-									variant: "game",
-									sizes: featuredCoverSizes,
-									"compact-missing": "",
-									src: g.image,
-									alt: g.image_alt,
-									title: g.name,
-									credit: g.image_credit
-								}, null, 8, [
-									"src",
-									"alt",
-									"title",
-									"credit"
-								]), createVNode("div", { class: "visual-card-body" }, [
+									_push(`</div>`);
+								} else return [createVNode(OfficialGameLogo_default, {
+									logo: cardLogo(g),
+									name: g.name,
+									eager: "",
+									decorative: ""
+								}, null, 8, ["logo", "name"]), createVNode("div", { class: "home-popular-copy" }, [
 									createVNode("h3", null, toDisplayString$1(g.name), 1),
 									createVNode("p", null, toDisplayString$1(g.price !== null ? _ctx.$t("common.fromPrice") + " " + unref(money)(g.price) : _ctx.$t("common.details")), 1),
+									createVNode("small", { class: "home-game-logo-status" }, toDisplayString$1(_ctx.$t("realContent.imageUnavailable")), 1),
 									unref(isDuplicateGame)(g.name) ? (openBlock(), createBlock("small", {
 										key: 0,
 										class: "game-offer-identity"
-									}, [createTextVNode("#" + toDisplayString$1(g.id), 1), g.category ? (openBlock(), createBlock(Fragment, { key: 0 }, [createTextVNode(" · " + toDisplayString$1(g.category), 1)], 64)) : createCommentVNode("", true)])) : createCommentVNode("", true),
-									createVNode("span", { class: "featured-topup-cta" }, toDisplayString$1(_ctx.$t("common.cta")), 1)
+									}, [createTextVNode("#" + toDisplayString$1(g.id), 1), g.category ? (openBlock(), createBlock(Fragment, { key: 0 }, [createTextVNode(" · " + toDisplayString$1(g.category), 1)], 64)) : createCommentVNode("", true)])) : createCommentVNode("", true)
 								])];
 							}),
 							_: 2
@@ -11996,8 +14965,10 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 					});
 					_push(`<!--]--></div></section>`);
 				} else _push(`<!---->`);
+				if (block.id === "featured_games" && !showShowcaseAfterMarket.value && enabledSections.value.some(({ id }) => id === "markets")) _push(ssrRenderComponent(HomepageMarketsShowcase_default, null, null, _parent));
+				else _push(`<!---->`);
 				if (block.id === "featured_games" && unref(websiteSettings).markets.games && !error.value) {
-					_push(`<section class="discovery-section all-games-section" data-v-03f3abee><div class="section-heading" data-v-03f3abee><div data-v-03f3abee><h2 data-v-03f3abee>${ssrInterpolate(_ctx.$t("storefront.allGamesTitle"))}</h2></div>`);
+					_push(`<section class="discovery-section all-games-section" data-v-6b1c19fc><div class="section-heading" data-v-6b1c19fc><div data-v-6b1c19fc><h2 data-v-6b1c19fc>${ssrInterpolate(_ctx.$t("storefront.allGamesTitle"))}</h2></div>`);
 					_push(ssrRenderComponent(_component_LocaleLink, {
 						class: "section-link",
 						to: "/games"
@@ -12010,19 +14981,19 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 						}),
 						_: 2
 					}, _parent));
-					_push(`</div><details class="all-games-disclosure" data-v-03f3abee><summary data-v-03f3abee>${ssrInterpolate(_ctx.$t("ui.viewAll"))} · ${ssrInterpolate(games.value.length)}</summary>`);
+					_push(`</div><details class="all-games-disclosure" data-v-6b1c19fc><summary data-v-6b1c19fc>${ssrInterpolate(_ctx.$t("ui.viewAll"))} · ${ssrInterpolate(games.value.length)}</summary>`);
 					if (categories.value.length) {
-						_push(`<div class="category-tabs" data-v-03f3abee><button${ssrRenderAttr("aria-pressed", !category.value)} data-v-03f3abee>${ssrInterpolate(_ctx.$t("common.all"))} `);
-						if (games.value.length) _push(`<span data-v-03f3abee>${ssrInterpolate(games.value.length)}</span>`);
+						_push(`<div class="category-tabs" data-v-6b1c19fc><button${ssrRenderAttr("aria-pressed", !category.value)} data-v-6b1c19fc>${ssrInterpolate(_ctx.$t("common.all"))} `);
+						if (games.value.length) _push(`<span data-v-6b1c19fc>${ssrInterpolate(games.value.length)}</span>`);
 						else _push(`<!---->`);
 						_push(`</button><!--[-->`);
 						ssrRenderList(categories.value, (c) => {
-							_push(`<button${ssrRenderAttr("aria-pressed", category.value === c)} data-v-03f3abee>${ssrInterpolate(c)}</button>`);
+							_push(`<button${ssrRenderAttr("aria-pressed", category.value === c)} data-v-6b1c19fc>${ssrInterpolate(c)}</button>`);
 						});
 						_push(`<!--]--></div>`);
 					} else _push(`<!---->`);
 					if (loading.value) {
-						_push(`<div class="game-card-grid" role="status"${ssrRenderAttr("aria-label", _ctx.$t("ui.loadingGames"))} data-v-03f3abee><!--[-->`);
+						_push(`<div class="game-card-grid" role="status"${ssrRenderAttr("aria-label", _ctx.$t("ui.loadingGames"))} data-v-6b1c19fc><!--[-->`);
 						ssrRenderList(8, (n) => {
 							_push(ssrRenderComponent(unref(Skeleton_default), {
 								key: n,
@@ -12031,7 +15002,7 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 						});
 						_push(`<!--]--></div>`);
 					} else {
-						_push(`<div class="game-card-grid" data-v-03f3abee><!--[-->`);
+						_push(`<div class="game-card-grid" data-v-6b1c19fc><!--[-->`);
 						ssrRenderList(visibleGames.value, (g) => {
 							_push(ssrRenderComponent(_component_LocaleLink, {
 								key: g.id,
@@ -12040,45 +15011,31 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 							}, {
 								default: withCtx((_, _push, _parent, _scopeId) => {
 									if (_push) {
-										if (catalogOpened.value) _push(ssrRenderComponent(MediaCover_default, {
-											class: "storefront-game-cover",
-											variant: "game",
-											sizes: catalogCoverSizes,
-											"compact-missing": "",
-											src: g.image,
-											alt: g.image_alt,
-											title: g.name,
-											credit: g.image_credit
+										if (catalogOpened.value) _push(ssrRenderComponent(OfficialGameLogo_default, {
+											logo: cardLogo(g),
+											name: g.name,
+											decorative: ""
 										}, null, _parent, _scopeId));
 										else _push(`<!---->`);
-										_push(`<div class="visual-card-body" data-v-03f3abee${_scopeId}><h3 data-v-03f3abee${_scopeId}>${ssrInterpolate(g.name)}</h3><p data-v-03f3abee${_scopeId}>${ssrInterpolate(g.price !== null ? _ctx.$t("common.fromPrice") + " " + unref(money)(g.price) : _ctx.$t("common.details"))}</p>`);
+										_push(`<div class="visual-card-body" data-v-6b1c19fc${_scopeId}><h3 data-v-6b1c19fc${_scopeId}>${ssrInterpolate(g.name)}</h3><p data-v-6b1c19fc${_scopeId}>${ssrInterpolate(g.price !== null ? _ctx.$t("common.fromPrice") + " " + unref(money)(g.price) : _ctx.$t("common.details"))}</p><small class="home-game-logo-status" data-v-6b1c19fc${_scopeId}>${ssrInterpolate(_ctx.$t("realContent.imageUnavailable"))}</small>`);
 										if (unref(isDuplicateGame)(g.name)) {
-											_push(`<small class="game-offer-identity" data-v-03f3abee${_scopeId}>#${ssrInterpolate(g.id)}`);
+											_push(`<small class="game-offer-identity" data-v-6b1c19fc${_scopeId}>#${ssrInterpolate(g.id)}`);
 											if (g.category) _push(`<!--[--> · ${ssrInterpolate(g.category)}<!--]-->`);
 											else _push(`<!---->`);
 											_push(`</small>`);
 										} else _push(`<!---->`);
-										_push(`<span class="card-arrow" data-v-03f3abee${_scopeId}>`);
+										_push(`<span class="card-arrow" data-v-6b1c19fc${_scopeId}>`);
 										_push(ssrRenderComponent(unref(ArrowRight), { size: 17 }, null, _parent, _scopeId));
 										_push(`</span></div>`);
-									} else return [catalogOpened.value ? (openBlock(), createBlock(MediaCover_default, {
+									} else return [catalogOpened.value ? (openBlock(), createBlock(OfficialGameLogo_default, {
 										key: 0,
-										class: "storefront-game-cover",
-										variant: "game",
-										sizes: catalogCoverSizes,
-										"compact-missing": "",
-										src: g.image,
-										alt: g.image_alt,
-										title: g.name,
-										credit: g.image_credit
-									}, null, 8, [
-										"src",
-										"alt",
-										"title",
-										"credit"
-									])) : createCommentVNode("", true), createVNode("div", { class: "visual-card-body" }, [
+										logo: cardLogo(g),
+										name: g.name,
+										decorative: ""
+									}, null, 8, ["logo", "name"])) : createCommentVNode("", true), createVNode("div", { class: "visual-card-body" }, [
 										createVNode("h3", null, toDisplayString$1(g.name), 1),
 										createVNode("p", null, toDisplayString$1(g.price !== null ? _ctx.$t("common.fromPrice") + " " + unref(money)(g.price) : _ctx.$t("common.details")), 1),
+										createVNode("small", { class: "home-game-logo-status" }, toDisplayString$1(_ctx.$t("realContent.imageUnavailable")), 1),
 										unref(isDuplicateGame)(g.name) ? (openBlock(), createBlock("small", {
 											key: 0,
 											class: "game-offer-identity"
@@ -12094,8 +15051,8 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 					_push(`</details></section>`);
 				} else _push(`<!---->`);
 				if (block.id === "featured_products" && !error.value && featuredProducts.value.length) {
-					_push(`<section class="discovery-section product-gallery" data-v-03f3abee><div class="section-heading" data-v-03f3abee><h2 data-v-03f3abee>${ssrInterpolate(block.title || _ctx.$t("storefront.010"))}</h2>`);
-					if (block.subtitle) _push(`<p data-v-03f3abee>${ssrInterpolate(block.subtitle)}</p>`);
+					_push(`<section class="discovery-section product-gallery" data-v-6b1c19fc><div class="section-heading" data-v-6b1c19fc><h2 data-v-6b1c19fc>${ssrInterpolate(block.title || _ctx.$t("storefront.010"))}</h2>`);
+					if (block.subtitle) _push(`<p data-v-6b1c19fc>${ssrInterpolate(block.subtitle)}</p>`);
 					else _push(`<!---->`);
 					_push(ssrRenderComponent(_component_LocaleLink, {
 						class: "section-link",
@@ -12109,7 +15066,7 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 						}),
 						_: 2
 					}, _parent));
-					_push(`</div><div class="game-card-grid" data-v-03f3abee><!--[-->`);
+					_push(`</div><div class="game-card-grid" data-v-6b1c19fc><!--[-->`);
 					ssrRenderList(featuredProducts.value, (p) => {
 						_push(ssrRenderComponent(_component_LocaleLink, {
 							key: p.id,
@@ -12127,10 +15084,10 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 										credit: p.image_credit,
 										kind: p.platform
 									}, null, _parent, _scopeId));
-									_push(`<div class="visual-card-body" data-v-03f3abee${_scopeId}><h3 data-v-03f3abee${_scopeId}>${ssrInterpolate(p.name)}</h3>`);
-									if (p.is_sample) _push(`<small class="product-sample-label" data-v-03f3abee${_scopeId}>${ssrInterpolate(unref(sampleLabel)(unref(locale)))}</small>`);
+									_push(`<div class="visual-card-body" data-v-6b1c19fc${_scopeId}><h3 data-v-6b1c19fc${_scopeId}>${ssrInterpolate(p.name)}</h3>`);
+									if (p.is_sample) _push(`<small class="product-sample-label" data-v-6b1c19fc${_scopeId}>${ssrInterpolate(unref(sampleLabel)(unref(locale)))}</small>`);
 									else _push(`<!---->`);
-									_push(`<p data-v-03f3abee${_scopeId}>${ssrInterpolate(unref(money)(p.price))}</p></div>`);
+									_push(`<p data-v-6b1c19fc${_scopeId}>${ssrInterpolate(unref(money)(p.price))}</p></div>`);
 								} else return [createVNode(MediaCover_default, {
 									variant: "banner",
 									sizes: catalogCoverSizes,
@@ -12160,8 +15117,8 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 					_push(`<!--]--></div></section>`);
 				} else _push(`<!---->`);
 				if (block.id === "promotions" && !error.value) {
-					_push(`<section class="discovery-section" data-v-03f3abee><div class="section-heading" data-v-03f3abee><div data-v-03f3abee><p class="eyebrow" data-v-03f3abee>${ssrInterpolate(_ctx.$t("storefront.heroOffersEyebrow"))}</p><h2 data-v-03f3abee>${ssrInterpolate(block.title || _ctx.$t("common.promotions"))}</h2>`);
-					if (block.subtitle) _push(`<p data-v-03f3abee>${ssrInterpolate(block.subtitle)}</p>`);
+					_push(`<section class="discovery-section" data-v-6b1c19fc><div class="section-heading" data-v-6b1c19fc><div data-v-6b1c19fc><p class="eyebrow" data-v-6b1c19fc>${ssrInterpolate(_ctx.$t("storefront.heroOffersEyebrow"))}</p><h2 data-v-6b1c19fc>${ssrInterpolate(block.title || _ctx.$t("common.promotions"))}</h2>`);
+					if (block.subtitle) _push(`<p data-v-6b1c19fc>${ssrInterpolate(block.subtitle)}</p>`);
 					else _push(`<!---->`);
 					_push(`</div>`);
 					_push(ssrRenderComponent(_component_LocaleLink, {
@@ -12178,9 +15135,9 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 					}, _parent));
 					_push(`</div>`);
 					if (promotions.value.length) {
-						_push(`<div class="tile-grid" data-v-03f3abee><!--[-->`);
+						_push(`<div class="tile-grid" data-v-6b1c19fc><!--[-->`);
 						ssrRenderList(promotions.value, (promotion) => {
-							_push(`<article class="surface" data-v-03f3abee>`);
+							_push(`<article class="surface" data-v-6b1c19fc>`);
 							if (promotion.is_sample === true) _push(ssrRenderComponent(EditorialSample_default, { slug: promotion.slug }, null, _parent));
 							else if (promotion.image) _push(ssrRenderComponent(MediaCover_default, {
 								variant: "banner",
@@ -12190,7 +15147,7 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 								credit: promotion.image_credit
 							}, null, _parent));
 							else _push(`<!---->`);
-							_push(`<h3 data-v-03f3abee>${ssrInterpolate(promotion.title)}</h3><p data-v-03f3abee>${ssrInterpolate(promotion.summary)}</p>`);
+							_push(`<h3 data-v-6b1c19fc>${ssrInterpolate(promotion.title)}</h3><p data-v-6b1c19fc>${ssrInterpolate(promotion.summary)}</p>`);
 							_push(ssrRenderComponent(_component_LocaleLink, { to: {
 								path: "/promotions",
 								query: { article: promotion.slug }
@@ -12213,8 +15170,8 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 					_push(`</section>`);
 				} else _push(`<!---->`);
 				if (block.id === "skins" && !error.value) {
-					_push(`<section class="discovery-section" data-v-03f3abee><div class="section-heading" data-v-03f3abee><div data-v-03f3abee><h2 data-v-03f3abee>${ssrInterpolate(block.title || _ctx.$t("common.skins"))}</h2>`);
-					if (block.subtitle) _push(`<p data-v-03f3abee>${ssrInterpolate(block.subtitle)}</p>`);
+					_push(`<section class="discovery-section" data-v-6b1c19fc><div class="section-heading" data-v-6b1c19fc><div data-v-6b1c19fc><h2 data-v-6b1c19fc>${ssrInterpolate(block.title || _ctx.$t("common.skins"))}</h2>`);
+					if (block.subtitle) _push(`<p data-v-6b1c19fc>${ssrInterpolate(block.subtitle)}</p>`);
 					else _push(`<!---->`);
 					_push(`</div>`);
 					_push(ssrRenderComponent(_component_LocaleLink, {
@@ -12231,7 +15188,7 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 					}, _parent));
 					_push(`</div>`);
 					if (skins.value.length) {
-						_push(`<div class="tile-grid home-editorial-grid" data-v-03f3abee><!--[-->`);
+						_push(`<div class="tile-grid home-editorial-grid" data-v-6b1c19fc><!--[-->`);
 						ssrRenderList(skins.value, (a) => {
 							_push(ssrRenderComponent(_component_LocaleLink, {
 								key: a.slug,
@@ -12251,7 +15208,7 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 											title: a.game || a.title,
 											credit: a.image_credit
 										}, null, _parent, _scopeId));
-										_push(`<div class="visual-card-body" data-v-03f3abee${_scopeId}><h3 data-v-03f3abee${_scopeId}>${ssrInterpolate(a.title)}</h3><p data-v-03f3abee${_scopeId}>${ssrInterpolate(a.summary)}</p></div>`);
+										_push(`<div class="visual-card-body" data-v-6b1c19fc${_scopeId}><h3 data-v-6b1c19fc${_scopeId}>${ssrInterpolate(a.title)}</h3><p data-v-6b1c19fc${_scopeId}>${ssrInterpolate(a.summary)}</p></div>`);
 									} else return [a.is_sample === true ? (openBlock(), createBlock(EditorialSample_default, {
 										key: 0,
 										slug: a.slug,
@@ -12283,8 +15240,8 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 					_push(`</section>`);
 				} else _push(`<!---->`);
 				if (block.id === "events" && !error.value) {
-					_push(`<section class="discovery-section" data-v-03f3abee><div class="section-heading" data-v-03f3abee><div data-v-03f3abee><h2 data-v-03f3abee>${ssrInterpolate(block.title || _ctx.$t("common.events"))}</h2>`);
-					if (block.subtitle) _push(`<p data-v-03f3abee>${ssrInterpolate(block.subtitle)}</p>`);
+					_push(`<section class="discovery-section" data-v-6b1c19fc><div class="section-heading" data-v-6b1c19fc><div data-v-6b1c19fc><h2 data-v-6b1c19fc>${ssrInterpolate(block.title || _ctx.$t("common.events"))}</h2>`);
+					if (block.subtitle) _push(`<p data-v-6b1c19fc>${ssrInterpolate(block.subtitle)}</p>`);
 					else _push(`<!---->`);
 					_push(`</div>`);
 					_push(ssrRenderComponent(_component_LocaleLink, {
@@ -12301,7 +15258,7 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 					}, _parent));
 					_push(`</div>`);
 					if (events.value.length) {
-						_push(`<div class="tile-grid home-editorial-grid" data-v-03f3abee><!--[-->`);
+						_push(`<div class="tile-grid home-editorial-grid" data-v-6b1c19fc><!--[-->`);
 						ssrRenderList(events.value, (a) => {
 							_push(ssrRenderComponent(_component_LocaleLink, {
 								key: a.slug,
@@ -12321,7 +15278,7 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 											title: a.game || a.title,
 											credit: a.image_credit
 										}, null, _parent, _scopeId));
-										_push(`<div class="visual-card-body" data-v-03f3abee${_scopeId}><h3 data-v-03f3abee${_scopeId}>${ssrInterpolate(a.title)}</h3><p data-v-03f3abee${_scopeId}>${ssrInterpolate(a.summary)}</p></div>`);
+										_push(`<div class="visual-card-body" data-v-6b1c19fc${_scopeId}><h3 data-v-6b1c19fc${_scopeId}>${ssrInterpolate(a.title)}</h3><p data-v-6b1c19fc${_scopeId}>${ssrInterpolate(a.summary)}</p></div>`);
 									} else return [a.is_sample === true ? (openBlock(), createBlock(EditorialSample_default, {
 										key: 0,
 										slug: a.slug,
@@ -12353,8 +15310,8 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 					_push(`</section>`);
 				} else _push(`<!---->`);
 				if (block.id === "news" && !error.value) {
-					_push(`<section class="discovery-section" data-v-03f3abee><div class="section-heading" data-v-03f3abee><div data-v-03f3abee><p class="eyebrow" data-v-03f3abee>${ssrInterpolate(_ctx.$t("storefront.heroNewsEyebrow"))}</p><h2 data-v-03f3abee>${ssrInterpolate(block.title || _ctx.$t("storefront.023"))}</h2>`);
-					if (block.subtitle) _push(`<p data-v-03f3abee>${ssrInterpolate(block.subtitle)}</p>`);
+					_push(`<section class="discovery-section" data-v-6b1c19fc><div class="section-heading" data-v-6b1c19fc><div data-v-6b1c19fc><p class="eyebrow" data-v-6b1c19fc>${ssrInterpolate(_ctx.$t("storefront.heroNewsEyebrow"))}</p><h2 data-v-6b1c19fc>${ssrInterpolate(block.title || _ctx.$t("storefront.023"))}</h2>`);
+					if (block.subtitle) _push(`<p data-v-6b1c19fc>${ssrInterpolate(block.subtitle)}</p>`);
 					else _push(`<!---->`);
 					_push(`</div>`);
 					_push(ssrRenderComponent(_component_LocaleLink, {
@@ -12371,7 +15328,7 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 					}, _parent));
 					_push(`</div>`);
 					if (news.value.length) {
-						_push(`<div class="tile-grid home-editorial-grid" data-v-03f3abee><!--[-->`);
+						_push(`<div class="tile-grid home-editorial-grid" data-v-6b1c19fc><!--[-->`);
 						ssrRenderList(news.value, (a) => {
 							_push(ssrRenderComponent(_component_LocaleLink, {
 								key: a.slug,
@@ -12391,7 +15348,7 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 											title: a.game || a.title,
 											credit: a.image_credit
 										}, null, _parent, _scopeId));
-										_push(`<div class="visual-card-body" data-v-03f3abee${_scopeId}><h3 data-v-03f3abee${_scopeId}>${ssrInterpolate(a.title)}</h3><p data-v-03f3abee${_scopeId}>${ssrInterpolate(a.summary)}</p></div>`);
+										_push(`<div class="visual-card-body" data-v-6b1c19fc${_scopeId}><h3 data-v-6b1c19fc${_scopeId}>${ssrInterpolate(a.title)}</h3><p data-v-6b1c19fc${_scopeId}>${ssrInterpolate(a.summary)}</p></div>`);
 									} else return [a.is_sample === true ? (openBlock(), createBlock(EditorialSample_default, {
 										key: 0,
 										slug: a.slug,
@@ -12423,25 +15380,25 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 					_push(`</section>`);
 				} else _push(`<!---->`);
 				if (block.id === "contact" && (block.title || block.subtitle || contactLinks.value.length || unref(websiteSettings).contact.email || unref(websiteSettings).contact.phone)) {
-					_push(`<section class="surface" data-v-03f3abee><h2 data-v-03f3abee>${ssrInterpolate(block.title || _ctx.$t("app.012"))}</h2>`);
-					if (block.subtitle) _push(`<p data-v-03f3abee>${ssrInterpolate(block.subtitle)}</p>`);
+					_push(`<section class="surface" data-v-6b1c19fc><h2 data-v-6b1c19fc>${ssrInterpolate(block.title || _ctx.$t("app.012"))}</h2>`);
+					if (block.subtitle) _push(`<p data-v-6b1c19fc>${ssrInterpolate(block.subtitle)}</p>`);
 					else _push(`<!---->`);
-					if (unref(websiteSettings).contact.email) _push(`<p data-v-03f3abee><a${ssrRenderAttr("href", "mailto:" + unref(websiteSettings).contact.email)} data-v-03f3abee>${ssrInterpolate(unref(websiteSettings).contact.email)}</a></p>`);
+					if (unref(websiteSettings).contact.email) _push(`<p data-v-6b1c19fc><a${ssrRenderAttr("href", "mailto:" + unref(websiteSettings).contact.email)} data-v-6b1c19fc>${ssrInterpolate(unref(websiteSettings).contact.email)}</a></p>`);
 					else _push(`<!---->`);
 					_push(`<!--[-->`);
 					ssrRenderList(contactLinks.value, ([label, href]) => {
-						_push(`<p data-v-03f3abee><a${ssrRenderAttr("href", href)} rel="noopener noreferrer" target="_blank" data-v-03f3abee>${ssrInterpolate(label)}</a></p>`);
+						_push(`<p data-v-6b1c19fc><a${ssrRenderAttr("href", href)} rel="noopener noreferrer" target="_blank" data-v-6b1c19fc>${ssrInterpolate(label)}</a></p>`);
 					});
 					_push(`<!--]-->`);
-					if (unref(websiteSettings).contact.phone) _push(`<p data-v-03f3abee><a${ssrRenderAttr("href", "tel:" + unref(websiteSettings).contact.phone)} data-v-03f3abee>${ssrInterpolate(unref(websiteSettings).contact.phone)}</a></p>`);
+					if (unref(websiteSettings).contact.phone) _push(`<p data-v-6b1c19fc><a${ssrRenderAttr("href", "tel:" + unref(websiteSettings).contact.phone)} data-v-6b1c19fc>${ssrInterpolate(unref(websiteSettings).contact.phone)}</a></p>`);
 					else _push(`<!---->`);
 					_push(`</section>`);
 				} else _push(`<!---->`);
 				_push(`<!--]-->`);
 			});
-			_push(`<!--]--><section class="help-strip" data-v-03f3abee>`);
+			_push(`<!--]--><section class="help-strip" data-v-6b1c19fc>`);
 			_push(ssrRenderComponent(unref(ShieldCheck), { size: 28 }, null, _parent));
-			_push(`<div data-v-03f3abee><h2 data-v-03f3abee>${ssrInterpolate(_ctx.$t("common.faq"))} · ${ssrInterpolate(_ctx.$t("storefront.031"))}</h2><p data-v-03f3abee>${ssrInterpolate(_ctx.$t("storefront.032"))}</p></div>`);
+			_push(`<div data-v-6b1c19fc><h2 data-v-6b1c19fc>${ssrInterpolate(_ctx.$t("common.faq"))} · ${ssrInterpolate(_ctx.$t("storefront.031"))}</h2><p data-v-6b1c19fc>${ssrInterpolate(_ctx.$t("storefront.032"))}</p></div>`);
 			_push(ssrRenderComponent(_component_LocaleLink, { to: "/faq" }, {
 				default: withCtx((_, _push, _parent, _scopeId) => {
 					if (_push) _push(`${ssrInterpolate(_ctx.$t("common.faq"))}`);
@@ -12462,7 +15419,23 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 				size: 24,
 				"aria-hidden": "true"
 			}, null, _parent));
-			_push(`</section><!--]-->`);
+			_push(`</section><aside class="design-preview-entry" data-v-6b1c19fc>`);
+			_push(ssrRenderComponent(_component_LocaleLink, { to: "/preview" }, {
+				default: withCtx((_, _push, _parent, _scopeId) => {
+					if (_push) {
+						_push(`${ssrInterpolate(unref(locale) === "th" ? "ทดลองหน้าตา SocialOne" : "Explore the design preview")} `);
+						_push(ssrRenderComponent(unref(ArrowRight), {
+							size: 16,
+							"aria-hidden": "true"
+						}, null, _parent, _scopeId));
+					} else return [createTextVNode(toDisplayString$1(unref(locale) === "th" ? "ทดลองหน้าตา SocialOne" : "Explore the design preview") + " ", 1), createVNode(unref(ArrowRight), {
+						size: 16,
+						"aria-hidden": "true"
+					})];
+				}),
+				_: 1
+			}, _parent));
+			_push(`</aside><!--]-->`);
 		};
 	}
 });
@@ -12473,7 +15446,7 @@ Storefront_vue_vue_type_script_setup_true_lang_default.setup = (props, ctx) => {
 	(ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("src/pages/Storefront.vue");
 	return _sfc_setup ? _sfc_setup(props, ctx) : void 0;
 };
-var Storefront_default = /*#__PURE__*/ _plugin_vue_export_helper_default(Storefront_vue_vue_type_script_setup_true_lang_default, [["__scopeId", "data-v-03f3abee"]]);
+var Storefront_default = /*#__PURE__*/ _plugin_vue_export_helper_default(Storefront_vue_vue_type_script_setup_true_lang_default, [["__scopeId", "data-v-6b1c19fc"]]);
 var business_pages_default = {
 	about: {
 		"title": "เกี่ยวกับ SocialOne",
@@ -12573,24 +15546,25 @@ async function createApplication(url, snapshot, server = false, browserLocation 
 	const urlPath = (url.split(/[?#]/)[0] || "/").replace(/^\/v4(?=\/|$)/i, "");
 	const explicitLocale = !!locales$1.find((item) => item.code === urlPath.split("/")[1]?.toLowerCase())?.code;
 	const rootHome = stripLocale(urlPath) === "/";
+	const previewEntry = /^\/preview(?:\/|$)/.test(stripLocale(urlPath));
 	const browserPath = browserLocation.split(/[?#]/)[0] || "/";
 	const actualRoot = rootLocation.test(browserPath);
 	const savedLocale = !server ? storedLocale() : void 0;
 	const preserveThaiRoot = !server && !explicitLocale && rootHome && actualRoot && snapshot?.locale === "th";
 	const initialLocaleImplicit = !server && !explicitLocale && (!preserveThaiRoot || !!savedLocale);
 	let websiteLocale = "th";
-	if (initialLocaleImplicit && !savedLocale) try {
+	if (initialLocaleImplicit && !savedLocale && !previewEntry) try {
 		websiteLocale = (await loadWebsiteSettings(true)).appearance.default_locale;
 	} catch {
 		websiteLocale = "th";
 	}
 	const preferredLocale = savedLocale || websiteLocale;
-	const gamePage = () => import("./assets/Games-Umy62AWd.js");
+	const gamePage = () => import("./assets/Games-RSOI0ZE3.js");
 	if (!server && /^\/games\/?(?:[?#]|$)/.test(stripLocale(url))) {
 		gamePage().catch(() => void 0);
-		import("./assets/PublicCatalog-CqaLXV7w.js").then((n) => n.n).catch(() => void 0);
+		import("./assets/PublicCatalog-DERmsZqG.js").then((n) => n.n).catch(() => void 0);
 	}
-	const initialIdentity = !server && !snapshot ? api("me") : void 0;
+	const initialIdentity = !server && !snapshot && !previewEntry ? api("me") : void 0;
 	initialIdentity?.catch(() => void 0);
 	const i18n = await makeI18n(code);
 	const pinia = createPinia();
@@ -12608,8 +15582,9 @@ async function createApplication(url, snapshot, server = false, browserLocation 
 		account: true,
 		customer: true
 	};
-	const accountPage = () => import("./assets/CustomerAccount-DH7eNQvM.js");
-	const historyPage = () => import("./assets/CustomerHistory-Dj3HClMp.js");
+	const accountPage = () => import("./assets/CustomerAccount-CC0lnjg6.js");
+	const myAccountPage = () => import("./assets/MyAccount-DPmLyhJG.js");
+	const historyPage = () => import("./assets/CustomerHistory-DZZOQZmr.js");
 	const router = createRouter({
 		history: server ? createMemoryHistory(storefrontBase) : createStorefrontHistory(),
 		routes: [{
@@ -12621,27 +15596,32 @@ async function createApplication(url, snapshot, server = false, browserLocation 
 					component: Storefront_default
 				},
 				{
+					path: "preview/:section?/:page?",
+					component: () => import("./assets/PreviewExperience-CFKi9bBW.js").then((n) => n.t),
+					meta: { preview: true }
+				},
+				{
 					path: "shop/:sku",
-					component: () => import("./assets/DocumentDetail-zV3K3m0j.js"),
+					component: () => import("./assets/DocumentDetail-DWRw1ky9.js"),
 					props: { domain: "shop" }
 				},
 				{
 					path: "offers/gear",
-					component: () => import("./assets/AffiliateMarketplace-BcDmoERt.js"),
+					component: () => import("./assets/AffiliateMarketplace-4KGlLu44.js"),
 					props: { market: "gear" }
 				},
 				{
 					path: "offers/membership",
-					component: () => import("./assets/AffiliateMarketplace-BcDmoERt.js"),
+					component: () => import("./assets/AffiliateMarketplace-4KGlLu44.js"),
 					props: { market: "membership" }
 				},
 				{
 					path: "game-accounts",
-					component: () => import("./assets/GameAccounts-CMzAQCmS.js")
+					component: () => import("./assets/GameAccounts-C65JyAye.js")
 				},
 				{
 					path: "news/:slug",
-					component: () => import("./assets/DocumentDetail-zV3K3m0j.js"),
+					component: () => import("./assets/DocumentDetail-DWRw1ky9.js"),
 					props: { domain: "news" }
 				},
 				{
@@ -12655,17 +15635,19 @@ async function createApplication(url, snapshot, server = false, browserLocation 
 				},
 				{
 					path: "games/:id",
-					component: () => import("./assets/GameDetail-D0CA_aOf.js")
+					component: () => import("./assets/GameDetail-D1pIPRc3.js")
 				},
 				{
 					path: "events",
-					component: () => import("./assets/EventCalendar-BmHm_P2E.js")
+					component: () => import("./assets/EventCalendar-CYJoQ1qL.js")
 				},
 				{
 					path: "account",
-					component: accountPage,
-					props: { page: "profile" },
-					meta: customer
+					component: myAccountPage,
+					meta: {
+						...customer,
+						unifiedAccount: true
+					}
 				},
 				{
 					path: "login",
@@ -12677,43 +15659,24 @@ async function createApplication(url, snapshot, server = false, browserLocation 
 				},
 				{
 					path: "recovery",
-					component: () => import("./assets/CustomerRecovery-BUDV9iF0.js")
+					component: () => import("./assets/CustomerRecovery-Dx-FUUXP.js")
 				},
-				{
-					path: "dashboard",
-					component: () => import("./assets/CustomerDashboard-BIOwLc31.js"),
-					meta: customer
-				},
-				{
-					path: "profile",
-					component: accountPage,
-					props: { page: "profile" },
-					meta: customer
-				},
-				{
-					path: "settings",
-					component: accountPage,
-					props: { page: "settings" },
-					meta: customer
-				},
-				{
-					path: "security",
-					component: accountPage,
-					props: { page: "security" },
-					meta: customer
-				},
-				{
-					path: "sessions",
-					component: accountPage,
-					props: { page: "sessions" },
-					meta: customer
-				},
-				{
-					path: "change-password",
-					component: accountPage,
-					props: { page: "changePassword" },
-					meta: customer
-				},
+				...[
+					["dashboard", ""],
+					["profile", "#personal"],
+					["settings", "#settings"],
+					["security", "#security"],
+					["sessions", "#devices"],
+					["change-password", "#password"]
+				].map(([path, section]) => ({
+					path,
+					meta: customer,
+					redirect: (to) => ({
+						path: localizedPath("/account", String(to.params.locale || snapshot?.locale || savedLocale || websiteLocale || "th")),
+						query: to.query,
+						hash: to.hash || section || ""
+					})
+				})),
 				{
 					path: "membership",
 					component: accountPage,
@@ -12722,93 +15685,93 @@ async function createApplication(url, snapshot, server = false, browserLocation 
 				},
 				{
 					path: "deposit",
-					component: () => import("./assets/CustomerDeposit-CcUnT2j9.js"),
+					component: () => import("./assets/CustomerDeposit-BZWJk0On.js"),
 					meta: customer
 				},
 				{
 					path: "cart",
-					component: () => import("./assets/ShopCart-B34UCqoQ.js").then((n) => n.n),
+					component: () => import("./assets/ShopCart-DD0j17TI.js").then((n) => n.n),
 					props: { standalone: true },
 					meta: customer
 				},
 				{
 					path: "wishlist",
-					component: () => import("./assets/CustomerSaved-dcsemofe.js"),
+					component: () => import("./assets/CustomerSaved-DY9HbJ5W.js"),
 					props: { page: "wishlist" },
 					meta: customer
 				},
 				{
 					path: "followed-games",
-					component: () => import("./assets/CustomerSaved-dcsemofe.js"),
+					component: () => import("./assets/CustomerSaved-DY9HbJ5W.js"),
 					props: { page: "followedGames" },
 					meta: customer
 				},
 				{
 					path: "shop",
-					component: () => import("./assets/Shop-DtfEklv_.js")
+					component: () => import("./assets/Shop-u_aPCaj5.js")
 				},
 				{
 					path: "news",
-					component: () => import("./assets/Content-DSlBbfAU.js"),
+					component: () => import("./assets/Content-Cvk5vcWc.js"),
 					props: { section: "news" }
 				},
 				{
 					path: "skins",
-					component: () => import("./assets/Content-DSlBbfAU.js"),
+					component: () => import("./assets/Content-Cvk5vcWc.js"),
 					props: { section: "skins" }
 				},
 				{
 					path: "promotions",
-					component: () => import("./assets/Content-DSlBbfAU.js"),
+					component: () => import("./assets/Content-Cvk5vcWc.js"),
 					props: { section: "promotions" }
 				},
 				{
 					path: "help",
-					component: () => import("./assets/Help-CcCiNBFd.js")
+					component: () => import("./assets/Help-D2uR1p2I.js")
 				},
 				{
 					path: "support",
-					component: () => import("./assets/SupportDesk-DgnlA8us.js").then((n) => n.n),
+					component: () => import("./assets/SupportDesk-CuGdEqNG.js").then((n) => n.n),
 					props: { standalone: true },
 					meta: customer
 				},
 				...["policies", ...Object.keys(business_pages_default)].map((path) => ({
 					path,
-					component: () => import("./assets/BusinessPages-Cugflktz.js")
+					component: () => import("./assets/BusinessPages-Bc-iZfID.js")
 				})),
 				{
 					path: "faq",
-					component: () => import("./assets/Help-CcCiNBFd.js")
+					component: () => import("./assets/Help-D2uR1p2I.js")
 				},
 				{
 					path: "knowledge",
-					component: () => import("./assets/Help-CcCiNBFd.js")
+					component: () => import("./assets/Help-D2uR1p2I.js")
 				},
 				{
 					path: "guides",
-					component: () => import("./assets/Help-CcCiNBFd.js")
+					component: () => import("./assets/Help-D2uR1p2I.js")
 				},
 				{
 					path: "guides/:slug",
-					component: () => import("./assets/Help-CcCiNBFd.js")
+					component: () => import("./assets/Help-D2uR1p2I.js")
 				},
 				{
 					path: "game-guides",
-					component: () => import("./assets/Help-CcCiNBFd.js")
+					component: () => import("./assets/Help-D2uR1p2I.js")
 				},
 				{
 					path: "payment-guides",
-					component: () => import("./assets/Help-CcCiNBFd.js")
+					component: () => import("./assets/Help-D2uR1p2I.js")
 				},
 				{
 					path: "purchases",
-					component: () => import("./assets/MyMarket-BWmobnxQ.js"),
+					component: () => import("./assets/MyMarket-Cw8IDqqI.js"),
 					props: { page: "purchases" },
 					meta: customer
 				},
 				{
 					path: "notifications",
-					component: () => import("./assets/MyMarket-BWmobnxQ.js"),
+					component: () => import("./assets/MyMarket-Cw8IDqqI.js"),
 					props: { page: "notifications" },
 					meta: account
 				},
@@ -12820,7 +15783,7 @@ async function createApplication(url, snapshot, server = false, browserLocation 
 				},
 				{
 					path: "history/:kind(social|game|shop)/:id(\\d+)",
-					component: () => import("./assets/CustomerOrder-Jx5Uhxcd.js"),
+					component: () => import("./assets/CustomerOrder-mijVwFzX.js"),
 					meta: customer
 				},
 				{
@@ -12837,21 +15800,21 @@ async function createApplication(url, snapshot, server = false, browserLocation 
 				},
 				{
 					path: "admin-market",
-					component: () => import("./assets/AdminMarket-DbT6nD9C.js"),
+					component: () => import("./assets/AdminMarket-D4c95PxL.js"),
 					meta: account
 				},
 				{
 					path: "admin/affiliate",
-					component: () => import("./assets/AffiliateAdmin-BE2Uj7bA.js"),
+					component: () => import("./assets/AffiliateAdmin-3rLYPlRB.js"),
 					meta: account
 				},
 				{
 					path: "services",
-					component: () => import("./assets/SocialCatalog-CUdbGPmU.js")
+					component: () => import("./assets/SocialCatalog-B0PLKLN2.js")
 				},
 				{
 					path: "service-simulation",
-					component: () => import("./assets/Portal-BjEoizBx.js"),
+					component: () => import("./assets/Portal-BAU6jEer.js"),
 					props: { page: "services" },
 					meta: account
 				},
@@ -12866,7 +15829,7 @@ async function createApplication(url, snapshot, server = false, browserLocation 
 				},
 				{
 					path: "admin",
-					component: () => import("./assets/AdminCenter-CYp2yjYu.js"),
+					component: () => import("./assets/AdminCenter-DgPvdeCv.js"),
 					meta: account
 				},
 				{
@@ -12890,7 +15853,7 @@ async function createApplication(url, snapshot, server = false, browserLocation 
 				},
 				{
 					path: ":pathMatch(.*)*",
-					component: () => import("./assets/NotFound-B5N7vkqF.js")
+					component: () => import("./assets/NotFound-BQpV2pWJ.js")
 				}
 			]
 		}]
@@ -13010,4 +15973,4 @@ async function render(url, snapshot, context = {}) {
 	const { app } = await createApplication(url, snapshot, true);
 	return renderToString(app, context);
 }
-export { LocaleLink_default as A, useI18n as B, pendingLabel as C, syncedPackagesLabel as D, syncLabel as E, localeCode as F, locales$1 as I, stripLocale as L, displayLocale as M, money as N, unavailableLabel as O, requestError as P, remembersDisplay as R, publicDetailRoute as S, sampleLabel as T, defaultWebsiteSettings as _, EmptyPanel_default as a, useRecentShopViews as b, businessMeta, renderSlotFragments as c, contentStatus as d, intersectsMonth as f, render$5 as g, cn$1 as h, business_pages_default as i, api as j, _plugin_vue_export_helper_default as k, MediaCover_default as l, useDuplicateGameNames as m, productCategories as n, Button_default as o, promotionStatus as p, thaiDate as r, render, Primitive as s, isValidShopSku as t, EditorialSample_default as u, normalizeWebsiteSettings as v, priceReviewLabel as w, matchesSocialOfferSearch as x, useSession as y, usePublicData as z };
+export { localizedPath as $, normalizeWebsiteSettings as A, sampleLabel as B, render$5 as C, AuthPasswordInput_default as D, authExtraCopy as E, catalogGameIdForSample as F, _plugin_vue_export_helper_default as G, syncedPackagesLabel as H, featuredGamesWithArt as I, displayLocale as J, LocaleLink_default as K, resolveGameArt as L, useRecentShopViews as M, matchesSocialOfferSearch as N, OfficialGameLogo_default as O, publicDetailRoute as P, locales$1 as Q, resolveSampleGameArt as R, cn$1 as S, AuthLayout_default as T, unavailableLabel as U, syncLabel as V, myAccountCopy as W, requestError as X, money as Y, localeCode as Z, EditorialSample_default as _, HomepageMarketsShowcase_default as a, useI18n as at, promotionStatus as b, businessMeta, workspacePlatforms as c, HomepageMarketCards_default as d, stripLocale as et, EmptyPanel_default as f, MediaCover_default as g, renderSlotFragments as h, business_pages_default as i, usePublicData as it, useSession as j, defaultWebsiteSettings as k, m03_hero_default as l, Primitive as m, productCategories as n, readDisplayTheme as nt, safeWorkspaceDestination as o, Button_default as p, api as q, thaiDate as r, render, remembersDisplay as rt, workspaceCategories as s, isValidShopSku as t, supportedLocale as tt, HomepageHero_default as u, contentStatus as v, GameArtCredits_default as w, useDuplicateGameNames as x, intersectsMonth as y, priceReviewLabel as z };

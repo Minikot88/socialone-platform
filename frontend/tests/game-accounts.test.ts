@@ -10,7 +10,7 @@ import {
   validateSellerContactUrl,
 } from '../src/services/game-accounts'
 
-const source = () => readFileSync('src/pages/GameAccounts.vue', 'utf8')
+const source = () => readFileSync('src/pages/PublishedGameAccounts.vue', 'utf8')
 const filtersSource = () => readFileSync('src/components/GameAccountFilterFields.vue', 'utf8')
 
 describe('Game Accounts classifieds storefront contract', () => {

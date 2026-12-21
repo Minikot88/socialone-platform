@@ -184,6 +184,7 @@ def test_provider_admin_preserves_read_only_capabilities_and_balance():
 
 @pytest.mark.parametrize("result", [
     {"games": 3, "packages": 5},
+    {"games": 3, "packages": 5, "preserved_incomplete": 1},
     {"balance": "50.2510", "currency": "THB"},
     [{"service": "0007", "name": "Fixture pack", "category": "Fixture game", "rate": "5.0010",
       "type": "Package", "min": "1", "max": "1", "dripfeed": False, "refill": False, "cancel": False}],

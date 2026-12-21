@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createMemoryHistory, createRouter } from 'vue-router'
 import LocaleLink from '../src/components/LocaleLink.vue'
 import { makeI18n } from '../src/i18n'
-import GameAccounts from '../src/pages/GameAccounts.vue'
+import GameAccounts from '../src/pages/PublishedGameAccounts.vue'
 
 const api = vi.hoisted(() => vi.fn())
 vi.mock('../src/services/api', () => ({ api }))
@@ -43,14 +43,15 @@ afterEach(() => {
 })
 
 describe('Game Accounts game rail', () => {
-  it('keeps all games and prioritizes matched artwork in the rail', async () => {
+  it('keeps all games in catalog order and gives each game the shared cover', async () => {
     const view = await openMarket()
     const rail = view.get('[role="toolbar"]')
     const games = rail.findAll('button')
     expect(games).toHaveLength(121)
-    expect(games[1]!.text()).toBe('Game 60')
-    expect(games[1]!.get('img').attributes('src')).toBe(artwork)
-    expect(rail.findAll('img')).toHaveLength(1)
+    expect(games[1]!.get('.game-typography-name').text()).toBe('Game 1')
+    expect(games[60]!.get('.game-typography-name').text()).toBe('Game 60')
+    expect(rail.findAll('.game-typography-cover')).toHaveLength(120)
+    expect(rail.findAll('img')).toHaveLength(0)
     expect(view.get('select').findAll('option')).toHaveLength(121)
   })
 
@@ -74,7 +75,7 @@ describe('Game Accounts game rail', () => {
     await last.trigger('keydown', { key: 'Home' })
     expect(document.activeElement).toBe(entry.element)
     await entry.trigger('keydown', { key: 'ArrowRight' })
-    expect(document.activeElement?.textContent).toBe('Game 60')
+    expect(document.activeElement).toBe(rail.findAll('button')[1]!.element)
   })
 
   it('scrolls with logical previous and next actions in right-to-left locales', async () => {

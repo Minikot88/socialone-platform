@@ -791,6 +791,11 @@ a.bg-primary.text-primary-foreground { color: var(--primary-foreground, #fff); }
   gap: clamp(.85rem, 1.5vw, 1.3rem);
   padding-block-start: 1rem;
 }
+.workspace:has(> .affiliate-market--membership) {
+  max-inline-size: 100rem;
+  gap: .65rem;
+  padding-inline: clamp(.75rem, 2.8vw, 2.5rem);
+}
 .store-header .language-picker { top: calc(100% + .4rem); max-height: calc(100dvh - 6rem); overflow-y: auto; }
 @media (max-width: 64rem) {
   .account-links .language-control > button, .account-links .header-wallet, .header-account summary { padding-inline: 0; }

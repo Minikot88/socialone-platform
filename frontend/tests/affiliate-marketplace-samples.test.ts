@@ -51,6 +51,7 @@ describe('Affiliate marketplace sample offers', () => {
   it.each(['gear', 'membership'] as const)('paginates %s samples and keeps cross-page comparisons when filtering', async market => {
     const view = await openMarket(market)
     try {
+      if (market === 'membership') view.get<HTMLDetailsElement>('#membership-directory').element.open = true
       const titles = () => view.findAll('.affiliate-card h2').map(title => title.text())
       const nav = view.get('.affiliate-pagination')
       const [previous, next] = nav.findAll('button')
@@ -75,10 +76,10 @@ describe('Affiliate marketplace sample offers', () => {
       expect(nav.get('[role="status"]').text()).toBe('1 / 2')
       expect(titles()[0]).toBe('Fixture 24')
       await next!.trigger('click')
-      await view.get('input[type="search"]').setValue('Fixture 2')
+      await view.get('.affiliate-search input').setValue('Fixture 2')
       expect(view.find('.affiliate-pagination').exists()).toBe(false)
       expect(titles()).toContain('Fixture 24')
-      await view.get('input[type="search"]').setValue('')
+      await view.get('.affiliate-search input').setValue('')
       expect(view.get('.affiliate-pagination [role="status"]').text()).toBe('1 / 2')
       expect(view.findAll('.affiliate-comparison-table .affiliate-sample-label')).toHaveLength(2)
     } finally { view.unmount() }

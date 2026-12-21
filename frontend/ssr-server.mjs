@@ -36,7 +36,7 @@ function renderedStyles(modules) {
 }
 const escape = x => String(x ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 const json = x => JSON.stringify(x).replace(/</g, '\\u003c').replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029')
-const rootRoutes = new Set(['','pages','games','services','shop','promotions','news','skins','events','offers','game-accounts','help','faq','knowledge','guides','game-guides','payment-guides'])
+const rootRoutes = new Set(['','preview','pages','games','services','shop','promotions','news','skins','events','offers','game-accounts','help','faq','knowledge','guides','game-guides','payment-guides'])
 const privateRoutes = {
  login: 'login', account: 'account', wallet: 'testWallet', orders: 'socialHistory',
  history: 'orderHistory', 'game-history': 'topupHistory', purchases: 'myPurchases',
@@ -286,6 +286,9 @@ const server = http.createServer({maxHeaderSize:8192}, async(req,res)=>{
   const decoded = parts.map(decodeURIComponent)
   if (decoded.some(part => part.includes('/') || part.includes('\\'))) throw new URIError('Invalid path segment')
   const path=decoded.join('/'),kind=parts[0]||''
+  if (kind === 'preview' && /^preview(?:\/[a-z0-9-]+){0,2}$/.test(path)) {
+   return send(200,documentHtml({code,title: (code === 'th' ? 'ทดลองหน้าตาเว็บไซต์' : 'Design preview') + ' · SocialOne'}))
+  }
   if (kind === 'pages') {
    const canonicalPath = `/v4/${code}/` + encodePath(path)
    const canonical = siteOrigin + canonicalPath

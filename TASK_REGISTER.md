@@ -1,3 +1,7 @@
+## 15 Dec 2026 · Provider integration and authenticated fixture checks
+
+ทะเบียนเดิม 39 IDs: 6 DONE / 30 PARTIAL / 3 BLOCKED (ปิด 6/39 = 15.4%) รอบนี้ไม่เปลี่ยนสถานะของ MKT-03, MKT-04, V4-09 หรือ V4-11. A04 ตรวจรายการ 24term ปัจจุบันและเฉพาะรายละเอียดแพ็กเกจเป้าหมายก่อนอ่าน Balance หรือสร้าง hold. A05 แยกจำนวน `catalog_visible` ที่ผ่านเกณฑ์เดียวกับหน้าร้านจาก `published` ใน workflow. A21 ตรวจล็อกอินและธุรกรรมจำลองใน SQLite/ASGI แยกจาก Main. A12 ไม่พบหลักฐานสิทธิ์ภาพใหม่. A24 รับเฉพาะการอัปเดต backend/worker/scheduler บน Local Main ที่ schema เดิม. ผลจริงและข้อจำกัดอยู่ใน V4 Execution Report รอบเดียวกัน.
+
 ## 14 Dec 2026 · Fresh Main snapshot staging
 
 V4-09 / V4-11 remain PARTIAL. Exact reviewed OCI passed isolated migration and read-only boot on a fresh Main snapshot, with matched wallet, ledger, order and audit evidence. The protected PWA guard accepted the restored incumbent launcher and staging verified 1,145 immutable asset paths. Main Browser and readiness confirm incumbent `0025`. This stage does not represent the quiesced cutover boundary or Main provider sync. [Stage evidence](reports/private/provider-api-continuation-20261214/socialone-api-current-9ed8f7777c.json)
@@ -1527,3 +1531,30 @@ A24 independent review returned Local Runtime Cutover **PARTIAL / not accepted**
 A02 provider-contract clarification: `/api/v1/ready` `mode=mock` is the Health contract's hard-coded/default label (`backend/app/api/v1/contracts.py::Health`), not a live provider connectivity check; do not use it alone to claim provider access is mocked. Historical read-only evidence records 24Social **357/77**, with **0/357** carrying both explicit THB currency and numeric rate unit required by current pricing approval; Main stored snapshot remains **339/75**. Historical 24term read-only evidence records 62 games / 662 packages, 36 packages pending publication. This turn made no external API call or key access, so current provider connectivity/mounts remain NOT RECHECKED. Live sync requires verification of the active worker secret mount/read-only flags; no transaction/purchase path was enabled.
 
 QA Browser direct check `http://localhost:18015/v4/th/services` confirms the Social UI candidate is served on QA: search and category filter remain visible at 0 published services; storefront omits import totals/timestamps; transaction status says catalog-only/no orders. A browser update banner is visible; it was left untouched. This is observed QA rendering, not transaction/API test or A24 Full Acceptance. Main still serves the older distinct asset hash and its sync-only Social state. QA and Main findings are kept separate.
+
+
+## 15 ธ.ค. 2569 · หลักฐาน Interactive UI Preview
+
+A01 จัดทำ inventory 76 หน้า ได้แก่ หน้าแรก 1, ห้าตลาด 19, Customer 21, Admin 22 และ CMS/Help 13. Chromium เปิดได้ 76/76 บน Desktop และ Mobile 390px. ผลเปิดหน้าและ flow จำลองบันทึกใน Matrix และ Gallery. Visual Acceptance ยัง PARTIAL. ทะเบียนคง 39 IDs (6 DONE, 30 PARTIAL, 3 BLOCKED) และรอบนี้ปิดงาน Functional เพิ่ม 0 ID. [ภาพและหลักฐานรายหน้า](reports/private/ui-preview-20261215/UI_GALLERY.md) · [UI Completion Matrix](reports/private/ui-preview-20261215/UI_COMPLETION_MATRIX.md)
+
+
+## 15 ธ.ค. 2569 · Visual Polish บน Main
+
+UI Completion Matrix เดิมใช้เส้นทาง Preview 76 หน้า. รอบนี้ตรวจการเปิดหน้าและ Responsive ผ่าน 532 กรณีบน Main /v4/assets/index-zXMCjUP_.js และทดสอบ Game Template ครบ 61 เกมสาธารณะ. A24 ตรวจซ้ำหลังแก้เลย์เอาต์และคำแปลที่พบในรอบแรก. งานภาพเกมและโลโก้ที่มีสิทธิ์เผยแพร่ คำแปลเฉพาะโมดูล และเกณฑ์เทียบต้นแบบยังเปิดอยู่. ทะเบียน 39 Canonical Task IDs คง 6 DONE, 30 PARTIAL และ 3 BLOCKED. ปิด Functional Task ID เพิ่ม 0. [แกลเลอรี](reports/private/ui-polish-20261215/gallery/index.html) · [ภาพก่อนและหลัง A24](reports/private/ui-polish-20261215/a24/compare.html) · [Matrix เดิม](reports/private/ui-preview-20261215/UI_COMPLETION_MATRIX.md)
+
+
+## 15 ธ.ค. 2569 · Final Visual Completion
+
+ผล Visual Acceptance ในขอบเขต A24 เพิ่มจาก 5/8 เป็น 6/8 บน /v4/assets/index-BSJkasF4.js. ภาพที่มีสิทธิ์และความตรงกับต้นแบบยัง PARTIAL. ทะเบียน Functional คง 39 IDs ได้แก่ 6 DONE, 30 PARTIAL และ 3 BLOCKED. ไม่มี Functional Task ID ปิดเพิ่มในรอบ Preview นี้. [Matrix เดิม](reports/private/ui-preview-20261215/UI_COMPLETION_MATRIX.md) · [ผลตรวจสิทธิ์ภาพ](reports/private/ui-final-20261215/rights.md)
+
+## 15 ธ.ค. 2569 · หลักฐาน Interactive Prototype
+
+รุ่น `index-BYpru5jz.js` เพิ่ม 2 เส้นทาง Preview และตรวจ 78 หน้าเดิมรวมหน้าใหม่บน Desktop และ Mobile. Wallet TEST, ตะกร้า, Social, Classifieds, Affiliate และ Admin ใช้สถานะตัวอย่างใน Browser. Visual Acceptance A24 คง 6/8. Functional Register คง 39 IDs (6 DONE, 30 PARTIAL, 3 BLOCKED) และไม่มี Functional ID ปิดเพิ่ม. [UI Completion Matrix](reports/private/ui-preview-20261215/UI_COMPLETION_MATRIX.md) · [ผลตรวจ Main](reports/private/ui-prototype-20261215/r2/browser-routes.json)
+
+## 15 ธ.ค. 2569 · M03 ตลาดไอดีเกมตามภาพอ้างอิง
+
+หน้าตลาดเดิมและ Interactive Preview ใช้ชุดประกาศสมมติ 60 รายการจาก 6 เกมเพื่อทดสอบตัวกรอง เรียงลำดับ แบ่งหน้า รายละเอียด แกลเลอรี รายการโปรด และติดต่อหรือรายงานใน Browser. เส้นทางแค็ตตาล็อกที่อ่านจาก API และลิงก์ประกาศแบบ ID ตัวเลขยังเปิดได้. MKT-05 คง PARTIAL เพราะเกณฑ์ Functional ต้องมีหลักฐานสิทธิ์การโอน การยินยอมและการติดต่อของประกาศจริง. ทะเบียนคง 39 IDs ได้แก่ 6 DONE, 30 PARTIAL และ 3 BLOCKED. [A24](reports/private/m03-classifieds/a24/REPORT.md) · [ทะเบียนสิทธิ์ภาพ](reports/private/m03-classifieds/asset-rights.md)
+
+## 15 ธ.ค. 2569 · Authentication UI
+
+ปรับหน้าเข้าสู่ระบบ สมัครสมาชิก และกู้รหัสผ่าน รวมทั้งหน้าตั้งรหัสผ่านจากลิงก์เดิม ให้ใช้เลย์เอาต์ร่วม เพิ่มหน้า Verification Preview สำหรับ Email, Phone, OTP, 2FA และสถานะบัญชีทดลอง. เงื่อนไขของ API, Session และ RBAC เดิมยังมีผล. OAuth และตัวเลือกยืดอายุเซสชันไม่ได้เชื่อมเพิ่ม รอบนี้ไม่เปิดรับข้อมูลยืนยันตัวตนหรือสร้างเซสชันจริงจาก Preview และไม่ปิด Functional Task ID เพิ่ม. [ผลตรวจ A24](reports/private/auth-redesign/a24/REPORT.md)

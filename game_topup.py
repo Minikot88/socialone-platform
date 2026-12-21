@@ -106,10 +106,11 @@ def sync_games(c, catalog, full=True, *, preserve=None):
     previously_offered = {row[0] for row in c.execute("""SELECT DISTINCT g.code FROM game_packages p
         JOIN game_products g ON g.id=p.game_id WHERE g.provider_id='24term' AND g.source='live'
           AND g.available=1 AND p.available=1""")}
+    incomplete_details = (previously_offered & listed) - offered
     if not full:
-        previously_offered &= listed
-    if previously_offered - offered:
-        # A missing or empty game does not confirm retirement of its full package set.
+        if incomplete_details:
+            raise term24.ProviderError('INCOMPLETE_SNAPSHOT')
+    elif (previously_offered - listed) or (previously_offered and not offered):
         raise term24.ProviderError('INCOMPLETE_SNAPSHOT')
     preserve = preserve if preserve is not None else preserved_source_entities(c)
     preserve_games = preserve.get('game', set())
@@ -118,6 +119,10 @@ def sync_games(c, catalog, full=True, *, preserve=None):
     total=0
     for game in catalog:
         seen_games.add(game['code'])
+        # A listed game with an empty detail has no fresh offers. Leave its last
+        # verified metadata and package timestamps untouched as well as its prices.
+        if game['code'] in incomplete_details:
+            continue
         existing_game = c.execute("""SELECT id FROM game_products WHERE provider_id='24term'
             AND source='live' AND code=?""", (game['code'],)).fetchone()
         if existing_game and str(existing_game['id']) in preserve_games:
@@ -165,7 +170,10 @@ def sync_games(c, catalog, full=True, *, preserve=None):
                  if row['code'] not in seen_games]
         c.executemany('UPDATE game_products SET available=0 WHERE id=?',missing)
         c.executemany('UPDATE game_packages SET available=0,published=0 WHERE game_id=?',missing)
-    return {'games':len(catalog),'packages':total}
+    summary={'games':len(catalog),'packages':total}
+    if incomplete_details:
+        summary['preserved_incomplete']=len(incomplete_details)
+    return summary
 
 
 def package_base_price(item):
@@ -490,8 +498,14 @@ def review_image(c,u,data,api):
 
 
 def live_preflight(item,adapter):
-    detail=adapter.detail(item['code'])
-    pkg=next((p for p in detail['packages'] if p['id']==item['external_id']),None)
+    # A retained database snapshot is useful for storefront history, but is not
+    # evidence that a game/package remains orderable. Check the root listing,
+    # then fetch only this product's detail before reading balance or holding.
+    listed=adapter.listed_product(item['code'])
+    game=adapter.detail(listed['code'])
+    if game['kind']!='gtopup':
+        raise term24.ProviderError('PRODUCT_NOT_ORDERABLE',409)
+    pkg=next((p for p in game['packages'] if p['id']==item['external_id']),None)
     if not pkg or Decimal(pkg['cost'])!=Decimal(item['cost']):
         raise term24.ProviderError('PRICE_REVIEW_REQUIRED',409)
     balance=adapter.balance()
@@ -731,7 +745,8 @@ def provider_read(c,u,data,api):
 
 
 def discrepancies(c, api):
-    observations=api.rows(c,"""SELECT o.id,o.status,o.expected_cost,d.amount AS debit,r.amount AS refund
+    observations=api.rows(c,"""SELECT o.id,o.status,o.expected_cost,o.provider_snapshot,
+        d.amount AS debit,r.amount AS refund
         FROM game_orders o LEFT JOIN game_provider_ledger d ON d.order_id=o.id AND d.kind='debit'
         LEFT JOIN game_provider_ledger r ON r.order_id=o.id AND r.kind='refund'
         WHERE o.mode='OBSERVED' ORDER BY o.id DESC LIMIT 100""")
@@ -739,8 +754,14 @@ def discrepancies(c, api):
     for row in observations:
         if row['debit'] is not None and Decimal(row['debit'])!=Decimal(row['expected_cost']):
             findings.append({'id':row['id'],'reason':'cost_changed','expected':row['expected_cost'],'actual':row['debit']})
-        if row['status']=='canceled' and row['refund'] is None:
-            findings.append({'id':row['id'],'reason':'refund_unconfirmed','expected':row['debit'],'actual':None})
+        if row['status']=='canceled':
+            snapshot=json.loads(row['provider_snapshot']) if row['provider_snapshot'] else {}
+            reported_price=snapshot.get('price') if snapshot.get('refunded') else None
+            if reported_price is not None and row['debit'] is not None and Decimal(reported_price)!=Decimal(row['debit']):
+                findings.append({'id':row['id'],'reason':'refund_amount_mismatch',
+                                 'expected':row['debit'],'actual':reported_price})
+            elif row['refund'] is None:
+                findings.append({'id':row['id'],'reason':'refund_unconfirmed','expected':row['debit'],'actual':None})
     return findings
 
 

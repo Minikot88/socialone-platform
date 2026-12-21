@@ -14,6 +14,7 @@ import { usePublicData, type PublicData } from '../public-data'
 import { useSession } from '../stores/session'
 import MediaCover from '../components/MediaCover.vue'
 import MarketHero from '../components/MarketHero.vue'
+import GameTypographyCover from '../components/GameTypographyCover.vue'
 
 const session = useSession()
 const snapshot = usePublicData()
@@ -35,7 +36,6 @@ const loading = ref(true)
 const fixtureMode = ref(false)
 const review = ref<{ package_id: number; uid: string; coupon: string; total: number; reference: string }>()
 const checkoutStep = computed(() => pending.value || review.value ? 3 : uid.value.trim() ? 2 : 1)
-const banner = computed(() => picked.value?.assets?.find(asset => asset.role === 'banner'))
 let selectionRevision = 0
 const filtered = computed(() => games.value.filter(game => matchesGameQuery(game.name, search.value)))
 const isDuplicateGame = useDuplicateGameNames(games)
@@ -143,10 +143,9 @@ async function confirmOrder() {
 </script>
 
 <template>
-  <MarketHero class="topup-hero" market="games" :title="$t('common.games')"
-    :description="mockCheckoutAvailable ? $t('games.001') : undefined"
-    :trust="mockCheckoutAvailable ? [{ icon: Zap, label: $t('games.002') }, { icon: ShieldCheck, label: $t('games.003') }]
-      : termSync ? [{ icon: CircleAlert, label: $t('games.010') }] : undefined" />
+  <MarketHero v-if="mockCheckoutAvailable" class="topup-hero" market="games" :title="$t('common.games')"
+    :description="$t('games.001')" :trust="[{ icon: Zap, label: $t('games.002') }, { icon: ShieldCheck, label: $t('games.003') }]" />
+  <header v-else class="topup-catalog-header"><h1>{{ $t('common.games') }}</h1></header>
   <PublicCatalog v-if="termSync" domain="games" signed-in :catalog-fallback="catalogFallback" />
   <p v-else-if="loading" role="status">{{ $t('ui.loadingGames') }}</p>
   <template v-else-if="!mockCheckoutAvailable">
@@ -169,14 +168,9 @@ async function confirmOrder() {
       </div>
       <p v-if="!filtered.length" role="status">{{ $t('ui.noGames') }}</p>
       <section v-else id="fixture-games" class="game-options" :class="{ expanded }" :aria-label="$t('common.games')" @focusin="revealFocusedGame">
-        <article v-for="game in filtered" :key="game.id" class="topup-game-card">
+        <article v-for="game in filtered" :key="game.id" class="topup-game-card" :data-game-id="game.id">
           <button type="button" :disabled="pending || !game.packages.length" :aria-pressed="picked?.id === game.id" @click="selectGame(game)">
-            <div class="topup-game-icon">
-              <MediaCover class="topup-game-cover" :src="game.image" :alt="game.image_alt" :title="game.name"
-                :credit="game.image_credit" variant="game" :sizes="expanded ? 'auto, (max-width: 540px) 46vw, 11rem' : 'auto, (max-width: 680px) 4rem, 7rem'" compact-missing />
-              <Gamepad2 class="topup-cover-fallback" aria-hidden="true" />
-              <Check v-if="picked?.id === game.id" class="chosen" aria-hidden="true" />
-            </div>
+            <GameTypographyCover class="topup-game-cover" :name="game.name" compact />
             <strong dir="auto">{{ game.name }}</strong>
             <small v-if="isDuplicateGame(game.name)" dir="auto">#{{ game.id }}<template v-if="game.category"> · {{ game.category }}</template></small>
             <small v-if="game.packages.length">{{ $t('common.fromPrice') }} {{ money(Math.min(...game.packages.map(item => item.retail))) }}</small>
@@ -193,16 +187,13 @@ async function confirmOrder() {
         <li :aria-current="checkoutStep === 3 ? 'step' : undefined"><span class="topup-step-number" aria-hidden="true">3</span><Zap aria-hidden="true" />{{ $t('games.007') }}</li>
       </ol>
       <section ref="checkout" class="surface checkout-panel topup-panel" tabindex="-1" aria-labelledby="selected-game">
-        <header class="topup-game-summary" :class="{ 'has-summary-banner': banner }">
-          <MediaCover v-if="picked.image || !banner" class="mini-cover topup-summary-cover" :src="picked.image" :alt="picked.image_alt" :title="picked.name"
-            :credit="picked.image_credit" variant="game" sizes="auto, 6rem" compact-missing />
+        <header class="topup-game-summary" :data-game-id="picked.id">
+          <GameTypographyCover class="topup-summary-cover" :name="picked.name" compact />
           <div class="topup-summary-copy">
             <h2 id="selected-game" dir="auto">{{ picked.name }}</h2>
             <small v-if="isDuplicateGame(picked.name)" dir="auto">#{{ picked.id }}<template v-if="picked.category"> · {{ picked.category }}</template></small>
             <p v-if="picked.description" dir="auto">{{ picked.description }}</p>
           </div>
-          <MediaCover v-if="banner" class="topup-summary-banner" :src="banner.url" :alt="banner.alt" :title="picked.name"
-            :credit="banner.owner_name" variant="banner" sizes="auto, (max-width: 680px) 85vw, 22rem" compact-missing />
         </header>
         <form @submit.prevent="quote">
           <fieldset :disabled="pending" class="checkout-fields topup-fieldset">
@@ -221,12 +212,11 @@ async function confirmOrder() {
               <div id="topup-package-options" class="package-options">
                 <div v-for="item in picked.packages" :key="item.id" class="topup-package">
                   <input :id="'topup-package-' + item.id" v-model="packageId" class="sr-only" type="radio" name="topup-package" :value="item.id" required>
-                  <div class="topup-package-media">
-                    <MediaCover v-if="item.image" :src="item.image" :alt="item.image_alt" :title="item.name" :credit="item.image_credit"
+                  <div v-if="item.image" class="topup-package-media">
+                    <MediaCover :src="item.image" :alt="item.image_alt" :title="item.name" :credit="item.image_credit"
                       sizes="auto, (max-width: 540px) 45vw, 12rem" contain compact-missing />
-                    <PackageOpen v-else :size="26" aria-hidden="true" />
-                    <span class="topup-package-mark" aria-hidden="true"><Check :size="13" /></span>
                   </div>
+                  <span v-if="item.id === packageId" class="topup-package-mark" aria-hidden="true"><Check :size="13" /></span>
                   <label :for="'topup-package-' + item.id">
                     <span dir="auto">{{ item.name }}</span>
                     <strong dir="auto">{{ money(item.retail) }}</strong>
@@ -272,4 +262,5 @@ async function confirmOrder() {
 .catalog-tools svg { flex: none; color: var(--electric-strong); }
 .topup-review { display: grid; justify-items: start; gap: .5rem; padding: .75rem; border-radius: var(--radius-control); background: var(--surface-sunken); }
 .topup-review :is(h3, p) { margin: 0; }
+.topup-game-summary .topup-summary-cover { flex: none; inline-size: clamp(4.5rem, 12vw, 7rem); }
 </style>

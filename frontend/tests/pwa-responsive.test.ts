@@ -18,7 +18,7 @@ it('keeps notices in flow and reserves space around the notch in either writing 
   expect(notice).not.toMatch(/position:\s*(fixed|absolute|sticky)/)
 
   const app = source('../src/App.vue')
-  expect(app).toMatch(/<PwaNetworkStatus\s*\/>\s*<PwaInstallPrompt\s*\/>\s*<PwaUpdateNotice\s*\/>[\s\S]*?<main\b/)
+  expect(app).toMatch(/<PwaNetworkStatus\s*\/>\s*<PwaInstallPrompt v-show="!authSurface"\s*\/>\s*<PwaUpdateNotice\s*\/>[\s\S]*?<main\b/)
   expect(app.match(/class="market-quick-links"/g)).toHaveLength(1)
 })
 

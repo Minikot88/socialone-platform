@@ -1,7 +1,7 @@
 import PublishedPages from './components/PublishedPages.vue'
 import { createPinia } from 'pinia'
 import { createApp, createSSRApp, defineComponent, h, shallowRef } from 'vue'
-import { createRouter, createWebHistory, createMemoryHistory, RouterView, type RouterHistory } from 'vue-router'
+import { createRouter, createWebHistory, createMemoryHistory, RouterView, type RouteLocation, type RouterHistory } from 'vue-router'
 import App from './App.vue'
 import LocaleLink from './components/LocaleLink.vue'
 import { locales, localeCode, localizedPath, makeI18n, messagesFor, storedLocale, stripLocale } from './i18n'
@@ -51,6 +51,7 @@ export async function createApplication(url: string, snapshot?: PublicData, serv
  const initialLocale = locales.find(item => item.code === urlPath.split('/')[1]?.toLowerCase())?.code
  const explicitLocale = !!initialLocale
  const rootHome = stripLocale(urlPath) === '/'
+ const previewEntry = /^\/preview(?:\/|$)/.test(stripLocale(urlPath))
  const browserPath = browserLocation.split(/[?#]/)[0] || '/'
  const actualRoot = rootLocation.test(browserPath)
  const savedLocale = !server ? storedLocale() : undefined
@@ -59,7 +60,7 @@ export async function createApplication(url: string, snapshot?: PublicData, serv
  // guest locale after mount. The root alias must not suppress that preference.
  const initialLocaleImplicit = !server && !explicitLocale && (!preserveThaiRoot || !!savedLocale)
  let websiteLocale = 'th'
- if (initialLocaleImplicit && !savedLocale) {
+ if (initialLocaleImplicit && !savedLocale && !previewEntry) {
   try { websiteLocale = (await loadWebsiteSettings(true)).appearance.default_locale }
   catch { websiteLocale = 'th' }
  }
@@ -73,7 +74,7 @@ export async function createApplication(url: string, snapshot?: PublicData, serv
  }
  // Only the client-rendered app needs an identity check before its first view.
  // Keep it local to this app and let App handle errors and explicit retries after mount.
- const initialIdentity = !server && !snapshot ? api<Identity>('me') : undefined
+ const initialIdentity = !server && !snapshot && !previewEntry ? api<Identity>('me') : undefined
  void initialIdentity?.catch(() => undefined)
  const i18n = await makeI18n(code)
  const pinia = createPinia()
@@ -85,10 +86,12 @@ export async function createApplication(url: string, snapshot?: PublicData, serv
  const account = { account: true }
  const customer = { account: true, customer: true }
  const accountPage = () => import('./pages/CustomerAccount.vue')
+ const myAccountPage = () => import('./account/MyAccount.vue')
  const historyPage = () => import('./pages/CustomerHistory.vue')
  const router = createRouter({ history: server ? createMemoryHistory(storefrontBase) : createStorefrontHistory(), routes: [
   { path: '/:locale(' + locales.map(x => x.code).join('|') + ')?', component: shell, children: [
    { path: '', component: Storefront },
+   { path: 'preview/:section?/:page?', component: () => import('./preview/PreviewExperience.vue'), meta: { preview: true } },
    { path: 'shop/:sku', component: () => import('./pages/DocumentDetail.vue'), props: { domain: 'shop' } },
    { path: 'offers/gear', component: () => import('./pages/AffiliateMarketplace.vue'), props: { market: 'gear' } },
    { path: 'offers/membership', component: () => import('./pages/AffiliateMarketplace.vue'), props: { market: 'membership' } },
@@ -98,16 +101,22 @@ export async function createApplication(url: string, snapshot?: PublicData, serv
    { path: 'pages/:slug', component: PublishedPages },
    { path: 'games/:id', component: () => import('./pages/GameDetail.vue') },
    { path: 'events', component: () => import('./pages/EventCalendar.vue') },
-   { path: 'account', component: accountPage, props: { page: 'profile' }, meta: customer },
+   { path: 'account', component: myAccountPage, meta: { ...customer, unifiedAccount: true } },
    { path: 'login', component: Storefront },
    { path: 'register', component: Storefront },
    { path: 'recovery', component: () => import('./pages/CustomerRecovery.vue') },
-   { path: 'dashboard', component: () => import('./pages/CustomerDashboard.vue'), meta: customer },
-   { path: 'profile', component: accountPage, props: { page: 'profile' }, meta: customer },
-   { path: 'settings', component: accountPage, props: { page: 'settings' }, meta: customer },
-   { path: 'security', component: accountPage, props: { page: 'security' }, meta: customer },
-   { path: 'sessions', component: accountPage, props: { page: 'sessions' }, meta: customer },
-   { path: 'change-password', component: accountPage, props: { page: 'changePassword' }, meta: customer },
+   ...[
+    ['dashboard', ''], ['profile', '#personal'], ['settings', '#settings'],
+    ['security', '#security'], ['sessions', '#devices'], ['change-password', '#password'],
+   ].map(([path, section]) => ({
+    path: path!,
+    meta: customer,
+    redirect: (to: RouteLocation) => ({
+     path: localizedPath('/account', String(to.params.locale || snapshot?.locale || savedLocale || websiteLocale || 'th')),
+     query: to.query,
+     hash: to.hash || section || '',
+    }),
+   })),
    { path: 'membership', component: accountPage, props: { page: 'membership' }, meta: customer },
    { path: 'deposit', component: () => import('./pages/CustomerDeposit.vue'), meta: customer },
    { path: 'cart', component: () => import('./components/ShopCart.vue'), props: { standalone: true }, meta: customer },

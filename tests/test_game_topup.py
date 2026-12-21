@@ -91,7 +91,9 @@ class GameTests(TestCase):
             self.assertEqual(pkg['image_url'],GAME['image'])
             self.assertEqual(pkg['published'],0)
             self.sell(owner,oa,pkg['id'],1500)
+            empty_paths=[]
             def empty_detail(method,path,headers,body):
+                empty_paths.append(path)
                 if path=='/api/v1/products': return envelope([GAME])
                 return envelope({**DETAIL,'product_detail':[]})
             with patch('term24.read_transport',side_effect=empty_detail):
@@ -100,8 +102,16 @@ class GameTests(TestCase):
                     self.assertEqual(response[0],502,response)
                     kept=next(p for p in call(owner,'admin/game-catalog')[1]['packages'] if p['id']==pkg['id'])
                     self.assertEqual((kept['available'],kept['published'],kept['cost']),(1,1,'12.50'))
+                empty_paths.clear()
+                unavailable=call(owner,'admin/game-live-intent',{'package_id':pkg['id'],'uid':'0007',
+                                      'cap':'12.50','reason':'Fixture scope only'},oa)
+                self.assertEqual(unavailable[0],409,unavailable)
+                self.assertEqual(empty_paths,['/api/v1/products',
+                    '/api/v1/products/detail?product_code=0-GAME'])
             another_game=dict(GAME,product_code='2-GAME')
+            missing_paths=[]
             def missing_game(method,path,headers,body):
+                missing_paths.append(path)
                 if path=='/api/v1/products': return envelope([another_game])
                 return envelope(dict(DETAIL,product=another_game))
             with patch('term24.read_transport',side_effect=missing_game):
@@ -110,11 +120,26 @@ class GameTests(TestCase):
                 after=call(owner,'admin/game-catalog')[1]['packages']
                 self.assertEqual([p['id'] for p in after if p['source']=='live'],[pkg['id']])
                 self.assertEqual(next(p['published'] for p in after if p['id']==pkg['id']),1)
+                missing_paths.clear()
+                unavailable=call(owner,'admin/game-live-intent',{'package_id':pkg['id'],'uid':'0007',
+                                      'cap':'12.50','reason':'Fixture scope only'},oa)
+                self.assertEqual(unavailable[0],409,unavailable)
+                self.assertEqual(missing_paths,['/api/v1/products'])
+            live_paths=[]
+            def fresh_live_reads(method,path,headers,body):
+                live_paths.append(path)
+                if path=='/api/v1/products': return envelope([GAME,another_game])
+                if path=='/api/v1/products/detail?product_code=0-GAME': return envelope(DETAIL)
+                if path=='/api/v1/balance': return envelope({'balance':'50.2510','currency':'THB'})
+                self.fail(f'Unexpected live preflight read: {path}')
+            transport.side_effect=fresh_live_reads
             self.assertEqual(call(owner,'admin/game-live-intent',{'package_id':pkg['id'],'uid':'0007',
                              'cap':'10','reason':'Fixture only, small cap'},oa)[0],409)
             request={'package_id':pkg['id'],'uid':'0007','cap':'12.50','reason':'Fixture scope only'}
             status,hold=call(owner,'admin/game-live-intent',request,oa)
             self.assertEqual(status,200)
+            self.assertEqual(live_paths,['/api/v1/products',
+                '/api/v1/products/detail?product_code=0-GAME','/api/v1/balance'])
             self.assertFalse(hold['dispatched'])
             self.assertEqual(call(owner,'admin/game-live-intent',request,oa)[1]['id'],hold['id'])
             self.assertEqual(call(owner,'admin/game-provider',{'action':'balance'},oa)[0],200)
@@ -165,6 +190,24 @@ class GameTests(TestCase):
                               if x['order_id']==unrefunded_order['id']],['debit'])
             self.assertTrue(any(x['id']==unrefunded_order['id'] and x['reason']=='refund_unconfirmed'
                                 for x in finance['discrepancies']))
+            # A provider's refunded flag is not enough when its reported
+            # charge differs from the debit already recorded for the order.
+            mismatch_paid={'id':'74','status':'paid','product_code':GAME['product_code'],
+                          'package_id':'0042','uid':'0010','price':'12.50','refunded':False}
+            transport.return_value=envelope({'order':mismatch_paid})
+            self.assertTrue(call(owner,'admin/game-existing-status',
+                                 {'provider_order_id':'74','reason':'Fixture paid observation'},oa)[1]['tracked'])
+            mismatch_canceled=dict(mismatch_paid,status='canceled',price='13.00',refunded=True)
+            transport.return_value=envelope({'order':mismatch_canceled})
+            self.assertTrue(call(owner,'admin/game-existing-status',
+                                 {'provider_order_id':'74','reason':'Fixture refund amount mismatch'},oa)[1]['tracked'])
+            finance=call(owner,'admin/game-orders')[1]
+            mismatch_order=next(row for row in finance['orders'] if row['provider_order_id']=='74')
+            self.assertEqual({x['kind']:x['amount'] for x in finance['provider_ledger']
+                              if x['order_id']==mismatch_order['id']}, {'debit':'12.50'})
+            self.assertTrue(any(x['id']==mismatch_order['id'] and x['reason']=='refund_amount_mismatch'
+                                and x['expected']=='12.50' and x['actual']=='13.00'
+                                for x in finance['discrepancies']))
             transport.return_value=envelope({'product':GAME,'product_detail':[dict(DETAIL['product_detail'][0],price='13.00')]})
             transport.side_effect=lambda method,path,*args: envelope([GAME]) if path=='/api/v1/products' else transport.return_value
             self.assertEqual(call(owner,'admin/game-provider',{'action':'sync'},oa)[0],200)
@@ -175,6 +218,17 @@ class GameTests(TestCase):
 
 
 class TermContractTests(TestCase):
+    def test_listed_product_rejects_cashcard_before_detail(self):
+        paths=[]
+        def read(method,path,headers,body):
+            paths.append(path)
+            return envelope([dict(GAME,product_type='cashcard')])
+        with patch.dict(os.environ,SETTINGS),patch('term24.read_transport',side_effect=read):
+            with self.assertRaises(term24.ProviderError) as rejected:
+                term24.Term24ReadOnly().listed_product(GAME['product_code'])
+        self.assertEqual(rejected.exception.code,'PRODUCT_NOT_ORDERABLE')
+        self.assertEqual(paths,['/api/v1/products'])
+
     def test_error_codes_and_rejected_shapes(self):
         for code,http in term24.ERRORS.items():
             with self.subTest(code=code), self.assertRaises(term24.ProviderError) as failure:

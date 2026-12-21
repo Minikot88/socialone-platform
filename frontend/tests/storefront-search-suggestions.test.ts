@@ -55,6 +55,7 @@ it('uses only the bounded public search endpoint after a short debounce', async 
   expect(wrapper.get('[role="combobox"]').attributes('aria-expanded')).toBe('true')
   expect(wrapper.get('[role="listbox"] [role="option"]').text()).toContain('Genshin Impact')
   expect(wrapper.get('[role="listbox"] [role="option"]').text()).toContain('Game top-up')
+  expect(wrapper.get('.header-suggestion-cover .game-typography-name').text()).toBe('Genshin Impact')
   wrapper.unmount()
 })
 

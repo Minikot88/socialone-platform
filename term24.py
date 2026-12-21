@@ -114,6 +114,19 @@ def product(row):
             'kind':text(row.get('product_type'),40)}
 
 
+def catalog_products(rows):
+    """Validate and normalize a provider product listing once for all readers."""
+    if not isinstance(rows,list):
+        raise ProviderError('INVALID_RESPONSE')
+    products={}
+    for raw in rows:
+        game=product(raw)
+        if game['code'] in products:
+            raise ProviderError('DUPLICATE_PRODUCT')
+        products[game['code']]=game
+    return products
+
+
 def package(row):
     if not isinstance(row,dict):
         raise ProviderError('INVALID_RESPONSE')
@@ -329,16 +342,19 @@ class Term24ReadOnly:
             raise ProviderError('DUPLICATE_PACKAGE')
         return {**confirmed,'packages':packages}
 
+    def listed_product(self, code, legacy=False):
+        """Return one normalized game only when the current listing marks it as top-up."""
+        identifier(code)
+        products=catalog_products(self.request('/products' if legacy else '/api/v1/products',legacy=legacy))
+        game=products.get(code)
+        if game is None:
+            raise ProviderError('PRODUCT_NOT_AVAILABLE',409)
+        if game['kind']!='gtopup':
+            raise ProviderError('PRODUCT_NOT_ORDERABLE',409)
+        return game
+
     def catalog(self, legacy=False):
-        result=self.request('/products' if legacy else '/api/v1/products',legacy=legacy)
-        if not isinstance(result,list):
-            raise ProviderError('INVALID_RESPONSE')
-        products={}
-        for raw in result:
-            game=product(raw)
-            if game['code'] in products:
-                raise ProviderError('DUPLICATE_PRODUCT')
-            products[game['code']]=game
+        products=catalog_products(self.request('/products' if legacy else '/api/v1/products',legacy=legacy))
         games=[]
         for game in products.values():
             if game['kind']=='cashcard':

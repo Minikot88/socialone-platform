@@ -125,3 +125,40 @@ def test_quote_rejects_invalid_uid_when_supplied(catalog, uid):
     with pytest.raises(server.ApiError) as rejected:
         game_topup.quote(catalog, CUSTOMER, {'package_id': 1, 'uid': uid}, server)
     assert rejected.value.code == 400
+
+
+def test_full_sync_preserves_last_verified_game_and_packages_for_empty_detail(catalog):
+    fixture_game = {'code': 'FIXTURE', 'name': 'Fixture game', 'description': '', 'image': None, 'kind': 'game',
+                    'packages': [{'id': '1', 'name': 'Fixture package', 'cost': '1.00'}]}
+    game_topup.sync_games(catalog, [
+        fixture_game,
+        {'code': 'A', 'name': 'Game A', 'description': '', 'image': None, 'kind': 'game',
+         'packages': [{'id': 'a1', 'name': 'Pkg A1', 'cost': '1.00'}]},
+        {'code': 'B', 'name': 'Game B', 'description': '', 'image': None, 'kind': 'game',
+         'packages': [{'id': 'b1', 'name': 'Pkg B1', 'cost': '2.00'}]},
+    ])
+    catalog.execute("UPDATE game_products SET checked='2000-01-01' WHERE code='B'")
+    catalog.commit()
+
+    # Game B is still listed but returns empty packages (incomplete detail); Game A syncs normally.
+    result = game_topup.sync_games(catalog, [
+        fixture_game,
+        {'code': 'A', 'name': 'Game A', 'description': '', 'image': None, 'kind': 'game',
+         'packages': [{'id': 'a1', 'name': 'Pkg A1', 'cost': '1.50'}]},
+        {'code': 'B', 'name': 'Unverified name', 'description': '', 'image': None, 'kind': 'game',
+         'packages': []},
+    ])
+    catalog.commit()
+
+    assert result == {'games': 3, 'packages': 2, 'preserved_incomplete': 1}
+    a_pkg = catalog.execute(
+        "SELECT p.cost, p.available FROM game_packages p JOIN game_products g ON g.id=p.game_id WHERE g.code='A'"
+    ).fetchone()
+    b_pkg = catalog.execute(
+        "SELECT p.cost, p.available FROM game_packages p JOIN game_products g ON g.id=p.game_id WHERE g.code='B'"
+    ).fetchone()
+    assert tuple(a_pkg) == ('1.50', 1)
+    assert tuple(b_pkg) == ('2.00', 1)
+    assert tuple(catalog.execute("SELECT name,checked FROM game_products WHERE code='B'").fetchone()) == (
+        'Game B', '2000-01-01',
+    )

@@ -5,6 +5,9 @@ import SharedHeader from './components/SharedHeader.vue'
 import PwaInstallPrompt from './components/PwaInstallPrompt.vue'
 import PwaNetworkStatus from './components/PwaNetworkStatus.vue'
 import PwaUpdateNotice from './components/PwaUpdateNotice.vue'
+import AuthCredentialsForm from './components/auth/AuthCredentialsForm.vue'
+import AuthLayout from './components/auth/AuthLayout.vue'
+import { authCredentialsCopy } from './components/auth/auth-credentials-copy'
 import { marketNavigation as navigation, isMarketPathActive, marketSettingByHref } from './components/market-navigation'
 import CustomerNavigation from './components/CustomerNavigation.vue'
 import { localizedPath, storedLocale, stripLocale, supportedLocale } from './i18n'
@@ -59,6 +62,7 @@ function clearValidation(event: Event) {
   if (input && localizedControls.delete(input)) input.setCustomValidity('')
 }
 const currentPath = computed(() => stripLocale(route.path))
+const previewMode = computed(() => route.meta.preview === true)
 // Reserve the final market spacing before the session and the lazy route resolve.
 const marketClosed = computed(() => navigation.some(({ href }) =>
   isMarketPathActive(currentPath.value, href) && !websiteSettings.value.markets[marketSettingByHref[href]]))
@@ -68,6 +72,7 @@ const marketPage = computed(() => ['/games', '/services', '/game-accounts', '/of
 const authPage = computed(() => ['/login', '/register'].includes(currentPath.value))
 const customerPage = computed(() => (route.meta.customer === true || currentPath.value === '/notifications') &&
   session.account?.role === 'customer')
+const unifiedAccount = computed(() => route.meta.unifiedAccount === true && customerPage.value)
 const quickLinksVisible = ref(currentPath.value !== '/')
 function syncQuickLinksVisibility() {
   quickLinksVisible.value = currentPath.value !== '/' || window.scrollY > Math.max(120, window.innerHeight * .55)
@@ -84,7 +89,8 @@ function updateSeoMetadata() {
   const hostname = window.location.hostname.toLowerCase()
   const localHost = hostname === 'localhost' || hostname.endsWith('.localhost') || /^127\./.test(hostname) || hostname === '::1' || hostname === '[::1]'
   const notFoundRoute = route.matched.at(-1)?.path.includes(':pathMatch') ?? false
-  const privateRoute = route.meta.account === true || authPage.value || notFoundRoute || Object.keys(route.query).length > 0
+  const privateRoute = previewMode.value || route.meta.account === true || authPage.value ||
+    currentPath.value === '/recovery' || notFoundRoute || Object.keys(route.query).length > 0
   const indexable = settings.seo.robots === 'index' && !localHost && !privateRoute
   let robots = document.querySelector<HTMLMetaElement>('meta[name="robots"]')
   if (!robots) { robots = document.createElement('meta'); robots.name = 'robots'; document.head.append(robots) }
@@ -121,28 +127,39 @@ const password = ref('')
 const name = ref('')
 const referral = ref('')
 const confirmation = ref('')
+const termsAccepted = ref(false)
 const registering = ref(currentPath.value === '/register')
+const credentialsLabels = computed(() => authCredentialsCopy(locale.value))
 const error = ref('')
 const busy = ref(false)
-watch(() => route.path, async () => {
+watch(() => route.path, async (_path, previousPath) => {
   registering.value = currentPath.value === '/register'
+  if (session.checked && (authPage.value || ['/login', '/register'].includes(stripLocale(previousPath)))) error.value = ''
+  password.value = ''
+  confirmation.value = ''
+  termsAccepted.value = false
   await nextTick()
   syncQuickLinksVisibility()
   document.querySelector<HTMLElement>('#main-content')?.focus()
 })
 const privatePage = computed(() => route.meta.account === true && !session.account)
+const credentialsPanel = computed(() => (authPage.value || privatePage.value) && !session.account)
+const authSurface = computed(() => credentialsPanel.value || currentPath.value === '/recovery')
+const credentialsSwitch = computed(() => authPage.value
+  ? { path: registering.value ? '/login' : '/register', query: route.query, hash: route.hash }
+  : undefined)
 const quickLinks = computed(() => {
   const markets = visibleNavigation.value
   const market = markets.find(item => isMarketPathActive(currentPath.value, item.href))
   const games = markets.find(item => item.href === '/games')
   const accounts = markets.find(item => item.href === '/game-accounts')
-  if (currentPath.value.startsWith('/admin') || authPage.value || privatePage.value) return []
+  if (currentPath.value.startsWith('/admin') || authPage.value || authSurface.value) return []
   return [
     { href: '/', label: 'home', icon: House },
     games,
     market && market.href !== '/games' ? market : accounts,
     customerPage.value
-      ? { href: '/dashboard', label: 'account', icon: UserRound }
+      ? { href: '/account', label: 'account', icon: UserRound }
       : { href: '/promotions', label: 'promotions', icon: Tag },
     { href: '/help', label: 'help', icon: Headset },
   ].filter((item): item is NonNullable<typeof item> => !!item)
@@ -153,14 +170,14 @@ async function initialize(identity?: Promise<Identity>) {
   try {
     await session.refresh(identity)
   } catch (failure) {
-    error.value = (failure as Error).message
+    error.value = authSurface.value ? t('common.loadError') : (failure as Error).message
   }
 }
 let unreadTimer: number | undefined
 let stopSessionRecovery: (() => void) | undefined
 const sessionChecks = new WeakMap<User, Promise<void>>()
 function updateUnread() {
-  if (!document.hidden) void session.refreshUnreadNotifications().catch(() => undefined)
+  if (!previewMode.value && !document.hidden) void session.refreshUnreadNotifications().catch(() => undefined)
 }
 watch(() => session.account?.id, () => {
   session.unreadNotifications = 0
@@ -189,7 +206,7 @@ onMounted(() => {
   if (viewport && 'virtualKeyboard' in navigator && !viewport.content.includes('interactive-widget')) {
     viewport.content += ', interactive-widget=resizes-content'
   }
-  void initialize(props.initialIdentity)
+  if (!previewMode.value) void initialize(props.initialIdentity)
   const pathLocale = route.path.split('/')[1]
   // Restore an explicitly selected guest locale immediately after hydration.
   // This must not depend on the optional website-settings request succeeding.
@@ -198,6 +215,11 @@ onMounted(() => {
     const path = localizedPath(route.path, storedLocale() || props.initialLocale || 'th')
     if (path !== route.path) void router.replace({ path, query: route.query, hash: route.hash })
   }
+  if (!previewMode.value) updateLiveWebsite()
+  unreadTimer = window.setInterval(updateUnread, 30_000)
+  document.addEventListener('visibilitychange', updateUnread)
+})
+function updateLiveWebsite() {
   void loadWebsiteSettings().then(settings => {
     if (settings.brand.favicon_url) {
       let icon = document.querySelector<HTMLLinkElement>('link[rel~="icon"]')
@@ -205,8 +227,11 @@ onMounted(() => {
       icon.href = settings.brand.favicon_url
     }
   }).catch(() => undefined)
-  unreadTimer = window.setInterval(updateUnread, 30_000)
-  document.addEventListener('visibilitychange', updateUnread)
+}
+watch(previewMode, preview => {
+  if (preview) return
+  void initialize()
+  updateLiveWebsite()
 })
 onUnmounted(() => {
   stopSessionRecovery?.()
@@ -217,12 +242,18 @@ onUnmounted(() => {
 })
 
 async function authenticate() {
+  if (busy.value || !session.checked) return
   busy.value = true
   error.value = ''
+  const isRegistration = registering.value
   try {
-    if (registering.value) {
+    if (isRegistration) {
       if (password.value !== confirmation.value) {
         error.value = t('validation.passwordMismatch')
+        return
+      }
+      if (!termsAccepted.value) {
+        error.value = credentialsLabels.value.needAck
         return
       }
       await session.register(name.value, email.value, password.value, referral.value)
@@ -231,6 +262,7 @@ async function authenticate() {
     }
     password.value = ''
     confirmation.value = ''
+    termsAccepted.value = false
     registering.value = false
     if (authPage.value) {
       const game = route.query.game
@@ -254,11 +286,15 @@ async function authenticate() {
         }
         await router.replace({ path: localizedPath('/games', language), query: { game }, hash })
       } else {
-        await router.replace(localizedPath(session.account?.role === 'admin' ? '/admin' : '/dashboard', language))
+        await router.replace(localizedPath(session.account?.role === 'admin' ? '/admin' : '/account', language))
       }
     }
   } catch (failure) {
-    error.value = (failure as Error).message
+    const status = (failure as { status?: number } | undefined)?.status
+    if (status === 429) error.value = t('errors.rateLimited')
+    else if (status && status >= 400 && status < 500) {
+      error.value = isRegistration ? credentialsLabels.value.registerError : credentialsLabels.value.credentialError
+    } else error.value = t('common.loadError')
   } finally {
     busy.value = false
   }
@@ -267,7 +303,7 @@ async function authenticate() {
 function safeAccountReturnTarget(candidate: unknown, role: string | undefined, fallbackLocale: string): string | undefined {
   if (candidate === 'support') candidate = localizedPath('/support', fallbackLocale)
   if (typeof candidate !== 'string' || candidate.length > 2048 || !candidate.startsWith('/') ||
-      candidate.startsWith('//') || candidate.includes('\\') || candidate.includes('#') ||
+      candidate.startsWith('//') || candidate.includes('\\') ||
       /[\u0000-\u001f\u007f]/.test(candidate) || /%(?:2f|5c)/i.test(candidate)) return
 
   let targetUrl: URL
@@ -288,6 +324,13 @@ function safeAccountReturnTarget(candidate: unknown, role: string | undefined, f
   if (role === 'customer' && !customerOnly) return
   if (role === 'admin' && customerOnly) return
   if (role !== 'customer' && role !== 'admin') return
+  if (candidate.includes('#')) {
+    if (resolved.meta.unifiedAccount === true &&
+        ['#personal', '#security', '#settings', '#password', '#devices', '#notifications', '#privacy'].includes(targetUrl.hash)) {
+      return resolved.fullPath + targetUrl.hash
+    }
+    return
+  }
   return resolved.fullPath
 }
 
@@ -312,43 +355,50 @@ function revealFocusedCard(event: FocusEvent) {
 }
 
 function switchAuth() {
-  if (authPage.value) {
-    void router.replace({ path: localizedPath(registering.value ? '/login' : '/register', locale.value), query: route.query })
-  }
   registering.value = !registering.value
   error.value = ''
   password.value = ''
   confirmation.value = ''
+  termsAccepted.value = false
 }
 </script>
 
 <template>
   <a class="skip-link" href="#main-content" tabindex="0">{{ $t('ui.skipContent') }}</a>
+  <div v-if="previewMode" id="main-content" tabindex="-1"><RouterView /></div>
+  <template v-else>
   <SharedHeader @logout="logout" />
   <PwaNetworkStatus />
-  <PwaInstallPrompt />
+  <PwaInstallPrompt v-show="!authSurface" />
   <PwaUpdateNotice />
-  <p v-if="publicNotice" class="site-announcement" role="status">{{ publicNotice }}</p>
-  <main id="main-content" tabindex="-1" @focusin="revealFocusedCard" @invalid.capture="translateValidation" @input.capture="clearValidation" @change.capture="clearValidation" class="workspace" :class="{ 'storefront-workspace': currentPath === '/', 'market-workspace': marketPage, 'admin-workspace': currentPath.startsWith('/admin'), 'commerce-workspace': ['/shop','/games','/wallet'].includes(currentPath), 'customer-workspace': customerPage }"><p v-if="locale !== 'th'" class="translation-notice">{{ t('common.preview') }} · {{ t('common.translationPending') }}</p>
-    <SearchBreadcrumbs v-if="!customerPage" />
+  <p v-if="publicNotice && !authSurface" class="site-announcement" role="status">{{ publicNotice }}</p>
+  <main id="main-content" tabindex="-1" @focusin="revealFocusedCard" @invalid.capture="translateValidation" @input.capture="clearValidation" @change.capture="clearValidation" class="workspace" :class="{ 'storefront-workspace': currentPath === '/', 'market-workspace': marketPage, 'admin-workspace': currentPath.startsWith('/admin'), 'commerce-workspace': ['/shop','/games','/wallet'].includes(currentPath), 'customer-workspace': customerPage, 'auth-workspace': authSurface }"><p v-if="locale !== 'th' && !authSurface && !unifiedAccount" class="translation-notice">{{ t('common.preview') }} · {{ t('common.translationPending') }}</p>
+    <SearchBreadcrumbs v-if="!customerPage && !authSurface" />
     <p v-if="error && session.account" role="alert">{{ error }}</p>
-    <section v-if="(authPage || privatePage) && !session.account" class="login-panel surface">
-      <h1>{{ registering ? $t('ui.register') : $t('common.login') }}</h1>
-      <p v-if="route.query.updated === '1'" role="status">{{ $t('customer.passwordChanged') }}</p>
-      <form class="space-y-4" @submit.prevent="authenticate">
-        <label v-if="registering">{{ $t('ui.name') }}<input v-model="name" required minlength="2" maxlength="80" autocomplete="name"></label>
-        <label>{{ $t('ui.email') }}<input v-model="email" type="email" required maxlength="120" autocomplete="username"></label>
-        <label>{{ $t('ui.password') }}<input v-model="password" type="password" required minlength="8" maxlength="128" :autocomplete="registering ? 'new-password' : 'current-password'"></label>
-        <label v-if="registering">{{ $t('ui.confirmPassword') }}<input v-model="confirmation" type="password" required minlength="8" maxlength="128" autocomplete="new-password"></label>
-        <label v-if="registering">{{ $t('ui.referral') }}<input v-model="referral" maxlength="40" autocomplete="off"></label>
-        <p v-if="error" role="alert">{{ error }}</p>
-        <p v-else-if="session.expired" role="alert">{{ $t('errors.unauthorized') }}</p>
-        <button class="primary" type="submit" :disabled="busy || !session.checked">{{ registering ? $t('ui.register') : $t('common.login') }}</button>
-      </form>
-      <button type="button" :disabled="busy" @click="switchAuth">{{ registering ? $t('ui.backToLogin') : $t('ui.register') }}</button>
-      <LocaleLink v-if="!registering" to="/recovery">{{ $t('customer.recovery') }}</LocaleLink>
-      <button v-if="!session.checked && error" type="button" @click="initialize()">{{ $t('ui.retry') }}</button>
-    </section>
+    <AuthLayout
+      v-if="credentialsPanel"
+      :title="registering ? t('ui.register') : t('common.login')"
+      :subtitle="registering ? credentialsLabels.registerIntro : credentialsLabels.loginIntro"
+    >
+      <AuthCredentialsForm
+        v-model:email="email"
+        v-model:password="password"
+        v-model:confirmation="confirmation"
+        v-model:name="name"
+        v-model:referral="referral"
+        v-model:terms="termsAccepted"
+        :registering="registering"
+        :busy="busy"
+        :checked="session.checked"
+        :expired="session.expired"
+        :password-updated="route.query.updated === '1'"
+        :error="error"
+        :switch-to="credentialsSwitch"
+        @submit="authenticate"
+        @switch-auth="switchAuth"
+        @retry="initialize()"
+      />
+    </AuthLayout>
     <section v-else-if="maintenancePage || marketClosed" class="surface" role="status">
       <h1>{{ websiteSettings.brand.name }}</h1>
       <p>{{ maintenancePage ? websiteSettings.maintenance.message || $t('storefront.catalogUnavailable') : $t('storefront.catalogUnavailable') }}</p>
@@ -356,6 +406,7 @@ function switchAuth() {
     </section>
     <PublicCatalog v-else-if="session.checked && !session.account && currentPath === '/games'" domain="games" />
     <p v-else-if="!session.checked && !error" role="status">{{ $t('ui.checkingSession') }}</p>
+    <RouterView v-else-if="unifiedAccount" key="my-account" />
     <div v-else-if="customerPage" class="customer-layout">
       <CustomerNavigation />
       <div class="customer-main"><RouterView :key="stripLocale($route.path)" /></div>
@@ -372,4 +423,5 @@ function switchAuth() {
     </LocaleLink>
   </nav>
   <Toaster rich-colors />
+  </template>
 </template>
