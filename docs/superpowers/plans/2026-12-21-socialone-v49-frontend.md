@@ -78,9 +78,9 @@
 - Consumes Task 2 repositories.
 - Produces working game, social, account, gear, membership, mobile, and prepaid flows for canonical screens 6–28 and 107–108.
 
-- [ ] Write failing tests for mobile 10-digit validation, prepaid mock-code delivery, membership recipient, social multi-link total, game UID/package review, cart and receipt timing.
-- [ ] Implement market screens, reusable forms, status/tracking/receipt states, and local assets.
-- [ ] Run focused tests and observe GREEN.
+- [x] Write failing tests for mobile 10-digit validation, prepaid mock-code delivery, membership recipient, social multi-link total, game UID/package review, cart and receipt timing.
+- [x] Implement market screens, reusable forms, status/tracking/receipt states, and local assets.
+- [x] Run focused tests and observe GREEN.
 
 ### Task 4: Customer, content, system, and admin canonical screens
 
