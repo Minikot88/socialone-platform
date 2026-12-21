@@ -59,9 +59,9 @@
 - Produces deterministic catalog, order, wallet, activity, support, profile, and admin repositories.
 - Uses integer satang and idempotency keys; exposes reset/error/empty/offline/permission fixtures.
 
-- [ ] Write failing tests for atomic wallet debit, duplicate prevention, cart/checkout, support attachment metadata, state reset, and validation failures.
-- [ ] Implement typed repositories and Pinia-backed fixture state with no network requests.
-- [ ] Run the focused test and observe GREEN.
+- [x] Write failing tests for atomic wallet debit, duplicate prevention, cart/checkout, support attachment metadata, state reset, and validation failures.
+- [x] Implement typed repositories and Pinia-backed fixture state with no network requests.
+- [x] Run the focused test and observe GREEN.
 
 ### Task 3: Seven markets and commerce workflows
 
