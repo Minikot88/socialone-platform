@@ -19,7 +19,7 @@ const detail = computed(() => ({
     <h2>{{ screen.title }}</h2>
     <p>{{ detail }}</p>
     <div>
-      <button v-if="[12,104,105].includes(screen.id)" type="button" @click="retried = true">ลองอีกครั้ง</button>
+      <button v-if="[12,104,105].includes(screen.id)" type="button" data-action="retry-status" @click="retried = true">ลองอีกครั้ง</button>
       <RouterLink v-if="screen.id === 106 || screen.id === 35" to="/preview/v49/29">เข้าสู่ระบบ</RouterLink>
       <RouterLink v-else to="/preview/v49">กลับ UI Review</RouterLink>
     </div>

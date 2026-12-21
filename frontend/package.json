@@ -10,7 +10,9 @@
     "typecheck": "vue-tsc --noEmit",
     "test": "vitest run",
     "lint": "eslint src tests --max-warnings 0",
-    "build:ssr": "node --check ssr-server.mjs && vite build --ssr src/entry-server.ts --outDir dist-server"
+    "build:ssr": "node --check ssr-server.mjs && vite build --ssr src/entry-server.ts --outDir dist-server",
+    "v49:matrix": "node scripts/generate-v49-route-matrix.mjs",
+    "qa:v49-browser": "node scripts/v49-browser-qa.mjs"
   },
   "dependencies": {
     "@fontsource/noto-sans-thai": "^5.3.1",

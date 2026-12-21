@@ -6,6 +6,8 @@ import V49UtilityMarket from './V49UtilityMarket.vue'
 import V49WorkflowScreen from './V49WorkflowScreen.vue'
 import { useV49MockStore } from './mock-store'
 import { v49Screen, v49Screens } from './screen-registry'
+import { useV49Theme } from './theme'
+import './v49.css'
 
 type AdminRow = { id: string; name: string; status: 'ร่าง' | 'เผยแพร่'; updated: string }
 
@@ -15,6 +17,7 @@ const resolvedId = computed(() => props.screenId ?? Number(route?.params.screenI
 const screen = computed(() => v49Screen(resolvedId.value))
 const previous = computed(() => screen.value && v49Screen(screen.value.id - 1))
 const next = computed(() => screen.value && v49Screen(screen.value.id + 1))
+const workflowPath = computed(() => screen.value ? `/preview/${screen.value.section}/${screen.value.page}` : '/preview/v49')
 const store = useV49MockStore()
 const notice = ref('')
 const search = ref('')
@@ -29,9 +32,11 @@ let recordSequence = 0
 const supportSubject = ref('')
 const supportDetail = ref('')
 const supportAttachment = ref<File>()
+const { theme, toggleTheme } = useV49Theme()
 
 const isMarket = computed(() => !!screen.value && ['games','social','accounts','gear','memberships'].includes(screen.value.section))
 const isUtility = computed(() => screen.value?.section === 'mobile' || screen.value?.section === 'prepaid')
+const utilityMarket = computed<'mobile' | 'prepaid'>(() => screen.value?.section === 'prepaid' ? 'prepaid' : 'mobile')
 const isStatus = computed(() => !!screen.value && ['system'].includes(screen.value.section) || !!screen.value && [10,11,12,35].includes(screen.value.id))
 const isAdmin = computed(() => screen.value?.role === 'admin')
 const filteredScreens = computed(() => {
@@ -74,21 +79,25 @@ function submitSupport() {
 </script>
 
 <template>
-  <main v-if="screen" class="v49-canonical" :data-canonical-screen="screen.id" :data-role="screen.role">
+  <main v-if="screen" class="v49-canonical" :data-canonical-screen="screen.id" :data-role="screen.role" :data-v49-theme="theme">
     <nav class="v49-canonical__rail" aria-label="Canonical screen navigation">
       <RouterLink to="/preview/v49">110 หน้าจอ</RouterLink>
       <RouterLink v-if="previous" :to="previous.path">← {{ previous.id }}</RouterLink>
       <span>{{ screen.id }} / 110</span>
       <RouterLink v-if="next" :to="next.path">{{ next.id }} →</RouterLink>
+      <button type="button" data-action="toggle-theme" :aria-pressed="theme === 'dark'" @click="toggleTheme">
+        {{ theme === 'dark' ? 'โหมดสว่าง' : 'โหมดมืด' }}
+      </button>
     </nav>
     <header class="v49-canonical__heading">
       <p>SocialOne V49 · {{ screen.role === 'admin' ? 'Admin' : 'User' }}</p>
       <h1>{{ screen.title }}</h1>
       <p lang="en">{{ screen.titleEn }}</p>
+      <RouterLink :to="workflowPath" data-action="open-workflow">เปิด workflow เต็มของหน้านี้</RouterLink>
     </header>
 
     <V49StatusScreen v-if="isStatus" :screen="screen" />
-    <V49UtilityMarket v-else-if="isUtility" :market="screen.section as 'mobile' | 'prepaid'" :page="screen.page" />
+    <V49UtilityMarket v-else-if="isUtility" :market="utilityMarket" :page="screen.page" />
     <V49WorkflowScreen v-else-if="isMarket" :screen="screen" />
 
     <section v-else-if="isAdmin" class="v49-admin">
@@ -149,7 +158,6 @@ function submitSupport() {
 </template>
 
 <style scoped>
-.v49-canonical { --v49-text:#172c46; --v49-sub:#52667e; --v49-line:#dce5ef; --v49-surface:#fff; min-block-size:100vh; padding:clamp(.75rem,2vw,1.5rem); color:var(--v49-text); background:#f2f5fa; }.v49-canonical__rail { position:sticky; z-index:5; inset-block-start:0; display:flex; align-items:center; gap:.65rem; padding:.6rem; border:1px solid var(--v49-line); border-radius:9px; background:color-mix(in srgb,var(--v49-surface),transparent 4%); }.v49-canonical__rail span { margin-inline:auto; }.v49-canonical__rail a { color:#205b9c; }.v49-canonical__heading { margin-block:1rem; padding:1rem; border-radius:13px; color:#fff; background:linear-gradient(120deg,#12345b,#205b9c); }.v49-canonical__heading :is(p,h1) { margin-block:.25rem; }.v49-admin,.v49-user-panel { display:grid; gap:1rem; }.v49-admin__toolbar,.v49-admin form,.v49-user-panel,.v49-user-panel form,.v49-user-panel article { padding:1rem; border:1px solid var(--v49-line); border-radius:10px; background:var(--v49-surface); }.v49-admin__toolbar { display:flex; flex-wrap:wrap; align-items:end; gap:.6rem; }.v49-admin label,.v49-user-panel label,.v49-admin form { display:grid; gap:.35rem; }.v49-admin :is(input,select,button),.v49-user-panel :is(input,select,textarea,button) { min-block-size:2.75rem; padding:.55rem .7rem; border:1px solid #b8c8d9; border-radius:8px; font:inherit; }.v49-admin button,.v49-user-panel button { color:#fff; background:#205b9c; font-weight:800; }.v49-admin__table-wrap { overflow-x:auto; border:1px solid var(--v49-line); border-radius:10px; background:var(--v49-surface); }.v49-admin table { inline-size:100%; min-inline-size:46rem; border-collapse:collapse; }.v49-admin :is(th,td) { padding:.7rem; border-block-end:1px solid var(--v49-line); text-align:start; }.v49-admin__actions { display:flex; gap:.35rem; }.v49-admin__actions button:last-child { color:#8b1f1f; background:#fff; border-color:#e8b5b5; }.v49-user-panel form { max-inline-size:44rem; }.v49-user-panel__cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(15rem,1fr)); gap:.75rem; }.v49-canonical__note { color:var(--v49-sub); }.v49-canonical--missing { display:grid; place-content:center; gap:1rem; text-align:center; }
-@media (max-width:640px) { .v49-canonical__rail { position:static; }.v49-canonical__rail a { font-size:.85rem; }.v49-admin__toolbar { display:grid; }.v49-admin__actions { flex-wrap:wrap; } }
-@media (prefers-color-scheme:dark) { .v49-canonical { --v49-text:#edf4fc;--v49-sub:#b6c8dc;--v49-line:#34495f;--v49-surface:#17283c;background:#0f1a2b; }.v49-admin :is(input,select),.v49-user-panel :is(input,select,textarea) { color:inherit;background:#20364e;border-color:#486079; } }
+.v49-canonical { min-block-size:100vh; padding:clamp(.75rem,2vw,1.5rem); }.v49-canonical__rail { position:sticky; z-index:5; inset-block-start:0; display:flex; align-items:center; flex-wrap:wrap; gap:.65rem; padding:.6rem; border:1px solid var(--v49-line); border-radius:9px; background:color-mix(in srgb,var(--v49-surface),transparent 4%); }.v49-canonical__rail span { margin-inline:auto; }.v49-canonical__rail a { color:var(--v49-primary); }.v49-canonical__rail button { padding:.45rem .7rem; border:1px solid var(--v49-line); border-radius:8px; color:var(--v49-text); background:var(--v49-surface); }.v49-canonical__heading { margin-block:1rem; padding:1rem; border-radius:13px; color:#fff; background:linear-gradient(120deg,#12345b,#205b9c); }.v49-canonical__heading :is(p,h1) { margin-block:.25rem; }.v49-canonical__heading a { display:inline-flex; align-items:center; min-block-size:2.75rem; margin-block-start:.6rem; padding:.5rem .75rem; border:1px solid #ffffff66; border-radius:8px; color:#fff; background:#ffffff14; font-weight:800; text-decoration:none; }.v49-admin,.v49-user-panel { display:grid; gap:1rem; }.v49-admin__toolbar,.v49-admin form,.v49-user-panel,.v49-user-panel form,.v49-user-panel article { padding:1rem; border:1px solid var(--v49-line); border-radius:10px; background:var(--v49-surface); }.v49-admin__toolbar { display:flex; flex-wrap:wrap; align-items:end; gap:.6rem; }.v49-admin label,.v49-user-panel label,.v49-admin form { display:grid; gap:.35rem; }.v49-admin :is(input,select,button),.v49-user-panel :is(input,select,textarea,button) { min-block-size:2.75rem; padding:.55rem .7rem; border:1px solid var(--v49-control-line); border-radius:8px; font:inherit; }.v49-admin button,.v49-user-panel button { color:#fff; background:#205b9c; font-weight:800; }.v49-admin__table-wrap { overflow-x:auto; border:1px solid var(--v49-line); border-radius:10px; background:var(--v49-surface); }.v49-admin table { inline-size:100%; min-inline-size:46rem; border-collapse:collapse; }.v49-admin :is(th,td) { padding:.7rem; border-block-end:1px solid var(--v49-line); text-align:start; }.v49-admin__actions { display:flex; gap:.35rem; }.v49-admin__actions button:last-child { color:#8b1f1f; background:var(--v49-surface); border-color:#e8b5b5; }.v49-user-panel form { max-inline-size:44rem; }.v49-user-panel__cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(15rem,1fr)); gap:.75rem; }.v49-canonical__note { color:var(--v49-sub); }.v49-canonical--missing { display:grid; place-content:center; gap:1rem; text-align:center; }
+@media (max-width:640px) { .v49-canonical__rail { position:static; }.v49-canonical__rail a { font-size:.85rem; }.v49-canonical__rail span { order:-1; inline-size:100%; text-align:center; }.v49-admin__toolbar { display:grid; }.v49-admin__actions { flex-wrap:wrap; } }
 </style>

@@ -109,26 +109,26 @@
 - Create: `frontend/V49_FRONTEND_README.md`
 - Create: `frontend/V49_ROUTE_MATRIX.md`
 - Create: `frontend/V49_QA_REPORT.md`
-- Modify: `frontend/src/preview/PreviewShell.vue`
-- Modify: `frontend/src/preview/preview.css`
+- Reuse: `frontend/src/preview/PreviewShell.vue`
+- Reuse: `frontend/src/preview/preview.css`
 - Test: `frontend/tests/v49-design-contract.test.ts`
 
 **Interfaces:**
 - Consumes every preceding task.
 - Produces design tokens, UI Review controls, route matrix, run instructions, and measured QA results.
 
-- [ ] Write design-contract tests for V49 tokens, navigation labels, responsive boundaries, focus/reduced-motion rules, and 110 review links.
-- [ ] Implement the Calm Sapphire V49 layer and UI Review controls.
-- [ ] Run focused tests, full frontend tests, lint, typecheck, client build, and SSR build.
-- [ ] Run available browser route/action/responsive checks and record exact evidence and limitations.
-- [ ] Verify `git diff --check` and confirm no prohibited path changed.
+- [x] Write design-contract tests for V49 tokens, navigation labels, responsive boundaries, focus/reduced-motion rules, and 110 review links.
+- [x] Implement the Calm Sapphire V49 layer and UI Review controls.
+- [x] Run focused tests, full frontend tests, lint, typecheck, client build, and SSR build.
+- [x] Run available browser route/action/responsive checks and record exact evidence and limitations.
+- [x] Verify `git diff --check` and confirm no prohibited path changed.
 
 ## Final Checks
 
-- [ ] `pnpm --dir frontend test`
-- [ ] `pnpm --dir frontend lint`
-- [ ] `pnpm --dir frontend typecheck`
-- [ ] `pnpm --dir frontend build`
-- [ ] `pnpm --dir frontend build:ssr`
-- [ ] Every changed tracked path is under `frontend/` or this plan/checkpoint documentation.
-- [ ] Report mock/frontend acceptance separately from backend/production readiness.
+- [x] `pnpm --dir frontend test`
+- [x] `pnpm --dir frontend lint`
+- [x] `pnpm --dir frontend typecheck`
+- [x] `pnpm --dir frontend build`
+- [x] `pnpm --dir frontend build:ssr`
+- [x] Every changed tracked path is under `frontend/` or this plan/checkpoint documentation.
+- [x] Report mock/frontend acceptance separately from backend/production readiness.

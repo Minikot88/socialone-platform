@@ -14,6 +14,7 @@ describe('V49 canonical actions', () => {
       const page = mount(V49CanonicalScreen, { props: { screenId: screen.id }, global: global() })
       expect(page.get('[data-canonical-screen]').attributes('data-canonical-screen')).toBe(String(screen.id))
       expect(page.get('h1').text()).toContain(screen.title)
+      expect(page.get('[data-action="open-workflow"]').attributes('href')).toBe(`/preview/${screen.section}/${screen.page}`)
       expect(page.findAll('a[href],button,input,select,textarea').length, `screen ${screen.id}`).toBeGreaterThan(0)
       page.unmount()
     }
@@ -55,7 +56,7 @@ describe('V49 canonical actions', () => {
   it('keeps status screens distinct and gives offline users a retry action', async () => {
     const page = mount(V49CanonicalScreen, { props: { screenId: 105 }, global: global() })
     expect(page.get('[role="status"]').text()).toContain('ไม่มีอินเทอร์เน็ต')
-    await page.get('button').trigger('click')
+    await page.get('[data-action="retry-status"]').trigger('click')
     expect(page.get('[role="status"]').text()).toContain('ลองเชื่อมต่อแล้ว')
   })
 
