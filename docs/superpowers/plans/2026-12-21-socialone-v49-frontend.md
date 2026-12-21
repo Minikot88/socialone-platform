@@ -98,9 +98,9 @@
 - Consumes Tasks 1–3 registry and repositories.
 - Produces distinct actionable views for screens 1–5, 29–106, and 109–110.
 
-- [ ] Write failing route/action tests for auth states, customer portal, support upload, policies/content, system states, CRUD, publish/stock/fulfillment, and role/permission behavior.
-- [ ] Implement reusable canonical and admin renderers with accessible forms/dialogs/status feedback.
-- [ ] Run focused tests and observe GREEN.
+- [x] Write failing route/action tests for auth states, customer portal, support upload, policies/content, system states, CRUD, publish/stock/fulfillment, and role/permission behavior.
+- [x] Implement reusable canonical and admin renderers with accessible forms/dialogs/status feedback.
+- [x] Run focused tests and observe GREEN.
 
 ### Task 5: V49 design, responsive QA, and handoff evidence
 

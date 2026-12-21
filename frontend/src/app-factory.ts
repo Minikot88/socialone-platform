@@ -91,8 +91,8 @@ export async function createApplication(url: string, snapshot?: PublicData, serv
  const router = createRouter({ history: server ? createMemoryHistory(storefrontBase) : createStorefrontHistory(), routes: [
   { path: '/:locale(' + locales.map(x => x.code).join('|') + ')?', component: shell, children: [
    { path: '', component: Storefront },
-   { path: 'preview/v49', component: () => import('./v49/V49Review.vue') },
-   { path: 'preview/v49/:screenId(\\d+)', component: () => import('./v49/V49Review.vue') },
+   { path: 'preview/v49', component: () => import('./v49/V49Review.vue'), meta: { preview: true } },
+   { path: 'preview/v49/:screenId(\\d+)', component: () => import('./v49/V49CanonicalScreen.vue'), meta: { preview: true } },
    { path: 'preview/:section?/:page?', component: () => import('./preview/PreviewExperience.vue'), meta: { preview: true } },
    { path: 'shop/:sku', component: () => import('./pages/DocumentDetail.vue'), props: { domain: 'shop' } },
    { path: 'offers/gear', component: () => import('./pages/AffiliateMarketplace.vue'), props: { market: 'gear' } },
