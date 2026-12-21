@@ -1,0 +1,83 @@
+/* SocialOne — Sapphire & Warm Orange. Shared design tokens for every storefront,
+   account and administrator route. Orange is an accent, never a blanket fill.
+   Semantic success/error/warning colors remain independent of brand colors. */
+:root,
+html[data-theme="light"] {
+  --brand-primary:#174f91; --brand-bright:#246dbd; --brand-deep:#12345b;
+  --brand-orange:#FF7B2C; --orange-on:#10243e; --orange-hover:#FF9150; --orange-deep:#a23d0a; --orange:#FF7B2C;
+  --blue:#185b9e; --blue2:#246dbd; --navy:#152c48; --sub:#536780;
+  --bg:#f2f5fa; --surface:#fff; --line:#dce5ef; --soft:#eaf2fc;
+  --accent:var(--brand-orange); --accent-ink:#a13c0a; --accent-soft:#fff1e8;
+  --accent-line:#ffb98e; --accent-bright:#ffb486;
+  --gold:var(--accent); --gold-ink:var(--accent-ink);
+  --focus:0 0 0 3px #246dbd35;
+}
+html[data-theme="dark"] {
+  --brand-primary:#174f91; --brand-bright:#246dbd; --brand-deep:#12345b;
+  --brand-orange:#FF7B2C; --orange-on:#10243e; --orange-hover:#FF9150; --orange-deep:#a23d0a; --orange:#FF7B2C;
+  --blue:#9bcaff; --blue2:#78adff; --navy:#edf5ff; --sub:#b6c8dc;
+  --bg:#0d1829; --surface:#14263d; --line:#30465e; --soft:#1c3655;
+  --accent:var(--brand-orange); --accent-ink:#ffb486; --accent-soft:#39271f;
+  --accent-line:#b56b42; --accent-bright:#ffb486;
+  --gold:var(--accent); --gold-ink:var(--accent-ink);
+  --focus:0 0 0 3px #78adff45;
+}
+/* Shared chrome: navy foundation, a thin orange line, clear active indicator. */
+#header{background:#10263f}
+.appbar,.cyber-top{background:linear-gradient(110deg,#10263f,#193c5e);border-bottom-color:#ff7b2c75}
+.appbar-identity .cyberbrand svg,.cyberbrand svg{color:var(--brand-orange);border-color:#ff7b2c90}
+.appbar-account>svg:first-child{color:var(--brand-orange)}
+.appbar-count{background:var(--brand-orange);color:#203751}
+.appbar-search button{background:#2464ab;color:#fff}
+.appbar-search button:hover{background:#184b88;color:#fff}
+.market-dock-link.active:after{background:var(--accent)}
+.market-dock-link.dock-promo{color:var(--accent-ink)}
+#site-footer{background:linear-gradient(115deg,#10263f,#193952);border-top-color:var(--brand-orange)}
+#site-footer .cyberbrand svg{color:var(--brand-orange)}
+/* Focus and selection: clear without turning the entire interface orange. */
+:focus-visible{outline-color:var(--blue)}
+.primary,.shell-signin,.hero-cta{background:var(--brand-orange);color:var(--orange-on);border-color:#d95a13;box-shadow:0 2px 6px #ff7b2c20}
+.primary:hover,.shell-signin:hover,.hero-cta:hover{background:var(--orange-hover);color:var(--orange-on);border-color:#d95a13}
+.sectionhead h2:before{background:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.package-card.active{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent);background:var(--soft)}
+.member-plan-grid .member-plan-card.active,.member-rail-grid .member-choice.active,.checkout-method.is-selected{border-color:var(--accent)}
+/* Orange line-art accents on the original icon set (logos and UI text remain legible). */
+.social-line-mark .social-accent{stroke:var(--accent-bright)}
+.platform-tile:hover .social-line-mark,.platform-tile:focus-visible .social-line-mark{border-color:var(--accent-bright)}
+/* Admin shares the exact tokens; reserve orange for navigation and key markers. */
+body[data-admin=yes],html[data-theme="dark"] body[data-admin=yes]{
+ --admin-panel:var(--surface);--admin-ink:var(--navy);--admin-line:var(--line);
+ --admin-muted:var(--sub);--admin-accent:var(--blue);--admin-highlight:var(--soft);
+}
+body[data-admin=yes] #sidebar .admin-group .sidelink.active,
+html[data-theme="dark"] body[data-admin=yes] #sidebar .admin-group .sidelink.active{
+ background:var(--soft);color:var(--blue)
+}
+body[data-admin=yes] #sidebar .admin-group .sidelink.active:before{background:var(--accent)}
+body[data-admin=yes] .admin-nav-brand{background:var(--accent-soft);color:var(--accent-ink);border-color:var(--accent-line)}
+body[data-admin=yes] .admin-welcome .primary{color:var(--orange-on);background:var(--brand-orange);border-color:#d95a13}
+body[data-admin=yes] .admin-welcome .primary:hover{background:var(--orange-hover)}
+
+/* Brand accent on common interaction states; keep blue as the structural color. */
+.cyberbrand b,.cyberbrand strong span,.cyberbrand em{color:var(--brand-orange)}
+.appbar-progress::after{background:linear-gradient(90deg,#45bfff,#8bdbff 64%,var(--brand-orange))}
+.market-dock-link.active:after{background:var(--brand-orange)}
+.game-rail .selected .signature-art,.listing-thumb.active{border-color:var(--brand-orange)}
+.doodle,.doodle-line{color:var(--brand-orange)}
+.doodle-line{background:linear-gradient(90deg,var(--brand-orange),var(--accent-bright))}
+.social-sketch .social-accent{stroke:var(--accent-ink)}
+.platform-tile:hover .social-mark,.platform-tile:focus-visible .social-mark{border-color:var(--brand-orange)}
+.owner-featured{background:var(--brand-orange);color:var(--orange-on)}
+#bottom a.active svg{color:var(--accent-ink)}
+.hero-label,.hero-label svg,.hero-label span,.hero-features svg,.auth-benefits svg,.auth-intro h1 span{color:var(--accent-bright)}
+.market-shortcuts a:nth-child(5)>span,.coupon-band{background:var(--accent-soft);color:var(--accent-ink);border-color:var(--accent-line)}
+/* Explicit focus and selection contrast, including keyboard focus. */
+.package-card.active,.member-plan-grid .member-plan-card.active,.member-rail-grid .member-choice.active,.checkout-method.is-selected{border-color:var(--brand-orange)}
+.primary:focus-visible,.hero-cta:focus-visible,.shell-signin:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+/* The wordmark and buying prices follow the approved palette. */
+.appbar-identity .cyberbrand b{color:var(--brand-orange)}
+.game-info strong,.home-market-info strong,.price,.polish-price,.listing-related-card span{color:var(--accent-ink)}
+.topup-main .topup-package.active{border-color:var(--brand-orange);box-shadow:inset 0 0 0 1px var(--brand-orange)}
+.topup-main .topup-package .topup-pack-payment strong{color:var(--accent-ink)!important}
+.topup-summary-pay strong{color:var(--accent-ink)}
+.topup-package.active .topup-pack-check{background:var(--brand-orange);color:var(--orange-on);border-color:var(--brand-orange)}

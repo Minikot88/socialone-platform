@@ -1,0 +1,28 @@
+.mock-dialog{width:min(540px,calc(100% - 28px));max-height:calc(100dvh - 32px);border:1px solid var(--line,#cbd5e1);border-radius:22px;background:var(--panel,#fff);color:var(--text,#172c4d);padding:0;box-shadow:0 22px 90px #00132f55;overflow:auto}
+[data-theme=dark] .mock-dialog{background:#14233b;color:#f3f6ff;border-color:#354762}
+.mock-dialog[open]{animation:mock-enter .23s cubic-bezier(.2,.8,.2,1) both}
+.mock-dialog::backdrop{background:#07152c99;backdrop-filter:blur(4px);animation:mock-fade .18s ease-out}
+.mock-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;border-bottom:1px solid var(--line,#dfe5ef)}
+.mock-dialog-body{padding:20px 22px;display:grid;gap:12px}
+.mock-dialog .field{margin:0}.mock-dialog .mock-actions,.mock-actions{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.mock-dialog .primary{flex:1}
+.mock-danger{color:#c43c50!important;border-color:#dca2a9!important}
+.mock-empty{padding:24px;text-align:center;color:var(--sub,#536780)}
+.mock-records .toolbar{flex-wrap:wrap}.mock-records .tablewrap{overflow:auto}
+.mock-records td:last-child{white-space:normal}.mock-records td:last-child button{margin:2px 0}
+.mock-result{border-left:3px solid #0e8aff;padding:9px 12px;background:#2688fb12;border-radius:8px;white-space:normal;overflow-wrap:anywhere}
+.mock-dialog input,.mock-dialog select,.mock-dialog textarea{width:100%;max-width:100%}
+button:disabled{opacity:.65;cursor:not-allowed;pointer-events:none}
+@keyframes mock-enter{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes mock-fade{from{opacity:0}to{opacity:1}}
+@media(max-width:600px){.mock-dialog-head{padding:14px 16px}.mock-dialog-body{padding:16px}.mock-dialog .mock-actions>*{flex:1}}
+@media(prefers-reduced-motion:reduce){.mock-dialog[open],.mock-dialog::backdrop{animation:none!important}}
+
+html[data-theme=dark] .mock-danger{color:#ffadb6!important;border-color:#a76674!important}
+
+/* Ticket attachment metadata — existing local mock records. */
+.ticket-attachments{margin:16px 0;padding:12px 14px;border:1px solid var(--line);border-radius:10px;min-width:0}
+.ticket-attachments h3{font-size:.93rem;margin:0 0 8px}
+.ticket-attachments p{margin:6px 0 0}
+.ticket-file{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}
+.ticket-file-name{min-width:0;overflow-wrap:anywhere;font-size:.9rem;font-weight:500}
+.ticket-file-status{flex:none;font-size:.8rem;font-weight:600;color:inherit;border:1px solid currentColor;border-radius:6px;padding:2px 8px}

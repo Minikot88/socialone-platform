@@ -1,0 +1,85 @@
+/* SocialOne motion system — compact, tactile, and responsive. */
+:root{--motion-fast:150ms;--motion-base:240ms;--motion-reveal:400ms;--motion-ease:cubic-bezier(.22,.75,.28,1);--motion-spring:cubic-bezier(.18,.85,.35,1.18)}
+/* Premium app bar: one restrained illuminated edge, no extra decorative controls. */
+#header{background:#0d203b;box-shadow:0 5px 20px #091d3724;transition:box-shadow var(--motion-base),background var(--motion-base)}
+.appbar{position:relative;background:radial-gradient(ellipse at 23% -60%,#3065a443,transparent 58%),linear-gradient(110deg,#0b203a,#132d4c 56%,#10243d);border-bottom:1px solid #5f87b844}
+.appbar-inner{min-height:74px;gap:28px}
+.appbar-identity .cyberbrand{color:#f4f8ff;letter-spacing:-1px}
+.appbar-identity .cyberbrand b{color:#65d6fe}
+.appbar-identity .cyberbrand svg{color:#a0e5ff;background:linear-gradient(135deg,#284e79,#112f50);border:1px solid #7bcaf77d;border-radius:11px;box-shadow:inset 0 0 14px #6fc7ff20,0 3px 15px #0003;transition:transform var(--motion-base) var(--motion-spring),box-shadow var(--motion-base)}
+.appbar-search{background:#ffffff0e;border:1px solid #bdd8ff34;color:#acd7f8;border-radius:12px;min-height:44px;transition:background var(--motion-base),border-color var(--motion-base),box-shadow var(--motion-base)}
+.appbar-search input[name=q]{color:#f0f6ff;caret-color:#80deff}
+.appbar-search input::placeholder{color:#b6c8df}
+.appbar-search:focus-within{background:#ffffff16;border-color:#7bd7fe;box-shadow:0 0 0 3px #45bef329}
+.appbar-search button{background:linear-gradient(135deg,#2877d0,#1e55a3);color:white;border:1px solid #66adf66b;box-shadow:0 1px 3px #071a3955;border-radius:8px;padding:7px 15px}
+.appbar-search button:hover{background:linear-gradient(135deg,#388ee4,#266ac2)}
+.appbar-account{background:linear-gradient(140deg,#ffffff13,#ffffff07);border-color:#a4c7f050;border-radius:11px;color:#f4f8ff}
+.appbar-account>svg:first-child{color:#8bd9ff}
+.appbar-icon,.appbar-more{color:#cddff2}
+.appbar-icon.current,.appbar-more.current{background:#70caff1d;color:#94e2ff}
+.appbar-account.current,.account-menu[open] .appbar-account{background:#5daeff22;border-color:#7cd1fd;color:#d8f3ff}
+.appbar-account>svg:last-child{transition:transform var(--motion-base) var(--motion-ease)}
+.account-menu[open] .appbar-account>svg:last-child{transform:rotate(180deg)}
+.appbar-count{background:#85d9ff;color:#0b2946;border-color:#152e4c}
+#header.is-scrolled{box-shadow:0 7px 26px #081a3760}
+#header.is-scrolled .appbar{background:linear-gradient(110deg,#0b203af8,#122b49f8)}
+.appbar-progress{position:absolute;inset:auto 0 0;height:2px;background:transparent;pointer-events:none;overflow:hidden}
+.appbar-progress::after{content:"";display:block;width:100%;height:100%;transform:scaleX(var(--page-progress,0));transform-origin:left;background:linear-gradient(90deg,#45bfff,#8bdbff 64%,#ff7b2c);box-shadow:0 0 7px #7bd7fc;transition:transform 90ms linear}
+.market-dock{border-radius:14px;padding:5px;box-shadow:0 3px 16px #173d6b09}
+.market-dock-link{border-radius:10px}
+.market-dock-link.active{color:var(--blue);background:linear-gradient(145deg,var(--soft),var(--surface));border-color:#93bdf34a;box-shadow:0 2px 7px #3276b915}
+.market-dock-link.active:after{height:3px;width:26px;left:calc(50% - 13px);bottom:1px;background:linear-gradient(90deg,#349de8,#7bcbff,#ff7b2c);animation:dock-mark var(--motion-base) var(--motion-ease) both}
+@keyframes dock-mark{from{scale:.3 1;opacity:.3}to{scale:1;opacity:1}}
+.appbar-menu[open] .shell-popover{transform-origin:top right;animation:popover-in var(--motion-base) var(--motion-ease) both}
+.appbar-search.search-open{animation:popover-in var(--motion-base) var(--motion-ease) both;transform-origin:top center}
+@keyframes popover-in{from{opacity:.15;translate:0 -7px;scale:.975}to{opacity:1;translate:0;scale:1}}
+.shell-popover{box-shadow:0 16px 48px #0b234348;border-radius:15px}
+.shell-menu-item{transition:background var(--motion-fast),color var(--motion-fast),translate var(--motion-fast)}
+.shell-menu-item svg{transition:translate var(--motion-fast),color var(--motion-fast)}
+.shell-menu-item:hover svg{translate:2px 0}
+.shell-menu-item:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+/* Motion for navigation, cards, forms, and controls. Translate rather than changing layout. */
+#main.route-enter{animation:route-in 280ms var(--motion-ease) both}
+@keyframes route-in{from{opacity:.45;translate:0 8px}to{opacity:1;translate:0}}
+.motion-reveal{animation:reveal-in var(--motion-reveal) var(--motion-ease) both;animation-delay:var(--reveal-delay,0ms)}
+@keyframes reveal-in{from{opacity:.55;translate:0 15px}to{opacity:1;translate:0}}
+button,a,summary,input,select,textarea{-webkit-tap-highlight-color:transparent}
+:is(button,a.primary,a.ghost,a.hero-cta,a.contact-btn,a.shell-signin,a.footer-contact,summary,.market-dock-link,#bottom a,.appbar-icon,.appbar-return,.pagination a,.platform-tile,.market-shortcuts a){transition:background var(--motion-fast),color var(--motion-fast),border-color var(--motion-fast),box-shadow var(--motion-base),transform var(--motion-fast) var(--motion-ease),scale var(--motion-fast)}
+:is(button:not([disabled]),a.primary,a.ghost,a.hero-cta,a.contact-btn,a.shell-signin,a.footer-contact,summary,.market-dock-link,#bottom a,.appbar-icon,.pagination a,.platform-tile,.market-shortcuts a):active{scale:.97}
+:is(a,button,summary,input,select,textarea):focus-visible{outline:2px solid #4e9ce8;outline-offset:3px}
+:is(input,select,textarea){transition:border-color var(--motion-fast),box-shadow var(--motion-fast),background var(--motion-fast)}
+:is(input,select,textarea):focus{box-shadow:0 0 0 3px #4198e61c}
+.appbar-search input[name=q]:focus{box-shadow:none;outline:none}
+:is(.game-card,.market-product,.card,.feature-tile,.platform-tile,.market-shortcuts a,.pkg,.plan-row,.member-option,.payment-choice){transition:transform var(--motion-base) var(--motion-ease),border-color var(--motion-base),box-shadow var(--motion-base),background var(--motion-fast)}
+:is(.signature-art,.listing-art,.social-art,.gear-art,.promo-card-art,.platform-mark,.gem-art){transition:filter var(--motion-base),scale var(--motion-base) var(--motion-ease)}
+@media(hover:hover) and (pointer:fine){
+  .appbar-identity .cyberbrand:hover svg{transform:rotate(-6deg) translateY(-1px);box-shadow:0 0 17px #61c9ff4d}
+  :is(.game-card,.market-product,.card,.feature-tile,.platform-tile,.market-shortcuts a):hover{transform:translateY(-3px);box-shadow:0 10px 26px #153e6f1b;border-color:#7eb1e997}
+  :is(.game-card,.market-product,.card,.platform-tile):hover :is(.signature-art,.listing-art,.social-art,.gear-art,.promo-card-art,.platform-mark){filter:brightness(1.08)}
+  :is(.primary,.hero-cta,.shell-signin):hover{box-shadow:0 5px 16px #2767b43d;transform:translateY(-1px)}
+  .market-dock-link:not(.active):hover{background:var(--soft);transform:translateY(-1px)}
+  .appbar-icon:hover svg,.appbar-more:hover svg{color:#a3e4ff}
+}
+.pkg.active,.plan-row.active,.member-option.active,.member-option.selected,.payment-choice.active{animation:select-in var(--motion-base) var(--motion-spring)}
+@keyframes select-in{from{scale:.984}to{scale:1}}
+.motion-feedback{animation:feedback-in 230ms var(--motion-spring)}
+@keyframes feedback-in{0%{scale:1}32%{scale:.96}100%{scale:1}}
+#sidebar.open{animation:drawer-in 250ms var(--motion-ease) both}
+@keyframes drawer-in{from{translate:-100% 0;opacity:.55}to{translate:0;opacity:1}}
+#toast{transform:translate(-50%,9px) scale(.98);transition:opacity var(--motion-base),transform var(--motion-base) var(--motion-ease)}
+#toast.show{transform:translate(-50%,0) scale(1)}
+.filteritem.hidden{display:none!important}
+/* A useful scroll control; it stays clear of the bottom nav and footer content. */
+#back-to-top{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:22px;z-index:34;display:grid;place-items:center;width:42px;height:42px;border:1px solid #98bae1;border-radius:13px;background:#183e68;color:#fff;box-shadow:0 6px 20px #122f5b33;opacity:0;translate:0 10px;visibility:hidden;pointer-events:none;transition:opacity var(--motion-base),translate var(--motion-base) var(--motion-ease),visibility var(--motion-base),background var(--motion-fast)}
+#back-to-top.visible{opacity:1;translate:0;visibility:visible;pointer-events:auto}
+#back-to-top:hover{background:#2563a6}
+#back-to-top:active{scale:.96}
+.footer-contact,.footer-links a,.footer-compact a{transition:color var(--motion-fast),background var(--motion-fast),border-color var(--motion-fast)}
+#bottom a.active svg{animation:nav-bounce 280ms var(--motion-ease)}
+@keyframes nav-bounce{0%{translate:0 3px;scale:.9}65%{translate:0 -2px;scale:1.04}100%{translate:0;scale:1}}
+@media(max-width:1180px){.appbar-inner{min-height:68px;gap:21px}}
+@media(max-width:960px){.appbar-inner{min-height:64px;gap:13px}.appbar-search button{padding:7px 10px}.market-dock{border-radius:12px;padding:4px}.market-dock-inner{scroll-behavior:auto}}
+@media(max-width:800px){#back-to-top{bottom:calc(76px + env(safe-area-inset-bottom,0px));right:12px;width:39px;height:39px;border-radius:12px}#toast.show{transform:translate(-50%,0) scale(1)}}
+@media(max-width:640px){.appbar-inner{min-height:59px;gap:8px}.appbar-identity .cyberbrand svg{border-radius:8px}.appbar-account{border:0;background:none}.appbar-search.search-open{background:#183552;border-color:#81c3f176}.market-dock{padding:3px;border-radius:11px}.market-dock-link{border-radius:8px}.shell-popover{transform-origin:top center}.appbar-search button{padding:6px 10px}}
+@media(max-width:360px){.appbar-inner{gap:3px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.motion-reveal,#main.route-enter{opacity:1!important;translate:none!important}}

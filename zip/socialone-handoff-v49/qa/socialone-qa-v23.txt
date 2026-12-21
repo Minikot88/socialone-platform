@@ -1,0 +1,1 @@
+SocialOne local attachment regression test

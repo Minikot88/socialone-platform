@@ -1,0 +1,27 @@
+.owner-panel{margin:14px 0;padding:16px;min-width:0}
+.owner-panel h2{font-size:1.08rem;margin:0 0 8px}
+.owner-panel h3{font-size:.95rem;margin:0}
+.owner-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.owner-head h2{margin:0}
+.owner-actions{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.owner-actions button,.owner-actions a{min-height:34px;padding:6px 11px;font-size:.85rem}
+.owner-row{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);min-width:0}
+.owner-row:last-child{border-bottom:0}
+.owner-row>div:first-child{min-width:0;overflow-wrap:anywhere}
+.owner-row p{margin:3px 0 0;font-size:.82rem}
+.owner-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.owner-tile{padding:12px;border:1px solid var(--line);border-radius:10px;min-width:0}
+.owner-tile strong{display:block;font-size:1.3rem;margin:5px 0;overflow-wrap:anywhere}
+.owner-subtools{display:flex;flex-wrap:wrap;gap:8px;margin:9px 0;align-items:center}
+.owner-subtools select{min-width:0;max-width:100%;flex:1}
+.owner-featured{display:inline-block;font-size:.78rem;font-weight:700;background:#ff7b2c;color:#162a40;padding:3px 8px;border-radius:5px;margin:0 0 6px}
+.owner-field{display:grid;gap:6px;margin-bottom:10px;min-width:0}
+.owner-field input,.owner-field textarea,.owner-field select{width:100%;min-width:0}
+.owner-dialog-error{color:var(--navy);font-size:.85rem;font-weight:600;margin:3px 0;overflow-wrap:anywhere}
+.owner-note{font-size:.82rem;line-height:1.4;margin-top:6px}
+.owner-setting{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.owner-setting input{width:auto}
+.owner-metric-link{color:inherit;text-decoration:none}
+.owner-metric-link:hover{border-color:var(--blue)}
+@media(max-width:800px){.owner-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.owner-panel{padding:12px}.owner-row{align-items:flex-start;flex-wrap:wrap}.owner-grid{grid-template-columns:1fr 1fr}.owner-tile{padding:10px}.owner-tile strong{font-size:1.1rem}.owner-actions{max-width:100%}.owner-actions button,.owner-actions a{white-space:normal}}
