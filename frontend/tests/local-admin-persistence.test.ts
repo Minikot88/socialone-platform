@@ -13,6 +13,11 @@ describe('isolated local acceptance data', () => {
     sessionStorage.removeItem('socialone-v49:qa-mode')
     expect((localAffiliateResponse('affiliate/staff/sources') as { networks: unknown[] }).networks).toHaveLength(1)
   })
+  it('exposes the security audit screen to the isolated local admin fixture', () => {
+    const response = localAdminResponse('admin-center/menus') as { menus: { id: string }[] }
+    expect(response.menus.map(menu => menu.id)).toContain('security')
+    expect(localAdminResponse('admin-center/security/audit')).toMatchObject({ events: [], total: 0, page: 1, size: 25 })
+  })
   it('persists a local service review decision', () => {
     expect(localAdminResponse('admin-center/reviews/1')).toMatchObject({ can_decide: true, draft: { id: '1' } })
     localAdminResponse('admin-center/reviews/1/decision', { decision: 'approve' })

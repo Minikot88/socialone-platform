@@ -223,7 +223,6 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <aside class="fixture-banner">{{ $t('app.001') }}</aside>
   <header class="store-header" :class="{ 'store-sticky': !currentPath.startsWith('/admin'), 'store-header--home': currentPath === '/', 'store-header--class-market': currentPath === '/game-accounts' || gamesHeader, 'store-header--compact-market': compactMarketHeader, 'store-header--auth': authSurface }" @keydown.esc="closeMenu()">
     <div class="store-heading">
       <LocaleLink class="wordmark" to="/" :aria-label="websiteSettings.brand.name"><img v-if="websiteSettings.brand.logo_url" :src="websiteSettings.brand.logo_url" :alt="websiteSettings.brand.name" width="140" height="40"><template v-else-if="websiteSettings.brand.name === 'SocialOne'">
@@ -372,10 +371,10 @@ onUnmounted(() => {
   .store-header--class-market :deep(.internal-navigation .store-nav) { display: none; }
   .store-header--class-market .header-search { justify-self: start; margin-inline-start: clamp(.75rem, 3vw, 2.6rem); border-radius: 2rem; }
   .store-header--class-market .header-search button { border-radius: 2rem; }
-  .store-header--class-market .header-service-nav { border-color: #3c648f; background: #112c52; }
-  .store-header--class-market .header-service-nav a { min-block-size: 2.2rem; color: #f2f6fc; }
-  .store-header--class-market .header-service-nav a:hover { background: #1d4574; }
-  .store-header--class-market .header-service-nav a[aria-current] { color: #65e5ff; text-decoration-thickness: 2px; }
+  .store-header--class-market .header-service-nav { border-color: var(--border); background: var(--surface-raised); }
+  .store-header--class-market .header-service-nav a { min-block-size: 2.75rem; color: var(--ink); }
+  .store-header--class-market .header-service-nav a:hover { background: var(--soft); }
+  .store-header--class-market .header-service-nav a[aria-current] { color: var(--link); text-decoration-thickness: 2px; }
   :global(html:has(.store-header--class-market.store-sticky)) { scroll-padding-block-start: 6.2rem; }
 }
 
@@ -415,11 +414,6 @@ onUnmounted(() => {
 .header-search-suggestions li[aria-selected="true"],
 .header-search-suggestions li:hover { background: color-mix(in srgb, var(--primary) 12%, var(--surface)); }
 .header-search-suggestions small { color: var(--secondary); }
-.header-service-nav { background: #122947; border-block-end: 1px solid #6fa4e333; }
-.header-service-nav a { color: #eef6ff; }
-.header-service-nav a:is(:hover, [aria-current]) { color: #67dcff; }
-.header-service-nav a:hover { background: #ffffff14; }
-.header-service-nav a:focus-visible { outline: 2px solid #67dcff; outline-offset: -2px; }
 /* Desktop already has the complete market and secondary destination row. Keep
    the compact market links for the mobile menu, where that row is hidden. */
 @media (width > 50rem) {

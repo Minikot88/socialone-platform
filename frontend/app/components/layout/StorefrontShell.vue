@@ -371,7 +371,6 @@ function switchAuth() {
   <a class="skip-link" href="#main-content" tabindex="0">{{ $t('ui.skipContent') }}</a>
   <div v-if="previewMode" id="main-content" tabindex="-1"><slot><component :is="ApplicationOutlet" /></slot></div>
   <template v-else>
-  <LocalFrontendNotice v-if="localFrontend" />
   <SharedHeader @logout="logout" />
   <PwaNetworkStatus />
   <PwaInstallPrompt v-show="!authSurface" />
@@ -421,6 +420,7 @@ function switchAuth() {
     <slot v-else><component :is="ApplicationOutlet" :key="stripLocale($route.path)" /></slot>
   </main>
   <footer class="brand-footer"><div class="footer-brand"><strong>{{ websiteSettings.brand.name }}</strong><p>{{ websiteSettings.footer.text || $t('app.006') }}</p><small>{{ $t('app.paymentUnavailable') }}</small><span v-if="websiteSettings.contact.email">{{ websiteSettings.contact.email }}</span><span v-if="websiteSettings.contact.phone">{{ websiteSettings.contact.phone }}</span><a v-for="[name, href] in contactLinks" :key="name" :href="href" target="_blank" rel="noopener noreferrer">{{ name }}</a></div><div class="footer-markets"><h2>{{ $t('app.009') }}</h2><LocaleLink v-for="item in visibleNavigation" :key="item.href" :to="item.href">{{ t('common.' + item.label) }}</LocaleLink></div><div><h2>{{ $t('app.010') }}</h2><LocaleLink to="/news">{{ $t('common.news') }}</LocaleLink><LocaleLink to="/skins">{{ $t('common.skins') }}</LocaleLink><LocaleLink to="/events">{{ $t('common.events') }}</LocaleLink></div><div><h2>{{ $t('app.011') }}</h2><LocaleLink to="/help">{{ $t('common.help') }}</LocaleLink><LocaleLink to="/account">{{ $t('common.account') }}</LocaleLink><LocaleLink to="/contact">{{ $t('app.012') }}</LocaleLink><LocaleLink to="/about">{{ $t('app.014') }}</LocaleLink><LocaleLink to="/pages">{{ locale === 'th' ? 'ข้อมูลเว็บไซต์' : 'Site pages' }}</LocaleLink><LocaleLink to="/faq">{{ $t('app.015') }}</LocaleLink><LocaleLink to="/knowledge">{{ $t('app.016') }}</LocaleLink></div><div class="footer-meta"><span>© {{ websiteSettings.brand.name }}</span><LocaleLink to="/policies">{{ $t('app.013') }}</LocaleLink><LocaleLink to="/policies/cookies">{{ $t('app.017') }}</LocaleLink></div></footer>
+  <LocalFrontendNotice v-if="localFrontend" />
   <nav v-if="quickLinks.length" class="market-quick-links" :aria-label="t('common.menu')"
     :aria-hidden="!quickLinksVisible" :inert="quickLinksVisible ? undefined : true">
     <LocaleLink v-for="item in quickLinks" :key="item.href" :to="item.href">
