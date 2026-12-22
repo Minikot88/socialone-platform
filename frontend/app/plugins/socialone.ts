@@ -8,6 +8,7 @@ import { PublicKey, type PublicData } from '../public-data'
 import { localeCode, locales, messagesFor, stripLocale } from '../i18n'
 import { registerSocialOnePwa } from '../services/pwa-registration'
 import { publicSnapshotPath } from '../services/public-snapshot-path'
+import { api } from '../adapters/http/api'
 
 export default defineNuxtPlugin({
   name: 'socialone',
@@ -86,7 +87,7 @@ export default defineNuxtPlugin({
     }
     installApplicationGuards(nuxtApp.$router, translations, publicData, publicData.value, import.meta.server, undefined, 'th',
       query => queryClient.fetchQuery({ queryKey: ['public-snapshot', query.toString()], staleTime: 0,
-        queryFn: async () => (await import('../adapters/http/api')).api<PublicData>('market/render-snapshot?' + query) }))
+        queryFn: async () => api<PublicData>('market/render-snapshot?' + query) }))
     if (import.meta.client) nuxtApp.hook('app:mounted', () => { void registerSocialOnePwa('/v4/') })
   },
 })

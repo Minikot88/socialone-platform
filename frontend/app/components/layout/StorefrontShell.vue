@@ -410,6 +410,7 @@ function switchAuth() {
       <LocaleLink to="/help">{{ $t('common.help') }}</LocaleLink>
     </section>
     <PublicCatalog v-else-if="session.checked && !session.account && currentPath === '/games'" domain="games" />
+    <slot v-else-if="!session.checked && !error && currentPath === '/'"><component :is="ApplicationOutlet" key="public-home" /></slot>
     <p v-else-if="!session.checked && !error" role="status">{{ $t('ui.checkingSession') }}</p>
     <slot v-else-if="unifiedAccount"><component :is="ApplicationOutlet" key="my-account" /></slot>
     <div v-else-if="customerPage" class="customer-layout">

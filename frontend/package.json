@@ -6,6 +6,7 @@
   "packageManager": "pnpm@11.25.0",
   "scripts": {
     "dev": "nuxt dev --host 127.0.0.1",
+    "local:qa": "node scripts/local-frontend.mjs",
     "dev:v49": "vite --config vite.legacy.config.ts --mode v49 --host 127.0.0.1",
     "build": "nuxt build",
     "typecheck": "nuxt typecheck",
@@ -22,6 +23,7 @@
     "qa:nuxt": "node scripts/nuxt-acceptance.mjs"
   },
   "dependencies": {
+    "@socialone/contracts": "workspace:*",
     "@fontsource/noto-sans-thai": "^5.3.1",
     "@nuxt/image": "^2.2.1",
     "@nuxtjs/i18n": "^10.8.0",
