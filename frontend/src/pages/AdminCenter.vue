@@ -328,6 +328,10 @@ onMounted(async () => {
   <header class="catalog-heading admin-title">
     <h1>{{ label('title') }}</h1>
     <p>{{ label('subtitle') }}</p>
+    <nav v-if="session.account?.role === 'admin' && session.account.permissions.some(p => p === 'catalog' || p === 'publish')" class="utility-admin-links" aria-label="จัดการบริการดิจิทัล">
+      <LocaleLink to="/admin/mobile-topup">จัดการเติมเงินมือถือ</LocaleLink>
+      <LocaleLink to="/admin/prepaid-cards">จัดการบัตรเติมเงิน</LocaleLink>
+    </nav>
   </header>
   <div v-if="error && refreshFailure" class="admin-refresh-alert button-row" role="alert">
     <span>{{ label('refreshPartial') }} {{ error }}</span>

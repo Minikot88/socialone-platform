@@ -16,6 +16,8 @@ import { useRoute, useRouter } from 'vue-router'
 
 import { Toaster } from './components/ui/sonner'
 const PublicCatalog = defineAsyncComponent(() => import('./pages/PublicCatalog.vue'))
+const LocalFrontendNotice = defineAsyncComponent(() => import('./components/LocalFrontendNotice.vue'))
+const localFrontend = import.meta.env.VITE_LOCAL_FRONTEND === '1'
 import { api, observeUnauthorized, type Identity, type User } from './services/api'
 import { useSession } from './stores/session'
 import SearchBreadcrumbs from './components/SearchBreadcrumbs.vue'
@@ -367,6 +369,7 @@ function switchAuth() {
   <a class="skip-link" href="#main-content" tabindex="0">{{ $t('ui.skipContent') }}</a>
   <div v-if="previewMode" id="main-content" tabindex="-1"><RouterView /></div>
   <template v-else>
+  <LocalFrontendNotice v-if="localFrontend" />
   <SharedHeader @logout="logout" />
   <PwaNetworkStatus />
   <PwaInstallPrompt v-show="!authSurface" />

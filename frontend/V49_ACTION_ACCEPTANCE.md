@@ -1,17 +1,14 @@
-# Action acceptance
+# V49 action acceptance — main application
 
-Evidence: `qa-artifacts/v49-frontend-refinement-20261222/v49-browser-qa.json`.
+Evidence: [browser workflow results](qa-artifacts/real-application-20261222/workflows.json). Each scenario ran on Chromium, Firefox and WebKit using the local frontend adapter.
 
-| Browser scenario | Result |
-|---|---|
-| theme toggle and persistence | PASS |
-| mobile validation and pending order | PASS |
-| game UID validation and add to cart | PASS |
-| social request duplicate prevention | PASS |
-| support attachment ticket | PASS |
-| admin add publish edit delete | PASS |
-| offline retry | PASS |
-| invalid canonical route fails closed | PASS |
-| admin review filter | PASS |
+| Action ID | Screen ID | Browser scenario | Result |
+|---|---|---|---|
+| A109-CREATE-PUBLISH | 109, 107 | Create and publish a mobile item, verify storefront and refresh | PASS 3/3 |
+| A107-CART-CHECKOUT | 107, 48, 50 | Validate mobile input, add, refresh, create simulated order and reload | PASS 3/3 |
+| A7-QUOTE-ORDER | 7, 9, 50 | Quote game package, confirm simulated order, verify history and refresh | PASS 3/3 |
+| A108-KEYBOARD-AXE | 108 | Keyboard focus and axe scan for serious/critical findings | PASS 3/3 |
+| A36-PROFILE-SAVE | 36, 37, 38, 40 | Save profile, toggle wishlist, mark notification read and reload | PASS 3/3 |
+| A1-THEME-MOTION | 1 | Toggle theme, refresh and verify reduced-motion styles | PASS 3/3 |
 
-The canonical Vitest action matrix covers 33 admin CRUD scenarios and selected user flows. The handoff action inventory includes additional controls and events that still require individual browser verification.
+These are scenario IDs assigned for the tests, not a complete inventory of V49 action IDs. The remaining buttons, forms, dialogs and workflows have not been individually accepted. Total canonical action count and full pass/fail counts remain unverified. The local adapter does not execute real transactions.

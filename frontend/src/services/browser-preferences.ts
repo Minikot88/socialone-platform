@@ -2,6 +2,13 @@ const preferenceKey = 'socialone-display-preferences'
 export type DisplayTheme = 'light' | 'dark' | 'system'
 
 export function displayThemeKey(preview: boolean) {
+  if (!preview && import.meta.env.VITE_LOCAL_FRONTEND === '1' && typeof window !== 'undefined') {
+    try {
+      const qa = new URLSearchParams(window.location.search).get('qa')
+      if (qa === '1' || qa === '0') sessionStorage.setItem('socialone-v49:qa-mode', qa)
+      if (sessionStorage.getItem('socialone-v49:qa-mode') === '1') return 'socialone-theme:qa'
+    } catch { /* Storage can be unavailable. */ }
+  }
   return preview ? 'socialone-preview-dark' : 'socialone-theme'
 }
 
@@ -36,11 +43,11 @@ export function saveDisplayPreference(allow: boolean, locale: string) {
   if (allow) {
     localStorage.setItem(preferenceKey, 'allow')
     localStorage.setItem('socialone-locale', locale)
-    localStorage.setItem('socialone-theme', document.documentElement.dataset.theme || 'light')
+    localStorage.setItem(displayThemeKey(false), document.documentElement.dataset.theme || 'light')
     rememberLocaleCookie(locale)
   } else {
     localStorage.removeItem('socialone-locale')
-    localStorage.removeItem('socialone-theme')
+    localStorage.removeItem(displayThemeKey(false))
     localStorage.setItem(preferenceKey, 'deny')
     document.cookie = 'socialone-display-locale=; Path=/v4/; Max-Age=0; SameSite=Lax'
   }

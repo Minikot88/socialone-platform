@@ -66,7 +66,8 @@ describe('SocialOne storefront navigation', () => {
       expect(document.activeElement).toBe(toggle.element)
       await toggle.trigger('click')
       document.body.dispatchEvent(new Event('pointerdown', { bubbles: true }))
-      expect(page.get('header .wordmark').text()).toBe('SocialOne')
+      expect(page.get('header .wordmark').attributes('aria-label')).toBe('SocialOne')
+      expect(page.get('header .wordmark img').attributes('src')).toBeTruthy()
       await flushPromises()
       expect(toggle.attributes('aria-expanded')).toBe('false')
     } finally { page.unmount() }

@@ -119,6 +119,10 @@ watch(snapshot, data => { if (data) { games.value = normalizeGames(data.catalog?
   <h2 v-if="block.title">{{ block.title }}</h2>
   <p v-if="block.subtitle">{{ block.subtitle }}</p>
   <HomepageMarketCards />
+  <nav class="digital-services-links" :aria-label="locale === 'th' ? 'บริการดิจิทัล' : 'Digital services'">
+   <LocaleLink to="/mobile-topup">{{ locale === 'th' ? 'เติมเงินมือถือ' : 'Mobile top-up' }} <ArrowRight :size="16" /></LocaleLink>
+   <LocaleLink to="/prepaid-cards">{{ locale === 'th' ? 'บัตรเติมเงิน' : 'Prepaid cards' }} <ArrowRight :size="16" /></LocaleLink>
+  </nav>
   <HomepageMarketsShowcase v-if="showShowcaseAfterMarket" />
  </template>
  <section v-if="block.id === 'featured_games' && websiteSettings.markets.games && !error && featuredGames.length"  class="discovery-section featured-games-section">
@@ -214,6 +218,8 @@ watch(snapshot, data => { if (data) { games.value = normalizeGames(data.catalog?
 </template>
 
 <style scoped>
+.digital-services-links { display:flex; flex-wrap:wrap; gap:.5rem; margin-block:.6rem 1rem }
+.digital-services-links a { display:inline-flex; align-items:center; gap:.5rem; padding:.45rem .8rem; min-height:2.75rem; border:1px solid var(--border); border-radius:.6rem; color:var(--link) }
 .design-preview-entry { display: flex; justify-content: flex-end; margin-block-end: .35rem; }
 .design-preview-entry a { display: inline-flex; align-items: center; gap: .4rem; min-block-size: 2.75rem; font-weight: 650; }
 .home-game-heading { display: flex; align-items: center; gap: .5rem; }

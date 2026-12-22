@@ -3,6 +3,7 @@ import type {
   V49Coupon, V49Market, V49Notification, V49Order, V49OrderStatus, V49Payment,
   V49Result, V49Role, V49Ticket, V49WalletTransaction,
 } from './types'
+import { isMockSnapshot, type MockAdminRow, type MockSnapshot } from './mock-persistence'
 
 type Seed = { walletBalanceMinor?: number; now?: () => string }
 type RawAttachment = { name: string; type: string; size: number }
@@ -47,6 +48,12 @@ function cloneOrder(order: V49Order): V49Order { return { ...order, lines: order
 function cloneItem(item: V49CatalogItem): V49CatalogItem { return { ...item, meta: item.meta ? { ...item.meta } : undefined } }
 function safeBasename(name: string) { return name.replaceAll('\\', '/').split('/').at(-1)?.trim() || 'attachment' }
 
+function nextId(prefix: string, ids: readonly string[], start = 1, width = 0) {
+  let number = start
+  while (ids.includes(prefix + String(number).padStart(width, '0'))) number++
+  return prefix + String(number).padStart(width, '0')
+}
+
 export function createV49MockRepositories(seed: Seed = {}) {
   const initialBalance = seed.walletBalanceMinor ?? 100_000
   const now = seed.now ?? (() => '2026-12-21T00:00:00.000Z')
@@ -60,9 +67,11 @@ export function createV49MockRepositories(seed: Seed = {}) {
   let transactions: V49WalletTransaction[] = []
   let tickets: V49Ticket[] = []
   let favorites: string[] = ['game-pack-100', 'gear-kbd-75']
+  let followedActivities: string[] = []
   let recentIds: string[] = ['game-pack-350', 'membership-standard']
   let loyaltyPoints = 240
   let checkedInToday = false
+  let displayName = 'SocialOne Member'
   let authState: { signedIn: boolean; email: string; role: V49Role; twoFactorVerified: boolean } = {
     signedIn: true,
     email: 'sample@example.test',
@@ -90,7 +99,7 @@ export function createV49MockRepositories(seed: Seed = {}) {
       const title = input.title.trim()
       if (!title || !Number.isInteger(input.priceMinor) || input.priceMinor < 0) return { ok: false, code: 'invalid_item' }
       const item: V49CatalogItem = {
-        id: `${input.market}-custom-${catalogItems.length + 1}`,
+        id: nextId(`${input.market}-custom-`, catalogItems.map(item => item.id), catalogItems.length + 1),
         market: input.market,
         title,
         description: input.description?.trim() || 'รายการตัวอย่างที่สร้างจาก Admin Mock',
@@ -171,6 +180,9 @@ export function createV49MockRepositories(seed: Seed = {}) {
       const saved = cartLines.find(entry => entry.itemId === itemId)!
       return { ok: true, value: cloneLine(saved) }
     },
+    removeCartItem(itemId: string) {
+      cartLines = cartLines.filter(line => line.itemId !== itemId)
+    },
     clearCart() { cartLines = [] },
     checkout(input: { requestId: string; payment: V49Payment }): V49Result<V49Order> {
       const requestId = input.requestId.trim()
@@ -207,6 +219,7 @@ export function createV49MockRepositories(seed: Seed = {}) {
       const order = orders.find(entry => entry.id === orderId)
       if (!order) return { ok: false, code: 'not_found' }
       if (order.openIdOnly) return { ok: false, code: 'openid_no_refund' }
+      if (order.status === 'failed') return { ok: false, code: 'already_refunded_or_failed' }
       order.status = 'failed'
       order.receiptAvailable = false
       wallet.credit(order.totalMinor, `refund:${order.id}`, `คืนเครดิตจำลอง ${order.id}`)
@@ -248,10 +261,25 @@ export function createV49MockRepositories(seed: Seed = {}) {
 
   const activities = {
     list: () => [...activitiesList].sort((a, b) => a.priority - b.priority).map(item => ({ ...item })),
+    followed: () => [...followedActivities],
+    toggleFollow(id: string) {
+      if (!activitiesList.some(item => item.id === id && item.status === 'published')) return false
+      followedActivities = followedActivities.includes(id) ? followedActivities.filter(item => item !== id) : [...followedActivities, id]
+      return followedActivities.includes(id)
+    },
+    update(id: string, patch: Partial<Pick<V49Activity, 'title' | 'summary' | 'market' | 'startDate' | 'endDate' | 'imageKey'>>): V49Result<V49Activity> {
+      const item = activitiesList.find(entry => entry.id === id)
+      if (!item) return { ok: false, code: 'not_found' }
+      if (patch.title !== undefined && !patch.title.trim()) return { ok: false, code: 'required' }
+      if (patch.startDate && patch.endDate && patch.startDate > patch.endDate) return { ok: false, code: 'invalid_dates' }
+      Object.assign(item, patch, patch.title === undefined ? {} : { title: patch.title.trim() })
+      recordAudit('UPDATE_ACTIVITY', id)
+      return { ok: true, value: { ...item } }
+    },
     create(input: { title: string; market: V49Market | 'all'; summary: string; startDate: string; endDate: string; imageKey?: V49Activity['imageKey'] }): V49Result<V49Activity> {
       if (!input.title.trim()) return { ok: false, code: 'required' }
       const item: V49Activity = {
-        id: `ACT-${String(activitiesList.length + 1).padStart(2, '0')}`,
+        id: nextId('ACT-', activitiesList.map(item => item.id), 1, 2),
         title: input.title.trim(),
         market: input.market,
         summary: input.summary.trim() || 'กิจกรรมตัวอย่าง',
@@ -282,6 +310,13 @@ export function createV49MockRepositories(seed: Seed = {}) {
   }
 
   const customer = {
+    profile: () => ({ displayName }),
+    updateProfile(name: string) {
+      const value = name.trim()
+      if (!value || value.length > 80) return false
+      displayName = value
+      return true
+    },
     auth: () => ({ ...authState }),
     login(email: string, role: V49Role = 'customer') {
       authState = { signedIn: true, email: email.trim() || 'sample@example.test', role, twoFactorVerified: true }
@@ -318,6 +353,30 @@ export function createV49MockRepositories(seed: Seed = {}) {
     clearAuditLogs() { auditLogs = [] },
   }
 
+  function snapshot(adminRows: Record<number, MockAdminRow[]> = {}): MockSnapshot {
+    // UID, phone, email, attachment names, auth state and free-form notes stay in memory.
+    const publicLine = (line: V49CartLine): V49CartLine => ({ itemId: line.itemId, quantity: line.quantity, unitPriceMinor: line.unitPriceMinor })
+    return {
+      version: 1, balance, catalog: catalogItems.map(cloneItem), activities: activitiesList.map(a => ({ ...a })),
+      cart: cartLines.map(publicLine), orders: orders.map(o => ({ ...o, requestId: `restored:${o.id}`, lines: o.lines.map(publicLine) })),
+      transactions: transactions.map(t => ({ id: t.id, requestId: `restored:${t.id}`, type: t.type, amountMinor: t.amountMinor, balanceMinor: t.balanceMinor, createdAt: t.createdAt })),
+      favorites: [...favorites], notifications: notificationsList.map(n => ({ ...n })), coupons: couponsList.map(c => ({ ...c })),
+      points: loyaltyPoints, checkedIn: checkedInToday, displayName, followedActivities: [...followedActivities],
+      adminRows: Object.fromEntries(Object.entries(adminRows).map(([id, rows]) => [id, rows.map(r => ({ ...r }))])),
+    }
+  }
+
+  function restore(raw: unknown): Record<number, MockAdminRow[]> | undefined {
+    if (!isMockSnapshot(raw)) return
+    const s = structuredClone(raw)
+    balance = s.balance; catalogItems = s.catalog; activitiesList = s.activities; cartLines = s.cart
+    orders = s.orders; transactions = s.transactions; favorites = s.favorites; notificationsList = s.notifications
+    couponsList = s.coupons; loyaltyPoints = s.points; checkedInToday = s.checkedIn; displayName = s.displayName
+    followedActivities = s.followedActivities ?? []
+    checkoutReplays.clear(); ticketReplays.clear()
+    return s.adminRows
+  }
+
   function reset() {
     balance = initialBalance
     catalogItems = catalogFixture.map(cloneItem)
@@ -329,14 +388,16 @@ export function createV49MockRepositories(seed: Seed = {}) {
     transactions = []
     tickets = []
     favorites = ['game-pack-100', 'gear-kbd-75']
+    followedActivities = []
     recentIds = ['game-pack-350', 'membership-standard']
     loyaltyPoints = 240
     checkedInToday = false
+    displayName = 'SocialOne Member'
     authState = { signedIn: true, email: 'sample@example.test', role: 'customer', twoFactorVerified: true }
     auditLogs = [{ id: 'AUD-001', actor: 'admin@example.test', action: 'INIT_SEED', target: 'catalog-v49', createdAt: now() }]
     checkoutReplays.clear()
     ticketReplays.clear()
   }
 
-  return { catalog, wallet, orders: orderRepository, support, activities, customer, admin, reset }
+  return { catalog, wallet, orders: orderRepository, support, activities, customer, admin, snapshot, restore, reset }
 }

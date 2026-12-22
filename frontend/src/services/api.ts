@@ -104,6 +104,13 @@ export async function api<T>(
   route: string,
   options?: { body: object; csrf?: string },
 ): Promise<T> {
+  if (import.meta.env.VITE_LOCAL_FRONTEND === '1') {
+    const { localCatalogResponse } = await import('./local-catalog')
+    const result = localCatalogResponse(route, options)
+    if (result === undefined) throw new Error('This service is unavailable in the local catalog')
+    if (typeof document !== 'undefined') document.documentElement.dataset.fixtures = 'true'
+    return result as T
+  }
   apiRequestsInFlight += 1
   publishApiActivity()
   try {

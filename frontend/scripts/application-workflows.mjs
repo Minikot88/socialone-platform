@@ -1,0 +1,118 @@
+import { createRequire } from 'node:module'
+import { resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { mkdirSync, writeFileSync } from 'node:fs'
+import assert from 'node:assert/strict'
+const root = fileURLToPath(new URL('../../', import.meta.url))
+const require = createRequire(import.meta.url)
+const engines = require(process.env.PLAYWRIGHT_MODULE || resolve(root, '.local-tools/v49-playwright/node_modules/playwright'))
+const axe = require(resolve(root, 'frontend/node_modules/axe-core'))
+const base = process.env.APP_BASE_URL || 'http://127.0.0.1:5174/v4'
+const output = resolve(process.env.APP_QA_OUTPUT || resolve(root, '.local-tools/application-acceptance'))
+mkdirSync(output, { recursive: true })
+const results = []
+for (const [engine, type] of Object.entries({ chromium: engines.chromium, firefox: engines.firefox, webkit: engines.webkit })) {
+  const browser = await type.launch()
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 } })
+  const page = await context.newPage()
+  page.setDefaultTimeout(10000)
+  async function run(name, action) {
+    try { await action(); results.push({ engine, name, pass: true }) }
+    catch (error) { results.push({ engine, name, pass: false, error: String(error) }) }
+  }
+  await run('admin catalog create and publish', async () => {
+    await page.goto(base + '/th/mobile-topup?qa=1')
+    await page.evaluate(() => sessionStorage.setItem('socialone-local-frontend:role', 'admin'))
+    await page.goto(base + '/th/admin/mobile-topup')
+    await page.getByRole('button', { name: 'เพิ่มรายการ' }).click()
+    const form = page.locator('.utility-admin form')
+    await form.locator('input').nth(0).fill('QA Mobile')
+    await form.locator('input[type=number]').nth(0).fill('75')
+    await form.locator('input[type=checkbox]').check()
+    await form.getByRole('button', { name: 'บันทึก' }).click()
+    await page.getByText('QA Mobile', { exact: true }).waitFor()
+    await page.goto(base + '/th/mobile-topup')
+    await page.getByText('QA Mobile', { exact: true }).waitFor()
+    await page.reload()
+    await page.getByText('QA Mobile', { exact: true }).waitFor()
+  })
+  await run('mobile validation, cart, checkout and persistence', async () => {
+    await page.locator('input[type=tel]').fill('123')
+    await page.getByRole('button', { name: 'เพิ่มลงตะกร้า' }).click()
+    await page.getByRole('alert').waitFor()
+    await page.locator('input[type=tel]').fill('0812345678')
+    await page.getByRole('button', { name: 'เพิ่มลงตะกร้า' }).click()
+    await page.locator('.v49-utility [role=status]').waitFor()
+    await page.getByText('ดูตะกร้าบริการดิจิทัล').click()
+    await page.waitForURL('**/utilities/cart')
+    await page.locator('.utility-cart').waitFor()
+    await page.reload()
+    await page.getByRole('button', { name: 'ยืนยันคำสั่งซื้อจำลอง' }).click()
+    await page.locator('.utility-cart [role=status]').waitFor()
+    await page.reload()
+    await page.locator('.utility-cart').getByText(/SO-V49-/).first().waitFor()
+    assert.ok(await page.getByText(/SO-V49-/).count())
+  })
+  await run('game quote, order and history', async () => {
+    await page.evaluate(() => sessionStorage.setItem('socialone-local-frontend:role', 'customer'))
+    await page.goto(base + '/th/games')
+    await page.locator('.player-uid-control input').fill('PLAYER1234')
+    await page.locator('.topup-primary-action').click()
+    await page.locator('.topup-review button').click()
+    await page.getByText(/บันทึกรายการเติมเกมจำลอง/).waitFor()
+    await page.goto(base + '/th/game-history')
+    await page.locator('main').getByText(/RoV/).first().waitFor()
+    await page.reload()
+    await page.locator('main').getByText(/RoV/).first().waitFor()
+  })
+  await run('profile, wishlist and notification persistence', async () => {
+    await page.goto(base + '/th/account')
+    await page.locator('#account-name').fill('QA Customer')
+    await page.locator('.my-account__save button[type=submit]').click()
+    await page.locator('.my-account__save [role=status]').waitFor()
+    await page.reload()
+    await page.locator('#account-name').waitFor()
+    assert.equal(await page.locator('#account-name').inputValue(), 'QA Customer')
+    await page.goto(base + '/th/shop')
+    const favorite = page.locator('.product-actions button[aria-pressed=false]').first()
+    await favorite.click()
+    await page.locator('.product-actions button[aria-pressed=true]').first().waitFor()
+    await page.goto(base + '/th/wishlist')
+    await page.locator('.customer-saved-panel').getByText('Mechanical Gaming Keyboard').waitFor()
+    await page.goto(base + '/th/notifications')
+    const mark = page.locator('.notification-record button').first()
+    await mark.click()
+    await mark.waitFor({ state: 'detached' })
+    await page.reload()
+    await page.getByText('ยินดีต้อนรับสู่ SocialOne').waitFor()
+    assert.equal(await page.locator('.notification-record button').count(), 0)
+  })
+  await run('keyboard and accessibility scan', async () => {
+    await page.goto(base + '/th/prepaid-cards')
+    await page.locator('input[type=radio]').first().focus()
+    await page.keyboard.press('Tab')
+    await page.addScriptTag({ content: axe.source })
+    const violations = await page.evaluate(async () => (await window.axe.run()).violations.map(v => ({ id: v.id, impact: v.impact })))
+    assert.deepEqual(violations.filter(v => ['critical', 'serious'].includes(v.impact)), [])
+  })
+  await run('theme persistence and reduced motion', async () => {
+    await page.evaluate(() => localStorage.setItem('socialone-display-preferences', 'allow'))
+    await page.goto(base + '/th/')
+    await page.getByRole('button', { name: 'โหมดมืด' }).click()
+    await page.waitForFunction(() => document.documentElement.dataset.theme === 'dark')
+    await page.reload()
+    await page.waitForFunction(() => document.documentElement.dataset.theme === 'dark')
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    const motion = await page.locator('.homepage-hero').evaluate(element => {
+      const style = getComputedStyle(element)
+      return { reduced: matchMedia('(prefers-reduced-motion: reduce)').matches, transition: style.transitionDuration }
+    })
+    assert.equal(motion.reduced, true)
+    assert.ok(motion.transition.split(',').every(value => parseFloat(value) <= 0.001))
+  })
+  await context.close()
+  await browser.close()
+}
+writeFileSync(resolve(output, 'workflows.json'), JSON.stringify(results, null, 2))
+console.log(JSON.stringify(results))
+process.exitCode = results.some(r => !r.pass) ? 1 : 0

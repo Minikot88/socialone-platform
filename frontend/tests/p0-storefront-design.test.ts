@@ -57,7 +57,8 @@ describe('P0 storefront design contracts', () => {
   })
 
   it('shares the image-led hero while retaining preview-local navigation', () => {
-    expect(homeHero).toContain('socialone-gaming-hero.webp')
+    expect(homeHero).toContain('fantasy-hero.webp')
+    expect(homeHero).toContain('socialone-signature-background.webp')
     expect(homeHero).toMatch(/\.hero-artwork\s*\{[^}]*position:\s*absolute;[^}]*inset:\s*0;[^}]*object-fit:\s*cover;/s)
     expect(homeHero).toMatch(/\.homepage-hero-copy\s*\{[^}]*z-index:\s*1;[^}]*background:\s*linear-gradient\(to right,/s)
     expect(homeHero).toMatch(/@media \(max-width:[^}]+\}[^]*background:\s*linear-gradient\(to top,/s)

@@ -40,7 +40,7 @@ let selectionRevision = 0
 const filtered = computed(() => games.value.filter(game => matchesGameQuery(game.name, search.value)))
 const isDuplicateGame = useDuplicateGameNames(games)
 const mockCheckoutAvailable = computed(() => typeof location !== 'undefined' && ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)
-  && location.port === '18015' && fixtureMode.value && !termSync.value)
+  && (location.port === '18015' || import.meta.env.VITE_LOCAL_FRONTEND === '1') && fixtureMode.value && !termSync.value)
 
 onMounted(async () => {
   try {
