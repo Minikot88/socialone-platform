@@ -15,6 +15,8 @@ backups/
 
 backend/.venv/
 frontend/node_modules/
+frontend/.pnpm-store/
+/.pnpm-store/
 frontend/dist/
 .pytest_cache/
 .ruff_cache/
