@@ -62,10 +62,10 @@
 - Consumes: live header/navigation/sidebar/bottom-nav tokens and local V49 assets.
 - Produces: one reusable light/dark responsive shell for every user/admin workflow.
 
-- [ ] Add failing tests for the dark ink app bar, exact brand asset, primary navigation order, admin entry, responsive menu, theme persistence, and absence of the repeated sandbox banner in V49 canonical mode.
-- [ ] Implement live-matching typography, colors, spacing, icon treatment, app bar, market navigation, footer, drawer/sidebar, and mobile bottom navigation.
-- [ ] Verify keyboard focus, Escape, 44px targets, 390/820/1440 layouts, Light/Dark, and affected existing shell tests.
-- [ ] Re-run visual audit for shell-dominant pages 1, 6, 29, 36, 72, 107, and 110.
+- [x] Add failing tests for the dark ink app bar, exact brand asset, primary navigation order, admin entry, responsive menu, theme persistence, and absence of the repeated sandbox banner in V49 canonical mode.
+- [x] Implement live-matching typography, colors, spacing, icon treatment, app bar, market navigation, footer, drawer/sidebar, and mobile bottom navigation.
+- [x] Verify keyboard focus, Escape, 44px targets, 390/820/1440 layouts, Light/Dark, and affected existing shell tests.
+- [x] Re-run visual audit for shell-dominant pages 1, 6, 29, 36, 72, 107, and 110.
 
 ### Task 3: Canonical routes render real Vue workflows
 
