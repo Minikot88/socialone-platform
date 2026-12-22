@@ -1,0 +1,548 @@
+{
+  "schemaVersion": 1,
+  "mode": "compare",
+  "generatedAt": "2026-12-22T02:20:27.752Z",
+  "liveBase": "https://socialone-marketplace-mockup.cuppedmonk4.chatgpt.site/",
+  "localBase": "http://127.0.0.1:5173",
+  "screenCount": 20,
+  "viewports": [
+    "390x844"
+  ],
+  "themes": [
+    "dark"
+  ],
+  "caseCount": 20,
+  "runtimeErrors": {
+    "live": [],
+    "local": []
+  },
+  "summary": {
+    "minimum": 0.163957,
+    "median": 0.289689,
+    "mean": 0.287738,
+    "maximum": 0.430125,
+    "pageOverflow": 0
+  },
+  "results": [
+    {
+      "key": "41-dark-mobile",
+      "screenId": 41,
+      "role": "user",
+      "theme": "dark",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "mismatch": 0.268328,
+      "live": {
+        "heading": "คะแนนสะสมและสิทธิพิเศษ",
+        "interactive": 171,
+        "images": 4,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      },
+      "local": {
+        "heading": "",
+        "interactive": 97,
+        "images": 3,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "key": "42-dark-mobile",
+      "screenId": 42,
+      "role": "user",
+      "theme": "dark",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "mismatch": 0.30257,
+      "live": {
+        "heading": "คูปองของฉัน",
+        "interactive": 177,
+        "images": 4,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      },
+      "local": {
+        "heading": "",
+        "interactive": 97,
+        "images": 3,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "key": "43-dark-mobile",
+      "screenId": 43,
+      "role": "user",
+      "theme": "dark",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "mismatch": 0.313191,
+      "live": {
+        "heading": "แนะนำเพื่อน",
+        "interactive": 166,
+        "images": 4,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      },
+      "local": {
+        "heading": "",
+        "interactive": 97,
+        "images": 3,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "key": "44-dark-mobile",
+      "screenId": 44,
+      "role": "user",
+      "theme": "dark",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "mismatch": 0.31361,
+      "live": {
+        "heading": "เช็กอินรายวัน",
+        "interactive": 166,
+        "images": 4,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      },
+      "local": {
+        "heading": "",
+        "interactive": 96,
+        "images": 3,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "key": "45-dark-mobile",
+      "screenId": 45,
+      "role": "user",
+      "theme": "dark",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "mismatch": 0.28896,
+      "live": {
+        "heading": "กระเป๋าเงิน",
+        "interactive": 169,
+        "images": 4,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      },
+      "local": {
+        "heading": "",
+        "interactive": 96,
+        "images": 4,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "key": "46-dark-mobile",
+      "screenId": 46,
+      "role": "user",
+      "theme": "dark",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "mismatch": 0.236833,
+      "live": {
+        "heading": "เติมเครดิต",
+        "interactive": 169,
+        "images": 5,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      },
+      "local": {
+        "heading": "",
+        "interactive": 96,
+        "images": 4,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "key": "47-dark-mobile",
+      "screenId": 47,
+      "role": "user",
+      "theme": "dark",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "mismatch": 0.210715,
+      "live": {
+        "heading": "ชำระเงิน",
+        "interactive": 168,
+        "images": 4,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      },
+      "local": {
+        "heading": "",
+        "interactive": 96,
+        "images": 4,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "key": "48-dark-mobile",
+      "screenId": 48,
+      "role": "user",
+      "theme": "dark",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "mismatch": 0.230578,
+      "live": {
+        "heading": "ตะกร้าสินค้า",
+        "interactive": 167,
+        "images": 4,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      },
+      "local": {
+        "heading": "",
+        "interactive": 98,
+        "images": 3,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "key": "49-dark-mobile",
+      "screenId": 49,
+      "role": "user",
+      "theme": "dark",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "mismatch": 0.20388,
+      "live": {
+        "heading": "ตรวจสอบคำสั่งซื้อ",
+        "interactive": 168,
+        "images": 4,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      },
+      "local": {
+        "heading": "",
+        "interactive": 98,
+        "images": 3,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "key": "50-dark-mobile",
+      "screenId": 50,
+      "role": "user",
+      "theme": "dark",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "mismatch": 0.163957,
+      "live": {
+        "heading": "ประวัติคำสั่งซื้อ",
+        "interactive": 169,
+        "images": 4,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      },
+      "local": {
+        "heading": "",
+        "interactive": 96,
+        "images": 3,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "key": "51-dark-mobile",
+      "screenId": 51,
+      "role": "user",
+      "theme": "dark",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "mismatch": 0.271145,
+      "live": {
+        "heading": "รายละเอียดและติดตามคำสั่งซื้อ",
+        "interactive": 168,
+        "images": 5,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      },
+      "local": {
+        "heading": "",
+        "interactive": 96,
+        "images": 3,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "key": "52-dark-mobile",
+      "screenId": 52,
+      "role": "user",
+      "theme": "dark",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "mismatch": 0.172248,
+      "live": {
+        "heading": "ประวัติธุรกรรม",
+        "interactive": 169,
+        "images": 4,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      },
+      "local": {
+        "heading": "",
+        "interactive": 95,
+        "images": 3,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "key": "53-dark-mobile",
+      "screenId": 53,
+      "role": "user",
+      "theme": "dark",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "mismatch": 0.202424,
+      "live": {
+        "heading": "ประวัติการคืนเครดิต",
+        "interactive": 168,
+        "images": 4,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      },
+      "local": {
+        "heading": "",
+        "interactive": 96,
+        "images": 3,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "key": "54-dark-mobile",
+      "screenId": 54,
+      "role": "user",
+      "theme": "dark",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "mismatch": 0.312602,
+      "live": {
+        "heading": "ข่าวสารเกม",
+        "interactive": 176,
+        "images": 4,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      },
+      "local": {
+        "heading": "ข่าวสารเกม",
+        "interactive": 86,
+        "images": 6,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "key": "55-dark-mobile",
+      "screenId": 55,
+      "role": "user",
+      "theme": "dark",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "mismatch": 0.416648,
+      "live": {
+        "heading": "รายละเอียดข่าวและบทความ",
+        "interactive": 166,
+        "images": 4,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      },
+      "local": {
+        "heading": "รายละเอียดข่าวและบทความ",
+        "interactive": 78,
+        "images": 4,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "key": "56-dark-mobile",
+      "screenId": 56,
+      "role": "user",
+      "theme": "dark",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "mismatch": 0.289689,
+      "live": {
+        "heading": "สกินและไอเทมใหม่",
+        "interactive": 176,
+        "images": 4,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      },
+      "local": {
+        "heading": "สกินและไอเทมใหม่",
+        "interactive": 86,
+        "images": 3,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "key": "57-dark-mobile",
+      "screenId": 57,
+      "role": "user",
+      "theme": "dark",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "mismatch": 0.430125,
+      "live": {
+        "heading": "รายละเอียดสกิน",
+        "interactive": 166,
+        "images": 4,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      },
+      "local": {
+        "heading": "รายละเอียดสกิน",
+        "interactive": 78,
+        "images": 4,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "key": "58-dark-mobile",
+      "screenId": 58,
+      "role": "user",
+      "theme": "dark",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "mismatch": 0.311526,
+      "live": {
+        "heading": "กิจกรรม",
+        "interactive": 176,
+        "images": 4,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      },
+      "local": {
+        "heading": "กิจกรรม",
+        "interactive": 86,
+        "images": 6,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "key": "59-dark-mobile",
+      "screenId": 59,
+      "role": "user",
+      "theme": "dark",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "mismatch": 0.402282,
+      "live": {
+        "heading": "รายละเอียดกิจกรรม",
+        "interactive": 166,
+        "images": 4,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      },
+      "local": {
+        "heading": "รายละเอียดกิจกรรม",
+        "interactive": 78,
+        "images": 4,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "key": "60-dark-mobile",
+      "screenId": 60,
+      "role": "user",
+      "theme": "dark",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "mismatch": 0.413443,
+      "live": {
+        "heading": "ปฏิทินกิจกรรม",
+        "interactive": 196,
+        "images": 4,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      },
+      "local": {
+        "heading": "ปฏิทินกิจกรรม",
+        "interactive": 78,
+        "images": 4,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      }
+    }
+  ]
+}

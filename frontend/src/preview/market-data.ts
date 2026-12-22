@@ -1,11 +1,13 @@
 import type { PublicAsset } from '../services/market'
 
 export const marketSections = [
-  { id: 'games', label: 'เติมเกม', pages: [{ id: 'catalog', label: 'เลือกเกม' }, { id: 'details', label: 'รายละเอียด' }, { id: 'checkout', label: 'สรุปรายการ' }, { id: 'status', label: 'สถานะ' }] },
-  { id: 'social', label: 'โซเชียล', pages: [{ id: 'catalog', label: 'บริการ' }, { id: 'details', label: 'รายละเอียด' }, { id: 'order', label: 'สร้างรายการ' }, { id: 'history', label: 'ประวัติ' }] },
-  { id: 'accounts', label: 'ไอดีเกม', pages: [{ id: 'listings', label: 'รายการ' }, { id: 'details', label: 'รายละเอียด' }, { id: 'favorites', label: 'รายการโปรด' }, { id: 'contact', label: 'ติดต่อผู้ขาย' }] },
-  { id: 'gear', label: 'อุปกรณ์', pages: [{ id: 'catalog', label: 'สินค้า' }, { id: 'details', label: 'รายละเอียด' }, { id: 'compare', label: 'เปรียบเทียบ' }, { id: 'wishlist', label: 'สิ่งที่อยากได้' }] },
+  { id: 'games', label: 'เติมเกม', pages: [{ id: 'catalog', label: 'เลือกเกม' }, { id: 'details', label: 'รายละเอียด' }, { id: 'uid-guide', label: 'คู่มือ UID' }, { id: 'review', label: 'ตรวจสอบรายการ' }, { id: 'checkout', label: 'สรุปรายการ' }, { id: 'processing', label: 'กำลังดำเนินการ' }, { id: 'success', label: 'สำเร็จ' }, { id: 'failed', label: 'ไม่สำเร็จ' }] },
+  { id: 'social', label: 'โซเชียล', pages: [{ id: 'hub', label: 'ศูนย์บริการ' }, { id: 'catalog', label: 'บริการ' }, { id: 'details', label: 'รายละเอียด' }, { id: 'order', label: 'สร้างรายการ' }, { id: 'history', label: 'ประวัติ' }] },
+  { id: 'accounts', label: 'ไอดีเกม', pages: [{ id: 'listings', label: 'รายการ' }, { id: 'details', label: 'รายละเอียด' }, { id: 'favorites', label: 'รายการโปรด' }, { id: 'contact', label: 'ติดต่อผู้ขาย' }, { id: 'report', label: 'รายงานประกาศ' }] },
+  { id: 'gear', label: 'อุปกรณ์', pages: [{ id: 'catalog', label: 'สินค้า' }, { id: 'details', label: 'รายละเอียด' }, { id: 'compare', label: 'เปรียบเทียบ' }, { id: 'offers', label: 'ข้อเสนอร้านค้า' }, { id: 'wishlist', label: 'สิ่งที่อยากได้' }] },
   { id: 'memberships', label: 'สมาชิก', pages: [{ id: 'catalog', label: 'แพ็กเกจ' }, { id: 'details', label: 'รายละเอียด' }, { id: 'compare', label: 'เปรียบเทียบ' }] },
+  { id: 'mobile', label: 'เติมเงินมือถือ', pages: [{ id: 'catalog', label: 'บริการ' }, { id: 'checkout', label: 'สรุปรายการ' }, { id: 'status', label: 'สถานะ' }] },
+  { id: 'prepaid', label: 'บัตรเติมเงิน', pages: [{ id: 'catalog', label: 'บัตรและมูลค่า' }, { id: 'checkout', label: 'สรุปรายการ' }, { id: 'status', label: 'การส่งมอบ' }] },
 ] as const satisfies readonly { id: string; label: string; pages: readonly { id: string; label: string }[] }[]
 
 export type PreviewLiveGame = {
@@ -54,6 +56,12 @@ export const previewMarketItems: Record<Exclude<(typeof marketSections)[number][
     { id: 'member-sample-1', title: 'สมาชิกคลังเกม · Starter', category: 'รายเดือน', description: 'เล่นบน PC · โปรไฟล์ 1 บัญชี · ต่ออายุทุกเดือน', price: 129, badge: 'ตัวอย่าง', icon: '✧' },
     { id: 'member-sample-2', title: 'สมาชิกคลังเกม · Plus', category: 'รายเดือน', description: 'รองรับ PC และมือถือ · บันทึกเกมบนคลาวด์', price: 249, badge: 'ตัวอย่าง', icon: '✦' },
     { id: 'member-sample-3', title: 'สมาชิกคลังเกม · Family', category: 'รายปี', description: 'โปรไฟล์สูงสุด 4 บัญชี · จัดการสมาชิกจากอุปกรณ์หลัก', price: 1790, badge: 'ตัวอย่าง', icon: '✺' },
+  ],
+  mobile: [
+    { id: 'mobile-100', title: 'เติมเงินมือถือ 100 บาท', category: 'เติมเงิน', description: 'รายการจำลองสำหรับทดสอบ Frontend', price: 100, badge: 'ตัวอย่าง', icon: '▣' },
+  ],
+  prepaid: [
+    { id: 'prepaid-300', title: 'บัตรเติมเงิน 300 บาท', category: 'บัตรดิจิทัล', description: 'รหัสจำลองไม่สามารถนำไปใช้จริง', price: 300, badge: 'ตัวอย่าง', icon: '▤' },
   ],
 }
 

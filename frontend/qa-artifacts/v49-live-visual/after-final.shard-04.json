@@ -1,0 +1,548 @@
+{
+  "schemaVersion": 1,
+  "mode": "compare",
+  "generatedAt": "2026-12-22T02:14:01.194Z",
+  "liveBase": "https://socialone-marketplace-mockup.cuppedmonk4.chatgpt.site/",
+  "localBase": "http://127.0.0.1:5173",
+  "screenCount": 20,
+  "viewports": [
+    "1440x900"
+  ],
+  "themes": [
+    "light"
+  ],
+  "caseCount": 20,
+  "runtimeErrors": {
+    "live": [],
+    "local": []
+  },
+  "summary": {
+    "minimum": 0.043762,
+    "median": 0.162964,
+    "mean": 0.148413,
+    "maximum": 0.293575,
+    "pageOverflow": 0
+  },
+  "results": [
+    {
+      "key": "61-light-desktop",
+      "screenId": 61,
+      "role": "user",
+      "theme": "light",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "mismatch": 0.229384,
+      "live": {
+        "heading": "ศูนย์ช่วยเหลือ",
+        "interactive": 172,
+        "images": 4,
+        "overflow": false,
+        "width": 1440,
+        "height": 900
+      },
+      "local": {
+        "heading": "",
+        "interactive": 79,
+        "images": 3,
+        "overflow": false,
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "key": "62-light-desktop",
+      "screenId": 62,
+      "role": "user",
+      "theme": "light",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "mismatch": 0.21987,
+      "live": {
+        "heading": "คำถามที่พบบ่อย",
+        "interactive": 167,
+        "images": 4,
+        "overflow": false,
+        "width": 1440,
+        "height": 900
+      },
+      "local": {
+        "heading": "",
+        "interactive": 79,
+        "images": 3,
+        "overflow": false,
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "key": "63-light-desktop",
+      "screenId": 63,
+      "role": "user",
+      "theme": "light",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "mismatch": 0.283027,
+      "live": {
+        "heading": "คำร้องของฉัน",
+        "interactive": 169,
+        "images": 4,
+        "overflow": false,
+        "width": 1440,
+        "height": 900
+      },
+      "local": {
+        "heading": "",
+        "interactive": 96,
+        "images": 3,
+        "overflow": false,
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "key": "64-light-desktop",
+      "screenId": 64,
+      "role": "user",
+      "theme": "light",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "mismatch": 0.182223,
+      "live": {
+        "heading": "สร้างคำร้อง",
+        "interactive": 171,
+        "images": 4,
+        "overflow": false,
+        "width": 1440,
+        "height": 900
+      },
+      "local": {
+        "heading": "",
+        "interactive": 98,
+        "images": 3,
+        "overflow": false,
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "key": "65-light-desktop",
+      "screenId": 65,
+      "role": "user",
+      "theme": "light",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "mismatch": 0.293575,
+      "live": {
+        "heading": "รายละเอียดคำร้องและการสนทนา",
+        "interactive": 167,
+        "images": 4,
+        "overflow": false,
+        "width": 1440,
+        "height": 900
+      },
+      "local": {
+        "heading": "",
+        "interactive": 96,
+        "images": 3,
+        "overflow": false,
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "key": "66-light-desktop",
+      "screenId": 66,
+      "role": "user",
+      "theme": "light",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "mismatch": 0.162633,
+      "live": {
+        "heading": "เกี่ยวกับ SocialOne",
+        "interactive": 166,
+        "images": 4,
+        "overflow": false,
+        "width": 1440,
+        "height": 900
+      },
+      "local": {
+        "heading": "",
+        "interactive": 77,
+        "images": 3,
+        "overflow": false,
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "key": "67-light-desktop",
+      "screenId": 67,
+      "role": "user",
+      "theme": "light",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "mismatch": 0.203878,
+      "live": {
+        "heading": "ติดต่อเรา",
+        "interactive": 171,
+        "images": 4,
+        "overflow": false,
+        "width": 1440,
+        "height": 900
+      },
+      "local": {
+        "heading": "",
+        "interactive": 80,
+        "images": 3,
+        "overflow": false,
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "key": "68-light-desktop",
+      "screenId": 68,
+      "role": "user",
+      "theme": "light",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "mismatch": 0.163251,
+      "live": {
+        "heading": "ข้อกำหนดการใช้งาน",
+        "interactive": 166,
+        "images": 4,
+        "overflow": false,
+        "width": 1440,
+        "height": 900
+      },
+      "local": {
+        "heading": "",
+        "interactive": 78,
+        "images": 3,
+        "overflow": false,
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "key": "69-light-desktop",
+      "screenId": 69,
+      "role": "user",
+      "theme": "light",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "mismatch": 0.162964,
+      "live": {
+        "heading": "นโยบายความเป็นส่วนตัว",
+        "interactive": 166,
+        "images": 4,
+        "overflow": false,
+        "width": 1440,
+        "height": 900
+      },
+      "local": {
+        "heading": "",
+        "interactive": 78,
+        "images": 3,
+        "overflow": false,
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "key": "70-light-desktop",
+      "screenId": 70,
+      "role": "user",
+      "theme": "light",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "mismatch": 0.162704,
+      "live": {
+        "heading": "นโยบายคืนเงิน",
+        "interactive": 166,
+        "images": 4,
+        "overflow": false,
+        "width": 1440,
+        "height": 900
+      },
+      "local": {
+        "heading": "",
+        "interactive": 78,
+        "images": 3,
+        "overflow": false,
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "key": "71-light-desktop",
+      "screenId": 71,
+      "role": "user",
+      "theme": "light",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "mismatch": 0.164967,
+      "live": {
+        "heading": "การเปิดเผยข้อมูล Affiliate",
+        "interactive": 166,
+        "images": 4,
+        "overflow": false,
+        "width": 1440,
+        "height": 900
+      },
+      "local": {
+        "heading": "",
+        "interactive": 78,
+        "images": 3,
+        "overflow": false,
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "key": "72-light-desktop",
+      "screenId": 72,
+      "role": "admin",
+      "theme": "light",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "mismatch": 0.190356,
+      "live": {
+        "heading": "Dashboard",
+        "interactive": 97,
+        "images": 5,
+        "overflow": false,
+        "width": 1440,
+        "height": 900
+      },
+      "local": {
+        "heading": "",
+        "interactive": 130,
+        "images": 3,
+        "overflow": false,
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "key": "73-light-desktop",
+      "screenId": 73,
+      "role": "admin",
+      "theme": "light",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "mismatch": 0.046908,
+      "live": {
+        "heading": "จัดการคำสั่งซื้อ",
+        "interactive": 80,
+        "images": 5,
+        "overflow": false,
+        "width": 1440,
+        "height": 900
+      },
+      "local": {
+        "heading": "",
+        "interactive": 86,
+        "images": 3,
+        "overflow": false,
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "key": "74-light-desktop",
+      "screenId": 74,
+      "role": "admin",
+      "theme": "light",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "mismatch": 0.043762,
+      "live": {
+        "heading": "จัดการรายละเอียดคำสั่งซื้อ",
+        "interactive": 79,
+        "images": 5,
+        "overflow": false,
+        "width": 1440,
+        "height": 900
+      },
+      "local": {
+        "heading": "",
+        "interactive": 86,
+        "images": 3,
+        "overflow": false,
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "key": "75-light-desktop",
+      "screenId": 75,
+      "role": "admin",
+      "theme": "light",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "mismatch": 0.079697,
+      "live": {
+        "heading": "จัดการลูกค้า",
+        "interactive": 79,
+        "images": 5,
+        "overflow": false,
+        "width": 1440,
+        "height": 900
+      },
+      "local": {
+        "heading": "",
+        "interactive": 131,
+        "images": 3,
+        "overflow": false,
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "key": "76-light-desktop",
+      "screenId": 76,
+      "role": "admin",
+      "theme": "light",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "mismatch": 0.082821,
+      "live": {
+        "heading": "จัดการบทบาทและสิทธิ์",
+        "interactive": 81,
+        "images": 5,
+        "overflow": false,
+        "width": 1440,
+        "height": 900
+      },
+      "local": {
+        "heading": "",
+        "interactive": 131,
+        "images": 3,
+        "overflow": false,
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "key": "77-light-desktop",
+      "screenId": 77,
+      "role": "admin",
+      "theme": "light",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "mismatch": 0.092123,
+      "live": {
+        "heading": "จัดการ Provider API",
+        "interactive": 88,
+        "images": 5,
+        "overflow": false,
+        "width": 1440,
+        "height": 900
+      },
+      "local": {
+        "heading": "",
+        "interactive": 131,
+        "images": 3,
+        "overflow": false,
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "key": "78-light-desktop",
+      "screenId": 78,
+      "role": "admin",
+      "theme": "light",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "mismatch": 0.078669,
+      "live": {
+        "heading": "ประวัติการ Sync",
+        "interactive": 76,
+        "images": 5,
+        "overflow": false,
+        "width": 1440,
+        "height": 900
+      },
+      "local": {
+        "heading": "",
+        "interactive": 131,
+        "images": 3,
+        "overflow": false,
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "key": "79-light-desktop",
+      "screenId": 79,
+      "role": "admin",
+      "theme": "light",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "mismatch": 0.06207,
+      "live": {
+        "heading": "จัดการเกม",
+        "interactive": 113,
+        "images": 5,
+        "overflow": false,
+        "width": 1440,
+        "height": 900
+      },
+      "local": {
+        "heading": "",
+        "interactive": 95,
+        "images": 3,
+        "overflow": false,
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "key": "80-light-desktop",
+      "screenId": 80,
+      "role": "admin",
+      "theme": "light",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "mismatch": 0.063387,
+      "live": {
+        "heading": "จัดการแพ็กเกจเกม",
+        "interactive": 95,
+        "images": 5,
+        "overflow": false,
+        "width": 1440,
+        "height": 900
+      },
+      "local": {
+        "heading": "",
+        "interactive": 95,
+        "images": 3,
+        "overflow": false,
+        "width": 1440,
+        "height": 900
+      }
+    }
+  ]
+}

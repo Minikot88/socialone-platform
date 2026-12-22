@@ -7046,11 +7046,11 @@ var LocaleLink_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 	}
 });
 // src/components/LocaleLink.vue
-var _sfc_setup$28 = LocaleLink_vue_vue_type_script_setup_true_lang_default.setup;
+var _sfc_setup$27 = LocaleLink_vue_vue_type_script_setup_true_lang_default.setup;
 LocaleLink_vue_vue_type_script_setup_true_lang_default.setup = (props, ctx) => {
 	const ssrContext = useSSRContext();
 	(ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("src/components/LocaleLink.vue");
-	return _sfc_setup$28 ? _sfc_setup$28(props, ctx) : void 0;
+	return _sfc_setup$27 ? _sfc_setup$27(props, ctx) : void 0;
 };
 var LocaleLink_default = LocaleLink_vue_vue_type_script_setup_true_lang_default;
 // src/components/PublishedPages.vue?vue&type=script&setup=true&lang.ts
@@ -7140,18 +7140,18 @@ var PublishedPages_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ d
 				_push(`<section${ssrRenderAttrs(mergeProps({
 					class: "published-banners",
 					"aria-label": unref(t)("common.publishedAnnouncements")
-				}, _attrs))} data-v-1d668f2d><!--[-->`);
+				}, _attrs))} data-v-3246d29e><!--[-->`);
 				ssrRenderList(banners.value, (banner) => {
-					_push(`<article data-v-1d668f2d>`);
+					_push(`<article data-v-3246d29e>`);
 					_push(ssrRenderComponent(LocaleLink_default, { to: "/pages/" + banner.slug }, {
 						default: withCtx((_, _push, _parent, _scopeId) => {
 							if (_push) {
-								if (banner.image_url) _push(`<img${ssrRenderAttr("src", banner.image_url)}${ssrRenderAttr("alt", banner.image_alt)} data-v-1d668f2d${_scopeId}>`);
+								if (banner.image_url) _push(`<img${ssrRenderAttr("src", banner.image_url)}${ssrRenderAttr("alt", banner.image_alt)} data-v-3246d29e${_scopeId}>`);
 								else _push(`<!---->`);
-								_push(`<span data-v-1d668f2d${_scopeId}><b data-v-1d668f2d${_scopeId}>${ssrInterpolate(banner.title)} `);
-								if (banner.data_source === "SIMULATED") _push(`<span class="simulated-content-label" data-v-1d668f2d${_scopeId}>SIMULATED EXAMPLE</span>`);
+								_push(`<span data-v-3246d29e${_scopeId}><b data-v-3246d29e${_scopeId}>${ssrInterpolate(banner.title)} `);
+								if (banner.data_source === "SIMULATED") _push(`<span class="simulated-content-label" data-v-3246d29e${_scopeId}>SIMULATED EXAMPLE</span>`);
 								else _push(`<!---->`);
-								_push(`</b><small data-v-1d668f2d${_scopeId}>${ssrInterpolate(banner.summary)}</small></span>`);
+								_push(`</b><small data-v-3246d29e${_scopeId}>${ssrInterpolate(banner.summary)}</small></span>`);
 							} else return [banner.image_url ? (openBlock(), createBlock("img", {
 								key: 0,
 								src: banner.image_url,
@@ -7167,20 +7167,20 @@ var PublishedPages_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ d
 				});
 				_push(`<!--]--></section>`);
 			} else if (__props.mode === "listing") {
-				_push(`<section${ssrRenderAttrs(mergeProps({ class: "published-page" }, _attrs))} data-v-1d668f2d><h1 data-v-1d668f2d>${ssrInterpolate(unref(t)("common.pages"))}</h1>`);
-				if (loading.value) _push(`<p role="status" data-v-1d668f2d>${ssrInterpolate(unref(t)("common.loadingPage"))}</p>`);
-				else if (error.value) _push(`<p role="status" data-v-1d668f2d>${ssrInterpolate(error.value)}</p>`);
+				_push(`<section${ssrRenderAttrs(mergeProps({ class: "published-page" }, _attrs))} data-v-3246d29e><h1 data-v-3246d29e>${ssrInterpolate(unref(t)("common.pages"))}</h1>`);
+				if (loading.value) _push(`<p role="status" data-v-3246d29e>${ssrInterpolate(unref(t)("common.loadingPage"))}</p>`);
+				else if (error.value) _push(`<p role="status" data-v-3246d29e>${ssrInterpolate(error.value)}</p>`);
 				else _push(`<!---->`);
 				_push(`<!--[-->`);
 				ssrRenderList(pages.value, (page) => {
-					_push(`<article data-v-1d668f2d>`);
+					_push(`<article data-v-3246d29e>`);
 					_push(ssrRenderComponent(LocaleLink_default, { to: "/pages/" + page.slug }, {
 						default: withCtx((_, _push, _parent, _scopeId) => {
 							if (_push) {
-								_push(`<h2 data-v-1d668f2d${_scopeId}>${ssrInterpolate(page.title)} `);
-								if (page.data_source === "SIMULATED") _push(`<span class="simulated-content-label" data-v-1d668f2d${_scopeId}>SIMULATED EXAMPLE</span>`);
+								_push(`<h2 data-v-3246d29e${_scopeId}>${ssrInterpolate(page.title)} `);
+								if (page.data_source === "SIMULATED") _push(`<span class="simulated-content-label" data-v-3246d29e${_scopeId}>SIMULATED EXAMPLE</span>`);
 								else _push(`<!---->`);
-								_push(`</h2><p data-v-1d668f2d${_scopeId}>${ssrInterpolate(page.summary)}</p>`);
+								_push(`</h2><p data-v-3246d29e${_scopeId}>${ssrInterpolate(page.summary)}</p>`);
 							} else return [createVNode("h2", null, [createTextVNode(toDisplayString$1(page.title) + " ", 1), page.data_source === "SIMULATED" ? (openBlock(), createBlock("span", {
 								key: 0,
 								class: "simulated-content-label"
@@ -7191,34 +7191,34 @@ var PublishedPages_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ d
 					_push(`</article>`);
 				});
 				_push(`<!--]-->`);
-				if (!loading.value && !error.value && !pages.value.length) _push(`<p role="status" data-v-1d668f2d>${ssrInterpolate(unref(t)("common.noPublishedPages"))}</p>`);
+				if (!loading.value && !error.value && !pages.value.length) _push(`<p role="status" data-v-3246d29e>${ssrInterpolate(unref(t)("common.noPublishedPages"))}</p>`);
 				else _push(`<!---->`);
 				_push(`</section>`);
 			} else {
-				_push(`<section${ssrRenderAttrs(mergeProps({ class: "published-page" }, _attrs))} data-v-1d668f2d>`);
-				if (loading.value) _push(`<p role="status" data-v-1d668f2d>${ssrInterpolate(unref(t)("common.loadingPage"))}</p>`);
-				else if (error.value) _push(`<p role="status" data-v-1d668f2d>${ssrInterpolate(error.value)}</p>`);
+				_push(`<section${ssrRenderAttrs(mergeProps({ class: "published-page" }, _attrs))} data-v-3246d29e>`);
+				if (loading.value) _push(`<p role="status" data-v-3246d29e>${ssrInterpolate(unref(t)("common.loadingPage"))}</p>`);
+				else if (error.value) _push(`<p role="status" data-v-3246d29e>${ssrInterpolate(error.value)}</p>`);
 				else _push(`<!---->`);
 				if (item.value) {
-					_push(`<article${ssrRenderAttr("data-content-kind", item.value.kind)}${ssrRenderAttr("data-content-source", item.value.data_source)} data-v-1d668f2d><p class="eyebrow" data-v-1d668f2d>${ssrInterpolate(unref(t)("common." + (labels[item.value.kind] ?? "pages")))}`);
-					if (item.value.region) _push(`<span data-v-1d668f2d> · ${ssrInterpolate(item.value.region)}</span>`);
+					_push(`<article${ssrRenderAttr("data-content-kind", item.value.kind)}${ssrRenderAttr("data-content-source", item.value.data_source)} data-v-3246d29e><p class="eyebrow" data-v-3246d29e>${ssrInterpolate(unref(t)("common." + (labels[item.value.kind] ?? "pages")))}`);
+					if (item.value.region) _push(`<span data-v-3246d29e> · ${ssrInterpolate(item.value.region)}</span>`);
 					else _push(`<!---->`);
 					_push(` `);
-					if (item.value.data_source === "SIMULATED") _push(`<span class="simulated-content-label" data-v-1d668f2d>SIMULATED EXAMPLE</span>`);
+					if (item.value.data_source === "SIMULATED") _push(`<span class="simulated-content-label" data-v-3246d29e>SIMULATED EXAMPLE</span>`);
 					else _push(`<!---->`);
 					_push(`</p>`);
-					if (item.value.image_url) _push(`<img${ssrRenderAttr("src", item.value.image_url)}${ssrRenderAttr("alt", item.value.image_alt)} data-v-1d668f2d>`);
+					if (item.value.image_url) _push(`<img${ssrRenderAttr("src", item.value.image_url)}${ssrRenderAttr("alt", item.value.image_alt)} data-v-3246d29e>`);
 					else _push(`<!---->`);
-					_push(`<h1 data-v-1d668f2d>${ssrInterpolate(item.value.title)}</h1><p class="summary" data-v-1d668f2d>${ssrInterpolate(item.value.summary)}</p><p class="body" data-v-1d668f2d>${ssrInterpolate(item.value.body)}</p>`);
+					_push(`<h1 data-v-3246d29e>${ssrInterpolate(item.value.title)}</h1><p class="summary" data-v-3246d29e>${ssrInterpolate(item.value.summary)}</p><p class="body" data-v-3246d29e>${ssrInterpolate(item.value.body)}</p>`);
 					if (item.value.starts_at || item.value.ends_at) {
-						_push(`<p class="published-window" data-v-1d668f2d>`);
-						if (item.value.starts_at) _push(`<span data-v-1d668f2d>${ssrInterpolate(unref(t)("common.publishedStart"))} <time${ssrRenderAttr("datetime", item.value.starts_at)} data-v-1d668f2d>${ssrInterpolate(localTime(item.value.starts_at))}</time></span>`);
+						_push(`<p class="published-window" data-v-3246d29e>`);
+						if (item.value.starts_at) _push(`<span data-v-3246d29e>${ssrInterpolate(unref(t)("common.publishedStart"))} <time${ssrRenderAttr("datetime", item.value.starts_at)} data-v-3246d29e>${ssrInterpolate(localTime(item.value.starts_at))}</time></span>`);
 						else _push(`<!---->`);
-						if (item.value.ends_at) _push(`<span data-v-1d668f2d>${ssrInterpolate(unref(t)("common.publishedEnd"))} <time${ssrRenderAttr("datetime", item.value.ends_at)} data-v-1d668f2d>${ssrInterpolate(localTime(item.value.ends_at))}</time></span>`);
+						if (item.value.ends_at) _push(`<span data-v-3246d29e>${ssrInterpolate(unref(t)("common.publishedEnd"))} <time${ssrRenderAttr("datetime", item.value.ends_at)} data-v-3246d29e>${ssrInterpolate(localTime(item.value.ends_at))}</time></span>`);
 						else _push(`<!---->`);
 						_push(`</p>`);
 					} else _push(`<!---->`);
-					_push(`<a${ssrRenderAttr("href", item.value.source_url)} target="_blank" rel="noopener noreferrer" data-v-1d668f2d>${ssrInterpolate(unref(t)("common.publishedSource"))} · <bdi data-v-1d668f2d>${ssrInterpolate(item.value.source_owner)}</bdi></a><p data-v-1d668f2d>`);
+					_push(`<a${ssrRenderAttr("href", item.value.source_url)} target="_blank" rel="noopener noreferrer" data-v-3246d29e>${ssrInterpolate(unref(t)("common.publishedSource"))} · <bdi data-v-3246d29e>${ssrInterpolate(item.value.source_owner)}</bdi></a><p data-v-3246d29e>`);
 					if (collectionPath(item.value.kind) !== "/pages") {
 						_push(`<!--[-->`);
 						_push(ssrRenderComponent(LocaleLink_default, { to: collectionPath(item.value.kind) }, {
@@ -7251,13 +7251,13 @@ var _plugin_vue_export_helper_default = (sfc, props) => {
 	return target;
 };
 // src/components/PublishedPages.vue
-var _sfc_setup$27 = PublishedPages_vue_vue_type_script_setup_true_lang_default.setup;
+var _sfc_setup$26 = PublishedPages_vue_vue_type_script_setup_true_lang_default.setup;
 PublishedPages_vue_vue_type_script_setup_true_lang_default.setup = (props, ctx) => {
 	const ssrContext = useSSRContext();
 	(ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("src/components/PublishedPages.vue");
-	return _sfc_setup$27 ? _sfc_setup$27(props, ctx) : void 0;
+	return _sfc_setup$26 ? _sfc_setup$26(props, ctx) : void 0;
 };
-var PublishedPages_default = /*#__PURE__*/ _plugin_vue_export_helper_default(PublishedPages_vue_vue_type_script_setup_true_lang_default, [["__scopeId", "data-v-1d668f2d"]]);
+var PublishedPages_default = /*#__PURE__*/ _plugin_vue_export_helper_default(PublishedPages_vue_vue_type_script_setup_true_lang_default, [["__scopeId", "data-v-3246d29e"]]);
 // src/account/my-account-copy.ts
 var messages$2 = {
 	th: {
@@ -8738,133 +8738,6 @@ function priceReviewLabel(locale) {
 function syncedPackagesLabel(locale, count) {
 	return forLocale(locale, "syncedPackages").replace("{count}", new Intl.NumberFormat(locale).format(count));
 }
-// src/services/game-art.ts
-var mediaRoot = "/v4/assets/game-media-local/";
-var artworkRoles = [
-	"cover",
-	"logo",
-	"banner",
-	"currency"
-];
-var sampleGameIds = Object.freeze({
-	"free-fire": 29,
-	"genshin-impact": 51,
-	"mobile-legends": 31,
-	"pubg-mobile": 22,
-	rov: 28,
-	valorant: 30
-});
-var localGames = shallowRef(/* @__PURE__ */ new Map());
-var requested = false;
-var localGameArtCredits = mediaRoot + "credits.html";
-function hasLocalGameArt() {
-	return localGames.value.size > 0;
-}
-function canLoadLocalMedia() {
-	return typeof window !== "undefined" && [
-		"localhost",
-		"127.0.0.1",
-		"[::1]"
-	].includes(window.location.hostname);
-}
-function isHttps(value) {
-	return typeof value === "string" && /^https:\/\/[^\s]+$/.test(value);
-}
-function parseLocalGames(value) {
-	const entries = value?.games;
-	const games = /* @__PURE__ */ new Map();
-	if (!Array.isArray(entries)) return games;
-	for (const game of entries) {
-		if (!game || !Number.isSafeInteger(game.id) || game.id <= 0 || typeof game.name !== "string" || !game.name || typeof game.productCode !== "string" || !game.productCode || !game.assets) continue;
-		games.set(game.id, game);
-	}
-	return games;
-}
-function loadLocalGameArt() {
-	if (requested || !canLoadLocalMedia()) return;
-	requested = true;
-	fetch(mediaRoot + "manifest.json", {
-		cache: "no-store",
-		credentials: "omit"
-	}).then((response) => response.ok && response.headers.get("content-type")?.includes("application/json") ? response.json() : null).then((value) => {
-		localGames.value = parseLocalGames(value);
-	}).catch(() => {
-		requested = false;
-	});
-}
-function localArt(game) {
-	if (!game) return {};
-	const result = {};
-	for (const role of artworkRoles) {
-		const asset = game.assets[role];
-		if (!asset || asset.localReview !== true || asset.production !== false || !/^[a-z0-9][a-z0-9-]*\.(?:webp|png|jpe?g|avif)$/.test(asset.file) || !/^[a-f0-9]{64}$/.test(asset.sha256) || !isHttps(asset.sourceUrl) || !isHttps(asset.permissionUrl) || !asset.credit?.trim() || !asset.permission?.trim()) continue;
-		result[role] = {
-			role,
-			scope: "localReview",
-			gameId: game.id,
-			url: mediaRoot + asset.file + "?v=" + asset.sha256.slice(0, 16),
-			alt: game.name,
-			owner_name: asset.credit,
-			background: asset.background === "dark" || asset.background === "light" ? asset.background : void 0
-		};
-	}
-	return result;
-}
-var titleKey = (value) => value?.normalize("NFKC").trim().toLowerCase();
-function resolveGameArt(game) {
-	loadLocalGameArt();
-	const local = localGames.value.get(game.id);
-	const result = local && game.source !== "mock" && titleKey(local.name) === titleKey(game.name) ? localArt(local) : {};
-	for (const role of artworkRoles) {
-		const approved = game.assets?.filter((item) => item.role === role && item.url);
-		const asset = (role === "cover" ? approved?.find((item) => item.url === game.image) : void 0) ?? approved?.at(-1);
-		if (asset) result[role] = {
-			...asset,
-			role,
-			scope: "public",
-			gameId: game.id
-		};
-	}
-	const isolatedQa = typeof window !== "undefined" && window.location.hostname === "127.0.0.1" && window.location.port === "18015" && document.documentElement.dataset.fixtures === "true";
-	if (game.image && (!game.image_preview || isolatedQa) && result.cover?.scope !== "public") result.cover = {
-		role: "cover",
-		scope: game.image_preview ? "localReview" : "public",
-		gameId: game.id,
-		url: game.image,
-		alt: game.image_alt || game.name || "",
-		owner_name: game.image_credit || void 0
-	};
-	return result;
-}
-function catalogGameIdForSample(key) {
-	return Object.hasOwn(sampleGameIds, key) ? sampleGameIds[key] : void 0;
-}
-function resolveSampleGameArt(key) {
-	loadLocalGameArt();
-	const id = catalogGameIdForSample(key);
-	return id === void 0 ? {} : localArt(localGames.value.get(id));
-}
-function featuredGamesWithArt(preferred, catalog, limit = 4, role) {
-	const result = [];
-	const seen = /* @__PURE__ */ new Set();
-	const offers = [...preferred, ...catalog].map((game) => ({
-		game,
-		art: resolveGameArt(game)
-	}));
-	const ordered = role === "logo" ? [...offers.filter(({ art }) => art.logo), ...offers] : [
-		...offers.filter(({ art }) => art.cover),
-		...offers.filter(({ art }) => !art.cover && art.logo),
-		...offers
-	];
-	for (const { game } of ordered) {
-		const identity = titleKey(game.name) || game.id;
-		if (seen.has(identity)) continue;
-		result.push(game);
-		seen.add(identity);
-		if (result.length === limit) break;
-	}
-	return result;
-}
 // src/services/storefront-search.ts
 var storefrontSearchPageLimit = 1e4;
 function storefrontSearchPage(value) {
@@ -8885,25 +8758,11 @@ function publicDetailRoute(page, reference, slug) {
 		query: { source_ref: "1" }
 	};
 }
-function gameSearchLogo(item, games) {
-	if (item.kind !== "game" && item.kind !== "package") return void 0;
-	if (item.kind === "package") {
-		const reference = item.route.query?.source_ref === "1" ? /^\/games\/(\d+)$/.exec(item.route.path)?.[1] : void 0;
-		const game = reference ? games?.find((entry) => entry.id === Number(reference)) : games?.find((entry) => publicDetailRoute("games", entry.id, entry.localized_slug).path === item.route.path);
-		if (game) return resolveGameArt(game).logo;
-		const separator = item.name.lastIndexOf(" · ");
-		if (!reference || separator < 0) return void 0;
-		return resolveGameArt({
-			id: Number(reference),
-			name: item.name.slice(separator + 3)
-		}).logo;
-	}
-	if (!/^[1-9]\d*$/.test(item.ref)) return void 0;
-	const id = Number(item.ref);
-	return resolveGameArt(games?.find((entry) => entry.id === id) ?? {
-		id,
-		name: item.name
-	}).logo;
+function gameSearchCoverName(item, games) {
+	if (item.kind === "game") return games?.find((entry) => String(entry.id) === item.ref)?.name ?? item.name;
+	if (item.kind !== "package") return void 0;
+	const reference = item.route.query?.source_ref === "1" ? /^\/games\/(\d+)$/.exec(item.route.path)?.[1] : void 0;
+	return (reference ? games?.find((entry) => String(entry.id) === reference) : games?.find((entry) => publicDetailRoute("games", entry.id, entry.localized_slug).path === item.route.path))?.name ?? item.name.split(" · ").at(-1);
 }
 function buildStorefrontSearchResults(games, services, catalog, articles, translate) {
 	return [
@@ -9417,11 +9276,11 @@ var CompactMarketNavigation_vue_vue_type_script_setup_true_lang_default = /*@__P
 	}
 });
 // src/components/CompactMarketNavigation.vue
-var _sfc_setup$26 = CompactMarketNavigation_vue_vue_type_script_setup_true_lang_default.setup;
+var _sfc_setup$25 = CompactMarketNavigation_vue_vue_type_script_setup_true_lang_default.setup;
 CompactMarketNavigation_vue_vue_type_script_setup_true_lang_default.setup = (props, ctx) => {
 	const ssrContext = useSSRContext();
 	(ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("src/components/CompactMarketNavigation.vue");
-	return _sfc_setup$26 ? _sfc_setup$26(props, ctx) : void 0;
+	return _sfc_setup$25 ? _sfc_setup$25(props, ctx) : void 0;
 };
 var CompactMarketNavigation_default = CompactMarketNavigation_vue_vue_type_script_setup_true_lang_default;
 // src/components/LanguageSwitcher.vue?vue&type=script&setup=true&lang.ts
@@ -9493,50 +9352,48 @@ var LanguageSwitcher_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/
 	}
 });
 // src/components/LanguageSwitcher.vue
-var _sfc_setup$25 = LanguageSwitcher_vue_vue_type_script_setup_true_lang_default.setup;
+var _sfc_setup$24 = LanguageSwitcher_vue_vue_type_script_setup_true_lang_default.setup;
 LanguageSwitcher_vue_vue_type_script_setup_true_lang_default.setup = (props, ctx) => {
 	const ssrContext = useSSRContext();
 	(ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("src/components/LanguageSwitcher.vue");
-	return _sfc_setup$25 ? _sfc_setup$25(props, ctx) : void 0;
+	return _sfc_setup$24 ? _sfc_setup$24(props, ctx) : void 0;
 };
 var LanguageSwitcher_default = LanguageSwitcher_vue_vue_type_script_setup_true_lang_default;
-// src/components/OfficialGameLogo.vue?vue&type=script&setup=true&lang.ts
-var OfficialGameLogo_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defineComponent({
-	__name: "OfficialGameLogo",
+// src/components/GameTypographyCover.vue?vue&type=script&setup=true&lang.ts
+var GameTypographyCover_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defineComponent({
+	__name: "GameTypographyCover",
 	__ssrInlineRender: true,
 	props: {
-		logo: {},
 		name: {},
-		eager: { type: Boolean },
-		decorative: { type: Boolean }
+		compact: { type: Boolean }
 	},
-	emits: ["unavailable"],
-	setup(__props, { emit: __emit }) {
+	setup(__props) {
 		const props = __props;
-		const failed = ref(false);
-		const mark = computed(() => props.logo?.role === "logo" && props.logo.url ? props.logo : void 0);
-		watch(() => mark.value?.url, () => {
-			failed.value = false;
+		const size = computed(() => {
+			const name = props.name.trim();
+			const length = Array.from(name).length;
+			if (length <= 6) return "short";
+			if (length <= 17 && name.split(/\s+/).length < 3) return "regular";
+			if (length <= 26) return "long";
+			return "extended";
 		});
 		return (_ctx, _push, _parent, _attrs) => {
 			_push(`<div${ssrRenderAttrs(mergeProps({
-				class: "official-game-logo",
-				"data-logo-background": mark.value && !failed.value ? mark.value.background : void 0
-			}, _attrs))} data-v-dec05f1e>`);
-			if (mark.value && !failed.value) _push(`<img${ssrRenderAttr("src", mark.value.url)}${ssrRenderAttr("alt", __props.decorative ? "" : mark.value.alt || __props.name)} data-game-art-role="logo"${ssrRenderAttr("data-game-art-scope", mark.value.scope)}${ssrRenderAttr("data-game-id", mark.value.gameId)}${ssrRenderAttr("loading", __props.eager ? "eager" : "lazy")} decoding="async" referrerpolicy="no-referrer" data-v-dec05f1e>`);
-			else _push(`<span class="official-game-logo__empty"${ssrRenderAttr("data-image-status", failed.value ? "unavailable" : "pending")}${ssrRenderAttr("aria-hidden", __props.decorative ? true : void 0)}${ssrRenderAttr("role", __props.decorative ? void 0 : "img")}${ssrRenderAttr("aria-label", __props.decorative ? void 0 : __props.name + " · " + _ctx.$t(failed.value ? "realContent.imageUnavailable" : "realContent.imagePending"))} data-v-dec05f1e></span>`);
-			_push(`</div>`);
+				class: ["game-typography-cover", { "game-typography-cover--compact": __props.compact }],
+				"data-title-size": size.value,
+				"aria-hidden": "true"
+			}, _attrs))} data-v-0ef65d1f><svg class="game-typography-brush" viewBox="0 0 240 144" preserveAspectRatio="none" aria-hidden="true" data-v-0ef65d1f><g fill="none" stroke-linecap="round" stroke-linejoin="round" data-v-0ef65d1f><path d="M-24 141 120 9m-91 134L209-16M104 165l156-153" stroke="#12478C" stroke-width="38" opacity=".48" data-v-0ef65d1f></path><path d="M-37 109 81 0m-46 144L204-9M179 152l85-81" stroke="#2563EB" stroke-width="19" opacity=".27" data-v-0ef65d1f></path><path d="m-5 96 24-24m175 7 51-46M11 127l32-26m162 6 23-20m-95-62 20-18" stroke="#3B82F6" stroke-width="4" opacity=".26" data-v-0ef65d1f></path><path d="m31 110 7-5m-4 12 5-6m173-64 10-4m-8 12 6 2m-9-21 4-7" stroke="#FFD43B" stroke-width="2.6" opacity=".72" data-v-0ef65d1f></path></g></svg><div class="game-typography-lettering" data-v-0ef65d1f><span class="game-typography-name" dir="auto" data-v-0ef65d1f>${ssrInterpolate(__props.name)}</span><svg class="game-typography-underline" viewBox="0 0 120 12" preserveAspectRatio="none" aria-hidden="true" data-v-0ef65d1f><path d="M4 9C24 5 65 3 116 4M11 10c29-4 68-7 98-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" data-v-0ef65d1f></path></svg></div><svg class="game-typography-controller" viewBox="0 0 64 52" aria-hidden="true" data-v-0ef65d1f><g fill="none" stroke="currentColor" stroke-width="3.9" stroke-linecap="round" stroke-linejoin="round" data-v-0ef65d1f><path d="M17 8c5 0 9 3 15 3s11-3 16-3c8 0 13 12 14 22s-2 16-8 15c-6-1-10-10-16-11l-11-1c-7 0-10 8-17 10-6 1-9-6-8-15 1-9 7-20 15-20Z" data-v-0ef65d1f></path><path d="m18 17 1 13m-7-6 13-1m5 4 5 0" data-v-0ef65d1f></path></g><g fill="currentColor" data-v-0ef65d1f><circle cx="46" cy="16" r="2.5" data-v-0ef65d1f></circle><circle cx="52" cy="22" r="2.5" data-v-0ef65d1f></circle><circle cx="46" cy="28" r="2.5" data-v-0ef65d1f></circle><circle cx="40" cy="22" r="2.5" data-v-0ef65d1f></circle></g></svg></div>`);
 		};
 	}
 });
-// src/components/OfficialGameLogo.vue
-var _sfc_setup$24 = OfficialGameLogo_vue_vue_type_script_setup_true_lang_default.setup;
-OfficialGameLogo_vue_vue_type_script_setup_true_lang_default.setup = (props, ctx) => {
+// src/components/GameTypographyCover.vue
+var _sfc_setup$23 = GameTypographyCover_vue_vue_type_script_setup_true_lang_default.setup;
+GameTypographyCover_vue_vue_type_script_setup_true_lang_default.setup = (props, ctx) => {
 	const ssrContext = useSSRContext();
-	(ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("src/components/OfficialGameLogo.vue");
-	return _sfc_setup$24 ? _sfc_setup$24(props, ctx) : void 0;
+	(ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("src/components/GameTypographyCover.vue");
+	return _sfc_setup$23 ? _sfc_setup$23(props, ctx) : void 0;
 };
-var OfficialGameLogo_default = /*#__PURE__*/ _plugin_vue_export_helper_default(OfficialGameLogo_vue_vue_type_script_setup_true_lang_default, [["__scopeId", "data-v-dec05f1e"]]);
+var GameTypographyCover_default = /*#__PURE__*/ _plugin_vue_export_helper_default(GameTypographyCover_vue_vue_type_script_setup_true_lang_default, [["__scopeId", "data-v-0ef65d1f"]]);
 // src/components/SharedHeader.vue?vue&type=script&setup=true&lang.ts
 var SharedHeader_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defineComponent({
 	__name: "SharedHeader",
@@ -9732,12 +9589,12 @@ var SharedHeader_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ def
 		});
 		return (_ctx, _push, _parent, _attrs) => {
 			const _component_LocaleLink = resolveComponent("LocaleLink");
-			_push(`<!--[--><aside class="fixture-banner" data-v-0417043c>${ssrInterpolate(_ctx.$t("app.001"))}</aside><header class="${ssrRenderClass([{
+			_push(`<!--[--><aside class="fixture-banner" data-v-73af1689>${ssrInterpolate(_ctx.$t("app.001"))}</aside><header class="${ssrRenderClass([{
 				"store-sticky": !currentPath.value.startsWith("/admin"),
 				"store-header--class-market": currentPath.value === "/game-accounts" || gamesHeader.value,
 				"store-header--compact-market": compactMarketHeader.value,
 				"store-header--auth": authSurface.value
-			}, "store-header"])}" data-v-0417043c><div class="store-heading" data-v-0417043c>`);
+			}, "store-header"])}" data-v-73af1689><div class="store-heading" data-v-73af1689>`);
 			_push(ssrRenderComponent(_component_LocaleLink, {
 				class: "wordmark",
 				to: "/",
@@ -9745,14 +9602,14 @@ var SharedHeader_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ def
 			}, {
 				default: withCtx((_, _push, _parent, _scopeId) => {
 					if (_push) {
-						if (unref(websiteSettings).brand.logo_url) _push(`<img${ssrRenderAttr("src", unref(websiteSettings).brand.logo_url)}${ssrRenderAttr("alt", unref(websiteSettings).brand.name)} width="140" height="40" data-v-0417043c${_scopeId}>`);
+						if (unref(websiteSettings).brand.logo_url) _push(`<img${ssrRenderAttr("src", unref(websiteSettings).brand.logo_url)}${ssrRenderAttr("alt", unref(websiteSettings).brand.name)} width="140" height="40" data-v-73af1689${_scopeId}>`);
 						else {
 							_push(`<!--[-->`);
 							_push(ssrRenderComponent(unref(Gamepad2), {
 								size: 22,
 								"aria-hidden": "true"
 							}, null, _parent, _scopeId));
-							_push(`<span data-v-0417043c${_scopeId}>${ssrInterpolate(unref(websiteSettings).brand.name)}</span><!--]-->`);
+							_push(`<span data-v-73af1689${_scopeId}>${ssrInterpolate(unref(websiteSettings).brand.name)}</span><!--]-->`);
 						}
 					} else return [unref(websiteSettings).brand.logo_url ? (openBlock(), createBlock("img", {
 						key: 0,
@@ -9767,7 +9624,7 @@ var SharedHeader_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ def
 				}),
 				_: 1
 			}, _parent));
-			_push(`<div class="account-links" data-v-0417043c>`);
+			_push(`<div class="account-links" data-v-73af1689>`);
 			_push(ssrRenderComponent(LanguageSwitcher_default, null, null, _parent));
 			if (!unref(session).account || unref(session).account.role === "customer") _push(ssrRenderComponent(_component_LocaleLink, {
 				class: "header-icon-link",
@@ -9798,7 +9655,7 @@ var SharedHeader_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ def
 							size: 20,
 							"aria-hidden": "true"
 						}, null, _parent, _scopeId));
-						_push(`<span data-v-0417043c${_scopeId}>${ssrInterpolate(unref(money)(unref(session).account.balance))}</span>`);
+						_push(`<span data-v-73af1689${_scopeId}>${ssrInterpolate(unref(money)(unref(session).account.balance))}</span>`);
 					} else return [createVNode(unref(Wallet), {
 						size: 20,
 						"aria-hidden": "true"
@@ -9818,7 +9675,7 @@ var SharedHeader_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ def
 							size: 20,
 							"aria-hidden": "true"
 						}, null, _parent, _scopeId));
-						if (unref(session).unreadNotifications) _push(`<span class="notification-count" aria-hidden="true" data-v-0417043c${_scopeId}>${ssrInterpolate(unref(session).unreadNotifications > 99 ? "99+" : unref(session).unreadNotifications)}</span>`);
+						if (unref(session).unreadNotifications) _push(`<span class="notification-count" aria-hidden="true" data-v-73af1689${_scopeId}>${ssrInterpolate(unref(session).unreadNotifications > 99 ? "99+" : unref(session).unreadNotifications)}</span>`);
 						else _push(`<!---->`);
 					} else return [createVNode(unref(Bell), {
 						size: 20,
@@ -9831,7 +9688,7 @@ var SharedHeader_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ def
 				}),
 				_: 1
 			}, _parent));
-			_push(`<button class="icon-button" type="button"${ssrRenderAttr("aria-label", dark.value ? _ctx.$t("ui.lightMode") : _ctx.$t("ui.darkMode"))} data-v-0417043c>`);
+			_push(`<button class="icon-button" type="button"${ssrRenderAttr("aria-label", dark.value ? _ctx.$t("ui.lightMode") : _ctx.$t("ui.darkMode"))} data-v-73af1689>`);
 			if (dark.value) _push(ssrRenderComponent(unref(Sun), {
 				size: 20,
 				"aria-hidden": "true"
@@ -9852,7 +9709,7 @@ var SharedHeader_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ def
 							size: 20,
 							"aria-hidden": "true"
 						}, null, _parent, _scopeId));
-						_push(`<span data-v-0417043c${_scopeId}>${ssrInterpolate(unref(t)("common.login"))}</span>`);
+						_push(`<span data-v-73af1689${_scopeId}>${ssrInterpolate(unref(t)("common.login"))}</span>`);
 					} else return [createVNode(unref(LogIn), {
 						size: 20,
 						"aria-hidden": "true"
@@ -9861,7 +9718,7 @@ var SharedHeader_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ def
 				_: 1
 			}, _parent));
 			else {
-				_push(`<details class="header-account" data-v-0417043c><summary data-v-0417043c>`);
+				_push(`<details class="header-account" data-v-73af1689><summary data-v-73af1689>`);
 				_push(ssrRenderComponent(unref(UserRound), {
 					size: 20,
 					"aria-hidden": "true"
@@ -9870,7 +9727,7 @@ var SharedHeader_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ def
 					size: 13,
 					"aria-hidden": "true"
 				}, null, _parent));
-				_push(`<span class="sr-only" data-v-0417043c>${ssrInterpolate(_ctx.$t("ui.accountNavigation"))}</span></summary><nav class="account-nav"${ssrRenderAttr("aria-label", _ctx.$t("ui.accountNavigation"))} data-v-0417043c><span data-v-0417043c>${ssrInterpolate(unref(session).account.name)}</span>`);
+				_push(`<span class="sr-only" data-v-73af1689>${ssrInterpolate(_ctx.$t("ui.accountNavigation"))}</span></summary><nav class="account-nav"${ssrRenderAttr("aria-label", _ctx.$t("ui.accountNavigation"))} data-v-73af1689><span data-v-73af1689>${ssrInterpolate(unref(session).account.name)}</span>`);
 				if (unref(session).account.role === "customer") {
 					_push(`<!--[-->`);
 					_push(ssrRenderComponent(_component_LocaleLink, {
@@ -9959,9 +9816,9 @@ var SharedHeader_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ def
 					}),
 					_: 1
 				}, _parent));
-				_push(`<button type="button" data-v-0417043c>${ssrInterpolate(_ctx.$t("common.logout"))}</button></nav></details>`);
+				_push(`<button type="button" data-v-73af1689>${ssrInterpolate(_ctx.$t("common.logout"))}</button></nav></details>`);
 			}
-			_push(`<button class="mobile-menu-toggle" type="button"${ssrRenderAttr("aria-expanded", mobileMenu.value)}${ssrRenderAttr("aria-label", unref(t)("common.search") + " · " + unref(t)("common.menu"))} aria-controls="site-navigation" data-v-0417043c>`);
+			_push(`<button class="mobile-menu-toggle" type="button"${ssrRenderAttr("aria-expanded", mobileMenu.value)}${ssrRenderAttr("aria-label", unref(t)("common.search") + " · " + unref(t)("common.menu"))} aria-controls="site-navigation" data-v-73af1689>`);
 			if (mobileMenu.value) _push(ssrRenderComponent(unref(X), {
 				size: 20,
 				"aria-hidden": "true"
@@ -9973,23 +9830,22 @@ var SharedHeader_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ def
 			_push(`</button></div></div><div id="site-navigation" class="${ssrRenderClass({
 				"mobile-open": mobileMenu.value,
 				"internal-navigation": currentPath.value !== "/"
-			})}" data-v-0417043c><form class="header-search" role="search" data-v-0417043c><label class="sr-only" for="header-search-input" data-v-0417043c>${ssrInterpolate(_ctx.$t("app.002"))}</label><input id="header-search-input"${ssrRenderAttr("value", searchQuery.value)} type="search"${ssrRenderAttr("maxlength", unref(120))}${ssrRenderAttr("placeholder", _ctx.$t("app.003"))} role="combobox" aria-autocomplete="list"${ssrRenderAttr("aria-expanded", suggestionsOpen.value)}${ssrRenderAttr("aria-controls", suggestionsId)}${ssrRenderAttr("aria-activedescendant", activeSuggestionId.value)}${ssrRenderAttr("aria-busy", suggestionsLoading.value)} data-v-0417043c><button type="submit"${ssrRenderAttr("aria-label", _ctx.$t("common.search"))} data-v-0417043c>`);
+			})}" data-v-73af1689><form class="header-search" role="search" data-v-73af1689><label class="sr-only" for="header-search-input" data-v-73af1689>${ssrInterpolate(_ctx.$t("app.002"))}</label><input id="header-search-input"${ssrRenderAttr("value", searchQuery.value)} type="search"${ssrRenderAttr("maxlength", unref(120))}${ssrRenderAttr("placeholder", _ctx.$t("app.003"))} role="combobox" aria-autocomplete="list"${ssrRenderAttr("aria-expanded", suggestionsOpen.value)}${ssrRenderAttr("aria-controls", suggestionsId)}${ssrRenderAttr("aria-activedescendant", activeSuggestionId.value)}${ssrRenderAttr("aria-busy", suggestionsLoading.value)} data-v-73af1689><button type="submit"${ssrRenderAttr("aria-label", _ctx.$t("common.search"))} data-v-73af1689>`);
 			_push(ssrRenderComponent(unref(Search), {
 				size: 20,
 				"aria-hidden": "true"
 			}, null, _parent));
-			_push(`</button><ul${ssrRenderAttr("id", suggestionsId)} class="header-search-suggestions" role="listbox"${ssrRenderAttr("aria-label", _ctx.$t("ui.searchResults"))}${ssrRenderDynamicAttr("hidden", !suggestionsOpen.value || !searchSuggestions.value.length)} data-v-0417043c><!--[-->`);
+			_push(`</button><ul${ssrRenderAttr("id", suggestionsId)} class="header-search-suggestions" role="listbox"${ssrRenderAttr("aria-label", _ctx.$t("ui.searchResults"))}${ssrRenderDynamicAttr("hidden", !suggestionsOpen.value || !searchSuggestions.value.length)} data-v-73af1689><!--[-->`);
 			ssrRenderList(searchSuggestions.value, (item, index) => {
-				_push(`<li${ssrRenderAttr("id", `${suggestionsId}-option-${index}`)} role="option"${ssrRenderAttr("aria-selected", index === suggestionIndex.value)} data-v-0417043c><span class="header-suggestion-name" data-v-0417043c>`);
-				if (item.kind === "game" || item.kind === "package") _push(ssrRenderComponent(OfficialGameLogo_default, {
-					class: "header-suggestion-logo",
-					logo: unref(gameSearchLogo)(item, unref(publicData)?.catalog.games),
-					name: item.name,
-					decorative: ""
+				_push(`<li${ssrRenderAttr("id", `${suggestionsId}-option-${index}`)} role="option"${ssrRenderAttr("aria-selected", index === suggestionIndex.value)} data-v-73af1689><div class="header-suggestion-name" data-v-73af1689>`);
+				if (item.kind === "game" || item.kind === "package") _push(ssrRenderComponent(GameTypographyCover_default, {
+					class: "header-suggestion-cover",
+					name: unref(gameSearchCoverName)(item, unref(publicData)?.catalog.games) ?? item.name,
+					compact: ""
 				}, null, _parent));
 				else _push(`<!---->`);
-				_push(`<span data-v-0417043c>${ssrInterpolate(item.name)} <small data-v-0417043c>${ssrInterpolate(unref(t)(suggestionKindLabel[item.kind]))}</small></span></span>`);
-				if (item.is_sample) _push(`<small data-v-0417043c>${ssrInterpolate(unref(sampleLabel)(unref(locale)))}</small>`);
+				_push(`<span data-v-73af1689>${ssrInterpolate(item.name)} <small data-v-73af1689>${ssrInterpolate(unref(t)(suggestionKindLabel[item.kind]))}</small></span></div>`);
+				if (item.is_sample) _push(`<small data-v-73af1689>${ssrInterpolate(unref(sampleLabel)(unref(locale)))}</small>`);
 				else _push(`<!---->`);
 				_push(`</li>`);
 			});
@@ -9998,7 +9854,7 @@ var SharedHeader_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ def
 			else _push(`<!---->`);
 			_push(`</div>`);
 			if (showStorefrontNavigation.value) {
-				_push(`<nav class="header-service-nav"${ssrRenderAttr("aria-label", unref(t)("common.menu"))} data-v-0417043c><!--[-->`);
+				_push(`<nav class="header-service-nav"${ssrRenderAttr("aria-label", unref(t)("common.menu"))} data-v-73af1689><!--[-->`);
 				ssrRenderList(visibleServiceLinks.value, (link) => {
 					_push(ssrRenderComponent(_component_LocaleLink, {
 						key: link.href,
@@ -10025,13 +9881,13 @@ var SharedHeader_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ def
 	}
 });
 // src/components/SharedHeader.vue
-var _sfc_setup$23 = SharedHeader_vue_vue_type_script_setup_true_lang_default.setup;
+var _sfc_setup$22 = SharedHeader_vue_vue_type_script_setup_true_lang_default.setup;
 SharedHeader_vue_vue_type_script_setup_true_lang_default.setup = (props, ctx) => {
 	const ssrContext = useSSRContext();
 	(ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("src/components/SharedHeader.vue");
-	return _sfc_setup$23 ? _sfc_setup$23(props, ctx) : void 0;
+	return _sfc_setup$22 ? _sfc_setup$22(props, ctx) : void 0;
 };
-var SharedHeader_default = /*#__PURE__*/ _plugin_vue_export_helper_default(SharedHeader_vue_vue_type_script_setup_true_lang_default, [["__scopeId", "data-v-0417043c"]]);
+var SharedHeader_default = /*#__PURE__*/ _plugin_vue_export_helper_default(SharedHeader_vue_vue_type_script_setup_true_lang_default, [["__scopeId", "data-v-73af1689"]]);
 // src/brand-icon.svg
 var brand_icon_default = "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3e%3crect%20width='64'%20height='64'%20rx='14'%20fill='%231d4ed8'/%3e%3cpath%20d='M46%2017H27a10%2010%200%200%200%200%2020h10a4%204%200%200%201%200%208H17v9h20a13%2013%200%200%200%200-26H27a1%201%200%200%201%200-2h19z'%20fill='%23fff'/%3e%3c/svg%3e";
 // src/components/PwaInstallPrompt.vue?vue&type=script&setup=true&lang.ts
@@ -10197,11 +10053,11 @@ var PwaInstallPrompt_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/
 	}
 });
 // src/components/PwaInstallPrompt.vue
-var _sfc_setup$22 = PwaInstallPrompt_vue_vue_type_script_setup_true_lang_default.setup;
+var _sfc_setup$21 = PwaInstallPrompt_vue_vue_type_script_setup_true_lang_default.setup;
 PwaInstallPrompt_vue_vue_type_script_setup_true_lang_default.setup = (props, ctx) => {
 	const ssrContext = useSSRContext();
 	(ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("src/components/PwaInstallPrompt.vue");
-	return _sfc_setup$22 ? _sfc_setup$22(props, ctx) : void 0;
+	return _sfc_setup$21 ? _sfc_setup$21(props, ctx) : void 0;
 };
 var PwaInstallPrompt_default = /*#__PURE__*/ _plugin_vue_export_helper_default(PwaInstallPrompt_vue_vue_type_script_setup_true_lang_default, [["__scopeId", "data-v-f5dd06b3"]]);
 // src/components/PwaNetworkStatus.vue?vue&type=script&setup=true&lang.ts
@@ -10314,11 +10170,11 @@ var PwaNetworkStatus_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/
 	}
 });
 // src/components/PwaNetworkStatus.vue
-var _sfc_setup$21 = PwaNetworkStatus_vue_vue_type_script_setup_true_lang_default.setup;
+var _sfc_setup$20 = PwaNetworkStatus_vue_vue_type_script_setup_true_lang_default.setup;
 PwaNetworkStatus_vue_vue_type_script_setup_true_lang_default.setup = (props, ctx) => {
 	const ssrContext = useSSRContext();
 	(ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("src/components/PwaNetworkStatus.vue");
-	return _sfc_setup$21 ? _sfc_setup$21(props, ctx) : void 0;
+	return _sfc_setup$20 ? _sfc_setup$20(props, ctx) : void 0;
 };
 var PwaNetworkStatus_default = /*#__PURE__*/ _plugin_vue_export_helper_default(PwaNetworkStatus_vue_vue_type_script_setup_true_lang_default, [["__scopeId", "data-v-4f211c99"]]);
 // src/components/PwaUpdateNotice.vue?vue&type=script&setup=true&lang.ts
@@ -10474,11 +10330,11 @@ var PwaUpdateNotice_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ 
 	}
 });
 // src/components/PwaUpdateNotice.vue
-var _sfc_setup$20 = PwaUpdateNotice_vue_vue_type_script_setup_true_lang_default.setup;
+var _sfc_setup$19 = PwaUpdateNotice_vue_vue_type_script_setup_true_lang_default.setup;
 PwaUpdateNotice_vue_vue_type_script_setup_true_lang_default.setup = (props, ctx) => {
 	const ssrContext = useSSRContext();
 	(ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("src/components/PwaUpdateNotice.vue");
-	return _sfc_setup$20 ? _sfc_setup$20(props, ctx) : void 0;
+	return _sfc_setup$19 ? _sfc_setup$19(props, ctx) : void 0;
 };
 var PwaUpdateNotice_default = /*#__PURE__*/ _plugin_vue_export_helper_default(PwaUpdateNotice_vue_vue_type_script_setup_true_lang_default, [["__scopeId", "data-v-a6e6e346"]]);
 // src/components/auth/auth-credentials-copy.ts
@@ -10570,11 +10426,11 @@ var AuthPasswordInput_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*
 	}
 });
 // src/components/auth/AuthPasswordInput.vue
-var _sfc_setup$19 = AuthPasswordInput_vue_vue_type_script_setup_true_lang_default.setup;
+var _sfc_setup$18 = AuthPasswordInput_vue_vue_type_script_setup_true_lang_default.setup;
 AuthPasswordInput_vue_vue_type_script_setup_true_lang_default.setup = (props, ctx) => {
 	const ssrContext = useSSRContext();
 	(ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("src/components/auth/AuthPasswordInput.vue");
-	return _sfc_setup$19 ? _sfc_setup$19(props, ctx) : void 0;
+	return _sfc_setup$18 ? _sfc_setup$18(props, ctx) : void 0;
 };
 var AuthPasswordInput_default = AuthPasswordInput_vue_vue_type_script_setup_true_lang_default;
 // src/components/auth/AuthPasswordStrength.vue?vue&type=script&setup=true&lang.ts
@@ -10618,11 +10474,11 @@ var AuthPasswordStrength_vue_vue_type_script_setup_true_lang_default = /*@__PURE
 	}
 });
 // src/components/auth/AuthPasswordStrength.vue
-var _sfc_setup$18 = AuthPasswordStrength_vue_vue_type_script_setup_true_lang_default.setup;
+var _sfc_setup$17 = AuthPasswordStrength_vue_vue_type_script_setup_true_lang_default.setup;
 AuthPasswordStrength_vue_vue_type_script_setup_true_lang_default.setup = (props, ctx) => {
 	const ssrContext = useSSRContext();
 	(ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("src/components/auth/AuthPasswordStrength.vue");
-	return _sfc_setup$18 ? _sfc_setup$18(props, ctx) : void 0;
+	return _sfc_setup$17 ? _sfc_setup$17(props, ctx) : void 0;
 };
 var AuthPasswordStrength_default = /*#__PURE__*/ _plugin_vue_export_helper_default(AuthPasswordStrength_vue_vue_type_script_setup_true_lang_default, [["__scopeId", "data-v-d8dc9a35"]]);
 // src/components/auth/auth-extra-copy.ts
@@ -10687,11 +10543,11 @@ var AuthSocialPreview_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*
 	}
 });
 // src/components/auth/AuthSocialPreview.vue
-var _sfc_setup$17 = AuthSocialPreview_vue_vue_type_script_setup_true_lang_default.setup;
+var _sfc_setup$16 = AuthSocialPreview_vue_vue_type_script_setup_true_lang_default.setup;
 AuthSocialPreview_vue_vue_type_script_setup_true_lang_default.setup = (props, ctx) => {
 	const ssrContext = useSSRContext();
 	(ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("src/components/auth/AuthSocialPreview.vue");
-	return _sfc_setup$17 ? _sfc_setup$17(props, ctx) : void 0;
+	return _sfc_setup$16 ? _sfc_setup$16(props, ctx) : void 0;
 };
 var AuthSocialPreview_default = /*#__PURE__*/ _plugin_vue_export_helper_default(AuthSocialPreview_vue_vue_type_script_setup_true_lang_default, [["__scopeId", "data-v-e33adab6"]]);
 // src/components/auth/AuthCredentialsForm.vue?vue&type=script&setup=true&lang.ts
@@ -10880,11 +10736,11 @@ var AuthCredentialsForm_vue_vue_type_script_setup_true_lang_default = /*@__PURE_
 	}
 });
 // src/components/auth/AuthCredentialsForm.vue
-var _sfc_setup$16 = AuthCredentialsForm_vue_vue_type_script_setup_true_lang_default.setup;
+var _sfc_setup$15 = AuthCredentialsForm_vue_vue_type_script_setup_true_lang_default.setup;
 AuthCredentialsForm_vue_vue_type_script_setup_true_lang_default.setup = (props, ctx) => {
 	const ssrContext = useSSRContext();
 	(ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("src/components/auth/AuthCredentialsForm.vue");
-	return _sfc_setup$16 ? _sfc_setup$16(props, ctx) : void 0;
+	return _sfc_setup$15 ? _sfc_setup$15(props, ctx) : void 0;
 };
 var AuthCredentialsForm_default = /*#__PURE__*/ _plugin_vue_export_helper_default(AuthCredentialsForm_vue_vue_type_script_setup_true_lang_default, [["__scopeId", "data-v-d11859f0"]]);
 // src/assets/auth/socialone-auth-hero.jpg
@@ -11151,11 +11007,11 @@ var AuthLayout_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 	}
 });
 // src/components/auth/AuthLayout.vue
-var _sfc_setup$15 = AuthLayout_vue_vue_type_script_setup_true_lang_default.setup;
+var _sfc_setup$14 = AuthLayout_vue_vue_type_script_setup_true_lang_default.setup;
 AuthLayout_vue_vue_type_script_setup_true_lang_default.setup = (props, ctx) => {
 	const ssrContext = useSSRContext();
 	(ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("src/components/auth/AuthLayout.vue");
-	return _sfc_setup$15 ? _sfc_setup$15(props, ctx) : void 0;
+	return _sfc_setup$14 ? _sfc_setup$14(props, ctx) : void 0;
 };
 var AuthLayout_default = AuthLayout_vue_vue_type_script_setup_true_lang_default;
 // src/components/CustomerNavigation.vue?vue&type=script&setup=true&lang.ts
@@ -11256,37 +11112,13 @@ var CustomerNavigation_vue_vue_type_script_setup_true_lang_default = /*@__PURE__
 	}
 });
 // src/components/CustomerNavigation.vue
-var _sfc_setup$14 = CustomerNavigation_vue_vue_type_script_setup_true_lang_default.setup;
+var _sfc_setup$13 = CustomerNavigation_vue_vue_type_script_setup_true_lang_default.setup;
 CustomerNavigation_vue_vue_type_script_setup_true_lang_default.setup = (props, ctx) => {
 	const ssrContext = useSSRContext();
 	(ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("src/components/CustomerNavigation.vue");
-	return _sfc_setup$14 ? _sfc_setup$14(props, ctx) : void 0;
-};
-var CustomerNavigation_default = /*#__PURE__*/ _plugin_vue_export_helper_default(CustomerNavigation_vue_vue_type_script_setup_true_lang_default, [["__scopeId", "data-v-58d50e9c"]]);
-// src/components/GameArtCredits.vue?vue&type=script&setup=true&lang.ts
-var GameArtCredits_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defineComponent({
-	__name: "GameArtCredits",
-	__ssrInlineRender: true,
-	setup(__props) {
-		const { locale } = useI18n();
-		return (_ctx, _push, _parent, _attrs) => {
-			if (unref(hasLocalGameArt)()) _push(`<a${ssrRenderAttrs(mergeProps({
-				href: unref(localGameArtCredits),
-				target: "_blank",
-				rel: "noopener"
-			}, _attrs))}>${ssrInterpolate(unref(locale) === "th" ? "ที่มาและสิทธิ์ภาพเกม" : "Game art credits")}</a>`);
-			else _push(`<!---->`);
-		};
-	}
-});
-// src/components/GameArtCredits.vue
-var _sfc_setup$13 = GameArtCredits_vue_vue_type_script_setup_true_lang_default.setup;
-GameArtCredits_vue_vue_type_script_setup_true_lang_default.setup = (props, ctx) => {
-	const ssrContext = useSSRContext();
-	(ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("src/components/GameArtCredits.vue");
 	return _sfc_setup$13 ? _sfc_setup$13(props, ctx) : void 0;
 };
-var GameArtCredits_default = GameArtCredits_vue_vue_type_script_setup_true_lang_default;
+var CustomerNavigation_default = /*#__PURE__*/ _plugin_vue_export_helper_default(CustomerNavigation_vue_vue_type_script_setup_true_lang_default, [["__scopeId", "data-v-58d50e9c"]]);
 // node_modules/.pnpm/@radix-icons+vue@1.0.0_vue@3.5.47_typescript@5.9.3_/node_modules/@radix-icons/vue/esm/CheckCircledIcon.js
 function render$6(_ctx, _cache) {
 	return openBlock(), createElementBlock("svg", {
@@ -12723,7 +12555,7 @@ var App_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defineCompon
 		initialLocaleImplicit: { type: Boolean }
 	},
 	setup(__props) {
-		const PublicCatalog = defineAsyncComponent(() => import("./assets/PublicCatalog-DERmsZqG.js").then((n) => n.n));
+		const PublicCatalog = defineAsyncComponent(() => import("./assets/PublicCatalog-DCVM9wN9.js").then((n) => n.n));
 		const props = __props;
 		const session = useSession();
 		const route = useRoute();
@@ -13284,7 +13116,6 @@ var App_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defineCompon
 					_: 1
 				}, _parent));
 				_push(`</div><div class="footer-meta"><span>© ${ssrInterpolate(unref(websiteSettings).brand.name)}</span>`);
-				_push(ssrRenderComponent(GameArtCredits_default, null, null, _parent));
 				_push(ssrRenderComponent(_component_LocaleLink, { to: "/policies" }, {
 					default: withCtx((_, _push, _parent, _scopeId) => {
 						if (_push) _push(`${ssrInterpolate(_ctx.$t("app.013"))}`);
@@ -13549,10 +13380,10 @@ var EditorialSample_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ 
 		const source = computed(() => photos["../assets/editorial/" + props.slug + ".webp"]);
 		const small = computed(() => photos["../assets/editorial/" + props.slug + "-320.webp"]);
 		return (_ctx, _push, _parent, _attrs) => {
-			_push(`<div${ssrRenderAttrs(mergeProps({ class: ["editorial-sample", { "editorial-sample-cover": __props.cover }] }, _attrs))} data-v-97083aa2>`);
-			if (source.value && small.value) _push(`<img${ssrRenderAttr("src", source.value)}${ssrRenderAttr("srcset", small.value + " 320w, " + source.value + " 640w")} sizes="auto, (max-width: 640px) 95vw, 400px" width="640" height="360" loading="lazy" decoding="async" alt="" data-v-97083aa2>`);
-			else _push(`<div class="editorial-sample-art" aria-hidden="true" data-v-97083aa2><span data-v-97083aa2></span><span data-v-97083aa2></span><span data-v-97083aa2></span></div>`);
-			_push(`<span data-v-97083aa2>${ssrInterpolate(unref(sampleLabel)(unref(locale)))}</span></div>`);
+			_push(`<div${ssrRenderAttrs(mergeProps({ class: ["editorial-sample", { "editorial-sample-cover": __props.cover }] }, _attrs))} data-v-6c10b526>`);
+			if (source.value && small.value) _push(`<img${ssrRenderAttr("src", source.value)}${ssrRenderAttr("srcset", small.value + " 320w, " + source.value + " 640w")} sizes="auto, (max-width: 640px) 95vw, 400px" width="640" height="360" loading="lazy" decoding="async" alt="" data-v-6c10b526>`);
+			else _push(`<div class="editorial-sample-art" aria-hidden="true" data-v-6c10b526><span data-v-6c10b526></span><span data-v-6c10b526></span><span data-v-6c10b526></span></div>`);
+			_push(`<span data-v-6c10b526>${ssrInterpolate(unref(sampleLabel)(unref(locale)))}</span></div>`);
 		};
 	}
 });
@@ -13563,7 +13394,7 @@ EditorialSample_vue_vue_type_script_setup_true_lang_default.setup = (props, ctx)
 	(ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("src/components/EditorialSample.vue");
 	return _sfc_setup$9 ? _sfc_setup$9(props, ctx) : void 0;
 };
-var EditorialSample_default = /*#__PURE__*/ _plugin_vue_export_helper_default(EditorialSample_vue_vue_type_script_setup_true_lang_default, [["__scopeId", "data-v-97083aa2"]]);
+var EditorialSample_default = /*#__PURE__*/ _plugin_vue_export_helper_default(EditorialSample_vue_vue_type_script_setup_true_lang_default, [["__scopeId", "data-v-6c10b526"]]);
 // src/components/MediaCover.vue?vue&type=script&setup=true&lang.ts
 var MediaCover_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defineComponent({
 	__name: "MediaCover",
@@ -13607,13 +13438,13 @@ var MediaCover_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 				"media-cover--game": __props.variant === "game",
 				"media-cover--banner": __props.variant === "banner",
 				"media-cover--compact": __props.compactMissing && !hasImage.value
-			}] }, _attrs))} data-v-5b46c9cd><div class="media-cover-frame" data-v-5b46c9cd>`);
-			if (hasImage.value) _push(`<img${ssrRenderAttr("src", __props.src || void 0)}${ssrRenderAttr("srcset", srcset.value)}${ssrRenderAttr("sizes", srcset.value ? __props.sizes || "auto, 100vw" : void 0)}${ssrRenderAttr("alt", __props.alt || __props.title)}${ssrRenderAttr("data-game-id", __props.gameId)}${ssrRenderAttr("data-game-art-role", __props.gameArtRole)} class="${ssrRenderClass([{ "asset-contain": __props.contain || __props.variant }, "media-cover-image"])}" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-v-5b46c9cd>`);
-			else _push(`<div class="cover-placeholder" role="img"${ssrRenderAttr("aria-label", __props.title + ": " + _ctx.$t(statusKey.value))}${ssrRenderAttr("data-image-status", imageStatus.value)} data-v-5b46c9cd><small class="cover-status" data-v-5b46c9cd>${ssrInterpolate(_ctx.$t(statusKey.value))}</small></div>`);
-			if (__props.kind && (!__props.compactMissing || hasImage.value)) _push(`<span class="cover-kind" data-v-5b46c9cd>${ssrInterpolate(__props.kind)}</span>`);
+			}] }, _attrs))} data-v-21a24616><div class="media-cover-frame" data-v-21a24616>`);
+			if (hasImage.value) _push(`<img${ssrRenderAttr("src", __props.src || void 0)}${ssrRenderAttr("srcset", srcset.value)}${ssrRenderAttr("sizes", srcset.value ? __props.sizes || "auto, 100vw" : void 0)}${ssrRenderAttr("alt", __props.alt || __props.title)}${ssrRenderAttr("data-game-id", __props.gameId)}${ssrRenderAttr("data-game-art-role", __props.gameArtRole)} class="${ssrRenderClass([{ "asset-contain": __props.contain || __props.variant }, "media-cover-image"])}" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-v-21a24616>`);
+			else _push(`<div class="cover-placeholder" role="img"${ssrRenderAttr("aria-label", __props.title + ": " + _ctx.$t(statusKey.value))}${ssrRenderAttr("data-image-status", imageStatus.value)} data-v-21a24616><small class="cover-status" data-v-21a24616>${ssrInterpolate(_ctx.$t(statusKey.value))}</small></div>`);
+			if (__props.kind && (!__props.compactMissing || hasImage.value)) _push(`<span class="cover-kind" data-v-21a24616>${ssrInterpolate(__props.kind)}</span>`);
 			else _push(`<!---->`);
 			_push(`</div>`);
-			if (hasImage.value && __props.credit) _push(`<small class="media-cover-credit" data-v-5b46c9cd>${ssrInterpolate(__props.credit)}</small>`);
+			if (hasImage.value && __props.credit) _push(`<small class="media-cover-credit" data-v-21a24616>${ssrInterpolate(__props.credit)}</small>`);
 			else _push(`<!---->`);
 			_push(`</div>`);
 		};
@@ -13626,7 +13457,17 @@ MediaCover_vue_vue_type_script_setup_true_lang_default.setup = (props, ctx) => {
 	(ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("src/components/MediaCover.vue");
 	return _sfc_setup$8 ? _sfc_setup$8(props, ctx) : void 0;
 };
-var MediaCover_default = /*#__PURE__*/ _plugin_vue_export_helper_default(MediaCover_vue_vue_type_script_setup_true_lang_default, [["__scopeId", "data-v-5b46c9cd"]]);
+var MediaCover_default = /*#__PURE__*/ _plugin_vue_export_helper_default(MediaCover_vue_vue_type_script_setup_true_lang_default, [["__scopeId", "data-v-21a24616"]]);
+// src/services/game-display.ts
+function selectFeaturedGames(preferred, catalog, limit = 7) {
+	const seen = /* @__PURE__ */ new Set();
+	return [...preferred, ...catalog].filter((game) => {
+		const name = game.name.normalize("NFKC").trim().toLowerCase();
+		if (seen.has(name)) return false;
+		seen.add(name);
+		return true;
+	}).slice(0, limit);
+}
 // node_modules/.pnpm/reka-ui@2.12.0_vue@3.5.47_typescript@5.9.3_/node_modules/reka-ui/dist/shared/disabledAttr.js
 /**
 * Whether `disabled: false` can be dropped on this tag: a plain element without the property would
@@ -13980,8 +13821,7 @@ var StorefrontSearch_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/
 					"event",
 					"promotion"
 				].includes(item.kind) && !item.is_sample ? articleCovers.value.get(item.ref) : void 0,
-				isGame: item.kind === "game" || item.kind === "package",
-				logo: gameSearchLogo(item, props.games),
+				gameName: gameSearchCoverName(item, props.games),
 				name: item.name,
 				kind: t(kindLabel[item.kind]),
 				to: item.route,
@@ -13990,13 +13830,7 @@ var StorefrontSearch_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/
 			return pending.value && page.value === 1 ? props.fallback.map((item) => ({
 				...item,
 				cover: void 0,
-				isGame: !!item.gameRef,
-				logo: item.gameRef ? gameSearchLogo({
-					kind: "game",
-					ref: item.gameRef,
-					name: item.name,
-					route: item.to
-				}, props.games) : void 0
+				gameName: item.gameRef ? item.name : void 0
 			})) : [];
 		});
 		const pageCount = computed(() => result.value ? Math.max(1, Math.ceil(result.value.total / result.value.size)) : 1);
@@ -14039,27 +13873,26 @@ var StorefrontSearch_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/
 				class: "surface storefront-search-results",
 				"aria-labelledby": unref(heading),
 				"aria-busy": pending.value
-			}, _attrs))} data-v-a8f8c864><div class="section-heading" data-v-a8f8c864><h2${ssrRenderAttr("id", unref(heading))} data-v-a8f8c864>${ssrInterpolate(unref(t)("ui.searchResults"))} · ${ssrInterpolate(__props.query)}</h2><button type="button" data-v-a8f8c864>${ssrInterpolate(unref(t)("ui.clearSearch"))}</button></div>`);
-			if (pending.value) _push(`<p role="status" data-v-a8f8c864>${ssrInterpolate(unref(t)("adminCenter.loading"))}</p>`);
+			}, _attrs))} data-v-86f999ed><div class="section-heading" data-v-86f999ed><h2${ssrRenderAttr("id", unref(heading))} data-v-86f999ed>${ssrInterpolate(unref(t)("ui.searchResults"))} · ${ssrInterpolate(__props.query)}</h2><button type="button" data-v-86f999ed>${ssrInterpolate(unref(t)("ui.clearSearch"))}</button></div>`);
+			if (pending.value) _push(`<p role="status" data-v-86f999ed>${ssrInterpolate(unref(t)("adminCenter.loading"))}</p>`);
 			else if (error.value) {
-				_push(`<p role="alert" data-v-a8f8c864>${ssrInterpolate(error.value)} `);
-				if (!invalidQuery.value) _push(`<button type="button" data-v-a8f8c864>${ssrInterpolate(unref(t)("ui.retry"))}</button>`);
+				_push(`<p role="alert" data-v-86f999ed>${ssrInterpolate(error.value)} `);
+				if (!invalidQuery.value) _push(`<button type="button" data-v-86f999ed>${ssrInterpolate(unref(t)("ui.retry"))}</button>`);
 				else _push(`<!---->`);
 				_push(`</p>`);
-			} else if (!items.value.length) _push(`<p role="status" data-v-a8f8c864>${ssrInterpolate(unref(t)("ui.noResults"))}</p>`);
+			} else if (!items.value.length) _push(`<p role="status" data-v-86f999ed>${ssrInterpolate(unref(t)("ui.noResults"))}</p>`);
 			else _push(`<!---->`);
 			if (items.value.length) {
-				_push(`<ul class="search-results" data-v-a8f8c864><!--[-->`);
+				_push(`<ul class="search-results" data-v-86f999ed><!--[-->`);
 				ssrRenderList(items.value, (item, index) => {
-					_push(`<li data-v-a8f8c864>`);
+					_push(`<li data-v-86f999ed>`);
 					_push(ssrRenderComponent(_component_LocaleLink, { to: item.to }, {
 						default: withCtx((_, _push, _parent, _scopeId) => {
 							if (_push) {
-								if (item.isGame) _push(ssrRenderComponent(OfficialGameLogo_default, {
-									class: "search-cover",
-									logo: item.logo,
-									name: item.name,
-									decorative: ""
+								if (item.gameName) _push(ssrRenderComponent(GameTypographyCover_default, {
+									class: "search-cover game-search-cover",
+									name: item.gameName,
+									compact: ""
 								}, null, _parent, _scopeId));
 								else if (item.cover?.image) _push(ssrRenderComponent(MediaCover_default, {
 									class: "search-cover",
@@ -14070,23 +13903,22 @@ var StorefrontSearch_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/
 									sizes: "52px"
 								}, null, _parent, _scopeId));
 								else _push(`<!---->`);
-								_push(`<div class="result-name" data-v-a8f8c864${_scopeId}>${ssrInterpolate(item.name)} `);
-								if (item.is_sample) _push(`<small class="search-result-sample" data-v-a8f8c864${_scopeId}>${ssrInterpolate(unref(sampleLabel)(unref(locale)))}</small>`);
+								_push(`<div class="result-name" data-v-86f999ed${_scopeId}>${ssrInterpolate(item.name)} `);
+								if (item.is_sample) _push(`<small class="search-result-sample" data-v-86f999ed${_scopeId}>${ssrInterpolate(unref(sampleLabel)(unref(locale)))}</small>`);
 								else _push(`<!---->`);
-								_push(`</div><span data-v-a8f8c864${_scopeId}>${ssrInterpolate(item.kind)} `);
+								_push(`</div><span data-v-86f999ed${_scopeId}>${ssrInterpolate(item.kind)} `);
 								_push(ssrRenderComponent(unref(ArrowRight), {
 									size: 14,
 									"aria-hidden": "true"
 								}, null, _parent, _scopeId));
 								_push(`</span>`);
 							} else return [
-								item.isGame ? (openBlock(), createBlock(OfficialGameLogo_default, {
+								item.gameName ? (openBlock(), createBlock(GameTypographyCover_default, {
 									key: 0,
-									class: "search-cover",
-									logo: item.logo,
-									name: item.name,
-									decorative: ""
-								}, null, 8, ["logo", "name"])) : item.cover?.image ? (openBlock(), createBlock(MediaCover_default, {
+									class: "search-cover game-search-cover",
+									name: item.gameName,
+									compact: ""
+								}, null, 8, ["name"])) : item.cover?.image ? (openBlock(), createBlock(MediaCover_default, {
 									key: 1,
 									class: "search-cover",
 									src: item.cover.image,
@@ -14116,7 +13948,7 @@ var StorefrontSearch_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/
 				_push(`<!--]--></ul>`);
 			} else _push(`<!---->`);
 			if (result.value && (page.value > 1 || hasNext.value)) {
-				_push(`<nav class="search-pages"${ssrRenderAttr("aria-label", unref(t)("ui.searchResults"))} data-v-a8f8c864>`);
+				_push(`<nav class="search-pages"${ssrRenderAttr("aria-label", unref(t)("ui.searchResults"))} data-v-86f999ed>`);
 				if (page.value > 1) _push(ssrRenderComponent(_component_LocaleLink, {
 					to: pageLink(Math.min(page.value - 1, pageCount.value)),
 					"aria-current-value": "false"
@@ -14128,7 +13960,7 @@ var StorefrontSearch_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/
 					_: 1
 				}, _parent));
 				else _push(`<!---->`);
-				if (page.value <= pageCount.value) _push(`<span aria-current="page" data-v-a8f8c864>${ssrInterpolate(page.value)} / ${ssrInterpolate(pageCount.value)}</span>`);
+				if (page.value <= pageCount.value) _push(`<span aria-current="page" data-v-86f999ed>${ssrInterpolate(page.value)} / ${ssrInterpolate(pageCount.value)}</span>`);
 				else _push(`<!---->`);
 				if (hasNext.value) _push(ssrRenderComponent(_component_LocaleLink, {
 					to: pageLink(page.value + 1),
@@ -14154,7 +13986,7 @@ StorefrontSearch_vue_vue_type_script_setup_true_lang_default.setup = (props, ctx
 	(ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("src/components/StorefrontSearch.vue");
 	return _sfc_setup$4 ? _sfc_setup$4(props, ctx) : void 0;
 };
-var StorefrontSearch_default = /*#__PURE__*/ _plugin_vue_export_helper_default(StorefrontSearch_vue_vue_type_script_setup_true_lang_default, [["__scopeId", "data-v-a8f8c864"]]);
+var StorefrontSearch_default = /*#__PURE__*/ _plugin_vue_export_helper_default(StorefrontSearch_vue_vue_type_script_setup_true_lang_default, [["__scopeId", "data-v-86f999ed"]]);
 // src/components/HomepageMarketCards.vue?vue&type=script&setup=true&lang.ts
 var HomepageMarketCards_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defineComponent({
 	__name: "HomepageMarketCards",
@@ -14740,11 +14572,8 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 		});
 		const featuredGames = computed(() => {
 			const choices = websiteSettings.value.home.featured_game_ids;
-			return featuredGamesWithArt(choices.length ? chosen(games.value, choices) : games.value.filter((g) => g.popular === true || g.popular === 1), games.value, 7, "logo");
+			return selectFeaturedGames(choices.length ? chosen(games.value, choices) : games.value.filter((g) => g.popular === true || g.popular === 1), games.value);
 		});
-		function cardLogo(game) {
-			return resolveGameArt(game).logo;
-		}
 		const news = computed(() => articles.value.filter((a) => ![
 			"skin",
 			"event",
@@ -14803,7 +14632,7 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 				articles: articles.value
 			}, null, _parent));
 			else _push(`<!---->`);
-			if (error.value) _push(`<p role="alert" data-v-6b1c19fc>${ssrInterpolate(error.value)} <button data-v-6b1c19fc>${ssrInterpolate(_ctx.$t("ui.retry"))}</button></p>`);
+			if (error.value) _push(`<p role="alert" data-v-ead33d36>${ssrInterpolate(error.value)} <button data-v-ead33d36>${ssrInterpolate(_ctx.$t("ui.retry"))}</button></p>`);
 			else _push(`<!---->`);
 			_push(`<!--[-->`);
 			ssrRenderList(enabledSections.value, (block) => {
@@ -14872,7 +14701,7 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 					}),
 					note: withCtx((_, _push, _parent, _scopeId) => {
 						if (_push) {
-							_push(`<span class="hero-trust" data-v-6b1c19fc${_scopeId}>`);
+							_push(`<span class="hero-trust" data-v-ead33d36${_scopeId}>`);
 							_push(ssrRenderComponent(unref(ShieldCheck), {
 								size: 16,
 								"aria-hidden": "true"
@@ -14887,7 +14716,7 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 						if (_push) {
 							if (hero.value.title || block.title) _push(`<!--[-->${ssrInterpolate(hero.value.title || block.title)}<!--]-->`);
 							else if (unref(snapshot)?.translation?.title) _push(`<!--[-->${ssrInterpolate(unref(snapshot).translation.title)}<!--]-->`);
-							else _push(`<!--[-->${ssrInterpolate(unref(t)("common.headline1"))} <em data-v-6b1c19fc${_scopeId}>${ssrInterpolate(unref(t)("common.headline2"))}</em><!--]-->`);
+							else _push(`<!--[-->${ssrInterpolate(unref(t)("common.headline1"))} <em data-v-ead33d36${_scopeId}>${ssrInterpolate(unref(t)("common.headline2"))}</em><!--]-->`);
 						} else return [hero.value.title || block.title ? (openBlock(), createBlock(Fragment, { key: 0 }, [createTextVNode(toDisplayString$1(hero.value.title || block.title), 1)], 64)) : unref(snapshot)?.translation?.title ? (openBlock(), createBlock(Fragment, { key: 1 }, [createTextVNode(toDisplayString$1(unref(snapshot).translation.title), 1)], 64)) : (openBlock(), createBlock(Fragment, { key: 2 }, [createTextVNode(toDisplayString$1(unref(t)("common.headline1")) + " ", 1), createVNode("em", null, toDisplayString$1(unref(t)("common.headline2")), 1)], 64))];
 					}),
 					_: 2
@@ -14895,9 +14724,9 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 				else _push(`<!---->`);
 				if (block.id === "markets" && Object.values(unref(websiteSettings).markets).some(Boolean)) {
 					_push(`<!--[-->`);
-					if (block.title) _push(`<h2 data-v-6b1c19fc>${ssrInterpolate(block.title)}</h2>`);
+					if (block.title) _push(`<h2 data-v-ead33d36>${ssrInterpolate(block.title)}</h2>`);
 					else _push(`<!---->`);
-					if (block.subtitle) _push(`<p data-v-6b1c19fc>${ssrInterpolate(block.subtitle)}</p>`);
+					if (block.subtitle) _push(`<p data-v-ead33d36>${ssrInterpolate(block.subtitle)}</p>`);
 					else _push(`<!---->`);
 					_push(ssrRenderComponent(HomepageMarketCards_default, null, null, _parent));
 					if (showShowcaseAfterMarket.value) _push(ssrRenderComponent(HomepageMarketsShowcase_default, null, null, _parent));
@@ -14905,10 +14734,10 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 					_push(`<!--]-->`);
 				} else _push(`<!---->`);
 				if (block.id === "featured_games" && unref(websiteSettings).markets.games && !error.value && featuredGames.value.length) {
-					_push(`<section class="discovery-section featured-games-section" data-v-6b1c19fc><div class="section-heading" data-v-6b1c19fc><h2 class="home-game-heading" data-v-6b1c19fc>`);
+					_push(`<section class="discovery-section featured-games-section" data-v-ead33d36><div class="section-heading" data-v-ead33d36><h2 class="home-game-heading" data-v-ead33d36>`);
 					_push(ssrRenderComponent(unref(Gamepad2), { "aria-hidden": "true" }, null, _parent));
 					_push(`${ssrInterpolate(block.title || _ctx.$t("storefront.featuredGamesTitle"))}</h2>`);
-					if (block.subtitle) _push(`<p data-v-6b1c19fc>${ssrInterpolate(block.subtitle)}</p>`);
+					if (block.subtitle) _push(`<p data-v-ead33d36>${ssrInterpolate(block.subtitle)}</p>`);
 					else _push(`<!---->`);
 					_push(ssrRenderComponent(_component_LocaleLink, {
 						class: "section-link",
@@ -14922,7 +14751,7 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 						}),
 						_: 2
 					}, _parent));
-					_push(`</div><div class="home-popular-row" data-v-6b1c19fc><!--[-->`);
+					_push(`</div><div class="home-popular-row" data-v-ead33d36><!--[-->`);
 					ssrRenderList(featuredGames.value, (g) => {
 						_push(ssrRenderComponent(_component_LocaleLink, {
 							key: g.id,
@@ -14931,33 +14760,32 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 						}, {
 							default: withCtx((_, _push, _parent, _scopeId) => {
 								if (_push) {
-									_push(ssrRenderComponent(OfficialGameLogo_default, {
-										logo: cardLogo(g),
-										name: g.name,
-										eager: "",
-										decorative: ""
-									}, null, _parent, _scopeId));
-									_push(`<div class="home-popular-copy" data-v-6b1c19fc${_scopeId}><h3 data-v-6b1c19fc${_scopeId}>${ssrInterpolate(g.name)}</h3><p data-v-6b1c19fc${_scopeId}>${ssrInterpolate(g.price !== null ? _ctx.$t("common.fromPrice") + " " + unref(money)(g.price) : _ctx.$t("common.details"))}</p><small class="home-game-logo-status" data-v-6b1c19fc${_scopeId}>${ssrInterpolate(_ctx.$t("realContent.imageUnavailable"))}</small>`);
+									_push(ssrRenderComponent(GameTypographyCover_default, { name: g.name }, null, _parent, _scopeId));
+									_push(`<div class="home-popular-copy" data-v-ead33d36${_scopeId}><h3 data-v-ead33d36${_scopeId}>${ssrInterpolate(g.name)}</h3><p data-v-ead33d36${_scopeId}>${ssrInterpolate(g.price !== null ? _ctx.$t("common.fromPrice") + " " + unref(money)(g.price) : _ctx.$t("common.details"))}</p>`);
 									if (unref(isDuplicateGame)(g.name)) {
-										_push(`<small class="game-offer-identity" data-v-6b1c19fc${_scopeId}>#${ssrInterpolate(g.id)}`);
+										_push(`<small class="game-offer-identity" data-v-ead33d36${_scopeId}>#${ssrInterpolate(g.id)}`);
 										if (g.category) _push(`<!--[--> · ${ssrInterpolate(g.category)}<!--]-->`);
 										else _push(`<!---->`);
 										_push(`</small>`);
 									} else _push(`<!---->`);
+									_push(ssrRenderComponent(unref(ArrowRight), {
+										class: "home-popular-arrow",
+										size: 17,
+										"aria-hidden": "true"
+									}, null, _parent, _scopeId));
 									_push(`</div>`);
-								} else return [createVNode(OfficialGameLogo_default, {
-									logo: cardLogo(g),
-									name: g.name,
-									eager: "",
-									decorative: ""
-								}, null, 8, ["logo", "name"]), createVNode("div", { class: "home-popular-copy" }, [
+								} else return [createVNode(GameTypographyCover_default, { name: g.name }, null, 8, ["name"]), createVNode("div", { class: "home-popular-copy" }, [
 									createVNode("h3", null, toDisplayString$1(g.name), 1),
 									createVNode("p", null, toDisplayString$1(g.price !== null ? _ctx.$t("common.fromPrice") + " " + unref(money)(g.price) : _ctx.$t("common.details")), 1),
-									createVNode("small", { class: "home-game-logo-status" }, toDisplayString$1(_ctx.$t("realContent.imageUnavailable")), 1),
 									unref(isDuplicateGame)(g.name) ? (openBlock(), createBlock("small", {
 										key: 0,
 										class: "game-offer-identity"
-									}, [createTextVNode("#" + toDisplayString$1(g.id), 1), g.category ? (openBlock(), createBlock(Fragment, { key: 0 }, [createTextVNode(" · " + toDisplayString$1(g.category), 1)], 64)) : createCommentVNode("", true)])) : createCommentVNode("", true)
+									}, [createTextVNode("#" + toDisplayString$1(g.id), 1), g.category ? (openBlock(), createBlock(Fragment, { key: 0 }, [createTextVNode(" · " + toDisplayString$1(g.category), 1)], 64)) : createCommentVNode("", true)])) : createCommentVNode("", true),
+									createVNode(unref(ArrowRight), {
+										class: "home-popular-arrow",
+										size: 17,
+										"aria-hidden": "true"
+									})
 								])];
 							}),
 							_: 2
@@ -14968,7 +14796,7 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 				if (block.id === "featured_games" && !showShowcaseAfterMarket.value && enabledSections.value.some(({ id }) => id === "markets")) _push(ssrRenderComponent(HomepageMarketsShowcase_default, null, null, _parent));
 				else _push(`<!---->`);
 				if (block.id === "featured_games" && unref(websiteSettings).markets.games && !error.value) {
-					_push(`<section class="discovery-section all-games-section" data-v-6b1c19fc><div class="section-heading" data-v-6b1c19fc><div data-v-6b1c19fc><h2 data-v-6b1c19fc>${ssrInterpolate(_ctx.$t("storefront.allGamesTitle"))}</h2></div>`);
+					_push(`<section class="discovery-section all-games-section" data-v-ead33d36><div class="section-heading" data-v-ead33d36><div data-v-ead33d36><h2 data-v-ead33d36>${ssrInterpolate(_ctx.$t("storefront.allGamesTitle"))}</h2></div>`);
 					_push(ssrRenderComponent(_component_LocaleLink, {
 						class: "section-link",
 						to: "/games"
@@ -14981,19 +14809,19 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 						}),
 						_: 2
 					}, _parent));
-					_push(`</div><details class="all-games-disclosure" data-v-6b1c19fc><summary data-v-6b1c19fc>${ssrInterpolate(_ctx.$t("ui.viewAll"))} · ${ssrInterpolate(games.value.length)}</summary>`);
+					_push(`</div><details class="all-games-disclosure" data-v-ead33d36><summary data-v-ead33d36>${ssrInterpolate(_ctx.$t("ui.viewAll"))} · ${ssrInterpolate(games.value.length)}</summary>`);
 					if (categories.value.length) {
-						_push(`<div class="category-tabs" data-v-6b1c19fc><button${ssrRenderAttr("aria-pressed", !category.value)} data-v-6b1c19fc>${ssrInterpolate(_ctx.$t("common.all"))} `);
-						if (games.value.length) _push(`<span data-v-6b1c19fc>${ssrInterpolate(games.value.length)}</span>`);
+						_push(`<div class="category-tabs" data-v-ead33d36><button${ssrRenderAttr("aria-pressed", !category.value)} data-v-ead33d36>${ssrInterpolate(_ctx.$t("common.all"))} `);
+						if (games.value.length) _push(`<span data-v-ead33d36>${ssrInterpolate(games.value.length)}</span>`);
 						else _push(`<!---->`);
 						_push(`</button><!--[-->`);
 						ssrRenderList(categories.value, (c) => {
-							_push(`<button${ssrRenderAttr("aria-pressed", category.value === c)} data-v-6b1c19fc>${ssrInterpolate(c)}</button>`);
+							_push(`<button${ssrRenderAttr("aria-pressed", category.value === c)} data-v-ead33d36>${ssrInterpolate(c)}</button>`);
 						});
 						_push(`<!--]--></div>`);
 					} else _push(`<!---->`);
 					if (loading.value) {
-						_push(`<div class="game-card-grid" role="status"${ssrRenderAttr("aria-label", _ctx.$t("ui.loadingGames"))} data-v-6b1c19fc><!--[-->`);
+						_push(`<div class="game-card-grid" role="status"${ssrRenderAttr("aria-label", _ctx.$t("ui.loadingGames"))} data-v-ead33d36><!--[-->`);
 						ssrRenderList(8, (n) => {
 							_push(ssrRenderComponent(unref(Skeleton_default), {
 								key: n,
@@ -15002,7 +14830,7 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 						});
 						_push(`<!--]--></div>`);
 					} else {
-						_push(`<div class="game-card-grid" data-v-6b1c19fc><!--[-->`);
+						_push(`<div class="game-card-grid" data-v-ead33d36><!--[-->`);
 						ssrRenderList(visibleGames.value, (g) => {
 							_push(ssrRenderComponent(_component_LocaleLink, {
 								key: g.id,
@@ -15011,36 +14839,35 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 							}, {
 								default: withCtx((_, _push, _parent, _scopeId) => {
 									if (_push) {
-										if (catalogOpened.value) _push(ssrRenderComponent(OfficialGameLogo_default, {
-											logo: cardLogo(g),
-											name: g.name,
-											decorative: ""
-										}, null, _parent, _scopeId));
+										if (catalogOpened.value) _push(ssrRenderComponent(GameTypographyCover_default, { name: g.name }, null, _parent, _scopeId));
 										else _push(`<!---->`);
-										_push(`<div class="visual-card-body" data-v-6b1c19fc${_scopeId}><h3 data-v-6b1c19fc${_scopeId}>${ssrInterpolate(g.name)}</h3><p data-v-6b1c19fc${_scopeId}>${ssrInterpolate(g.price !== null ? _ctx.$t("common.fromPrice") + " " + unref(money)(g.price) : _ctx.$t("common.details"))}</p><small class="home-game-logo-status" data-v-6b1c19fc${_scopeId}>${ssrInterpolate(_ctx.$t("realContent.imageUnavailable"))}</small>`);
+										_push(`<div class="visual-card-body" data-v-ead33d36${_scopeId}><h3 data-v-ead33d36${_scopeId}>${ssrInterpolate(g.name)}</h3><p data-v-ead33d36${_scopeId}>${ssrInterpolate(g.price !== null ? _ctx.$t("common.fromPrice") + " " + unref(money)(g.price) : _ctx.$t("common.details"))}</p>`);
 										if (unref(isDuplicateGame)(g.name)) {
-											_push(`<small class="game-offer-identity" data-v-6b1c19fc${_scopeId}>#${ssrInterpolate(g.id)}`);
+											_push(`<small class="game-offer-identity" data-v-ead33d36${_scopeId}>#${ssrInterpolate(g.id)}`);
 											if (g.category) _push(`<!--[--> · ${ssrInterpolate(g.category)}<!--]-->`);
 											else _push(`<!---->`);
 											_push(`</small>`);
 										} else _push(`<!---->`);
-										_push(`<span class="card-arrow" data-v-6b1c19fc${_scopeId}>`);
-										_push(ssrRenderComponent(unref(ArrowRight), { size: 17 }, null, _parent, _scopeId));
+										_push(`<span class="card-arrow" data-v-ead33d36${_scopeId}>`);
+										_push(ssrRenderComponent(unref(ArrowRight), {
+											size: 17,
+											"aria-hidden": "true"
+										}, null, _parent, _scopeId));
 										_push(`</span></div>`);
-									} else return [catalogOpened.value ? (openBlock(), createBlock(OfficialGameLogo_default, {
+									} else return [catalogOpened.value ? (openBlock(), createBlock(GameTypographyCover_default, {
 										key: 0,
-										logo: cardLogo(g),
-										name: g.name,
-										decorative: ""
-									}, null, 8, ["logo", "name"])) : createCommentVNode("", true), createVNode("div", { class: "visual-card-body" }, [
+										name: g.name
+									}, null, 8, ["name"])) : createCommentVNode("", true), createVNode("div", { class: "visual-card-body" }, [
 										createVNode("h3", null, toDisplayString$1(g.name), 1),
 										createVNode("p", null, toDisplayString$1(g.price !== null ? _ctx.$t("common.fromPrice") + " " + unref(money)(g.price) : _ctx.$t("common.details")), 1),
-										createVNode("small", { class: "home-game-logo-status" }, toDisplayString$1(_ctx.$t("realContent.imageUnavailable")), 1),
 										unref(isDuplicateGame)(g.name) ? (openBlock(), createBlock("small", {
 											key: 0,
 											class: "game-offer-identity"
 										}, [createTextVNode("#" + toDisplayString$1(g.id), 1), g.category ? (openBlock(), createBlock(Fragment, { key: 0 }, [createTextVNode(" · " + toDisplayString$1(g.category), 1)], 64)) : createCommentVNode("", true)])) : createCommentVNode("", true),
-										createVNode("span", { class: "card-arrow" }, [createVNode(unref(ArrowRight), { size: 17 })])
+										createVNode("span", { class: "card-arrow" }, [createVNode(unref(ArrowRight), {
+											size: 17,
+											"aria-hidden": "true"
+										})])
 									])];
 								}),
 								_: 2
@@ -15051,8 +14878,8 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 					_push(`</details></section>`);
 				} else _push(`<!---->`);
 				if (block.id === "featured_products" && !error.value && featuredProducts.value.length) {
-					_push(`<section class="discovery-section product-gallery" data-v-6b1c19fc><div class="section-heading" data-v-6b1c19fc><h2 data-v-6b1c19fc>${ssrInterpolate(block.title || _ctx.$t("storefront.010"))}</h2>`);
-					if (block.subtitle) _push(`<p data-v-6b1c19fc>${ssrInterpolate(block.subtitle)}</p>`);
+					_push(`<section class="discovery-section product-gallery" data-v-ead33d36><div class="section-heading" data-v-ead33d36><h2 data-v-ead33d36>${ssrInterpolate(block.title || _ctx.$t("storefront.010"))}</h2>`);
+					if (block.subtitle) _push(`<p data-v-ead33d36>${ssrInterpolate(block.subtitle)}</p>`);
 					else _push(`<!---->`);
 					_push(ssrRenderComponent(_component_LocaleLink, {
 						class: "section-link",
@@ -15066,7 +14893,7 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 						}),
 						_: 2
 					}, _parent));
-					_push(`</div><div class="game-card-grid" data-v-6b1c19fc><!--[-->`);
+					_push(`</div><div class="game-card-grid" data-v-ead33d36><!--[-->`);
 					ssrRenderList(featuredProducts.value, (p) => {
 						_push(ssrRenderComponent(_component_LocaleLink, {
 							key: p.id,
@@ -15084,10 +14911,10 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 										credit: p.image_credit,
 										kind: p.platform
 									}, null, _parent, _scopeId));
-									_push(`<div class="visual-card-body" data-v-6b1c19fc${_scopeId}><h3 data-v-6b1c19fc${_scopeId}>${ssrInterpolate(p.name)}</h3>`);
-									if (p.is_sample) _push(`<small class="product-sample-label" data-v-6b1c19fc${_scopeId}>${ssrInterpolate(unref(sampleLabel)(unref(locale)))}</small>`);
+									_push(`<div class="visual-card-body" data-v-ead33d36${_scopeId}><h3 data-v-ead33d36${_scopeId}>${ssrInterpolate(p.name)}</h3>`);
+									if (p.is_sample) _push(`<small class="product-sample-label" data-v-ead33d36${_scopeId}>${ssrInterpolate(unref(sampleLabel)(unref(locale)))}</small>`);
 									else _push(`<!---->`);
-									_push(`<p data-v-6b1c19fc${_scopeId}>${ssrInterpolate(unref(money)(p.price))}</p></div>`);
+									_push(`<p data-v-ead33d36${_scopeId}>${ssrInterpolate(unref(money)(p.price))}</p></div>`);
 								} else return [createVNode(MediaCover_default, {
 									variant: "banner",
 									sizes: catalogCoverSizes,
@@ -15117,8 +14944,8 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 					_push(`<!--]--></div></section>`);
 				} else _push(`<!---->`);
 				if (block.id === "promotions" && !error.value) {
-					_push(`<section class="discovery-section" data-v-6b1c19fc><div class="section-heading" data-v-6b1c19fc><div data-v-6b1c19fc><p class="eyebrow" data-v-6b1c19fc>${ssrInterpolate(_ctx.$t("storefront.heroOffersEyebrow"))}</p><h2 data-v-6b1c19fc>${ssrInterpolate(block.title || _ctx.$t("common.promotions"))}</h2>`);
-					if (block.subtitle) _push(`<p data-v-6b1c19fc>${ssrInterpolate(block.subtitle)}</p>`);
+					_push(`<section class="discovery-section" data-v-ead33d36><div class="section-heading" data-v-ead33d36><div data-v-ead33d36><p class="eyebrow" data-v-ead33d36>${ssrInterpolate(_ctx.$t("storefront.heroOffersEyebrow"))}</p><h2 data-v-ead33d36>${ssrInterpolate(block.title || _ctx.$t("common.promotions"))}</h2>`);
+					if (block.subtitle) _push(`<p data-v-ead33d36>${ssrInterpolate(block.subtitle)}</p>`);
 					else _push(`<!---->`);
 					_push(`</div>`);
 					_push(ssrRenderComponent(_component_LocaleLink, {
@@ -15135,9 +14962,9 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 					}, _parent));
 					_push(`</div>`);
 					if (promotions.value.length) {
-						_push(`<div class="tile-grid" data-v-6b1c19fc><!--[-->`);
+						_push(`<div class="tile-grid" data-v-ead33d36><!--[-->`);
 						ssrRenderList(promotions.value, (promotion) => {
-							_push(`<article class="surface" data-v-6b1c19fc>`);
+							_push(`<article class="surface" data-v-ead33d36>`);
 							if (promotion.is_sample === true) _push(ssrRenderComponent(EditorialSample_default, { slug: promotion.slug }, null, _parent));
 							else if (promotion.image) _push(ssrRenderComponent(MediaCover_default, {
 								variant: "banner",
@@ -15147,7 +14974,7 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 								credit: promotion.image_credit
 							}, null, _parent));
 							else _push(`<!---->`);
-							_push(`<h3 data-v-6b1c19fc>${ssrInterpolate(promotion.title)}</h3><p data-v-6b1c19fc>${ssrInterpolate(promotion.summary)}</p>`);
+							_push(`<h3 data-v-ead33d36>${ssrInterpolate(promotion.title)}</h3><p data-v-ead33d36>${ssrInterpolate(promotion.summary)}</p>`);
 							_push(ssrRenderComponent(_component_LocaleLink, { to: {
 								path: "/promotions",
 								query: { article: promotion.slug }
@@ -15170,8 +14997,8 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 					_push(`</section>`);
 				} else _push(`<!---->`);
 				if (block.id === "skins" && !error.value) {
-					_push(`<section class="discovery-section" data-v-6b1c19fc><div class="section-heading" data-v-6b1c19fc><div data-v-6b1c19fc><h2 data-v-6b1c19fc>${ssrInterpolate(block.title || _ctx.$t("common.skins"))}</h2>`);
-					if (block.subtitle) _push(`<p data-v-6b1c19fc>${ssrInterpolate(block.subtitle)}</p>`);
+					_push(`<section class="discovery-section" data-v-ead33d36><div class="section-heading" data-v-ead33d36><div data-v-ead33d36><h2 data-v-ead33d36>${ssrInterpolate(block.title || _ctx.$t("common.skins"))}</h2>`);
+					if (block.subtitle) _push(`<p data-v-ead33d36>${ssrInterpolate(block.subtitle)}</p>`);
 					else _push(`<!---->`);
 					_push(`</div>`);
 					_push(ssrRenderComponent(_component_LocaleLink, {
@@ -15188,7 +15015,7 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 					}, _parent));
 					_push(`</div>`);
 					if (skins.value.length) {
-						_push(`<div class="tile-grid home-editorial-grid" data-v-6b1c19fc><!--[-->`);
+						_push(`<div class="tile-grid home-editorial-grid" data-v-ead33d36><!--[-->`);
 						ssrRenderList(skins.value, (a) => {
 							_push(ssrRenderComponent(_component_LocaleLink, {
 								key: a.slug,
@@ -15208,7 +15035,7 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 											title: a.game || a.title,
 											credit: a.image_credit
 										}, null, _parent, _scopeId));
-										_push(`<div class="visual-card-body" data-v-6b1c19fc${_scopeId}><h3 data-v-6b1c19fc${_scopeId}>${ssrInterpolate(a.title)}</h3><p data-v-6b1c19fc${_scopeId}>${ssrInterpolate(a.summary)}</p></div>`);
+										_push(`<div class="visual-card-body" data-v-ead33d36${_scopeId}><h3 data-v-ead33d36${_scopeId}>${ssrInterpolate(a.title)}</h3><p data-v-ead33d36${_scopeId}>${ssrInterpolate(a.summary)}</p></div>`);
 									} else return [a.is_sample === true ? (openBlock(), createBlock(EditorialSample_default, {
 										key: 0,
 										slug: a.slug,
@@ -15240,8 +15067,8 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 					_push(`</section>`);
 				} else _push(`<!---->`);
 				if (block.id === "events" && !error.value) {
-					_push(`<section class="discovery-section" data-v-6b1c19fc><div class="section-heading" data-v-6b1c19fc><div data-v-6b1c19fc><h2 data-v-6b1c19fc>${ssrInterpolate(block.title || _ctx.$t("common.events"))}</h2>`);
-					if (block.subtitle) _push(`<p data-v-6b1c19fc>${ssrInterpolate(block.subtitle)}</p>`);
+					_push(`<section class="discovery-section" data-v-ead33d36><div class="section-heading" data-v-ead33d36><div data-v-ead33d36><h2 data-v-ead33d36>${ssrInterpolate(block.title || _ctx.$t("common.events"))}</h2>`);
+					if (block.subtitle) _push(`<p data-v-ead33d36>${ssrInterpolate(block.subtitle)}</p>`);
 					else _push(`<!---->`);
 					_push(`</div>`);
 					_push(ssrRenderComponent(_component_LocaleLink, {
@@ -15258,7 +15085,7 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 					}, _parent));
 					_push(`</div>`);
 					if (events.value.length) {
-						_push(`<div class="tile-grid home-editorial-grid" data-v-6b1c19fc><!--[-->`);
+						_push(`<div class="tile-grid home-editorial-grid" data-v-ead33d36><!--[-->`);
 						ssrRenderList(events.value, (a) => {
 							_push(ssrRenderComponent(_component_LocaleLink, {
 								key: a.slug,
@@ -15278,7 +15105,7 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 											title: a.game || a.title,
 											credit: a.image_credit
 										}, null, _parent, _scopeId));
-										_push(`<div class="visual-card-body" data-v-6b1c19fc${_scopeId}><h3 data-v-6b1c19fc${_scopeId}>${ssrInterpolate(a.title)}</h3><p data-v-6b1c19fc${_scopeId}>${ssrInterpolate(a.summary)}</p></div>`);
+										_push(`<div class="visual-card-body" data-v-ead33d36${_scopeId}><h3 data-v-ead33d36${_scopeId}>${ssrInterpolate(a.title)}</h3><p data-v-ead33d36${_scopeId}>${ssrInterpolate(a.summary)}</p></div>`);
 									} else return [a.is_sample === true ? (openBlock(), createBlock(EditorialSample_default, {
 										key: 0,
 										slug: a.slug,
@@ -15310,8 +15137,8 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 					_push(`</section>`);
 				} else _push(`<!---->`);
 				if (block.id === "news" && !error.value) {
-					_push(`<section class="discovery-section" data-v-6b1c19fc><div class="section-heading" data-v-6b1c19fc><div data-v-6b1c19fc><p class="eyebrow" data-v-6b1c19fc>${ssrInterpolate(_ctx.$t("storefront.heroNewsEyebrow"))}</p><h2 data-v-6b1c19fc>${ssrInterpolate(block.title || _ctx.$t("storefront.023"))}</h2>`);
-					if (block.subtitle) _push(`<p data-v-6b1c19fc>${ssrInterpolate(block.subtitle)}</p>`);
+					_push(`<section class="discovery-section" data-v-ead33d36><div class="section-heading" data-v-ead33d36><div data-v-ead33d36><p class="eyebrow" data-v-ead33d36>${ssrInterpolate(_ctx.$t("storefront.heroNewsEyebrow"))}</p><h2 data-v-ead33d36>${ssrInterpolate(block.title || _ctx.$t("storefront.023"))}</h2>`);
+					if (block.subtitle) _push(`<p data-v-ead33d36>${ssrInterpolate(block.subtitle)}</p>`);
 					else _push(`<!---->`);
 					_push(`</div>`);
 					_push(ssrRenderComponent(_component_LocaleLink, {
@@ -15328,7 +15155,7 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 					}, _parent));
 					_push(`</div>`);
 					if (news.value.length) {
-						_push(`<div class="tile-grid home-editorial-grid" data-v-6b1c19fc><!--[-->`);
+						_push(`<div class="tile-grid home-editorial-grid" data-v-ead33d36><!--[-->`);
 						ssrRenderList(news.value, (a) => {
 							_push(ssrRenderComponent(_component_LocaleLink, {
 								key: a.slug,
@@ -15348,7 +15175,7 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 											title: a.game || a.title,
 											credit: a.image_credit
 										}, null, _parent, _scopeId));
-										_push(`<div class="visual-card-body" data-v-6b1c19fc${_scopeId}><h3 data-v-6b1c19fc${_scopeId}>${ssrInterpolate(a.title)}</h3><p data-v-6b1c19fc${_scopeId}>${ssrInterpolate(a.summary)}</p></div>`);
+										_push(`<div class="visual-card-body" data-v-ead33d36${_scopeId}><h3 data-v-ead33d36${_scopeId}>${ssrInterpolate(a.title)}</h3><p data-v-ead33d36${_scopeId}>${ssrInterpolate(a.summary)}</p></div>`);
 									} else return [a.is_sample === true ? (openBlock(), createBlock(EditorialSample_default, {
 										key: 0,
 										slug: a.slug,
@@ -15380,25 +15207,25 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 					_push(`</section>`);
 				} else _push(`<!---->`);
 				if (block.id === "contact" && (block.title || block.subtitle || contactLinks.value.length || unref(websiteSettings).contact.email || unref(websiteSettings).contact.phone)) {
-					_push(`<section class="surface" data-v-6b1c19fc><h2 data-v-6b1c19fc>${ssrInterpolate(block.title || _ctx.$t("app.012"))}</h2>`);
-					if (block.subtitle) _push(`<p data-v-6b1c19fc>${ssrInterpolate(block.subtitle)}</p>`);
+					_push(`<section class="surface" data-v-ead33d36><h2 data-v-ead33d36>${ssrInterpolate(block.title || _ctx.$t("app.012"))}</h2>`);
+					if (block.subtitle) _push(`<p data-v-ead33d36>${ssrInterpolate(block.subtitle)}</p>`);
 					else _push(`<!---->`);
-					if (unref(websiteSettings).contact.email) _push(`<p data-v-6b1c19fc><a${ssrRenderAttr("href", "mailto:" + unref(websiteSettings).contact.email)} data-v-6b1c19fc>${ssrInterpolate(unref(websiteSettings).contact.email)}</a></p>`);
+					if (unref(websiteSettings).contact.email) _push(`<p data-v-ead33d36><a${ssrRenderAttr("href", "mailto:" + unref(websiteSettings).contact.email)} data-v-ead33d36>${ssrInterpolate(unref(websiteSettings).contact.email)}</a></p>`);
 					else _push(`<!---->`);
 					_push(`<!--[-->`);
 					ssrRenderList(contactLinks.value, ([label, href]) => {
-						_push(`<p data-v-6b1c19fc><a${ssrRenderAttr("href", href)} rel="noopener noreferrer" target="_blank" data-v-6b1c19fc>${ssrInterpolate(label)}</a></p>`);
+						_push(`<p data-v-ead33d36><a${ssrRenderAttr("href", href)} rel="noopener noreferrer" target="_blank" data-v-ead33d36>${ssrInterpolate(label)}</a></p>`);
 					});
 					_push(`<!--]-->`);
-					if (unref(websiteSettings).contact.phone) _push(`<p data-v-6b1c19fc><a${ssrRenderAttr("href", "tel:" + unref(websiteSettings).contact.phone)} data-v-6b1c19fc>${ssrInterpolate(unref(websiteSettings).contact.phone)}</a></p>`);
+					if (unref(websiteSettings).contact.phone) _push(`<p data-v-ead33d36><a${ssrRenderAttr("href", "tel:" + unref(websiteSettings).contact.phone)} data-v-ead33d36>${ssrInterpolate(unref(websiteSettings).contact.phone)}</a></p>`);
 					else _push(`<!---->`);
 					_push(`</section>`);
 				} else _push(`<!---->`);
 				_push(`<!--]-->`);
 			});
-			_push(`<!--]--><section class="help-strip" data-v-6b1c19fc>`);
+			_push(`<!--]--><section class="help-strip" data-v-ead33d36>`);
 			_push(ssrRenderComponent(unref(ShieldCheck), { size: 28 }, null, _parent));
-			_push(`<div data-v-6b1c19fc><h2 data-v-6b1c19fc>${ssrInterpolate(_ctx.$t("common.faq"))} · ${ssrInterpolate(_ctx.$t("storefront.031"))}</h2><p data-v-6b1c19fc>${ssrInterpolate(_ctx.$t("storefront.032"))}</p></div>`);
+			_push(`<div data-v-ead33d36><h2 data-v-ead33d36>${ssrInterpolate(_ctx.$t("common.faq"))} · ${ssrInterpolate(_ctx.$t("storefront.031"))}</h2><p data-v-ead33d36>${ssrInterpolate(_ctx.$t("storefront.032"))}</p></div>`);
 			_push(ssrRenderComponent(_component_LocaleLink, { to: "/faq" }, {
 				default: withCtx((_, _push, _parent, _scopeId) => {
 					if (_push) _push(`${ssrInterpolate(_ctx.$t("common.faq"))}`);
@@ -15419,7 +15246,7 @@ var Storefront_vue_vue_type_script_setup_true_lang_default = /*@__PURE__*/ defin
 				size: 24,
 				"aria-hidden": "true"
 			}, null, _parent));
-			_push(`</section><aside class="design-preview-entry" data-v-6b1c19fc>`);
+			_push(`</section><aside class="design-preview-entry" data-v-ead33d36>`);
 			_push(ssrRenderComponent(_component_LocaleLink, { to: "/preview" }, {
 				default: withCtx((_, _push, _parent, _scopeId) => {
 					if (_push) {
@@ -15446,7 +15273,7 @@ Storefront_vue_vue_type_script_setup_true_lang_default.setup = (props, ctx) => {
 	(ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("src/pages/Storefront.vue");
 	return _sfc_setup ? _sfc_setup(props, ctx) : void 0;
 };
-var Storefront_default = /*#__PURE__*/ _plugin_vue_export_helper_default(Storefront_vue_vue_type_script_setup_true_lang_default, [["__scopeId", "data-v-6b1c19fc"]]);
+var Storefront_default = /*#__PURE__*/ _plugin_vue_export_helper_default(Storefront_vue_vue_type_script_setup_true_lang_default, [["__scopeId", "data-v-ead33d36"]]);
 var business_pages_default = {
 	about: {
 		"title": "เกี่ยวกับ SocialOne",
@@ -15559,10 +15386,10 @@ async function createApplication(url, snapshot, server = false, browserLocation 
 		websiteLocale = "th";
 	}
 	const preferredLocale = savedLocale || websiteLocale;
-	const gamePage = () => import("./assets/Games-RSOI0ZE3.js");
+	const gamePage = () => import("./assets/Games-DM5Z2H9D.js");
 	if (!server && /^\/games\/?(?:[?#]|$)/.test(stripLocale(url))) {
 		gamePage().catch(() => void 0);
-		import("./assets/PublicCatalog-DERmsZqG.js").then((n) => n.n).catch(() => void 0);
+		import("./assets/PublicCatalog-DCVM9wN9.js").then((n) => n.n).catch(() => void 0);
 	}
 	const initialIdentity = !server && !snapshot && !previewEntry ? api("me") : void 0;
 	initialIdentity?.catch(() => void 0);
@@ -15582,9 +15409,9 @@ async function createApplication(url, snapshot, server = false, browserLocation 
 		account: true,
 		customer: true
 	};
-	const accountPage = () => import("./assets/CustomerAccount-CC0lnjg6.js");
-	const myAccountPage = () => import("./assets/MyAccount-DPmLyhJG.js");
-	const historyPage = () => import("./assets/CustomerHistory-DZZOQZmr.js");
+	const accountPage = () => import("./assets/CustomerAccount-fwAuh02G.js");
+	const myAccountPage = () => import("./assets/MyAccount-lOlmEkok.js");
+	const historyPage = () => import("./assets/CustomerHistory-RscxMgRO.js");
 	const router = createRouter({
 		history: server ? createMemoryHistory(storefrontBase) : createStorefrontHistory(),
 		routes: [{
@@ -15596,32 +15423,42 @@ async function createApplication(url, snapshot, server = false, browserLocation 
 					component: Storefront_default
 				},
 				{
+					path: "preview/v49",
+					component: () => import("./assets/V49Review-DGq_T5qb.js"),
+					meta: { preview: true }
+				},
+				{
+					path: "preview/v49/:screenId(\\d+)",
+					component: () => import("./assets/V49CanonicalScreen-DT7IjQ4y.js"),
+					meta: { preview: true }
+				},
+				{
 					path: "preview/:section?/:page?",
-					component: () => import("./assets/PreviewExperience-CFKi9bBW.js").then((n) => n.t),
+					component: () => import("./assets/PreviewExperience-DLKbFoiJ.js").then((n) => n.t),
 					meta: { preview: true }
 				},
 				{
 					path: "shop/:sku",
-					component: () => import("./assets/DocumentDetail-DWRw1ky9.js"),
+					component: () => import("./assets/DocumentDetail-Brt34Xgh.js"),
 					props: { domain: "shop" }
 				},
 				{
 					path: "offers/gear",
-					component: () => import("./assets/AffiliateMarketplace-4KGlLu44.js"),
+					component: () => import("./assets/AffiliateMarketplace-B6V94SjL.js"),
 					props: { market: "gear" }
 				},
 				{
 					path: "offers/membership",
-					component: () => import("./assets/AffiliateMarketplace-4KGlLu44.js"),
+					component: () => import("./assets/AffiliateMarketplace-B6V94SjL.js"),
 					props: { market: "membership" }
 				},
 				{
 					path: "game-accounts",
-					component: () => import("./assets/GameAccounts-C65JyAye.js")
+					component: () => import("./assets/GameAccounts-Blc9wocq.js")
 				},
 				{
 					path: "news/:slug",
-					component: () => import("./assets/DocumentDetail-DWRw1ky9.js"),
+					component: () => import("./assets/DocumentDetail-Brt34Xgh.js"),
 					props: { domain: "news" }
 				},
 				{
@@ -15635,11 +15472,11 @@ async function createApplication(url, snapshot, server = false, browserLocation 
 				},
 				{
 					path: "games/:id",
-					component: () => import("./assets/GameDetail-D1pIPRc3.js")
+					component: () => import("./assets/GameDetail-CjAJzxww.js")
 				},
 				{
 					path: "events",
-					component: () => import("./assets/EventCalendar-CYJoQ1qL.js")
+					component: () => import("./assets/EventCalendar-BxssvHCW.js")
 				},
 				{
 					path: "account",
@@ -15659,7 +15496,7 @@ async function createApplication(url, snapshot, server = false, browserLocation 
 				},
 				{
 					path: "recovery",
-					component: () => import("./assets/CustomerRecovery-Dx-FUUXP.js")
+					component: () => import("./assets/CustomerRecovery-D7GDMXgX.js")
 				},
 				...[
 					["dashboard", ""],
@@ -15685,93 +15522,93 @@ async function createApplication(url, snapshot, server = false, browserLocation 
 				},
 				{
 					path: "deposit",
-					component: () => import("./assets/CustomerDeposit-BZWJk0On.js"),
+					component: () => import("./assets/CustomerDeposit-BGtt-kOM.js"),
 					meta: customer
 				},
 				{
 					path: "cart",
-					component: () => import("./assets/ShopCart-DD0j17TI.js").then((n) => n.n),
+					component: () => import("./assets/ShopCart-DUNf6y5d.js").then((n) => n.n),
 					props: { standalone: true },
 					meta: customer
 				},
 				{
 					path: "wishlist",
-					component: () => import("./assets/CustomerSaved-DY9HbJ5W.js"),
+					component: () => import("./assets/CustomerSaved-CcxmiV9v.js"),
 					props: { page: "wishlist" },
 					meta: customer
 				},
 				{
 					path: "followed-games",
-					component: () => import("./assets/CustomerSaved-DY9HbJ5W.js"),
+					component: () => import("./assets/CustomerSaved-CcxmiV9v.js"),
 					props: { page: "followedGames" },
 					meta: customer
 				},
 				{
 					path: "shop",
-					component: () => import("./assets/Shop-u_aPCaj5.js")
+					component: () => import("./assets/Shop-tXSo_Ipv.js")
 				},
 				{
 					path: "news",
-					component: () => import("./assets/Content-Cvk5vcWc.js"),
+					component: () => import("./assets/Content-DrbLruBW.js"),
 					props: { section: "news" }
 				},
 				{
 					path: "skins",
-					component: () => import("./assets/Content-Cvk5vcWc.js"),
+					component: () => import("./assets/Content-DrbLruBW.js"),
 					props: { section: "skins" }
 				},
 				{
 					path: "promotions",
-					component: () => import("./assets/Content-Cvk5vcWc.js"),
+					component: () => import("./assets/Content-DrbLruBW.js"),
 					props: { section: "promotions" }
 				},
 				{
 					path: "help",
-					component: () => import("./assets/Help-D2uR1p2I.js")
+					component: () => import("./assets/Help-B6Jr2HAC.js")
 				},
 				{
 					path: "support",
-					component: () => import("./assets/SupportDesk-CuGdEqNG.js").then((n) => n.n),
+					component: () => import("./assets/SupportDesk-BSxHhGV8.js").then((n) => n.n),
 					props: { standalone: true },
 					meta: customer
 				},
 				...["policies", ...Object.keys(business_pages_default)].map((path) => ({
 					path,
-					component: () => import("./assets/BusinessPages-Bc-iZfID.js")
+					component: () => import("./assets/BusinessPages-DiWnk_OW.js")
 				})),
 				{
 					path: "faq",
-					component: () => import("./assets/Help-D2uR1p2I.js")
+					component: () => import("./assets/Help-B6Jr2HAC.js")
 				},
 				{
 					path: "knowledge",
-					component: () => import("./assets/Help-D2uR1p2I.js")
+					component: () => import("./assets/Help-B6Jr2HAC.js")
 				},
 				{
 					path: "guides",
-					component: () => import("./assets/Help-D2uR1p2I.js")
+					component: () => import("./assets/Help-B6Jr2HAC.js")
 				},
 				{
 					path: "guides/:slug",
-					component: () => import("./assets/Help-D2uR1p2I.js")
+					component: () => import("./assets/Help-B6Jr2HAC.js")
 				},
 				{
 					path: "game-guides",
-					component: () => import("./assets/Help-D2uR1p2I.js")
+					component: () => import("./assets/Help-B6Jr2HAC.js")
 				},
 				{
 					path: "payment-guides",
-					component: () => import("./assets/Help-D2uR1p2I.js")
+					component: () => import("./assets/Help-B6Jr2HAC.js")
 				},
 				{
 					path: "purchases",
-					component: () => import("./assets/MyMarket-Cw8IDqqI.js"),
+					component: () => import("./assets/MyMarket-BC9d_Mjd.js"),
 					props: { page: "purchases" },
 					meta: customer
 				},
 				{
 					path: "notifications",
-					component: () => import("./assets/MyMarket-Cw8IDqqI.js"),
+					component: () => import("./assets/MyMarket-BC9d_Mjd.js"),
 					props: { page: "notifications" },
 					meta: account
 				},
@@ -15783,7 +15620,7 @@ async function createApplication(url, snapshot, server = false, browserLocation 
 				},
 				{
 					path: "history/:kind(social|game|shop)/:id(\\d+)",
-					component: () => import("./assets/CustomerOrder-mijVwFzX.js"),
+					component: () => import("./assets/CustomerOrder-DTb8sCsa.js"),
 					meta: customer
 				},
 				{
@@ -15800,21 +15637,21 @@ async function createApplication(url, snapshot, server = false, browserLocation 
 				},
 				{
 					path: "admin-market",
-					component: () => import("./assets/AdminMarket-D4c95PxL.js"),
+					component: () => import("./assets/AdminMarket-DqZloCk_.js"),
 					meta: account
 				},
 				{
 					path: "admin/affiliate",
-					component: () => import("./assets/AffiliateAdmin-3rLYPlRB.js"),
+					component: () => import("./assets/AffiliateAdmin-GyJ75T7W.js"),
 					meta: account
 				},
 				{
 					path: "services",
-					component: () => import("./assets/SocialCatalog-B0PLKLN2.js")
+					component: () => import("./assets/SocialCatalog-MupjcbdF.js")
 				},
 				{
 					path: "service-simulation",
-					component: () => import("./assets/Portal-BAU6jEer.js"),
+					component: () => import("./assets/Portal-BVwQesYk.js"),
 					props: { page: "services" },
 					meta: account
 				},
@@ -15829,7 +15666,7 @@ async function createApplication(url, snapshot, server = false, browserLocation 
 				},
 				{
 					path: "admin",
-					component: () => import("./assets/AdminCenter-DgPvdeCv.js"),
+					component: () => import("./assets/AdminCenter-CNdYCPDe.js"),
 					meta: account
 				},
 				{
@@ -15853,7 +15690,7 @@ async function createApplication(url, snapshot, server = false, browserLocation 
 				},
 				{
 					path: ":pathMatch(.*)*",
-					component: () => import("./assets/NotFound-BQpV2pWJ.js")
+					component: () => import("./assets/NotFound-BS_VIZ1l.js")
 				}
 			]
 		}]
@@ -15973,4 +15810,4 @@ async function render(url, snapshot, context = {}) {
 	const { app } = await createApplication(url, snapshot, true);
 	return renderToString(app, context);
 }
-export { localizedPath as $, normalizeWebsiteSettings as A, sampleLabel as B, render$5 as C, AuthPasswordInput_default as D, authExtraCopy as E, catalogGameIdForSample as F, _plugin_vue_export_helper_default as G, syncedPackagesLabel as H, featuredGamesWithArt as I, displayLocale as J, LocaleLink_default as K, resolveGameArt as L, useRecentShopViews as M, matchesSocialOfferSearch as N, OfficialGameLogo_default as O, publicDetailRoute as P, locales$1 as Q, resolveSampleGameArt as R, cn$1 as S, AuthLayout_default as T, unavailableLabel as U, syncLabel as V, myAccountCopy as W, requestError as X, money as Y, localeCode as Z, EditorialSample_default as _, HomepageMarketsShowcase_default as a, useI18n as at, promotionStatus as b, businessMeta, workspacePlatforms as c, HomepageMarketCards_default as d, stripLocale as et, EmptyPanel_default as f, MediaCover_default as g, renderSlotFragments as h, business_pages_default as i, usePublicData as it, useSession as j, defaultWebsiteSettings as k, m03_hero_default as l, Primitive as m, productCategories as n, readDisplayTheme as nt, safeWorkspaceDestination as o, Button_default as p, api as q, thaiDate as r, render, remembersDisplay as rt, workspaceCategories as s, isValidShopSku as t, supportedLocale as tt, HomepageHero_default as u, contentStatus as v, GameArtCredits_default as w, useDuplicateGameNames as x, intersectsMonth as y, priceReviewLabel as z };
+export { remembersDisplay as $, normalizeWebsiteSettings as A, myAccountCopy as B, cn$1 as C, AuthPasswordInput_default as D, authExtraCopy as E, priceReviewLabel as F, money as G, LocaleLink_default as H, sampleLabel as I, locales$1 as J, requestError as K, syncLabel as L, useRecentShopViews as M, matchesSocialOfferSearch as N, GameTypographyCover_default as O, publicDetailRoute as P, readDisplayTheme as Q, syncedPackagesLabel as R, useDuplicateGameNames as S, AuthLayout_default as T, api as U, _plugin_vue_export_helper_default as V, displayLocale as W, stripLocale as X, localizedPath as Y, supportedLocale as Z, MediaCover_default as _, HomepageMarketsShowcase_default as a, intersectsMonth as b, businessMeta, workspacePlatforms as c, HomepageMarketCards_default as d, usePublicData as et, EmptyPanel_default as f, selectFeaturedGames as g, renderSlotFragments as h, business_pages_default as i, useSession as j, defaultWebsiteSettings as k, m03_hero_default as l, Primitive as m, productCategories as n, safeWorkspaceDestination as o, Button_default as p, localeCode as q, thaiDate as r, render, workspaceCategories as s, isValidShopSku as t, useI18n as tt, HomepageHero_default as u, EditorialSample_default as v, render$5 as w, promotionStatus as x, contentStatus as y, unavailableLabel as z };

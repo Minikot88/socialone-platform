@@ -8,6 +8,7 @@ import { customerSections } from './customer-data'
 import { adminSections } from './admin-data'
 import { contentSections } from './content-data'
 import type { GameArtSource } from '../services/game-art'
+import { v49Screens } from '../v49/screen-registry'
 
 interface Game extends GameArtSource { name: string; price: number | null; source?: string }
 
@@ -15,6 +16,8 @@ const Marketplace = defineAsyncComponent(() => import('./PreviewMarkets.vue'))
 const MembershipWorkspace = defineAsyncComponent(() => import('../components/MembershipWorkspace.vue'))
 const Classifieds = defineAsyncComponent(() => import('../components/GameAccountClassifieds.vue'))
 const Social = defineAsyncComponent(() => import('./PreviewSocial.vue'))
+const UtilityMarket = defineAsyncComponent(() => import('../v49/V49UtilityMarket.vue'))
+const V49WorkflowScreen = defineAsyncComponent(() => import('../v49/V49WorkflowScreen.vue'))
 const AuthSecurity = defineAsyncComponent(() => import('./PreviewAuthSecurity.vue'))
 const Customer = defineAsyncComponent(() => import('./PreviewCustomer.vue'))
 const MyAccount = defineAsyncComponent(() => import('../account/MyAccount.vue'))
@@ -30,6 +33,11 @@ const membershipPlan = computed(() => {
   if (route.query.item === 'member-sample-2') return 'hbo-hd'
   if (route.query.item === 'member-sample-3') return 'hbo-monthly'
   return undefined
+})
+const workflowScreen = computed(() => {
+  const missingPages = new Set(['games/uid-guide', 'games/review', 'games/processing', 'games/success', 'games/failed', 'social/hub', 'accounts/report', 'gear/offers'])
+  const key = `${selected.value.id}/${page.value}`
+  return missingPages.has(key) ? v49Screens.find(screen => screen.section === selected.value.id && screen.page === page.value) : undefined
 })
 const unifiedAccount = computed(() => selected.value.id === 'customer' && ['dashboard', 'profile', 'security', 'preferences', 'privacy'].includes(page.value))
 const games = shallowRef<Game[]>([])
@@ -62,7 +70,9 @@ watch(selected, ({ id }) => {
 <template>
   <PreviewShell :section="selected.id" :page="page" :sections="sections" :unified-account="unifiedAccount">
     <KeepAlive>
-      <Social v-if="selected.id === 'social'" :page="page" />
+      <V49WorkflowScreen v-if="workflowScreen" :screen="workflowScreen" />
+      <Social v-else-if="selected.id === 'social'" :page="page" />
+      <UtilityMarket v-else-if="selected.id === 'mobile' || selected.id === 'prepaid'" :market="selected.id" :page="page" />
       <Classifieds v-else-if="selected.id === 'accounts'" :preview-page="page" />
       <MembershipWorkspace v-else-if="selected.id === 'memberships'" preview :mode="membershipMode" :initial-plan="membershipPlan" />
       <Marketplace v-else-if="marketSections.some(item => item.id === selected.id)" :section="selected.id" :page="page" :games="games" :catalog-state="catalogState" @retry-catalog="loadPublicGames" />

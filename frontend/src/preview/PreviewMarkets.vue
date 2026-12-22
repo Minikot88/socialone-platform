@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { ArrowRight, BarChart3, CalendarDays, CheckCircle2, Clock3, Compass, ExternalLink, Flag, Gamepad2, Headphones, Heart, Keyboard, Layers, ListFilter, MessageCircle, Mouse, Search, ShieldCheck, ShoppingBag, Sparkles, Star, XCircle, ZoomIn } from 'lucide-vue-next'
+import { ArrowRight, BarChart3, CalendarDays, CheckCircle2, Clock3, Compass, ExternalLink, Flag, Gamepad2, Headphones, Heart, Keyboard, Layers, ListFilter, MessageCircle, Mouse, Search, ShieldCheck, ShoppingBag, Sparkles, Star, Tag, XCircle, ZoomIn } from 'lucide-vue-next'
 import LocaleLink from '../components/LocaleLink.vue'
 import GameCatalogBrowser from '../components/GameCatalogBrowser.vue'
 import { useDuplicateGameNames } from '../services/game-name-index'
@@ -75,8 +75,8 @@ const isGear = computed(() => market.value.id === 'gear')
 const isMembership = computed(() => market.value.id === 'memberships')
 const isAffiliate = computed(() => isGear.value || isMembership.value)
 const featuredSamples = ['account-sample-2', 'gear-sample-1', 'member-sample-2']
-const marketArt = { games: 'orbital-port', social: 'studio', accounts: 'jade-valley', gear: 'keyboard', memberships: 'membership-plus' }
-const marketIcons = { games: Gamepad2, social: BarChart3, accounts: Compass, gear: Headphones, memberships: ShoppingBag }
+const marketArt = { games: 'orbital-port', social: 'studio', accounts: 'jade-valley', gear: 'keyboard', memberships: 'membership-plus', mobile: 'studio', prepaid: 'planner' }
+const marketIcons = { games: Gamepad2, social: BarChart3, accounts: Compass, gear: Headphones, memberships: ShoppingBag, mobile: ShoppingBag, prepaid: Tag }
 const itemIcons = {
   'social-sample-1': CalendarDays, 'social-sample-2': MessageCircle, 'social-sample-3': BarChart3,
   'account-sample-1': Compass, 'account-sample-2': ShieldCheck, 'account-sample-3': Layers,
