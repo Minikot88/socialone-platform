@@ -1,3 +1,4 @@
+import { config } from '@vue/test-utils'
 import { DOMWrapper, enableAutoUnmount, flushPromises, mount } from '@vue/test-utils'
 import { shallowRef } from 'vue'
 import { createMemoryHistory, createRouter } from 'vue-router'
@@ -361,3 +362,7 @@ describe('Public affiliate offer discovery', () => {
     }
   })
 })
+
+// These component tests do not install a router for every mount.
+beforeEach(() => { config.global.stubs.RouterLink = true })
+afterEach(() => { delete config.global.stubs.RouterLink })

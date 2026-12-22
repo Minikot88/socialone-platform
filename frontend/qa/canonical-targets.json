@@ -16,8 +16,8 @@
   },
   {
     "id": 4,
-    "route": null,
-    "coverage": "missing"
+    "route": "/events/sample-friends-game-night",
+    "coverage": "candidate"
   },
   {
     "id": 5,
@@ -71,8 +71,8 @@
   },
   {
     "id": 15,
-    "route": null,
-    "coverage": "missing"
+    "route": "/services?service=demo-content",
+    "coverage": "candidate"
   },
   {
     "id": 16,
@@ -111,13 +111,13 @@
   },
   {
     "id": 23,
-    "route": null,
-    "coverage": "missing"
+    "route": "/offers/gear?offer=101",
+    "coverage": "candidate"
   },
   {
     "id": 24,
-    "route": null,
-    "coverage": "missing"
+    "route": "/offers/gear?compare=1",
+    "coverage": "candidate"
   },
   {
     "id": 25,
@@ -131,13 +131,13 @@
   },
   {
     "id": 27,
-    "route": null,
-    "coverage": "missing"
+    "route": "/offers/membership?offer=201",
+    "coverage": "candidate"
   },
   {
     "id": 28,
-    "route": null,
-    "coverage": "missing"
+    "route": "/offers/membership?compare=1",
+    "coverage": "candidate"
   },
   {
     "id": 29,
@@ -211,13 +211,13 @@
   },
   {
     "id": 43,
-    "route": null,
-    "coverage": "missing"
+    "route": "/referral",
+    "coverage": "candidate"
   },
   {
     "id": 44,
-    "route": null,
-    "coverage": "missing"
+    "route": "/checkin",
+    "coverage": "candidate"
   },
   {
     "id": 45,
@@ -271,8 +271,8 @@
   },
   {
     "id": 55,
-    "route": null,
-    "coverage": "missing"
+    "route": "/news/sample-strategy-after-a-patch",
+    "coverage": "candidate"
   },
   {
     "id": 56,
@@ -281,8 +281,8 @@
   },
   {
     "id": 57,
-    "route": null,
-    "coverage": "missing"
+    "route": "/skins/sample-skin-comet-pilot",
+    "coverage": "candidate"
   },
   {
     "id": 58,
@@ -291,8 +291,8 @@
   },
   {
     "id": 59,
-    "route": null,
-    "coverage": "missing"
+    "route": "/events/sample-friends-game-night",
+    "coverage": "candidate"
   },
   {
     "id": 60,
@@ -386,8 +386,8 @@
   },
   {
     "id": 78,
-    "route": null,
-    "coverage": "missing"
+    "route": "/admin/sync-history",
+    "coverage": "candidate"
   },
   {
     "id": 79,
@@ -411,8 +411,8 @@
   },
   {
     "id": 83,
-    "route": null,
-    "coverage": "missing"
+    "route": "/admin/game-accounts",
+    "coverage": "candidate"
   },
   {
     "id": 84,
@@ -431,8 +431,8 @@
   },
   {
     "id": 87,
-    "route": null,
-    "coverage": "missing"
+    "route": "/admin/product-feeds",
+    "coverage": "candidate"
   },
   {
     "id": 88,

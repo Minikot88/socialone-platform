@@ -7,7 +7,7 @@ import { PublicKey, type PublicData } from '../app/public-data'
 import type { SocialOffer } from '../app/features/social-services/services/social-catalog'
 
 const route = reactive<{ query: Record<string, string> }>({ query: {} })
-vi.mock('vue-router', () => ({ useRoute: () => route }))
+vi.mock('vue-router', () => ({ useRoute: () => route, useRouter: () => ({ push: vi.fn(), replace: vi.fn() }) }))
 
 function service(id: string, price: number, platform = 'Web', category = 'Design'): SocialOffer {
   return {

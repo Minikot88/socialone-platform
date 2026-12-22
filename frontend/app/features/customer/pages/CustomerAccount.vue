@@ -7,7 +7,7 @@ import { api } from '../../../adapters/http/api'
 import { thaiDate } from '../../../services/market'
 import { useSession } from '../../../stores/session'
 
-type Page = 'profile' | 'settings' | 'security' | 'sessions' | 'changePassword' | 'membership'
+type Page = 'profile' | 'settings' | 'security' | 'sessions' | 'changePassword' | 'membership' | 'referral' | 'checkin'
 interface Benefits {
   membership: { label: string; discount: number }; checkin_days: number; checked_in_today: boolean
   referrals: number; referral_code: string; activity_points: number; points_policy: string
@@ -32,7 +32,18 @@ const busy = ref(false)
 const ready = ref(false)
 const status = ref('')
 const error = ref('')
+const copyStatus = ref('')
 let loadRevision = 0
+
+async function copyReferral() {
+  if (!benefits.value?.referral_code) return
+  try {
+    await navigator.clipboard.writeText(benefits.value.referral_code)
+    copyStatus.value = locale.value === 'th' ? 'คัดลอกรหัสแล้ว' : 'Code copied'
+  } catch {
+    copyStatus.value = locale.value === 'th' ? 'กรุณาเลือกรหัสเพื่อคัดลอก' : 'Select the code to copy it'
+  }
+}
 
 async function load(request = loadRevision) {
   if (props.page === 'settings') {
@@ -53,7 +64,7 @@ async function load(request = loadRevision) {
     if (request !== loadRevision) return
     sessions.value = result.sessions
   }
-  if (props.page === 'membership') {
+  if (['membership', 'referral', 'checkin'].includes(props.page)) {
     ready.value = false
     const result = await api<Benefits>('market/account/benefits')
     if (request !== loadRevision) return
@@ -150,8 +161,22 @@ onMounted(() => void loadPage())
       <button v-if="!item.current" :disabled="busy" @click="save('customer/sessions/revoke', { session_id: item.public_id })">{{ t('customer.revoke') }}</button>
     </li></ul>
   </section>
+  <section v-if="page === 'referral' && benefits" class="surface space-y-3 customer-account-panel">
+    <h2>{{ t('customer.referral') }}</h2>
+    <label>{{ t('ui.referral') }}<input :value="benefits.referral_code" readonly @focus="($event.target as HTMLInputElement).select()"></label>
+    <p>{{ t('customer.referred', { count: benefits.referrals }) }}</p>
+    <button type="button" @click="copyReferral">{{ locale === 'th' ? 'คัดลอกรหัส' : 'Copy code' }}</button>
+    <p v-if="copyStatus" role="status">{{ copyStatus }}</p>
+  </section>
+  <section v-if="page === 'checkin' && benefits" class="surface space-y-3 customer-account-panel">
+    <h2>{{ t('customer.checkin') }}</h2>
+    <p>{{ t('customer.activityPoints', { points: benefits.activity_points, days: benefits.checkin_days }) }}</p>
+    <p>{{ benefits.points_policy }}</p>
+    <button class="primary" :disabled="busy || benefits.checked_in_today" @click="save('checkin', {})">{{ t(benefits.checked_in_today ? 'customer.checkedIn' : 'customer.checkin') }}</button>
+  </section>
   <template v-if="page === 'membership' && benefits">
     <section class="surface space-y-3 customer-account-panel">
+      <div class="button-row"><LocaleLink to="/referral">{{ t('customer.referral') }}</LocaleLink><LocaleLink to="/checkin">{{ t('customer.checkin') }}</LocaleLink></div>
       <h2>{{ benefits.membership.label }} · {{ t('customer.memberDiscount', { discount: benefits.membership.discount }) }}</h2>
       <p>{{ t('customer.activityPoints', { points: benefits.activity_points, days: benefits.checkin_days }) }}</p>
       <p>{{ t('customer.pointsPolicy') }}</p>

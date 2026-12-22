@@ -7,6 +7,8 @@ import {
   MessageCircle, MessagesSquare, RotateCcw, Search, ShieldCheck, Shirt, SlidersHorizontal, Star,
 } from 'lucide-vue-next'
 import { useI18n } from 'vue-i18n'
+import { useSession } from '../../../stores/session'
+import LocaleLink from '../../../components/navigation/LocaleLink.vue'
 import { api } from '../../../adapters/http/api'
 import type { Game } from '../../../adapters/http/api'
 import { sampleLabel } from '../../../services/sample-label'
@@ -61,6 +63,7 @@ const heroFeatures = computed(() => [
   { icon: MessagesSquare, label: t('common.gameAccountContactSeller') },
 ])
 const route = useRoute()
+const session = useSession()
 const router = useRouter()
 const [DefineListing, ListingContent] = createReusableTemplate<{ item: GameAccountListing; expanded: boolean }>()
 const selectedId = computed(() => {
@@ -445,6 +448,10 @@ onUnmounted(() => viewportQuery?.removeEventListener('change', updateViewport))
             {{ t('common.loadError') }} <button type="button" @click="loadDetail">{{ t('ui.retry') }}</button>
           </p>
           <p v-else role="status">{{ t('ui.loadingGames') }}</p>
+          <LocaleLink v-if="detail && session.account?.role === 'customer' && !detail.is_sample"
+            :to="{ path: '/support', query: { listing: String(detail.id) } }">
+            {{ locale === 'th' ? 'รายงานประกาศ' : 'Report listing' }}
+          </LocaleLink>
         </DialogContent>
       </Dialog>
 

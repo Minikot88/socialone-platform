@@ -1,0 +1,47 @@
+[
+  {
+    "engine": "chromium",
+    "test": "admin service draft persists after reload",
+    "result": "PASS"
+  },
+  {
+    "engine": "chromium",
+    "test": "admin review approval persists after reload",
+    "result": "PASS"
+  },
+  {
+    "engine": "chromium",
+    "test": "affiliate network persists after reload",
+    "result": "PASS"
+  },
+  {
+    "engine": "firefox",
+    "test": "admin service draft persists after reload",
+    "result": "PASS"
+  },
+  {
+    "engine": "firefox",
+    "test": "admin review approval persists after reload",
+    "result": "PASS"
+  },
+  {
+    "engine": "firefox",
+    "test": "affiliate network persists after reload",
+    "result": "PASS"
+  },
+  {
+    "engine": "webkit",
+    "test": "admin service draft persists after reload",
+    "result": "PASS"
+  },
+  {
+    "engine": "webkit",
+    "test": "admin review approval persists after reload",
+    "result": "PASS"
+  },
+  {
+    "engine": "webkit",
+    "test": "affiliate network persists after reload",
+    "result": "PASS"
+  }
+]

@@ -12,7 +12,7 @@ for (const [engine, type] of Object.entries({ chromium, firefox, webkit })) {
   const browser = await type.launch()
   const page = await browser.newPage()
   try {
-    const response = await page.goto(base + '/th/events/demo-events')
+    const response = await page.goto(base + '/th/events/sample-friends-game-night')
     assert.equal(response?.status(), 200)
     await page.locator('.editorial-detail h1').getByText('กิจกรรมเกมประจำเดือน').waitFor()
     await page.locator('.editorial-detail a').first().click()

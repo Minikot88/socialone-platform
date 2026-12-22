@@ -1,4 +1,8 @@
-# SOCIALONE — MASTER DEVELOPMENT & ARCHITECTURE MIGRATION V4
+#
+## Frontend acceptance — 2026-12-22
+
+สถานะ PARTIAL บน main ใช้ Nuxt 4 ตามโครงสร้างอนุมัติ เพิ่ม workflow และหลักฐานทดสอบใน [Frontend acceptance](frontend/FRONTEND_COMPLETE_ACCEPTANCE_20261222.md) ผล layout ผ่าน 9,690 จาก 11,220 กรณี ยังขาด 1,530 กรณี ต้องตรวจ visual และ action ต่อ ไม่มีการเปลี่ยน Backend, Database หรือ Infrastructure
+ SOCIALONE — MASTER DEVELOPMENT & ARCHITECTURE MIGRATION V4
 
 ## Approved application structure — 2026-12-22
 

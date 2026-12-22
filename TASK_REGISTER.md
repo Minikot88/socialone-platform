@@ -1,3 +1,7 @@
+## Frontend acceptance — 2026-12-22
+
+งานค้างคือ mapping และ state ของ 15 IDs, action inventory และ visual parity เต็มขอบเขต ดู [หลักฐาน](frontend/FRONTEND_COMPLETE_ACCEPTANCE_20261222.md)
+
 ## 15 Dec 2026 · Provider integration and authenticated fixture checks
 
 ทะเบียนเดิม 39 IDs: 6 DONE / 30 PARTIAL / 3 BLOCKED (ปิด 6/39 = 15.4%) รอบนี้ไม่เปลี่ยนสถานะของ MKT-03, MKT-04, V4-09 หรือ V4-11. A04 ตรวจรายการ 24term ปัจจุบันและเฉพาะรายละเอียดแพ็กเกจเป้าหมายก่อนอ่าน Balance หรือสร้าง hold. A05 แยกจำนวน `catalog_visible` ที่ผ่านเกณฑ์เดียวกับหน้าร้านจาก `published` ใน workflow. A21 ตรวจล็อกอินและธุรกรรมจำลองใน SQLite/ASGI แยกจาก Main. A12 ไม่พบหลักฐานสิทธิ์ภาพใหม่. A24 รับเฉพาะการอัปเดต backend/worker/scheduler บน Local Main ที่ schema เดิม. ผลจริงและข้อจำกัดอยู่ใน V4 Execution Report รอบเดียวกัน.

@@ -353,6 +353,10 @@ onMounted(async () => {
       </label>
       <LocaleLink v-if="rights.includes('catalog') || rights.includes('publish')" class="admin-affiliate-link"
         to="/admin/affiliate">{{ $t('affiliateAdmin.title') }}</LocaleLink>
+      <LocaleLink v-if="rights.includes('catalog') || rights.includes('publish')" class="admin-affiliate-link"
+        to="/admin/game-accounts">{{ locale === 'th' ? 'จัดการประกาศไอดีเกม' : 'Game account listings' }}</LocaleLink>
+      <LocaleLink v-if="rights.includes('catalog')" class="admin-affiliate-link" to="/admin/product-feeds">Product feeds</LocaleLink>
+      <LocaleLink v-if="rights.includes('provider')" class="admin-affiliate-link" to="/admin/sync-history">{{ locale === 'th' ? 'ประวัติการซิงก์' : 'Sync history' }}</LocaleLink>
     </nav>
     <nav class="surface business-admin-nav" :aria-label="label('navigation')">
       <div v-for="group in groups" :key="group.label">
@@ -366,6 +370,10 @@ onMounted(async () => {
       <button v-for="item in controls" :key="item" type="button" :aria-current="active === item ? 'page' : undefined" @click="navigate(item)">{{ controlName(item) }}</button>
       <LocaleLink v-if="rights.includes('catalog') || rights.includes('publish')" class="admin-affiliate-link"
         to="/admin/affiliate">{{ $t('affiliateAdmin.title') }}</LocaleLink>
+      <LocaleLink v-if="rights.includes('catalog') || rights.includes('publish')" class="admin-affiliate-link"
+        to="/admin/game-accounts">{{ locale === 'th' ? 'จัดการประกาศไอดีเกม' : 'Game account listings' }}</LocaleLink>
+      <LocaleLink v-if="rights.includes('catalog')" class="admin-affiliate-link" to="/admin/product-feeds">Product feeds</LocaleLink>
+      <LocaleLink v-if="rights.includes('provider')" class="admin-affiliate-link" to="/admin/sync-history">{{ locale === 'th' ? 'ประวัติการซิงก์' : 'Sync history' }}</LocaleLink>
     </nav>
     <component v-if="isControl" :is="controlComponents[active as Control]" />
     <section v-else class="surface business-admin-panel" :aria-busy="active === 'system' ? undefined : busy">

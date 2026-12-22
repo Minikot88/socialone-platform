@@ -1,7 +1,8 @@
 import { buildStorefrontSearchResults, filterStorefrontSearchResults, type StorefrontSearchKind } from '../../features/catalog/services/storefront-search'
 import { localeCode } from '../../i18n'
 import { localAdminResponse } from './local-admin'
-import { localAffiliateResponse } from './local-affiliate'
+import { localGameAccountAdmin } from './local-game-account-admin'
+import { localAffiliatePublicResponse, localAffiliateResponse } from './local-affiliate'
 import type { Game } from '../http/api'
 import type { PublicData } from '../../public-data'
 import type { Article, Product } from '../../services/market'
@@ -45,9 +46,15 @@ const games: Game[] = [
 const products: Product[] = [{ id: 1, sku: 'DEMO-KEYBOARD', name: 'Mechanical Gaming Keyboard',
   game: '', category: 'license', platform: 'PC', description: 'สินค้าแสดงตัวอย่างสำหรับตรวจหน้าร้าน',
   region: 'TH', warranty: 'ตัวอย่าง', price: 229000, stock: 10, featured: true, is_sample: true, image: controller }]
-const articles: Article[] = [{ slug: 'demo-events', title: 'กิจกรรมเกมประจำเดือน', summary: 'ตัวอย่างปฏิทินกิจกรรม',
+const articles: Article[] = [{ slug: 'sample-friends-game-night', title: 'กิจกรรมเกมประจำเดือน', summary: 'ตัวอย่างปฏิทินกิจกรรม',
   body: 'ติดตามกิจกรรมและข่าวสารเกมได้ที่นี่', category: 'event', game: 'RoV', region: 'TH', source_url: null,
-  verified: false, starts_at: '2026-12-01T00:00:00Z', ends_at: '2027-12-31T23:59:00Z', publish_at: '2026-12-01T00:00:00Z', is_sample: true, image: rov }]
+  verified: false, starts_at: '2026-12-01T00:00:00Z', ends_at: '2027-12-31T23:59:00Z', publish_at: '2026-12-01T00:00:00Z', is_sample: true, image: rov },
+  { slug: 'sample-skin-comet-pilot', title: 'Comet Pilot', summary: 'ตัวอย่างรายละเอียดสกิน', body: 'ชุดนักบินธีมดาวหาง',
+    category: 'skin', game: 'RoV', region: 'TH', source_url: null, verified: false, starts_at: '2026-12-01T00:00:00Z',
+    ends_at: '2027-12-31T23:59:00Z', publish_at: '2026-12-01T00:00:00Z', is_sample: true, image: rov },
+  { slug: 'sample-strategy-after-a-patch', title: 'กลยุทธ์หลังอัปเดตเกม', summary: 'ตัวอย่างบทความเกม',
+    body: 'ทบทวนการเปลี่ยนแปลงก่อนเลือกกลยุทธ์', category: 'news', game: 'RoV', region: 'TH', source_url: null,
+    verified: false, starts_at: null, ends_at: null, publish_at: '2026-12-01T00:00:00Z', is_sample: true, image: rov }]
 
 export function localCatalogResponse(route: string, options?: { body: object }): unknown {
   const url = new URL(route, 'http://local.invalid/')
@@ -61,13 +68,27 @@ export function localCatalogResponse(route: string, options?: { body: object }):
       pricing_verified: false, purchasable: false }],
   } satisfies PublicData['catalog']
   const shop = { products, recommended: products }
+  const publicAffiliate = localAffiliatePublicResponse(route)
+  if (publicAffiliate !== undefined && !options) return publicAffiliate
   if (localRole() === 'admin') {
+    if (path === 'admin-center/provider-operations' && !options) return {
+      providers: [{ id: '24term', name: '24Term' }, { id: '24social', name: '24Social' }],
+      sync: { '24term': [], '24social': [] }, errors: [], price_changes: [], mode: 'LOCAL_FIXTURE', live_calls: false,
+    }
+    const listings = localGameAccountAdmin(route, options?.body)
+    if (listings !== undefined) return listings
     const affiliate = localAffiliateResponse(route, options?.body)
     if (affiliate !== undefined) return affiliate
     const response = localAdminResponse(route, options?.body)
     if (response !== undefined) return response
   }
   if (localRole() === 'customer') {
+    const orderDetail = path === 'game-order-detail' && !options ? url.searchParams.get('id') : null
+    if (orderDetail) {
+      const order = localGameHistory().find(item => String(item.id) === orderDetail)
+      if (!order) throw new Error('Order not found')
+      return { order, events: [{ status: order.status, created: order.created }] }
+    }
     if (path === 'shop/wishlist' && !options) {
       const ids = readLocalCustomer().wishlist
       return { ids, products: products.filter(product => ids.includes(product.id)) }
@@ -120,7 +141,11 @@ export function localCatalogResponse(route: string, options?: { body: object }):
   if (path === 'market/render-snapshot') {
     const page = url.searchParams.get('path') ?? ''
     const game = /^games\/(\d+)$/.exec(page)
-    const detail = game ? games.find(item => item.id === Number(game[1])) : undefined
+    const news = /^news\/([^/]+)$/.exec(page)
+    const product = /^shop\/([^/]+)$/.exec(page)
+    const detail = game ? games.find(item => item.id === Number(game[1]))
+      : news ? articles.find(item => item.slug === news[1] && !['event', 'skin', 'promotion'].includes(item.category))
+      : product ? products.find(item => item.sku === decodeURIComponent(product[1]!)) : undefined
     return { locale: url.searchParams.get('locale') ?? 'th', page, fixtures: true, catalog, shop, articles,
       faq: [], locales: [], ...(detail ? { detail: { ...detail } } : {}) } satisfies PublicData
   }

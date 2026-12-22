@@ -1,4 +1,8 @@
-# Roadmap
+#
+## Frontend acceptance — 2026-12-22
+
+ดำเนินการตรวจ state ที่ขาด ตรวจ action และ visual รายหน้าต่อจาก [ผลล่าสุด](frontend/FRONTEND_COMPLETE_ACCEPTANCE_20261222.md) ก่อนเปลี่ยนสถานะเป็น PASS
+ Roadmap
 
 ## ลำดับงานต่อจาก V4
 

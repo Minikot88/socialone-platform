@@ -40,6 +40,7 @@ interface Sources {
 }
 interface FieldsByKind { networks: NetworkFields; partners: PartnerFields; feeds: FeedFields }
 type Kind = keyof FieldsByKind
+const props = defineProps<{ initialKind?: Kind }>()
 type Draft = { [K in Kind]: { kind: K; id?: number; fields: FieldsByKind[K] } }[Kind]
 
 const { t: global, locale } = useI18n({ useScope: 'global' })
@@ -47,7 +48,7 @@ const { t } = useI18n<Record<string, string>, string>({ useScope: 'local', missi
 
 const session = useSession()
 const kinds = ['networks', 'partners', 'feeds'] as const
-const kind = ref<Kind>('networks')
+const kind = ref<Kind>(props.initialKind ?? 'networks')
 const sources = ref<Sources>()
 const draft = ref<Draft>()
 const editor = ref<HTMLFormElement>()

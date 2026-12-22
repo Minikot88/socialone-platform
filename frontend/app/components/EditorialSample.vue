@@ -40,7 +40,7 @@ const small = computed(() => photos['../assets/editorial/' + props.slug + '-320.
 .editorial-sample-art span:nth-child(1) { width: 10rem; height: 10rem; inset: -3rem -1rem auto auto; box-shadow: 0 0 2.5rem rgb(34 211 238 / 45%); }
 .editorial-sample-art span:nth-child(2) { width: 7rem; height: 7rem; inset: auto auto -3rem 18%; box-shadow: 0 0 2rem rgb(124 58 237 / 45%); }
 .editorial-sample-art span:nth-child(3) { width: 3.5rem; height: 3.5rem; inset: 24% auto auto 42%; border-color: rgb(255 255 255 / 46%); transform: rotate(45deg); }
-.editorial-sample span {
+.editorial-sample > span {
   padding: .3rem .55rem;
   border-radius: .45rem;
   background: var(--soft);

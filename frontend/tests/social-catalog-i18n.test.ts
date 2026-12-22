@@ -12,7 +12,8 @@ const apiMock = vi.hoisted(() => vi.fn())
 const readSource = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8')
 const socialCatalogStyles = readSource('../app/assets/css/social-catalog.css')
 const route = reactive<{ query: Record<string, string> }>({ query: {} })
-vi.mock('vue-router', () => ({ useRoute: () => route }))
+vi.mock('vue-router', async importOriginal => ({ ...await importOriginal<typeof import('vue-router')>(),
+  useRoute: () => route, useRouter: () => ({ push: vi.fn(), replace: vi.fn() }) }))
 vi.mock('../app/adapters/http/api', async importOriginal => ({
   ...await importOriginal<typeof import('../app/adapters/http/api')>(),
   api: apiMock,

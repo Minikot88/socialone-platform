@@ -128,7 +128,8 @@ it('uses the deep-linked package for review and requires a new choice when a lin
   uid.dispatchEvent(new Event('input', { bubbles: true }))
   uid.form!.dispatchEvent(new Event('submit', { cancelable: true }))
   await vi.waitFor(() => expect(quoteBody).toMatchObject({ package_id: 27, uid: '000012' }))
-  await vi.waitFor(() => expect(document.querySelector('main .topup-review')?.textContent).toContain('Second package · UID 000012'))
+  await vi.waitFor(() => expect(document.querySelector('main .topup-review')?.textContent).toContain('Second package'))
+  expect(Array.from(document.querySelectorAll('main .topup-review dd')).map(el => el.textContent)).toContain('000012')
 
   await router.push('/th/games?game=17#package-23')
   await vi.waitFor(() => expect(document.querySelector<HTMLSelectElement>('main select')?.value).toBe('23'))
@@ -205,7 +206,7 @@ it('sends the exact player UID when requesting a review', async () => {
   input.dispatchEvent(new Event('input', { bubbles: true }))
   input.form!.dispatchEvent(new Event('submit', { cancelable: true }))
   await vi.waitFor(() => expect(quoteBody).toEqual({ package_id: 23, uid: '000012', coupon: '' }))
-  await vi.waitFor(() => expect(document.querySelector('main [aria-live="polite"]')?.textContent ?? '').toContain('UID 000012'))
+  await vi.waitFor(() => expect(document.querySelector('main .topup-review')?.textContent ?? '').toContain('000012'))
 })
 
 it.each([200, 409])('ignores a pending quote (HTTP %i) when the router selects another game', async (status) => {

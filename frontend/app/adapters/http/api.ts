@@ -102,7 +102,7 @@ export function observeUnauthorized(capture: CaptureSessionCheck) {
 
 export async function api<T>(
   route: string,
-  options?: { body: object; csrf?: string },
+  options?: { body: object; csrf?: string; method?: 'POST' | 'PUT' },
 ): Promise<T> {
   if (import.meta.env.VITE_LOCAL_FRONTEND === '1') {
     if (typeof window !== 'undefined' && !['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname)) {
@@ -120,7 +120,7 @@ export async function api<T>(
     // These routes establish or inspect an identity rather than requiring one.
     const checkSession = ['login', 'register', 'me'].includes(route) ? undefined : captureSessionCheck?.()
     const response = await fetch('/api/v1/' + route, {
-      method: options ? 'POST' : 'GET',
+      method: options ? options.method ?? 'POST' : 'GET',
       credentials: 'same-origin',
       redirect: 'error',
       signal: AbortSignal.timeout(15000),
