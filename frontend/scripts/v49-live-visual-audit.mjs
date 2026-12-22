@@ -23,7 +23,7 @@ video{visibility: hidden!important}
 `
 
 export function localPathFor(screen) {
-  return `/v4/preview/${screen.section}/${screen.page}`
+  return `/v4/preview/v49/${screen.id}`
 }
 
 export function buildVisualCases(screens) {
@@ -183,6 +183,15 @@ class DevToolsSession {
     })()`, true)
   }
 
+  async waitForSelector(selector, timeoutMs = 10000) {
+    const started = Date.now()
+    while (Date.now() - started < timeoutMs) {
+      if (await this.evaluate(`!!document.querySelector(${JSON.stringify(selector)})`)) return
+      await sleep(50)
+    }
+    throw new Error(`Selector ${selector} did not appear within ${timeoutMs}ms`)
+  }
+
   async viewport(viewport) {
     await this.send('Emulation.setDeviceMetricsOverride', {
       width: viewport.width,
@@ -295,7 +304,7 @@ async function runShardedAudit(options) {
 
   for (const [index, shard] of shards.entries()) {
     const shardNumber = String(index + 1).padStart(2, '0')
-    const shardOutput = join(artifactDir, `baseline.shard-${shardNumber}.json`)
+    const shardOutput = options.output.replace(/\.json$/i, `.shard-${shardNumber}.json`)
     console.log(`Starting visual shard ${index + 1}/${shards.length}: ${shard.theme}/${shard.viewport.name}/screens-${shard.screens[0].id}-${shard.screens.at(-1).id}`)
     const args = [
       '--mode', options.mode,
@@ -392,7 +401,11 @@ async function main() {
   const themes = options.themeFilter?.length ? THEMES.filter(theme => options.themeFilter.includes(theme)) : THEMES
   const artifactDir = dirname(options.output)
   mkdirSync(artifactDir, { recursive: true })
-  const keep = new Set(['1-light-desktop', '72-dark-desktop', '107-light-mobile', '110-dark-tablet'])
+  const keep = new Set([
+    '1-light-desktop', '4-light-mobile', '25-light-mobile', '29-light-desktop', '29-light-mobile', '31-light-mobile',
+    '34-light-mobile', '36-light-desktop', '56-light-tablet', '72-dark-desktop',
+    '107-light-mobile', '110-dark-tablet',
+  ])
   const results = []
   const runtimeErrors = { live: [], local: [] }
 
@@ -424,6 +437,7 @@ async function main() {
             await localSession.evaluate(`history.pushState({},'',${JSON.stringify(localPathFor(screen))});dispatchEvent(new PopStateEvent('popstate'))`)
             await localSession.settle()
           }
+          await localSession.waitForSelector('[data-canonical-screen]')
 
           const [livePng, localPng, liveStructure, localStructure] = await Promise.all([
             liveSession.screenshot(), localSession.screenshot(), liveSession.structure(), localSession.structure(),
@@ -479,4 +493,5 @@ async function main() {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   await main()
+  process.exit(0)
 }

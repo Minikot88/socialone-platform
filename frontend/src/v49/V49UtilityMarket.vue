@@ -6,11 +6,12 @@ import utilityBrands from '../assets/v49/utility-brand-sketches.png'
 const props = defineProps<{ market: 'mobile' | 'prepaid'; page: string }>()
 const store = useV49MockStore()
 const phone = ref('')
+const network = ref<'AIS' | 'TRUE' | 'DTAC'>('AIS')
 const selectedId = ref(props.market === 'mobile' ? 'mobile-100' : 'prepaid-300')
 const error = ref('')
 const notice = ref('')
 const submittedRequest = ref('')
-const items = computed(() => store.repositories.catalog.list().filter(item => item.market === props.market))
+const items = computed(() => store.repositories.catalog.listPublished(props.market))
 const selected = computed(() => items.value.find(item => item.id === selectedId.value))
 const money = (minor: number) => new Intl.NumberFormat('th-TH', { style: 'currency', currency: 'THB' }).format(minor / 100)
 
@@ -65,6 +66,13 @@ function buyNow() {
         </label>
       </fieldset>
       <aside class="v49-utility__summary">
+        <label v-if="market === 'mobile'">เครือข่าย
+          <select v-model="network">
+            <option value="AIS">AIS (ตัวอย่าง)</option>
+            <option value="TRUE">TRUE (ตัวอย่าง)</option>
+            <option value="DTAC">DTAC (ตัวอย่าง)</option>
+          </select>
+        </label>
         <label v-if="market === 'mobile'">เบอร์มือถือ
           <input v-model="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="12" placeholder="0812345678">
         </label>

@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-21T15:19:25.575Z",
-  "baseUrl": "http://127.0.0.1:5173/v4/preview/v49",
+  "generatedAt": "2026-12-21T17:23:08.511Z",
+  "baseUrl": "http://127.0.0.1:5174/v4/preview/v49",
   "chrome": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
   "canonicalRoutes": 110,
   "viewports": [
@@ -54,7 +54,7 @@
       "detail": {
         "ok": true,
         "invalid": true,
-        "status": "เพิ่มแพ็กเกจตัวอย่างลงตะกร้าแล้ว"
+        "status": "เพิ่มแพ็กเกจตัวอย่างลงตะกร้าแล้ว (1 บัญชี)"
       }
     },
     {

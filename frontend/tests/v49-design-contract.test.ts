@@ -10,14 +10,17 @@ import V49Review from '../src/v49/V49Review.vue'
 const themeKey = 'socialone-v49-theme'
 const global = () => ({
   plugins: [createPinia()],
-  stubs: { RouterLink: { props: ['to'], template: '<a :href="String(to)"><slot /></a>' } },
+  stubs: {
+    PreviewShell: { template: '<div class="preview-shell"><slot /></div>' },
+    RouterLink: { props: ['to'], template: '<a :href="String(to)"><slot /></a>' },
+  },
 })
 
 describe('V49 design contract', () => {
   beforeEach(() => localStorage.clear())
 
   it('offers an explicit theme control and persists the selected theme', async () => {
-    const page = mount(V49CanonicalScreen, { props: { screenId: 1 }, global: global() })
+    const page = mount(V49CanonicalScreen, { props: { screenId: 1, diagnostics: true }, global: global() })
 
     expect(page.get('[data-v49-theme]').attributes('data-v49-theme')).toBe('light')
     await page.get('[data-action="toggle-theme"]').trigger('click')
@@ -28,14 +31,14 @@ describe('V49 design contract', () => {
 
   it('restores the saved theme on a fresh screen mount', () => {
     localStorage.setItem(themeKey, 'dark')
-    const page = mount(V49CanonicalScreen, { props: { screenId: 110 }, global: global() })
+    const page = mount(V49CanonicalScreen, { props: { screenId: 110, diagnostics: true }, global: global() })
 
     expect(page.get('[data-v49-theme]').attributes('data-v49-theme')).toBe('dark')
     expect(page.get('[data-action="toggle-theme"]').attributes('aria-pressed')).toBe('true')
   })
 
   it('keeps the canonical navigation and primary actions keyboard reachable', () => {
-    const page = mount(V49CanonicalScreen, { props: { screenId: 79 }, global: global() })
+    const page = mount(V49CanonicalScreen, { props: { screenId: 79, diagnostics: true }, global: global() })
 
     expect(page.get('nav').attributes('aria-label')).toBeTruthy()
     expect(page.get('[data-action="toggle-theme"]').element.tagName).toBe('BUTTON')
@@ -61,6 +64,7 @@ describe('V49 design contract', () => {
     const css = readFileSync(resolve(process.cwd(), 'src/v49/v49.css'), 'utf8')
 
     expect(css).toContain("[data-v49-theme='dark']")
+    expect(css).toContain('.preview-shell--dark .v49-canonical')
     expect(css).toContain(':focus-visible')
     expect(css).toContain('min-block-size: 2.75rem')
     expect(css).toContain('@media (prefers-reduced-motion: reduce)')

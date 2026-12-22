@@ -23,8 +23,8 @@ describe('V49 live visual audit contract', () => {
     expect(audit.THEMES).toEqual(['light', 'dark'])
     expect(cases).toHaveLength(660)
     expect(new Set(cases.map((item: { screenId: number }) => item.screenId))).toHaveLength(110)
-    expect(cases[0]).toMatchObject({ screenId: 1, theme: 'light', viewport: 'desktop', livePath: '/#1', localPath: '/v4/preview/home/overview' })
-    expect(cases.at(-1)).toMatchObject({ screenId: 110, theme: 'dark', viewport: 'mobile', livePath: '/#110', localPath: '/v4/preview/admin/prepaid' })
+    expect(cases[0]).toMatchObject({ screenId: 1, theme: 'light', viewport: 'desktop', livePath: '/#1', localPath: '/v4/preview/v49/1' })
+    expect(cases.at(-1)).toMatchObject({ screenId: 110, theme: 'dark', viewport: 'mobile', livePath: '/#110', localPath: '/v4/preview/v49/110' })
   })
 
   it('freezes visual noise and computes a real pixel mismatch ratio', async () => {
@@ -63,6 +63,13 @@ describe('V49 live visual audit contract', () => {
     expect(source).not.toContain('location.reload()')
   })
 
+  it('waits for the canonical Vue screen before capturing local pixels', () => {
+    const source = readFileSync(scriptPath, 'utf8')
+
+    expect(source).toContain('async waitForSelector(selector')
+    expect(source).toContain("await localSession.waitForSelector('[data-canonical-screen]')")
+  })
+
   it('times out stalled Chrome DevTools operations with the operation name', async () => {
     if (!existsSync(scriptPath)) return
     const audit = await import(pathToFileURL(scriptPath).href)
@@ -98,5 +105,12 @@ describe('V49 live visual audit contract', () => {
     const chunks = audit.chunkScreens(Array.from({ length: 17 }, (_, index) => ({ id: index + 1 })), 8)
     expect(chunks.map(chunk => chunk.length)).toEqual([8, 8, 1])
     expect(chunks.flat().map(screen => screen.id)).toEqual(Array.from({ length: 17 }, (_, index) => index + 1))
+  })
+
+  it('keeps before and after shard artifacts independently and exits completed Chrome children', () => {
+    const source = readFileSync(scriptPath, 'utf8')
+
+    expect(source).toContain("options.output.replace(/\\.json$/i, `.shard-${shardNumber}.json`)")
+    expect(source).toContain('process.exit(0)')
   })
 })
