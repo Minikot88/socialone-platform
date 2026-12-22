@@ -1,6 +1,6 @@
 import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
-import GameTypographyCover from '../src/components/GameTypographyCover.vue'
+import GameTypographyCover from '../app/features/game-topup/components/GameTypographyCover.vue'
 
 describe('the shared game typography cover', () => {
   it.each([

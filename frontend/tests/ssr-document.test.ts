@@ -76,7 +76,7 @@ vi.mock('node:http', () => ({
 vi.mock('node:fs/promises', () => ({
   readFile: async (path: URL) => {
     if (path.pathname.endsWith('/ssr-manifest.json')) return JSON.stringify({
-      'src/pages/Help.vue': ['/v4/assets/help-hash.css', '/v4/assets/help-hash.js', '/v4/assets/help-hash.css', 'https://example.invalid/bad.css'],
+      'app/features/support/pages/Help.vue': ['/v4/assets/help-hash.css', '/v4/assets/help-hash.js', '/v4/assets/help-hash.css', 'https://example.invalid/bad.css'],
       'src/pages/Admin.vue': ['/v4/assets/admin-hash.css'],
     })
     if (path.pathname.endsWith('/dist/index.html')) return '<html lang="th"><head><meta name="viewport" content="width=device-width"><title>Default</title></head><body><div id="app"></div></body></html>'
@@ -93,7 +93,7 @@ vi.mock('node:fs/promises', () => ({
 vi.mock('../dist-server/entry-server.js', () => ({
   businessMeta: () => undefined,
   render: (url: string, snapshot?: Record<string, unknown>, context?: { modules?: Set<string> }) => {
-    if (context) context.modules = new Set(['src/pages/Help.vue'])
+    if (context) context.modules = new Set(['app/features/support/pages/Help.vue'])
     fixture.renderCalls.push({ url, snapshot })
     if (fixture.heroMarkup) return fixture.heroMarkup
     if (snapshot?.page === 'offers') {

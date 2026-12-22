@@ -1,12 +1,12 @@
 import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 import { createMemoryHistory, createRouter } from 'vue-router'
-import { locales, makeI18n } from '../src/i18n'
-import PreviewAdmin from '../src/preview/PreviewAdmin.vue'
-import PreviewCustomer from '../src/preview/PreviewCustomer.vue'
-import PreviewDeposit from '../src/preview/PreviewDeposit.vue'
-import { adminSections } from '../src/preview/admin-data'
-import { customerSections } from '../src/preview/customer-data'
+import { locales, makeI18n } from '../app/i18n'
+import PreviewAdmin from '../app/features/reference-review/preview/PreviewAdmin.vue'
+import PreviewCustomer from '../app/features/reference-review/preview/PreviewCustomer.vue'
+import PreviewDeposit from '../app/features/reference-review/preview/PreviewDeposit.vue'
+import { adminSections } from '../app/features/reference-review/preview/admin-data'
+import { customerSections } from '../app/features/reference-review/preview/customer-data'
 
 const thaiScript = /[\u0e01-\u0e3a\u0e40-\u0e5b]/u
 

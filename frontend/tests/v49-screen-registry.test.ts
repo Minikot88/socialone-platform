@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { createMemoryHistory, createRouter } from 'vue-router'
-import V49Review from '../src/v49/V49Review.vue'
-import { v49Screen, v49Screens } from '../src/v49/screen-registry'
+import V49Review from '../app/features/reference-review/v49/V49Review.vue'
+import { v49Screen, v49Screens } from '../app/features/reference-review/v49/screen-registry'
 
 describe('SocialOne V49 canonical screen registry', () => {
   it('keeps every canonical id from 1 through 110 exactly once', () => {

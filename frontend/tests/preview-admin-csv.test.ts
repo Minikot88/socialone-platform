@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { adminRowsCsv } from '../src/preview/admin-csv'
+import { adminRowsCsv } from '../app/features/reference-review/preview/admin-csv'
 
 describe('preview admin CSV', () => {
   it('escapes quotes, newlines and spreadsheet formulas', () => {

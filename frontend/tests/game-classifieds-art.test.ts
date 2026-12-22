@@ -1,11 +1,11 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { describe, expect, it, vi } from 'vitest'
 import { createMemoryHistory, createRouter } from 'vue-router'
-import GameAccountClassifieds from '../src/components/GameAccountClassifieds.vue'
-import { makeI18n } from '../src/i18n'
+import GameAccountClassifieds from '../app/features/game-accounts/components/GameAccountClassifieds.vue'
+import { makeI18n } from '../app/i18n'
 
 const api = vi.hoisted(() => vi.fn())
-vi.mock('../src/services/api', () => ({ api }))
+vi.mock('../app/adapters/http/api', () => ({ api }))
 
 async function openMarket(path: string, previewPage?: string) {
   const router = createRouter({

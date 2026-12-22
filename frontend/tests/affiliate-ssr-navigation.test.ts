@@ -2,9 +2,9 @@ import { EventEmitter } from 'node:events'
 import { readFileSync } from 'node:fs'
 import { afterEach, beforeAll, expect, it, vi } from 'vitest'
 import type { App } from 'vue'
-import { createApplication, storefrontLocation } from '../src/app-factory'
-import type { PublicAffiliateOffer, PublicData } from '../src/public-data'
-import type { StorefrontSearchPage } from '../src/services/storefront-search'
+import { createApplication, storefrontLocation } from '../legacy/application'
+import type { PublicAffiliateOffer, PublicData } from '../app/public-data'
+import type { StorefrontSearchPage } from '../app/features/catalog/services/storefront-search'
 
 type RequestHandler = (
   request: { method: string; url: string; headers: Record<string, string> },
@@ -39,10 +39,10 @@ vi.mock('node:http', () => ({
 vi.mock('node:fs/promises', () => ({
   readFile: async (path: URL) => path.pathname.endsWith('/ssr-manifest.json') ? '{}'
     : path.pathname.endsWith('/dist/index.html') ? '<html lang="th"><head></head><body><div id="app"></div></body></html>'
-      : readFileSync('src/locales/' + path.pathname.split('/src/locales/')[1], 'utf8'),
+      : readFileSync('i18n/locales/' + path.pathname.split('/i18n/locales/')[1], 'utf8'),
 }))
 
-vi.mock('../dist-server/entry-server.js', () => import('../src/entry-server'))
+vi.mock('../dist-server/entry-server.js', () => import('../legacy/entry-server'))
 
 const host = '127.0.0.1:8000'
 const sessionMarker = 'ssr-navigation-synthetic-session'

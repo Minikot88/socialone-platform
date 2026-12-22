@@ -1,10 +1,10 @@
 import { mount } from '@vue/test-utils'
 import { nextTick, shallowRef } from 'vue'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { makeI18n, messagesFor } from '../src/i18n'
-import EventCalendar from '../src/pages/EventCalendar.vue'
-import { PublicKey, type PublicData } from '../src/public-data'
-import type { Article } from '../src/services/market'
+import { makeI18n, messagesFor } from '../app/i18n'
+import EventCalendar from '../app/features/activities/pages/EventCalendar.vue'
+import { PublicKey, type PublicData } from '../app/public-data'
+import type { Article } from '../app/services/market'
 
 const article: Article = {
   slug: 'event', title: 'Bangkok December event', summary: 'Local calendar fixture', body: '',

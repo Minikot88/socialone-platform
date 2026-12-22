@@ -3,11 +3,11 @@ import { createPinia } from 'pinia'
 import { defineComponent, onMounted } from 'vue'
 import { createMemoryHistory, createRouter } from 'vue-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import App from '../src/App.vue'
-import LocaleLink from '../src/components/LocaleLink.vue'
-import { makeI18n } from '../src/i18n'
-import { api, type User } from '../src/services/api'
-import { useSession } from '../src/stores/session'
+import App from '../app/components/layout/StorefrontShell.vue'
+import LocaleLink from '../app/components/navigation/LocaleLink.vue'
+import { makeI18n } from '../app/i18n'
+import { api, type User } from '../app/adapters/http/api'
+import { useSession } from '../app/stores/session'
 
 const account: User = {
   id: 42, name: 'Local customer', role: 'customer', email: 'customer@example.test',

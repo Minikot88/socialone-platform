@@ -1,8 +1,8 @@
 import { flushPromises } from '@vue/test-utils'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import type { App } from 'vue'
-import { createApplication } from '../src/app-factory'
-import type { User } from '../src/services/api'
+import { createApplication } from '../legacy/application'
+import type { User } from '../app/adapters/http/api'
 
 const customer: User = { id: 8, name: 'Local customer', email: 'customer@example.test', role: 'customer',
   membership: 'Member', balance: 0, csrf: 'fixture', permissions: [] }

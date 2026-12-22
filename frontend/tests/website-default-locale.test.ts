@@ -1,9 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { createApplication, storefrontLocation } from '../src/app-factory'
-import type { PublicData } from '../src/public-data'
-import { websiteSettings } from '../src/services/website'
+import { createApplication, storefrontLocation } from '../legacy/application'
+import type { PublicData } from '../app/public-data'
+import { websiteSettings } from '../app/services/website'
 
-vi.mock('../src/App.vue', () => ({ default: { template: '<RouterView />' } }))
+vi.mock('../app/components/layout/StorefrontShell.vue', () => ({ default: { template: '<RouterView />' } }))
 
 let application: Awaited<ReturnType<typeof createApplication>> | undefined
 let requests: string[] = []

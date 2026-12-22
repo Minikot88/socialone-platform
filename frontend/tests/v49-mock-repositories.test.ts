@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest'
-import { createV49MockRepositories } from '../src/v49/mock-repositories'
+import { createV49MockRepositories } from '../app/features/reference-review/v49/mock-repositories'
 
 describe('V49 frontend-only mock repositories', () => {
   let repos: ReturnType<typeof createV49MockRepositories>

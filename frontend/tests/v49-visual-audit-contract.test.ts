@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { v49Screens } from '../src/v49/screen-registry'
+import { v49Screens } from '../app/features/reference-review/v49/screen-registry'
 
 const scriptPath = resolve(process.cwd(), 'scripts/v49-live-visual-audit.mjs')
 

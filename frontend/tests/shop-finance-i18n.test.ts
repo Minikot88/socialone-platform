@@ -1,16 +1,16 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { makeI18n, locales } from '../src/i18n'
-import ShopFinance from '../src/components/ShopFinance.vue'
+import { makeI18n, locales } from '../app/i18n'
+import ShopFinance from '../app/features/admin/components/ShopFinance.vue'
 
 const mockApi = vi.hoisted(() => vi.fn())
 
-vi.mock('../src/services/api', () => ({
+vi.mock('../app/adapters/http/api', () => ({
   api: mockApi,
   money: (amount: number) => `THB ${(amount / 100).toFixed(2)}`,
 }))
-vi.mock('../src/stores/session', () => ({ useSession: () => ({ account: { csrf: 'fixture-csrf' } }) }))
-vi.mock('../src/components/FinancialReport.vue', () => ({
+vi.mock('../app/stores/session', () => ({ useSession: () => ({ account: { csrf: 'fixture-csrf' } }) }))
+vi.mock('../app/features/admin/components/FinancialReport.vue', () => ({
   default: { name: 'FinancialReport', template: '<div data-test="financial-report" />' },
 }))
 
@@ -24,7 +24,7 @@ const salesReport = {
     delivered_code_cost: 500, net_test_sales: 12045,
   },
 }
-const shopFinancePacks = import.meta.glob<Record<string, string>>('../src/locales/*/shopFinance.json', {
+const shopFinancePacks = import.meta.glob<Record<string, string>>('../i18n/locales/*/shopFinance.json', {
   eager: true, import: 'default',
 })
 
@@ -40,7 +40,7 @@ describe('Shop finance localization', () => {
 
   it('provides the same nonempty keys in all 14 locale packs', () => {
     expect(Object.keys(shopFinancePacks)).toHaveLength(14)
-    const thai = shopFinancePacks['../src/locales/th/shopFinance.json']
+    const thai = shopFinancePacks['../i18n/locales/th/shopFinance.json']
     const keys = Object.keys(thai).sort()
     expect(keys).toHaveLength(16)
     for (const [path, pack] of Object.entries(shopFinancePacks)) {

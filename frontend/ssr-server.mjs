@@ -1,7 +1,7 @@
 import http from 'node:http'
 import { readFile } from 'node:fs/promises'
 import { businessMeta, render } from './dist-server/entry-server.js'
-import locales from './src/locales/manifest.json' with { type: 'json' }
+import locales from './i18n/locales/manifest.json' with { type: 'json' }
 const port = Number(process.env.PORT || 3000)
 const sitePort = process.env.SOCIALONE_V4_PORT || '8000'
 const localHosts = new Set([`localhost:${sitePort}`, `127.0.0.1:${sitePort}`])
@@ -51,10 +51,10 @@ const docs = new Map()
 const ui = new Map()
 const affiliateDocs = new Map()
 const businessDocs = new Map()
-for (const item of locales) docs.set(item.code, JSON.parse(await readFile(new URL(`./src/locales/${item.code}/common.json`,import.meta.url),'utf8')))
-for (const item of locales) ui.set(item.code, JSON.parse(await readFile(new URL(`./src/locales/${item.code}/ui.json`,import.meta.url),'utf8')))
-for (const item of locales) affiliateDocs.set(item.code, JSON.parse(await readFile(new URL(`./src/locales/${item.code}/affiliateMarketplace.json`,import.meta.url),'utf8')))
-for (const item of locales) businessDocs.set(item.code, JSON.parse(await readFile(new URL(`./src/locales/${item.code}/businessPages.json`,import.meta.url),'utf8')))
+for (const item of locales) docs.set(item.code, JSON.parse(await readFile(new URL(`./i18n/locales/${item.code}/common.json`,import.meta.url),'utf8')))
+for (const item of locales) ui.set(item.code, JSON.parse(await readFile(new URL(`./i18n/locales/${item.code}/ui.json`,import.meta.url),'utf8')))
+for (const item of locales) affiliateDocs.set(item.code, JSON.parse(await readFile(new URL(`./i18n/locales/${item.code}/affiliateMarketplace.json`,import.meta.url),'utf8')))
+for (const item of locales) businessDocs.set(item.code, JSON.parse(await readFile(new URL(`./i18n/locales/${item.code}/businessPages.json`,import.meta.url),'utf8')))
 function readLocal(path, params = {}) {
  const url = new URL(path, apiBase)
  url.search = new URLSearchParams(params).toString()

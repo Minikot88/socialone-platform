@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest'
-import { localGameBalance, localGameHistory, localGameOrder } from '../src/services/local-game-orders'
-import type { Game } from '../src/services/api'
+import { localGameBalance, localGameHistory, localGameOrder } from '../app/adapters/mock/local-game-orders'
+import type { Game } from '../app/adapters/http/api'
 
 const games: Game[] = [{ id: 1, name: 'RoV', description: '', source: 'mock', category: null,
   packages: [{ id: 101, name: '100', retail: 4900 }] }]

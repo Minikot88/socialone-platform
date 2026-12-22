@@ -1,6 +1,6 @@
 import { createMemoryHistory, createRouter } from 'vue-router'
 import { expect, it } from 'vitest'
-import { publicDetailRoute } from '../src/services/storefront-search'
+import { publicDetailRoute } from '../app/features/catalog/services/storefront-search'
 
 const empty = { template: '<div />' }
 

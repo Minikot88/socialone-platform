@@ -1,13 +1,13 @@
 import { computed, type Component } from 'vue'
-import { NuxtImg, NuxtPage } from '#components'
-import { ApplicationOutletKey } from '../../src/services/application-outlet'
-import { HeroImageKey } from '../../src/services/hero-image'
+import { NuxtImg } from '#components'
+import { HeroImageKey } from '../services/hero-image'
 import { QueryClient, VueQueryPlugin } from '@tanstack/vue-query'
-import LocaleLink from '../../src/components/LocaleLink.vue'
-import { installApplicationGuards } from '../../src/app-factory'
-import { PublicKey, type PublicData } from '../../src/public-data'
-import { localeCode, locales, messagesFor, stripLocale } from '../../src/i18n'
-import { registerSocialOnePwa } from '../../src/services/pwa-registration'
+import LocaleLink from '../components/navigation/LocaleLink.vue'
+import { installApplicationGuards } from '../routing/guards'
+import { PublicKey, type PublicData } from '../public-data'
+import { localeCode, locales, messagesFor, stripLocale } from '../i18n'
+import { registerSocialOnePwa } from '../services/pwa-registration'
+import { publicSnapshotPath } from '../services/public-snapshot-path'
 
 export default defineNuxtPlugin({
   name: 'socialone',
@@ -15,7 +15,11 @@ export default defineNuxtPlugin({
   async setup(nuxtApp) {
     // This state contains public catalog data only and is scoped to the Nuxt request.
     const publicData = useState<PublicData | undefined>('socialone-public', () => undefined)
-    const pathname = useRequestURL().pathname.replace(/^\/v4(?=\/|$)/, '') || '/'
+    const requestUrl = useRequestURL()
+    if (import.meta.env.VITE_LOCAL_FRONTEND === '1' && !['localhost', '127.0.0.1', '[::1]'].includes(requestUrl.hostname)) {
+      throw createError({ statusCode: 503, statusMessage: 'Local fixtures require a loopback host' })
+    }
+    const pathname = requestUrl.pathname.replace(/^\/v4(?=\/|$)/, '') || '/'
     const code = localeCode(pathname.split('/')[1])
     const path = stripLocale(pathname).replace(/^\//, '')
     const config = useRuntimeConfig()
@@ -31,13 +35,19 @@ export default defineNuxtPlugin({
         return new URL('/v4' + route.value.path, origin.origin).href
       } catch { return undefined }
     })
+    const editorial = computed(() => {
+      const match = /^(events|skins|promotions)\/([^/]+)$/.exec(stripLocale(route.value.path).replace(/^\//, ''))
+      if (!match) return undefined
+      const category = ({ events: 'event', skins: 'skin', promotions: 'promotion' } as const)[match[1] as 'events' | 'skins' | 'promotions']
+      return publicData.value?.articles.find(item => item.category === category && (item.slug === match[2] || item.localized_slug === match[2]))
+    })
     useHead({
       htmlAttrs: { lang: () => routeLocale.value.htmlLang, dir: () => routeLocale.value.dir === 'rtl' ? 'rtl' : 'ltr' },
       link: [{ rel: 'canonical', href: () => canonical.value }],
     })
     useSeoMeta({
-      title: () => publicData.value?.translation?.seo_title || 'SocialOne',
-      description: () => publicData.value?.translation?.seo_description || 'SocialOne Digital Marketplace',
+      title: () => editorial.value?.title || publicData.value?.translation?.seo_title || 'SocialOne',
+      description: () => editorial.value?.summary || publicData.value?.translation?.seo_description || 'SocialOne Digital Marketplace',
       robots: () => canonical.value ? 'index,follow' : 'noindex,nofollow,noarchive',
       ogTitle: () => publicData.value?.translation?.seo_title || 'SocialOne',
       ogDescription: () => publicData.value?.translation?.seo_description || 'SocialOne Digital Marketplace',
@@ -45,10 +55,10 @@ export default defineNuxtPlugin({
     const kind = path.split('/')[0] || ''
     const publicRoute = ['', 'games', 'services', 'shop', 'offers', 'game-accounts', 'promotions', 'news', 'skins', 'events', 'help', 'faq', 'knowledge', 'guides', 'game-guides', 'payment-guides'].includes(kind)
     if (import.meta.server && publicRoute) {
-      const query = new URLSearchParams({ locale: code, path })
+      const query = new URLSearchParams({ locale: code, path: publicSnapshotPath(path) })
       try {
         if (import.meta.env.VITE_LOCAL_FRONTEND === '1') {
-          const { localCatalogResponse } = await import('../../src/services/local-catalog')
+          const { localCatalogResponse } = await import('../adapters/mock/local-catalog')
           publicData.value = localCatalogResponse('market/render-snapshot?' + query) as PublicData | undefined
         } else {
           const origin = useRuntimeConfig().socialoneApiOrigin
@@ -62,7 +72,6 @@ export default defineNuxtPlugin({
     }
     nuxtApp.vueApp.component('LocaleLink', LocaleLink)
     nuxtApp.vueApp.provide(PublicKey, publicData)
-    nuxtApp.vueApp.provide(ApplicationOutletKey, NuxtPage as unknown as Component)
     nuxtApp.vueApp.provide(HeroImageKey, NuxtImg as unknown as Component)
     const queryClient = new QueryClient({ defaultOptions: { queries: { retry: 1, staleTime: 30_000 } } })
     nuxtApp.vueApp.use(VueQueryPlugin, { queryClient })
@@ -77,7 +86,7 @@ export default defineNuxtPlugin({
     }
     installApplicationGuards(nuxtApp.$router, translations, publicData, publicData.value, import.meta.server, undefined, 'th',
       query => queryClient.fetchQuery({ queryKey: ['public-snapshot', query.toString()], staleTime: 0,
-        queryFn: async () => (await import('../../src/services/api')).api<PublicData>('market/render-snapshot?' + query) }))
+        queryFn: async () => (await import('../adapters/http/api')).api<PublicData>('market/render-snapshot?' + query) }))
     if (import.meta.client) nuxtApp.hook('app:mounted', () => { void registerSocialOnePwa('/v4/') })
   },
 })

@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { runInNewContext } from 'node:vm'
 import { describe, expect, it, vi } from 'vitest'
-import { pwaRegistrationOptions } from '../src/services/pwa-registration'
+import { pwaRegistrationOptions } from '../app/services/pwa-registration'
 
 const origin = 'http://localhost:8000'
 const scope = `${origin}/v4/`

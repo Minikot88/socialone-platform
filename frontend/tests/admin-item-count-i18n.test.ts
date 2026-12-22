@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { locales, makeI18n } from '../src/i18n'
+import { locales, makeI18n } from '../app/i18n'
 
 const countLabels: Record<string, string> = {
   th: 'รายการ',

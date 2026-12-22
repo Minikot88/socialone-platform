@@ -3,10 +3,10 @@ import { shallowRef } from 'vue'
 import { createMemoryHistory, createRouter } from 'vue-router'
 import { createPinia } from 'pinia'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import BusinessPages from '../src/pages/BusinessPages.vue'
-import LocaleLink from '../src/components/LocaleLink.vue'
-import { locales, makeI18n, messagesFor } from '../src/i18n'
-import { PublicKey, type PublicData } from '../src/public-data'
+import BusinessPages from '../app/features/support/pages/BusinessPages.vue'
+import LocaleLink from '../app/components/navigation/LocaleLink.vue'
+import { locales, makeI18n, messagesFor } from '../app/i18n'
+import { PublicKey, type PublicData } from '../app/public-data'
 
 const blankSnapshot = (locale: string, page: string): PublicData => ({
   locale, page, fixtures: false, catalog: { games: [], services: [] },

@@ -5,6 +5,10 @@
 
 This is an independent local prototype and is unrelated to organizational server infrastructure. Its Python loopback application server and SQLite database are components of this project only. Do not import another project's server inventory, SSH key or path, credentials, access profile, server-service skill, runtime evidence, or approval state. Use the optional 24Social integration only within the documented read-only scope and with authorization for that task. Keep the app bound to `127.0.0.1`; do not expose it to the Internet.
 
+## SocialOne approved architecture
+
+The approved technical and application targets are recorded in `SOCIALONE_TARGET_ARCHITECTURE_APPROVED.md` and `SOCIALONE_APPLICATION_ARCHITECTURE_APPROVED.md`. Follow `SOCIALONE_MASTER_V4.md` and the migration mapping in `ARCHITECTURE.md`. Nuxt file routes compose features under `frontend/app`; use the HTTP adapter for server contracts and loopback-only fixtures for local testing. Preserve V49 canonical IDs and existing data. Backend, database, provider and infrastructure changes require a separately authorized execution scope. No Master V5, push or deployment in the current phase.
+
 <!-- BEGIN KIMMIZO MANAGED BLOCK v1.0.0 checksum:ee8f675213f6199ccb786ef960240738929190d735849e5106ed064f554fcd8b -->
 ## เลขาคิม (Kimmizo v1)
 

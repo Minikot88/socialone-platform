@@ -1,20 +1,20 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { defineComponent, shallowRef } from 'vue'
-import Shop from '../src/pages/Shop.vue'
-import { makeI18n } from '../src/i18n'
+import Shop from '../app/features/catalog/pages/Shop.vue'
+import { makeI18n } from '../app/i18n'
 import { createPinia } from 'pinia'
-import { PublicKey, type PublicData } from '../src/public-data'
-import { api } from '../src/services/api'
-import type { Product } from '../src/services/market'
-import { useSession } from '../src/stores/session'
+import { PublicKey, type PublicData } from '../app/public-data'
+import { api } from '../app/adapters/http/api'
+import type { Product } from '../app/services/market'
+import { useSession } from '../app/stores/session'
 
 const session = vi.hoisted(() => ({
   account: { id: 14, role: 'customer', csrf: 'fixture-csrf', balance: 5000 },
   refresh: vi.fn(),
 }))
-vi.mock('../src/services/api', () => ({ api: vi.fn(), money: (amount: number) => String(amount / 100) }))
-vi.mock('../src/stores/session', async () => {
+vi.mock('../app/adapters/http/api', () => ({ api: vi.fn(), money: (amount: number) => String(amount / 100) }))
+vi.mock('../app/stores/session', async () => {
   const { reactive } = await import('vue')
   const state = reactive(session)
   return { useSession: () => state }

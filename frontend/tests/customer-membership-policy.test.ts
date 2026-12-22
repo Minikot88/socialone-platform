@@ -2,15 +2,15 @@ import { flushPromises, mount } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
 import { createMemoryHistory, createRouter } from 'vue-router'
 import { expect, it, vi } from 'vitest'
-import LocaleLink from '../src/components/LocaleLink.vue'
-import CustomerAccount from '../src/pages/CustomerAccount.vue'
-import { locales, makeI18n, messagesFor } from '../src/i18n'
-import { useSession } from '../src/stores/session'
-import type { User } from '../src/services/api'
+import LocaleLink from '../app/components/navigation/LocaleLink.vue'
+import CustomerAccount from '../app/features/customer/pages/CustomerAccount.vue'
+import { locales, makeI18n, messagesFor } from '../app/i18n'
+import { useSession } from '../app/stores/session'
+import type { User } from '../app/adapters/http/api'
 
 const apiMock = vi.hoisted(() => vi.fn())
-vi.mock('../src/services/api', async importOriginal => ({
-  ...await importOriginal<typeof import('../src/services/api')>(), api: apiMock,
+vi.mock('../app/adapters/http/api', async importOriginal => ({
+  ...await importOriginal<typeof import('../app/adapters/http/api')>(), api: apiMock,
 }))
 
 const benefits = {

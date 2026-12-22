@@ -1,15 +1,15 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { shallowRef } from 'vue'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { makeI18n } from '../src/i18n'
-import SocialCatalog from '../src/pages/SocialCatalog.vue'
-import { PublicKey, type PublicData } from '../src/public-data'
-import { api } from '../src/services/api'
-import type { SocialOffer } from '../src/services/social-catalog'
+import { makeI18n } from '../app/i18n'
+import SocialCatalog from '../app/features/social-services/pages/SocialCatalog.vue'
+import { PublicKey, type PublicData } from '../app/public-data'
+import { api } from '../app/adapters/http/api'
+import type { SocialOffer } from '../app/features/social-services/services/social-catalog'
 
 vi.mock('vue-router', () => ({ useRoute: () => ({ query: {} }) }))
-vi.mock('../src/services/api', async (importOriginal) => ({
-  ...await importOriginal<typeof import('../src/services/api')>(),
+vi.mock('../app/adapters/http/api', async (importOriginal) => ({
+  ...await importOriginal<typeof import('../app/adapters/http/api')>(),
   api: vi.fn(),
 }))
 

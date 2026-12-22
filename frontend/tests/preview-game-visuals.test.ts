@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { getPreviewGameVisual } from '../src/preview/preview-game-visuals'
+import { getPreviewGameVisual } from '../app/features/reference-review/preview/preview-game-visuals'
 
 describe('game preview artwork', () => {
   it('gives every mapped public catalog entry a distinct scene and palette pairing', () => {

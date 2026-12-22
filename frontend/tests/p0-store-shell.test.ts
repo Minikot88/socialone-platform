@@ -3,12 +3,12 @@ import { createPinia } from 'pinia'
 import { defineComponent } from 'vue'
 import { createMemoryHistory, createRouter } from 'vue-router'
 import { describe, expect, it, vi } from 'vitest'
-import App from '../src/App.vue'
-import LocaleLink from '../src/components/LocaleLink.vue'
-import { makeI18n } from '../src/i18n'
+import App from '../app/components/layout/StorefrontShell.vue'
+import LocaleLink from '../app/components/navigation/LocaleLink.vue'
+import { makeI18n } from '../app/i18n'
 
 const apiMock = vi.hoisted(() => vi.fn())
-vi.mock('../src/services/api', () => ({ api: apiMock, money: () => '123 THB', observeUnauthorized: vi.fn() }))
+vi.mock('../app/adapters/http/api', () => ({ api: apiMock, money: () => '123 THB', observeUnauthorized: vi.fn() }))
 
 const dummyPage = defineComponent({ template: '<h1>Test page</h1>' })
 const customer = { id: 5, name: 'Test customer', role: 'customer', balance: 12300, csrf: 'synthetic-only' }

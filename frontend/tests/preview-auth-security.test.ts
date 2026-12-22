@@ -1,8 +1,8 @@
 import { mount } from '@vue/test-utils'
 import { expect, it, vi } from 'vitest'
-import { locales, makeI18n } from '../src/i18n'
-import PreviewAuthSecurity from '../src/preview/PreviewAuthSecurity.vue'
-import { getPreviewAuthSecurityCopy } from '../src/preview/preview-auth-security-copy'
+import { locales, makeI18n } from '../app/i18n'
+import PreviewAuthSecurity from '../app/features/reference-review/preview/PreviewAuthSecurity.vue'
+import { getPreviewAuthSecurityCopy } from '../app/features/reference-review/preview/preview-auth-security-copy'
 
 it('validates only the active example code, including Arabic digits, without making requests', async () => {
   const request = vi.fn()

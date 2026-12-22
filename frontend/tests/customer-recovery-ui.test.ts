@@ -2,13 +2,13 @@ import { flushPromises, mount } from '@vue/test-utils'
 import { defineComponent } from 'vue'
 import { createMemoryHistory, createRouter } from 'vue-router'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import CustomerRecovery from '../src/pages/CustomerRecovery.vue'
-import { makeI18n } from '../src/i18n'
+import CustomerRecovery from '../app/features/auth/pages/CustomerRecovery.vue'
+import { makeI18n } from '../app/i18n'
 
 const apiMock = vi.hoisted(() => vi.fn())
 const sessionRefresh = vi.hoisted(() => vi.fn())
-vi.mock('../src/services/api', () => ({ api: apiMock }))
-vi.mock('../src/stores/session', () => ({ useSession: () => ({ refresh: sessionRefresh }) }))
+vi.mock('../app/adapters/http/api', () => ({ api: apiMock }))
+vi.mock('../app/stores/session', () => ({ useSession: () => ({ refresh: sessionRefresh }) }))
 
 const syntheticFragment = 't'.repeat(43)
 const passphrase = 'test-reset-phrase'

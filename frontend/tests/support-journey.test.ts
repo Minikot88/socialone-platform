@@ -1,13 +1,13 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { reactive } from 'vue'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import SupportDesk from '../src/components/SupportDesk.vue'
-import { locales, makeI18n } from '../src/i18n'
-import { api } from '../src/services/api'
+import SupportDesk from '../app/features/support/components/SupportDesk.vue'
+import { locales, makeI18n } from '../app/i18n'
+import { api } from '../app/adapters/http/api'
 
 const session = reactive({ account: { id: 7, role: 'customer', permissions: [] as string[] } })
-vi.mock('../src/services/api', () => ({ api: vi.fn() }))
-vi.mock('../src/stores/session', () => ({ useSession: () => session }))
+vi.mock('../app/adapters/http/api', () => ({ api: vi.fn() }))
+vi.mock('../app/stores/session', () => ({ useSession: () => session }))
 vi.mock('vue-router', () => ({ useRoute: () => ({ query: { kind: 'game', order: '27' } }) }))
 
 const mockApi = vi.mocked(api)

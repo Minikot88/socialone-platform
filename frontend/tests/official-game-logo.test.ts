@@ -1,7 +1,7 @@
 import { mount } from '@vue/test-utils'
 import { expect, it } from 'vitest'
-import OfficialGameLogo from '../src/components/OfficialGameLogo.vue'
-import type { GameArtAsset } from '../src/services/game-art'
+import OfficialGameLogo from '../app/features/game-topup/components/OfficialGameLogo.vue'
+import type { GameArtAsset } from '../app/features/game-topup/services/game-art'
 
 const logo: GameArtAsset = {
   alt: 'Title logo', background: 'dark', gameId: 17, role: 'logo', scope: 'localReview', url: '/game-logo.webp',

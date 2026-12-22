@@ -1,12 +1,12 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import DataSources from '../src/components/DataSources.vue'
-import { api } from '../src/services/api'
-import { makeI18n } from '../src/i18n'
+import DataSources from '../app/features/admin/components/DataSources.vue'
+import { api } from '../app/adapters/http/api'
+import { makeI18n } from '../app/i18n'
 
 const mocks = vi.hoisted(() => ({ api: vi.fn() }))
-vi.mock('../src/services/api', () => ({ api: mocks.api }))
-vi.mock('../src/stores/session', () => ({ useSession: () => ({ account: { csrf: 'test-csrf' } }) }))
+vi.mock('../app/adapters/http/api', () => ({ api: mocks.api }))
+vi.mock('../app/stores/session', () => ({ useSession: () => ({ account: { csrf: 'test-csrf' } }) }))
 
 const apiMock = vi.mocked(api)
 const game = {

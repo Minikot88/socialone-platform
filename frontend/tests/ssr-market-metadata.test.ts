@@ -3,8 +3,8 @@ import { readFileSync } from 'node:fs'
 import { beforeAll, expect, it, vi } from 'vitest'
 import { renderToString } from '@vue/server-renderer'
 import { createSSRApp } from 'vue'
-import MarketHero from '../src/components/MarketHero.vue'
-import locales from '../src/locales/manifest.json'
+import MarketHero from '../app/components/MarketHero.vue'
+import locales from '../i18n/locales/manifest.json'
 
 type Handler = (
   request: { method: string; url: string; headers: { host: string } },
@@ -36,7 +36,7 @@ vi.mock('node:http', () => ({
 vi.mock('node:fs/promises', () => ({
   readFile: async (path: URL) => path.pathname.endsWith('/ssr-manifest.json') ? '{}' : path.pathname.endsWith('/dist/index.html')
     ? '<html lang="th"><head></head><body><div id="app"></div></body></html>'
-    : readFileSync('src/locales/' + path.pathname.split('/src/locales/')[1], 'utf8'),
+    : readFileSync('i18n/locales/' + path.pathname.split('/i18n/locales/')[1], 'utf8'),
 }))
 vi.mock('../dist-server/entry-server.js', () => ({ businessMeta: () => undefined, render: () => '' }))
 
@@ -51,7 +51,7 @@ const host = `127.0.0.1:${sitePort}`
 const siteOrigin = `http://${sitePort === '8000' ? 'localhost' : '127.0.0.1'}:${sitePort}`
 
 it.each(locales)('server renders the localized games and account market hero headings for $code', async ({ code }) => {
-  const common = JSON.parse(readFileSync(`src/locales/${code}/common.json`, 'utf8'))
+  const common = JSON.parse(readFileSync(`i18n/locales/${code}/common.json`, 'utf8'))
   for (const [market, key] of [['games', 'marketTopup'], ['accounts', 'gameAccountsTitle']] as const) {
     const html = await renderToString(createSSRApp(MarketHero, {
       market,
@@ -91,7 +91,7 @@ function expectHidden(doc: Document) {
 }
 
 it.each(locales)('uses the requested $code market copy in HTML and sharing metadata', async ({ code, htmlLang, dir }) => {
-  const read = (name: string) => JSON.parse(readFileSync(`src/locales/${code}/${name}.json`, 'utf8'))
+  const read = (name: string) => JSON.parse(readFileSync(`i18n/locales/${code}/${name}.json`, 'utf8'))
   const common = read('common')
   const affiliate = read('affiliateMarketplace')
   const markets = {

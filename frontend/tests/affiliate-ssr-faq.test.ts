@@ -1,8 +1,8 @@
 import { EventEmitter } from 'node:events'
 import { readFileSync } from 'node:fs'
 import { beforeAll, expect, it, vi } from 'vitest'
-import locales from '../src/locales/manifest.json'
-import type { PublicAffiliateOffer, PublicData } from '../src/public-data'
+import locales from '../i18n/locales/manifest.json'
+import type { PublicAffiliateOffer, PublicData } from '../app/public-data'
 
 type Headers = Record<string, string>
 type RequestHandler = (
@@ -37,10 +37,10 @@ vi.mock('node:http', () => ({
 vi.mock('node:fs/promises', () => ({
   readFile: async (path: URL) => path.pathname.endsWith('/ssr-manifest.json') ? '{}'
     : path.pathname.endsWith('/dist/index.html') ? '<html lang="th"><head></head><body><div id="app"></div></body></html>'
-      : readFileSync('src/locales/' + path.pathname.split('/src/locales/')[1], 'utf8'),
+      : readFileSync('i18n/locales/' + path.pathname.split('/i18n/locales/')[1], 'utf8'),
 }))
 
-vi.mock('../dist-server/entry-server.js', () => import('../src/entry-server'))
+vi.mock('../dist-server/entry-server.js', () => import('../legacy/entry-server'))
 
 type Market = PublicAffiliateOffer['type']
 type Locale = typeof locales[number]['code']
@@ -101,7 +101,7 @@ async function renderCollection(market: Market, locale: Locale, {
 }
 
 function faqCopy(locale: Locale): FAQCopy {
-  return JSON.parse(readFileSync(`src/locales/${locale}/affiliateMarketplace.json`, 'utf8')).faq
+  return JSON.parse(readFileSync(`i18n/locales/${locale}/affiliateMarketplace.json`, 'utf8')).faq
 }
 
 it.each(locales.map(({ code, htmlLang }) => ({ code, htmlLang })))('renders matching localized FAQ markup and schema for both $code collections', async ({ code, htmlLang }) => {

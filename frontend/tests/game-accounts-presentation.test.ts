@@ -1,12 +1,12 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createMemoryHistory, createRouter } from 'vue-router'
-import { makeI18n } from '../src/i18n'
-import GameAccounts from '../src/pages/PublishedGameAccounts.vue'
-import LocaleLink from '../src/components/LocaleLink.vue'
+import { makeI18n } from '../app/i18n'
+import GameAccounts from '../app/features/game-accounts/pages/PublishedGameAccounts.vue'
+import LocaleLink from '../app/components/navigation/LocaleLink.vue'
 
 const api = vi.hoisted(() => vi.fn())
-vi.mock('../src/services/api', () => ({ api }))
+vi.mock('../app/adapters/http/api', () => ({ api }))
 
 const game = { id: 42, name: 'Test game', source: 'live', image: 'https://unapproved.example/test.png' }
 const listing = {

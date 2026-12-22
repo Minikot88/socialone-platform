@@ -2,11 +2,11 @@ import { flushPromises, mount } from '@vue/test-utils'
 import { nextTick } from 'vue'
 import { createPinia } from 'pinia'
 import { afterEach, expect, it, vi } from 'vitest'
-import { makeI18n } from '../src/i18n'
-import AnalyticsCenter from '../src/components/AnalyticsCenter.vue'
-import { api } from '../src/services/api'
+import { makeI18n } from '../app/i18n'
+import AnalyticsCenter from '../app/features/admin/components/AnalyticsCenter.vue'
+import { api } from '../app/adapters/http/api'
 
-vi.mock('../src/services/api', () => ({ api: vi.fn(), requestError: vi.fn(async () => 'Request failed') }))
+vi.mock('../app/adapters/http/api', () => ({ api: vi.fn(), requestError: vi.fn(async () => 'Request failed') }))
 
 const report = (overrides: Record<string, unknown> = {}) => ({
   start_date: '2026-12-01', end_date: '2026-12-12', timezone: 'Asia/Bangkok', market_filter: 'all',

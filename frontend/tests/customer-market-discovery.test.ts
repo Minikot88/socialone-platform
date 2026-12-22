@@ -3,16 +3,16 @@ import { createPinia } from 'pinia'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { shallowRef } from 'vue'
 import { createMemoryHistory, createRouter } from 'vue-router'
-import { makeI18n } from '../src/i18n'
-import CustomerDashboard from '../src/pages/CustomerDashboard.vue'
-import CustomerSaved from '../src/pages/CustomerSaved.vue'
-import Portal from '../src/pages/Portal.vue'
-import { PublicKey, type PublicData } from '../src/public-data'
-import { api, money, type User } from '../src/services/api'
-import { useSession } from '../src/stores/session'
+import { makeI18n } from '../app/i18n'
+import CustomerDashboard from '../app/features/customer/pages/CustomerDashboard.vue'
+import CustomerSaved from '../app/features/favorites/pages/CustomerSaved.vue'
+import Portal from '../app/features/admin-operations/pages/Portal.vue'
+import { PublicKey, type PublicData } from '../app/public-data'
+import { api, money, type User } from '../app/adapters/http/api'
+import { useSession } from '../app/stores/session'
 
-vi.mock('../src/services/api', async importOriginal => ({
-  ...await importOriginal<typeof import('../src/services/api')>(), api: vi.fn(),
+vi.mock('../app/adapters/http/api', async importOriginal => ({
+  ...await importOriginal<typeof import('../app/adapters/http/api')>(), api: vi.fn(),
 }))
 
 const request = vi.mocked(api)

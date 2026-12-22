@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { contentStatus, intersectsMonth } from '../src/services/content-status'
+import { contentStatus, intersectsMonth } from '../app/features/activities/services/content-status'
 const now = new Date('2026-12-10T12:00:00Z')
 const article = { verified: true, starts_at: '2026-12-10T05:00:00Z', ends_at: '2026-12-10T10:00:00Z' }
 it('never shows expired official maintenance as currently available', () => {

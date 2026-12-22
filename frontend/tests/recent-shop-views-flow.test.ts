@@ -3,19 +3,19 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { createMemoryHistory, createRouter } from 'vue-router'
 import { createPinia, getActivePinia, setActivePinia } from 'pinia'
 import { shallowRef } from 'vue'
-import { makeI18n } from '../src/i18n'
-import { sampleLabel } from '../src/services/sample-label'
-import LocaleLink from '../src/components/LocaleLink.vue'
-import DocumentDetail from '../src/pages/DocumentDetail.vue'
-import Shop from '../src/pages/Shop.vue'
-import { PublicKey, type PublicData } from '../src/public-data'
-import type { Product } from '../src/services/market'
-import { useRecentShopViews } from '../src/stores/recent-shop-views'
-import { useSession } from '../src/stores/session'
-import type { User } from '../src/services/api'
+import { makeI18n } from '../app/i18n'
+import { sampleLabel } from '../app/services/sample-label'
+import LocaleLink from '../app/components/navigation/LocaleLink.vue'
+import DocumentDetail from '../app/features/activities/pages/DocumentDetail.vue'
+import Shop from '../app/features/catalog/pages/Shop.vue'
+import { PublicKey, type PublicData } from '../app/public-data'
+import type { Product } from '../app/services/market'
+import { useRecentShopViews } from '../app/stores/recent-shop-views'
+import { useSession } from '../app/stores/session'
+import type { User } from '../app/adapters/http/api'
 
 const apiMock = vi.hoisted(() => vi.fn())
-vi.mock('../src/services/api', () => ({ api: apiMock, money: (amount: number) => `฿${amount}` }))
+vi.mock('../app/adapters/http/api', () => ({ api: apiMock, money: (amount: number) => `฿${amount}` }))
 
 const customer = (id: number) => ({ id, role: 'customer', csrf: 'test-csrf', permissions: [] }) as User
 const product = (id: number, sku: string, name: string, stock: number): Product => ({

@@ -1,9 +1,9 @@
 import { flushPromises } from '@vue/test-utils'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import type { App } from 'vue'
-import { createApplication } from '../src/app-factory'
-import type { PublicData } from '../src/public-data'
-import { locales } from '../src/i18n'
+import { createApplication } from '../legacy/application'
+import type { PublicData } from '../app/public-data'
+import { locales } from '../app/i18n'
 
 const game = { id: 17, name: 'Navigation fixture', source: 'live', category: null, price: 500,
   packages: [{ id: 23, name: 'Test package', retail: 500 }, { id: 27, name: 'Second package', retail: 900 }] }

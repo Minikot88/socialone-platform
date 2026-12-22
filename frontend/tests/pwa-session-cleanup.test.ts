@@ -1,10 +1,10 @@
 import { createPinia, setActivePinia } from 'pinia'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import type { User } from '../src/services/api'
-import { useSession } from '../src/stores/session'
+import type { User } from '../app/adapters/http/api'
+import { useSession } from '../app/stores/session'
 
 const apiMock = vi.hoisted(() => vi.fn())
-vi.mock('../src/services/api', () => ({ api: apiMock }))
+vi.mock('../app/adapters/http/api', () => ({ api: apiMock }))
 
 const account: User = {
   id: 1, name: 'Test Customer', email: 'customer@example.test', role: 'customer',

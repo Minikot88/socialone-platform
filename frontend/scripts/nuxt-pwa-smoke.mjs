@@ -23,6 +23,6 @@ try {
   assert.equal(response?.status(), 503)
   assert.match(await page.locator('body').innerText(), /ออฟไลน์|offline/i)
   const result = { engine: 'chromium', registration, offlineStatus: response.status(), result: 'PASS', note: 'Manual registration on loopback; application restricts automatic registration to approved local ports or HTTPS.' }
-  writeFileSync(resolve(root, 'frontend/qa-artifacts/nuxt-transition-20261222/pwa-smoke.json'), JSON.stringify(result, null, 2) + '\n')
+  writeFileSync(resolve(process.env.APP_QA_OUTPUT || resolve(root, 'frontend/qa-artifacts/nuxt-transition-20261222'), 'pwa-smoke.json'), JSON.stringify(result, null, 2) + '\n')
   console.log(JSON.stringify(result))
 } finally { await context.close(); await browser.close() }

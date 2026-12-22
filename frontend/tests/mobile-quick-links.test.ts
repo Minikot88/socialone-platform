@@ -3,17 +3,17 @@ import { createPinia } from 'pinia'
 import { defineComponent, shallowRef, nextTick } from 'vue'
 import { createMemoryHistory, createRouter } from 'vue-router'
 import { afterEach, expect, it, vi } from 'vitest'
-import App from '../src/App.vue'
-import LocaleLink from '../src/components/LocaleLink.vue'
-import { makeI18n } from '../src/i18n'
-import { PublicKey, type PublicData } from '../src/public-data'
+import App from '../app/components/layout/StorefrontShell.vue'
+import LocaleLink from '../app/components/navigation/LocaleLink.vue'
+import { makeI18n } from '../app/i18n'
+import { PublicKey, type PublicData } from '../app/public-data'
 import { readFileSync } from 'node:fs'
-import Storefront from '../src/pages/Storefront.vue'
+import Storefront from '../app/features/catalog/pages/Storefront.vue'
 
 const source = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8')
 const fixturePage = defineComponent({ template: '<div />' })
 
-vi.mock('../src/services/api', () => ({
+vi.mock('../app/adapters/http/api', () => ({
   api: vi.fn(async () => ({ user: null })), money: vi.fn(), observeUnauthorized: vi.fn(() => () => undefined),
 }))
 
@@ -99,7 +99,7 @@ it('renders all five markets in the mobile bottom dock on the homepage', async (
 })
 
 it('reserves the safe-area navigation clearance only while the mobile bar is active', () => {
-  const styles = source('../src/styles.css')
+  const styles = source('../app/assets/css/styles.css')
   expect(styles).toContain('.mobile-market-dock')
   expect(styles).toContain('html:has(.mobile-market-dock)')
   expect(styles).toContain('.market-quick-links { display:none; }')

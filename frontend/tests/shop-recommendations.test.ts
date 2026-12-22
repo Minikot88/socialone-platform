@@ -2,18 +2,18 @@ import { flushPromises, mount } from '@vue/test-utils'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { createMemoryHistory, createRouter } from 'vue-router'
 import { shallowRef } from 'vue'
-import Shop from '../src/pages/Shop.vue'
-import DocumentDetail from '../src/pages/DocumentDetail.vue'
-import LocaleLink from '../src/components/LocaleLink.vue'
-import { makeI18n } from '../src/i18n'
+import Shop from '../app/features/catalog/pages/Shop.vue'
+import DocumentDetail from '../app/features/activities/pages/DocumentDetail.vue'
+import LocaleLink from '../app/components/navigation/LocaleLink.vue'
+import { makeI18n } from '../app/i18n'
 import { createPinia } from 'pinia'
-import { PublicKey, type PublicData } from '../src/public-data'
-import { api } from '../src/services/api'
-import { sampleLabel } from '../src/services/sample-label'
-import type { Product } from '../src/services/market'
+import { PublicKey, type PublicData } from '../app/public-data'
+import { api } from '../app/adapters/http/api'
+import { sampleLabel } from '../app/services/sample-label'
+import type { Product } from '../app/services/market'
 
-vi.mock('../src/services/api', () => ({ api: vi.fn(), money: (amount: number) => `฿${amount}` }))
-vi.mock('../src/stores/session', () => ({ useSession: () => ({ account: null, refresh: vi.fn() }) }))
+vi.mock('../app/adapters/http/api', () => ({ api: vi.fn(), money: (amount: number) => `฿${amount}` }))
+vi.mock('../app/stores/session', () => ({ useSession: () => ({ account: null, refresh: vi.fn() }) }))
 
 const product = (overrides: Partial<Product> = {}): Product => ({
   id: 21, sku: 'SKU_CODE-21', name: 'Recommended item', price: 490, stock: 2,

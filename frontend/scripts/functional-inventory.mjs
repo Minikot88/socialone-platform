@@ -12,7 +12,7 @@ const { parse: parseTemplate } = requireFromSfc('@vue/compiler-dom');
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const frontendRoot = path.resolve(scriptDir, '..');
-const sourceRoot = path.join(frontendRoot, 'src');
+const sourceRoot = path.join(frontendRoot, 'app');
 const outputPath = path.resolve(frontendRoot, '..', 'reports/private/functional-1212/inventory.json');
 const toRepoPath = (abs) => path.relative(path.resolve(frontendRoot, '..'), abs).split(path.sep).join('/');
 
@@ -43,7 +43,7 @@ for (const file of vueFiles) {
   fileInfo.set(file, { source, descriptor, errors, imports });
 }
 
-const routeFile = path.join(sourceRoot, 'app-factory.ts');
+const routeFile = path.join(frontendRoot, 'legacy/application.ts');
 const routeSource = fs.readFileSync(routeFile, 'utf8');
 const routeTs = ts.createSourceFile(routeFile, routeSource, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
 const importMap = new Map();
@@ -113,7 +113,7 @@ findRoutes(routeTs);
 const businessPagesPath = path.join(sourceRoot, 'business-pages.json');
 if (fs.existsSync(businessPagesPath)) {
   const businessPages = JSON.parse(fs.readFileSync(businessPagesPath, 'utf8'));
-  const pageComponent = path.join(sourceRoot, 'pages/BusinessPages.vue');
+  const pageComponent = path.join(sourceRoot, 'features/support/pages/BusinessPages.vue');
   for (const page of ['policies', ...Object.keys(businessPages)]) {
     routeRows.push({ path: `/:locale(<computed from locales>)?/${page}`, name: null, component: toRepoPath(pageComponent), file: toRepoPath(routeFile), line: null, generatedFrom: 'business-pages.json static keys' });
   }
@@ -169,7 +169,7 @@ for (const route of routeRows) {
   if (!routesByComponent.has(abs)) routesByComponent.set(abs, new Set());
   routesByComponent.get(abs).add(route.path);
   const seen = new Set();
-  const queue = [abs, path.join(sourceRoot, 'App.vue')];
+  const queue = [abs, path.join(sourceRoot, 'components/layout/StorefrontShell.vue')];
   while (queue.length) {
     const current = queue.shift();
     if (seen.has(current)) continue;
@@ -183,7 +183,7 @@ for (const route of routeRows) {
 }
 const components = vueFiles.map((file) => ({ file: toRepoPath(file), component: path.basename(file, '.vue'), routeRefs: [...(routesByComponent.get(file) ?? [])].sort(), imports: fileInfo.get(file).imports.map(toRepoPath), parseErrors: fileInfo.get(file).errors.length }));
 const controls = vueFiles.flatMap((file) => inspectTemplate(file, fileInfo.get(file), [...(routesByComponent.get(file) ?? [])].sort()));
-const result = { schemaVersion: 1, generatedAt: new Date().toISOString(), scope: 'All Vue SFC files under frontend/src; static AST inventory, not runtime behavior evidence', routeSource: toRepoPath(routeFile), routeCount: routeRows.length, componentCount: components.length, controlCount: controls.length, routes: routeRows, components, controls };
+const result = { schemaVersion: 1, generatedAt: new Date().toISOString(), scope: 'All Vue SFC files under frontend/app; static AST inventory, not runtime behavior evidence', routeSource: toRepoPath(routeFile), routeCount: routeRows.length, componentCount: components.length, controlCount: controls.length, routes: routeRows, components, controls };
 fs.mkdirSync(path.dirname(outputPath), { recursive: true });
 fs.writeFileSync(outputPath, `${JSON.stringify(result, null, 2)}\n`, 'utf8');
 console.log(JSON.stringify({ output: toRepoPath(outputPath), routes: routeRows.length, components: components.length, controls: controls.length }));

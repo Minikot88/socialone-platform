@@ -2,13 +2,13 @@ import { DOMWrapper, enableAutoUnmount, flushPromises, mount } from '@vue/test-u
 import { shallowRef } from 'vue'
 import { createMemoryHistory, createRouter } from 'vue-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { locales, makeI18n, messagesFor } from '../src/i18n'
-import { affiliateBrowseLocales } from '../src/i18n/affiliate-browse'
-import AffiliateMarketplace from '../src/pages/AffiliateMarketplace.vue'
-import { PublicKey, type PublicAffiliateOffer } from '../src/public-data'
+import { locales, makeI18n, messagesFor } from '../app/i18n'
+import { affiliateBrowseLocales } from '../app/i18n/affiliate-browse'
+import AffiliateMarketplace from '../app/features/gaming-gear/pages/AffiliateMarketplace.vue'
+import { PublicKey, type PublicAffiliateOffer } from '../app/public-data'
 
 const api = vi.hoisted(() => vi.fn())
-vi.mock('../src/services/api', () => ({ api }))
+vi.mock('../app/adapters/http/api', () => ({ api }))
 enableAutoUnmount(afterEach)
 beforeEach(() => {
   api.mockReset()

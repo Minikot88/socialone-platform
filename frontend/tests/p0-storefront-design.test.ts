@@ -2,20 +2,20 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 
 const source = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8')
-const storefront = source('../src/pages/Storefront.vue')
-const previewHome = source('../src/preview/PreviewContents.vue')
-const homeHero = source('../src/components/HomepageHero.vue')
-const gameTopup = source('../src/pages/Games.vue')
-const games = source('../src/pages/Games.vue')
-const publicCatalog = source('../src/pages/PublicCatalog.vue')
-const mediaCover = source('../src/components/MediaCover.vue')
-const typographyCover = source('../src/components/GameTypographyCover.vue')
-const catalogGrid = source('../src/components/GameCatalogGrid.vue')
-const gameDetail = source('../src/pages/GameDetail.vue')
-const detailWorkspace = source('../src/preview/PreviewGameDetail.vue')
-const topupStyles = source('../src/pages/topup-selector.css')
-const styles = source('../src/styles.css')
-const thaiStorefront = JSON.parse(source('../src/locales/th/storefront.json')) as Record<string, string>
+const storefront = source('../app/features/catalog/pages/Storefront.vue')
+const previewHome = source('../app/features/reference-review/preview/PreviewContents.vue')
+const homeHero = source('../app/components/HomepageHero.vue')
+const gameTopup = source('../app/features/game-topup/pages/Games.vue')
+const games = source('../app/features/game-topup/pages/Games.vue')
+const publicCatalog = source('../app/features/catalog/pages/PublicCatalog.vue')
+const mediaCover = source('../app/components/MediaCover.vue')
+const typographyCover = source('../app/features/game-topup/components/GameTypographyCover.vue')
+const catalogGrid = source('../app/features/game-topup/components/GameCatalogGrid.vue')
+const gameDetail = source('../app/features/game-topup/pages/GameDetail.vue')
+const detailWorkspace = source('../app/features/reference-review/preview/PreviewGameDetail.vue')
+const topupStyles = source('../app/assets/css/topup-selector.css')
+const styles = source('../app/assets/css/styles.css')
+const thaiStorefront = JSON.parse(source('../i18n/locales/th/storefront.json')) as Record<string, string>
 
 describe('P0 storefront design contracts', () => {
   it('promotes the enabled game-accounts market from the homepage hero', () => {
@@ -72,7 +72,7 @@ describe('P0 storefront design contracts', () => {
   })
 
   it('keeps the secondary desktop navigation inside the shared navy header treatment', () => {
-    const header = source('../src/components/SharedHeader.vue')
+    const header = source('../app/components/layout/SharedHeader.vue')
     expect(header).toMatch(/\.header-service-nav\s*\{[^}]*background:\s*#122947;[^}]*border-block-end:\s*1px solid/s)
     expect(header).toMatch(/\.header-service-nav\s+a\s*\{[^}]*color:\s*#eef6ff;/s)
     expect(header).toContain('.header-service-nav a:is(:hover, [aria-current]) { color: #67dcff;')

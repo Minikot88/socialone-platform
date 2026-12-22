@@ -2,16 +2,16 @@ import { flushPromises, mount } from '@vue/test-utils'
 import { shallowRef } from 'vue'
 import { createMemoryHistory, createRouter } from 'vue-router'
 import { expect, it, vi } from 'vitest'
-import LocaleLink from '../src/components/LocaleLink.vue'
-import StorefrontSearch from '../src/components/StorefrontSearch.vue'
-import { makeI18n } from '../src/i18n'
-import { PublicKey } from '../src/public-data'
-import type { Article } from '../src/services/market'
-import { sampleLabel } from '../src/services/sample-label'
-import { buildStorefrontSearchResults, type StorefrontSearchPage } from '../src/services/storefront-search'
+import LocaleLink from '../app/components/navigation/LocaleLink.vue'
+import StorefrontSearch from '../app/components/StorefrontSearch.vue'
+import { makeI18n } from '../app/i18n'
+import { PublicKey } from '../app/public-data'
+import type { Article } from '../app/services/market'
+import { sampleLabel } from '../app/services/sample-label'
+import { buildStorefrontSearchResults, type StorefrontSearchPage } from '../app/features/catalog/services/storefront-search'
 
 const api = vi.hoisted(() => vi.fn())
-vi.mock('../src/services/api', () => ({ api }))
+vi.mock('../app/adapters/http/api', () => ({ api }))
 
 it.each(['th', 'en', 'ar'])('keeps affiliate results local, localized and correctly labelled in %s', async locale => {
   const i18n = await makeI18n(locale)

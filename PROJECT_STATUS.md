@@ -2053,3 +2053,6 @@ Chromium ตรวจรุ่นสุดท้าย 40/40 กรณี ถอ
 # Nuxt transition — 2026-12-22
 
 Frontend implementation is in progress. The primary application now uses Nuxt 4 and preserves the existing API adapter. Acceptance remains PARTIAL pending canonical visual and action parity. See [the current evidence](frontend/NUXT_TRANSITION_ACCEPTANCE.md). Backend, database and infrastructure remain unchanged.
+# Approved application structure — 2026-12-22
+
+Nuxt file routing, feature modules, shared UI and HTTP/mock boundaries are in use. Frontend acceptance remains PARTIAL pending complete V49 visual and action parity. Backend, database and infrastructure remain unchanged. See [structure acceptance](frontend/NUXT_STRUCTURE_ACCEPTANCE.md).

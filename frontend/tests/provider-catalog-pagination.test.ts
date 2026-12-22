@@ -1,11 +1,11 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import ProviderCatalog from '../src/components/ProviderCatalog.vue'
-import { makeI18n } from '../src/i18n'
-import { api } from '../src/services/api'
+import ProviderCatalog from '../app/features/admin/components/ProviderCatalog.vue'
+import { makeI18n } from '../app/i18n'
+import { api } from '../app/adapters/http/api'
 
-vi.mock('../src/services/api', () => ({ api: vi.fn(), money: (amount: number) => String(amount / 100) }))
-vi.mock('../src/stores/session', () => ({ useSession: () => ({ account: { csrf: 'fixture-csrf', permissions: ['catalog'] } }) }))
+vi.mock('../app/adapters/http/api', () => ({ api: vi.fn(), money: (amount: number) => String(amount / 100) }))
+vi.mock('../app/stores/session', () => ({ useSession: () => ({ account: { csrf: 'fixture-csrf', permissions: ['catalog'] } }) }))
 
 const mockApi = vi.mocked(api)
 const packages = Array.from({ length: 250 }, (_, index) => ({

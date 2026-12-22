@@ -29,5 +29,5 @@ try {
     await page.close()
   }
 } finally { await browser.close() }
-writeFileSync(resolve(root, 'frontend/qa-artifacts/nuxt-transition-20261222/reference-captures.json'), JSON.stringify(results, null, 2))
+writeFileSync(resolve(process.env.APP_QA_OUTPUT || resolve(root, 'frontend/qa-artifacts/nuxt-transition-20261222'), 'reference-captures.json'), JSON.stringify(results, null, 2))
 console.log('Captured', results.filter(r => r.result === 'CAPTURED').length, 'of', results.length)

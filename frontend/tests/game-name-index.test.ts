@@ -1,6 +1,6 @@
 import { ref } from 'vue'
 import { expect, it } from 'vitest'
-import { useDuplicateGameNames } from '../src/services/game-name-index'
+import { useDuplicateGameNames } from '../app/features/game-topup/services/game-name-index'
 
 it('refreshes ambiguous game labels after a catalog or game title changes', () => {
   const source = ref<{ name: string }[]>()

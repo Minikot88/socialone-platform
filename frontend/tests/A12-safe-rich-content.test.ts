@@ -1,6 +1,6 @@
 import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
-import SafeRichContent from '../src/components/SafeRichContent.vue'
+import SafeRichContent from '../app/components/SafeRichContent.vue'
 
 describe('SafeRichContent', () => {
   it('renders the supported formatting with semantic elements', () => {

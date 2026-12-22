@@ -2,13 +2,13 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { flushPromises, mount } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
 import { defineComponent } from 'vue'
-import { locales, makeI18n } from '../src/i18n'
-import AdminCenter from '../src/pages/AdminCenter.vue'
+import { locales, makeI18n } from '../app/i18n'
+import AdminCenter from '../app/features/admin/pages/AdminCenter.vue'
 
 const apiMock = vi.hoisted(() => vi.fn())
 const moneyMock = vi.hoisted(() => vi.fn((value: number) => String(value)))
 let routeQuery = { section: 'providers' }
-vi.mock('../src/services/api', () => ({ api: apiMock, money: moneyMock }))
+vi.mock('../app/adapters/http/api', () => ({ api: apiMock, money: moneyMock }))
 vi.mock('vue-router', () => ({
   useRoute: () => ({ query: routeQuery }),
   useRouter: () => ({ replace: vi.fn() }),
@@ -330,7 +330,7 @@ describe('AdminCenter localization', () => {
 
   it('provides a nonempty AdminCenter resource with identical keys for all 14 locales', async () => {
     const packs = await Promise.all(locales.map(async locale => {
-      const messages = await (await import('../src/i18n')).messagesFor(locale.code)
+      const messages = await (await import('../app/i18n')).messagesFor(locale.code)
       return { code: locale.code, resource: messages.adminCenter as Record<string, unknown> }
     }))
     const keys = Object.keys(packs[0].resource).sort()

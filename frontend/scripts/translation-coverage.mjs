@@ -1,6 +1,6 @@
 import { readdir, readFile } from 'node:fs/promises'
 
-const root = new URL('../src/locales/', import.meta.url)
+const root = new URL('../i18n/locales/', import.meta.url)
 const manifest = JSON.parse(await readFile(new URL('manifest.json', root), 'utf8'))
 
 async function readPack(locale) {

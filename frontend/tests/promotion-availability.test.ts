@@ -4,12 +4,12 @@ import { createPinia } from 'pinia'
 import { createSSRApp, defineComponent, nextTick, shallowRef } from 'vue'
 import { createMemoryHistory, createRouter } from 'vue-router'
 import { expect, it } from 'vitest'
-import LocaleLink from '../src/components/LocaleLink.vue'
-import { makeI18n } from '../src/i18n'
-import Content from '../src/pages/Content.vue'
-import Storefront from '../src/pages/Storefront.vue'
-import { PublicKey, type PublicData } from '../src/public-data'
-import type { Article } from '../src/services/market'
+import LocaleLink from '../app/components/navigation/LocaleLink.vue'
+import { makeI18n } from '../app/i18n'
+import Content from '../app/features/activities/pages/Content.vue'
+import Storefront from '../app/features/catalog/pages/Storefront.vue'
+import { PublicKey, type PublicData } from '../app/public-data'
+import type { Article } from '../app/services/market'
 
 const boundary = '2026-12-11T08:00:00Z'
 const previousDay = '2026-12-10T08:00:00Z'
@@ -76,7 +76,7 @@ it('keeps promotion history and its open panel and localized detail link', async
   const previous = wrapper.findAll('.editorial-card')[0]!
   expect(previous.get('[data-availability="ended"]').text()).toBe('Ended')
   expect(previous.get('details').attributes()).toHaveProperty('open')
-  expect(previous.get('h2 a').attributes('href')).toBe('/en/news/past-campaign-en')
+  expect(previous.get('h2 a').attributes('href')).toBe('/en/promotions/past-campaign-en')
   expect(wrapper.get('[data-availability="upcoming"]').text()).toBe('Upcoming')
   expect(wrapper.find('[data-availability="unverified"]').exists()).toBe(true)
   expect(wrapper.find('[data-availability="available"]').exists()).toBe(true)

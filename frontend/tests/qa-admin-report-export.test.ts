@@ -1,11 +1,11 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { createPinia } from 'pinia'
 import { expect, it, vi, afterEach } from 'vitest'
-import { makeI18n } from '../src/i18n'
-import AdminCenter from '../src/pages/AdminCenter.vue'
-import { api } from '../src/services/api'
+import { makeI18n } from '../app/i18n'
+import AdminCenter from '../app/features/admin/pages/AdminCenter.vue'
+import { api } from '../app/adapters/http/api'
 
-vi.mock('../src/services/api', () => ({ api: vi.fn(), money: (amount: number) => String(amount / 100), requestError: vi.fn() }))
+vi.mock('../app/adapters/http/api', () => ({ api: vi.fn(), money: (amount: number) => String(amount / 100), requestError: vi.fn() }))
 vi.mock('vue-router', () => ({
   useRoute: () => ({ query: { section: 'reports' } }),
   useRouter: () => ({ replace: vi.fn() }),

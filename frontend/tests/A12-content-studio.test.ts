@@ -1,11 +1,11 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { beforeEach, expect, it, vi } from 'vitest'
-import ContentStudio from '../src/components/ContentStudio.vue'
-import { api } from '../src/services/api'
+import ContentStudio from '../app/features/admin/components/ContentStudio.vue'
+import { api } from '../app/adapters/http/api'
 
 const state = vi.hoisted(() => ({ api: vi.fn(), account: { id:1, csrf:'test', permissions:['catalog','publish'] as string[] } }))
-vi.mock('../src/services/api', () => ({ api: state.api }))
-vi.mock('../src/stores/session', () => ({ useSession: () => ({ account: state.account }) }))
+vi.mock('../app/adapters/http/api', () => ({ api: state.api }))
+vi.mock('../app/stores/session', () => ({ useSession: () => ({ account: state.account }) }))
 const mockApi = vi.mocked(api)
 const item = (status:string, rights_verified=false, author_id=1) => ({ id:4, slug:'cms-item', kind:'news', data_source:'MANUAL', source_evidence:null, title:'CMS item', summary:'summary', body:'body', image_url:null, image_alt:'', source_url:'https://publisher.example/source', source_owner:'Publisher', license_note:'Allowed editorial use', translations:{}, region:'TH', starts_at:null, ends_at:null, publish_at:'2099-01-01T00:00:00Z', status, rights_verified, author_id })
 

@@ -3,15 +3,15 @@ import { createPinia } from 'pinia'
 import { shallowRef } from 'vue'
 import { createMemoryHistory, createRouter } from 'vue-router'
 import { afterEach, expect, it, vi } from 'vitest'
-import LocaleLink from '../src/components/LocaleLink.vue'
-import { makeI18n } from '../src/i18n'
-import Games from '../src/pages/Games.vue'
-import PublicCatalog from '../src/pages/PublicCatalog.vue'
-import { PublicKey, type PublicData } from '../src/public-data'
-import { api } from '../src/services/api'
+import LocaleLink from '../app/components/navigation/LocaleLink.vue'
+import { makeI18n } from '../app/i18n'
+import Games from '../app/features/game-topup/pages/Games.vue'
+import PublicCatalog from '../app/features/catalog/pages/PublicCatalog.vue'
+import { PublicKey, type PublicData } from '../app/public-data'
+import { api } from '../app/adapters/http/api'
 
-vi.mock('../src/services/api', async original => ({
-  ...await original<typeof import('../src/services/api')>(), api: vi.fn(),
+vi.mock('../app/adapters/http/api', async original => ({
+  ...await original<typeof import('../app/adapters/http/api')>(), api: vi.fn(),
 }))
 
 enableAutoUnmount(afterEach)

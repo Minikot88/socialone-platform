@@ -1,13 +1,13 @@
 import { mount } from '@vue/test-utils'
 import { expect, it, vi } from 'vitest'
 import { shallowRef } from 'vue'
-import PublishedPages from '../src/components/PublishedPages.vue'
-import { PublicKey, type PublicData } from '../src/public-data'
-import { makeI18n } from '../src/i18n'
-import { api } from '../src/services/api'
+import PublishedPages from '../app/components/PublishedPages.vue'
+import { PublicKey, type PublicData } from '../app/public-data'
+import { makeI18n } from '../app/i18n'
+import { api } from '../app/adapters/http/api'
 
 const state = vi.hoisted(() => ({ api: vi.fn(), route: { params: { slug: 'published-page', locale: 'th' } } }))
-vi.mock('../src/services/api', () => ({ api: state.api }))
+vi.mock('../app/adapters/http/api', () => ({ api: state.api }))
 vi.mock('vue-router', () => ({ useRoute: () => state.route }))
 const mockApi = vi.mocked(api)
 const link = { props: ['to'], template: '<a><slot /></a>' }

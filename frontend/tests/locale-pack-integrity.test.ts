@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { locales, messagesFor } from '../src/i18n'
+import { locales, messagesFor } from '../app/i18n'
 
 function flatten(value: unknown, path = ''): Record<string, string> {
   if (typeof value === 'string') {

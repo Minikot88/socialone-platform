@@ -1,12 +1,12 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createI18n } from 'vue-i18n'
-import WebsiteManager from '../src/components/WebsiteManager.vue'
-import { api } from '../src/services/api'
-import { normalizeWebsiteSettings } from '../src/services/website'
+import WebsiteManager from '../app/features/admin/components/WebsiteManager.vue'
+import { api } from '../app/adapters/http/api'
+import { normalizeWebsiteSettings } from '../app/services/website'
 
 const state = vi.hoisted(() => ({ calls: [] as Array<{ path: string; options?: { body: Record<string, unknown> } }> }))
-vi.mock('../src/services/api', () => ({ api: vi.fn(async (path: string, options?: { body: Record<string, unknown> }) => {
+vi.mock('../app/adapters/http/api', () => ({ api: vi.fn(async (path: string, options?: { body: Record<string, unknown> }) => {
   state.calls.push({ path, options })
   if (path === 'admin-center/website' && !options) return { value: {}, version: 4, history: [{ version: 3, actor: 11, created: '2026-12-01T00:00:00Z' }] }
   const body = options?.body ?? {}
@@ -15,7 +15,7 @@ vi.mock('../src/services/api', () => ({ api: vi.fn(async (path: string, options?
   if (body.action === 'rollback') return { value: {}, version: 6, history: [] }
   throw new Error('Unexpected website API call')
 }) }))
-vi.mock('../src/stores/session', () => ({ useSession: () => ({ account: { csrf: 'fixture-csrf', permissions: ['roles', 'publish'] } }) }))
+vi.mock('../app/stores/session', () => ({ useSession: () => ({ account: { csrf: 'fixture-csrf', permissions: ['roles', 'publish'] } }) }))
 
 const mockApi = vi.mocked(api)
 const i18n = () => createI18n({ legacy: false, locale: 'en', fallbackLocale: 'en', messages: { en: {} } })

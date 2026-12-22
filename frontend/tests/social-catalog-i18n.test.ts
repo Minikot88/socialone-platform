@@ -2,19 +2,19 @@ import { readFileSync } from 'node:fs'
 import { flushPromises, mount } from '@vue/test-utils'
 import { reactive, shallowRef } from 'vue'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { locales, makeI18n, messagesFor } from '../src/i18n'
-import SocialCatalog from '../src/pages/SocialCatalog.vue'
-import catalogSource from '../src/pages/SocialCatalog.vue?raw'
-import { PublicKey, type PublicData } from '../src/public-data'
-import type { SocialOffer } from '../src/services/social-catalog'
+import { locales, makeI18n, messagesFor } from '../app/i18n'
+import SocialCatalog from '../app/features/social-services/pages/SocialCatalog.vue'
+import catalogSource from '../app/features/social-services/pages/SocialCatalog.vue?raw'
+import { PublicKey, type PublicData } from '../app/public-data'
+import type { SocialOffer } from '../app/features/social-services/services/social-catalog'
 
 const apiMock = vi.hoisted(() => vi.fn())
 const readSource = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8')
-const socialCatalogStyles = readSource('../src/social-catalog.css')
+const socialCatalogStyles = readSource('../app/assets/css/social-catalog.css')
 const route = reactive<{ query: Record<string, string> }>({ query: {} })
 vi.mock('vue-router', () => ({ useRoute: () => route }))
-vi.mock('../src/services/api', async importOriginal => ({
-  ...await importOriginal<typeof import('../src/services/api')>(),
+vi.mock('../app/adapters/http/api', async importOriginal => ({
+  ...await importOriginal<typeof import('../app/adapters/http/api')>(),
   api: apiMock,
 }))
 

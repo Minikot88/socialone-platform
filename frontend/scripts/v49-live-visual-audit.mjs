@@ -83,7 +83,7 @@ export function chunkScreens(screens, size) {
 }
 
 function registryScreens() {
-  const source = readFileSync(resolve(frontendDir, 'src/v49/screen-registry.ts'), 'utf8')
+  const source = readFileSync(resolve(frontendDir, 'app/features/reference-review/v49/screen-registry.ts'), 'utf8')
   const targetBlock = source.match(/const targets = \[([\s\S]*?)\] as const/)
   if (!targetBlock) throw new Error('Unable to read V49 targets')
   const targets = [...targetBlock[1].matchAll(/'([^']+)'/g)].map(match => match[1])

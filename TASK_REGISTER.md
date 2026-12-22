@@ -1566,3 +1566,10 @@ UI Completion Matrix เดิมใช้เส้นทาง Preview 76 ห�
 | Nuxt frontend integration | Implemented, local verification in progress | [Acceptance](frontend/NUXT_TRANSITION_ACCEPTANCE.md) |
 | Canonical visual and action parity | Partial | [Screen targets](frontend/qa/canonical-targets.json) |
 | Backend and production platform | Deferred, authorization required | [Roadmap](ROADMAP.md) |
+# Approved application structure — 2026-12-22
+
+| Task | Status | Evidence |
+| --- | --- | --- |
+| Nuxt feature and routing migration | Implemented, local verification | [Structure acceptance](frontend/NUXT_STRUCTURE_ACCEPTANCE.md) |
+| V49 visual and action parity | PARTIAL | Canonical IDs retained in `frontend/qa/canonical-targets.json` |
+| Backend, database and infrastructure migration | Deferred | Mapping in `ARCHITECTURE.md`; separate authorization required |

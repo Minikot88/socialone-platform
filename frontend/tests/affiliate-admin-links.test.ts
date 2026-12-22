@@ -1,12 +1,12 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { makeI18n } from '../src/i18n'
-import AffiliateAdmin from '../src/pages/AffiliateAdmin.vue'
+import { makeI18n } from '../app/i18n'
+import AffiliateAdmin from '../app/features/admin/pages/AffiliateAdmin.vue'
 
 const api = vi.hoisted(() => vi.fn())
 const session = vi.hoisted(() => ({ account: { permissions: ['catalog'], csrf: 'csrf-test' } }))
-vi.mock('../src/services/api', () => ({ api }))
-vi.mock('../src/stores/session', () => ({ useSession: () => session }))
+vi.mock('../app/adapters/http/api', () => ({ api }))
+vi.mock('../app/stores/session', () => ({ useSession: () => session }))
 
 const draft = {
   id: 1, title: 'Headset', type: 'gear', state: 'draft', merchant: 'Audio shop',

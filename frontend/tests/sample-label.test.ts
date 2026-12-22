@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { pendingLabel, priceReviewLabel, sampleLabel, syncLabel, syncedPackagesLabel, unavailableLabel } from '../src/services/sample-label'
+import { pendingLabel, priceReviewLabel, sampleLabel, syncLabel, syncedPackagesLabel, unavailableLabel } from '../app/services/sample-label'
 
 const locales = ['th', 'en', 'zh-Hans', 'zh-Hant', 'ja', 'ko', 'id', 'ms', 'vi', 'es', 'pt', 'fr', 'de', 'ar']
 const labels = [sampleLabel, syncLabel, unavailableLabel, pendingLabel, priceReviewLabel]

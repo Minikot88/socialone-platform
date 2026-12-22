@@ -2,14 +2,14 @@ import { flushPromises, mount } from '@vue/test-utils'
 import { createPinia } from 'pinia'
 import { createMemoryHistory, createRouter } from 'vue-router'
 import { afterEach, expect, it, vi } from 'vitest'
-import LocaleLink from '../src/components/LocaleLink.vue'
-import SharedHeader from '../src/components/SharedHeader.vue'
-import { makeI18n } from '../src/i18n'
-import { sampleLabel } from '../src/services/sample-label'
-import type { StorefrontSearchPage } from '../src/services/storefront-search'
+import LocaleLink from '../app/components/navigation/LocaleLink.vue'
+import SharedHeader from '../app/components/layout/SharedHeader.vue'
+import { makeI18n } from '../app/i18n'
+import { sampleLabel } from '../app/services/sample-label'
+import type { StorefrontSearchPage } from '../app/features/catalog/services/storefront-search'
 
 const apiMock = vi.hoisted(() => vi.fn())
-vi.mock('../src/services/api', () => ({ api: apiMock, money: vi.fn(() => '฿0') }))
+vi.mock('../app/adapters/http/api', () => ({ api: apiMock, money: vi.fn(() => '฿0') }))
 
 const item = (name: string, path: string, ref: string): StorefrontSearchPage['items'][number] => ({
   kind: 'game', name, route: { path, query: { source_ref: '1' } }, ref,

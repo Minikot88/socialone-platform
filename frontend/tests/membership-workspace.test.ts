@@ -1,8 +1,8 @@
 import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
-import MembershipWorkspace from '../src/components/MembershipWorkspace.vue'
-import { makeI18n } from '../src/i18n'
-import { safeWorkspaceDestination, workspaceCategories, workspacePlatforms } from '../src/services/membership-workspace'
+import MembershipWorkspace from '../app/features/admin/components/MembershipWorkspace.vue'
+import { makeI18n } from '../app/i18n'
+import { safeWorkspaceDestination, workspaceCategories, workspacePlatforms } from '../app/features/memberships/services/membership-workspace'
 
 describe('M05 membership workspace', () => {
   it('exposes deliberate official endpoints and example listings in all required categories', () => {
