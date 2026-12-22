@@ -1,0 +1,548 @@
+{
+  "schemaVersion": 1,
+  "mode": "compare",
+  "generatedAt": "2026-12-22T02:19:02.423Z",
+  "liveBase": "https://socialone-marketplace-mockup.cuppedmonk4.chatgpt.site/",
+  "localBase": "http://127.0.0.1:5173",
+  "screenCount": 20,
+  "viewports": [
+    "820x1024"
+  ],
+  "themes": [
+    "dark"
+  ],
+  "caseCount": 20,
+  "runtimeErrors": {
+    "live": [],
+    "local": []
+  },
+  "summary": {
+    "minimum": 0.145432,
+    "median": 0.292909,
+    "mean": 0.272314,
+    "maximum": 0.405229,
+    "pageOverflow": 0
+  },
+  "results": [
+    {
+      "key": "21-dark-tablet",
+      "screenId": 21,
+      "role": "user",
+      "theme": "dark",
+      "viewport": "tablet",
+      "width": 820,
+      "height": 1024,
+      "mismatch": 0.24742,
+      "live": {
+        "heading": "รายงานประกาศ",
+        "interactive": 170,
+        "images": 4,
+        "overflow": false,
+        "width": 820,
+        "height": 1024
+      },
+      "local": {
+        "heading": "รายงานประกาศ",
+        "interactive": 78,
+        "images": 3,
+        "overflow": false,
+        "width": 820,
+        "height": 1024
+      }
+    },
+    {
+      "key": "22-dark-tablet",
+      "screenId": 22,
+      "role": "user",
+      "theme": "dark",
+      "viewport": "tablet",
+      "width": 820,
+      "height": 1024,
+      "mismatch": 0.328849,
+      "live": {
+        "heading": "แค็ตตาล็อกอุปกรณ์เกมมิ่ง",
+        "interactive": 190,
+        "images": 4,
+        "overflow": false,
+        "width": 820,
+        "height": 1024
+      },
+      "local": {
+        "heading": "แค็ตตาล็อกอุปกรณ์เกมมิ่ง",
+        "interactive": 74,
+        "images": 4,
+        "overflow": false,
+        "width": 820,
+        "height": 1024
+      }
+    },
+    {
+      "key": "23-dark-tablet",
+      "screenId": 23,
+      "role": "user",
+      "theme": "dark",
+      "viewport": "tablet",
+      "width": 820,
+      "height": 1024,
+      "mismatch": 0.321043,
+      "live": {
+        "heading": "รายละเอียดสินค้า",
+        "interactive": 170,
+        "images": 4,
+        "overflow": false,
+        "width": 820,
+        "height": 1024
+      },
+      "local": {
+        "heading": "รายละเอียดสินค้า",
+        "interactive": 75,
+        "images": 4,
+        "overflow": false,
+        "width": 820,
+        "height": 1024
+      }
+    },
+    {
+      "key": "24-dark-tablet",
+      "screenId": 24,
+      "role": "user",
+      "theme": "dark",
+      "viewport": "tablet",
+      "width": 820,
+      "height": 1024,
+      "mismatch": 0.188317,
+      "live": {
+        "heading": "เปรียบเทียบสินค้า",
+        "interactive": 169,
+        "images": 4,
+        "overflow": false,
+        "width": 820,
+        "height": 1024
+      },
+      "local": {
+        "heading": "เปรียบเทียบสินค้า",
+        "interactive": 75,
+        "images": 4,
+        "overflow": false,
+        "width": 820,
+        "height": 1024
+      }
+    },
+    {
+      "key": "25-dark-tablet",
+      "screenId": 25,
+      "role": "user",
+      "theme": "dark",
+      "viewport": "tablet",
+      "width": 820,
+      "height": 1024,
+      "mismatch": 0.272393,
+      "live": {
+        "heading": "เปรียบเทียบข้อเสนอจากร้านค้า",
+        "interactive": 166,
+        "images": 4,
+        "overflow": false,
+        "width": 820,
+        "height": 1024
+      },
+      "local": {
+        "heading": "ข้อเสนอ คีย์บอร์ด Mechanical",
+        "interactive": 76,
+        "images": 3,
+        "overflow": false,
+        "width": 820,
+        "height": 1024
+      }
+    },
+    {
+      "key": "26-dark-tablet",
+      "screenId": 26,
+      "role": "user",
+      "theme": "dark",
+      "viewport": "tablet",
+      "width": 820,
+      "height": 1024,
+      "mismatch": 0.178618,
+      "live": {
+        "heading": "เลือกแพลตฟอร์มและแพ็กเกจ",
+        "interactive": 188,
+        "images": 4,
+        "overflow": false,
+        "width": 820,
+        "height": 1024
+      },
+      "local": {
+        "heading": "เลือกแพลตฟอร์มและแพ็กเกจ",
+        "interactive": 75,
+        "images": 4,
+        "overflow": false,
+        "width": 820,
+        "height": 1024
+      }
+    },
+    {
+      "key": "27-dark-tablet",
+      "screenId": 27,
+      "role": "user",
+      "theme": "dark",
+      "viewport": "tablet",
+      "width": 820,
+      "height": 1024,
+      "mismatch": 0.405229,
+      "live": {
+        "heading": "รายละเอียดแพ็กเกจสมาชิก",
+        "interactive": 174,
+        "images": 4,
+        "overflow": false,
+        "width": 820,
+        "height": 1024
+      },
+      "local": {
+        "heading": "รายละเอียดแพ็กเกจสมาชิก",
+        "interactive": 76,
+        "images": 4,
+        "overflow": false,
+        "width": 820,
+        "height": 1024
+      }
+    },
+    {
+      "key": "28-dark-tablet",
+      "screenId": 28,
+      "role": "user",
+      "theme": "dark",
+      "viewport": "tablet",
+      "width": 820,
+      "height": 1024,
+      "mismatch": 0.189931,
+      "live": {
+        "heading": "เปรียบเทียบแพ็กเกจ",
+        "interactive": 170,
+        "images": 4,
+        "overflow": false,
+        "width": 820,
+        "height": 1024
+      },
+      "local": {
+        "heading": "เปรียบเทียบแพ็กเกจ",
+        "interactive": 73,
+        "images": 4,
+        "overflow": false,
+        "width": 820,
+        "height": 1024
+      }
+    },
+    {
+      "key": "29-dark-tablet",
+      "screenId": 29,
+      "role": "user",
+      "theme": "dark",
+      "viewport": "tablet",
+      "width": 820,
+      "height": 1024,
+      "mismatch": 0.301062,
+      "live": {
+        "heading": "เข้าสู่ระบบ",
+        "interactive": 175,
+        "images": 6,
+        "overflow": false,
+        "width": 820,
+        "height": 1024
+      },
+      "local": {
+        "heading": "เข้าสู่ระบบ SocialOne",
+        "interactive": 99,
+        "images": 5,
+        "overflow": false,
+        "width": 820,
+        "height": 1024
+      }
+    },
+    {
+      "key": "30-dark-tablet",
+      "screenId": 30,
+      "role": "user",
+      "theme": "dark",
+      "viewport": "tablet",
+      "width": 820,
+      "height": 1024,
+      "mismatch": 0.278342,
+      "live": {
+        "heading": "สมัครสมาชิก",
+        "interactive": 174,
+        "images": 6,
+        "overflow": false,
+        "width": 820,
+        "height": 1024
+      },
+      "local": {
+        "heading": "สมัครสมาชิก",
+        "interactive": 97,
+        "images": 5,
+        "overflow": false,
+        "width": 820,
+        "height": 1024
+      }
+    },
+    {
+      "key": "31-dark-tablet",
+      "screenId": 31,
+      "role": "user",
+      "theme": "dark",
+      "viewport": "tablet",
+      "width": 820,
+      "height": 1024,
+      "mismatch": 0.344535,
+      "live": {
+        "heading": "กู้คืนรหัสผ่าน",
+        "interactive": 171,
+        "images": 6,
+        "overflow": false,
+        "width": 820,
+        "height": 1024
+      },
+      "local": {
+        "heading": "กู้คืนรหัสผ่าน",
+        "interactive": 96,
+        "images": 5,
+        "overflow": false,
+        "width": 820,
+        "height": 1024
+      }
+    },
+    {
+      "key": "32-dark-tablet",
+      "screenId": 32,
+      "role": "user",
+      "theme": "dark",
+      "viewport": "tablet",
+      "width": 820,
+      "height": 1024,
+      "mismatch": 0.348137,
+      "live": {
+        "heading": "ตั้งรหัสผ่านใหม่",
+        "interactive": 172,
+        "images": 6,
+        "overflow": false,
+        "width": 820,
+        "height": 1024
+      },
+      "local": {
+        "heading": "ตั้งรหัสผ่านใหม่",
+        "interactive": 97,
+        "images": 5,
+        "overflow": false,
+        "width": 820,
+        "height": 1024
+      }
+    },
+    {
+      "key": "33-dark-tablet",
+      "screenId": 33,
+      "role": "user",
+      "theme": "dark",
+      "viewport": "tablet",
+      "width": 820,
+      "height": 1024,
+      "mismatch": 0.346693,
+      "live": {
+        "heading": "ยืนยันบัญชี",
+        "interactive": 172,
+        "images": 6,
+        "overflow": false,
+        "width": 820,
+        "height": 1024
+      },
+      "local": {
+        "heading": "ยืนยันบัญชี",
+        "interactive": 97,
+        "images": 5,
+        "overflow": false,
+        "width": 820,
+        "height": 1024
+      }
+    },
+    {
+      "key": "34-dark-tablet",
+      "screenId": 34,
+      "role": "user",
+      "theme": "dark",
+      "viewport": "tablet",
+      "width": 820,
+      "height": 1024,
+      "mismatch": 0.349309,
+      "live": {
+        "heading": "ยืนยันตัวตนสองขั้นตอน",
+        "interactive": 171,
+        "images": 6,
+        "overflow": false,
+        "width": 820,
+        "height": 1024
+      },
+      "local": {
+        "heading": "ยืนยันตัวตนสองขั้นตอน",
+        "interactive": 97,
+        "images": 5,
+        "overflow": false,
+        "width": 820,
+        "height": 1024
+      }
+    },
+    {
+      "key": "35-dark-tablet",
+      "screenId": 35,
+      "role": "user",
+      "theme": "dark",
+      "viewport": "tablet",
+      "width": 820,
+      "height": 1024,
+      "mismatch": 0.292909,
+      "live": {
+        "heading": "เซสชันหมดอายุ",
+        "interactive": 166,
+        "images": 4,
+        "overflow": false,
+        "width": 820,
+        "height": 1024
+      },
+      "local": {
+        "heading": "",
+        "interactive": 94,
+        "images": 3,
+        "overflow": false,
+        "width": 820,
+        "height": 1024
+      }
+    },
+    {
+      "key": "36-dark-tablet",
+      "screenId": 36,
+      "role": "user",
+      "theme": "dark",
+      "viewport": "tablet",
+      "width": 820,
+      "height": 1024,
+      "mismatch": 0.216069,
+      "live": {
+        "heading": "ภาพรวมบัญชีลูกค้า",
+        "interactive": 178,
+        "images": 4,
+        "overflow": false,
+        "width": 820,
+        "height": 1024
+      },
+      "local": {
+        "heading": "ภาพรวมบัญชีลูกค้า",
+        "interactive": 104,
+        "images": 3,
+        "overflow": false,
+        "width": 820,
+        "height": 1024
+      }
+    },
+    {
+      "key": "37-dark-tablet",
+      "screenId": 37,
+      "role": "user",
+      "theme": "dark",
+      "viewport": "tablet",
+      "width": 820,
+      "height": 1024,
+      "mismatch": 0.145432,
+      "live": {
+        "heading": "บัญชีของฉัน",
+        "interactive": 177,
+        "images": 4,
+        "overflow": false,
+        "width": 820,
+        "height": 1024
+      },
+      "local": {
+        "heading": "",
+        "interactive": 97,
+        "images": 3,
+        "overflow": false,
+        "width": 820,
+        "height": 1024
+      }
+    },
+    {
+      "key": "38-dark-tablet",
+      "screenId": 38,
+      "role": "user",
+      "theme": "dark",
+      "viewport": "tablet",
+      "width": 820,
+      "height": 1024,
+      "mismatch": 0.168892,
+      "live": {
+        "heading": "รายการโปรด",
+        "interactive": 166,
+        "images": 4,
+        "overflow": false,
+        "width": 820,
+        "height": 1024
+      },
+      "local": {
+        "heading": "",
+        "interactive": 97,
+        "images": 3,
+        "overflow": false,
+        "width": 820,
+        "height": 1024
+      }
+    },
+    {
+      "key": "39-dark-tablet",
+      "screenId": 39,
+      "role": "user",
+      "theme": "dark",
+      "viewport": "tablet",
+      "width": 820,
+      "height": 1024,
+      "mismatch": 0.216151,
+      "live": {
+        "heading": "รายการที่ดูล่าสุด",
+        "interactive": 169,
+        "images": 4,
+        "overflow": false,
+        "width": 820,
+        "height": 1024
+      },
+      "local": {
+        "heading": "",
+        "interactive": 97,
+        "images": 3,
+        "overflow": false,
+        "width": 820,
+        "height": 1024
+      }
+    },
+    {
+      "key": "40-dark-tablet",
+      "screenId": 40,
+      "role": "user",
+      "theme": "dark",
+      "viewport": "tablet",
+      "width": 820,
+      "height": 1024,
+      "mismatch": 0.306951,
+      "live": {
+        "heading": "การแจ้งเตือน",
+        "interactive": 168,
+        "images": 4,
+        "overflow": false,
+        "width": 820,
+        "height": 1024
+      },
+      "local": {
+        "heading": "",
+        "interactive": 96,
+        "images": 3,
+        "overflow": false,
+        "width": 820,
+        "height": 1024
+      }
+    }
+  ]
+}

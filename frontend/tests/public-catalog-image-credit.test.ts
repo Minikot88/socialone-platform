@@ -12,7 +12,7 @@ vi.mock('../src/services/api', async importOriginal => ({
   api: vi.fn(),
 }))
 
-it('shows the catalog image credit on guest game cards', async () => {
+it('keeps unapproved remote game artwork out of guest catalog cards', async () => {
   const router = createRouter({ history: createMemoryHistory(), routes: [{ path: '/:locale/:rest(.*)*', component: PublicCatalog, props: { domain: 'games' } }] })
   await router.push('/th/games')
   await router.isReady()
@@ -29,8 +29,8 @@ it('shows the catalog image credit on guest game cards', async () => {
   })
   try {
     await flushPromises()
-    expect(wrapper.get('.topup-game-card .media-cover img').attributes('src')).toBe('https://cdn.24term.in.th/game.webp')
-    expect(wrapper.get('.topup-game-card .media-cover small').text()).toBe('Rights holder')
+    expect(wrapper.get('.topup-game-card .game-typography-cover').attributes('aria-hidden')).toBe('true')
+    expect(wrapper.find('.topup-game-card img[src="https://cdn.24term.in.th/game.webp"]').exists()).toBe(false)
   } finally {
     wrapper.unmount()
   }

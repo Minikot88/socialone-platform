@@ -176,7 +176,7 @@ it('retries catalog reads after a confirmed follow without repeating the write',
   expect(request.mock.calls.filter(([, options]) => options?.body)).toEqual([
     ['market/follows', { body: { game: 'Skyward Quest', enabled: true }, csrf: 'test-1' }],
   ])
-  expect(wrapper.get('li a').text()).toBe('Skyward Quest')
+  expect(wrapper.get('li a > span').text()).toBe('Skyward Quest')
   expect(wrapper.find('[role="alert"]').exists()).toBe(false)
 })
 
@@ -199,7 +199,7 @@ it.each([
 
   expect(request.mock.calls).toEqual([['market/follows'], ['game-store'], ['market/catalog'], ['market/follows'], ['game-store']])
   expect(wrapper.find('[role="alert"]').exists()).toBe(false)
-  expect(wrapper.get('li a').text()).toBe('Current Game')
+  expect(wrapper.get('li a > span').text()).toBe('Current Game')
   expect(wrapper.text()).not.toContain('Skyward Quest')
 })
 

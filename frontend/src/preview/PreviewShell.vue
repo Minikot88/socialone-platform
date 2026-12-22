@@ -4,12 +4,13 @@ import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 import {
   Bell, ChevronDown, ChevronLeft, ChevronRight, ExternalLink, Gamepad2, Globe2, Headphones, Heart, Home,
-  Layers, LayoutDashboard, Menu, Moon, Search, ShieldCheck, ShoppingBag, ShoppingCart, Sun, Tag, UserRound, Wallet, X,
+  Layers, LayoutDashboard, Menu, Moon, Search, ShoppingBag, ShoppingCart, Sun, Tag, UserRound, Wallet, X,
 } from 'lucide-vue-next'
 import LocaleLink from '../components/LocaleLink.vue'
 import { locales, localizedPath } from '../i18n'
 import { changeDisplayTheme, readDisplayTheme, type DisplayTheme } from '../services/browser-preferences'
 import { myAccountCopy } from '../account/my-account-copy'
+import socialOneLogoDark from '../assets/v49/socialone-logo-dark.png'
 import { usePreviewCopy } from './preview-i18n'
 import './preview.css'
 
@@ -24,7 +25,7 @@ const props = defineProps<{
 }>()
 
 const mobileQuery = '(max-width: 680px)'
-const storefrontSections = new Set(['home', 'games', 'social', 'accounts', 'gear', 'memberships'])
+const storefrontSections = new Set(['home', 'games', 'social', 'accounts', 'gear', 'memberships', 'mobile', 'prepaid', 'stories', 'help', 'customer', 'system'])
 const marketDockIcons = { accounts: ShoppingBag, social: Layers, gear: Headphones, memberships: Tag }
 const drawerOpen = ref(false)
 const drawer = ref<HTMLElement>()
@@ -51,6 +52,7 @@ const pageIndex = computed(() => currentSection.value?.pages.findIndex(item => i
 const prevPage = computed(() => currentSection.value?.pages[pageIndex.value - 1])
 const nextPage = computed(() => pageIndex.value >= 0 ? currentSection.value?.pages[pageIndex.value + 1] : undefined)
 const storefrontLayout = computed(() => storefrontSections.has(props.section))
+const adminLayout = computed(() => props.section === 'admin')
 const portalDock = computed(() => props.section === 'customer' || props.section === 'admin')
 const footerSections = computed(() => props.sections.filter(item => storefrontSections.has(item.id) && item.id !== 'home'))
 const mobileMarket = computed(() => {
@@ -70,6 +72,17 @@ const quickLinks = [
   { to: '/preview/customer/wallet', icon: Wallet, name: 'testWallet' },
   { to: '/preview/customer/profile', icon: UserRound, name: 'account' },
 ] as const
+const marketNavigation = [
+  { id: 'home', page: 'overview', label: 'หน้าแรก', icon: Home },
+  { id: 'games', page: 'catalog', label: 'เติมเกม', icon: Gamepad2 },
+  { id: 'social', page: 'catalog', label: 'โซเชียลมีเดีย', icon: Layers },
+  { id: 'accounts', page: 'listings', label: 'ตลาดไอดีเกม', icon: UserRound },
+  { id: 'gear', page: 'catalog', label: 'อุปกรณ์เกมมิ่ง', icon: Headphones },
+  { id: 'memberships', page: 'catalog', label: 'สมาชิกดิจิทัล', icon: Tag },
+  { id: 'mobile', page: 'catalog', label: 'เติมเงินมือถือ', icon: ShoppingBag },
+  { id: 'prepaid', page: 'catalog', label: 'บัตรเติมเงิน', icon: Wallet },
+  { id: 'stories', page: 'events', label: 'กิจกรรม', icon: Bell },
+] as const
 function quickLabel(name: (typeof quickLinks)[number]['name']) {
   return name === 'cart' ? t('ui.cart') : copy(name)
 }
@@ -77,6 +90,10 @@ let drawerTrigger: HTMLElement | undefined
 
 function sectionUrl(item: PreviewSection) {
   return item.id === 'home' ? '/preview' : `/preview/${item.id}/${item.pages[0]?.id || 'overview'}`
+}
+
+function marketUrl(item: (typeof marketNavigation)[number]) {
+  return item.id === 'home' ? '/preview' : `/preview/${item.id}/${item.page}`
 }
 
 function pageUrl(page: PreviewPage) {
@@ -199,7 +216,7 @@ function searchGames() {
 </script>
 
 <template>
-  <div class="preview-shell" :class="{ 'preview-shell--dark': dark, 'preview-shell--storefront': storefrontLayout, 'preview-shell--game': section === 'games' }" :dir="activeLocale?.dir || 'ltr'">
+  <div class="preview-shell" :class="{ 'preview-shell--dark': dark, 'preview-shell--storefront': storefrontLayout, 'preview-shell--admin': adminLayout, 'preview-shell--game': section === 'games' }" :dir="activeLocale?.dir || 'ltr'">
     <a class="preview-skip" href="#preview-content" :inert="drawerOpen">{{ copy('skipContent') }}</a>
 
     <header class="preview-topbar" :inert="drawerOpen">
@@ -216,22 +233,16 @@ function searchGames() {
             <Menu aria-hidden="true" />
           </button>
           <LocaleLink class="preview-brand" to="/preview">
-            <span class="preview-brand-mark"><Gamepad2 aria-hidden="true" /></span>
-            <span class="preview-wordmark">Social<b>One</b></span>
+            <img class="preview-brand-logo" :src="socialOneLogoDark" width="750" height="157" alt="SocialOne">
           </LocaleLink>
+          <span v-if="adminLayout" class="preview-admin-name">ศูนย์จัดการ</span>
         </div>
 
-        <nav class="preview-section-tabs" :aria-label="copy('mainNavigation')">
-          <LocaleLink
-            v-for="item in sections"
-            :key="item.id"
-            :to="sectionUrl(item)"
-            :class="{ active: item.id === section }"
-            :aria-current="item.id === section ? 'page' : undefined"
-          >
-            {{ sectionLabel(item.id, item.label) }}
-          </LocaleLink>
-        </nav>
+        <form class="preview-global-search" role="search" @submit.prevent="searchGames">
+          <Search aria-hidden="true" />
+          <input v-model="searchTerm" type="search" aria-label="ค้นหาทั่วทั้งเว็บไซต์" placeholder="ค้นหาเกม บริการ และสินค้า" maxlength="90">
+          <button type="submit">ค้นหา</button>
+        </form>
 
         <div class="preview-top-actions">
           <button
@@ -278,6 +289,21 @@ function searchGames() {
       </div>
     </header>
 
+    <nav v-if="!adminLayout" class="preview-market-navigation" :aria-label="copy('mainNavigation')" :inert="drawerOpen">
+      <div class="preview-market-navigation-inner">
+        <LocaleLink
+          v-for="item in marketNavigation"
+          :key="item.id"
+          :to="marketUrl(item)"
+          :class="{ active: item.id === section || (item.id === 'stories' && section === 'stories') }"
+          :aria-current="item.id === section ? 'page' : undefined"
+        >
+          <component :is="item.icon" v-if="item.id === 'home' || item.id === 'stories'" aria-hidden="true" />
+          <span>{{ item.label }}</span>
+        </LocaleLink>
+      </div>
+    </nav>
+
     <dialog ref="searchDialog" class="preview-search-dialog" aria-labelledby="preview-search-title" @click.self="searchDialog?.close()">
       <form @submit.prevent="searchGames">
         <div class="preview-search-title">
@@ -303,7 +329,7 @@ function searchGames() {
         :aria-label="copy('sectionNavigation')"
       >
         <div class="preview-drawer-heading">
-          <span class="preview-brand"><span class="preview-brand-mark"><Gamepad2 aria-hidden="true" /></span><span class="preview-wordmark">Social<b>One</b></span></span>
+          <span class="preview-brand"><img class="preview-brand-logo" :src="socialOneLogoDark" width="750" height="157" alt="SocialOne"></span>
           <button class="preview-icon-button" type="button" :aria-label="copy('closeMenu')" @click="closeDrawer()"><X aria-hidden="true" /></button>
         </div>
         <nav class="preview-drawer-sections" :aria-label="copy('mainNavigation')">
@@ -342,11 +368,6 @@ function searchGames() {
       </aside>
 
       <main class="preview-main" :inert="drawerOpen">
-        <div class="preview-context">
-          <ShieldCheck class="preview-context-icon" aria-hidden="true" />
-          <strong>{{ copy('previewContext') }}</strong>
-          <p>{{ copy('previewDisclaimer') }}</p>
-        </div>
         <nav v-if="section !== 'home' && !unifiedAccount" class="preview-breadcrumb" :aria-label="copy('breadcrumbs')">
           <LocaleLink to="/preview">{{ copy('home') }}</LocaleLink>
           <ChevronRight aria-hidden="true" />
@@ -379,7 +400,7 @@ function searchGames() {
       <div class="preview-bottomline-inner">
         <div class="preview-footer-brand">
           <LocaleLink class="preview-brand" to="/preview">
-            <span class="preview-brand-mark"><Gamepad2 aria-hidden="true" /></span><span class="preview-wordmark">Social<b>One</b></span>
+            <img class="preview-brand-logo" :src="socialOneLogoDark" width="750" height="157" alt="SocialOne">
           </LocaleLink>
           <small>© SocialOne</small>
         </div>

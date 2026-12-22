@@ -1,0 +1,548 @@
+{
+  "schemaVersion": 1,
+  "mode": "compare",
+  "generatedAt": "2026-12-22T02:16:48.667Z",
+  "liveBase": "https://socialone-marketplace-mockup.cuppedmonk4.chatgpt.site/",
+  "localBase": "http://127.0.0.1:5173",
+  "screenCount": 20,
+  "viewports": [
+    "390x844"
+  ],
+  "themes": [
+    "light"
+  ],
+  "caseCount": 20,
+  "runtimeErrors": {
+    "live": [],
+    "local": []
+  },
+  "summary": {
+    "minimum": 0.135594,
+    "median": 0.149271,
+    "mean": 0.15991,
+    "maximum": 0.228992,
+    "pageOverflow": 0
+  },
+  "results": [
+    {
+      "key": "81-light-mobile",
+      "screenId": 81,
+      "role": "admin",
+      "theme": "light",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "mismatch": 0.14177,
+      "live": {
+        "heading": "จัดการแค็ตตาล็อก Social",
+        "interactive": 101,
+        "images": 5,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      },
+      "local": {
+        "heading": "",
+        "interactive": 92,
+        "images": 3,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "key": "82-light-mobile",
+      "screenId": 82,
+      "role": "admin",
+      "theme": "light",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "mismatch": 0.139889,
+      "live": {
+        "heading": "ตรวจสอบและเผยแพร่บริการ",
+        "interactive": 84,
+        "images": 5,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      },
+      "local": {
+        "heading": "",
+        "interactive": 92,
+        "images": 3,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "key": "83-light-mobile",
+      "screenId": 83,
+      "role": "admin",
+      "theme": "light",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "mismatch": 0.136766,
+      "live": {
+        "heading": "จัดการประกาศไอดีเกม",
+        "interactive": 100,
+        "images": 5,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      },
+      "local": {
+        "heading": "",
+        "interactive": 92,
+        "images": 3,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "key": "84-light-mobile",
+      "screenId": 84,
+      "role": "admin",
+      "theme": "light",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "mismatch": 0.151878,
+      "live": {
+        "heading": "จัดการสินค้าอุปกรณ์เกมมิ่ง",
+        "interactive": 95,
+        "images": 5,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      },
+      "local": {
+        "heading": "",
+        "interactive": 92,
+        "images": 3,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "key": "85-light-mobile",
+      "screenId": 85,
+      "role": "admin",
+      "theme": "light",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "mismatch": 0.152649,
+      "live": {
+        "heading": "จัดการสมาชิกดิจิทัล",
+        "interactive": 173,
+        "images": 5,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      },
+      "local": {
+        "heading": "",
+        "interactive": 92,
+        "images": 3,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "key": "86-light-mobile",
+      "screenId": 86,
+      "role": "admin",
+      "theme": "light",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "mismatch": 0.138647,
+      "live": {
+        "heading": "จัดการพันธมิตรและร้านค้า",
+        "interactive": 83,
+        "images": 5,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      },
+      "local": {
+        "heading": "",
+        "interactive": 131,
+        "images": 3,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "key": "87-light-mobile",
+      "screenId": 87,
+      "role": "admin",
+      "theme": "light",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "mismatch": 0.136581,
+      "live": {
+        "heading": "จัดการ Product Feed และลิงก์",
+        "interactive": 77,
+        "images": 5,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      },
+      "local": {
+        "heading": "",
+        "interactive": 131,
+        "images": 3,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "key": "88-light-mobile",
+      "screenId": 88,
+      "role": "admin",
+      "theme": "light",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "mismatch": 0.138237,
+      "live": {
+        "heading": "ตั้งราคาขายและ Markup",
+        "interactive": 98,
+        "images": 5,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      },
+      "local": {
+        "heading": "",
+        "interactive": 131,
+        "images": 3,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "key": "89-light-mobile",
+      "screenId": 89,
+      "role": "admin",
+      "theme": "light",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "mismatch": 0.137684,
+      "live": {
+        "heading": "ภาพรวมการเงินและ Wallet",
+        "interactive": 79,
+        "images": 5,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      },
+      "local": {
+        "heading": "",
+        "interactive": 131,
+        "images": 3,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "key": "90-light-mobile",
+      "screenId": 90,
+      "role": "admin",
+      "theme": "light",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "mismatch": 0.199165,
+      "live": {
+        "heading": "จัดการบัญชี Ledger",
+        "interactive": 75,
+        "images": 5,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      },
+      "local": {
+        "heading": "",
+        "interactive": 131,
+        "images": 3,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "key": "91-light-mobile",
+      "screenId": 91,
+      "role": "admin",
+      "theme": "light",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "mismatch": 0.195899,
+      "live": {
+        "heading": "จัดการคืนเครดิต",
+        "interactive": 75,
+        "images": 5,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      },
+      "local": {
+        "heading": "",
+        "interactive": 131,
+        "images": 3,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "key": "92-light-mobile",
+      "screenId": 92,
+      "role": "admin",
+      "theme": "light",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "mismatch": 0.164191,
+      "live": {
+        "heading": "จัดการกิจกรรมและคูปอง",
+        "interactive": 195,
+        "images": 33,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      },
+      "local": {
+        "heading": "",
+        "interactive": 99,
+        "images": 3,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "key": "93-light-mobile",
+      "screenId": 93,
+      "role": "admin",
+      "theme": "light",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "mismatch": 0.155447,
+      "live": {
+        "heading": "จัดการสมาชิก VIP และคะแนนสะสม",
+        "interactive": 81,
+        "images": 5,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      },
+      "local": {
+        "heading": "",
+        "interactive": 131,
+        "images": 3,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "key": "94-light-mobile",
+      "screenId": 94,
+      "role": "admin",
+      "theme": "light",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "mismatch": 0.135594,
+      "live": {
+        "heading": "จัดการเนื้อหา CMS",
+        "interactive": 85,
+        "images": 5,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      },
+      "local": {
+        "heading": "",
+        "interactive": 131,
+        "images": 3,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "key": "95-light-mobile",
+      "screenId": 95,
+      "role": "admin",
+      "theme": "light",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "mismatch": 0.141089,
+      "live": {
+        "heading": "คลังภาพและสื่อ",
+        "interactive": 85,
+        "images": 5,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      },
+      "local": {
+        "heading": "",
+        "interactive": 131,
+        "images": 3,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "key": "96-light-mobile",
+      "screenId": 96,
+      "role": "admin",
+      "theme": "light",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "mismatch": 0.20542,
+      "live": {
+        "heading": "จัดการภาษาและ SEO",
+        "interactive": 77,
+        "images": 5,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      },
+      "local": {
+        "heading": "",
+        "interactive": 131,
+        "images": 3,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "key": "97-light-mobile",
+      "screenId": 97,
+      "role": "admin",
+      "theme": "light",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "mismatch": 0.149271,
+      "live": {
+        "heading": "จัดการการแจ้งเตือน",
+        "interactive": 85,
+        "images": 5,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      },
+      "local": {
+        "heading": "",
+        "interactive": 131,
+        "images": 3,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "key": "98-light-mobile",
+      "screenId": 98,
+      "role": "admin",
+      "theme": "light",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "mismatch": 0.228992,
+      "live": {
+        "heading": "จัดการคำร้องลูกค้า",
+        "interactive": 79,
+        "images": 5,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      },
+      "local": {
+        "heading": "",
+        "interactive": 87,
+        "images": 3,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "key": "99-light-mobile",
+      "screenId": 99,
+      "role": "admin",
+      "theme": "light",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "mismatch": 0.138525,
+      "live": {
+        "heading": "รายงานและ Business Analytics",
+        "interactive": 79,
+        "images": 5,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      },
+      "local": {
+        "heading": "",
+        "interactive": 131,
+        "images": 3,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "key": "100-light-mobile",
+      "screenId": 100,
+      "role": "admin",
+      "theme": "light",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "mismatch": 0.210499,
+      "live": {
+        "heading": "ประวัติ Audit Log",
+        "interactive": 75,
+        "images": 5,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      },
+      "local": {
+        "heading": "",
+        "interactive": 89,
+        "images": 3,
+        "overflow": false,
+        "width": 390,
+        "height": 844
+      }
+    }
+  ]
+}

@@ -3,7 +3,7 @@ import { useI18n } from 'vue-i18n'
 import { localeCode } from '../i18n'
 
 type ModuleCopy = {
-  marketIntro: Record<'games' | 'social' | 'accounts' | 'gear' | 'memberships', string>
+  marketIntro: Record<string, string>
   adminChart: Record<'title' | 'subtitle' | 'week' | 'month' | 'overview' | 'latest' | 'items' | 'sectionItems', string>
   marketText: Record<'featuredGames' | 'maxPrice' | 'unlimited' | 'chooseForPackages' | 'results', string>
 }
