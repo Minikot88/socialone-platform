@@ -1558,3 +1558,11 @@ UI Completion Matrix เดิมใช้เส้นทาง Preview 76 ห�
 ## 15 ธ.ค. 2569 · Authentication UI
 
 ปรับหน้าเข้าสู่ระบบ สมัครสมาชิก และกู้รหัสผ่าน รวมทั้งหน้าตั้งรหัสผ่านจากลิงก์เดิม ให้ใช้เลย์เอาต์ร่วม เพิ่มหน้า Verification Preview สำหรับ Email, Phone, OTP, 2FA และสถานะบัญชีทดลอง. เงื่อนไขของ API, Session และ RBAC เดิมยังมีผล. OAuth และตัวเลือกยืดอายุเซสชันไม่ได้เชื่อมเพิ่ม รอบนี้ไม่เปิดรับข้อมูลยืนยันตัวตนหรือสร้างเซสชันจริงจาก Preview และไม่ปิด Functional Task ID เพิ่ม. [ผลตรวจ A24](reports/private/auth-redesign/a24/REPORT.md)
+# Target transition register — 2026-12-22
+
+| Scope | Status | Evidence |
+|---|---|---|
+| Architecture baseline and migration plan | Documented | [Architecture](ARCHITECTURE.md) |
+| Nuxt frontend integration | Implemented, local verification in progress | [Acceptance](frontend/NUXT_TRANSITION_ACCEPTANCE.md) |
+| Canonical visual and action parity | Partial | [Screen targets](frontend/qa/canonical-targets.json) |
+| Backend and production platform | Deferred, authorization required | [Roadmap](ROADMAP.md) |

@@ -1,5 +1,5 @@
 import { defineConfig } from 'vitest/config'
-import viteConfig from './vite.config.ts'
+import viteConfig from './vite.legacy.config.ts'
 
 export default defineConfig((env) => ({
   ...viteConfig(env),

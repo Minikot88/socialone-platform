@@ -1,3 +1,7 @@
+import { buildStorefrontSearchResults, filterStorefrontSearchResults, type StorefrontSearchKind } from './storefront-search'
+import { localeCode } from '../i18n'
+import { localAdminResponse } from './local-admin'
+import { localAffiliateResponse } from './local-affiliate'
 import type { Game } from './api'
 import type { PublicData } from '../public-data'
 import type { Article, Product } from './market'
@@ -24,7 +28,7 @@ function localIdentity(): Identity {
   return { demo_enabled: true, user: role === 'guest' ? null : {
     id: role === 'admin' ? 2 : 1, name: role === 'admin' ? 'Local Admin' : readLocalCustomer().name,
     email: role + '@example.test', role, membership: 'standard', balance: role === 'customer' ? localGameBalance() : 0,
-    csrf: '', permissions: role === 'admin' ? ['catalog', 'publish'] : [],
+    csrf: 'local-fixture', permissions: role === 'admin' ? ['catalog', 'publish', 'users', 'orders', 'finance', 'support', 'provider', 'reports', 'roles', 'backup'] : [],
   } }
 }
 
@@ -57,6 +61,12 @@ export function localCatalogResponse(route: string, options?: { body: object }):
       pricing_verified: false, purchasable: false }],
   } satisfies PublicData['catalog']
   const shop = { products, recommended: products }
+  if (localRole() === 'admin') {
+    const affiliate = localAffiliateResponse(route, options?.body)
+    if (affiliate !== undefined) return affiliate
+    const response = localAdminResponse(route, options?.body)
+    if (response !== undefined) return response
+  }
   if (localRole() === 'customer') {
     if (path === 'shop/wishlist' && !options) {
       const ids = readLocalCustomer().wishlist
@@ -88,6 +98,21 @@ export function localCatalogResponse(route: string, options?: { body: object }):
       .filter(order => !q || order.name.toLowerCase().includes(q) || order.reference.includes(q))
       .filter(order => !url.searchParams.get('status') || url.searchParams.get('status')!.split(',').includes(order.status))
     return { items, more: false }
+  }
+  if (path === 'market/search') {
+    const query = url.searchParams.get('q') ?? ''
+    const language = localeCode(url.searchParams.get('locale'))
+    const index = buildStorefrontSearchResults(catalog.games, catalog.services, shop, articles, key => key)
+    const matches = filterStorefrontSearchResults(index, query, language)
+    const page = Math.max(1, Number(url.searchParams.get('page')) || 1)
+    const kinds: Record<string, StorefrontSearchKind> = {
+      'common.games': 'game', 'common.services': 'social', 'common.shop': 'product', 'common.news': 'news',
+      'common.skins': 'skin', 'common.events': 'event', 'common.promotions': 'promotion', 'common.help': 'help',
+    }
+    return { items: matches.slice((page - 1) * 20, page * 20).map(item => ({
+      kind: kinds[item.kind] ?? 'news', name: item.name, route: item.to,
+      ref: item.gameRef ?? item.to.query?.q ?? decodeURIComponent(item.to.path.split('/').at(-1) ?? ''),
+    })), page, size: 20, total: matches.length }
   }
   if (path === 'shop/products') return shop
   if (path === 'market/articles') return { articles }

@@ -29,3 +29,6 @@ reports/private/
 .kimmizo/capabilities/receipts/
 .kimmizo/knowledge/lessons.jsonl
 # END KIMMIZO MANAGED BLOCK
+
+frontend/.nuxt/
+frontend/.output/

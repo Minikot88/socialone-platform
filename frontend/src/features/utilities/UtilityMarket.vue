@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { useField } from 'vee-validate'
+import { toTypedSchema } from '@vee-validate/zod'
+import { z } from 'zod'
 import { computed, inject, ref, watch } from 'vue'
 import { routeLocationKey, routerKey } from 'vue-router'
 import { useUtilityRepository } from './repository'
@@ -9,7 +12,8 @@ const props = defineProps<{ market: 'mobile' | 'prepaid'; page: string }>()
 const repositories = useUtilityRepository()
 const route = inject(routeLocationKey, null)
 const router = inject(routerKey, null)
-const phone = ref('')
+const phoneSchema = z.string().refine(value => /^0\d{9}$/.test(value.replaceAll(/[\s-]/g, '')))
+const { value: phone } = useField<string>('phone', toTypedSchema(phoneSchema), { initialValue: '' })
 const network = ref<'AIS' | 'TRUE' | 'DTAC'>('AIS')
 const selectedId = ref(props.market === 'mobile' ? 'mobile-100' : 'prepaid-300')
 watch(() => route?.query.item, item => {
@@ -25,7 +29,7 @@ const money = (minor: number) => new Intl.NumberFormat('th-TH', { style: 'curren
 function validate() {
   error.value = ''
   notice.value = ''
-  if (props.market === 'mobile' && !/^0\d{9}$/.test(phone.value.replaceAll(/\s|-/g, ''))) {
+  if (props.market === 'mobile' && !phoneSchema.safeParse(phone.value).success) {
     error.value = 'กรุณากรอกเบอร์มือถือ 10 หลักที่ขึ้นต้นด้วย 0'
     return false
   }

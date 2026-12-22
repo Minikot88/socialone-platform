@@ -1,7 +1,7 @@
 const PUBLIC_CACHE = 'socialone-pwa-public-v1'
 const SESSION_PREFIXES = ['socialone-pwa-private-', 'socialone-pwa-session-']
 const LOCALES = new Set(['th', 'en', 'zh-hans', 'zh-hant', 'ja', 'ko', 'id', 'ms', 'vi', 'es', 'pt', 'fr', 'de', 'ar'])
-const OFFLINE_POLICY = /* build-offline-policy */ "default-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+const OFFLINE_POLICY = /* build-offline-policy */ "default-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; script-src 'sha256-6OX0lOmJJQUTEAVlOx8XfkVPiTmTHXiqyNXNHStvugk='; style-src 'sha256-BppHnWUSfuPDKKZPuNyRlhlr70d4cxVjhlhvtmJfqOs='"
 const offlineHeaders = {
   'Cache-Control': 'no-store',
   'X-Robots-Tag': 'noindex, nofollow, noarchive',

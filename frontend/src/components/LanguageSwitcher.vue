@@ -3,7 +3,7 @@ import { computed, nextTick, onMounted, onUnmounted, ref, useId, watch } from 'v
 import { ChevronDown, Globe } from 'lucide-vue-next'
 import { useI18n } from 'vue-i18n'
 import { isNavigationFailure, useRoute, useRouter } from 'vue-router'
-import { locales, localizedPath, rememberLocale, stripLocale } from '../i18n'
+import { locales, localizedPath, rememberLocale, stripLocale, localeCode } from '../i18n'
 import { api } from '../services/api'
 import { useSession } from '../stores/session'
 import { usePublicData } from '../public-data'
@@ -40,7 +40,7 @@ async function toggle() {
  }
 }
 async function focusOption(code: string) {
- focusedCode.value = code
+ focusedCode.value = localeCode(code)
  await nextTick()
  control.value?.querySelector<HTMLButtonElement>(`[data-language-code="${code}"]`)?.focus()
 }

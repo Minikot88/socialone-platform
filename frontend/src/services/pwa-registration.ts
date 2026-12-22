@@ -39,9 +39,9 @@ export function createPwaReloadGate(dependencies: {
   }
 }
 
-export async function registerSocialOnePwa() {
+export async function registerSocialOnePwa(baseUrl = import.meta.env.BASE_URL) {
   if (typeof window === 'undefined' || !window.isSecureContext || !('serviceWorker' in navigator)) return
-  const options = pwaRegistrationOptions(window.location, import.meta.env.BASE_URL)
+  const options = pwaRegistrationOptions(window.location, baseUrl)
   if (!options) return
 
   try {

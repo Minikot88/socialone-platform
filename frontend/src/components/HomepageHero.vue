@@ -1,19 +1,25 @@
 <script setup lang="ts">
+import { motion } from 'motion-v'
+import { usePreferredReducedMotion } from '@vueuse/core'
+import { useHeroImage } from '../services/hero-image'
 import artwork from '../assets/v49/fantasy-hero.webp'
 import signature from '../assets/v49/socialone-signature-background.webp'
+
+const HeroImage = useHeroImage()
+const reducedMotion = usePreferredReducedMotion()
 
 defineProps<{ image?: string | null; subtitle: string }>()
 </script>
 
 <template>
-  <section class="homepage-hero" :style="{ '--signature-art': 'url(' + signature + ')' }" data-hero-layout="responsive" aria-labelledby="homepage-title">
-    <img class="hero-artwork" :src="image || artwork" width="1536" height="1024" alt="" fetchpriority="high">
-    <div class="homepage-hero-copy">
+  <section class="homepage-hero" :data-motion="reducedMotion" :style="{ '--signature-art': 'url(' + signature + ')' }" data-hero-layout="responsive" aria-labelledby="homepage-title">
+    <component :is="HeroImage" provider="passthrough" class="hero-artwork" :src="image || artwork" width="1536" height="1024" alt="" fetchpriority="high" />
+    <motion.div class="homepage-hero-copy" :initial="reducedMotion === 'reduce' ? false : { opacity: 0.94, y: 3 }" :animate="{ opacity: 1, y: 0 }" :transition="{ duration: 0.22 }">
       <h1 id="homepage-title"><slot /></h1>
       <p v-if="subtitle">{{ subtitle }}</p>
       <div class="homepage-hero-actions"><slot name="actions" /></div>
       <slot name="note" />
-    </div>
+    </motion.div>
   </section>
 </template>
 

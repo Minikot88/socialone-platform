@@ -43,7 +43,7 @@ type Kind = keyof FieldsByKind
 type Draft = { [K in Kind]: { kind: K; id?: number; fields: FieldsByKind[K] } }[Kind]
 
 const { t: global, locale } = useI18n({ useScope: 'global' })
-const { t } = useI18n({ useScope: 'local', missingWarn: false, fallbackWarn: false, messages: affiliateSourceLocales })
+const { t } = useI18n<Record<string, string>, string>({ useScope: 'local', missingWarn: false, fallbackWarn: false, messages: affiliateSourceLocales })
 
 const session = useSession()
 const kinds = ['networks', 'partners', 'feeds'] as const

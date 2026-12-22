@@ -1,0 +1,10 @@
+{
+  "status": "interrupted after defect discovery",
+  "rows": 4605,
+  "failures": {
+    "41 /membership heading": 34,
+    "42 /membership heading": 33,
+    "41 /membership navigation": 17,
+    "42 /membership navigation": 17
+  }
+}

@@ -127,7 +127,7 @@ function syncTheme(event: Event) {
 
 async function selectLanguage(event: Event) {
   const value = (event.target as HTMLSelectElement).value
-  language.value = value
+  language.value = localeCode(value)
   if (props.preview) await router.replace({ path: localizedPath(route.path, value), query: route.query, hash: route.hash })
 }
 

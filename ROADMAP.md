@@ -17,3 +17,9 @@
 ## 24TERM งานค้าง
 
 ทดสอบ read-only เมื่อได้รับคีย์, ตรวจสิทธิ์ภาพ, ยืนยัน discrepancy/low funds จากข้อมูลจริง และทดสอบ recovery บางกรณี. Live Purchase รอ spend guarantee และอนุมัติรายรายการ.
+# Target architecture transition — 2026-12-22
+
+1. Migrate the primary frontend to Nuxt 4 and retain the existing REST contract. Validate SSR, hydration, responsive layouts and user/admin workflows locally.
+2. Close the canonical screen and action gaps listed in [Nuxt acceptance](frontend/NUXT_TRANSITION_ACCEPTANCE.md).
+3. Obtain separate authorization for NestJS/Prisma and BullMQ migration. Rehearse contract compatibility and financial reconciliation before cutover.
+4. Plan Kubernetes, observability and recovery after application acceptance. See [architecture and rollback](ARCHITECTURE.md).

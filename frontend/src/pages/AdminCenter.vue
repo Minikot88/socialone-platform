@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { LayoutDashboard } from 'lucide-vue-next'
 import { computed, nextTick, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { api, money } from '../services/api'
@@ -326,6 +327,7 @@ onMounted(async () => {
 
 <template>
   <header class="catalog-heading admin-title">
+    <span class="admin-eyebrow"><LayoutDashboard :size="16" aria-hidden="true" /> SocialOne Control Center</span>
     <h1>{{ label('title') }}</h1>
     <p>{{ label('subtitle') }}</p>
     <nav v-if="session.account?.role === 'admin' && session.account.permissions.some(p => p === 'catalog' || p === 'publish')" class="utility-admin-links" aria-label="จัดการบริการดิจิทัล">
@@ -531,7 +533,26 @@ onMounted(async () => {
 </template>
 
 <style scoped>
-.admin-title { min-inline-size: 0; margin: 0; padding: var(--space-panel); }
+.admin-title {
+  position: relative; isolation: isolate; overflow: hidden; min-inline-size: 0; max-inline-size: none;
+  margin: 0; padding: clamp(1rem, 2.2vw, 2rem); gap: .4rem;
+  border: 1px solid #345b88;
+  background: linear-gradient(110deg, #122a48 25%, #1d4678 100%);
+}
+.admin-title::after {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: url('../assets/v49/socialone-signature-background.webp') right center / cover;
+  opacity: .16; mask-image: linear-gradient(to right, transparent 25%, #000);
+}
+.admin-eyebrow { display: inline-flex; align-items: center; gap: .45rem; color: #a9dcff; font-size: .8rem; font-weight: 700; }
+.admin-title .utility-admin-links { display: flex; flex-wrap: wrap; gap: .5rem; margin-block-start: .35rem; }
+.admin-title .utility-admin-links a {
+  display: inline-flex; align-items: center; min-block-size: 2.5rem; padding: .35rem .75rem;
+  border: 1px solid #648bb6; border-radius: .5rem; background: #173b63; color: #edf7ff;
+  font-size: .85rem; font-weight: 700; text-decoration: none;
+}
+.admin-title .utility-admin-links a:hover { background: #245786; }
+
 .admin-title h1 { color: #f7fbff; }
 .admin-title p { max-width: 60ch; color: #c6dcf5; }
 .business-admin { display: grid; grid-template-columns: minmax(12rem, 17%) minmax(0, 1fr); gap: var(--space-grid); align-items: start; }
@@ -602,4 +623,3 @@ onMounted(async () => {
   .business-admin-nav { position: static; max-block-size: none; }
 }
 </style>
-
