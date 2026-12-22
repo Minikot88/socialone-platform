@@ -1,5 +1,27 @@
 # Architecture
 
+## Target transition baseline — 2026-12-22
+
+The active frontend is Nuxt 4, Vue 3 and TypeScript. Nuxt uses Vite, Tailwind CSS, the existing shadcn-vue/Reka components, Pinia, TanStack Query, VueUse, Motion for Vue, Nuxt Image and Nuxt i18n. VeeValidate and Zod validate utility input. The existing service worker and manifest retain the PWA update and offline behavior. Existing routes, assets and HTTP contracts remain in use under `/v4/`. The former Vite configuration is retained for compatibility checks and historical preview tooling.
+
+The current backend remains FastAPI, SQLAlchemy and Alembic with PostgreSQL, Redis and Celery. `backend/app/api/v1/` contains the typed HTTP contracts, including strict order request models. The migration history currently includes revision files through `0032_social_catalog_rejected.py`. The original Python/SQLite application and its data remain separate. None of these systems are migrated in this phase.
+
+The future backend is a TypeScript modular monolith using Node.js LTS, NestJS, Fastify, Prisma and PostgreSQL. Separate BullMQ worker processes consume a transactional outbox through Redis. Provider adapters remain behind explicit interfaces. REST/OpenAPI contracts, Pino logs and OpenTelemetry traces connect the modules. PostgreSQL owns financial truth. Use integer minor units, balanced append-only ledger entries, database constraints, row locks and idempotency keys in one ACID transaction. Consumers deduplicate through an inbox and reconcile with provider records. Redis is not the ledger.
+
+### Sequencing
+
+1. **Now** — Nuxt frontend, strict types, existing REST adapter, SSR for public pages, client navigation for private workflows, local-only fixtures and browser tests. Set `NUXT_SOCIALONE_API_ORIGIN` to an authorized API origin for server-side public snapshots. Set `NUXT_SOCIALONE_PUBLIC_ORIGIN` to an approved HTTPS origin to enable canonical URLs. Without these values, SSR uses safe defaults and remains noindex.
+2. **Backend preparation** — inventory endpoint schemas and authorization, define OpenAPI compatibility tests, implement Nest modules incrementally alongside the existing API in a separately authorized phase. Add Prisma schema and migrations only after mapping the current database and financial invariants.
+3. **Worker migration** — introduce BullMQ with outbox/inbox deduplication, bounded retries, dead-letter handling, circuit breakers and reconciliation. Validate with isolated data and provider simulators before any cutover.
+4. **Production platform** — introduce Linux containers, BuildKit, Kubernetes, Cilium, Gateway API with Envoy Gateway, cert-manager, CoreDNS, HPA/KEDA, Metrics Server and CSI as capacity warrants. PgBouncer and pg_trgm/full-text indexes need measured workloads and migration review. R2/S3 and CDN require an asset access and retention policy. Helm, Argo CD, GHCR and Renovate require separately authorized delivery configuration. GitHub-hosted tests remain subject to project policy.
+5. **Operations** — add Prometheus, Grafana, Loki, Tempo, Alertmanager and exporters, plus pgBackRest/WAL/PITR, Velero and Restic off-site backups with isolated restore drills. Security design includes Argon2id, secure HttpOnly sessions, CSRF, RBAC, MFA/TOTP/WebAuthn, rate limiting, WAF/Turnstile and ASVS/API controls. Add Trivy, Gitleaks, Semgrep, ZAP, Syft, Cosign and Kyverno gates before release. Each requires its own operational validation.
+
+### Migration and rollback
+
+Keep the existing API and database as the source of truth until contract and reconciliation tests pass. Snapshot and verify backups before any future data migration. Rehearse schema mapping and financial balance reconciliation in isolation, then use a controlled read-only shadow comparison. Plan cutover with an explicit write freeze and verified idempotency. Roll back the application to the previous revision while retaining compatible schemas. If data has diverged, stop writes and reconcile before any restore. Never automatically restore a live database over new transactions. Frontend rollback in this phase is a local Git revert of the Nuxt transition; no data conversion is required.
+
+Microservices, Kafka, RabbitMQ, GraphQL and service mesh are outside the selected architecture absent measured need. No infrastructure or database changes are performed by this transition.
+
 ## V4 candidate
 
 NGINX บน loopback เป็นทางเข้าเดียวของ Compose โดยให้บริการ Vue และส่ง `/api` ไป FastAPI ใน private network เดียวกับ PostgreSQL และ Redis Celery Worker และ Beat ใช้ Redis เป็น broker และใช้ PostgreSQL เก็บข้อมูลคำสั่งซื้อกับบัญชี

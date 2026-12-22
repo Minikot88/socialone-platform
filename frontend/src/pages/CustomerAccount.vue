@@ -2,7 +2,7 @@
 import { onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
-import { locales, localizedPath, rememberLocale } from '../i18n'
+import { locales, localizedPath, rememberLocale, localeCode } from '../i18n'
 import { api } from '../services/api'
 import { thaiDate } from '../services/market'
 import { useSession } from '../stores/session'
@@ -39,7 +39,7 @@ async function load(request = loadRevision) {
     ready.value = false
     const result = await api<{ locale: string }>('market/account/locale')
     if (request !== loadRevision) return
-    language.value = result.locale
+    language.value = localeCode(result.locale)
   }
   if (props.page === 'security') {
     ready.value = false
@@ -57,6 +57,7 @@ async function load(request = loadRevision) {
     ready.value = false
     const result = await api<Benefits>('market/account/benefits')
     if (request !== loadRevision) return
+    if (!result.membership || !Array.isArray(result.coupons)) throw new Error('Invalid benefits response')
     benefits.value = result
   }
 }

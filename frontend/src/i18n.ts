@@ -2,12 +2,14 @@ import { createI18n } from 'vue-i18n'
 import registry from './locales/manifest.json'
 import { rememberLocaleCookie } from './services/browser-preferences'
 
+export type LocaleCode = 'th' | 'en' | 'zh-hans' | 'zh-hant' | 'ja' | 'ko' | 'id' | 'ms' | 'vi' | 'es' | 'pt' | 'fr' | 'de' | 'ar'
 export const locales = registry
 // Thai is always loaded as the fallback. Avoid a separate async request per namespace.
 const thai = import.meta.glob('./locales/th/*.json', { eager: true, import: 'default' })
+export const thaiMessages = Object.fromEntries(Object.entries(thai).map(([path, value]) => [path.split('/').at(-1)!.slice(0, -5), value as object]))
 export const packs = import.meta.glob(['./locales/*/*.json', '!./locales/th/*.json'])
-export function supportedLocale(value: unknown) {
-  return typeof value === 'string' ? locales.find(item => item.code === value.toLowerCase())?.code : undefined
+export function supportedLocale(value: unknown): LocaleCode | undefined {
+  return typeof value === 'string' ? locales.find(item => item.code === value.toLowerCase())?.code as LocaleCode | undefined : undefined
 }
 export const localeCode = (value: unknown) => supportedLocale(value) ?? 'th'
 const localePrefix = new RegExp('^/(' + locales.map(x => x.code).join('|') + ')(?=/|[?#]|$)', 'i')
@@ -37,9 +39,9 @@ export async function messagesFor(code: string) {
 }
 
 export async function makeI18n(code: string) {
-  code = localeCode(code)
-  const required = code === 'th' ? ['th'] : ['th', code]
+  const selected = localeCode(code)
+  const required = selected === 'th' ? ['th'] : ['th', selected]
   const messages = Object.fromEntries(await Promise.all(required.map(async language => [language, await messagesFor(language)])))
-  return createI18n({ legacy: false, locale: code, fallbackLocale: 'th', missingWarn: false, fallbackWarn: false,
+  return createI18n<false>({ legacy: false, locale: selected, fallbackLocale: 'th', missingWarn: false, fallbackWarn: false,
     messages })
 }

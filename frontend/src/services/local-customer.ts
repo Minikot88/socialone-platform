@@ -1,6 +1,6 @@
 import { localGameBalance, localGameHistory } from './local-game-orders'
 type Preferences = Record<'game_updates' | 'restock' | 'new_products' | 'price_changes' | 'promotions' | 'game_reminders' | 'support' | 'security', boolean>
-type CustomerState = { name: string; locale: string; configured: boolean; preferences: Preferences; wishlist: number[]; follows: string[]; read: boolean }
+type CustomerState = { name: string; locale: string; configured: boolean; preferences: Preferences; wishlist: number[]; follows: string[]; read: boolean; checkinDay?: string; checkinDays?: number }
 const defaults: Preferences = { game_updates: true, restock: false, new_products: false, price_changes: false,
   promotions: false, game_reminders: false, support: true, security: true }
 function key() {
@@ -17,6 +17,8 @@ export function readLocalCustomer(): CustomerState {
     if (typeof raw.locale === 'string' && /^[a-z-]{2,10}$/.test(raw.locale)) initial.locale = raw.locale
     initial.configured = raw.configured === true
     initial.read = raw.read === true
+    if (typeof raw.checkinDay === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(raw.checkinDay)) initial.checkinDay = raw.checkinDay
+    if (Number.isSafeInteger(raw.checkinDays) && (raw.checkinDays ?? 0) >= 0) initial.checkinDays = raw.checkinDays
     for (const name of Object.keys(defaults) as (keyof Preferences)[])
       if (typeof raw.preferences?.[name] === 'boolean') initial.preferences[name] = raw.preferences[name]
     if (Array.isArray(raw.wishlist)) initial.wishlist = raw.wishlist.filter(id => Number.isSafeInteger(id) && id > 0)
@@ -77,7 +79,17 @@ export function localCustomerResponse(path: string, body?: object): unknown {
     const orders = localGameHistory()
     return { metrics: { balance: localGameBalance(), orders: orders.length, spent: orders.reduce((sum, order) => sum + order.retail, 0) } }
   }
-  if (path === 'market/account/benefits') return { activity_points: 0 }
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Bangkok', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date())
+  if (path === 'checkin' && body) {
+    if (state.checkinDay !== today) { state.checkinDay = today; state.checkinDays = (state.checkinDays ?? 0) + 1; save() }
+    return { ok: true }
+  }
+  if (path === 'market/account/benefits') return {
+    membership: { id: 'standard', label: 'Standard', discount: 0 },
+    checkin_days: state.checkinDays ?? 0, checked_in_today: state.checkinDay === today,
+    referrals: 0, referral_code: 'LOCAL-MEMBER', activity_points: (state.checkinDays ?? 0) * 10,
+    points_policy: 'คะแนนตัวอย่างสำหรับทดสอบ ไม่มีมูลค่าเงินจริง', coupons: [],
+  }
   if (path === 'shop/wishlist') return { ids: state.wishlist, products: [] }
   if (path === 'shop/orders' || path === 'orders') return { orders: [] }
   return undefined

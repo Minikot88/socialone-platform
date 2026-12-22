@@ -1,6 +1,10 @@
 packages:
   - '.'
 
+allowBuilds:
+  esbuild: true
+  vue-demi: true
+
 # Patched transitive dev tools; compatibility is checked by Vitest/typecheck/build.
 overrides:
   'minimatch@10.2.6': '11.0.12'

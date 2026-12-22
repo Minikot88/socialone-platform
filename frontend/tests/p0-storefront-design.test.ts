@@ -25,8 +25,8 @@ describe('P0 storefront design contracts', () => {
   })
 
   it('loads the cover only through the high-priority image, without a second CSS request', () => {
-    expect(homeHero.match(/<img\b/g)).toHaveLength(1)
-    expect(homeHero).toMatch(/<img[^>]*class="hero-artwork"[^>]*fetchpriority="high"/)
+    expect(homeHero.match(/<component :is="HeroImage"/g)).toHaveLength(1)
+    expect(homeHero).toMatch(/<component :is="HeroImage"[^>]*class="hero-artwork"[^>]*fetchpriority="high"/)
     expect(homeHero).not.toMatch(/url\([^)]*socialone-gaming-hero\.webp/)
     expect(storefront).toMatch(/<HomepageHero[^>]*:image="hero\.image_url"/)
   })

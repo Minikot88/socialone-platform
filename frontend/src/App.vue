@@ -13,6 +13,7 @@ import CustomerNavigation from './components/CustomerNavigation.vue'
 import { localizedPath, storedLocale, stripLocale, supportedLocale } from './i18n'
 import { computed, defineAsyncComponent, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import { useApplicationOutlet } from './services/application-outlet'
 
 import { Toaster } from './components/ui/sonner'
 const PublicCatalog = defineAsyncComponent(() => import('./pages/PublicCatalog.vue'))
@@ -23,6 +24,7 @@ import { useSession } from './stores/session'
 import SearchBreadcrumbs from './components/SearchBreadcrumbs.vue'
 import { loadWebsiteSettings, websiteSettings } from './services/website'
 
+const ApplicationOutlet = useApplicationOutlet()
 const props = defineProps<{ initialIdentity?: Promise<Identity>; initialLocale?: string; initialLocaleImplicit?: boolean }>()
 const session = useSession()
 const route = useRoute()
@@ -367,7 +369,7 @@ function switchAuth() {
 
 <template>
   <a class="skip-link" href="#main-content" tabindex="0">{{ $t('ui.skipContent') }}</a>
-  <div v-if="previewMode" id="main-content" tabindex="-1"><RouterView /></div>
+  <div v-if="previewMode" id="main-content" tabindex="-1"><component :is="ApplicationOutlet" /></div>
   <template v-else>
   <LocalFrontendNotice v-if="localFrontend" />
   <SharedHeader @logout="logout" />
@@ -409,13 +411,13 @@ function switchAuth() {
     </section>
     <PublicCatalog v-else-if="session.checked && !session.account && currentPath === '/games'" domain="games" />
     <p v-else-if="!session.checked && !error" role="status">{{ $t('ui.checkingSession') }}</p>
-    <RouterView v-else-if="unifiedAccount" key="my-account" />
+    <component :is="ApplicationOutlet" v-else-if="unifiedAccount" key="my-account" />
     <div v-else-if="customerPage" class="customer-layout">
       <CustomerNavigation />
-      <div class="customer-main"><RouterView :key="stripLocale($route.path)" /></div>
+      <div class="customer-main"><component :is="ApplicationOutlet" :key="stripLocale($route.path)" /></div>
     </div>
     <p v-else-if="route.meta.customer === true" class="surface" role="alert">{{ $t('customer.accountOnly') }}</p>
-    <RouterView v-else :key="stripLocale($route.path)" />
+    <component :is="ApplicationOutlet" v-else :key="stripLocale($route.path)" />
   </main>
   <footer class="brand-footer"><div class="footer-brand"><strong>{{ websiteSettings.brand.name }}</strong><p>{{ websiteSettings.footer.text || $t('app.006') }}</p><small>{{ $t('app.paymentUnavailable') }}</small><span v-if="websiteSettings.contact.email">{{ websiteSettings.contact.email }}</span><span v-if="websiteSettings.contact.phone">{{ websiteSettings.contact.phone }}</span><a v-for="[name, href] in contactLinks" :key="name" :href="href" target="_blank" rel="noopener noreferrer">{{ name }}</a></div><div class="footer-markets"><h2>{{ $t('app.009') }}</h2><LocaleLink v-for="item in visibleNavigation" :key="item.href" :to="item.href">{{ t('common.' + item.label) }}</LocaleLink></div><div><h2>{{ $t('app.010') }}</h2><LocaleLink to="/news">{{ $t('common.news') }}</LocaleLink><LocaleLink to="/skins">{{ $t('common.skins') }}</LocaleLink><LocaleLink to="/events">{{ $t('common.events') }}</LocaleLink></div><div><h2>{{ $t('app.011') }}</h2><LocaleLink to="/help">{{ $t('common.help') }}</LocaleLink><LocaleLink to="/account">{{ $t('common.account') }}</LocaleLink><LocaleLink to="/contact">{{ $t('app.012') }}</LocaleLink><LocaleLink to="/about">{{ $t('app.014') }}</LocaleLink><LocaleLink to="/pages">{{ locale === 'th' ? 'ข้อมูลเว็บไซต์' : 'Site pages' }}</LocaleLink><LocaleLink to="/faq">{{ $t('app.015') }}</LocaleLink><LocaleLink to="/knowledge">{{ $t('app.016') }}</LocaleLink></div><div class="footer-meta"><span>© {{ websiteSettings.brand.name }}</span><LocaleLink to="/policies">{{ $t('app.013') }}</LocaleLink><LocaleLink to="/policies/cookies">{{ $t('app.017') }}</LocaleLink></div></footer>
   <nav v-if="quickLinks.length" class="market-quick-links" :aria-label="t('common.menu')"

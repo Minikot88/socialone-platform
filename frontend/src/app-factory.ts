@@ -1,7 +1,7 @@
 import PublishedPages from './components/PublishedPages.vue'
 import { createPinia } from 'pinia'
-import { createApp, createSSRApp, defineComponent, h, shallowRef } from 'vue'
-import { createRouter, createWebHistory, createMemoryHistory, RouterView, type RouteLocation, type RouterHistory } from 'vue-router'
+import { createApp, createSSRApp, defineComponent, h, shallowRef, type Component } from 'vue'
+import { createRouter, createWebHistory, createMemoryHistory, RouterView, type RouteLocation, type RouterHistory, type Router, type RouteRecordRaw } from 'vue-router'
 import App from './App.vue'
 import LocaleLink from './components/LocaleLink.vue'
 import { locales, localeCode, localizedPath, makeI18n, messagesFor, storedLocale, stripLocale } from './i18n'
@@ -79,17 +79,33 @@ export async function createApplication(url: string, snapshot?: PublicData, serv
  const i18n = await makeI18n(code)
  const pinia = createPinia()
  const publicData = shallowRef(snapshot)
- let initialNavigation = true
  const appProps = { initialIdentity, initialLocale: preferredLocale, initialLocaleImplicit }
  const app = snapshot || server ? createSSRApp(App, appProps) : createApp(App, appProps)
+ const router = createRouter({ history: server ? createMemoryHistory(storefrontBase) : createStorefrontHistory(), routes: createApplicationRoutes(snapshot, savedLocale, websiteLocale) })
+ installApplicationGuards(router, {
+  hasLocale: code => i18n.global.availableLocales.includes(localeCode(code)),
+  setMessages: (code, messages) => i18n.global.setLocaleMessage(localeCode(code), messages as never),
+  setLocale: code => { i18n.global.locale.value = localeCode(code) },
+ }, publicData, snapshot, server, savedLocale, websiteLocale)
+ app.use(pinia).use(router).use(i18n)
+ app.component('LocaleLink', LocaleLink)
+ app.provide(PublicKey, publicData)
+ if (snapshot || server) useSession(pinia).checked = true
+ await router.push(url)
+ await router.isReady()
+ return { app, router, i18n, pinia }
+}
+
+export function createApplicationRoutes(snapshot?: PublicData, savedLocale?: string, websiteLocale = 'th', rootComponent?: Component): RouteRecordRaw[] {
+ const gamePage = () => import('./pages/Games.vue')
  const shell = defineComponent({ setup: () => () => h(RouterView) })
  const account = { account: true }
  const customer = { account: true, customer: true }
  const accountPage = () => import('./pages/CustomerAccount.vue')
  const myAccountPage = () => import('./account/MyAccount.vue')
  const historyPage = () => import('./pages/CustomerHistory.vue')
- const router = createRouter({ history: server ? createMemoryHistory(storefrontBase) : createStorefrontHistory(), routes: [
-  { path: '/:locale(' + locales.map(x => x.code).join('|') + ')?', component: shell, children: [
+ return [
+  { path: '/:locale(' + locales.map(x => x.code).join('|') + ')?', component: rootComponent ?? shell, children: [
     { path: '', ...(import.meta.env.MODE === 'v49'
       ? { redirect: '/preview/v49/1' }
       : { component: Storefront }) },
@@ -161,7 +177,15 @@ export async function createApplication(url: string, snapshot?: PublicData, serv
    { path: 'game-history', component: historyPage, props: { category: 'orders', only: 'game' }, meta: customer },
    { path: ':pathMatch(.*)*', component: () => import('./pages/NotFound.vue') },
   ] },
- ] })
+ ]
+}
+export interface ApplicationTranslations {
+ hasLocale: (code: string) => boolean
+ setMessages: (code: string, messages: Awaited<ReturnType<typeof messagesFor>>) => void
+ setLocale: (code: string) => void
+}
+export function installApplicationGuards(router: Router, i18n: ApplicationTranslations, publicData: { value: PublicData | undefined }, snapshot?: PublicData, server = false, savedLocale?: string, websiteLocale = 'th', loadSnapshot = (query: URLSearchParams) => api<PublicData>('market/render-snapshot?' + query)) {
+ let initialNavigation = true
  router.beforeEach(async (to, from) => {
   if (!to.params.locale && to.matched.length > 1) {
    const preferred = from.params.locale || (initialNavigation && snapshot?.locale) || savedLocale || websiteLocale || 'th'
@@ -171,7 +195,7 @@ export async function createApplication(url: string, snapshot?: PublicData, serv
   if (to.params.locale && to.params.locale !== code) {
    return { path: localizedPath(to.path, code), query: to.query, hash: to.hash, replace: true }
   }
-  if (!i18n.global.availableLocales.includes(code)) i18n.global.setLocaleMessage(code, await messagesFor(code))
+  if (!i18n.hasLocale(code)) i18n.setMessages(code, await messagesFor(code))
   if (!server && !(initialNavigation && snapshot)) {
    const path = stripLocale(to.path).replace(/^\//, '').split('/').map(segment => {
     try { return decodeURIComponent(segment) } catch { return segment }
@@ -182,7 +206,7 @@ export async function createApplication(url: string, snapshot?: PublicData, serv
      const snapshotQuery = new URLSearchParams({ locale: code, path })
      if (to.query.source_ref === '1' && /^(games|news|shop)\/[^/]+$/.test(path)) snapshotQuery.set('source_ref', '1')
      if (path === 'shop' && to.query.exact_sku === '1' && isValidShopSku(to.query.q)) snapshotQuery.set('shop_sku', to.query.q)
-     const data = await api<PublicData>('market/render-snapshot?' + snapshotQuery)
+     const data = await loadSnapshot(snapshotQuery)
      if (data.redirect && data.redirect.target_path !== '/v4' + to.path) {
       initialNavigation = false
       return { path: data.redirect.target_path.slice(3), replace: true }
@@ -202,7 +226,7 @@ export async function createApplication(url: string, snapshot?: PublicData, serv
  router.afterEach((to, _from, failure) => {
   if (failure) return
   const code = localeCode(to.params.locale)
-  i18n.global.locale.value = code
+  i18n.setLocale(code)
   if (pendingSnapshots.has(to)) publicData.value = pendingSnapshots.get(to)
   initialNavigation = false
   if (!server) {
@@ -211,11 +235,4 @@ export async function createApplication(url: string, snapshot?: PublicData, serv
    document.documentElement.dir = selected.dir
   }
  })
- app.use(pinia).use(router).use(i18n)
- app.component('LocaleLink', LocaleLink)
- app.provide(PublicKey, publicData)
- if (snapshot || server) useSession(pinia).checked = true
- await router.push(url)
- await router.isReady()
- return { app, router, i18n, pinia }
 }
