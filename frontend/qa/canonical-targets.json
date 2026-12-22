@@ -511,23 +511,23 @@
   },
   {
     "id": 103,
-    "route": null,
-    "coverage": "missing"
+    "route": "/empty",
+    "coverage": "candidate"
   },
   {
     "id": 104,
-    "route": null,
-    "coverage": "missing"
+    "route": "/error-state",
+    "coverage": "candidate"
   },
   {
     "id": 105,
-    "route": null,
-    "coverage": "missing"
+    "route": "/offline",
+    "coverage": "candidate"
   },
   {
     "id": 106,
-    "route": null,
-    "coverage": "missing"
+    "route": "/access-denied",
+    "coverage": "candidate"
   },
   {
     "id": 107,
