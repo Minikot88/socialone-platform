@@ -32,7 +32,7 @@ export function localAdminResponse(route: string, body?: object): unknown {
   const save = () => localStorage.setItem(key(), JSON.stringify(store))
   const input = (body ?? {}) as Record<string, unknown>
   if (path === 'admin-center/menus' && !body) return {
-    menus: menus.filter(id => id !== 'security').map(id => ({ id, bulk: false, editor: null })),
+    menus: menus.map(id => ({ id, bulk: false, editor: null })),
     review: true, approve: true, controls: [],
   }
   if (path === 'admin-center/security/audit' && !body) return { events: [], total: 0, page: 1, size: 25 }

@@ -62,12 +62,13 @@ describe('P0 storefront design contracts', () => {
     expect(shell).toContain('key="public-home"')
   })
 
-  it('shares the image-led hero while retaining preview-local navigation', () => {
+  it('uses the V49 cinematic overlay hero while retaining preview-local navigation', () => {
     expect(homeHero).toContain('socialone-controller-banner.webp')
     expect(homeHero).toContain('socialone-signature-background.webp')
-    expect(homeHero).toMatch(/\.hero-artwork\s*\{[^}]*aspect-ratio:\s*16\s*\/\s*8\.55;[^}]*object-fit:\s*cover;/s)
-    expect(homeHero).toMatch(/\.homepage-hero\s*\{[^}]*grid-template-rows:\s*auto 1fr;/s)
-    expect(homeHero).toMatch(/\.homepage-hero-copy\s*\{[^}]*background:\s*#142c50;/s)
+    expect(homeHero).toMatch(/\.homepage-hero\s*\{[^}]*min-block-size:\s*clamp\(17rem,\s*25vw,\s*22rem\);/s)
+    expect(homeHero).toMatch(/\.hero-artwork\s*\{[^}]*position:\s*absolute;[^}]*object-fit:\s*cover;/s)
+    expect(homeHero).toMatch(/\.homepage-hero::before\s*\{[^}]*linear-gradient\(90deg/s)
+    expect(homeHero).toMatch(/\.homepage-hero-copy\s*\{[^}]*inline-size:\s*min\(65%,\s*52rem\);/s)
     expect(previewHome).toMatch(/<HomepageHero[\s\S]*?href="#preview-markets"/)
     expect(previewHome).toContain('<HomepageMarketCards id="preview-markets" preview />')
     expect(previewHome).toContain("path: '/preview/games/details'")

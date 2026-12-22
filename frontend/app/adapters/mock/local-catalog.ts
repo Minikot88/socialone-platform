@@ -8,6 +8,11 @@ import type { PublicData } from '../../public-data'
 import type { Article, Product } from '../../services/market'
 import rov from '../../assets/v49/socialone-market-games.webp'
 import controller from '../../assets/preview-atlas/keyboard.jpg'
+import mouse from '../../assets/preview-atlas/mouse.jpg'
+import headphones from '../../assets/preview-atlas/headphones.jpg'
+import membership from '../../assets/preview-atlas/membership-plus.jpg'
+import eventArt from '../../assets/v49/activity-esports-arena.webp'
+import skinArt from '../../assets/v49/activity-rov-skin.webp'
 import type { Identity } from '../http/api'
 import { localGameBalance, localGameHistory, localGameOrder } from './local-game-orders'
 import { localCustomerResponse, readLocalCustomer } from './local-customer'
@@ -44,18 +49,34 @@ const games: Game[] = [
   { id: 3, name: 'Free Fire', description: 'เลือกแพ็กเกจ Diamonds สำหรับ Free Fire', source: 'mock', category: 'Battle Royale',
     packages: [{ id: 301, name: '600 Diamonds', retail: 19900 }] },
 ]
-const products: Product[] = [{ id: 1, sku: 'DEMO-KEYBOARD', name: 'Mechanical Gaming Keyboard',
-  game: '', category: 'license', platform: 'PC', description: 'สินค้าแสดงตัวอย่างสำหรับตรวจหน้าร้าน',
-  region: 'TH', warranty: 'ตัวอย่าง', price: 229000, stock: 10, featured: true, is_sample: true, image: controller }]
+const products: Product[] = [
+  { id: 1, sku: 'DEMO-KEYBOARD', name: 'Mechanical Gaming Keyboard', game: '', category: 'license', platform: 'PC',
+    description: 'อุปกรณ์เกมมิ่งตัวอย่างสำหรับตรวจหน้าร้าน', region: 'TH', warranty: 'ตัวอย่าง', price: 229000, stock: 10, featured: true, is_sample: true, image: controller },
+  { id: 2, sku: 'DEMO-MOUSE', name: 'Wireless Gaming Mouse', game: '', category: 'license', platform: 'PC',
+    description: 'เมาส์เกมมิ่งตัวอย่าง · ข้อมูล Local QA', region: 'TH', warranty: 'ตัวอย่าง', price: 149000, stock: 8, featured: true, is_sample: true, image: mouse },
+  { id: 3, sku: 'DEMO-HEADSET', name: 'Gaming Headset', game: '', category: 'license', platform: 'PC',
+    description: 'ชุดหูฟังเกมมิ่งตัวอย่าง · ข้อมูล Local QA', region: 'TH', warranty: 'ตัวอย่าง', price: 189000, stock: 6, featured: true, is_sample: true, image: headphones },
+  { id: 4, sku: 'DEMO-MEMBERSHIP', name: 'Digital Membership Plus', game: '', category: 'license', platform: 'Digital',
+    description: 'แพ็กเกจสมาชิกดิจิทัลตัวอย่าง · ข้อมูล Local QA', region: 'TH', warranty: 'ตัวอย่าง', price: 99000, stock: 20, featured: true, is_sample: true, image: membership },
+]
 const articles: Article[] = [{ slug: 'sample-friends-game-night', title: 'กิจกรรมเกมประจำเดือน', summary: 'ตัวอย่างปฏิทินกิจกรรม',
   body: 'ติดตามกิจกรรมและข่าวสารเกมได้ที่นี่', category: 'event', game: 'RoV', region: 'TH', source_url: null,
-  verified: false, starts_at: '2026-12-01T00:00:00Z', ends_at: '2027-12-31T23:59:00Z', publish_at: '2026-12-01T00:00:00Z', is_sample: true, image: rov },
+  verified: false, starts_at: '2026-12-01T00:00:00Z', ends_at: '2027-12-31T23:59:00Z', publish_at: '2026-12-01T00:00:00Z', is_sample: true, image: eventArt },
+  { slug: 'sample-campfire-tales', title: 'Esports Community Night', summary: 'กำหนดการกิจกรรมตัวอย่างสำหรับ Local QA',
+    body: 'ตัวอย่างเนื้อหากิจกรรม ไม่มีการยืนยันว่าเป็นกิจกรรมจริง', category: 'event', game: 'VALORANT', region: 'TH', source_url: null,
+    verified: false, starts_at: '2026-12-01T00:00:00Z', ends_at: '2027-12-31T23:59:00Z', publish_at: '2026-12-01T00:00:00Z', is_sample: true, image: eventArt },
   { slug: 'sample-skin-comet-pilot', title: 'Comet Pilot', summary: 'ตัวอย่างรายละเอียดสกิน', body: 'ชุดนักบินธีมดาวหาง',
     category: 'skin', game: 'RoV', region: 'TH', source_url: null, verified: false, starts_at: '2026-12-01T00:00:00Z',
-    ends_at: '2027-12-31T23:59:00Z', publish_at: '2026-12-01T00:00:00Z', is_sample: true, image: rov },
+    ends_at: '2027-12-31T23:59:00Z', publish_at: '2026-12-01T00:00:00Z', is_sample: true, image: skinArt },
+  { slug: 'sample-skin-cloud-trail', title: 'Skyline Operative', summary: 'ตัวอย่างรายการสกินสำหรับตรวจการ์ด', body: 'เนื้อหาตัวอย่าง Local QA',
+    category: 'skin', game: 'VALORANT', region: 'TH', source_url: null, verified: false, starts_at: '2026-12-01T00:00:00Z',
+    ends_at: '2027-12-31T23:59:00Z', publish_at: '2026-12-01T00:00:00Z', is_sample: true, image: eventArt },
   { slug: 'sample-strategy-after-a-patch', title: 'กลยุทธ์หลังอัปเดตเกม', summary: 'ตัวอย่างบทความเกม',
     body: 'ทบทวนการเปลี่ยนแปลงก่อนเลือกกลยุทธ์', category: 'news', game: 'RoV', region: 'TH', source_url: null,
-    verified: false, starts_at: null, ends_at: null, publish_at: '2026-12-01T00:00:00Z', is_sample: true, image: rov }]
+    verified: false, starts_at: null, ends_at: null, publish_at: '2026-12-01T00:00:00Z', is_sample: true, image: skinArt },
+  { slug: 'sample-reviewing-a-close-match', title: 'แนวทางการเล่นเป็นทีม', summary: 'บทความประกอบ Local QA',
+    body: 'ตัวอย่างเนื้อหาสำหรับตรวจสอบหน้าข่าวและการค้นหา', category: 'news', game: 'Free Fire', region: 'TH', source_url: null,
+    verified: false, starts_at: null, ends_at: null, publish_at: '2026-12-01T00:00:00Z', is_sample: true, image: eventArt }]
 
 export function localCatalogResponse(route: string, options?: { body: object }): unknown {
   const canonicalWorkflow = localCanonicalWorkflowResponse(route, options?.body)
