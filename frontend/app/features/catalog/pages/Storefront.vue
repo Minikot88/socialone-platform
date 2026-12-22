@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useDuplicateGameNames } from '../../game-topup/services/game-name-index'
-import { ArrowRight, Gamepad2, ShieldCheck, Sparkles } from 'lucide-vue-next'
+import { ArrowRight, Gamepad2, Search, ShieldCheck, Sparkles } from 'lucide-vue-next'
 import { useI18n } from 'vue-i18n'
 import { usePublicData, type PublicData } from '../../../public-data'
 import { computed, onMounted, ref, watch } from 'vue'
@@ -8,7 +8,7 @@ import { useRoute } from 'vue-router'
 import { api, money } from '../../../adapters/http/api'
 import type { Article, Catalog } from '../../../services/market'
 import { contentStatus, promotionStatus } from '../../activities/services/content-status'
-import { buildStorefrontSearchResults, filterStorefrontSearchResults, publicDetailRoute } from '../services/storefront-search'
+import { buildStorefrontSearchResults, filterStorefrontSearchResults, publicDetailRoute, storefrontSearchQueryLimit } from '../services/storefront-search'
 import EditorialSample from '../../../components/EditorialSample.vue'
 import MediaCover from '../../../components/MediaCover.vue'
 import GameTypographyCover from '../../game-topup/components/GameTypographyCover.vue'
@@ -119,14 +119,16 @@ watch(snapshot, data => { if (data) { games.value = normalizeGames(data.catalog?
   </template>
   <template #note><span class="hero-trust"><ShieldCheck :size="16" aria-hidden="true" /> {{ $t('storefront.paymentUnavailable') }}</span></template>
  </HomepageHero>
+ <form v-if="block.id === 'hero'" class="homepage-search" role="search" method="get">
+  <label class="sr-only" for="homepage-search-input">{{ $t('app.002') }}</label>
+  <Search :size="20" aria-hidden="true" />
+  <input id="homepage-search-input" type="search" name="q" :maxlength="storefrontSearchQueryLimit" :placeholder="$t('app.003')" :value="search">
+  <button type="submit"><Search :size="19" aria-hidden="true" /><span>{{ $t('common.search') }}</span></button>
+ </form>
  <template v-if="block.id === 'markets' && Object.values(websiteSettings.markets).some(Boolean)">
   <h2 v-if="block.title">{{ block.title }}</h2>
   <p v-if="block.subtitle">{{ block.subtitle }}</p>
   <HomepageMarketCards />
-  <nav class="digital-services-links" :aria-label="locale === 'th' ? 'บริการดิจิทัล' : 'Digital services'">
-   <LocaleLink to="/mobile-topup">{{ locale === 'th' ? 'เติมเงินมือถือ' : 'Mobile top-up' }} <ArrowRight :size="16" /></LocaleLink>
-   <LocaleLink to="/prepaid-cards">{{ locale === 'th' ? 'บัตรเติมเงิน' : 'Prepaid cards' }} <ArrowRight :size="16" /></LocaleLink>
-  </nav>
   <HomepageMarketsShowcase v-if="showShowcaseAfterMarket" />
  </template>
  <section v-if="block.id === 'featured_games' && websiteSettings.markets.games && !error && featuredGames.length"  class="discovery-section featured-games-section">
@@ -223,8 +225,11 @@ watch(snapshot, data => { if (data) { games.value = normalizeGames(data.catalog?
 </template>
 
 <style scoped>
-.digital-services-links { display:flex; flex-wrap:wrap; gap:.5rem; margin-block:.6rem 1rem }
-.digital-services-links a { display:inline-flex; align-items:center; gap:.5rem; padding:.45rem .8rem; min-height:2.75rem; border:1px solid var(--border); border-radius:.6rem; color:var(--link) }
+.homepage-search { position:relative; z-index:1; display:flex; align-items:center; gap:.55rem; width:min(100% - 1rem, 47.5rem); margin:-.75rem auto .8rem; padding:.35rem .45rem .35rem .8rem; border:1px solid var(--border); border-radius:.75rem; background:var(--surface-raised); box-shadow:0 6px 18px #14334d13; color:var(--secondary); }
+.homepage-search input { flex:1; min-width:0; min-height:2.6rem; border:0; outline:0; background:transparent; color:var(--ink); font-size:.95rem; }
+.homepage-search input:focus-visible { outline:2px solid var(--electric-strong); outline-offset:1px; border-radius:.25rem; }
+.homepage-search button { display:inline-flex; align-items:center; justify-content:center; gap:.35rem; min-height:2.6rem; padding:.4rem 1rem; border:0; border-radius:.55rem; background:var(--primary); color:white; font-weight:700; }
+@media(max-width:40rem) { .homepage-search { margin:-.5rem .3rem .7rem; width:calc(100% - .6rem); padding:.25rem .3rem .25rem .55rem; } .homepage-search button { min-width:2.65rem; padding-inline:.55rem; } }
 .design-preview-entry { display: flex; justify-content: flex-end; margin-block-end: .35rem; }
 .design-preview-entry a { display: inline-flex; align-items: center; gap: .4rem; min-block-size: 2.75rem; font-weight: 650; }
 .home-game-heading { display: flex; align-items: center; gap: .5rem; }

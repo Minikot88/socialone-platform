@@ -3,13 +3,14 @@ import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { writeFileSync, mkdirSync } from 'node:fs'
 import assert from 'node:assert/strict'
+import { launchBrowser } from './playwright-launch.mjs'
 const root = fileURLToPath(new URL('../../', import.meta.url))
 const require = createRequire(import.meta.url)
 const engines = require(process.env.PLAYWRIGHT_MODULE || resolve(root, '.local-tools/v49-playwright/node_modules/playwright'))
 const base = process.env.APP_BASE_URL || 'http://127.0.0.1:5176/v4'
 const results = []
 for (const [engine, type] of Object.entries({ chromium: engines.chromium, firefox: engines.firefox, webkit: engines.webkit })) {
-  const browser = await type.launch()
+  const browser = await launchBrowser(type, engine)
   const context = await browser.newContext({ viewport: { width: 390, height: 844 } })
   await context.addInitScript(() => {
     sessionStorage.setItem('socialone-v49:qa-mode', '1')

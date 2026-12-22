@@ -2,6 +2,7 @@ import { createRequire } from 'node:module'
 import { readFileSync, mkdirSync, writeFileSync, appendFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { launchBrowser } from './playwright-launch.mjs'
 const root = fileURLToPath(new URL('../../', import.meta.url))
 const require = createRequire(import.meta.url)
 const { chromium, firefox, webkit } = require(process.env.PLAYWRIGHT_MODULE || resolve(root, '.local-tools/v49-playwright/node_modules/playwright'))
@@ -18,7 +19,7 @@ const summary = { generatedAt: new Date().toISOString(), planned: 11220, execute
 const admin = id => (id >= 72 && id <= 102) || id >= 109
 for (const [engine, type] of Object.entries({ chromium, firefox, webkit })) {
   if (process.env.APP_ENGINE && process.env.APP_ENGINE !== engine) continue
-  const browser = await type.launch()
+  const browser = await launchBrowser(type, engine)
   const stats = { executed: 0, missing: 0, passed: 0, failed: 0 }
   try {
     for (const theme of ['light', 'dark']) for (const role of ['customer', 'admin']) {

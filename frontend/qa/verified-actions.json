@@ -1,6 +1,11 @@
 {
-  "scope": "Verified local workflow actions only. Candidate source inventory remains incomplete.",
-  "evidence": ["../qa-artifacts/complete-20261222/new-workflows.json", "../qa-artifacts/complete-20261222/workflows.json"],
+  "scope": "Verified local workflow actions only. Results are explicitly local QA fixture outcomes, not backend acceptance.",
+  "evidence": [
+    "../qa-artifacts/final-visual-functional-acceptance-20261222/application-workflows.json",
+    "../qa-artifacts/final-visual-functional-acceptance-20261222/customer-admin-workflows.json",
+    "../qa-artifacts/final-visual-functional-acceptance-20261222/admin-workflows.json",
+    "../qa-artifacts/final-visual-functional-acceptance-20261222/editorial-workflows.json"
+  ],
   "actions": [
     {
       "screenIds": [
@@ -124,6 +129,108 @@
       "actionId": "SO:topup:view-pending",
       "result": "PASS",
       "test": "game quote, order and history"
+    },
+    {
+      "screenIds": [
+        107
+      ],
+      "actionId": "SO:utility:cart-add-checkout",
+      "sourceCandidateIds": [
+        "V49:utility-services.js:action:utility-cart"
+      ],
+      "result": "PASS",
+      "test": "mobile validation, cart, checkout and persistence",
+      "evidence": "../qa-artifacts/final-visual-functional-acceptance-20261222/application-workflows.json"
+    },
+    {
+      "screenIds": [
+        37
+      ],
+      "actionId": "SO:customer:profile-save-persistence",
+      "result": "PASS",
+      "test": "profile, wishlist and notification persistence",
+      "evidence": "../qa-artifacts/final-visual-functional-acceptance-20261222/application-workflows.json"
+    },
+    {
+      "screenIds": [
+        38
+      ],
+      "actionId": "SO:customer:wishlist-persistence",
+      "result": "PASS",
+      "test": "profile, wishlist and notification persistence",
+      "evidence": "../qa-artifacts/final-visual-functional-acceptance-20261222/application-workflows.json"
+    },
+    {
+      "screenIds": [
+        40
+      ],
+      "actionId": "SO:customer:notification-mark-read",
+      "result": "PASS",
+      "test": "profile, wishlist and notification persistence",
+      "evidence": "../qa-artifacts/final-visual-functional-acceptance-20261222/application-workflows.json"
+    },
+    {
+      "screenIds": [
+        1
+      ],
+      "actionId": "SO:ui:theme-reduced-motion",
+      "sourceCandidateIds": [
+        "V49:app.js:action:theme"
+      ],
+      "result": "PASS",
+      "test": "theme persistence and reduced motion",
+      "evidence": "../qa-artifacts/final-visual-functional-acceptance-20261222/application-workflows.json"
+    },
+    {
+      "screenIds": [
+        108
+      ],
+      "actionId": "SO:accessibility:keyboard-axe",
+      "result": "PASS",
+      "test": "keyboard and accessibility scan",
+      "evidence": "../qa-artifacts/final-visual-functional-acceptance-20261222/application-workflows.json"
+    },
+    {
+      "screenIds": [
+        107,
+        109
+      ],
+      "actionId": "SO:admin:mobile-catalog-create-publish",
+      "result": "PASS",
+      "test": "admin catalog create and publish",
+      "evidence": "../qa-artifacts/final-visual-functional-acceptance-20261222/application-workflows.json"
+    },
+    {
+      "screenIds": [
+        3,
+        4
+      ],
+      "actionId": "SO:content:event-detail-navigation",
+      "result": "PASS",
+      "test": "published event detail opens",
+      "evidence": "../qa-artifacts/final-visual-functional-acceptance-20261222/customer-admin-workflows.json"
+    },
+    {
+      "screenIds": [
+        54,
+        55,
+        56,
+        57
+      ],
+      "actionId": "SO:content:skin-and-article-details",
+      "result": "PASS",
+      "test": "skin and article details display reviewed artwork",
+      "evidence": "../qa-artifacts/final-visual-functional-acceptance-20261222/customer-admin-workflows.json"
+    },
+    {
+      "screenIds": [
+        81,
+        82
+      ],
+      "actionId": "SO:admin:service-review-persistence",
+      "result": "PASS",
+      "test": "admin service draft persists after reload; admin review approval persists after reload",
+      "evidence": "../qa-artifacts/final-visual-functional-acceptance-20261222/admin-workflows.json"
     }
   ],
   "unverified": "All remaining literal candidates and dynamic actions require canonical source mapping and outcome testing."

@@ -150,7 +150,7 @@ describe('desktop header services', () => {
   })
 
   it.each(['th', 'ar'] as const)('uses localized existing routes, active states and market settings (%s)', async locale => {
-    const servicePaths = ['/', '/games', '/services', '/game-accounts', '/offers/gear', '/offers/membership', '/promotions', '/news']
+    const servicePaths = ['/', '/games', '/services', '/game-accounts', '/offers/gear', '/offers/membership', '/events', '/promotions', '/news', '/help']
     const page = defineComponent({ template: '<main />' })
     const router = createRouter({
       history: createMemoryHistory('/v4/'),
@@ -194,7 +194,7 @@ describe('desktop header services', () => {
       websiteSettings.value = { ...settings, header: { ...settings.header, games: false }, markets: { ...settings.markets, social: false } }
       await flushPromises()
       expect(row.findAll('a').map(link => link.attributes('href'))).toEqual([
-        '/', '/game-accounts', '/offers/gear', '/offers/membership', '/promotions', '/news',
+        '/', '/game-accounts', '/offers/gear', '/offers/membership', '/events', '/promotions', '/news', '/help',
       ].map(path => `/v4/${locale}${path}`))
 
       await row.get(`a[href="/v4/${locale}/offers/gear"]`).trigger('click')
@@ -204,7 +204,7 @@ describe('desktop header services', () => {
       websiteSettings.value = { ...settings, header: { ...settings.header, gear: false, membership: false }, markets: { ...settings.markets, gear: false, membership: false } }
       await flushPromises()
       expect(row.findAll('a').map(link => link.attributes('href'))).toEqual([
-        '/', '/games', '/services', '/game-accounts', '/promotions', '/news',
+        '/', '/games', '/services', '/game-accounts', '/events', '/promotions', '/news', '/help',
       ].map(path => `/v4/${locale}${path}`))
 
       websiteSettings.value = { ...settings, header: { ...settings.header, accounts: false } }

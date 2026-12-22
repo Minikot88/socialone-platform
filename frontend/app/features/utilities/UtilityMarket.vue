@@ -111,7 +111,7 @@ function buyNow() {
 .v49-utility__summary { position: sticky; inset-block-start: 1rem; }
 .v49-utility__option { display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: .7rem; align-items: center; min-block-size: 3.5rem; padding: .7rem; border: 1px solid var(--border); border-radius: 8px; }
 .v49-utility__option:has(input:checked) { border-color: #3877b5; background: var(--surface-sunken); box-shadow: 0 0 0 2px #3877b526; }
-.v49-utility__option span { display: grid; }.v49-utility__option small { color: var(--secondary); }
+.v49-utility__option span { display: grid; }.v49-utility__option small { color: var(--ink); }
 .v49-utility__summary label { display: grid; gap: .35rem; font-weight: 700; }
 .v49-utility__summary input { min-block-size: 2.75rem; padding: .55rem .7rem; border: 1px solid var(--border); background: var(--surface); color: var(--ink); border-radius: 8px; font: inherit; }
 .v49-utility__summary dl { margin: 0; }.v49-utility__summary dl div { display: flex; justify-content: space-between; gap: 1rem; padding-block: .45rem; border-block-end: 1px solid var(--border); }

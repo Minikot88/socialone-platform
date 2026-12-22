@@ -32,7 +32,12 @@
     },
     {
       "actionId": "V49:app.js:action:theme",
-      "result": "NOT_VERIFIED"
+      "result": "PASS",
+      "screenIds": [
+        1
+      ],
+      "test": "theme persistence and reduced motion",
+      "evidence": "../qa-artifacts/final-visual-functional-acceptance-20261222/application-workflows.json"
     },
     {
       "actionId": "V49:app.js:form:chat",
@@ -44,7 +49,12 @@
     },
     {
       "actionId": "V49:mock-actions.js:action:checkin",
-      "result": "NOT_VERIFIED"
+      "result": "PASS",
+      "screenIds": [
+        44
+      ],
+      "test": "daily check-in persists and prevents repeat",
+      "evidence": "../qa-artifacts/final-visual-functional-acceptance-20261222/customer-admin-workflows.json"
     },
     {
       "actionId": "V49:mock-actions.js:action:demo",
@@ -744,7 +754,12 @@
     },
     {
       "actionId": "V49:topup-checkout.js:action:topup-confirm",
-      "result": "NOT_VERIFIED"
+      "result": "PASS",
+      "screenIds": [
+        9
+      ],
+      "test": "game quote, order and history",
+      "evidence": "../qa-artifacts/final-visual-functional-acceptance-20261222/customer-admin-workflows.json"
     },
     {
       "actionId": "V49:utility-services.js:action:utility-buy",
@@ -752,7 +767,12 @@
     },
     {
       "actionId": "V49:utility-services.js:action:utility-cart",
-      "result": "NOT_VERIFIED"
+      "result": "PASS",
+      "screenIds": [
+        107
+      ],
+      "test": "mobile validation, cart, checkout and persistence",
+      "evidence": "../qa-artifacts/final-visual-functional-acceptance-20261222/application-workflows.json"
     }
   ]
 }
