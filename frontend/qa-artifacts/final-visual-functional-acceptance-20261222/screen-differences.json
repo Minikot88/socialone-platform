@@ -1,0 +1,2101 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "theme": "light",
+  "source": "local V49 handoff HTML against the Nuxt main application",
+  "screenCount": 110,
+  "rows": [
+    {
+      "id": 1,
+      "title": "Homepage",
+      "route": "/",
+      "role": "customer",
+      "reference": {
+        "heading": "โลกแห่งเกมและไลฟ์สไตล์ดิจิทัล",
+        "controls": 87
+      },
+      "local": {
+        "heading": "เติมเกมและช้อป ทุกโลกที่คุณเล่น",
+        "controls": 55,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.470371,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 2,
+      "title": "Global Search",
+      "route": "/?q=RoV",
+      "role": "customer",
+      "reference": {
+        "heading": "ผลการค้นหา",
+        "controls": 5
+      },
+      "local": {
+        "heading": "ผลการค้นหา",
+        "controls": 5,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.355586,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 3,
+      "title": "Activities",
+      "route": "/events",
+      "role": "customer",
+      "reference": {
+        "heading": "กิจกรรม",
+        "controls": 38
+      },
+      "local": {
+        "heading": "ปฏิทินกิจกรรม",
+        "controls": 8,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.537336,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 4,
+      "title": "Activity Detail",
+      "route": "/events/sample-friends-game-night",
+      "role": "customer",
+      "reference": {
+        "heading": "RoV · เปิดตัวสกินใหม่",
+        "controls": 3
+      },
+      "local": {
+        "heading": "กิจกรรมเกมประจำเดือน",
+        "controls": 6,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.514003,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 5,
+      "title": "Customer Reviews",
+      "route": "/reviews",
+      "role": "customer",
+      "reference": {
+        "heading": "รีวิวลูกค้า",
+        "controls": 4
+      },
+      "local": {
+        "heading": "รีวิวจากลูกค้า",
+        "controls": 6,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.095785,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 6,
+      "title": "Game Catalog",
+      "route": "/games",
+      "role": "customer",
+      "reference": {
+        "heading": "แค็ตตาล็อกเกมทั้งหมด",
+        "controls": 57
+      },
+      "local": {
+        "heading": "เติมเกม",
+        "controls": 15,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.46212,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 7,
+      "title": "Game Detail",
+      "route": "/games/1",
+      "role": "customer",
+      "reference": {
+        "heading": "รายละเอียดเกมและเลือกแพ็กเกจ",
+        "controls": 32
+      },
+      "local": {
+        "heading": "RoV",
+        "controls": 10,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.398421,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 8,
+      "title": "UID Guide",
+      "route": "/game-guides",
+      "role": "customer",
+      "reference": {
+        "heading": "คู่มือค้นหา UID",
+        "controls": 2
+      },
+      "local": {
+        "heading": "คู่มือเกม",
+        "controls": 8,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.191483,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 9,
+      "title": "Top-up Review",
+      "route": "/topup/review",
+      "role": "customer",
+      "reference": {
+        "heading": "ตรวจสอบรายการเติมเกม",
+        "controls": 6
+      },
+      "local": {
+        "heading": "ตรวจสอบรายการเติมเกม",
+        "controls": 4,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.10533,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 10,
+      "title": "Top-up Processing",
+      "route": "/game-orders/qa-processing",
+      "role": "customer",
+      "reference": {
+        "heading": "สถานะกำลังดำเนินการ",
+        "controls": 4
+      },
+      "local": {
+        "heading": "กำลังดำเนินการ",
+        "controls": 3,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.329211,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 11,
+      "title": "Top-up Success",
+      "route": "/game-orders/qa-success",
+      "role": "customer",
+      "reference": {
+        "heading": "สถานะเติมเกมสำเร็จ",
+        "controls": 3
+      },
+      "local": {
+        "heading": "เติมเกมสำเร็จ",
+        "controls": 3,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.327489,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 12,
+      "title": "Top-up Failed",
+      "route": "/game-orders/qa-failed",
+      "role": "customer",
+      "reference": {
+        "heading": "สถานะเติมเกมไม่สำเร็จ",
+        "controls": 3
+      },
+      "local": {
+        "heading": "เติมเกมไม่สำเร็จ",
+        "controls": 3,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.322134,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 13,
+      "title": "Social Hub",
+      "route": "/services",
+      "role": "customer",
+      "reference": {
+        "heading": "ศูนย์บริการโซเชียลมีเดีย",
+        "controls": 27
+      },
+      "local": {
+        "heading": "บริการ Social Media",
+        "controls": 7,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.300317,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 14,
+      "title": "Social Catalog",
+      "route": "/services",
+      "role": "customer",
+      "reference": {
+        "heading": "แค็ตตาล็อกบริการ",
+        "controls": 27
+      },
+      "local": {
+        "heading": "บริการ Social Media",
+        "controls": 7,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.300242,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 15,
+      "title": "Service Detail",
+      "route": "/services?service=demo-content",
+      "role": "customer",
+      "reference": {
+        "heading": "รายละเอียดบริการ",
+        "controls": 26
+      },
+      "local": {
+        "heading": "บริการ Social Media",
+        "controls": 7,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.779019,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 16,
+      "title": "Service Request",
+      "route": "/services",
+      "role": "customer",
+      "reference": {
+        "heading": "แบบฟอร์มคำขอบริการ",
+        "controls": 26
+      },
+      "local": {
+        "heading": "บริการ Social Media",
+        "controls": 7,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.302578,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 17,
+      "title": "Service History",
+      "route": "/orders",
+      "role": "customer",
+      "reference": {
+        "heading": "ประวัติรายการบริการโซเชียล",
+        "controls": 4
+      },
+      "local": {
+        "heading": "เข้าสู่ระบบ",
+        "controls": 8,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.372649,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 18,
+      "title": "Account Marketplace",
+      "route": "/game-accounts",
+      "role": "customer",
+      "reference": {
+        "heading": "ตลาดประกาศไอดีเกม",
+        "controls": 35
+      },
+      "local": {
+        "heading": "ตลาดไอดีเกม",
+        "controls": 54,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.441924,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 19,
+      "title": "Listing Detail",
+      "route": "/game-accounts?listing=sample-rov-01",
+      "role": "customer",
+      "reference": {
+        "heading": "รายละเอียดประกาศ",
+        "controls": 19
+      },
+      "local": {
+        "heading": "Conqueror โรมและซัพพอร์ตพร้อม Alice",
+        "controls": 13,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.19711,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 20,
+      "title": "Contact Seller",
+      "route": "/game-accounts?listing=sample-rov-01&action=contact",
+      "role": "customer",
+      "reference": {
+        "heading": "ติดต่อผู้ลงประกาศ",
+        "controls": 6
+      },
+      "local": {
+        "heading": "Conqueror โรมและซัพพอร์ตพร้อม Alice",
+        "controls": 14,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.68689,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 21,
+      "title": "Report Listing",
+      "route": "/game-accounts?listing=sample-rov-01&action=report",
+      "role": "customer",
+      "reference": {
+        "heading": "รายงานประกาศ",
+        "controls": 6
+      },
+      "local": {
+        "heading": "Conqueror โรมและซัพพอร์ตพร้อม Alice",
+        "controls": 14,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.707485,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 22,
+      "title": "Gear Catalog",
+      "route": "/offers/gear",
+      "role": "customer",
+      "reference": {
+        "heading": "แค็ตตาล็อกอุปกรณ์เกมมิ่ง",
+        "controls": 26
+      },
+      "local": {
+        "heading": "อุปกรณ์เกมมิ่ง",
+        "controls": 23,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.512498,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 23,
+      "title": "Product Detail",
+      "route": "/offers/gear?offer=101",
+      "role": "customer",
+      "reference": {
+        "heading": "รายละเอียดสินค้า",
+        "controls": 6
+      },
+      "local": {
+        "heading": "อุปกรณ์เกมมิ่ง",
+        "controls": 2,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.455705,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 24,
+      "title": "Product Comparison",
+      "route": "/offers/gear?compare=1",
+      "role": "customer",
+      "reference": {
+        "heading": "เปรียบเทียบสินค้า",
+        "controls": 5
+      },
+      "local": {
+        "heading": "เปรียบเทียบข้อเสนอ",
+        "controls": 4,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.164356,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 25,
+      "title": "Store Offers",
+      "route": "/offers/gear",
+      "role": "customer",
+      "reference": {
+        "heading": "เปรียบเทียบข้อเสนอจากร้านค้า",
+        "controls": 2
+      },
+      "local": {
+        "heading": "อุปกรณ์เกมมิ่ง",
+        "controls": 23,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.55913,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 26,
+      "title": "Membership Catalog",
+      "route": "/offers/membership",
+      "role": "customer",
+      "reference": {
+        "heading": "เลือกแพลตฟอร์มและแพ็กเกจ",
+        "controls": 24
+      },
+      "local": {
+        "heading": "บริการแพลตฟอร์ม และสมาชิกดิจิทัล",
+        "controls": 56,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.147157,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 27,
+      "title": "Membership Detail",
+      "route": "/offers/membership?offer=201",
+      "role": "customer",
+      "reference": {
+        "heading": "รายละเอียดแพ็กเกจสมาชิก",
+        "controls": 10
+      },
+      "local": {
+        "heading": "สมาชิกและบริการดิจิทัล",
+        "controls": 2,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.376703,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 28,
+      "title": "Plan Comparison",
+      "route": "/offers/membership?compare=1",
+      "role": "customer",
+      "reference": {
+        "heading": "เปรียบเทียบแพ็กเกจ",
+        "controls": 6
+      },
+      "local": {
+        "heading": "เปรียบเทียบข้อเสนอ",
+        "controls": 4,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.083479,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 29,
+      "title": "Login",
+      "route": "/login",
+      "role": "customer",
+      "reference": {
+        "heading": "เข้าสู่ระบบ",
+        "controls": 11
+      },
+      "local": {
+        "heading": "เข้าสู่ระบบ",
+        "controls": 8,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.603384,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 30,
+      "title": "Register",
+      "route": "/register",
+      "role": "customer",
+      "reference": {
+        "heading": "สมัครสมาชิก",
+        "controls": 10
+      },
+      "local": {
+        "heading": "สมัครสมาชิก",
+        "controls": 14,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.628992,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 31,
+      "title": "Forgot Password",
+      "route": "/recovery",
+      "role": "customer",
+      "reference": {
+        "heading": "กู้คืนรหัสผ่าน",
+        "controls": 7
+      },
+      "local": {
+        "heading": "กู้รหัสผ่าน",
+        "controls": 7,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.681213,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 32,
+      "title": "Reset Password",
+      "route": "/recovery",
+      "role": "customer",
+      "reference": {
+        "heading": "ตั้งรหัสผ่านใหม่",
+        "controls": 8
+      },
+      "local": {
+        "heading": "กู้รหัสผ่าน",
+        "controls": 7,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.674019,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 33,
+      "title": "Account Verification",
+      "route": "/verification",
+      "role": "customer",
+      "reference": {
+        "heading": "ยืนยันบัญชี",
+        "controls": 8
+      },
+      "local": {
+        "heading": "ยืนยันบัญชีอีเมล",
+        "controls": 4,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.488467,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 34,
+      "title": "Two-Factor Authentication",
+      "route": "/mfa",
+      "role": "customer",
+      "reference": {
+        "heading": "ยืนยันตัวตนสองขั้นตอน",
+        "controls": 7
+      },
+      "local": {
+        "heading": "เข้าสู่ระบบ",
+        "controls": 8,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.495205,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 35,
+      "title": "Session Expired",
+      "route": "/login",
+      "role": "customer",
+      "reference": {
+        "heading": "เซสชันหมดอายุ",
+        "controls": 2
+      },
+      "local": {
+        "heading": "เข้าสู่ระบบ",
+        "controls": 8,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.681617,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 36,
+      "title": "Customer Dashboard",
+      "route": "/account",
+      "role": "customer",
+      "reference": {
+        "heading": "ภาพรวมบัญชีลูกค้า",
+        "controls": 14
+      },
+      "local": {
+        "heading": "เข้าสู่ระบบ",
+        "controls": 8,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.27082,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 37,
+      "title": "My Account",
+      "route": "/account",
+      "role": "customer",
+      "reference": {
+        "heading": "บัญชีของฉัน",
+        "controls": 13
+      },
+      "local": {
+        "heading": "เข้าสู่ระบบ",
+        "controls": 8,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.249046,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 38,
+      "title": "Favorites",
+      "route": "/wishlist",
+      "role": "customer",
+      "reference": {
+        "heading": "รายการโปรด",
+        "controls": 2
+      },
+      "local": {
+        "heading": "เข้าสู่ระบบ",
+        "controls": 8,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.17915,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 39,
+      "title": "Recently Viewed",
+      "route": "/followed-games",
+      "role": "customer",
+      "reference": {
+        "heading": "รายการที่ดูล่าสุด",
+        "controls": 6
+      },
+      "local": {
+        "heading": "เข้าสู่ระบบ",
+        "controls": 8,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.1421,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 40,
+      "title": "Notifications",
+      "route": "/notifications",
+      "role": "customer",
+      "reference": {
+        "heading": "การแจ้งเตือน",
+        "controls": 4
+      },
+      "local": {
+        "heading": "เข้าสู่ระบบ",
+        "controls": 8,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.274336,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 41,
+      "title": "Loyalty & Rewards",
+      "route": "/membership",
+      "role": "customer",
+      "reference": {
+        "heading": "คะแนนสะสมและสิทธิพิเศษ",
+        "controls": 7
+      },
+      "local": {
+        "heading": "เข้าสู่ระบบ",
+        "controls": 8,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.207762,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 42,
+      "title": "My Coupons",
+      "route": "/membership",
+      "role": "customer",
+      "reference": {
+        "heading": "คูปองของฉัน",
+        "controls": 13
+      },
+      "local": {
+        "heading": "เข้าสู่ระบบ",
+        "controls": 8,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.255128,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 43,
+      "title": "Referral",
+      "route": "/referral",
+      "role": "customer",
+      "reference": {
+        "heading": "แนะนำเพื่อน",
+        "controls": 2
+      },
+      "local": {
+        "heading": "เข้าสู่ระบบ",
+        "controls": 8,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.367375,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 44,
+      "title": "Daily Check-in",
+      "route": "/checkin",
+      "role": "customer",
+      "reference": {
+        "heading": "เช็กอินรายวัน",
+        "controls": 2
+      },
+      "local": {
+        "heading": "เข้าสู่ระบบ",
+        "controls": 8,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.365285,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 45,
+      "title": "Wallet",
+      "route": "/wallet",
+      "role": "customer",
+      "reference": {
+        "heading": "กระเป๋าเงิน",
+        "controls": 5
+      },
+      "local": {
+        "heading": "กระเป๋าเครดิต",
+        "controls": 14,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.470167,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 46,
+      "title": "Deposit",
+      "route": "/deposit",
+      "role": "customer",
+      "reference": {
+        "heading": "เติมเครดิต",
+        "controls": 5
+      },
+      "local": {
+        "heading": "เข้าสู่ระบบ",
+        "controls": 8,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.223357,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 47,
+      "title": "Payment",
+      "route": "/deposit",
+      "role": "customer",
+      "reference": {
+        "heading": "ชำระเงิน",
+        "controls": 4
+      },
+      "local": {
+        "heading": "เติมเครดิต",
+        "controls": 14,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.359741,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 48,
+      "title": "Shopping Cart",
+      "route": "/cart",
+      "role": "customer",
+      "reference": {
+        "heading": "ตะกร้าสินค้า",
+        "controls": 3
+      },
+      "local": {
+        "heading": "เข้าสู่ระบบ",
+        "controls": 8,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.36019,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 49,
+      "title": "Checkout",
+      "route": "/cart",
+      "role": "customer",
+      "reference": {
+        "heading": "ตรวจสอบคำสั่งซื้อ",
+        "controls": 4
+      },
+      "local": {
+        "heading": "เข้าสู่ระบบ",
+        "controls": 8,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.360606,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 50,
+      "title": "Order History",
+      "route": "/history",
+      "role": "customer",
+      "reference": {
+        "heading": "ประวัติคำสั่งซื้อ",
+        "controls": 5
+      },
+      "local": {
+        "heading": "เข้าสู่ระบบ",
+        "controls": 8,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.30481,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 51,
+      "title": "Order Tracking",
+      "route": "/history",
+      "role": "customer",
+      "reference": {
+        "heading": "รายละเอียดและติดตามคำสั่งซื้อ",
+        "controls": 4
+      },
+      "local": {
+        "heading": "เข้าสู่ระบบ",
+        "controls": 8,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.114256,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 52,
+      "title": "Transaction History",
+      "route": "/payments",
+      "role": "customer",
+      "reference": {
+        "heading": "ประวัติธุรกรรม",
+        "controls": 5
+      },
+      "local": {
+        "heading": "ประวัติการชำระเงิน",
+        "controls": 14,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.374352,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 53,
+      "title": "Refund History",
+      "route": "/refunds",
+      "role": "customer",
+      "reference": {
+        "heading": "ประวัติการคืนเครดิต",
+        "controls": 4
+      },
+      "local": {
+        "heading": "ประวัติการคืนเครดิต",
+        "controls": 14,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.372106,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 54,
+      "title": "Gaming News",
+      "route": "/news",
+      "role": "customer",
+      "reference": {
+        "heading": "ข่าวสารเกม",
+        "controls": 12
+      },
+      "local": {
+        "heading": "ข่าวสาร",
+        "controls": 5,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.469218,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 55,
+      "title": "Article Detail",
+      "route": "/news/sample-strategy-after-a-patch",
+      "role": "customer",
+      "reference": {
+        "heading": "รายละเอียดข่าวและบทความ",
+        "controls": 2
+      },
+      "local": {
+        "heading": "กลยุทธ์หลังอัปเดตเกม",
+        "controls": 3,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.636991,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 56,
+      "title": "Skins & Items",
+      "route": "/skins",
+      "role": "customer",
+      "reference": {
+        "heading": "สกินและไอเทมใหม่",
+        "controls": 12
+      },
+      "local": {
+        "heading": "สกินและกิจกรรม",
+        "controls": 9,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.420664,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 57,
+      "title": "Skin Detail",
+      "route": "/skins/sample-skin-comet-pilot",
+      "role": "customer",
+      "reference": {
+        "heading": "รายละเอียดสกิน",
+        "controls": 2
+      },
+      "local": {
+        "heading": "Comet Pilot",
+        "controls": 6,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.530205,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 58,
+      "title": "Events",
+      "route": "/events",
+      "role": "customer",
+      "reference": {
+        "heading": "กิจกรรม",
+        "controls": 12
+      },
+      "local": {
+        "heading": "ปฏิทินกิจกรรม",
+        "controls": 8,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.532444,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 59,
+      "title": "Event Detail",
+      "route": "/events/sample-friends-game-night",
+      "role": "customer",
+      "reference": {
+        "heading": "รายละเอียดกิจกรรม",
+        "controls": 2
+      },
+      "local": {
+        "heading": "กิจกรรมเกมประจำเดือน",
+        "controls": 6,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.531035,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 60,
+      "title": "Event Calendar",
+      "route": "/events",
+      "role": "customer",
+      "reference": {
+        "heading": "ปฏิทินกิจกรรม",
+        "controls": 32
+      },
+      "local": {
+        "heading": "ปฏิทินกิจกรรม",
+        "controls": 8,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.483468,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 61,
+      "title": "Help Center",
+      "route": "/help",
+      "role": "customer",
+      "reference": {
+        "heading": "ศูนย์ช่วยเหลือ",
+        "controls": 8
+      },
+      "local": {
+        "heading": "ช่วยเหลือ",
+        "controls": 14,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.30246,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 62,
+      "title": "FAQ",
+      "route": "/faq",
+      "role": "customer",
+      "reference": {
+        "heading": "คำถามที่พบบ่อย",
+        "controls": 3
+      },
+      "local": {
+        "heading": "คำถามที่พบบ่อย",
+        "controls": 8,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.273584,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 63,
+      "title": "My Tickets",
+      "route": "/support",
+      "role": "customer",
+      "reference": {
+        "heading": "คำร้องของฉัน",
+        "controls": 5
+      },
+      "local": {
+        "heading": "เข้าสู่ระบบ",
+        "controls": 8,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.383623,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 64,
+      "title": "Create Ticket",
+      "route": "/support",
+      "role": "customer",
+      "reference": {
+        "heading": "สร้างคำร้อง",
+        "controls": 7
+      },
+      "local": {
+        "heading": "เข้าสู่ระบบ",
+        "controls": 8,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.282842,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 65,
+      "title": "Ticket Conversation",
+      "route": "/support",
+      "role": "customer",
+      "reference": {
+        "heading": "รายละเอียดคำร้องและการสนทนา",
+        "controls": 3
+      },
+      "local": {
+        "heading": "เข้าสู่ระบบ",
+        "controls": 8,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.391345,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 66,
+      "title": "About Us",
+      "route": "/about",
+      "role": "customer",
+      "reference": {
+        "heading": "เกี่ยวกับ SocialOne",
+        "controls": 2
+      },
+      "local": {
+        "heading": "เกี่ยวกับ SocialOne",
+        "controls": 10,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.199444,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 67,
+      "title": "Contact Us",
+      "route": "/support",
+      "role": "customer",
+      "reference": {
+        "heading": "ติดต่อเรา",
+        "controls": 7
+      },
+      "local": {
+        "heading": "เข้าสู่ระบบ",
+        "controls": 8,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.256341,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 68,
+      "title": "Terms of Service",
+      "route": "/policies",
+      "role": "customer",
+      "reference": {
+        "heading": "ข้อกำหนดการใช้งาน",
+        "controls": 2
+      },
+      "local": {
+        "heading": "นโยบายและข้อมูลธุรกิจ",
+        "controls": 10,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.192706,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 69,
+      "title": "Privacy Policy",
+      "route": "/policies",
+      "role": "customer",
+      "reference": {
+        "heading": "นโยบายความเป็นส่วนตัว",
+        "controls": 2
+      },
+      "local": {
+        "heading": "นโยบายและข้อมูลธุรกิจ",
+        "controls": 10,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.192302,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 70,
+      "title": "Refund Policy",
+      "route": "/policies",
+      "role": "customer",
+      "reference": {
+        "heading": "นโยบายคืนเงิน",
+        "controls": 2
+      },
+      "local": {
+        "heading": "นโยบายและข้อมูลธุรกิจ",
+        "controls": 10,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.192221,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 71,
+      "title": "Affiliate Disclosure",
+      "route": "/policies",
+      "role": "customer",
+      "reference": {
+        "heading": "การเปิดเผยข้อมูล Affiliate",
+        "controls": 2
+      },
+      "local": {
+        "heading": "นโยบายและข้อมูลธุรกิจ",
+        "controls": 10,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.194188,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 72,
+      "title": "Admin Overview",
+      "route": "/admin",
+      "role": "admin",
+      "reference": {
+        "heading": "Dashboard",
+        "controls": 26
+      },
+      "local": {
+        "heading": "เข้าสู่ระบบ",
+        "controls": 8,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.162501,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 73,
+      "title": "Order Management",
+      "route": "/admin?section=orders",
+      "role": "admin",
+      "reference": {
+        "heading": "จัดการคำสั่งซื้อ",
+        "controls": 9
+      },
+      "local": {
+        "heading": "เข้าสู่ระบบ",
+        "controls": 8,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.267622,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 74,
+      "title": "Order Detail Management",
+      "route": "/admin?section=orders",
+      "role": "admin",
+      "reference": {
+        "heading": "จัดการรายละเอียดคำสั่งซื้อ",
+        "controls": 8
+      },
+      "local": {
+        "heading": "ศูนย์ผู้ดูแล SocialOne",
+        "controls": 42,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.263179,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 75,
+      "title": "Customer Management",
+      "route": "/admin?section=customers",
+      "role": "admin",
+      "reference": {
+        "heading": "จัดการลูกค้า",
+        "controls": 8
+      },
+      "local": {
+        "heading": "ศูนย์ผู้ดูแล SocialOne",
+        "controls": 43,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.268494,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 76,
+      "title": "RBAC Management",
+      "route": "/admin?section=roles",
+      "role": "admin",
+      "reference": {
+        "heading": "จัดการบทบาทและสิทธิ์",
+        "controls": 10
+      },
+      "local": {
+        "heading": "ศูนย์ผู้ดูแล SocialOne",
+        "controls": 41,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.26886,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 77,
+      "title": "Provider Management",
+      "route": "/admin?section=providers",
+      "role": "admin",
+      "reference": {
+        "heading": "จัดการ Provider API",
+        "controls": 17
+      },
+      "local": {
+        "heading": "เข้าสู่ระบบ",
+        "controls": 8,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.275691,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 78,
+      "title": "Sync History",
+      "route": "/admin/sync-history",
+      "role": "admin",
+      "reference": {
+        "heading": "ประวัติการ Sync",
+        "controls": 5
+      },
+      "local": {
+        "heading": "เข้าสู่ระบบ",
+        "controls": 8,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.109899,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 79,
+      "title": "Game Management",
+      "route": "/admin?section=games",
+      "role": "admin",
+      "reference": {
+        "heading": "จัดการเกม",
+        "controls": 42
+      },
+      "local": {
+        "heading": "เข้าสู่ระบบ",
+        "controls": 8,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.275673,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 80,
+      "title": "Package Management",
+      "route": "/admin?section=packages",
+      "role": "admin",
+      "reference": {
+        "heading": "จัดการแพ็กเกจเกม",
+        "controls": 24
+      },
+      "local": {
+        "heading": "เข้าสู่ระบบ",
+        "controls": 8,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.275514,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 81,
+      "title": "Social Catalog Management",
+      "route": "/admin?section=services",
+      "role": "admin",
+      "reference": {
+        "heading": "จัดการแค็ตตาล็อก Social",
+        "controls": 30
+      },
+      "local": {
+        "heading": "เข้าสู่ระบบ",
+        "controls": 8,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.277522,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 82,
+      "title": "Service Approval",
+      "route": "/admin?section=reviews",
+      "role": "admin",
+      "reference": {
+        "heading": "ตรวจสอบและเผยแพร่บริการ",
+        "controls": 13
+      },
+      "local": {
+        "heading": "เข้าสู่ระบบ",
+        "controls": 8,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.272101,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 83,
+      "title": "Classified Management",
+      "route": "/admin/game-accounts",
+      "role": "admin",
+      "reference": {
+        "heading": "จัดการประกาศไอดีเกม",
+        "controls": 29
+      },
+      "local": {
+        "heading": "เข้าสู่ระบบ",
+        "controls": 8,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.134375,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 84,
+      "title": "Gear Management",
+      "route": "/admin?section=products",
+      "role": "admin",
+      "reference": {
+        "heading": "จัดการสินค้าอุปกรณ์เกมมิ่ง",
+        "controls": 24
+      },
+      "local": {
+        "heading": "ศูนย์ผู้ดูแล SocialOne",
+        "controls": 41,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.269873,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 85,
+      "title": "Membership Management",
+      "route": "/admin?section=membership",
+      "role": "admin",
+      "reference": {
+        "heading": "จัดการสมาชิกดิจิทัล",
+        "controls": 102
+      },
+      "local": {
+        "heading": "เข้าสู่ระบบ",
+        "controls": 8,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.27655,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 86,
+      "title": "Partner Management",
+      "route": "/admin/affiliate",
+      "role": "admin",
+      "reference": {
+        "heading": "จัดการพันธมิตรและร้านค้า",
+        "controls": 12
+      },
+      "local": {
+        "heading": "เข้าสู่ระบบ",
+        "controls": 8,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.058954,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 87,
+      "title": "Product Feed Management",
+      "route": "/admin/product-feeds",
+      "role": "admin",
+      "reference": {
+        "heading": "จัดการ Product Feed และลิงก์",
+        "controls": 6
+      },
+      "local": {
+        "heading": "เข้าสู่ระบบ",
+        "controls": 8,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.11438,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 88,
+      "title": "Pricing Management",
+      "route": "/admin?section=pricing",
+      "role": "admin",
+      "reference": {
+        "heading": "ตั้งราคาขายและ Markup",
+        "controls": 27
+      },
+      "local": {
+        "heading": "ศูนย์ผู้ดูแล SocialOne",
+        "controls": 3,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.269036,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 89,
+      "title": "Financial Dashboard",
+      "route": "/admin?section=reports",
+      "role": "admin",
+      "reference": {
+        "heading": "ภาพรวมการเงินและ Wallet",
+        "controls": 8
+      },
+      "local": {
+        "heading": "เข้าสู่ระบบ",
+        "controls": 8,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.270637,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 90,
+      "title": "Ledger Management",
+      "route": "/admin?section=wallets",
+      "role": "admin",
+      "reference": {
+        "heading": "จัดการบัญชี Ledger",
+        "controls": 4
+      },
+      "local": {
+        "heading": "ศูนย์ผู้ดูแล SocialOne",
+        "controls": 3,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.258039,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 91,
+      "title": "Refund Management",
+      "route": "/admin?section=refunds",
+      "role": "admin",
+      "reference": {
+        "heading": "จัดการคืนเครดิต",
+        "controls": 4
+      },
+      "local": {
+        "heading": "เข้าสู่ระบบ",
+        "controls": 8,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.25818,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 92,
+      "title": "Activity & Coupon Management",
+      "route": "/admin?section=promotions",
+      "role": "admin",
+      "reference": {
+        "heading": "จัดการกิจกรรมและคูปอง",
+        "controls": 124
+      },
+      "local": {
+        "heading": "เข้าสู่ระบบ",
+        "controls": 8,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.286184,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 93,
+      "title": "VIP & Loyalty",
+      "route": "/admin?section=membership",
+      "role": "admin",
+      "reference": {
+        "heading": "จัดการสมาชิก VIP และคะแนนสะสม",
+        "controls": 10
+      },
+      "local": {
+        "heading": "ศูนย์ผู้ดูแล SocialOne",
+        "controls": 41,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.266725,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 94,
+      "title": "CMS Management",
+      "route": "/admin?section=content",
+      "role": "admin",
+      "reference": {
+        "heading": "จัดการเนื้อหา CMS",
+        "controls": 14
+      },
+      "local": {
+        "heading": "ศูนย์ผู้ดูแล SocialOne",
+        "controls": 41,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.26437,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 95,
+      "title": "Media Library",
+      "route": "/admin?section=images",
+      "role": "admin",
+      "reference": {
+        "heading": "คลังภาพและสื่อ",
+        "controls": 14
+      },
+      "local": {
+        "heading": "ศูนย์ผู้ดูแล SocialOne",
+        "controls": 41,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.266657,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 96,
+      "title": "Language & SEO",
+      "route": "/admin?section=seo",
+      "role": "admin",
+      "reference": {
+        "heading": "จัดการภาษาและ SEO",
+        "controls": 6
+      },
+      "local": {
+        "heading": "ศูนย์ผู้ดูแล SocialOne",
+        "controls": 40,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.259387,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 97,
+      "title": "Notification Management",
+      "route": "/admin?section=notifications",
+      "role": "admin",
+      "reference": {
+        "heading": "จัดการการแจ้งเตือน",
+        "controls": 14
+      },
+      "local": {
+        "heading": "ศูนย์ผู้ดูแล SocialOne",
+        "controls": 42,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.267352,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 98,
+      "title": "Support Management",
+      "route": "/admin?section=support",
+      "role": "admin",
+      "reference": {
+        "heading": "จัดการคำร้องลูกค้า",
+        "controls": 8
+      },
+      "local": {
+        "heading": "เข้าสู่ระบบ",
+        "controls": 8,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.266417,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 99,
+      "title": "Reports & Analytics",
+      "route": "/admin?section=reports",
+      "role": "admin",
+      "reference": {
+        "heading": "รายงานและ Business Analytics",
+        "controls": 8
+      },
+      "local": {
+        "heading": "เข้าสู่ระบบ",
+        "controls": 8,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.270586,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 100,
+      "title": "Audit Logs",
+      "route": "/admin?section=security",
+      "role": "admin",
+      "reference": {
+        "heading": "ประวัติ Audit Log",
+        "controls": 4
+      },
+      "local": {
+        "heading": "ศูนย์ผู้ดูแล SocialOne",
+        "controls": 36,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.25523,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 101,
+      "title": "System Health",
+      "route": "/admin?section=system",
+      "role": "admin",
+      "reference": {
+        "heading": "สถานะระบบ",
+        "controls": 1
+      },
+      "local": {
+        "heading": "ศูนย์ผู้ดูแล SocialOne",
+        "controls": 40,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.261552,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 102,
+      "title": "System Settings",
+      "route": "/admin?section=system",
+      "role": "admin",
+      "reference": {
+        "heading": "การตั้งค่าระบบ",
+        "controls": 12
+      },
+      "local": {
+        "heading": "เข้าสู่ระบบ",
+        "controls": 8,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.269605,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 103,
+      "title": "Empty State",
+      "route": "/empty",
+      "role": "customer",
+      "reference": {
+        "heading": "ไม่มีข้อมูล",
+        "controls": 2
+      },
+      "local": {
+        "heading": "ยังไม่มีข้อมูล",
+        "controls": 2,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.329766,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 104,
+      "title": "Error State",
+      "route": "/error-state",
+      "role": "customer",
+      "reference": {
+        "heading": "เกิดข้อผิดพลาด",
+        "controls": 3
+      },
+      "local": {
+        "heading": "เกิดข้อผิดพลาด",
+        "controls": 3,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.333098,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 105,
+      "title": "Offline",
+      "route": "/offline",
+      "role": "customer",
+      "reference": {
+        "heading": "ไม่มีอินเทอร์เน็ต",
+        "controls": 3
+      },
+      "local": {
+        "heading": "ไม่มีการเชื่อมต่ออินเทอร์เน็ต",
+        "controls": 3,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.333683,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 106,
+      "title": "Access Denied",
+      "route": "/access-denied",
+      "role": "customer",
+      "reference": {
+        "heading": "ไม่มีสิทธิ์เข้าถึง",
+        "controls": 2
+      },
+      "local": {
+        "heading": "ไม่มีสิทธิ์เข้าถึง",
+        "controls": 2,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.331773,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 107,
+      "title": "Mobile Recharge",
+      "route": "/mobile-topup",
+      "role": "customer",
+      "reference": {
+        "heading": "เติมเงินมือถือ",
+        "controls": 21
+      },
+      "local": {
+        "heading": "เติมเงินมือถือ",
+        "controls": 8,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.101052,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 108,
+      "title": "Prepaid Cards",
+      "route": "/prepaid-cards",
+      "role": "customer",
+      "reference": {
+        "heading": "บัตรเติมเงิน",
+        "controls": 19
+      },
+      "local": {
+        "heading": "บัตรเติมเงิน",
+        "controls": 6,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.119769,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 109,
+      "title": "Mobile Recharge Management",
+      "route": "/admin/mobile-topup",
+      "role": "admin",
+      "reference": {
+        "heading": "จัดการเติมเงินมือถือ",
+        "controls": 131
+      },
+      "local": {
+        "heading": "เข้าสู่ระบบ",
+        "controls": 8,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.123813,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    },
+    {
+      "id": 110,
+      "title": "Prepaid Card Management",
+      "route": "/admin/prepaid-cards",
+      "role": "admin",
+      "reference": {
+        "heading": "จัดการบัตรเติมเงิน",
+        "controls": 125
+      },
+      "local": {
+        "heading": "เข้าสู่ระบบ",
+        "controls": 8,
+        "overflow": false,
+        "brokenImages": 0
+      },
+      "pixelMismatchRatio": 0.122475,
+      "result": "DIFFERENCE_REVIEW_REQUIRED",
+      "error": null
+    }
+  ]
+}

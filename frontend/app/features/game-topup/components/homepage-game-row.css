@@ -1,6 +1,6 @@
 .home-popular-row {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: clamp(.55rem, 1.1vw, .9rem);
   min-inline-size: 0;
   padding: .16rem .16rem .4rem;
@@ -26,14 +26,9 @@
 .home-popular-row .home-popular-copy :is(p, small) { color: var(--link, #175edb); font-size: .75rem; }
 .home-popular-row .home-popular-arrow { grid-area: 2 / 2; align-self: center; color: var(--link, #175edb); }
 .home-popular-row:dir(rtl) .home-popular-arrow { transform: scaleX(-1); }
-@media (max-width: 57rem) {
-  .home-popular-row {
-    grid-template-columns: none;
-    grid-auto-flow: column;
-    grid-auto-columns: clamp(6.5rem, 23vw, 9.5rem);
-    overflow-x: auto;
-    overscroll-behavior-inline: contain;
-    scroll-snap-type: inline proximity;
-  }
-  .home-popular-row > a { scroll-snap-align: start; }
+@media (min-width: 40.001rem) and (max-width: 60rem) {
+  .home-popular-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 40rem) {
+  .home-popular-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

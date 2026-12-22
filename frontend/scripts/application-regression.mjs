@@ -2,6 +2,7 @@ import { createRequire } from 'node:module'
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { launchBrowser } from './playwright-launch.mjs'
 
 const root = fileURLToPath(new URL('../../', import.meta.url))
 const require = createRequire(import.meta.url)
@@ -17,7 +18,7 @@ const adminRoutes = ['/admin', '/admin/mobile-topup', '/admin/prepaid-cards']
 const results = [], errors = []
 for (const [engine, type] of Object.entries({ chromium, firefox, webkit })) {
   if (process.env.APP_ENGINE && process.env.APP_ENGINE !== engine) continue
-  const browser = await type.launch()
+  const browser = await launchBrowser(type, engine)
   try {
     for (const theme of ['light', 'dark']) {
       for (const [role, routes] of [['customer', userRoutes], ['admin', adminRoutes]]) {

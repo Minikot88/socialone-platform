@@ -34,7 +34,7 @@ describe('P0 storefront design contracts', () => {
 
   it('keeps homepage sections in the approved order and uses separate popular and catalog grids', () => {
     const sectionOrder = [
-      '<HomepageHero', '<HomepageMarketCards', 'class="discovery-section featured-games-section"',
+      '<HomepageHero', 'class="homepage-search"', '<HomepageMarketCards', 'class="discovery-section featured-games-section"',
       'class="discovery-section all-games-section"', "{{ block.title || $t('common.promotions') }}", "{{ block.title || $t('common.skins') }}",
       "{{ block.title || $t('common.events') }}", "{{ block.title || $t('storefront.023') }}", "{{ $t('common.faq') }}",
     ]
@@ -57,18 +57,32 @@ describe('P0 storefront design contracts', () => {
     expect(storefront).not.toContain('service-banner-pair')
   })
 
+  it('uses the V49 featured game grid at desktop, tablet and mobile breakpoints', () => {
+    const row = source('../app/features/game-topup/components/homepage-game-row.css')
+    expect(row).toMatch(/\.home-popular-row\s*\{[^}]*grid-template-columns:\s*repeat\(6,/s)
+    expect(row).toMatch(/@media\s*\(min-width:\s*40\.001rem\)\s*and\s*\(max-width:\s*60rem\)\s*\{[^}]*repeat\(4,/s)
+    expect(row).toMatch(/@media\s*\(max-width:\s*40rem\)\s*\{[^}]*repeat\(2,/s)
+  })
+
   it('renders public home content in SSR while identity checks continue', () => {
     expect(shell).toContain('v-else-if="!session.checked && !error && currentPath === \'/\'"')
     expect(shell).toContain('key="public-home"')
   })
 
-  it('uses the V49 cinematic overlay hero while retaining preview-local navigation', () => {
-    expect(homeHero).toContain('socialone-controller-banner.webp')
+  it('keeps the V49 homepage search linked to the canonical query results route', () => {
+    expect(storefront).toContain('class="homepage-search" role="search" method="get"')
+    expect(storefront).toContain('type="search" name="q" :maxlength="storefrontSearchQueryLimit"')
+    expect(storefront).toContain('const search = computed(() => typeof route.query.q === \'string\'')
+  })
+
+  it('uses the V49 home hero asset and sizing while retaining preview-local navigation', () => {
+    expect(homeHero).toContain("'../assets/v49/m03-hero.webp'")
     expect(homeHero).toContain('socialone-signature-background.webp')
-    expect(homeHero).toMatch(/\.homepage-hero\s*\{[^}]*min-block-size:\s*clamp\(17rem,\s*25vw,\s*22rem\);/s)
+    expect(homeHero).toMatch(/\.homepage-hero\s*\{[^}]*min-block-size:\s*350px;/s)
     expect(homeHero).toMatch(/\.hero-artwork\s*\{[^}]*position:\s*absolute;[^}]*object-fit:\s*cover;/s)
-    expect(homeHero).toMatch(/\.homepage-hero::before\s*\{[^}]*linear-gradient\(90deg/s)
-    expect(homeHero).toMatch(/\.homepage-hero-copy\s*\{[^}]*inline-size:\s*min\(65%,\s*52rem\);/s)
+    expect(homeHero).toMatch(/\.homepage-hero::before\s*\{[^}]*linear-gradient\(90deg,\s*#061e41fa/s)
+    expect(homeHero).toMatch(/\.homepage-hero-copy\s*\{[^}]*inline-size:\s*min\(64%,\s*52rem\);/s)
+    expect(homeHero).toMatch(/@media\s*\(max-width:\s*40rem\)\s*\{[^}]*\.homepage-hero\s*\{\s*min-block-size:\s*245px;/s)
     expect(previewHome).toMatch(/<HomepageHero[\s\S]*?href="#preview-markets"/)
     expect(previewHome).toContain('<HomepageMarketCards id="preview-markets" preview />')
     expect(previewHome).toContain("path: '/preview/games/details'")
@@ -84,7 +98,10 @@ describe('P0 storefront design contracts', () => {
     expect(header).toContain('.store-header--home .header-search { display:none; }')
     expect(header).toContain('.store-header--home .header-service-nav { background: var(--surface-raised);')
     expect(header).toContain('.store-header--home .header-service-nav a { color: var(--ink); }')
-    expect(header).toContain('data-market="gear"')
+    expect(header).toContain("market: 'gear'")
+    expect(header).toContain("{ href: '/events', label: 'common.events' }")
+    expect(header).toContain("{ href: '/help', label: 'common.help' }")
+    expect(header).not.toContain('.store-header--home .header-service-nav a[data-market="gear"]')
     expect(header).toContain(':deep(.store-nav) { display: none; }')
   })
 

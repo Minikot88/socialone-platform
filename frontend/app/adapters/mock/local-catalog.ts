@@ -48,6 +48,12 @@ const games: Game[] = [
     packages: [{ id: 201, name: '350 VP', retail: 14900 }, { id: 202, name: '1000 VP', retail: 39900 }] },
   { id: 3, name: 'Free Fire', description: 'เลือกแพ็กเกจ Diamonds สำหรับ Free Fire', source: 'mock', category: 'Battle Royale',
     packages: [{ id: 301, name: '600 Diamonds', retail: 19900 }] },
+  { id: 4, name: 'Genshin Impact', description: 'แพ็กเกจตัวอย่าง Local QA สำหรับ Genshin Impact', source: 'mock', category: 'RPG',
+    packages: [{ id: 401, name: '60 Genesis Crystals · QA', retail: 29900 }] },
+  { id: 5, name: 'Magic Chess: Go Go', description: 'แพ็กเกจตัวอย่าง Local QA สำหรับ Magic Chess: Go Go', source: 'mock', category: 'Strategy',
+    packages: [{ id: 501, name: '100 Diamonds · QA', retail: 4900 }] },
+  { id: 6, name: 'Blood Strike', description: 'แพ็กเกจตัวอย่าง Local QA สำหรับ Blood Strike', source: 'mock', category: 'FPS',
+    packages: [{ id: 601, name: '100 Gold · QA', retail: 4900 }] },
 ]
 const products: Product[] = [
   { id: 1, sku: 'DEMO-KEYBOARD', name: 'Mechanical Gaming Keyboard', game: '', category: 'license', platform: 'PC',

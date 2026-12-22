@@ -25,8 +25,10 @@ const serviceLinks = [
   { href: '/game-accounts', label: 'common.marketGameAccounts', market: 'accounts' },
   { href: '/offers/gear', label: 'common.marketGear', market: 'gear' },
   { href: '/offers/membership', label: 'common.marketMembership', market: 'membership' },
+  { href: '/events', label: 'common.events' },
   { href: '/promotions', label: 'common.promotions' },
   { href: '/news', label: 'common.news' },
+  { href: '/help', label: 'common.help' },
 ] as const
 
 const emit = defineEmits<{ logout: [] }>()
@@ -303,6 +305,7 @@ onUnmounted(() => {
       <LocaleLink v-for="link in visibleServiceLinks" :key="link.href" :to="link.href" :aria-current="currentServiceLocation(link.href)" :class="{ 'market-service-link': 'market' in link }" :data-market="'market' in link ? link.market : undefined">
         {{ t(link.label) }}
       </LocaleLink>
+      <LocaleLink v-if="session.account?.role === 'admin' && session.account.permissions.includes('catalog')" to="/admin" :aria-current="currentServiceLocation('/admin')">{{ $t('ui.admin') }}</LocaleLink>
     </nav>
   </header>
   <CompactMarketNavigation v-if="showStorefrontNavigation && !authSurface"
@@ -323,8 +326,6 @@ onUnmounted(() => {
   .store-header--home .header-service-nav a { color: var(--ink); }
   .store-header--home .header-service-nav a:is(:hover, [aria-current]) { color: var(--link); }
   .store-header--home .header-service-nav a:hover { background: var(--soft); }
-  .store-header--home .header-service-nav a[data-market="gear"],
-  .store-header--home .header-service-nav a[data-market="membership"] { display:none; }
 }
 @media (max-width: 50rem) {
   .utility-navigation { display:flex; flex-wrap:wrap; gap:1rem; padding:.75rem; }

@@ -3,6 +3,7 @@ import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { mkdirSync, writeFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
+import { launchBrowser } from './playwright-launch.mjs'
 const root = fileURLToPath(new URL('../../', import.meta.url))
 const require = createRequire(import.meta.url)
 const engines = require(process.env.PLAYWRIGHT_MODULE || resolve(root, '.local-tools/v49-playwright/node_modules/playwright'))
@@ -12,7 +13,7 @@ const output = resolve(process.env.APP_QA_OUTPUT || resolve(root, '.local-tools/
 mkdirSync(output, { recursive: true })
 const results = []
 for (const [engine, type] of Object.entries({ chromium: engines.chromium, firefox: engines.firefox, webkit: engines.webkit })) {
-  const browser = await type.launch()
+  const browser = await launchBrowser(type, engine)
   const context = await browser.newContext({ viewport: { width: 390, height: 844 } })
   const page = await context.newPage()
   page.setDefaultTimeout(10000)
