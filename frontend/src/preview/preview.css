@@ -913,3 +913,11 @@ label.preview-fields { grid-template-columns: minmax(0, 1fr); }
   .preview-shell--admin .preview-sidebar { min-block-size: 100dvh; max-block-size: 100dvh; }
   .preview-bottomline { margin-block-end: var(--pv-mobile-nav-height); }
 }
+
+@media (min-width: 641px) and (max-width: 760px) {
+  .preview-topbar-inner { grid-template-columns: minmax(0, 1fr) auto; gap: 10px; }
+  .preview-topbar .preview-global-search { display: none; }
+  .preview-topbar .preview-search-link { display: grid; }
+  .preview-top-actions { grid-column: 2; }
+  .preview-admin-name { overflow: hidden; text-overflow: ellipsis; }
+}

@@ -21,7 +21,7 @@ const viewports = [
 ]
 const themes = ['light', 'dark']
 const profileDir = mkdtempSync(join(tmpdir(), 'socialone-v49-chrome-'))
-const artifactDir = new URL('../qa-artifacts/', import.meta.url)
+const artifactDir = new URL('../qa-artifacts/v49-frontend-refinement-20261222/', import.meta.url)
 mkdirSync(artifactDir, { recursive: true })
 
 const chrome = spawn(chromeBin, [
@@ -113,7 +113,7 @@ const routeBase = new URL(baseUrl)
 const routePrefix = routeBase.pathname.replace(/\/$/, '')
 
 for (const theme of themes) {
-  await evaluate(`localStorage.setItem('socialone-v49-theme', ${JSON.stringify(theme)})`)
+  await evaluate(`localStorage.setItem('socialone-preview-dark', ${JSON.stringify(theme)})`)
   for (const [width, height] of viewports) {
     await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: width <= 430 })
     for (let id = 1; id <= 110; id += 1) {
@@ -162,11 +162,11 @@ async function runAction(name, screenId, expression) {
   }
 }
 
-await evaluate("localStorage.setItem('socialone-v49-theme', 'light')")
+await evaluate("localStorage.setItem('socialone-preview-dark', 'light')")
 await runAction('theme toggle and persistence', 1, `(async () => {
   document.querySelector('[data-action="toggle-theme"]')?.click();
   await new Promise(resolve => setTimeout(resolve, 0));
-  return { ok: document.querySelector('[data-v49-theme]')?.getAttribute('data-v49-theme') === 'dark' && localStorage.getItem('socialone-v49-theme') === 'dark' };
+  return { ok: document.querySelector('[data-v49-theme]')?.getAttribute('data-v49-theme') === 'dark' && localStorage.getItem('socialone-preview-dark') === 'dark' };
 })()`)
 await runAction('mobile validation and pending order', 107, `(async () => {
   document.querySelector('[data-action="buy-now"]')?.click();
@@ -266,7 +266,7 @@ const screenshots = [
 ]
 for (const shot of screenshots) {
   await send('Emulation.setDeviceMetricsOverride', { width: shot.width, height: shot.height, deviceScaleFactor: 1, mobile: shot.width <= 430 })
-  await evaluate(`localStorage.setItem('socialone-v49-theme', ${JSON.stringify(shot.theme)})`)
+  await evaluate(`localStorage.setItem('socialone-preview-dark', ${JSON.stringify(shot.theme)})`)
   await navigate(`${baseUrl}/${shot.id}`)
   const capture = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false })
   const name = `v49-screen-${shot.id}-${shot.theme}-${shot.width}x${shot.height}.png`

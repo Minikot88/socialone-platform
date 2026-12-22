@@ -1,13 +1,18 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, inject, ref, watch } from 'vue'
+import { routeLocationKey } from 'vue-router'
 import { useV49MockStore } from './mock-store'
 import utilityBrands from '../assets/v49/utility-brand-sketches.png'
 
 const props = defineProps<{ market: 'mobile' | 'prepaid'; page: string }>()
 const store = useV49MockStore()
+const route = inject(routeLocationKey, null)
 const phone = ref('')
 const network = ref<'AIS' | 'TRUE' | 'DTAC'>('AIS')
 const selectedId = ref(props.market === 'mobile' ? 'mobile-100' : 'prepaid-300')
+watch(() => route?.query.item, item => {
+  if (typeof item === 'string' && store.repositories.catalog.listPublished(props.market).some(entry => entry.id === item)) selectedId.value = item
+}, { immediate: true })
 const error = ref('')
 const notice = ref('')
 const submittedRequest = ref('')
@@ -31,7 +36,7 @@ function validate() {
 
 function addToCart() {
   if (!validate() || !selected.value) return false
-  const result = store.repositories.orders.addToCart(selected.value.id, 1)
+  const result = store.repositories.orders.addToCart(selected.value.id, 1, props.market === 'mobile' ? `${network.value} · ${phone.value.trim()}` : undefined)
   if (!result.ok) { error.value = 'ไม่สามารถเพิ่มรายการได้'; return false }
   notice.value = 'เพิ่มรายการตัวอย่างลงตะกร้าแล้ว'
   return true
@@ -39,10 +44,11 @@ function addToCart() {
 
 function buyNow() {
   if (submittedRequest.value) return
+  if (store.repositories.orders.cart().length) { error.value = 'กรุณาชำระหรือจัดการตะกร้าเดิมก่อนซื้อทันที'; return }
   if (!addToCart() || !selected.value) return
   const requestId = `utility-${props.market}-${selected.value.id}-${phone.value || 'card'}`
   const result = store.repositories.orders.checkout({ requestId, payment: 'qr' })
-  if (!result.ok) { error.value = 'ไม่สามารถสร้างรายการตัวอย่างได้'; return }
+  if (!result.ok) { store.repositories.orders.clearCart(); error.value = 'ไม่สามารถสร้างรายการตัวอย่างได้'; return }
   submittedRequest.value = requestId
   notice.value = `สร้างรายการ ${result.value.id} แล้ว · รอดำเนินการ · ยังไม่มีรหัสหรือการเติมเงินจริง`
 }

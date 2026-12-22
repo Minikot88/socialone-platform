@@ -8,10 +8,10 @@ Requirements: Node.js compatible with the existing repository and pnpm 11.25.0.
 
 ```sh
 pnpm --dir frontend install
-pnpm --dir frontend dev
+pnpm --dir frontend dev:v49
 ```
 
-Open <http://127.0.0.1:5173/preview/v49>. The index lists all 110 canonical screens. A specific screen is available at `/preview/v49/:screenId`, for example `/preview/v49/107` for mobile recharge and `/preview/v49/110` for prepaid-card administration.
+Open <http://127.0.0.1:5173/v4/> for the local mock storefront, or <http://127.0.0.1:5173/v4/preview/v49> for the 110-screen index. A specific screen is available at `/v4/preview/v49/:screenId`. The `v49` development mode redirects the root to the mock storefront. Normal application routing remains unchanged.
 
 ## Test and build
 
@@ -42,3 +42,5 @@ Wallet values use integer satang. Checkout and social request actions use reques
 This frontend is an acceptance and integration candidate, not evidence that backend/provider/payment production readiness has been achieved. It does not enable real payments, provider fulfillment, database writes, infrastructure changes, or deployments. Any future real adapter must implement the repository interfaces without moving credentials or provider calls into the browser.
 
 See [V49_QA_REPORT.md](./V49_QA_REPORT.md) for the exact checks run in this checkout and any remaining limitations.
+
+The latest local acceptance evidence is linked in [screen](./V49_SCREEN_ACCEPTANCE.md), [action](./V49_ACTION_ACCEPTANCE.md), and [responsive](./V49_RESPONSIVE_ACCEPTANCE.md) matrices. Mock state is shared across navigation and resets on a full page reload.

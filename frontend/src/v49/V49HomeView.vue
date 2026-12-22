@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref } from 'vue'
-import { RouterLink } from 'vue-router'
+import { RouterLink, useRouter } from 'vue-router'
+import { CreditCard, Gamepad2, Headphones, Layers3, Smartphone, Tag, UserRound } from 'lucide-vue-next'
 import { useV49MockStore } from './mock-store'
 import type { V49Screen } from './screen-registry'
 import activityEsports from '../assets/v49/activity-esports-arena.webp'
@@ -9,6 +10,9 @@ import controllerBanner from '../assets/v49/socialone-controller-banner.webp'
 import fantasyHero from '../assets/v49/fantasy-hero.webp'
 import membershipSketch from '../assets/v49/membership-brand-sketches.png'
 import utilitySketch from '../assets/v49/utility-brand-sketches.png'
+import gameCrystal from '../assets/preview-atlas/crystal-board.jpg'
+import gameStadium from '../assets/preview-atlas/night-stadium.jpg'
+import gameArcade from '../assets/preview-atlas/neon-arcade.jpg'
 
 defineProps<{ screen: V49Screen }>()
 const store = useV49MockStore()
@@ -20,6 +24,12 @@ const reviewMarket = ref('all')
 const helpfulIds = ref<string[]>([])
 const notice = ref('')
 const heroQuery = ref('')
+const router = useRouter()
+function searchStorefront() {
+  const q = heroQuery.value.trim()
+  if (q) void router.push({ path: '/preview/v49/2', query: { q } })
+  else notice.value = 'กรุณากรอกคำค้นหา'
+}
 
 const imageMap = {
   rov: activityRov,
@@ -39,17 +49,19 @@ const filteredActivities = computed(() => {
   )
 })
 const featuredItems = computed(() => store.repositories.catalog.listPublished().slice(0, 6))
+const featuredGames = computed(() => store.repositories.catalog.listPublished('games'))
+const gameArtwork = [gameCrystal, gameStadium, gameArcade]
 const currentSlide = computed(() => publishedActivities.value[activeSlide.value % Math.max(1, publishedActivities.value.length)])
 const money = (minor: number) => `฿${(minor / 100).toFixed(2)}`
 
 const markets = [
-  { title: 'เติมเกม', desc: 'UID / OpenID แพ็กเกจตัวอย่าง', to: '/preview/v49/6' },
-  { title: 'บริการโซเชียล', desc: 'วางแผนคอนเทนต์และตรวจช่องทาง', to: '/preview/v49/13' },
-  { title: 'ตลาดไอดีเกม', desc: 'ประกาศไอดีเกมและรายละเอียด', to: '/preview/v49/18' },
-  { title: 'อุปกรณ์เกมมิ่ง', desc: 'เทียบสเปกและร้านค้าพันธมิตร', to: '/preview/v49/22' },
-  { title: 'สมาชิกดิจิทัล', desc: 'แพ็กเกจ Streaming & AI', to: '/preview/v49/26' },
-  { title: 'เติมเงินมือถือ', desc: 'AIS / TRUE / DTAC จำลอง', to: '/preview/v49/107' },
-  { title: 'บัตรเติมเงิน', desc: 'บัตรเติมเงินตัวอย่าง หลายมูลค่า', to: '/preview/v49/108' },
+  { icon: Gamepad2, title: 'เติมเกม', desc: 'UID / OpenID แพ็กเกจตัวอย่าง', to: '/preview/v49/6' },
+  { icon: Layers3, title: 'บริการโซเชียล', desc: 'วางแผนคอนเทนต์และตรวจช่องทาง', to: '/preview/v49/13' },
+  { icon: UserRound, title: 'ตลาดไอดีเกม', desc: 'ประกาศไอดีเกมและรายละเอียด', to: '/preview/v49/18' },
+  { icon: Headphones, title: 'อุปกรณ์เกมมิ่ง', desc: 'เทียบสเปกและร้านค้าพันธมิตร', to: '/preview/v49/22' },
+  { icon: Tag, title: 'สมาชิกดิจิทัล', desc: 'แพ็กเกจ Streaming & AI', to: '/preview/v49/26' },
+  { icon: Smartphone, title: 'เติมเงินมือถือ', desc: 'AIS / TRUE / DTAC จำลอง', to: '/preview/v49/107' },
+  { icon: CreditCard, title: 'บัตรเติมเงิน', desc: 'บัตรเติมเงินตัวอย่าง หลายมูลค่า', to: '/preview/v49/108' },
 ]
 
 const demoReviews = [
@@ -98,7 +110,7 @@ onUnmounted(() => { if (timer) clearInterval(timer) })
         </div>
       </div>
 
-      <form class="v49-home__search" role="search" @submit.prevent="notice = heroQuery.trim() ? `ค้นหา ${heroQuery.trim()} แล้ว` : 'กรุณากรอกคำค้นหา'">
+      <form class="v49-home__search" role="search" @submit.prevent="searchStorefront">
         <span aria-hidden="true">⌕</span>
         <input v-model="heroQuery" type="search" aria-label="ค้นหาเกม บริการ หรือกิจกรรม" placeholder="ค้นหาเกม บริการ หรือกิจกรรม...">
         <button type="submit">ค้นหา</button>
@@ -108,7 +120,7 @@ onUnmounted(() => { if (timer) clearInterval(timer) })
         <h2>◆ เลือกบริการที่ต้องการ</h2>
         <div class="v49-home__service-grid">
           <RouterLink v-for="m in markets" :key="m.to" :to="m.to" class="v49-home__card">
-            <span class="v49-home__service-icon" aria-hidden="true">◇</span>
+            <span class="v49-home__service-icon" aria-hidden="true"><component :is="m.icon" :size="23" /></span>
             <strong>{{ m.title }}</strong>
             <small>{{ m.desc }}</small>
           </RouterLink>
@@ -147,6 +159,16 @@ onUnmounted(() => { if (timer) clearInterval(timer) })
             @click="activeSlide = idx"
           >{{ idx + 1 }}</button>
           <button type="button" aria-label="สไลด์ถัดไป" @click="stepSlide(1)">→</button>
+        </div>
+      </section>
+
+      <section class="v49-featured" aria-label="แพ็กเกจเกมแนะนำ">
+        <div class="v49-featured__heading"><h2>เกมยอดนิยม</h2><RouterLink to="/preview/v49/6">ดูเกมทั้งหมด →</RouterLink></div>
+        <div class="v49-featured__grid">
+          <RouterLink v-for="(item, index) in featuredGames" :key="item.id" :to="{ path: '/preview/v49/7', query: { item: item.id } }" class="v49-featured__card">
+            <img :src="gameArtwork[index % gameArtwork.length]" alt="" loading="lazy">
+            <div><strong>{{ item.category || item.title }}</strong><small>เริ่มต้น {{ money(item.priceMinor) }}</small><span>เลือกแพ็กเกจ →</span></div>
+          </RouterLink>
         </div>
       </section>
 
@@ -230,6 +252,7 @@ onUnmounted(() => { if (timer) clearInterval(timer) })
 .v49-home { display: grid; gap: 1.25rem; }
 .v49-home__hero { position: relative; min-block-size: 24.3rem; overflow: hidden; border: 1px solid #24496d; border-radius: 13px; background: #081b36; color: #fff; }
 .v49-home__hero-art { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; }
+.v49-home__hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg,#081b36f2 0%,#081b36b8 36%,transparent 75%); pointer-events: none; }
 .v49-home__hero-copy { position: relative; z-index: 1; display: grid; align-content: center; inline-size: 48%; min-block-size: 24.3rem; padding: 2.75rem; }
 .v49-home__hero-copy h1 { margin: .3rem 0 1rem; font-size: clamp(2.5rem, 4vw, 4rem); line-height: 1.05; letter-spacing: -.035em; }
 .v49-home__hero-copy h1 span { color: #b8dcff; }
@@ -245,7 +268,9 @@ onUnmounted(() => { if (timer) clearInterval(timer) })
 .v49-home__services h2, .v49-carousel h2 { margin-block: 0 .7rem; font-size: 1.25rem; }
 .v49-home__services h2::first-letter, .v49-carousel h2::first-letter { color: #2876bd; }
 .v49-home__service-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .75rem; }
-.v49-home__service-grid .v49-home__card { place-items: center; min-block-size: 7.25rem; text-align: center; }
+.v49-home__service-grid .v49-home__card { place-items: center; min-block-size: 8rem; text-align: center; border-radius: 16px; transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+.v49-home__service-grid .v49-home__card:hover { transform: translateY(-3px); border-color: var(--v49-primary); box-shadow: 0 8px 22px #10243d16; }
+@media (prefers-reduced-motion: reduce) { .v49-home__service-grid .v49-home__card { transition: none; } .v49-home__service-grid .v49-home__card:hover { transform: none; } }
 .v49-home__service-icon { display: grid; place-items: center; inline-size: 2.75rem; block-size: 2.75rem; border: 1px solid #c7d9ec; border-radius: 9px; color: #205b9c; background: #eaf2fb; font-size: 1.4rem; }
 .v49-carousel { display: grid; gap: .6rem; }
 .v49-carousel__frame { position: relative; inline-size: 100%; aspect-ratio: 16 / 9; max-block-size: 24rem; overflow: hidden; border-radius: 13px; border: 1px solid var(--v49-line); background: #0f1a2b; }
@@ -256,6 +281,16 @@ onUnmounted(() => { if (timer) clearInterval(timer) })
 .v49-carousel__dots button { min-inline-size: 2.75rem; min-block-size: 2.75rem; border: 1px solid var(--v49-line); border-radius: 8px; background: var(--v49-surface); color: var(--v49-text); font-weight: 700; }
 .v49-carousel__dots button[aria-current="true"] { background: #205b9c; color: #fff; }
 .v49-home__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: .75rem; }
+.v49-featured__heading { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-block-end: .7rem; }
+.v49-featured__heading h2 { margin: 0; font-size: 1.25rem; }
+.v49-featured__heading a { color: var(--v49-primary); font-weight: 700; }
+.v49-featured__grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,12rem),1fr)); gap: .8rem; }
+.v49-featured__card { overflow: hidden; border: 1px solid var(--v49-line); border-radius: 14px; background: var(--v49-surface); color: inherit; text-decoration: none; }
+.v49-featured__card img { display: block; inline-size: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.v49-featured__card > div { display: grid; gap: .35rem; padding: .85rem; }
+.v49-featured__card small { color: var(--v49-sub); }
+.v49-featured__card span { color: var(--v49-primary); font-weight: 700; }
+.v49-featured__card:hover { border-color: var(--v49-primary); }
 .v49-home__card, .v49-home__detail, .v49-home__toolbar { display: grid; gap: .45rem; padding: 1rem; border: 1px solid var(--v49-line); border-radius: 10px; background: var(--v49-surface); color: inherit; text-decoration: none; }
 .v49-home__toolbar { grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
 .v49-home__toolbar label { display: grid; gap: .3rem; font-weight: 700; }

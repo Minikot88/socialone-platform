@@ -27,7 +27,7 @@ describe('V49 mobile and prepaid markets', () => {
     await page.get('input[type="tel"]').setValue('0812345678')
     await page.get('form').trigger('submit')
     expect(page.get('[role="status"]').text()).toContain('ตะกร้า')
-    expect(store.repositories.orders.cart()).toEqual([{ itemId: 'mobile-100', quantity: 1, unitPriceMinor: 10_000 }])
+    expect(store.repositories.orders.cart()).toEqual([{ itemId: 'mobile-100', quantity: 1, unitPriceMinor: 10_000, note: 'AIS · 0812345678' }])
   })
 
   it('creates a pending prepaid order without exposing a usable code', async () => {

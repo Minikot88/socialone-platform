@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { computed, inject, ref } from 'vue'
-import { RouterLink, routerKey } from 'vue-router'
+import { computed, inject, ref, watch } from 'vue'
+import { RouterLink, routerKey, routeLocationKey } from 'vue-router'
 import { useV49MockStore } from './mock-store'
 import type { V49Screen } from './screen-registry'
 import marketGamesImg from '../assets/v49/socialone-market-games.webp'
@@ -11,6 +11,7 @@ import qrDemoImg from '../assets/v49/topup-demo-qr.png'
 
 const props = defineProps<{ screen: V49Screen }>()
 const router = inject(routerKey, null)
+const route = inject(routeLocationKey, null)
 const store = useV49MockStore()
 const uid = ref('')
 const selectedGameId = ref('game-pack-100')
@@ -29,6 +30,12 @@ const reportDetail = ref('')
 const error = ref('')
 const notice = ref('')
 const completedRequest = ref('')
+const detailScreens: Readonly<Record<string, number>> = { social: 15, accounts: 19, gear: 23, memberships: 27, games: 7 }
+watch(() => route?.query.item, item => {
+  if (typeof item !== 'string') return
+  if (props.screen.section === 'games') selectedGameId.value = item
+  if (props.screen.section === 'memberships') selectedMembershipId.value = item
+}, { immediate: true })
 
 const marketItems = computed(() => store.repositories.catalog.listPublished(props.screen.section as never))
 const filteredGames = computed(() => {
@@ -47,6 +54,7 @@ function addExtraUid() {
 }
 
 function saveMultiUid() {
+  addExtraUid()
   if (extraUids.value.length && !uid.value.trim()) uid.value = extraUids.value[0]!
   multiUidOpen.value = false
   notice.value = `บันทึก UID แล้ว (${extraUids.value.length} รายการเสริม)`
@@ -82,6 +90,7 @@ function socialSubmit() {
     error.value = 'จำนวนต้องอยู่ระหว่าง 100 ถึง 100,000 หน่วย'; return
   }
   const units = Math.ceil(quantity.value / 1000) * urls.length
+  if (store.repositories.orders.cart().length) { error.value = 'กรุณาชำระหรือจัดการตะกร้าเดิมก่อนสร้างคำขอทันที'; return }
   const added = store.repositories.orders.addToCart('social-content-plan', units, `${urls.length} URLs`)
   if (!added.ok) { error.value = 'ไม่สามารถสร้างคำขอได้'; return }
   const requestId = `social-${props.screen.id}-${urls.join('|')}-${quantity.value}`
@@ -163,11 +172,11 @@ function submitListingReport() {
     </form>
 
     <!-- Multi-UID Modal (fixes V49 QA issue) -->
-    <div v-if="multiUidOpen" class="v49-modal" role="dialog" aria-modal="true" aria-label="เพิ่มหลาย UID">
+    <div v-if="multiUidOpen" class="v49-modal" role="dialog" aria-modal="true" aria-label="เพิ่มหลาย UID" @keydown.esc="multiUidOpen = false">
       <div class="v49-modal__box">
         <h2>จัดการหลาย UID</h2>
         <div class="v49-workflow__row">
-          <input v-model="newExtraUid" placeholder="กรอก UID เพิ่มเติม">
+          <input v-model="newExtraUid" aria-label="UID เพิ่มเติม" placeholder="กรอก UID เพิ่มเติม" @keydown.enter.prevent="addExtraUid">
           <button type="button" @click="addExtraUid">เพิ่ม</button>
         </div>
         <ul><li v-for="u in extraUids" :key="u">{{ u }} <button type="button" @click="extraUids = extraUids.filter(x => x !== u)">ลบ</button></li></ul>
@@ -242,12 +251,15 @@ function submitListingReport() {
     </form>
 
     <div v-else class="v49-workflow__catalog">
-      <article v-for="item in marketItems" :key="item.id">
+      <article v-for="item in marketItems.filter(entry => !route?.query.item || entry.id === route.query.item)" :key="item.id">
         <small>{{ item.category || item.market }}</small>
         <h2>{{ item.title }}</h2>
         <p>{{ item.description }}</p>
         <p v-if="item.meta"><small v-for="(v, k) in item.meta" :key="k">{{ k }}: {{ v }} · </small></p>
         <strong>฿{{ money(item.priceMinor) }}</strong>
+        <component v-if="detailScreens[screen.section] && screen.id !== detailScreens[screen.section]" :is="router ? RouterLink : 'a'" :to="{ path: `/preview/v49/${detailScreens[screen.section]}`, query: { item: item.id } }" :href="`/preview/v49/${detailScreens[screen.section]}?item=${encodeURIComponent(item.id)}`">ดูรายละเอียด</component>
+        <component v-if="screen.id === 15 || screen.id === 19 || screen.id === 23" :is="router ? RouterLink : 'a'" :to="`/preview/v49/${screen.id === 15 ? 16 : screen.id === 19 ? 20 : 24}`" :href="`/preview/v49/${screen.id === 15 ? 16 : screen.id === 19 ? 20 : 24}`">{{ screen.id === 15 ? 'สร้างคำขอบริการ' : screen.id === 19 ? 'ติดต่อผู้ลงประกาศ' : 'เปรียบเทียบสินค้า' }}</component>
+        <component v-if="screen.id === 19" :is="router ? RouterLink : 'a'" :to="'/preview/v49/21'" :href="'/preview/v49/21'">รายงานประกาศ</component>
       </article>
       <article v-if="!marketItems.length"><h2>{{ screen.title }}</h2><p>มุมมองนี้ใช้ข้อมูลตัวอย่างร่วมกับ workflow ของตลาด และไม่มีการส่งข้อมูลออกจาก Frontend</p></article>
     </div>

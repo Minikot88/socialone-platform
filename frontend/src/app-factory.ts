@@ -51,7 +51,7 @@ export async function createApplication(url: string, snapshot?: PublicData, serv
  const initialLocale = locales.find(item => item.code === urlPath.split('/')[1]?.toLowerCase())?.code
  const explicitLocale = !!initialLocale
  const rootHome = stripLocale(urlPath) === '/'
- const previewEntry = /^\/preview(?:\/|$)/.test(stripLocale(urlPath))
+  const previewEntry = /^\/preview(?:\/|$)/.test(stripLocale(urlPath)) || (import.meta.env.MODE === 'v49' && rootHome)
  const browserPath = browserLocation.split(/[?#]/)[0] || '/'
  const actualRoot = rootLocation.test(browserPath)
  const savedLocale = !server ? storedLocale() : undefined
@@ -90,7 +90,9 @@ export async function createApplication(url: string, snapshot?: PublicData, serv
  const historyPage = () => import('./pages/CustomerHistory.vue')
  const router = createRouter({ history: server ? createMemoryHistory(storefrontBase) : createStorefrontHistory(), routes: [
   { path: '/:locale(' + locales.map(x => x.code).join('|') + ')?', component: shell, children: [
-   { path: '', component: Storefront },
+    { path: '', ...(import.meta.env.MODE === 'v49'
+      ? { redirect: '/preview/v49/1' }
+      : { component: Storefront }) },
    { path: 'preview/v49', component: () => import('./v49/V49Review.vue'), meta: { preview: true } },
    { path: 'preview/v49/:screenId(\\d+)', component: () => import('./v49/V49CanonicalScreen.vue'), meta: { preview: true } },
    { path: 'preview/:section?/:page?', component: () => import('./preview/PreviewExperience.vue'), meta: { preview: true } },
