@@ -4,6 +4,7 @@ import { createMemoryHistory, createRouter } from 'vue-router'
 import LocaleLink from '../app/components/navigation/LocaleLink.vue'
 import { makeI18n } from '../app/i18n'
 import GameAccounts from '../app/features/game-accounts/pages/PublishedGameAccounts.vue'
+import GameAccountClassifieds from '../app/features/game-accounts/components/GameAccountClassifieds.vue'
 
 const api = vi.hoisted(() => vi.fn())
 vi.mock('../app/adapters/http/api', () => ({ api }))
@@ -43,6 +44,8 @@ async function openMarket(query = '') {
 
 beforeEach(() => {
   vi.stubGlobal('matchMedia', () => ({ matches: false, addEventListener: vi.fn(), removeEventListener: vi.fn() }))
+  Object.defineProperty(HTMLDialogElement.prototype, 'showModal', { configurable: true, value() { this.open = true } })
+  Object.defineProperty(HTMLDialogElement.prototype, 'close', { configurable: true, value() { this.open = false } })
   api.mockReset().mockImplementation(async (path: string) => {
     if (path === 'market/catalog') return { games: [
       { id: 6, name: 'Test game', source: 'live' }, { id: 7, name: 'Hidden game', source: 'mock' },
@@ -57,9 +60,24 @@ afterEach(() => {
   wrapper?.unmount()
   wrapper = undefined
   vi.unstubAllGlobals()
+  delete (HTMLDialogElement.prototype as HTMLDialogElement & { showModal?: unknown }).showModal
+  delete (HTMLDialogElement.prototype as HTMLDialogElement & { close?: unknown }).close
 })
 
 describe('Game Accounts public interactions', () => {
+  it.each(['contact', 'report'] as const)('opens the requested %s workflow from its canonical route', async action => {
+    const router = createRouter({ history: createMemoryHistory(), routes: [{ path: '/:locale/game-accounts', component: GameAccountClassifieds }] })
+    await router.push(`/th/game-accounts?listing=sample-rov-01&action=${action}`)
+    wrapper = mount(GameAccountClassifieds, { attachTo: document.body, global: { plugins: [router, await makeI18n('th')], components: { LocaleLink } } })
+    await flushPromises()
+    const dialog = wrapper.get('dialog')
+    expect((dialog.element as HTMLDialogElement).open).toBe(true)
+    expect(dialog.text()).toContain(action === 'contact' ? 'ติดต่อผู้ขาย' : 'รายงานประกาศ')
+    expect(dialog.get('textarea').attributes('required')).toBeDefined()
+    wrapper.unmount()
+    wrapper = undefined
+  })
+
   it('submits every numeric bound, keeps zero, paginates applied filters, and clears the form on reset', async () => {
     const { view } = await openMarket()
     const [game, currency] = view.findAll('select')

@@ -35,6 +35,7 @@ const favorites = ref<string[]>([])
 const reported = ref<string[]>([])
 const savedOnly = computed(() => props.previewPage === 'favorites' || route.query.tab === 'saved')
 const selectedId = computed(() => typeof route.query.listing === 'string' ? route.query.listing : '')
+const requestedAction = computed(() => route.query.action === 'contact' || route.query.action === 'report' ? route.query.action : '')
 const detailRequested = computed(() => ['details', 'contact'].includes(props.previewPage ?? '') || !!selectedId.value)
 const detail = computed(() => selectedId.value ? classifiedListings.find(item => item.id === selectedId.value) : classifiedListings[0])
 const result = computed(() => queryClassifiedListings(filters.value, savedOnly.value
@@ -70,6 +71,7 @@ onMounted(() => {
     const saved: unknown = JSON.parse(sessionStorage.getItem(historyKey) ?? '[]')
     if (Array.isArray(saved)) favorites.value = classifiedListings.filter(item => saved.includes(item.id)).map(item => item.id)
   } catch { /* Continue with in-memory favorites. */ }
+  if (selectedId.value && requestedAction.value) void openDialog(requestedAction.value)
 })
 
 watch([selectedId, detailRequested], async ([, showingDetail]) => {

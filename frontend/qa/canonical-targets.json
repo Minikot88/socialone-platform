@@ -91,18 +91,18 @@
   },
   {
     "id": 19,
-    "route": null,
-    "coverage": "missing"
+    "route": "/game-accounts?listing=sample-rov-01",
+    "coverage": "candidate"
   },
   {
     "id": 20,
-    "route": null,
-    "coverage": "missing"
+    "route": "/game-accounts?listing=sample-rov-01&action=contact",
+    "coverage": "candidate"
   },
   {
     "id": 21,
-    "route": null,
-    "coverage": "missing"
+    "route": "/game-accounts?listing=sample-rov-01&action=report",
+    "coverage": "candidate"
   },
   {
     "id": 22,
@@ -496,8 +496,8 @@
   },
   {
     "id": 100,
-    "route": null,
-    "coverage": "missing"
+    "route": "/admin?section=security",
+    "coverage": "candidate"
   },
   {
     "id": 101,
