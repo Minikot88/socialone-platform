@@ -1527,3 +1527,7 @@ The direct browser fetch exposed a shorter JavaScript fallback; indexed full dev
 ## Frontend V49 refinement — 2026-12-22
 
 Local frontend work on main refined the storefront, shared navigation and theme, mock workflows and admin CSV export. The 110-screen registry contains 77 user and 33 admin screens. Local Chrome layout checks covered 3,740 cases across 17 viewport sizes and two themes. See [the refinement report](frontend/V49_FRONTEND_REFINEMENT_20261222.md) and its acceptance matrices for evidence and remaining gaps. Full action parity remains unverified. Backend, database, provider and infrastructure were unchanged. No deployment or real transactions were performed.
+
+## Real frontend implementation — 2026-12-22
+
+Frontend Acceptance remains PARTIAL. The main Vue application now includes mobile top-up and prepaid catalog, local utility administration and checkout, a delivered fantasy hero and SocialOne wordmark, and an opt-in local game-order adapter. Existing API-backed routes remain in place. The main-application workflow suite passed 18 scenarios across three browsers; TypeScript, ESLint, both client builds and 1,141 Vitest tests passed. Full 110-screen visual and action parity remains unverified. See the current frontend acceptance report in frontend/V49_FRONTEND_REFINEMENT_20261222.md. No backend, database, provider, infrastructure or deployment configuration was changed.

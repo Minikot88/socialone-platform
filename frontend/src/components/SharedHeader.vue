@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { Bell, ChevronDown, Gamepad2, LogIn, Moon, Search, ShoppingCart, Sun, UserRound, Wallet, X } from 'lucide-vue-next'
+import { Bell, ChevronDown, LogIn, Moon, Search, ShoppingCart, Sun, UserRound, Wallet, X } from 'lucide-vue-next'
+import socialOneLogo from '../assets/v49/socialone-logo-dark.png'
 import { computed, nextTick, onMounted, onUnmounted, ref, useId, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
@@ -222,7 +223,10 @@ onUnmounted(() => {
   <aside class="fixture-banner">{{ $t('app.001') }}</aside>
   <header class="store-header" :class="{ 'store-sticky': !currentPath.startsWith('/admin'), 'store-header--class-market': currentPath === '/game-accounts' || gamesHeader, 'store-header--compact-market': compactMarketHeader, 'store-header--auth': authSurface }" @keydown.esc="closeMenu">
     <div class="store-heading">
-      <LocaleLink class="wordmark" to="/" :aria-label="websiteSettings.brand.name"><img v-if="websiteSettings.brand.logo_url" :src="websiteSettings.brand.logo_url" :alt="websiteSettings.brand.name" width="140" height="40"><template v-else><Gamepad2 :size="22" aria-hidden="true" /><span>{{ websiteSettings.brand.name }}</span></template></LocaleLink>
+      <LocaleLink class="wordmark" to="/" :aria-label="websiteSettings.brand.name"><img v-if="websiteSettings.brand.logo_url" :src="websiteSettings.brand.logo_url" :alt="websiteSettings.brand.name" width="140" height="40"><template v-else-if="websiteSettings.brand.name === 'SocialOne'">
+        <img class="socialone-wordmark" :src="socialOneLogo" alt="" width="125" height="26">
+        <span class="socialone-mark" aria-hidden="true" :style="{ backgroundImage: 'url(' + socialOneLogo + ')' }" />
+      </template><span v-else>{{ websiteSettings.brand.name }}</span></LocaleLink>
       <div class="account-links"><LanguageSwitcher />
         <LocaleLink v-if="!session.account || session.account.role === 'customer'" class="header-icon-link" to="/cart" :aria-label="$t('customer.cart')"><ShoppingCart :size="20" aria-hidden="true" /></LocaleLink>
         <LocaleLink v-if="session.account?.role === 'customer'" class="header-wallet" to="/wallet" :aria-label="$t('common.testWallet') + ' · ' + money(session.account.balance)"><Wallet :size="20" aria-hidden="true" /><span>{{ money(session.account.balance) }}</span></LocaleLink>
@@ -288,6 +292,10 @@ onUnmounted(() => {
         </ul>
       </form>
       <CompactMarketNavigation v-if="currentPath !== '/'" @navigate="closeMenu" />
+      <div class="utility-navigation" aria-label="บริการดิจิทัล">
+        <LocaleLink to="/mobile-topup" @click="closeMenu">เติมเงินมือถือ</LocaleLink>
+        <LocaleLink to="/prepaid-cards" @click="closeMenu">บัตรเติมเงิน</LocaleLink>
+      </div>
     </div>
     <nav v-if="showStorefrontNavigation" class="header-service-nav" :aria-label="t('common.menu')">
       <LocaleLink v-for="link in visibleServiceLinks" :key="link.href" :to="link.href" :aria-current="currentServiceLocation(link.href)">
@@ -300,6 +308,16 @@ onUnmounted(() => {
 </template>
 
 <style scoped>
+.socialone-wordmark { display:block; inline-size:8rem; block-size:auto; }
+.wordmark .socialone-mark { display:none; }
+@container store-header (max-width: 22em) {
+  .wordmark .socialone-wordmark { display:none; }
+  .wordmark .socialone-mark { display:block; inline-size:1.8rem; block-size:1.8rem; background-size:auto 100%; background-position:left center; background-repeat:no-repeat; }
+}
+.utility-navigation { display:none; }
+@media (max-width: 50rem) {
+  .utility-navigation { display:flex; flex-wrap:wrap; gap:1rem; padding:.75rem; }
+}
 @media (width > 50rem) {
   .store-header.store-header--auth {
     --header-height: 3.6rem;

@@ -1,42 +1,26 @@
-# Responsive acceptance
+# V49 responsive acceptance — main application
 
-Evidence: `qa-artifacts/v49-frontend-refinement-20261222/v49-browser-qa.json`.
+Layout checks ran against the local application build at http://127.0.0.1:5174/v4/. Results below cover 29 route variants, 17 viewport sizes and both themes. They do not establish complete visual parity for the 110 canonical screens.
 
-| Theme | Viewport | Passed / 110 | Failed IDs |
-|---|---|---:|---|
-| light | 320x720 | 110 | — |
-| light | 360x800 | 110 | — |
-| light | 390x844 | 110 | — |
-| light | 430x932 | 110 | — |
-| light | 640x900 | 110 | — |
-| light | 641x900 | 110 | — |
-| light | 768x1024 | 110 | — |
-| light | 820x1024 | 110 | — |
-| light | 844x390 | 110 | — |
-| light | 960x720 | 110 | — |
-| light | 961x720 | 110 | — |
-| light | 1024x768 | 110 | — |
-| light | 1180x820 | 110 | — |
-| light | 1181x820 | 110 | — |
-| light | 1440x900 | 110 | — |
-| light | 1920x1080 | 110 | — |
-| light | 2560x1440 | 110 | — |
-| dark | 320x720 | 110 | — |
-| dark | 360x800 | 110 | — |
-| dark | 390x844 | 110 | — |
-| dark | 430x932 | 110 | — |
-| dark | 640x900 | 110 | — |
-| dark | 641x900 | 110 | — |
-| dark | 768x1024 | 110 | — |
-| dark | 820x1024 | 110 | — |
-| dark | 844x390 | 110 | — |
-| dark | 960x720 | 110 | — |
-| dark | 961x720 | 110 | — |
-| dark | 1024x768 | 110 | — |
-| dark | 1180x820 | 110 | — |
-| dark | 1181x820 | 110 | — |
-| dark | 1440x900 | 110 | — |
-| dark | 1920x1080 | 110 | — |
-| dark | 2560x1440 | 110 | — |
+| Browser | Theme | Layout checks passed | Failed |
+|---|---|---:|---:|
+| Chromium | Light | 493/493 | 0 |
+| Chromium | Dark | 493/493 | 0 |
+| Firefox | Light | 493/493 | 0 |
+| Firefox | Dark | 493/493 | 0 |
+| WebKit | Light | 493/493 | 0 |
+| WebKit | Dark | 493/493 | 0 |
 
-Checks cover document overflow, viewport width, heading, theme and reachable controls. Visual quality and every interaction require separate review.
+Total 2,958 checks. The requested 110 × 17 × 2 × 3 canonical matrix remains incomplete. The tested route variants include search and selected admin routes, and cannot be counted as 29 fully accepted canonical screens.
+
+Checks inspect the active theme, main heading, document overflow and completed broken images. No browser console errors were recorded. These checks do not establish visual parity, modal behavior, animation quality or accessibility across the entire application. The separate workflow suite covers one keyboard/axe scan and a theme/reduced-motion check per engine.
+
+Evidence and sample screenshots
+
+- [Chromium](qa-artifacts/real-application-20261222/summary-chromium.json)
+- [Firefox](qa-artifacts/real-application-20261222/summary-firefox.json)
+- [WebKit](qa-artifacts/real-application-20261222/summary-webkit.json)
+- [Home light](qa-artifacts/real-application-20261222/chromium-light-1440-home.png)
+- [Home dark](qa-artifacts/real-application-20261222/chromium-dark-1440-home.png)
+- [Mobile home](qa-artifacts/real-application-20261222/chromium-light-390-home.png)
+- [Mobile admin](qa-artifacts/real-application-20261222/chromium-dark-390-admin-mobile-topup.png)

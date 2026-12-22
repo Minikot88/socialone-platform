@@ -266,7 +266,9 @@ function completePreviewLogout() {
 watch([() => route.hash, () => route.params.page], focusManagementSection)
 watch(code, value => { if (props.preview) language.value = value })
 onMounted(() => {
-  isolatedWallet.value = location.hostname === '127.0.0.1' && location.port === '18015' && document.documentElement.dataset.fixtures === 'true'
+  isolatedWallet.value = location.hostname === '127.0.0.1' &&
+    (location.port === '18015' || import.meta.env.VITE_LOCAL_FRONTEND === '1') &&
+    document.documentElement.dataset.fixtures === 'true'
   theme.value = readDisplayTheme(props.preview) ?? (document.documentElement.dataset.theme === 'dark' && !props.preview ? 'dark' : 'light')
   window.addEventListener('socialone:display-theme', syncTheme)
   void load()

@@ -1,0 +1,14 @@
+{
+  "generatedAt": "2026-12-22T05:22:56.471Z",
+  "base": "http://127.0.0.1:5174/v4",
+  "routes": 29,
+  "sizes": 17,
+  "engine": "webkit",
+  "engines": 1,
+  "themes": 2,
+  "total": 986,
+  "passed": 986,
+  "failed": 0,
+  "consoleErrors": [],
+  "failures": []
+}

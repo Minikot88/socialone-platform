@@ -1,118 +1,116 @@
-# Screen acceptance
+# V49 screen acceptance — main application
 
-Evidence: `qa-artifacts/v49-frontend-refinement-20261222/v49-browser-qa.json`.
+Route candidates are navigation starting points. A shared destination does not establish screen parity. Full canonical screen acceptance remains unverified. Browser layout results cover only the routes in application-regression.mjs.
 
-Layout checks cover heading, controls, theme, viewport and document overflow. Workflow acceptance requires separate action evidence.
-
-| ID | Role | Screen | Layout cases passed / 34 |
-|---:|---|---|---:|
-| 1 | user | หน้าแรก | 34 |
-| 2 | user | ผลการค้นหา | 34 |
-| 3 | user | กิจกรรม | 34 |
-| 4 | user | รายละเอียดกิจกรรม | 34 |
-| 5 | user | รีวิวลูกค้า | 34 |
-| 6 | user | แค็ตตาล็อกเกมทั้งหมด | 34 |
-| 7 | user | รายละเอียดเกมและเลือกแพ็กเกจ | 34 |
-| 8 | user | คู่มือค้นหา UID | 34 |
-| 9 | user | ตรวจสอบรายการเติมเกม | 34 |
-| 10 | user | สถานะกำลังดำเนินการ | 34 |
-| 11 | user | สถานะเติมเกมสำเร็จ | 34 |
-| 12 | user | สถานะเติมเกมไม่สำเร็จ | 34 |
-| 13 | user | ศูนย์บริการโซเชียลมีเดีย | 34 |
-| 14 | user | แค็ตตาล็อกบริการ | 34 |
-| 15 | user | รายละเอียดบริการ | 34 |
-| 16 | user | แบบฟอร์มคำขอบริการ | 34 |
-| 17 | user | ประวัติรายการบริการโซเชียล | 34 |
-| 18 | user | ตลาดประกาศไอดีเกม | 34 |
-| 19 | user | รายละเอียดประกาศ | 34 |
-| 20 | user | ติดต่อผู้ลงประกาศ | 34 |
-| 21 | user | รายงานประกาศ | 34 |
-| 22 | user | แค็ตตาล็อกอุปกรณ์เกมมิ่ง | 34 |
-| 23 | user | รายละเอียดสินค้า | 34 |
-| 24 | user | เปรียบเทียบสินค้า | 34 |
-| 25 | user | เปรียบเทียบข้อเสนอจากร้านค้า | 34 |
-| 26 | user | เลือกแพลตฟอร์มและแพ็กเกจ | 34 |
-| 27 | user | รายละเอียดแพ็กเกจสมาชิก | 34 |
-| 28 | user | เปรียบเทียบแพ็กเกจ | 34 |
-| 29 | user | เข้าสู่ระบบ | 34 |
-| 30 | user | สมัครสมาชิก | 34 |
-| 31 | user | กู้คืนรหัสผ่าน | 34 |
-| 32 | user | ตั้งรหัสผ่านใหม่ | 34 |
-| 33 | user | ยืนยันบัญชี | 34 |
-| 34 | user | ยืนยันตัวตนสองขั้นตอน | 34 |
-| 35 | user | เซสชันหมดอายุ | 34 |
-| 36 | user | ภาพรวมบัญชีลูกค้า | 34 |
-| 37 | user | บัญชีของฉัน | 34 |
-| 38 | user | รายการโปรด | 34 |
-| 39 | user | รายการที่ดูล่าสุด | 34 |
-| 40 | user | การแจ้งเตือน | 34 |
-| 41 | user | คะแนนสะสมและสิทธิพิเศษ | 34 |
-| 42 | user | คูปองของฉัน | 34 |
-| 43 | user | แนะนำเพื่อน | 34 |
-| 44 | user | เช็กอินรายวัน | 34 |
-| 45 | user | กระเป๋าเงิน | 34 |
-| 46 | user | เติมเครดิต | 34 |
-| 47 | user | ชำระเงิน | 34 |
-| 48 | user | ตะกร้าสินค้า | 34 |
-| 49 | user | ตรวจสอบคำสั่งซื้อ | 34 |
-| 50 | user | ประวัติคำสั่งซื้อ | 34 |
-| 51 | user | รายละเอียดและติดตามคำสั่งซื้อ | 34 |
-| 52 | user | ประวัติธุรกรรม | 34 |
-| 53 | user | ประวัติการคืนเครดิต | 34 |
-| 54 | user | ข่าวสารเกม | 34 |
-| 55 | user | รายละเอียดข่าวและบทความ | 34 |
-| 56 | user | สกินและไอเทมใหม่ | 34 |
-| 57 | user | รายละเอียดสกิน | 34 |
-| 58 | user | กิจกรรม | 34 |
-| 59 | user | รายละเอียดกิจกรรม | 34 |
-| 60 | user | ปฏิทินกิจกรรม | 34 |
-| 61 | user | ศูนย์ช่วยเหลือ | 34 |
-| 62 | user | คำถามที่พบบ่อย | 34 |
-| 63 | user | คำร้องของฉัน | 34 |
-| 64 | user | สร้างคำร้อง | 34 |
-| 65 | user | รายละเอียดคำร้องและการสนทนา | 34 |
-| 66 | user | เกี่ยวกับ SocialOne | 34 |
-| 67 | user | ติดต่อเรา | 34 |
-| 68 | user | ข้อกำหนดการใช้งาน | 34 |
-| 69 | user | นโยบายความเป็นส่วนตัว | 34 |
-| 70 | user | นโยบายคืนเงิน | 34 |
-| 71 | user | การเปิดเผยข้อมูล Affiliate | 34 |
-| 72 | admin | Admin Dashboard | 34 |
-| 73 | admin | จัดการคำสั่งซื้อ | 34 |
-| 74 | admin | จัดการรายละเอียดคำสั่งซื้อ | 34 |
-| 75 | admin | จัดการลูกค้า | 34 |
-| 76 | admin | จัดการบทบาทและสิทธิ์ | 34 |
-| 77 | admin | จัดการ Provider API | 34 |
-| 78 | admin | ประวัติการ Sync | 34 |
-| 79 | admin | จัดการเกม | 34 |
-| 80 | admin | จัดการแพ็กเกจเกม | 34 |
-| 81 | admin | จัดการแค็ตตาล็อก Social | 34 |
-| 82 | admin | ตรวจสอบและเผยแพร่บริการ | 34 |
-| 83 | admin | จัดการประกาศไอดีเกม | 34 |
-| 84 | admin | จัดการสินค้าอุปกรณ์เกมมิ่ง | 34 |
-| 85 | admin | จัดการสมาชิกดิจิทัล | 34 |
-| 86 | admin | จัดการพันธมิตรและร้านค้า | 34 |
-| 87 | admin | จัดการ Product Feed และลิงก์ | 34 |
-| 88 | admin | ตั้งราคาขายและ Markup | 34 |
-| 89 | admin | ภาพรวมการเงินและ Wallet | 34 |
-| 90 | admin | จัดการบัญชี Ledger | 34 |
-| 91 | admin | จัดการคืนเครดิต | 34 |
-| 92 | admin | จัดการกิจกรรมและคูปอง | 34 |
-| 93 | admin | จัดการสมาชิก VIP และคะแนนสะสม | 34 |
-| 94 | admin | จัดการเนื้อหา CMS | 34 |
-| 95 | admin | คลังภาพและสื่อ | 34 |
-| 96 | admin | จัดการภาษาและ SEO | 34 |
-| 97 | admin | จัดการการแจ้งเตือน | 34 |
-| 98 | admin | จัดการคำร้องลูกค้า | 34 |
-| 99 | admin | รายงานและ Business Analytics | 34 |
-| 100 | admin | ประวัติ Audit Log | 34 |
-| 101 | admin | สถานะระบบ | 34 |
-| 102 | admin | การตั้งค่าระบบ | 34 |
-| 103 | user | ไม่มีข้อมูล | 34 |
-| 104 | user | เกิดข้อผิดพลาด | 34 |
-| 105 | user | ไม่มีอินเทอร์เน็ต | 34 |
-| 106 | user | ไม่มีสิทธิ์เข้าถึง | 34 |
-| 107 | user | เติมเงินมือถือ | 34 |
-| 108 | user | บัตรเติมเงิน | 34 |
-| 109 | admin | จัดการเติมเงินมือถือ | 34 |
-| 110 | admin | จัดการบัตรเติมเงิน | 34 |
+| Canonical ID | Screen | Main application route candidate | Full acceptance |
+|---|---|---|---|
+| 1 | Homepage | `/` | NOT_VERIFIED |
+| 2 | Global Search | `/?q=RoV` | NOT_VERIFIED |
+| 3 | Activities | `/events` | NOT_VERIFIED |
+| 4 | Activity Detail | — | NOT_VERIFIED |
+| 5 | Customer Reviews | — | NOT_VERIFIED |
+| 6 | Game Catalog | `/games` | NOT_VERIFIED |
+| 7 | Game Detail | `/games/1` | NOT_VERIFIED |
+| 8 | UID Guide | — | NOT_VERIFIED |
+| 9 | Top-up Review | — | NOT_VERIFIED |
+| 10 | Top-up Processing | — | NOT_VERIFIED |
+| 11 | Top-up Success | — | NOT_VERIFIED |
+| 12 | Top-up Failed | — | NOT_VERIFIED |
+| 13 | Social Hub | `/services` | NOT_VERIFIED |
+| 14 | Social Catalog | `/services` | NOT_VERIFIED |
+| 15 | Service Detail | — | NOT_VERIFIED |
+| 16 | Service Request | — | NOT_VERIFIED |
+| 17 | Service History | — | NOT_VERIFIED |
+| 18 | Account Marketplace | `/game-accounts` | NOT_VERIFIED |
+| 19 | Listing Detail | — | NOT_VERIFIED |
+| 20 | Contact Seller | — | NOT_VERIFIED |
+| 21 | Report Listing | — | NOT_VERIFIED |
+| 22 | Gear Catalog | `/offers/gear` | NOT_VERIFIED |
+| 23 | Product Detail | — | NOT_VERIFIED |
+| 24 | Product Comparison | — | NOT_VERIFIED |
+| 25 | Store Offers | — | NOT_VERIFIED |
+| 26 | Membership Catalog | `/offers/membership` | NOT_VERIFIED |
+| 27 | Membership Detail | — | NOT_VERIFIED |
+| 28 | Plan Comparison | — | NOT_VERIFIED |
+| 29 | Login | `/login` | NOT_VERIFIED |
+| 30 | Register | `/register` | NOT_VERIFIED |
+| 31 | Forgot Password | `/recovery` | NOT_VERIFIED |
+| 32 | Reset Password | — | NOT_VERIFIED |
+| 33 | Account Verification | — | NOT_VERIFIED |
+| 34 | Two-Factor Authentication | — | NOT_VERIFIED |
+| 35 | Session Expired | — | NOT_VERIFIED |
+| 36 | Customer Dashboard | `/account` | NOT_VERIFIED |
+| 37 | My Account | `/account` | NOT_VERIFIED |
+| 38 | Favorites | — | NOT_VERIFIED |
+| 39 | Recently Viewed | — | NOT_VERIFIED |
+| 40 | Notifications | `/notifications` | NOT_VERIFIED |
+| 41 | Loyalty & Rewards | — | NOT_VERIFIED |
+| 42 | My Coupons | — | NOT_VERIFIED |
+| 43 | Referral | — | NOT_VERIFIED |
+| 44 | Daily Check-in | — | NOT_VERIFIED |
+| 45 | Wallet | `/wallet` | NOT_VERIFIED |
+| 46 | Deposit | `/deposit` | NOT_VERIFIED |
+| 47 | Payment | — | NOT_VERIFIED |
+| 48 | Shopping Cart | `/cart` | NOT_VERIFIED |
+| 49 | Checkout | `/cart` | NOT_VERIFIED |
+| 50 | Order History | `/history` | NOT_VERIFIED |
+| 51 | Order Tracking | — | NOT_VERIFIED |
+| 52 | Transaction History | `/payments` | NOT_VERIFIED |
+| 53 | Refund History | `/refunds` | NOT_VERIFIED |
+| 54 | Gaming News | `/news` | NOT_VERIFIED |
+| 55 | Article Detail | — | NOT_VERIFIED |
+| 56 | Skins & Items | `/skins` | NOT_VERIFIED |
+| 57 | Skin Detail | — | NOT_VERIFIED |
+| 58 | Events | `/events` | NOT_VERIFIED |
+| 59 | Event Detail | — | NOT_VERIFIED |
+| 60 | Event Calendar | — | NOT_VERIFIED |
+| 61 | Help Center | `/help` | NOT_VERIFIED |
+| 62 | FAQ | `/faq` | NOT_VERIFIED |
+| 63 | My Tickets | `/support` | NOT_VERIFIED |
+| 64 | Create Ticket | — | NOT_VERIFIED |
+| 65 | Ticket Conversation | — | NOT_VERIFIED |
+| 66 | About Us | `/about` | NOT_VERIFIED |
+| 67 | Contact Us | `/contact` | NOT_VERIFIED |
+| 68 | Terms of Service | `/policies` | NOT_VERIFIED |
+| 69 | Privacy Policy | `/policies` | NOT_VERIFIED |
+| 70 | Refund Policy | `/policies` | NOT_VERIFIED |
+| 71 | Affiliate Disclosure | — | NOT_VERIFIED |
+| 72 | Admin Overview | `/admin` | NOT_VERIFIED |
+| 73 | Order Management | `/admin` | NOT_VERIFIED |
+| 74 | Order Detail Management | — | NOT_VERIFIED |
+| 75 | Customer Management | `/admin` | NOT_VERIFIED |
+| 76 | RBAC Management | `/admin` | NOT_VERIFIED |
+| 77 | Provider Management | — | NOT_VERIFIED |
+| 78 | Sync History | — | NOT_VERIFIED |
+| 79 | Game Management | `/admin` | NOT_VERIFIED |
+| 80 | Package Management | `/admin-market` | NOT_VERIFIED |
+| 81 | Social Catalog Management | `/admin` | NOT_VERIFIED |
+| 82 | Service Approval | `/admin-market` | NOT_VERIFIED |
+| 83 | Classified Management | `/admin-market` | NOT_VERIFIED |
+| 84 | Gear Management | `/admin/affiliate` | NOT_VERIFIED |
+| 85 | Membership Management | `/admin/affiliate` | NOT_VERIFIED |
+| 86 | Partner Management | `/admin/affiliate` | NOT_VERIFIED |
+| 87 | Product Feed Management | `/admin/affiliate` | NOT_VERIFIED |
+| 88 | Pricing Management | `/admin` | NOT_VERIFIED |
+| 89 | Financial Dashboard | `/admin` | NOT_VERIFIED |
+| 90 | Ledger Management | `/admin` | NOT_VERIFIED |
+| 91 | Refund Management | `/admin` | NOT_VERIFIED |
+| 92 | Activity & Coupon Management | `/admin` | NOT_VERIFIED |
+| 93 | VIP & Loyalty | `/admin` | NOT_VERIFIED |
+| 94 | CMS Management | `/admin` | NOT_VERIFIED |
+| 95 | Media Library | `/admin` | NOT_VERIFIED |
+| 96 | Language & SEO | `/admin` | NOT_VERIFIED |
+| 97 | Notification Management | `/admin` | NOT_VERIFIED |
+| 98 | Support Management | `/admin` | NOT_VERIFIED |
+| 99 | Reports & Analytics | `/admin` | NOT_VERIFIED |
+| 100 | Audit Logs | `/admin` | NOT_VERIFIED |
+| 101 | System Health | `/admin` | NOT_VERIFIED |
+| 102 | System Settings | `/admin` | NOT_VERIFIED |
+| 103 | Empty State | — | NOT_VERIFIED |
+| 104 | Error State | — | NOT_VERIFIED |
+| 105 | Offline | — | NOT_VERIFIED |
+| 106 | Access Denied | — | NOT_VERIFIED |
+| 107 | Mobile Recharge | `/mobile-topup` | NOT_VERIFIED |
+| 108 | Prepaid Cards | `/prepaid-cards` | NOT_VERIFIED |
+| 109 | Mobile Recharge Management | `/admin/mobile-topup` | NOT_VERIFIED |
+| 110 | Prepaid Card Management | `/admin/prepaid-cards` | NOT_VERIFIED |

@@ -1,11 +1,12 @@
 <script setup lang="ts">
-import artwork from '../assets/homepage/socialone-gaming-hero.webp'
+import artwork from '../assets/v49/fantasy-hero.webp'
+import signature from '../assets/v49/socialone-signature-background.webp'
 
 defineProps<{ image?: string | null; subtitle: string }>()
 </script>
 
 <template>
-  <section class="homepage-hero" data-hero-layout="responsive" aria-labelledby="homepage-title">
+  <section class="homepage-hero" :style="{ '--signature-art': 'url(' + signature + ')' }" data-hero-layout="responsive" aria-labelledby="homepage-title">
     <img class="hero-artwork" :src="image || artwork" width="1536" height="1024" alt="" fetchpriority="high">
     <div class="homepage-hero-copy">
       <h1 id="homepage-title"><slot /></h1>
@@ -40,6 +41,16 @@ defineProps<{ image?: string | null; subtitle: string }>()
   gap: .55rem;
   padding: clamp(1rem, 3.1vw, 2.45rem);
   background: linear-gradient(to right, #0f274c 10%, #0f274cf5 36%, #0f274c75 53%, transparent 72%);
+}
+.homepage-hero-copy::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--signature-art) center / cover;
+  opacity: .16;
+  pointer-events: none;
+  mask-image: linear-gradient(to right, #000, transparent 65%);
 }
 .homepage-hero:dir(rtl) .homepage-hero-copy { background: linear-gradient(to left, #0f274c 10%, #0f274cf5 36%, #0f274c75 53%, transparent 72%); }
 .homepage-hero-copy > * { max-inline-size: min(55%, 38rem); }
