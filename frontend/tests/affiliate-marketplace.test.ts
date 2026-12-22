@@ -1,4 +1,5 @@
-import { flushPromises, mount } from '@vue/test-utils'
+import { afterEach, beforeEach } from 'vitest'
+import { flushPromises, mount, config } from '@vue/test-utils'
 import { shallowRef, nextTick } from 'vue'
 import { describe, expect, it, vi } from 'vitest'
 import { locales, makeI18n, messagesFor } from '../app/i18n'
@@ -222,3 +223,7 @@ describe('Affiliate marketplace pages', () => {
     }
   })
 })
+
+// These component tests do not install a router for every mount.
+beforeEach(() => { config.global.stubs.RouterLink = true })
+afterEach(() => { delete config.global.stubs.RouterLink })

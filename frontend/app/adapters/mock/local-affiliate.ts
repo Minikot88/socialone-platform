@@ -1,6 +1,26 @@
 type RecordData = Record<string, string | number | boolean>
 type Sources = { networks: RecordData[]; partners: RecordData[]; feeds: RecordData[]; latest_policy_checks: Record<string, RecordData> }
 
+// Explicitly labelled local examples. They have no merchant links or live prices.
+const publicOffers = [
+  { id: 101, type: 'gear', title: 'Mechanical Gaming Keyboard', category: 'gear_keyboard', brand: 'Local sample',
+    price_minor: 229000, currency: 'THB', region: 'TH', platforms: ['PC'], specifications: { connection: 'USB' }, is_sample: true },
+  { id: 102, type: 'gear', title: 'Wireless Gaming Mouse', category: 'gear_mouse', brand: 'Local sample',
+    price_minor: 129000, currency: 'THB', region: 'TH', platforms: ['PC'], specifications: { connection: 'Wireless' }, is_sample: true },
+  { id: 201, type: 'membership', title: 'Gaming Monthly Plan', category: 'membership_gaming', provider_name: 'Local sample',
+    price_minor: 29900, currency: 'THB', region: 'TH', subscription_period: 'Monthly', features: ['Game library'], is_sample: true },
+  { id: 202, type: 'membership', title: 'Gaming Annual Plan', category: 'membership_gaming', provider_name: 'Local sample',
+    price_minor: 299000, currency: 'THB', region: 'TH', subscription_period: 'Yearly', features: ['Game library'], is_sample: true },
+]
+
+export function localAffiliatePublicResponse(route: string): unknown {
+  const url = new URL(route, 'http://local.invalid/')
+  if (url.pathname === '/affiliate/offers') return { offers: publicOffers.filter(offer => offer.type === url.searchParams.get('type')) }
+  const match = /^\/affiliate\/offers\/(\d+)$/.exec(url.pathname)
+  if (match) return { offer: publicOffers.find(offer => offer.id === Number(match[1])) }
+  return undefined
+}
+
 function storageKey() {
   return 'socialone-local-frontend:affiliate:' + (sessionStorage.getItem('socialone-v49:qa-mode') === '1' ? 'qa' : 'local')
 }

@@ -7,7 +7,7 @@ import { PublicKey, type PublicData } from '../app/public-data'
 import { api } from '../app/adapters/http/api'
 import type { SocialOffer } from '../app/features/social-services/services/social-catalog'
 
-vi.mock('vue-router', () => ({ useRoute: () => ({ query: {} }) }))
+vi.mock('vue-router', () => ({ useRoute: () => ({ query: {} }), useRouter: () => ({ push: vi.fn(), replace: vi.fn() }) }))
 vi.mock('../app/adapters/http/api', async (importOriginal) => ({
   ...await importOriginal<typeof import('../app/adapters/http/api')>(),
   api: vi.fn(),

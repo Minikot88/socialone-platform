@@ -1,0 +1,130 @@
+{
+  "scope": "Verified local workflow actions only. Candidate source inventory remains incomplete.",
+  "evidence": ["../qa-artifacts/complete-20261222/new-workflows.json", "../qa-artifacts/complete-20261222/workflows.json"],
+  "actions": [
+    {
+      "screenIds": [
+        83
+      ],
+      "actionId": "SO:classified:create-draft",
+      "result": "PASS",
+      "test": "classified draft, submit and archive"
+    },
+    {
+      "screenIds": [
+        83
+      ],
+      "actionId": "SO:classified:submit-review",
+      "result": "PASS",
+      "test": "classified draft, submit and archive"
+    },
+    {
+      "screenIds": [
+        83
+      ],
+      "actionId": "SO:classified:archive",
+      "result": "PASS",
+      "test": "classified draft, submit and archive"
+    },
+    {
+      "screenIds": [
+        83
+      ],
+      "actionId": "SO:classified:approve",
+      "result": "PASS",
+      "test": "classified review approval and persistence"
+    },
+    {
+      "screenIds": [
+        78
+      ],
+      "actionId": "SO:sync:filter",
+      "result": "PARTIAL",
+      "test": "sync history filters and refresh",
+      "note": "Only empty history tested; populated filtering remains unverified."
+    },
+    {
+      "screenIds": [
+        78
+      ],
+      "actionId": "SO:sync:refresh",
+      "result": "PASS",
+      "test": "sync history filters and refresh"
+    },
+    {
+      "screenIds": [
+        44
+      ],
+      "actionId": "SO:checkin:submit",
+      "result": "PASS",
+      "test": "daily check-in persists and prevents repeat",
+      "sourceCandidateIds": [
+        "V49:mock-actions.js:action:checkin"
+      ]
+    },
+    {
+      "screenIds": [
+        43
+      ],
+      "actionId": "SO:referral:view",
+      "result": "PASS",
+      "test": "referral renders account code"
+    },
+    {
+      "screenIds": [
+        15
+      ],
+      "actionId": "SO:social:close-detail",
+      "result": "PASS",
+      "test": "social detail deep link and close"
+    },
+    {
+      "screenIds": [
+        23,
+        24,
+        27,
+        28
+      ],
+      "actionId": "SO:affiliate:compare-select",
+      "result": "PASS",
+      "test": "affiliate details and comparison selection"
+    },
+    {
+      "screenIds": [
+        23,
+        27
+      ],
+      "actionId": "SO:affiliate:open-detail",
+      "result": "PASS",
+      "test": "affiliate details and comparison selection"
+    },
+    {
+      "screenIds": [
+        9
+      ],
+      "actionId": "SO:topup:quote",
+      "result": "PASS",
+      "test": "game quote, order and history"
+    },
+    {
+      "screenIds": [
+        9
+      ],
+      "actionId": "SO:topup:confirm-mock",
+      "result": "PASS",
+      "test": "game quote, order and history",
+      "sourceCandidateIds": [
+        "V49:topup-checkout.js:action:topup-confirm"
+      ]
+    },
+    {
+      "screenIds": [
+        10
+      ],
+      "actionId": "SO:topup:view-pending",
+      "result": "PASS",
+      "test": "game quote, order and history"
+    }
+  ],
+  "unverified": "All remaining literal candidates and dynamic actions require canonical source mapping and outcome testing."
+}

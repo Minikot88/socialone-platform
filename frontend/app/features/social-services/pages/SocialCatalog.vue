@@ -2,7 +2,7 @@
 import { BadgeCheck, ChevronRight, Grid2X2, Layers3, Network, Search, ShieldCheck, SlidersHorizontal } from 'lucide-vue-next'
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import MarketHero from '../../../components/MarketHero.vue'
 import PlatformIcon from '../../../components/PlatformIcon.vue'
 import ResponsiveFilters from '../../../components/ResponsiveFilters.vue'
@@ -16,6 +16,7 @@ import { matchesSocialOfferSearch } from '../../catalog/services/storefront-sear
 import '../../../assets/css/social-catalog.css'
 
 const route = useRoute()
+const router = useRouter()
 const { locale, t } = useI18n()
 const snapshot = usePublicData()
 type SocialCatalogData = Pick<PublicData['catalog'], 'services' | 'social_sync'>
@@ -101,7 +102,19 @@ function pick(item: SocialOffer, event: MouseEvent) {
   detailButton = event.currentTarget as HTMLButtonElement
   picked.value = item
   open.value = true
+  void router.push({ query: { ...route.query, service: item.id } })
 }
+watch([() => route.query.service, catalogRows], ([id, rows]) => {
+  if (typeof id !== 'string') { open.value = false; picked.value = undefined; return }
+  const item = rows.find(row => row.id === id)
+  if (item) { picked.value = item; open.value = true }
+  else { picked.value = undefined; open.value = false }
+}, { immediate: true })
+watch(open, visible => {
+  if (!visible && route.query.service !== undefined) {
+    void router.replace({ query: { ...route.query, service: undefined } })
+  }
+})
 function restoreDetailFocus(event: Event) {
   event.preventDefault()
   if (detailButton?.isConnected) detailButton.focus()

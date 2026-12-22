@@ -6,7 +6,7 @@ defineOptions({ inheritAttrs: false })
 const props = defineProps<{ to: RouteLocationRaw }>()
 const route = useRoute()
 const destination = computed(() => {
- const code = localeCode(route.params.locale)
+ const code = localeCode(route?.params?.locale)
  if (typeof props.to === 'string') return props.to.startsWith('/') ? localizedPath(props.to, code) : props.to
  return 'path' in props.to && props.to.path ? { ...props.to, path: localizedPath(props.to.path, code) } : props.to
 })

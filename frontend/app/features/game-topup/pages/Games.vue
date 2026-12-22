@@ -15,6 +15,7 @@ import { useSession } from '../../../stores/session'
 import MediaCover from '../../../components/MediaCover.vue'
 import MarketHero from '../../../components/MarketHero.vue'
 import GameTypographyCover from '../components/GameTypographyCover.vue'
+import GameOrderResult from '../components/GameOrderResult.vue'
 
 const session = useSession()
 const snapshot = usePublicData()
@@ -23,6 +24,7 @@ const termSync = computed(() => (snapshot.value?.catalog ?? catalogFallback.valu
 const games = ref<Game[]>([])
 const expanded = ref(false)
 const checkout = ref<HTMLElement>()
+const reviewHeading = ref<HTMLElement>()
 const route = useRoute()
 const search = ref(typeof route.query.q === 'string' ? route.query.q : '')
 const picked = ref<Game>()
@@ -30,6 +32,7 @@ const packageId = ref<number | ''>('')
 const uid = ref('')
 const coupon = ref('')
 const status = ref('')
+const lastOrderId = ref<number>()
 const error = ref('')
 const pending = ref(false)
 const loading = ref(true)
@@ -94,6 +97,7 @@ function pick(game: Game, linkedPackage?: string) {
   packageId.value = selectedPackage?.id ?? ''
   review.value = undefined
   status.value = ''
+  lastOrderId.value = undefined
   error.value = ''
 }
 
@@ -112,11 +116,18 @@ async function quote() {
     })
     if (revision !== selectionRevision) return
     review.value = { ...requested, total: price.total, reference: crypto.randomUUID() }
+    await nextTick()
+    reviewHeading.value?.focus()
   } catch (failure) {
     if (revision === selectionRevision) error.value = (failure as Error).message
   } finally {
     pending.value = false
   }
+}
+
+function editReview() {
+  review.value = undefined
+  void nextTick(() => checkout.value?.querySelector<HTMLInputElement>('input:not([type="radio"])')?.focus())
 }
 
 async function confirmOrder() {
@@ -131,6 +142,7 @@ async function confirmOrder() {
       csrf: session.account?.csrf,
     })
     status.value = 'บันทึกรายการเติมเกมจำลอง #' + order.id
+    lastOrderId.value = order.id
     review.value = undefined
     uid.value = ''
     await session.refresh()
@@ -156,6 +168,7 @@ async function confirmOrder() {
     <p v-if="error" role="alert">{{ error }}</p>
     <p v-if="requestedGame && !picked && !error" role="status">{{ $t('games.004') }}</p>
     <p v-if="status" role="status">{{ status }} · <LocaleLink to="/game-history">{{ $t('games.005') }}</LocaleLink></p>
+    <GameOrderResult v-if="lastOrderId" :order-id="lastOrderId" />
     <div v-if="games.length" class="topup-chooser">
       <div class="catalog-tools">
         <label><Search :size="18" aria-hidden="true" /><span class="sr-only">{{ $t('ui.searchGames') }}</span><input v-model="search" type="search" :placeholder="$t('ui.searchGames')"></label>
@@ -236,9 +249,15 @@ async function confirmOrder() {
           </fieldset>
         </form>
         <div v-if="review" class="topup-review" aria-live="polite">
-          <h3>{{ $t('games.008') }}</h3>
-          <p>{{ picked.packages.find(item => item.id === review?.package_id)?.name }} · UID {{ review.uid }} · {{ money(review.total) }}</p>
-          <button type="button" class="primary" :disabled="pending" @click="confirmOrder">{{ $t('games.009') }}</button>
+          <h3 ref="reviewHeading" tabindex="-1">{{ $t('games.008') }}</h3>
+          <dl class="topup-review-details">
+            <div><dt>{{ $t('common.games') }}</dt><dd>{{ picked.name }}</dd></div>
+            <div><dt>UID</dt><dd>{{ review.uid }}</dd></div>
+            <div><dt>{{ $t('ui.package') }}</dt><dd>{{ picked.packages.find(item => item.id === review?.package_id)?.name }}</dd></div>
+            <div><dt>{{ $t('shopCart.011') }}</dt><dd>{{ money(review.total) }}</dd></div>
+          </dl>
+          <div class="button-row"><button type="button" :disabled="pending" @click="editReview">{{ $t('common.details') }}</button>
+            <button type="button" class="primary" :disabled="pending" @click="confirmOrder">{{ $t('games.009') }}</button></div>
         </div>
       </section>
     </div>
@@ -262,5 +281,8 @@ async function confirmOrder() {
 .catalog-tools svg { flex: none; color: var(--electric-strong); }
 .topup-review { display: grid; justify-items: start; gap: .5rem; padding: .75rem; border-radius: var(--radius-control); background: var(--surface-sunken); }
 .topup-review :is(h3, p) { margin: 0; }
+.topup-review-details { display: grid; gap: .35rem; inline-size: 100%; }
+.topup-review-details > div { display: flex; justify-content: space-between; gap: 1rem; }
+.topup-review-details dd { overflow-wrap: anywhere; text-align: end; }
 .topup-game-summary .topup-summary-cover { flex: none; inline-size: clamp(4.5rem, 12vw, 7rem); }
 </style>

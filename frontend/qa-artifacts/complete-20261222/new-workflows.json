@@ -1,0 +1,152 @@
+[
+  {
+    "engine": "chromium",
+    "name": "classified review approval and persistence",
+    "result": "PASS"
+  },
+  {
+    "engine": "chromium",
+    "name": "classified draft, submit and archive",
+    "result": "PASS"
+  },
+  {
+    "engine": "chromium",
+    "name": "sync history filters and refresh",
+    "result": "PASS"
+  },
+  {
+    "engine": "chromium",
+    "name": "product feed management opens",
+    "result": "PASS"
+  },
+  {
+    "engine": "chromium",
+    "name": "daily check-in persists and prevents repeat",
+    "result": "PASS"
+  },
+  {
+    "engine": "chromium",
+    "name": "referral renders account code",
+    "result": "PASS"
+  },
+  {
+    "engine": "chromium",
+    "name": "social detail deep link and close",
+    "result": "PASS"
+  },
+  {
+    "engine": "chromium",
+    "name": "published event detail opens",
+    "result": "PASS"
+  },
+  {
+    "engine": "chromium",
+    "name": "skin and article details display reviewed artwork",
+    "result": "PASS"
+  },
+  {
+    "engine": "chromium",
+    "name": "affiliate details and comparison selection",
+    "result": "PASS"
+  },
+  {
+    "engine": "firefox",
+    "name": "classified review approval and persistence",
+    "result": "PASS"
+  },
+  {
+    "engine": "firefox",
+    "name": "classified draft, submit and archive",
+    "result": "PASS"
+  },
+  {
+    "engine": "firefox",
+    "name": "sync history filters and refresh",
+    "result": "PASS"
+  },
+  {
+    "engine": "firefox",
+    "name": "product feed management opens",
+    "result": "PASS"
+  },
+  {
+    "engine": "firefox",
+    "name": "daily check-in persists and prevents repeat",
+    "result": "PASS"
+  },
+  {
+    "engine": "firefox",
+    "name": "referral renders account code",
+    "result": "PASS"
+  },
+  {
+    "engine": "firefox",
+    "name": "social detail deep link and close",
+    "result": "PASS"
+  },
+  {
+    "engine": "firefox",
+    "name": "published event detail opens",
+    "result": "PASS"
+  },
+  {
+    "engine": "firefox",
+    "name": "skin and article details display reviewed artwork",
+    "result": "PASS"
+  },
+  {
+    "engine": "firefox",
+    "name": "affiliate details and comparison selection",
+    "result": "PASS"
+  },
+  {
+    "engine": "webkit",
+    "name": "classified review approval and persistence",
+    "result": "PASS"
+  },
+  {
+    "engine": "webkit",
+    "name": "classified draft, submit and archive",
+    "result": "PASS"
+  },
+  {
+    "engine": "webkit",
+    "name": "sync history filters and refresh",
+    "result": "PASS"
+  },
+  {
+    "engine": "webkit",
+    "name": "product feed management opens",
+    "result": "PASS"
+  },
+  {
+    "engine": "webkit",
+    "name": "daily check-in persists and prevents repeat",
+    "result": "PASS"
+  },
+  {
+    "engine": "webkit",
+    "name": "referral renders account code",
+    "result": "PASS"
+  },
+  {
+    "engine": "webkit",
+    "name": "social detail deep link and close",
+    "result": "PASS"
+  },
+  {
+    "engine": "webkit",
+    "name": "published event detail opens",
+    "result": "PASS"
+  },
+  {
+    "engine": "webkit",
+    "name": "skin and article details display reviewed artwork",
+    "result": "PASS"
+  },
+  {
+    "engine": "webkit",
+    "name": "affiliate details and comparison selection",
+    "result": "PASS"
+  }
+]

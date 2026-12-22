@@ -1,3 +1,7 @@
+## Frontend — 2026-12-22
+
+PARTIAL ดู [ผลตรวจล่าสุด](frontend/FRONTEND_COMPLETE_ACCEPTANCE_20261222.md) สำหรับขอบเขตและข้อจำกัด
+
 ## 15 ธ.ค. 2569 · Provider preflight, คิวจริง และ QA Commerce
 
 Main ใช้ backend/worker/scheduler `local-provider-flow-20261215` บน schema `0032` และฐานเดิม. ทดสอบจากคิวเดิมแล้วทั้งสองงานจบและเขียน receipt: 24term 62 เกม / 660 แพ็กเกจ, 24Social 345 บริการ / 75 หมวด. Scheduled receipts ของทั้งสอง Provider มีอยู่ใน Main ก่อนอัปเดตรอบนี้. Chromium ตรวจหน้าแรก, เกม, Magic Chess และ Social ผ่าน 4/4, ส่วน Wallet/History/Admin ที่ไม่ล็อกอินถูกปฏิเสธตามสิทธิ์. [Browser](reports/private/provider-api-continuation-20261214/dec15-team-browser.json) · [Worker](reports/private/provider-api-continuation-20261214/dec15-team-worker-jobs.log)

@@ -50,7 +50,9 @@ for (const [engine, type] of Object.entries({ chromium, firefox, webkit })) {
             const section = new URL(target.route, 'http://local.invalid').searchParams.get('section')
             await page.waitForFunction(section => document.querySelector('.business-admin-picker select')?.value === section, section, { timeout: 8000 })
           }
-          if (role === 'admin') await page.locator('.business-admin, .utility-admin, .affiliate-admin').first().waitFor({ timeout: 8000 })
+          if (role === 'admin' && !['/admin/game-accounts', '/admin/sync-history', '/admin/product-feeds'].includes(target.route))
+            await page.locator('.business-admin, .utility-admin, .affiliate-admin').first().waitFor({ timeout: 8000 })
+          if (target.id === 15) await page.getByRole('dialog').waitFor({ timeout: 8000 })
         } catch (e) { navigationError = String(e).slice(0, 250) }
         for (const [width, height] of sizes) {
           let state

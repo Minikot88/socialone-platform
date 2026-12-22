@@ -5,14 +5,16 @@ import { fileURLToPath } from 'node:url'
 const root = fileURLToPath(new URL('../../', import.meta.url))
 const require = createRequire(import.meta.url)
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || resolve(root, '.local-tools/v49-playwright/node_modules/playwright'))
-const output = resolve(root, '.local-tools/v49-reference-20261222')
+const output = resolve(process.env.APP_REFERENCE_IMAGES || resolve(root, '.local-tools/v49-reference-20261222'))
 mkdirSync(output, { recursive: true })
 const browser = await chromium.launch()
 const results = []
 try {
   for (const width of [1440, 390]) {
     const page = await browser.newPage({ viewport: { width, height: width === 390 ? 844 : 900 } })
-    await page.goto('https://socialone-marketplace-mockup.cuppedmonk4.chatgpt.site/', { waitUntil: 'domcontentloaded' })
+    // Isolate the reference session so visiting an admin screen does not leave
+    // storefront captures in the persistent admin preview mode.
+    await page.goto('https://socialone-marketplace-mockup.cuppedmonk4.chatgpt.site/?qa=1', { waitUntil: 'domcontentloaded' })
     for (const theme of ['light', 'dark']) {
       const actual = await page.locator('html').getAttribute('data-theme')
       if (actual !== theme) await page.locator('[data-action="theme"]').evaluate(el => el.click())

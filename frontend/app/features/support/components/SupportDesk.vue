@@ -88,7 +88,7 @@ async function loadDesk() {
     if (run === identityRun) loading.value = false
   }
 }
-watch(() => [session.account?.id, allowed.value, route.query.kind, route.query.order], () => {
+watch(() => [session.account?.id, allowed.value, route.query.kind, route.query.order, route.query.listing], () => {
   ++identityRun
   ++selectionRun
   tickets.value = []
@@ -104,6 +104,11 @@ watch(() => [session.account?.id, allowed.value, route.query.kind, route.query.o
   orderKind.value = ''
   orderId.value = undefined
   const { kind, order } = route.query
+  const listing = route.query.listing
+  if (allowed.value && !props.staffDesk && typeof listing === 'string' && /^[1-9]\d{0,14}$/.test(listing)) {
+    subject.value = locale.value === 'th' ? `รายงานประกาศ #${listing}` : `Report listing #${listing}`
+    message.value = locale.value === 'th' ? `เหตุผลในการรายงานประกาศ #${listing}: ` : `Reason for reporting listing #${listing}: `
+  }
   if (allowed.value && !props.staffDesk && typeof kind === 'string' && orderKinds.includes(kind as OrderKind)
       && typeof order === 'string' && /^[1-9]\d{0,14}$/.test(order)) {
     orderKind.value = kind as OrderKind

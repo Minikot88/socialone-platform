@@ -50,7 +50,8 @@ const props = defineProps<{ market: Market }>()
 const { locale, t } = useI18n()
 const route = inject(routeLocationKey, null)
 const targetOfferId = computed(() => affiliateRouteOfferId(route?.query.offer))
-const showMembershipWorkspace = computed(() => props.market === 'membership' && !targetOfferId.value)
+const comparisonOnly = computed(() => route?.query.compare === '1' && !targetOfferId.value)
+const showMembershipWorkspace = computed(() => props.market === 'membership' && !targetOfferId.value && !comparisonOnly.value)
 const membershipDirectory = ref<HTMLDetailsElement>()
 const targetOffer = ref<AffiliateOffer>()
 const targetLoading = ref(!!targetOfferId.value)
@@ -512,6 +513,7 @@ onScopeDispose(() => {
     <component :is="showMembershipWorkspace ? 'details' : 'div'" :id="showMembershipWorkspace ? 'membership-directory' : undefined"
       ref="membershipDirectory" class="affiliate-directory">
     <summary v-if="showMembershipWorkspace">{{ locale === 'th' ? 'แค็ตตาล็อกข้อเสนอและรายการบันทึก' : 'Offer catalog and saved offers' }}</summary>
+    <template v-if="!comparisonOnly">
     <header class="affiliate-hero">
       <div class="affiliate-hero__copy">
         <p class="affiliate-eyebrow">{{ t('affiliateMarketplace.eyebrow') }}</p>
@@ -692,8 +694,24 @@ onScopeDispose(() => {
       <span role="status"><bdi>{{ numberFormat.format(browse.page) }} / {{ numberFormat.format(pageCount) }}</bdi></span>
       <Button type="button" variant="outline" :disabled="browse.page >= pageCount" @click="changePage(browse.page + 1)">{{ t('common.gameAccountNextPage') }}</Button>
     </nav>
-    <section v-if="!targetOfferId && collectionOffers.length" class="affiliate-comparison" aria-labelledby="affiliate-comparison-heading">
+    </template>
+    </template>
+    <header v-else class="affiliate-results-heading"><h1>{{ t('affiliateMarketplace.comparison.heading') }}</h1>
+      <LocaleLink :to="{ path: '/offers/' + market, query: {} }">{{ t('common.back') }}</LocaleLink></header>
+    <fieldset v-if="comparisonOnly" class="affiliate-comparison">
+      <legend>{{ t('affiliateMarketplace.comparison.offer') }}</legend>
+      <p v-if="loading" role="status">{{ t('affiliateMarketplace.loading') }}</p>
+      <p v-if="error" role="alert">{{ error }} <button @click="load">{{ t('ui.retry') }}</button></p>
+      <label v-for="offer in collectionOffers" :key="offer.id" class="affiliate-check">
+        <input type="checkbox" :checked="browse.selectedIds.includes(offer.id)"
+          :disabled="browse.selectedIds.length >= 4 && !browse.selectedIds.includes(offer.id)" @change="toggleCompare(offer.id)">
+        {{ offer.title }}
+      </label>
+      <p v-if="!loading && !collectionOffers.length">{{ t('ui.noResults') }}</p>
+    </fieldset>
+    <section v-if="!targetOfferId && (collectionOffers.length || comparisonOnly)" class="affiliate-comparison" aria-labelledby="affiliate-comparison-heading">
       <div class="affiliate-results-heading"><h2 id="affiliate-comparison-heading">{{ t('affiliateMarketplace.comparison.heading') }}</h2><span>{{ t('affiliateMarketplace.comparison.selectedCount', { count: comparison.offers.length }) }}</span></div>
+      <LocaleLink v-if="!comparisonOnly" :to="{ path: '/offers/' + market, query: { compare: '1' } }">{{ t('affiliateMarketplace.comparison.heading') }}</LocaleLink>
       <p v-if="comparison.offers.length < 2" role="status">{{ t('affiliateMarketplace.comparison.empty') }}</p>
       <p v-if="browse.selectedIds.length >= 4" role="status">{{ t('affiliateMarketplace.comparison.limit', { count: 4 }) }}</p>
       <div v-if="comparison.offers.length" class="affiliate-table-wrap" tabindex="0" role="region" aria-labelledby="affiliate-comparison-heading">
@@ -716,9 +734,7 @@ onScopeDispose(() => {
       </div>
       <Button v-if="browse.selectedIds.length" type="button" variant="outline" @click="clearComparison">{{ t('affiliateMarketplace.comparison.clear') }}</Button>
     </section>
-    </template>
-
-    <section v-if="!targetOfferId && !viewingPersonal && (!loading || hasSnapshot) && (!error || hasSnapshot)" class="affiliate-faq" aria-labelledby="affiliate-faq-title">
+    <section v-if="!comparisonOnly && !targetOfferId && !viewingPersonal && (!loading || hasSnapshot) && (!error || hasSnapshot)" class="affiliate-faq" aria-labelledby="affiliate-faq-title">
       <h2 id="affiliate-faq-title">{{ t('affiliateMarketplace.faq.heading') }}</h2>
       <div v-for="item in ['price', market]" :key="item" class="affiliate-faq__entry">
         <h3>{{ t(`affiliateMarketplace.faq.${item}.question`) }}</h3>

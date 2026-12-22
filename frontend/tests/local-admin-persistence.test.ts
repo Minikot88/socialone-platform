@@ -30,7 +30,11 @@ describe('isolated local acceptance data', () => {
   })
   it('returns matching local search results with typed destinations', () => {
     expect(localCatalogResponse('market/search?q=RoV&locale=th')).toMatchObject({
-      total: 2, items: expect.arrayContaining([{ kind: 'game', name: 'RoV', ref: '1', route: { path: '/games/1', query: { source_ref: '1' } } }]),
+      total: 4, items: expect.arrayContaining([
+        { kind: 'game', name: 'RoV', ref: '1', route: { path: '/games/1', query: { source_ref: '1' } } },
+        expect.objectContaining({ kind: 'skin', name: 'Comet Pilot' }),
+        expect.objectContaining({ kind: 'news', name: 'กลยุทธ์หลังอัปเดตเกม' }),
+      ]),
     })
   })
   it('records one local check-in per day', () => {
