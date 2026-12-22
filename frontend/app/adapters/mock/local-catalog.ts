@@ -11,6 +11,7 @@ import controller from '../../assets/preview-atlas/keyboard.jpg'
 import type { Identity } from '../http/api'
 import { localGameBalance, localGameHistory, localGameOrder } from './local-game-orders'
 import { localCustomerResponse, readLocalCustomer } from './local-customer'
+import { localCanonicalWorkflowResponse } from './local-canonical-workflows'
 
 export type LocalRole = 'guest' | 'customer' | 'admin'
 const roleKey = 'socialone-local-frontend:role'
@@ -57,6 +58,8 @@ const articles: Article[] = [{ slug: 'sample-friends-game-night', title: 'กิ
     verified: false, starts_at: null, ends_at: null, publish_at: '2026-12-01T00:00:00Z', is_sample: true, image: rov }]
 
 export function localCatalogResponse(route: string, options?: { body: object }): unknown {
+  const canonicalWorkflow = localCanonicalWorkflowResponse(route, options?.body)
+  if (canonicalWorkflow !== undefined) return canonicalWorkflow
   const url = new URL(route, 'http://local.invalid/')
   const path = url.pathname.slice(1)
   const catalog = {
@@ -84,6 +87,12 @@ export function localCatalogResponse(route: string, options?: { body: object }):
   }
   if (localRole() === 'customer') {
     const orderDetail = path === 'game-order-detail' && !options ? url.searchParams.get('id') : null
+    if (orderDetail?.startsWith('qa-')) {
+      const state = orderDetail.slice(3)
+      if (!['processing', 'success', 'failed'].includes(state)) throw new Error('Order not found')
+      return { order: { id: orderDetail, status: state, game_name: 'RoV', package_name: '100 คูปอง', uid: 'QA-••••', retail: 4900,
+        created: '2026-12-22T00:00:00.000Z', error: state === 'failed' ? { code: 'QA_MOCK_FAILURE', message: 'Local QA failure state.', retryable: false, outcome_known: true } : null }, events: [] }
+    }
     if (orderDetail) {
       const order = localGameHistory().find(item => String(item.id) === orderDetail)
       if (!order) throw new Error('Order not found')

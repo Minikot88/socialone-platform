@@ -3,11 +3,26 @@
 @import "@fontsource/noto-sans-thai/600.css";
 @import "@fontsource/noto-sans-thai/700.css";
 
+@font-face {
+  font-family: 'SocialOne Inter';
+  src: url('../v49/Inter_400Regular.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'SocialOne Inter';
+  src: url('../v49/Inter_700Bold.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 700 900;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
-  color: #172554;
-  background: #f0f5fc;
-  font-family: "Sarabun", "Noto Sans Thai", system-ui, sans-serif;
+  color: #17263d;
+  background: #eef4fb;
+  font-family: "SocialOne Inter", "Noto Sans Thai", system-ui, sans-serif;
   --primary: #1d4ed8;
   --link: #1d4ed8;
   --electric: #1e88ff;
@@ -19,12 +34,12 @@
   --soft: #eaf2ff;
   --ink: #172554;
   --secondary: #475569;
-  --border: #c5d3e0;
+  --border: #dbe4ef;
   --control-border: #7485a1;
   --purple: #7c3aed;
   --cyan: #67e8f9;
   --alert: #9f1239;
-  --canvas: #f3f7fc;
+  --canvas: #f1f5fb;
   --surface-raised: #ffffff;
   --surface-sunken: #eaf1fa;
   --electric-strong: #1266d6;
@@ -34,17 +49,17 @@
   --success: #087b57;
   --warning: #9a5b05;
   --danger: #b42342;
-  --shadow-card: 0 14px 42px #142c500c;
+  --shadow-card: 0 3px 14px #142c500c;
   --shadow-float: 0 20px 54px #102e5a1c;
-  --content-width: 1280px;
+  --content-width: 1470px;
   --workspace-gutter: clamp(.75rem, 2.15vw, 1.5rem);
-  --space-section: clamp(1rem, 2.35vw, 1.85rem);
-  --space-panel: clamp(.75rem, 1.5vw, 1.125rem);
-  --space-grid: clamp(.6rem, 1.45vw, 1rem);
+  --space-section: clamp(.9rem, 1.8vw, 1.4rem);
+  --space-panel: clamp(.65rem, 1.2vw, .95rem);
+  --space-grid: clamp(.5rem, 1vw, .8rem);
   --control-min-size: 2.375rem;
   --touch-control: max(44px, 2.75rem);
-  --radius-card: .8rem;
-  --radius-control: .55rem;
+  --radius-card: .7rem;
+  --radius-control: .45rem;
   --motion-fast: 150ms;
   --motion-standard: 220ms;
 }
@@ -171,7 +186,7 @@ fieldset { min-width: 0; }
  --color-border: var(--border); --color-ring: var(--electric);
  --color-input: var(--border); --color-destructive: #be123c;
 }
-:root { --primary:#2563eb; --electric:#1e88ff; --radius:.9rem; --popover:var(--surface); --popover-foreground:var(--ink); font-family:'Noto Sans Thai',system-ui,sans-serif; }
+:root { --primary:#2563eb; --electric:#1e88ff; --radius:.7rem; --popover:var(--surface); --popover-foreground:var(--ink); font-family:'SocialOne Inter','Noto Sans Thai',system-ui,sans-serif; }
 :root:lang(zh-Hans) { font-family: "Noto Sans CJK SC", "Microsoft YaHei", "PingFang SC", "Noto Sans Thai", sans-serif; }
 :root:lang(zh-Hant) { font-family: "Noto Sans CJK TC", "Microsoft JhengHei", "PingFang TC", "Noto Sans Thai", sans-serif; }
 :root:lang(ja) { font-family: "Noto Sans CJK JP", "Yu Gothic", "Hiragino Sans", Meiryo, "Noto Sans Thai", sans-serif; }

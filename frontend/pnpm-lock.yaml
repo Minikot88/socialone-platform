@@ -27,6 +27,9 @@ importers:
       '@radix-icons/vue':
         specifier: ^1.0.0
         version: 1.0.0(vue@3.5.47(typescript@5.9.3))
+      '@socialone/contracts':
+        specifier: workspace:*
+        version: link:../packages/contracts
       '@tanstack/vue-query':
         specifier: ^5.108.9
         version: 5.108.9(vue@3.5.47(typescript@5.9.3))
@@ -130,6 +133,12 @@ importers:
       vue-tsc:
         specifier: ^3.1.0
         version: 3.4.1(typescript@5.9.3)
+
+  ../packages/contracts:
+    dependencies:
+      zod:
+        specifier: ^3.25.76
+        version: 3.25.76
 
 packages:
 

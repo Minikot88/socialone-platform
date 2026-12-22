@@ -45,7 +45,7 @@ it('keeps the homepage viewport clear at the top, then restores fixed navigation
     const quickLinks = wrapper.get('.market-quick-links')
     expect(quickLinks.attributes('inert')).toBeDefined()
     expect(quickLinks.attributes('aria-hidden')).toBe('true')
-    expect(wrapper.get('.homepage-market-navigation').findAll('a.market-nav-card')).toHaveLength(5)
+    expect(wrapper.get('.homepage-market-navigation').findAll('a.market-nav-card')).toHaveLength(3)
 
     Object.defineProperty(window, 'scrollY', { configurable: true, value: 500 })
     window.dispatchEvent(new Event('scroll'))

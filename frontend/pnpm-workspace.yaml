@@ -1,5 +1,6 @@
 packages:
   - '.'
+  - '../packages/contracts'
 
 allowBuilds:
   esbuild: true

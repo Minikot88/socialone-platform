@@ -2,7 +2,7 @@
 import { motion } from 'motion-v'
 import { usePreferredReducedMotion } from '@vueuse/core'
 import { useHeroImage } from '../services/hero-image'
-import artwork from '../assets/v49/fantasy-hero.webp'
+import artwork from '../assets/v49/socialone-controller-banner.webp'
 import signature from '../assets/v49/socialone-signature-background.webp'
 
 const HeroImage = useHeroImage()
@@ -25,28 +25,26 @@ defineProps<{ image?: string | null; subtitle: string }>()
 
 <style scoped>
 .homepage-hero {
-  position: relative;
   display: grid;
+  grid-template-rows: auto 1fr;
   isolation: isolate;
-  min-block-size: clamp(13rem, 20vw, 17rem);
+  min-block-size: 0;
   overflow: hidden;
-  border: 1px solid #25588c;
-  border-radius: clamp(.85rem, 1.65vw, 1.15rem);
-  background: #0f274c;
+  border: 1px solid #204777;
+  border-radius: clamp(.65rem, 1.3vw, .95rem);
+  background: #142c50;
   color: #f5f8ff;
 }
-.hero-artwork { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; object-position: center; }
-.homepage-hero:dir(rtl) .hero-artwork { transform: scaleX(-1); }
+.hero-artwork { position: relative; display: block; inline-size: 100%; block-size: auto; aspect-ratio: 16 / 8.55; object-fit: cover; object-position: center; border-radius: inherit; }
 .homepage-hero-copy {
   position: relative;
-  z-index: 1;
   min-inline-size: 0;
   display: grid;
-  align-content: center;
+  align-content: start;
   justify-items: start;
-  gap: .55rem;
-  padding: clamp(1rem, 3.1vw, 2.45rem);
-  background: linear-gradient(to right, #0f274c 10%, #0f274cf5 36%, #0f274c75 53%, transparent 72%);
+  gap: .45rem;
+  padding: clamp(.7rem, 1.35vw, 1rem);
+  background: #142c50;
 }
 .homepage-hero-copy::before {
   content: '';
@@ -54,30 +52,27 @@ defineProps<{ image?: string | null; subtitle: string }>()
   inset: 0;
   z-index: -1;
   background: var(--signature-art) center / cover;
-  opacity: .16;
+  opacity: .12;
   pointer-events: none;
-  mask-image: linear-gradient(to right, #000, transparent 65%);
+  mask-image: linear-gradient(to right, #000, transparent 80%);
 }
-.homepage-hero:dir(rtl) .homepage-hero-copy { background: linear-gradient(to left, #0f274c 10%, #0f274cf5 36%, #0f274c75 53%, transparent 72%); }
-.homepage-hero-copy > * { max-inline-size: min(55%, 38rem); }
-.homepage-hero-copy h1 { font-size: clamp(1.45rem, 4.05vw, 3.1rem); line-height: 1.16; margin: 0; color: inherit; text-wrap: balance; overflow-wrap: anywhere; }
-.homepage-hero-copy h1 :slotted(em) { color: #7cdfff; }
-.homepage-hero-copy p { color: #e0edff; margin: 0; font-size: clamp(.85rem, 1.25vw, 1rem); line-height: 1.5; }
-.homepage-hero .homepage-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-block-start: .15rem; }
-.homepage-hero .homepage-hero-actions :slotted(a) { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-block-size: 2.75rem; padding: .4rem .85rem; border-radius: .6rem; background: #2361df; color: #fff; font-weight: 700; text-align: center; text-decoration: none; }
-.homepage-hero .homepage-hero-actions :slotted(.hero-secondary) { background: #193f67; border: 1px solid #5e97d1; }
+.homepage-hero-copy > * { max-inline-size: min(100%, 48rem); }
+.homepage-hero-copy h1 { font-size: clamp(1.15rem, 2.2vw, 1.55rem); line-height: 1.25; margin: 0; color: inherit; text-wrap: balance; overflow-wrap: anywhere; font-weight: 750; }
+.homepage-hero-copy h1 :slotted(em) { color: #7cdfff; font-style: normal; }
+.homepage-hero-copy p { color: #c6d8f0; margin: 0; font-size: clamp(.78rem, 1vw, .9rem); line-height: 1.5; }
+.homepage-hero .homepage-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; margin-block-start: .1rem; }
+.homepage-hero .homepage-hero-actions :slotted(a) { display: inline-flex; align-items: center; justify-content: center; gap: .35rem; min-block-size: 2.35rem; padding: .3rem .65rem; border-radius: .45rem; background: #2563eb; color: #fff; font-size: .86rem; font-weight: 700; text-align: center; text-decoration: none; }
+.homepage-hero .homepage-hero-actions :slotted(.hero-secondary) { background: #18bfd2; border: 1px solid #18bfd2; color: #082338; }
 .homepage-hero .homepage-hero-actions :slotted(a:hover) { background: #174cbe; }
 .homepage-hero .homepage-hero-actions :slotted(a:focus-visible) { outline: 2px solid #abecff; outline-offset: 2px; }
 .homepage-hero:dir(rtl) .homepage-hero-actions :slotted(a) .lucide-arrow-right { transform: scaleX(-1); }
 @media (max-width: 40rem) {
-  .homepage-hero { min-block-size: 13.25rem; }
-  .hero-artwork { object-position: 71% 50%; }
+  .hero-artwork { aspect-ratio: 16 / 9; }
   .homepage-hero-copy, .homepage-hero:dir(rtl) .homepage-hero-copy {
-    align-content: end;
-    padding-block-start: 5rem;
-    background: linear-gradient(to top, #0f274c 4%, #0f274cf6 43%, #0f274c65 76%, transparent 100%);
+    padding: .7rem;
+    background: #142c50;
   }
   .homepage-hero-copy > * { max-inline-size: 100%; }
-  .homepage-hero-copy h1 { font-size: clamp(1.4rem, 6.4vw, 1.95rem); }
+  .homepage-hero-copy h1 { font-size: clamp(1.15rem, 5.5vw, 1.5rem); }
 }
 </style>

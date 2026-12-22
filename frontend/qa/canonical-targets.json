@@ -21,8 +21,8 @@
   },
   {
     "id": 5,
-    "route": null,
-    "coverage": "missing"
+    "route": "/reviews",
+    "coverage": "candidate"
   },
   {
     "id": 6,
@@ -41,23 +41,23 @@
   },
   {
     "id": 9,
-    "route": null,
-    "coverage": "missing"
+    "route": "/topup/review",
+    "coverage": "candidate"
   },
   {
     "id": 10,
-    "route": null,
-    "coverage": "missing"
+    "route": "/game-orders/qa-processing",
+    "coverage": "candidate"
   },
   {
     "id": 11,
-    "route": null,
-    "coverage": "missing"
+    "route": "/game-orders/qa-success",
+    "coverage": "candidate"
   },
   {
     "id": 12,
-    "route": null,
-    "coverage": "missing"
+    "route": "/game-orders/qa-failed",
+    "coverage": "candidate"
   },
   {
     "id": 13,
@@ -161,13 +161,13 @@
   },
   {
     "id": 33,
-    "route": null,
-    "coverage": "missing"
+    "route": "/verification",
+    "coverage": "candidate"
   },
   {
     "id": 34,
-    "route": null,
-    "coverage": "missing"
+    "route": "/mfa",
+    "coverage": "candidate"
   },
   {
     "id": 35,

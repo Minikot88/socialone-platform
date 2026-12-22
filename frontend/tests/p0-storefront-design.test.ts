@@ -5,6 +5,7 @@ const source = (path: string) => readFileSync(new URL(path, import.meta.url), 'u
 const storefront = source('../app/features/catalog/pages/Storefront.vue')
 const previewHome = source('../app/features/reference-review/preview/PreviewContents.vue')
 const homeHero = source('../app/components/HomepageHero.vue')
+const shell = source('../app/components/layout/StorefrontShell.vue')
 const gameTopup = source('../app/features/game-topup/pages/Games.vue')
 const games = source('../app/features/game-topup/pages/Games.vue')
 const publicCatalog = source('../app/features/catalog/pages/PublicCatalog.vue')
@@ -56,12 +57,17 @@ describe('P0 storefront design contracts', () => {
     expect(storefront).not.toContain('service-banner-pair')
   })
 
+  it('renders public home content in SSR while identity checks continue', () => {
+    expect(shell).toContain('v-else-if="!session.checked && !error && currentPath === \'/\'"')
+    expect(shell).toContain('key="public-home"')
+  })
+
   it('shares the image-led hero while retaining preview-local navigation', () => {
-    expect(homeHero).toContain('fantasy-hero.webp')
+    expect(homeHero).toContain('socialone-controller-banner.webp')
     expect(homeHero).toContain('socialone-signature-background.webp')
-    expect(homeHero).toMatch(/\.hero-artwork\s*\{[^}]*position:\s*absolute;[^}]*inset:\s*0;[^}]*object-fit:\s*cover;/s)
-    expect(homeHero).toMatch(/\.homepage-hero-copy\s*\{[^}]*z-index:\s*1;[^}]*background:\s*linear-gradient\(to right,/s)
-    expect(homeHero).toMatch(/@media \(max-width:[^}]+\}[^]*background:\s*linear-gradient\(to top,/s)
+    expect(homeHero).toMatch(/\.hero-artwork\s*\{[^}]*aspect-ratio:\s*16\s*\/\s*8\.55;[^}]*object-fit:\s*cover;/s)
+    expect(homeHero).toMatch(/\.homepage-hero\s*\{[^}]*grid-template-rows:\s*auto 1fr;/s)
+    expect(homeHero).toMatch(/\.homepage-hero-copy\s*\{[^}]*background:\s*#142c50;/s)
     expect(previewHome).toMatch(/<HomepageHero[\s\S]*?href="#preview-markets"/)
     expect(previewHome).toContain('<HomepageMarketCards id="preview-markets" preview />')
     expect(previewHome).toContain("path: '/preview/games/details'")
@@ -71,11 +77,13 @@ describe('P0 storefront design contracts', () => {
     expect(storefront).not.toContain('STAY IN THE GAME')
   })
 
-  it('keeps the secondary desktop navigation inside the shared navy header treatment', () => {
+  it('keeps the navy brand bar and restores the light V49 homepage navigation', () => {
     const header = source('../app/components/layout/SharedHeader.vue')
-    expect(header).toMatch(/\.header-service-nav\s*\{[^}]*background:\s*#122947;[^}]*border-block-end:\s*1px solid/s)
-    expect(header).toMatch(/\.header-service-nav\s+a\s*\{[^}]*color:\s*#eef6ff;/s)
-    expect(header).toContain('.header-service-nav a:is(:hover, [aria-current]) { color: #67dcff;')
+    expect(header).toContain("'store-header--home': currentPath === '/'")
+    expect(header).toContain('.store-header--home .header-search { display:none; }')
+    expect(header).toContain('.store-header--home .header-service-nav { background: var(--surface-raised);')
+    expect(header).toContain('.store-header--home .header-service-nav a { color: var(--ink); }')
+    expect(header).toContain('data-market="gear"')
     expect(header).toContain(':deep(.store-nav) { display: none; }')
   })
 

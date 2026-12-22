@@ -134,11 +134,12 @@ watch(() => route.path, () => {
   closeSuggestions(true)
   closeAccountMenu()
 })
-function closeMenu() {
+function closeMenu(restoreFocus = true) {
   closeSuggestions(true)
   if (!mobileMenu.value) return
   mobileMenu.value = false
-  menuButton.value?.focus()
+  if (restoreFocus) menuButton.value?.focus()
+  else void nextTick(() => document.querySelector<HTMLElement>('#main-content')?.focus())
 }
 function closeAccountMenu(restoreFocus = false) {
   if (!accountMenu.value?.open) return
@@ -223,7 +224,7 @@ onUnmounted(() => {
 
 <template>
   <aside class="fixture-banner">{{ $t('app.001') }}</aside>
-  <header class="store-header" :class="{ 'store-sticky': !currentPath.startsWith('/admin'), 'store-header--class-market': currentPath === '/game-accounts' || gamesHeader, 'store-header--compact-market': compactMarketHeader, 'store-header--auth': authSurface }" @keydown.esc="closeMenu">
+  <header class="store-header" :class="{ 'store-sticky': !currentPath.startsWith('/admin'), 'store-header--home': currentPath === '/', 'store-header--class-market': currentPath === '/game-accounts' || gamesHeader, 'store-header--compact-market': compactMarketHeader, 'store-header--auth': authSurface }" @keydown.esc="closeMenu()">
     <div class="store-heading">
       <LocaleLink class="wordmark" to="/" :aria-label="websiteSettings.brand.name"><img v-if="websiteSettings.brand.logo_url" :src="websiteSettings.brand.logo_url" :alt="websiteSettings.brand.name" width="140" height="40"><template v-else-if="websiteSettings.brand.name === 'SocialOne'">
         <img class="socialone-wordmark" :src="socialOneLogo" alt="" width="125" height="26">
@@ -293,14 +294,14 @@ onUnmounted(() => {
           </li>
         </ul>
       </form>
-      <CompactMarketNavigation v-if="currentPath !== '/'" @navigate="closeMenu" />
+      <CompactMarketNavigation v-if="currentPath !== '/'" @navigate="closeMenu(false)" />
       <div class="utility-navigation" aria-label="บริการดิจิทัล">
-        <LocaleLink to="/mobile-topup" @click="closeMenu">เติมเงินมือถือ</LocaleLink>
-        <LocaleLink to="/prepaid-cards" @click="closeMenu">บัตรเติมเงิน</LocaleLink>
+        <LocaleLink to="/mobile-topup" @click="closeMenu(false)">เติมเงินมือถือ</LocaleLink>
+        <LocaleLink to="/prepaid-cards" @click="closeMenu(false)">บัตรเติมเงิน</LocaleLink>
       </div>
     </div>
     <nav v-if="showStorefrontNavigation" class="header-service-nav" :aria-label="t('common.menu')">
-      <LocaleLink v-for="link in visibleServiceLinks" :key="link.href" :to="link.href" :aria-current="currentServiceLocation(link.href)">
+      <LocaleLink v-for="link in visibleServiceLinks" :key="link.href" :to="link.href" :aria-current="currentServiceLocation(link.href)" :class="{ 'market-service-link': 'market' in link }" :data-market="'market' in link ? link.market : undefined">
         {{ t(link.label) }}
       </LocaleLink>
     </nav>
@@ -317,6 +318,15 @@ onUnmounted(() => {
   .wordmark .socialone-mark { display:block; inline-size:1.8rem; block-size:1.8rem; background-size:auto 100%; background-position:left center; background-repeat:no-repeat; }
 }
 .utility-navigation { display:none; }
+@media (width > 50rem) {
+  .store-header--home .header-search { display:none; }
+  .store-header--home .header-service-nav { background: var(--surface-raised); border-block-end-color: var(--border); }
+  .store-header--home .header-service-nav a { color: var(--ink); }
+  .store-header--home .header-service-nav a:is(:hover, [aria-current]) { color: var(--link); }
+  .store-header--home .header-service-nav a:hover { background: var(--soft); }
+  .store-header--home .header-service-nav a[data-market="gear"],
+  .store-header--home .header-service-nav a[data-market="membership"] { display:none; }
+}
 @media (max-width: 50rem) {
   .utility-navigation { display:flex; flex-wrap:wrap; gap:1rem; padding:.75rem; }
 }
