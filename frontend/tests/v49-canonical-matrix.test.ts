@@ -60,8 +60,9 @@ describe('V49 canonical action matrix', () => {
 
   it('searches the shared canonical registry from screen 2', async () => {
     const page = mount(V49CanonicalScreen, { props: { screenId: 2, diagnostics: true }, global: global() })
-    await page.get('input[type="search"]').setValue('จัดการบัตรเติมเงิน')
+    await page.get('input[type="search"]').setValue('บัตรเติมเงิน')
 
-    expect(page.get('.v49-user-panel li a').attributes('href')).toBe('/preview/v49/110')
+    expect(page.findAll('.v49-user-panel li a').map(link => link.attributes('href'))).toContain('/preview/v49/108')
+    expect(page.findAll('.v49-user-panel li a').map(link => link.attributes('href'))).not.toContain('/preview/v49/110')
   })
 })

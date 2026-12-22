@@ -13,6 +13,7 @@ import { myAccountCopy } from '../account/my-account-copy'
 import socialOneLogoDark from '../assets/v49/socialone-logo-dark.png'
 import { usePreviewCopy } from './preview-i18n'
 import './preview.css'
+import { canonicalDestination } from '../v49/navigation'
 
 type PreviewPage = { id: string; label: string }
 type PreviewSection = { id: string; label: string; pages: readonly PreviewPage[] }
@@ -39,6 +40,8 @@ let systemTheme: MediaQueryList | undefined
 const route = useRoute()
 const router = useRouter()
 const { t } = useI18n()
+const canonicalMode = computed(() => /\/preview\/v49\/\d+/.test(route.path))
+function shellUrl(path: string) { return canonicalMode.value ? canonicalDestination(path) : path }
 const { copy, sectionLabel, pageLabel } = usePreviewCopy()
 
 const activeLocale = computed(() => locales.find(item => item.code === route.params.locale) || locales[0])
@@ -89,15 +92,16 @@ function quickLabel(name: (typeof quickLinks)[number]['name']) {
 let drawerTrigger: HTMLElement | undefined
 
 function sectionUrl(item: PreviewSection) {
-  return item.id === 'home' ? '/preview' : `/preview/${item.id}/${item.pages[0]?.id || 'overview'}`
+  return shellUrl(item.id === 'home' ? '/preview' : `/preview/${item.id}/${item.pages[0]?.id || 'overview'}`)
 }
 
 function marketUrl(item: (typeof marketNavigation)[number]) {
-  return item.id === 'home' ? '/preview' : `/preview/${item.id}/${item.page}`
+  return shellUrl(item.id === 'home' ? '/preview' : `/preview/${item.id}/${item.page}`)
 }
 
 function pageUrl(page: PreviewPage) {
   const path = `/preview/${props.section}/${page.id}`
+  if (canonicalMode.value) return shellUrl(path)
   const game = route.query.game
   if (props.section === 'games' && ['details', 'checkout'].includes(page.id) && typeof game === 'string' && /^\d+$/.test(game)) {
     return { path, query: { game } }
@@ -211,12 +215,16 @@ function searchGames() {
   const query = searchTerm.value.trim()
   searchDialog.value?.close()
   if (!query) return
+  if (canonicalMode.value) {
+    void router.push({ path: localizedPath('/preview/v49/2', String(activeLocale.value?.code ?? 'th')), query: { q: query } })
+    return
+  }
   void router.push({ path: localizedPath('/preview/games/catalog', String(activeLocale.value?.code ?? 'th')), query: { q: query } })
 }
 </script>
 
 <template>
-  <div class="preview-shell" :class="{ 'preview-shell--dark': dark, 'preview-shell--storefront': storefrontLayout, 'preview-shell--admin': adminLayout, 'preview-shell--game': section === 'games' }" :dir="activeLocale?.dir || 'ltr'">
+  <div class="preview-shell" :class="{ 'preview-shell--dark': dark, 'preview-shell--storefront': storefrontLayout, 'preview-shell--admin': adminLayout, 'preview-shell--game': section === 'games' }" :data-v49-theme="canonicalMode ? (dark ? 'dark' : 'light') : undefined" :dir="activeLocale?.dir || 'ltr'">
     <a class="preview-skip" href="#preview-content" :inert="drawerOpen">{{ copy('skipContent') }}</a>
 
     <header class="preview-topbar" :inert="drawerOpen">
@@ -232,7 +240,7 @@ function searchGames() {
           >
             <Menu aria-hidden="true" />
           </button>
-          <LocaleLink class="preview-brand" to="/preview">
+          <LocaleLink class="preview-brand" :to="shellUrl('/preview')">
             <img class="preview-brand-logo" :src="socialOneLogoDark" width="750" height="157" alt="SocialOne">
           </LocaleLink>
           <span v-if="adminLayout" class="preview-admin-name">ศูนย์จัดการ</span>
@@ -257,7 +265,7 @@ function searchGames() {
           </button>
           <LocaleLink
             class="preview-icon-button preview-notification-link"
-            to="/preview/customer/notifications"
+            :to="shellUrl('/preview/customer/notifications')"
             :title="t('ui.notifications')"
             :aria-label="t('ui.notifications')"
           >
@@ -274,6 +282,7 @@ function searchGames() {
           </label>
           <button
             class="preview-icon-button preview-theme-button"
+            :data-action="canonicalMode ? 'toggle-theme' : undefined"
             type="button"
             :aria-pressed="dark"
             :aria-label="dark ? copy('switchToLight') : copy('switchToDark')"
@@ -282,7 +291,7 @@ function searchGames() {
           >
             <Sun v-if="dark" aria-hidden="true" /><Moon v-else aria-hidden="true" />
           </button>
-          <LocaleLink v-for="item in quickLinks" :key="item.to" :to="item.to" class="preview-icon-button preview-utility-link" :class="{ 'preview-cart-link': item.name === 'cart' }" :title="quickLabel(item.name)" :aria-label="quickLabel(item.name)">
+          <LocaleLink v-for="item in quickLinks" :key="item.to" :to="shellUrl(item.to)" class="preview-icon-button preview-utility-link" :class="{ 'preview-cart-link': item.name === 'cart' }" :title="quickLabel(item.name)" :aria-label="quickLabel(item.name)">
             <component :is="item.icon" aria-hidden="true" />
           </LocaleLink>
         </div>
@@ -343,11 +352,11 @@ function searchGames() {
             {{ sectionLabel(item.id, item.label) }}
           </LocaleLink>
         </nav>
-        <LocaleLink class="preview-drawer-notifications" to="/preview/customer/notifications" @click="onDrawerPick">
+        <LocaleLink class="preview-drawer-notifications" :to="shellUrl('/preview/customer/notifications')" @click="onDrawerPick">
           <Bell aria-hidden="true" /> {{ copy('notices') }}
         </LocaleLink>
         <div class="preview-drawer-utility">
-          <LocaleLink v-for="item in quickLinks" :key="item.to" :to="item.to" @click="onDrawerPick">
+          <LocaleLink v-for="item in quickLinks" :key="item.to" :to="shellUrl(item.to)" @click="onDrawerPick">
             <component :is="item.icon" aria-hidden="true" /> {{ quickLabel(item.name) }}
           </LocaleLink>
         </div>
@@ -369,7 +378,7 @@ function searchGames() {
 
       <main class="preview-main" :inert="drawerOpen">
         <nav v-if="section !== 'home' && !unifiedAccount" class="preview-breadcrumb" :aria-label="copy('breadcrumbs')">
-          <LocaleLink to="/preview">{{ copy('home') }}</LocaleLink>
+          <LocaleLink :to="shellUrl('/preview')">{{ copy('home') }}</LocaleLink>
           <ChevronRight aria-hidden="true" />
           <span>{{ sectionLabel(section, currentSection?.label || copy('preview')) }}</span>
           <ChevronRight aria-hidden="true" />
@@ -388,7 +397,7 @@ function searchGames() {
             <span class="preview-footer-label"><small>{{ copy('next') }}</small><b>{{ labelFor(nextPage) }}</b></span>
             <span class="preview-footer-arrow"><ChevronRight aria-hidden="true" /></span>
           </LocaleLink>
-          <LocaleLink v-else to="/" class="preview-footer-link preview-footer-link--next">
+          <LocaleLink v-else :to="shellUrl('/')" class="preview-footer-link preview-footer-link--next">
             <span class="preview-footer-label"><small>{{ copy('backHome') }}</small><b>{{ copy('store') }}</b></span>
             <span class="preview-footer-arrow"><ExternalLink aria-hidden="true" /></span>
           </LocaleLink>
@@ -399,7 +408,7 @@ function searchGames() {
     <footer class="preview-bottomline" :inert="drawerOpen">
       <div class="preview-bottomline-inner">
         <div class="preview-footer-brand">
-          <LocaleLink class="preview-brand" to="/preview">
+          <LocaleLink class="preview-brand" :to="shellUrl('/preview')">
             <img class="preview-brand-logo" :src="socialOneLogoDark" width="750" height="157" alt="SocialOne">
           </LocaleLink>
           <small>© SocialOne</small>
@@ -408,28 +417,28 @@ function searchGames() {
           <LocaleLink v-for="item in footerSections" :key="item.id" :to="sectionUrl(item)">{{ sectionLabel(item.id, item.label) }}</LocaleLink>
         </nav>
         <nav :aria-label="copy('help')">
-          <LocaleLink v-for="item in footerHelp" :key="item.to" :to="item.to">{{ copy(item.label) }}</LocaleLink>
-          <LocaleLink to="/preview/stories/promotions">{{ copy('promotions') }}</LocaleLink>
-          <LocaleLink to="/preview/stories/news">{{ t('common.news') }}</LocaleLink>
-          <LocaleLink to="/preview/stories/events">{{ t('common.events') }}</LocaleLink>
+          <LocaleLink v-for="item in footerHelp" :key="item.to" :to="shellUrl(item.to)">{{ copy(item.label) }}</LocaleLink>
+          <LocaleLink :to="shellUrl('/preview/stories/promotions')">{{ copy('promotions') }}</LocaleLink>
+          <LocaleLink :to="shellUrl('/preview/stories/news')">{{ t('common.news') }}</LocaleLink>
+          <LocaleLink :to="shellUrl('/preview/stories/events')">{{ t('common.events') }}</LocaleLink>
         </nav>
       </div>
     </footer>
 
     <nav class="preview-mobile-nav" :aria-label="copy('quickNavigation')" :inert="drawerOpen">
-      <LocaleLink to="/preview" :aria-current="section === 'home' ? 'page' : undefined"><Home aria-hidden="true" /><span>{{ copy('home') }}</span></LocaleLink>
-      <LocaleLink to="/preview/games/catalog" :aria-current="section === 'games' ? 'page' : undefined"><Gamepad2 aria-hidden="true" /><span>{{ copy('games') }}</span></LocaleLink>
+      <LocaleLink :to="shellUrl('/preview')" :aria-current="section === 'home' ? 'page' : undefined"><Home aria-hidden="true" /><span>{{ copy('home') }}</span></LocaleLink>
+      <LocaleLink :to="shellUrl('/preview/games/catalog')" :aria-current="section === 'games' ? 'page' : undefined"><Gamepad2 aria-hidden="true" /><span>{{ copy('games') }}</span></LocaleLink>
       <template v-if="portalDock">
-        <LocaleLink to="/preview/customer/profile" :aria-current="section === 'customer' ? 'page' : undefined"><UserRound aria-hidden="true" /><span>{{ copy('account') }}</span></LocaleLink>
-        <LocaleLink to="/preview/admin/overview" :aria-current="section === 'admin' ? 'page' : undefined"><LayoutDashboard aria-hidden="true" /><span>{{ copy('admin') }}</span></LocaleLink>
+        <LocaleLink :to="shellUrl('/preview/customer/profile')" :aria-current="section === 'customer' ? 'page' : undefined"><UserRound aria-hidden="true" /><span>{{ copy('account') }}</span></LocaleLink>
+        <LocaleLink :to="shellUrl('/preview/admin/overview')" :aria-current="section === 'admin' ? 'page' : undefined"><LayoutDashboard aria-hidden="true" /><span>{{ copy('admin') }}</span></LocaleLink>
         <button type="button" :aria-expanded="drawerOpen" aria-controls="preview-route-drawer" @click="openDrawer"><Menu aria-hidden="true" /><span>{{ copy('menu') }}</span></button>
       </template>
       <template v-else>
         <LocaleLink v-if="mobileMarket" :to="sectionUrl(mobileMarket.item)" :aria-current="section === mobileMarket.item.id ? 'page' : undefined">
           <component :is="mobileMarket.icon" aria-hidden="true" /><span>{{ sectionLabel(mobileMarket.item.id, mobileMarket.item.label) }}</span>
         </LocaleLink>
-        <LocaleLink to="/preview/stories/promotions" :aria-current="section === 'stories' && page === 'promotions' ? 'page' : undefined"><Tag aria-hidden="true" /><span>{{ copy('promotions') }}</span></LocaleLink>
-        <LocaleLink to="/preview/help/support" :aria-current="section === 'help' ? 'page' : undefined"><Headphones aria-hidden="true" /><span>{{ copy('help') }}</span></LocaleLink>
+        <LocaleLink :to="shellUrl('/preview/stories/promotions')" :aria-current="section === 'stories' && page === 'promotions' ? 'page' : undefined"><Tag aria-hidden="true" /><span>{{ copy('promotions') }}</span></LocaleLink>
+        <LocaleLink :to="shellUrl('/preview/help/support')" :aria-current="section === 'help' ? 'page' : undefined"><Headphones aria-hidden="true" /><span>{{ copy('help') }}</span></LocaleLink>
       </template>
     </nav>
   </div>

@@ -7,7 +7,7 @@ import { createMemoryHistory, createRouter } from 'vue-router'
 import V49CanonicalScreen from '../src/v49/V49CanonicalScreen.vue'
 import V49Review from '../src/v49/V49Review.vue'
 
-const themeKey = 'socialone-v49-theme'
+const themeKey = 'socialone-preview-dark'
 const global = () => ({
   plugins: [createPinia()],
   stubs: {

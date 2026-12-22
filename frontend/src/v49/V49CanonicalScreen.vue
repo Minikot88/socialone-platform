@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, inject, ref } from 'vue'
+import { computed, inject, ref, watch } from 'vue'
 import { RouterLink, routeLocationKey } from 'vue-router'
 import PreviewShell from '../preview/PreviewShell.vue'
 import { marketSections } from '../preview/market-data'
@@ -29,6 +29,9 @@ const workflowPath = computed(() => screen.value ? `/preview/${screen.value.sect
 const store = useV49MockStore()
 const notice = ref('')
 const search = ref('')
+watch(() => [resolvedId.value, route?.query.q] as const, ([id, query]) => {
+  if (id === 2) search.value = typeof query === 'string' ? query : ''
+}, { immediate: true })
 const adminSearch = ref('')
 const adminStatusFilter = ref<'all' | 'ร่าง' | 'เผยแพร่'>('all')
 const extraRows = ref<AdminRow[]>([])
@@ -71,6 +74,11 @@ const isUtility = computed(() => screen.value?.section === 'mobile' || screen.va
 const utilityMarket = computed<'mobile' | 'prepaid'>(() => screen.value?.section === 'prepaid' ? 'prepaid' : 'mobile')
 const isStatus = computed(() => !!screen.value && (screen.value.section === 'system' || [10, 11, 12, 35].includes(screen.value.id)))
 const isAdmin = computed(() => screen.value?.role === 'admin')
+const needsTitle = computed(() => {
+  const id = screen.value?.id ?? 0
+  return (id >= 3 && id <= 5) || (id >= 10 && id <= 12) || id === 35 ||
+    (id >= 37 && id <= 53) || (id >= 61 && id <= 106) || id >= 109
+})
 
 const adminMarketMap: Readonly<Record<number, V49Market>> = {
   79: 'games', 80: 'games', 81: 'social', 82: 'social', 83: 'accounts', 84: 'gear', 85: 'memberships', 109: 'mobile', 110: 'prepaid',
@@ -126,8 +134,16 @@ const rows = computed(() => {
 
 const filteredScreens = computed(() => {
   const needle = search.value.trim().toLocaleLowerCase('th')
-  return needle ? v49Screens.filter(item => `${item.id} ${item.title} ${item.titleEn}`.toLocaleLowerCase('th').includes(needle)).slice(0, 12) : []
+  return needle ? v49Screens.filter(item => item.role === 'user' && `${item.id} ${item.title} ${item.titleEn}`.toLocaleLowerCase('th').includes(needle)).slice(0, 12) : []
 })
+const searchItems = computed(() => {
+  const needle = search.value.trim().toLocaleLowerCase('th')
+  return needle ? store.repositories.catalog.listPublished().filter(item =>
+    `${item.title} ${item.description} ${item.category ?? ''}`.toLocaleLowerCase('th').includes(needle)) : []
+})
+const marketScreenIds: Readonly<Record<V49Market, number>> = {
+  games: 7, social: 15, accounts: 19, gear: 23, memberships: 27, mobile: 107, prepaid: 108,
+}
 
 const adminSummary = computed(() => ({
   orders: store.repositories.orders.list().length,
@@ -227,6 +243,10 @@ function submitSupport() {
       <p lang="en">{{ screen.titleEn }}</p>
       <RouterLink :to="workflowPath" data-action="open-workflow">เปิด workflow เต็มของหน้านี้</RouterLink>
     </header>
+    <header v-if="needsTitle && !diagnostics" class="v49-page-heading">
+      <p>SocialOne · {{ isAdmin ? 'Admin' : 'Marketplace' }}</p>
+      <h1>{{ screen.title }}</h1>
+    </header>
 
     <V49HomeView v-if="isHome" :screen="screen" />
     <V49StatusScreen v-else-if="isStatus" :screen="screen" />
@@ -293,9 +313,11 @@ function submitSupport() {
     </section>
 
     <section v-else-if="screen.id === 2" class="v49-user-panel">
+      <h1>ผลการค้นหา</h1>
       <label>ค้นหาทุกหน้าและบริการ (ไม่แสดงเมนู Admin)<input v-model="search" type="search" placeholder="เกม บริการ หรือหน้าช่วยเหลือ"></label>
+      <ul v-if="searchItems.length"><li v-for="item in searchItems" :key="item.id"><RouterLink :to="{ path: `/preview/v49/${marketScreenIds[item.market]}`, query: { item: item.id } }">{{ item.title }} · ฿{{ (item.priceMinor / 100).toFixed(2) }}</RouterLink></li></ul>
       <ul v-if="filteredScreens.length"><li v-for="item in filteredScreens" :key="item.id"><RouterLink :to="item.path">{{ item.id }} · {{ item.title }}</RouterLink></li></ul>
-      <p v-else>{{ search.trim() ? 'ไม่พบรายการที่ตรงกับคำค้นหา' : 'กรอกคำค้นหาเพื่อดูผลลัพธ์' }}</p>
+      <p v-if="!filteredScreens.length && !searchItems.length">{{ search.trim() ? 'ไม่พบรายการที่ตรงกับคำค้นหา' : 'กรอกคำค้นหาเพื่อดูผลลัพธ์' }}</p>
     </section>
 
     <V49CustomerPortal v-else :screen="screen" />

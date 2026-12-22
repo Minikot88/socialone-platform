@@ -2,6 +2,7 @@
 import { computed, onDeactivated, reactive, ref, watch } from 'vue'
 import { Activity, ArrowDownToLine, BarChart3, ClipboardList, Coins, Database, Layers, Plus, UsersRound } from 'lucide-vue-next'
 import { adminDemoRows, adminPageNotes, adminSections, type AdminDemoRow, type AdminPageId } from './admin-data'
+import { adminRowsCsv } from './admin-csv'
 import { usePreviewCopy } from './preview-i18n'
 import { usePreviewPortalCopy } from './preview-portal-copy'
 import { usePreviewModuleCopy } from './preview-module-copy'
@@ -110,6 +111,15 @@ function changeStatus(row: AdminDemoRow) {
   row.updated = 'ตอนนี้'
   message.value = portalCopy('sampleSaved') + ' · ' + row.id
 }
+function exportRows() {
+  const url = URL.createObjectURL(new Blob(['\uFEFF', adminRowsCsv(visibleRows.value)], { type: 'text/csv;charset=utf-8' }))
+  const link = document.createElement('a')
+  link.href = url
+  link.download = `socialone-demo-${pageId.value}.csv`
+  link.click()
+  setTimeout(() => URL.revokeObjectURL(url), 1000)
+  message.value = portalCopy('previewExport')
+}
 </script>
 
 <template>
@@ -149,7 +159,7 @@ function changeStatus(row: AdminDemoRow) {
         <aside v-if="adminPageNotes[pageId]" class="preview-admin-note"><span aria-hidden="true">ⓘ</span>{{ pageId === 'system' ? portalCopy('sampleSystem') : pageId === 'analytics' ? t('adminCenter.analytics.simulatedNotice') : portalCopy('sampleMemory') }}</aside>
 
         <section class="preview-admin-panel" :aria-label="pageLabel">
-          <div class="preview-admin-panel-head"><div><h3>{{ overview ? adminChart.latest : adminChart.items }}</h3><p>{{ number.format(visibleRows.length) }}</p></div><button type="button" class="preview-admin-export" @click="message = portalCopy('previewExport')"><ArrowDownToLine :size="16" aria-hidden="true" /> {{ copy('export') }}</button></div>
+          <div class="preview-admin-panel-head"><div><h3>{{ overview ? adminChart.latest : adminChart.items }}</h3><p>{{ number.format(visibleRows.length) }}</p></div><button type="button" class="preview-admin-export" @click="exportRows"><ArrowDownToLine :size="16" aria-hidden="true" /> {{ copy('export') }}</button></div>
           <form class="preview-admin-filters" @submit.prevent>
             <label>{{ copy('search') }}<input v-model="search" type="search" :placeholder="copy('search')" autocomplete="off"></label>
             <label>{{ copy('status') }}<select v-model="statusFilter"><option v-for="status in statuses" :key="status" :value="status">{{ statusLabel(status) }}</option></select></label>

@@ -17,6 +17,10 @@
   background: var(--v49-bg);
 }
 
+.v49-page-heading { margin-block-end: 1rem; }
+.v49-page-heading p { margin: 0 0 .2rem; color: var(--v49-sub); font-size: .8rem; font-weight: 700; }
+.v49-page-heading h1 { margin: 0; font-size: clamp(1.5rem, 3vw, 2.25rem); line-height: 1.25; overflow-wrap: anywhere; }
+
 .preview-shell--dark .v49-canonical,
 .v49-canonical[data-v49-theme='dark'],
 .v49-review[data-v49-theme='dark'] {
