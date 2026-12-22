@@ -1,7 +1,7 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 
 const inventoryUrl = new URL('../../zip/socialone-handoff-v49/docs/screen-inventory.json', import.meta.url)
-const registryUrl = new URL('../src/v49/screen-registry.ts', import.meta.url)
+const registryUrl = new URL('../app/features/reference-review/v49/screen-registry.ts', import.meta.url)
 const outputUrl = new URL('../V49_ROUTE_MATRIX.md', import.meta.url)
 const inventory = JSON.parse(readFileSync(inventoryUrl, 'utf8'))
 const registry = readFileSync(registryUrl, 'utf8')
@@ -40,7 +40,7 @@ The twelve inline administration variants remain contexts inside the existing ca
 
 ## Maintenance
 
-Run \`pnpm --dir frontend v49:matrix\` after changing either the handoff inventory or \`src/v49/screen-registry.ts\`. Generation fails unless both sources still contain exactly 110 entries.
+Run \`pnpm --dir frontend v49:matrix\` after changing either the handoff inventory or \`app/features/reference-review/v49/screen-registry.ts\`. Generation fails unless both sources still contain exactly 110 entries.
 `
 
 writeFileSync(outputUrl, document)

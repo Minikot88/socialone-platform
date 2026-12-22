@@ -1,5 +1,24 @@
 # Architecture
 
+## Approved structure and migration mapping — 2026-12-22
+
+The approved targets are [technical architecture](SOCIALONE_TARGET_ARCHITECTURE_APPROVED.md) and [application architecture](SOCIALONE_APPLICATION_ARCHITECTURE_APPROVED.md). Only frontend source and documentation are changed in this phase.
+
+| Previous | Current or target | Status |
+| --- | --- | --- |
+| `frontend/src/pages` and programmatic Nuxt routes | `frontend/app/pages/[[locale]]`, `app/features/*/pages` | Nuxt file routes compose existing features; published business URLs and historical redirects remain data-driven |
+| `frontend/src/App.vue` | `app/layouts/default.vue`, `app/components/layout/StorefrontShell.vue` | Shared shell and account navigation |
+| `frontend/src/components`, `features`, `account` | `app/components`, `app/features` | Shared UI and feature components separated |
+| `frontend/src/services` | `app/adapters/http`, `app/adapters/mock`, `app/features/*/services`, `app/services` | HTTP, local fixtures and domain helpers separated |
+| `frontend/src/assets`, `locales`, `stores` | `app/assets`, `i18n/locales`, `app/stores` | Existing assets, translations and client state retained |
+| `frontend/src/main.ts`, `entry-server.ts` | `frontend/legacy/` | Compatibility tooling only; Nuxt owns application runtime |
+| FastAPI modules and SQLAlchemy/Alembic | `backend/src/modules`, `backend/prisma` | Deferred. Map each endpoint, table, revision, authorization and ledger invariant before authorized migration |
+| Celery and Redis | `backend/src/workers`, BullMQ and outbox/inbox | Deferred. Map task identities, retries and reconciliation before cutover |
+| Existing REST types | `packages/contracts`, `packages/api-client` | Deferred shared OpenAPI generation; current frontend HTTP adapter preserves the existing contract |
+| Existing infrastructure | `infrastructure/{docker,kubernetes,helm,argocd,monitoring,security,backup}` | Deferred. Map workloads, secrets, network policy, backup and rollback with owner approval |
+
+Root pnpm workspace and shared packages remain a future coordinated migration. Do not introduce empty directories for deferred modules. Frontend rollback uses the prior commit and unchanged API contract. Future data cutover requires verified backup, isolated restore, ledger reconciliation and backward-compatible migrations before switching traffic.
+
 ## Target transition baseline — 2026-12-22
 
 The active frontend is Nuxt 4, Vue 3 and TypeScript. Nuxt uses Vite, Tailwind CSS, the existing shadcn-vue/Reka components, Pinia, TanStack Query, VueUse, Motion for Vue, Nuxt Image and Nuxt i18n. VeeValidate and Zod validate utility input. The existing service worker and manifest retain the PWA update and offline behavior. Existing routes, assets and HTTP contracts remain in use under `/v4/`. The former Vite configuration is retained for compatibility checks and historical preview tooling.

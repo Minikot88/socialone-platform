@@ -2,16 +2,16 @@ import { flushPromises, mount } from '@vue/test-utils'
 import { shallowRef } from 'vue'
 import { createMemoryHistory, createRouter } from 'vue-router'
 import { expect, it, vi } from 'vitest'
-import Help from '../src/pages/Help.vue'
-import StorefrontSearch from '../src/components/StorefrontSearch.vue'
-import LocaleLink from '../src/components/LocaleLink.vue'
-import { makeI18n } from '../src/i18n'
-import { PublicKey, type PublicData } from '../src/public-data'
-import { api } from '../src/services/api'
+import Help from '../app/features/support/pages/Help.vue'
+import StorefrontSearch from '../app/components/StorefrontSearch.vue'
+import LocaleLink from '../app/components/navigation/LocaleLink.vue'
+import { makeI18n } from '../app/i18n'
+import { PublicKey, type PublicData } from '../app/public-data'
+import { api } from '../app/adapters/http/api'
 
-vi.mock('../src/stores/session', () => ({ useSession: () => ({ account: null }) }))
-vi.mock('../src/components/SupportDesk.vue', () => ({ default: { template: '<div />' } }))
-vi.mock('../src/services/api', () => ({ api: vi.fn() }))
+vi.mock('../app/stores/session', () => ({ useSession: () => ({ account: null }) }))
+vi.mock('../app/features/support/components/SupportDesk.vue', () => ({ default: { template: '<div />' } }))
+vi.mock('../app/adapters/http/api', () => ({ api: vi.fn() }))
 
 const dummy = { template: '<div />' }
 const faqData = (id: number | string): PublicData => ({

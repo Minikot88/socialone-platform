@@ -13,4 +13,9 @@ export default [
       'vue/multi-word-component-names': ['error', { ignores: ['Account', 'Content', 'Games', 'Help', 'Portal', 'Shop', 'Storefront', 'Button', 'Badge', 'Dialog', 'Skeleton', 'Sonner'] }],
     },
   },
+  {
+    // Nuxt derives route and layout names from their filenames.
+    files: ['app/pages/**/*.vue', 'app/layouts/**/*.vue'],
+    rules: { 'vue/multi-word-component-names': 'off' },
+  },
 ]

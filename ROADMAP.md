@@ -20,6 +20,12 @@
 # Target architecture transition — 2026-12-22
 
 1. Migrate the primary frontend to Nuxt 4 and retain the existing REST contract. Validate SSR, hydration, responsive layouts and user/admin workflows locally.
-2. Close the canonical screen and action gaps listed in [Nuxt acceptance](frontend/NUXT_TRANSITION_ACCEPTANCE.md).
+2. Close the canonical screen and action gaps listed in [Nuxt acceptance](frontend/NUXT_STRUCTURE_ACCEPTANCE.md).
 3. Obtain separate authorization for NestJS/Prisma and BullMQ migration. Rehearse contract compatibility and financial reconciliation before cutover.
 4. Plan Kubernetes, observability and recovery after application acceptance. See [architecture and rollback](ARCHITECTURE.md).
+# Approved architecture execution queue — 2026-12-22
+
+1. Complete Nuxt file-route, feature and adapter migration and verify local regressions.
+2. Close the remaining V49 visual and action gaps using the canonical inventory and 11,220-case matrix.
+3. After separate scope approval, map shared contracts, NestJS modules, Prisma migrations and BullMQ workers against existing API and data.
+4. After separate scope approval, implement infrastructure, recovery and security verification. No push or deployment in this phase.

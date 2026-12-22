@@ -1,7 +1,7 @@
 import { flushPromises } from '@vue/test-utils'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import type { App } from 'vue'
-import { createApplication } from '../src/app-factory'
+import { createApplication } from '../legacy/application'
 
 const assetBase = `/v4/assets/game-media/${'a'.repeat(64)}`
 const cover = `${assetBase}-960.webp`

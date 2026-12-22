@@ -1,13 +1,13 @@
 import { enableAutoUnmount, flushPromises, mount } from '@vue/test-utils'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { locales, makeI18n } from '../src/i18n'
-import { affiliatePriceLocales } from '../src/i18n/affiliate-price'
-import AffiliateAdmin from '../src/pages/AffiliateAdmin.vue'
+import { locales, makeI18n } from '../app/i18n'
+import { affiliatePriceLocales } from '../app/i18n/affiliate-price'
+import AffiliateAdmin from '../app/features/admin/pages/AffiliateAdmin.vue'
 
 const api = vi.hoisted(() => vi.fn())
 const session = vi.hoisted(() => ({ account: { permissions: ['catalog'] as string[], csrf: 'csrf-test' } }))
-vi.mock('../src/services/api', () => ({ api }))
-vi.mock('../src/stores/session', () => ({ useSession: () => session }))
+vi.mock('../app/adapters/http/api', () => ({ api }))
+vi.mock('../app/stores/session', () => ({ useSession: () => session }))
 
 const published = {
   id: 3, title: 'Fixture keyboard', type: 'gear', state: 'published', category: 'Accessories',

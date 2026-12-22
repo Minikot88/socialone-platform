@@ -1,10 +1,10 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import ProviderOperations from '../src/components/ProviderOperations.vue'
-import { api } from '../src/services/api'
+import ProviderOperations from '../app/features/admin/components/ProviderOperations.vue'
+import { api } from '../app/adapters/http/api'
 
-vi.mock('../src/services/api', () => ({ api: vi.fn() }))
-vi.mock('../src/stores/session', () => ({ useSession: () => ({ account: { csrf: 'fixture-csrf' } }) }))
+vi.mock('../app/adapters/http/api', () => ({ api: vi.fn() }))
+vi.mock('../app/stores/session', () => ({ useSession: () => ({ account: { csrf: 'fixture-csrf' } }) }))
 
 const mockApi = vi.mocked(api)
 const snapshot = {

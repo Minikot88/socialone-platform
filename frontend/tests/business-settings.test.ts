@@ -1,10 +1,10 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { expect, it, vi } from 'vitest'
-import BusinessSettings from '../src/components/BusinessSettings.vue'
-import { api } from '../src/services/api'
+import BusinessSettings from '../app/features/admin/components/BusinessSettings.vue'
+import { api } from '../app/adapters/http/api'
 
-vi.mock('../src/services/api', () => ({ api: vi.fn() }))
-vi.mock('../src/stores/session', () => ({ useSession: () => ({ account: { csrf: 'test-csrf', permissions: ['finance'] } }) }))
+vi.mock('../app/adapters/http/api', () => ({ api: vi.fn() }))
+vi.mock('../app/stores/session', () => ({ useSession: () => ({ account: { csrf: 'test-csrf', permissions: ['finance'] } }) }))
 
 const initial = {
   minimum_markup_bps: 0, checkout_fee_bps: 0, checkin_points: 1, referral_points: 1,

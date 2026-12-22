@@ -1,24 +1,24 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import Portal from '../src/pages/Portal.vue'
-import { makeI18n } from '../src/i18n'
-import { api } from '../src/services/api'
+import Portal from '../app/features/admin-operations/pages/Portal.vue'
+import { makeI18n } from '../app/i18n'
+import { api } from '../app/adapters/http/api'
 
 const state = vi.hoisted(() => ({
   account: { role: 'customer', name: 'Test account', membership: 'Member', balance: 12500, csrf: 'fixture-csrf', permissions: [] },
   refresh: vi.fn(),
 }))
-vi.mock('../src/services/api', async importOriginal => {
-  const actual = await importOriginal<typeof import('../src/services/api')>()
+vi.mock('../app/adapters/http/api', async importOriginal => {
+  const actual = await importOriginal<typeof import('../app/adapters/http/api')>()
   return { ...actual, api: vi.fn(), money: (amount: number) => `${amount / 100} THB` }
 })
-vi.mock('../src/stores/session', async () => {
+vi.mock('../app/stores/session', async () => {
   const { reactive } = await import('vue')
   const session = reactive(state)
   return { useSession: () => session }
 })
 vi.mock('vue-router', () => ({ useRoute: () => ({ query: {} }) }))
-vi.mock('../src/components/WalletDeposits.vue', () => ({ default: { template: '<div data-test="wallet-deposits" />' } }))
+vi.mock('../app/features/admin/components/WalletDeposits.vue', () => ({ default: { template: '<div data-test="wallet-deposits" />' } }))
 
 const mockApi = vi.mocked(api)
 const setEnvironment = (port: string, fixtures: boolean) => {

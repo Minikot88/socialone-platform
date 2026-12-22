@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { createPinia, setActivePinia } from 'pinia'
-import { useRecentShopViews } from '../src/stores/recent-shop-views'
+import { useRecentShopViews } from '../app/stores/recent-shop-views'
 
 describe('volatile recent shop views', () => {
   beforeEach(() => setActivePinia(createPinia()))

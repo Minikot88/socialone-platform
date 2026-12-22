@@ -17,12 +17,14 @@
     ],
     "paths": {
       "@/*": [
-        "./src/*"
+        "./app/*"
       ]
     }
   },
+  "exclude": ["app/pages/**", "app/plugins/**", "app/router.options.ts", "app/app.vue", "app/layouts/**"],
   "include": [
-    "src/**/*.ts",
-    "src/**/*.vue"
+    "app/**/*.ts",
+    "app/**/*.vue",
+    "legacy/**/*.ts"
   ]
 }

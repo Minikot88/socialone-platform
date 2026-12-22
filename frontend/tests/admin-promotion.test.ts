@@ -1,11 +1,11 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import AdminRecordForm from '../src/components/AdminRecordForm.vue'
-import { api } from '../src/services/api'
-import { makeI18n } from '../src/i18n'
+import AdminRecordForm from '../app/features/admin/components/AdminRecordForm.vue'
+import { api } from '../app/adapters/http/api'
+import { makeI18n } from '../app/i18n'
 
-vi.mock('../src/services/api', () => ({ api: vi.fn(), money: (amount: number) => String(amount / 100) }))
-vi.mock('../src/stores/session', () => ({ useSession: () => ({ account: { csrf: 'fixture-csrf', permissions: ['finance'] } }) }))
+vi.mock('../app/adapters/http/api', () => ({ api: vi.fn(), money: (amount: number) => String(amount / 100) }))
+vi.mock('../app/stores/session', () => ({ useSession: () => ({ account: { csrf: 'fixture-csrf', permissions: ['finance'] } }) }))
 const mockApi = vi.mocked(api)
 
 const mountPackage = async () => mount(AdminRecordForm, {
@@ -37,7 +37,7 @@ describe('Admin package promotion clearing', () => {
     page.unmount()
   })
 })
-import ProviderCatalog from '../src/components/ProviderCatalog.vue'
+import ProviderCatalog from '../app/features/admin/components/ProviderCatalog.vue'
 
 const fixturePackage = (promotion: number | null) => ({
   id: 1, game_name: 'Fixture game', name: 'Fixture package', source: 'fixture',

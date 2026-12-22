@@ -1,11 +1,11 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import CustomerDashboard from '../src/pages/CustomerDashboard.vue'
-import { makeI18n } from '../src/i18n'
-import { api } from '../src/services/api'
+import CustomerDashboard from '../app/features/customer/pages/CustomerDashboard.vue'
+import { makeI18n } from '../app/i18n'
+import { api } from '../app/adapters/http/api'
 
-vi.mock('../src/services/api', async importOriginal => {
-  const actual = await importOriginal<typeof import('../src/services/api')>()
+vi.mock('../app/adapters/http/api', async importOriginal => {
+  const actual = await importOriginal<typeof import('../app/adapters/http/api')>()
   return { ...actual, api: vi.fn(), money: (amount: number) => `${amount / 100} THB` }
 })
 

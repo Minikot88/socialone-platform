@@ -2,15 +2,15 @@ import { flushPromises, mount } from '@vue/test-utils'
 import { shallowRef } from 'vue'
 import { createMemoryHistory, createRouter } from 'vue-router'
 import { expect, it, vi } from 'vitest'
-import GameDetail from '../src/pages/GameDetail.vue'
-import StorefrontSearch from '../src/components/StorefrontSearch.vue'
-import LocaleLink from '../src/components/LocaleLink.vue'
-import { makeI18n } from '../src/i18n'
-import { PublicKey, type PublicData } from '../src/public-data'
+import GameDetail from '../app/features/game-topup/pages/GameDetail.vue'
+import StorefrontSearch from '../app/components/StorefrontSearch.vue'
+import LocaleLink from '../app/components/navigation/LocaleLink.vue'
+import { makeI18n } from '../app/i18n'
+import { PublicKey, type PublicData } from '../app/public-data'
 
 const apiMock = vi.hoisted(() => vi.fn())
-vi.mock('../src/services/api', () => ({ api: apiMock, money: (amount: number) => `฿${amount}` }))
-vi.mock('../src/stores/session', () => ({ useSession: () => ({ account: null }) }))
+vi.mock('../app/adapters/http/api', () => ({ api: apiMock, money: (amount: number) => `฿${amount}` }))
+vi.mock('../app/stores/session', () => ({ useSession: () => ({ account: null }) }))
 
 const dummy = { template: '<div />' }
 const gameData = (id = 17): PublicData => ({

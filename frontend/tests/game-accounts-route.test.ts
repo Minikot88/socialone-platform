@@ -1,12 +1,12 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { describe, expect, it, vi } from 'vitest'
 import { createMemoryHistory, createRouter } from 'vue-router'
-import GameAccounts from '../src/pages/GameAccounts.vue'
+import GameAccounts from '../app/features/game-accounts/pages/GameAccounts.vue'
 
-vi.mock('../src/components/GameAccountClassifieds.vue', () => ({
+vi.mock('../app/features/game-accounts/components/GameAccountClassifieds.vue', () => ({
   default: { template: '<div data-view="sample-classifieds" />' },
 }))
-vi.mock('../src/pages/PublishedGameAccounts.vue', () => ({
+vi.mock('../app/features/game-accounts/pages/PublishedGameAccounts.vue', () => ({
   __esModule: true,
   default: { template: '<div data-view="published-classifieds" />' },
 }))

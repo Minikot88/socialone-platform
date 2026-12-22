@@ -6,18 +6,18 @@ import { createPinia } from 'pinia'
 import { defineComponent, shallowRef } from 'vue'
 import { createMemoryHistory, createRouter } from 'vue-router'
 import { expect, it, vi } from 'vitest'
-import App from '../src/App.vue'
-import CompactMarketNavigation from '../src/components/CompactMarketNavigation.vue'
-import LocaleLink from '../src/components/LocaleLink.vue'
-import { makeI18n } from '../src/i18n'
-import Storefront from '../src/pages/Storefront.vue'
-import { PublicKey, type PublicData } from '../src/public-data'
+import App from '../app/components/layout/StorefrontShell.vue'
+import CompactMarketNavigation from '../app/components/navigation/CompactMarketNavigation.vue'
+import LocaleLink from '../app/components/navigation/LocaleLink.vue'
+import { makeI18n } from '../app/i18n'
+import Storefront from '../app/features/catalog/pages/Storefront.vue'
+import { PublicKey, type PublicData } from '../app/public-data'
 
 const fixturePage = defineComponent({ template: '<div />' })
 const marketPaths = ['/games', '/services', '/game-accounts', '/offers/gear', '/offers/membership']
-const marketNavigationCss = readFileSync(new NodeURL('../src/components/market-navigation.css', import.meta.url), 'utf8')
+const marketNavigationCss = readFileSync(new NodeURL('../app/components/navigation/market-navigation.css', import.meta.url), 'utf8')
 
-vi.mock('../src/services/api', () => ({
+vi.mock('../app/adapters/http/api', () => ({
   api: vi.fn(async () => ({ user: null })), money: vi.fn(), observeUnauthorized: vi.fn(),
 }))
 

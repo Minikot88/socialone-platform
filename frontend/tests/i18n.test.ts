@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { defineComponent, h } from 'vue'
-import { locales, localeCode, makeI18n, messagesFor, localizedPath, stripLocale } from '../src/i18n'
-import { money } from '../src/services/api'
+import { locales, localeCode, makeI18n, messagesFor, localizedPath, stripLocale } from '../app/i18n'
+import { money } from '../app/adapters/http/api'
 
 describe('Request-scoped localization', () => {
  it('isolates concurrent SSR locale instances and keeps Thai as the configured fallback', async () => {

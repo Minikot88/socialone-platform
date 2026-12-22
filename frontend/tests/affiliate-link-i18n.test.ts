@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { locales, messagesFor } from '../src/i18n'
-import source from '../src/locales/th/affiliateAdmin.json'
+import { locales, messagesFor } from '../app/i18n'
+import source from '../i18n/locales/th/affiliateAdmin.json'
 
 const english = {
   linkPolicy: 'Domain policy',

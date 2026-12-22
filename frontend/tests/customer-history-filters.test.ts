@@ -1,13 +1,13 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { makeI18n } from '../src/i18n'
-import CustomerHistory from '../src/pages/CustomerHistory.vue'
-import { api } from '../src/services/api'
+import { makeI18n } from '../app/i18n'
+import CustomerHistory from '../app/features/orders/pages/CustomerHistory.vue'
+import { api } from '../app/adapters/http/api'
 
-vi.mock('../src/services/api', async importOriginal => ({
-  ...await importOriginal<typeof import('../src/services/api')>(), api: vi.fn(),
+vi.mock('../app/adapters/http/api', async importOriginal => ({
+  ...await importOriginal<typeof import('../app/adapters/http/api')>(), api: vi.fn(),
 }))
-vi.mock('../src/stores/session', () => ({ useSession: () => ({ account: null }) }))
+vi.mock('../app/stores/session', () => ({ useSession: () => ({ account: null }) }))
 
 const request = vi.mocked(api)
 const social = { reference: '1', kind: 'social', name: 'Social order', status: 'completed', amount: 1000, created: '2026-12-10T17:00:00Z' }

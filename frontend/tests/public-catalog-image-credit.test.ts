@@ -1,14 +1,14 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { createMemoryHistory, createRouter } from 'vue-router'
 import { vi, expect, it } from 'vitest'
-import { makeI18n } from '../src/i18n'
-import PublicCatalog from '../src/pages/PublicCatalog.vue'
-import LocaleLink from '../src/components/LocaleLink.vue'
-import { PublicKey, type PublicData } from '../src/public-data'
+import { makeI18n } from '../app/i18n'
+import PublicCatalog from '../app/features/catalog/pages/PublicCatalog.vue'
+import LocaleLink from '../app/components/navigation/LocaleLink.vue'
+import { PublicKey, type PublicData } from '../app/public-data'
 import { shallowRef } from 'vue'
 
-vi.mock('../src/services/api', async importOriginal => ({
-  ...await importOriginal<typeof import('../src/services/api')>(),
+vi.mock('../app/adapters/http/api', async importOriginal => ({
+  ...await importOriginal<typeof import('../app/adapters/http/api')>(),
   api: vi.fn(),
 }))
 

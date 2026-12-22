@@ -1,16 +1,16 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import ShopCart from '../src/components/ShopCart.vue'
-import { api } from '../src/services/api'
-import { makeI18n } from '../src/i18n'
-import { sampleLabel } from '../src/services/sample-label'
+import ShopCart from '../app/features/cart/components/ShopCart.vue'
+import { api } from '../app/adapters/http/api'
+import { makeI18n } from '../app/i18n'
+import { sampleLabel } from '../app/services/sample-label'
 
-vi.mock('../src/services/api', () => ({
+vi.mock('../app/adapters/http/api', () => ({
   api: vi.fn(),
   displayLocale: () => 'th',
   money: (amount: number) => String(amount / 100),
 }))
-vi.mock('../src/stores/session', () => ({ useSession: () => ({ account: { csrf: 'fixture-csrf', balance: 5000 }, refresh: vi.fn() }) }))
+vi.mock('../app/stores/session', () => ({ useSession: () => ({ account: { csrf: 'fixture-csrf', balance: 5000 }, refresh: vi.fn() }) }))
 const mockApi = vi.mocked(api)
 const cart = { items: [{ id: 1, name: 'Synthetic product', price: 1000, quantity: 1, stock: 1 }] }
 const quote = { ...cart, quote_hash: 'a'.repeat(64), subtotal: 1000, total: 900, discount: 100, coupon: '' }

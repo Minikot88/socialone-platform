@@ -1,9 +1,9 @@
 import { afterEach, expect, it, vi } from 'vitest'
 import type { App } from 'vue'
-import { createApplication, storefrontLocation } from '../src/app-factory'
-import { render } from '../src/entry-server'
-import type { PublicData } from '../src/public-data'
-import { loadWebsiteSettings } from '../src/services/website'
+import { createApplication, storefrontLocation } from '../legacy/application'
+import { render } from '../legacy/entry-server'
+import type { PublicData } from '../app/public-data'
+import { loadWebsiteSettings } from '../app/services/website'
 
 const snapshot: PublicData = {
   locale: 'th', page: 'home', fixtures: true, canonical_path: '',

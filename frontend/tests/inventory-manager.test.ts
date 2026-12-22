@@ -1,12 +1,12 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import InventoryManager from '../src/components/InventoryManager.vue'
-import { api } from '../src/services/api'
-import { locales, makeI18n, messagesFor } from '../src/i18n'
+import InventoryManager from '../app/features/admin/components/InventoryManager.vue'
+import { api } from '../app/adapters/http/api'
+import { locales, makeI18n, messagesFor } from '../app/i18n'
 
-vi.mock('../src/services/api', () => ({ api: vi.fn() }))
-vi.mock('../src/services/market', () => ({ thaiDate: (value: string) => `localized:${value}` }))
-vi.mock('../src/stores/session', () => ({ useSession: () => ({ account: { csrf: 'fixture-csrf' } }) }))
+vi.mock('../app/adapters/http/api', () => ({ api: vi.fn() }))
+vi.mock('../app/services/market', () => ({ thaiDate: (value: string) => `localized:${value}` }))
+vi.mock('../app/stores/session', () => ({ useSession: () => ({ account: { csrf: 'fixture-csrf' } }) }))
 
 const mockApi = vi.mocked(api)
 const row = (id: number) => ({ id, order_id: null, withdrawn: false, reserved: false,

@@ -1,16 +1,16 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { defineComponent, reactive } from 'vue'
-import AdminMarket from '../src/pages/AdminMarket.vue'
-import { api } from '../src/services/api'
-import { locales, makeI18n, messagesFor } from '../src/i18n'
+import AdminMarket from '../app/features/admin/pages/AdminMarket.vue'
+import { api } from '../app/adapters/http/api'
+import { locales, makeI18n, messagesFor } from '../app/i18n'
 
 const state = vi.hoisted(() => ({
   account: { csrf: 'test-csrf', permissions: [] as string[] },
   query: { tab: '', record: 'record:keep' },
 }))
-vi.mock('../src/services/api', () => ({ api: vi.fn(), money: (amount: number) => String(amount / 100) }))
-vi.mock('../src/stores/session', async () => {
+vi.mock('../app/adapters/http/api', () => ({ api: vi.fn(), money: (amount: number) => String(amount / 100) }))
+vi.mock('../app/stores/session', async () => {
   const { reactive } = await import('vue')
   const session = reactive(state)
   return { useSession: () => session }

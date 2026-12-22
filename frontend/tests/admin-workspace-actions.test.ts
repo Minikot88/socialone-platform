@@ -1,11 +1,11 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { createPinia } from 'pinia'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import AdminCenter from '../src/pages/AdminCenter.vue'
-import AdminMarket from '../src/pages/AdminMarket.vue'
-import AdminRecordForm from '../src/components/AdminRecordForm.vue'
-import { api } from '../src/services/api'
-import { makeI18n } from '../src/i18n'
+import AdminCenter from '../app/features/admin/pages/AdminCenter.vue'
+import AdminMarket from '../app/features/admin/pages/AdminMarket.vue'
+import AdminRecordForm from '../app/features/admin/components/AdminRecordForm.vue'
+import { api } from '../app/adapters/http/api'
+import { makeI18n } from '../app/i18n'
 
 const mocks = vi.hoisted(() => ({
   api: vi.fn(),
@@ -13,8 +13,8 @@ const mocks = vi.hoisted(() => ({
   replace: vi.fn(),
   confirm: vi.fn(() => true),
 }))
-vi.mock('../src/services/api', () => ({ api: mocks.api, money: (amount: number) => String(amount) }))
-vi.mock('../src/stores/session', () => ({ useSession: () => ({ account: { csrf: 'fixture-csrf', permissions: ['catalog', 'finance'] } }) }))
+vi.mock('../app/adapters/http/api', () => ({ api: mocks.api, money: (amount: number) => String(amount) }))
+vi.mock('../app/stores/session', () => ({ useSession: () => ({ account: { csrf: 'fixture-csrf', permissions: ['catalog', 'finance'] } }) }))
 vi.mock('vue-router', () => ({ useRoute: () => mocks.route, useRouter: () => ({ replace: mocks.replace }) }))
 
 const apiMock = vi.mocked(api)

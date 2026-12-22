@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it } from 'vitest'
-import { localCatalogResponse } from '../src/services/local-catalog'
-import { localAdminResponse } from '../src/services/local-admin'
-import { localCustomerResponse } from '../src/services/local-customer'
-import { localAffiliateResponse } from '../src/services/local-affiliate'
+import { localCatalogResponse } from '../app/adapters/mock/local-catalog'
+import { localAdminResponse } from '../app/adapters/mock/local-admin'
+import { localCustomerResponse } from '../app/adapters/mock/local-customer'
+import { localAffiliateResponse } from '../app/adapters/mock/local-affiliate'
 
 beforeEach(() => { localStorage.clear(); sessionStorage.clear() })
 describe('isolated local acceptance data', () => {

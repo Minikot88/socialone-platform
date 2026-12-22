@@ -7,7 +7,7 @@ import {
   queryClassifiedListings,
   relatedClassifiedListings,
   type ClassifiedFilters,
-} from '../src/services/game-account-classifieds'
+} from '../app/features/game-accounts/services/game-account-classifieds'
 
 const query = (filters: Partial<ClassifiedFilters> = {}) => queryClassifiedListings({ ...defaultClassifiedFilters, ...filters })
 

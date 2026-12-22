@@ -1,9 +1,9 @@
 import { expect, it, vi } from 'vitest'
-import { render } from '../src/entry-server'
-import type { PublicData } from '../src/public-data'
+import { render } from '../legacy/entry-server'
+import type { PublicData } from '../app/public-data'
 
 const apiCall = vi.hoisted(() => vi.fn())
-vi.mock('../src/services/api', () => ({ api: apiCall }))
+vi.mock('../app/adapters/http/api', () => ({ api: apiCall }))
 
 const privateAccountId = 'private-account-id-ssr-sentinel-918273'
 

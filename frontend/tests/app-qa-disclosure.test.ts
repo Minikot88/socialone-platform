@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-const appPacks = import.meta.glob('../src/locales/*/app.json', {
+const appPacks = import.meta.glob('../i18n/locales/*/app.json', {
   eager: true,
   import: 'default',
 }) as Record<string, Record<string, string>>
@@ -17,9 +17,9 @@ describe('localized app QA disclosure', () => {
   })
 
   it('uses the approved Thai and English wording', () => {
-    expect(appPacks['../src/locales/th/app.json']['001'])
+    expect(appPacks['../i18n/locales/th/app.json']['001'])
       .toBe('QA · แค็ตตาล็อกและข้อมูลตัวอย่าง · ไม่มีธุรกรรมจริง')
-    expect(appPacks['../src/locales/en/app.json']['001'])
+    expect(appPacks['../i18n/locales/en/app.json']['001'])
       .toBe('QA · Catalog and sample data · No live transactions')
   })
 })

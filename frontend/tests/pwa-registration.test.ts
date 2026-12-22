@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { createPwaReloadGate, pwaRegistrationOptions } from '../src/services/pwa-registration'
+import { createPwaReloadGate, pwaRegistrationOptions } from '../app/services/pwa-registration'
 
 describe('PWA scope and secure-context registration', () => {
   it('registers under the V4 path for Main and QA localhost targets only', () => {

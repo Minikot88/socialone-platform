@@ -1,8 +1,8 @@
 import { mount } from '@vue/test-utils'
 import { createPinia } from 'pinia'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import V49CanonicalScreen from '../src/v49/V49CanonicalScreen.vue'
-import { v49Screens } from '../src/v49/screen-registry'
+import V49CanonicalScreen from '../app/features/reference-review/v49/V49CanonicalScreen.vue'
+import { v49Screens } from '../app/features/reference-review/v49/screen-registry'
 
 const global = () => ({
   plugins: [createPinia()],

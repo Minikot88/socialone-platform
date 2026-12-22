@@ -1,13 +1,13 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { locales, makeI18n } from '../src/i18n'
-import { affiliateSourceLocales } from '../src/i18n/affiliate-sources'
-import AffiliateSources from '../src/components/AffiliateSources.vue'
-import { useSession } from '../src/stores/session'
+import { locales, makeI18n } from '../app/i18n'
+import { affiliateSourceLocales } from '../app/i18n/affiliate-sources'
+import AffiliateSources from '../app/features/admin/components/AffiliateSources.vue'
+import { useSession } from '../app/stores/session'
 
 const apiMock = vi.hoisted(() => vi.fn())
-vi.mock('../src/services/api', () => ({ api: apiMock }))
+vi.mock('../app/adapters/http/api', () => ({ api: apiMock }))
 
 const baseKeys = Object.keys(affiliateSourceLocales.th).sort()
 

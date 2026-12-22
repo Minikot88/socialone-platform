@@ -4,19 +4,19 @@ import { createPinia } from 'pinia'
 import { defineComponent } from 'vue'
 import { createMemoryHistory, createRouter } from 'vue-router'
 import { describe, expect, it, vi } from 'vitest'
-import HomepageMarketCards from '../src/components/HomepageMarketCards.vue'
-import LocaleLink from '../src/components/LocaleLink.vue'
-import SharedHeader from '../src/components/SharedHeader.vue'
-import { isMarketPathActive, marketNavigation } from '../src/components/market-navigation'
-import { makeI18n } from '../src/i18n'
-import { websiteSettings } from '../src/services/website'
+import HomepageMarketCards from '../app/components/HomepageMarketCards.vue'
+import LocaleLink from '../app/components/navigation/LocaleLink.vue'
+import SharedHeader from '../app/components/layout/SharedHeader.vue'
+import { isMarketPathActive, marketNavigation } from '../app/components/navigation/market-navigation'
+import { makeI18n } from '../app/i18n'
+import { websiteSettings } from '../app/services/website'
 
-vi.mock('../src/services/api', () => ({ api: vi.fn(async () => ({ value: {} })), money: vi.fn() }))
+vi.mock('../app/adapters/http/api', () => ({ api: vi.fn(async () => ({ value: {} })), money: vi.fn() }))
 
 const source = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8')
-const storefront = source('../src/pages/Storefront.vue')
-const styles = source('../src/components/market-navigation.css')
-const headerStyles = source('../src/styles.css')
+const storefront = source('../app/features/catalog/pages/Storefront.vue')
+const styles = source('../app/components/navigation/market-navigation.css')
+const headerStyles = source('../app/assets/css/styles.css')
 
 describe('five-market navigation', () => {
   it('shares five distinct destinations between the two presentations', () => {
@@ -25,12 +25,12 @@ describe('five-market navigation', () => {
       ['/offers/gear', 'marketGear'], ['/offers/membership', 'marketMembership'],
     ])
     expect(storefront).toContain('<HomepageMarketCards')
-    expect(source('../src/components/SharedHeader.vue')).toContain('<CompactMarketNavigation')
-    expect(source('../src/App.vue')).toContain('<SharedHeader')
+    expect(source('../app/components/layout/SharedHeader.vue')).toContain('<CompactMarketNavigation')
+    expect(source('../app/components/layout/StorefrontShell.vue')).toContain('<SharedHeader')
   })
 
   it('keeps the homepage market cards distinct from compact navigation inside markets', () => {
-    const header = source('../src/components/SharedHeader.vue')
+    const header = source('../app/components/layout/SharedHeader.vue')
     expect(header).toContain('<CompactMarketNavigation v-if="currentPath !== \'/\'"')
     expect(header).toContain('class="mobile-market-dock"')
     expect(headerStyles).toContain('.internal-navigation .store-nav')
@@ -110,7 +110,7 @@ describe('five-market navigation', () => {
   it('provides the new market label and truthful empty status in every supported locale', () => {
     const locales = ['th', 'en', 'zh-hans', 'zh-hant', 'ja', 'ko', 'vi', 'id', 'ms', 'es', 'pt', 'fr', 'de', 'ar']
     for (const locale of locales) {
-      const common = JSON.parse(source(`../src/locales/${locale}/common.json`)) as Record<string, string>
+      const common = JSON.parse(source(`../i18n/locales/${locale}/common.json`)) as Record<string, string>
       expect(common.gameAccountsTitle, `${locale} title`).toBeTruthy()
       expect(common.gameAccountsUnavailable, `${locale} empty status`).toBeTruthy()
       for (const key of [
@@ -123,10 +123,10 @@ describe('five-market navigation', () => {
   })
 
   it('keeps the sample classifieds and published listings on the existing unindexed account route', () => {
-    const appFactory = source('../src/app-factory.ts')
-    const page = source('../src/pages/GameAccounts.vue')
-    const sample = source('../src/components/GameAccountClassifieds.vue')
-    const published = source('../src/pages/PublishedGameAccounts.vue')
+    const appFactory = source('../legacy/application.ts')
+    const page = source('../app/features/game-accounts/pages/GameAccounts.vue')
+    const sample = source('../app/features/game-accounts/components/GameAccountClassifieds.vue')
+    const published = source('../app/features/game-accounts/pages/PublishedGameAccounts.vue')
     const backend = source('../../backend/app/api/v1/international.py')
     const ssr = source('../ssr-server.mjs')
     expect(appFactory).toContain("path: 'game-accounts'")

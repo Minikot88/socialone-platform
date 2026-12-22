@@ -1,12 +1,12 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { createI18n } from 'vue-i18n'
-import AdminRecordForm from '../src/components/AdminRecordForm.vue'
-import { api } from '../src/services/api'
-import { couponRuleLocales, couponRules } from '../src/locales/couponRules'
+import AdminRecordForm from '../app/features/admin/components/AdminRecordForm.vue'
+import { api } from '../app/adapters/http/api'
+import { couponRuleLocales, couponRules } from '../app/i18n/couponRules'
 
-vi.mock('../src/services/api', () => ({ api: vi.fn() }))
-vi.mock('../src/stores/session', () => ({ useSession: () => ({ account: { csrf: 'test', permissions: ['finance'] } }) }))
+vi.mock('../app/adapters/http/api', () => ({ api: vi.fn() }))
+vi.mock('../app/stores/session', () => ({ useSession: () => ({ account: { csrf: 'test', permissions: ['finance'] } }) }))
 beforeEach(() => vi.spyOn(window, 'confirm').mockReturnValue(true))
 afterEach(() => vi.restoreAllMocks())
 

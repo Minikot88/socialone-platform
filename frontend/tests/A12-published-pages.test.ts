@@ -1,11 +1,11 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { beforeEach, expect, it, vi } from 'vitest'
-import PublishedPages from '../src/components/PublishedPages.vue'
-import { api } from '../src/services/api'
-import { makeI18n, locales } from '../src/i18n'
+import PublishedPages from '../app/components/PublishedPages.vue'
+import { api } from '../app/adapters/http/api'
+import { makeI18n, locales } from '../app/i18n'
 
 const state = vi.hoisted(() => ({ api: vi.fn(), route: { params: { slug:'rights-page', locale:'en' } } }))
-vi.mock('../src/services/api', () => ({ api: state.api }))
+vi.mock('../app/adapters/http/api', () => ({ api: state.api }))
 vi.mock('vue-router', () => ({ useRoute: () => state.route }))
 const mockApi = vi.mocked(api)
 const localeLink = { props:['to'], template:'<a :href="typeof to === \'string\' ? to : to.path"><slot /></a>' }

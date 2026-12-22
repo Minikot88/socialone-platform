@@ -1,7 +1,7 @@
 import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
-import { makeI18n } from '../src/i18n'
-import PreviewAdmin from '../src/preview/PreviewAdmin.vue'
+import { makeI18n } from '../app/i18n'
+import PreviewAdmin from '../app/features/reference-review/preview/PreviewAdmin.vue'
 
 describe('Admin Preview records', () => {
   it('keeps draft records in the preview and removes them only after confirmation', async () => {

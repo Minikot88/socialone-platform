@@ -1,5 +1,13 @@
 # SOCIALONE — MASTER DEVELOPMENT & ARCHITECTURE MIGRATION V4
 
+## Approved application structure — 2026-12-22
+
+[Target Architecture](SOCIALONE_TARGET_ARCHITECTURE_APPROVED.md) และ [Application Architecture](SOCIALONE_APPLICATION_ARCHITECTURE_APPROVED.md) เป็นข้อกำหนดที่ Owner อนุมัติแล้ว รอบนี้ดำเนินงานเฉพาะ Frontend และเอกสารควบคุม
+
+Nuxt ใช้ `app/pages` สำหรับเส้นทางจริง `app/layouts` สำหรับ shell, `app/features` สำหรับ UI และบริการรายฟีเจอร์, `app/adapters/http` สำหรับ REST, `app/adapters/mock` สำหรับข้อมูลทดสอบเฉพาะ loopback และ `i18n/locales` สำหรับคำแปล รักษา Canonical ID 1–110 และสัญญา API เดิมไว้
+
+Backend, Database, Provider และ Infrastructure รออนุมัติขอบเขตดำเนินงานแยก ดู mapping และ rollback ใน [ARCHITECTURE.md](ARCHITECTURE.md) สถานะ Visual/Action Parity ยัง PARTIAL ตาม [รายงาน](frontend/NUXT_STRUCTURE_ACCEPTANCE.md) ห้ามสร้าง Master V5
+
 ## Target Architecture Transition — 22 ธันวาคม 2569
 
 คำสั่งรอบนี้ให้เปลี่ยน Frontend หลักเป็น Nuxt 4, Vue 3 และ TypeScript บน `main` โดยรักษา Canonical ID 1–110 และประวัติด้านล่างไว้ ใช้ Pinia, TanStack Query, Tailwind, shadcn-vue, Zod, VeeValidate, VueUse, Motion for Vue, Nuxt Image และ Nuxt i18n ร่วมกับ PWA เดิม ตรวจรับบนเครื่องเท่านั้น
@@ -8,7 +16,7 @@
 - เป้าหมายระยะถัดไปคือ Node.js LTS, NestJS/Fastify, Prisma, PostgreSQL และ BullMQ แบบ modular monolith ใช้ outbox/inbox, idempotency, ledger แบบ double-entry และ reconciliation ก่อนเปลี่ยนระบบการเงิน
 - Kubernetes, R2/CDN, observability, security scanners และระบบสำรองข้อมูลเป็นแผนระยะถัดไป ต้องได้รับขอบเขตดำเนินงานแยก ไม่มีการแก้ Backend, Database, Provider API หรือ Infrastructure ในรอบนี้
 - ใช้ API เดิมผ่าน frontend adapter การ render ฝั่ง server ใช้ public snapshot เมื่อกำหนด `NUXT_SOCIALONE_API_ORIGIN` เท่านั้น ตั้ง `NUXT_SOCIALONE_PUBLIC_ORIGIN` สำหรับ canonical URL ที่อนุมัติไว้ ค่าเริ่มต้นเป็น noindex
-- อ่านแผนย้ายและย้อนกลับใน [ARCHITECTURE.md](ARCHITECTURE.md) และผลตรวจรับตามหลักฐานใน [รายงาน Nuxt](frontend/NUXT_TRANSITION_ACCEPTANCE.md) การจับคู่ Canonical ID ใน [รายการตรวจ](frontend/qa/canonical-targets.json) เป็นบริบทสำหรับทดสอบ สถานะ candidate ยังต้องตรวจความครบถ้วนรายหน้าและราย Action
+- อ่านแผนย้ายและย้อนกลับใน [ARCHITECTURE.md](ARCHITECTURE.md) และผลตรวจรับตามหลักฐานใน [รายงาน Nuxt](frontend/NUXT_STRUCTURE_ACCEPTANCE.md) การจับคู่ Canonical ID ใน [รายการตรวจ](frontend/qa/canonical-targets.json) เป็นบริบทสำหรับทดสอบ สถานะ candidate ยังต้องตรวจความครบถ้วนรายหน้าและราย Action
 
 เก็บประวัติเดิมทั้งหมดต่อจากส่วนนี้ ห้าม push หรือ deploy ในรอบนี้
 

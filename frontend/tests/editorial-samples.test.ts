@@ -4,21 +4,21 @@ import { createPinia } from 'pinia'
 import { createSSRApp, defineComponent, shallowRef } from 'vue'
 import { createMemoryHistory, createRouter } from 'vue-router'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import LocaleLink from '../src/components/LocaleLink.vue'
-import { makeI18n } from '../src/i18n'
-import Content from '../src/pages/Content.vue'
-import DocumentDetail from '../src/pages/DocumentDetail.vue'
-import EventCalendar from '../src/pages/EventCalendar.vue'
-import Storefront from '../src/pages/Storefront.vue'
-import { PublicKey, type PublicData } from '../src/public-data'
-import type { User } from '../src/services/api'
-import type { Article } from '../src/services/market'
-import { sampleLabel } from '../src/services/sample-label'
-import { useSession } from '../src/stores/session'
+import LocaleLink from '../app/components/navigation/LocaleLink.vue'
+import { makeI18n } from '../app/i18n'
+import Content from '../app/features/activities/pages/Content.vue'
+import DocumentDetail from '../app/features/activities/pages/DocumentDetail.vue'
+import EventCalendar from '../app/features/activities/pages/EventCalendar.vue'
+import Storefront from '../app/features/catalog/pages/Storefront.vue'
+import { PublicKey, type PublicData } from '../app/public-data'
+import type { User } from '../app/adapters/http/api'
+import type { Article } from '../app/services/market'
+import { sampleLabel } from '../app/services/sample-label'
+import { useSession } from '../app/stores/session'
 
 const api = vi.hoisted(() => vi.fn())
-vi.mock('../src/services/api', async importOriginal => ({
-  ...await importOriginal<typeof import('../src/services/api')>(), api,
+vi.mock('../app/adapters/http/api', async importOriginal => ({
+  ...await importOriginal<typeof import('../app/adapters/http/api')>(), api,
 }))
 
 const routePlaceholder = defineComponent({ template: '<div />' })
@@ -106,7 +106,7 @@ it.each([false, true])('discloses samples and suppresses editorial actions for g
   const [sample, real] = page.findAll('.editorial-card')
   expect(sample!.get('.editorial-sample').text()).toBe(sampleLabel('th'))
   expect(sample!.get('[data-availability]').attributes('data-availability')).toBe('available')
-  expect(sample!.get('h2 a').attributes('href')).toBe('/th/news/sample-skin?source_ref=1')
+  expect(sample!.get('h2 a').attributes('href')).toBe('/th/skins/sample-skin?source_ref=1')
   expect(sample!.find('button, a[href*="login"], a[href^="https:"], img').exists()).toBe(false)
   expect(real!.find('.editorial-sample').exists()).toBe(false)
   expect(real!.find('a[href^="https:"]').exists()).toBe(true)
@@ -123,7 +123,7 @@ it('labels matching calendar samples and keeps the localized details route', asy
   expect(page.findAll('.editorial-sample').map(badge => badge.text())).toEqual([sampleLabel('en'), sampleLabel('en')])
   expect(page.findAll('.event-card [data-availability="available"]')).toHaveLength(2)
   expect(page.get('.event-card h2').text()).toBe('Example event')
-  expect(page.get('.event-card a').attributes('href')).toBe('/en/skins?article=sample-event')
+  expect(page.get('.event-card a').attributes('href')).toBe('/en/events/sample-event?source_ref=1')
   await page.get('select').setValue('01')
   expect(page.find('.event-card').exists()).toBe(false)
   page.unmount()

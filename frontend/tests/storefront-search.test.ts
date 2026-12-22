@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { createMemoryHistory, createRouter } from 'vue-router'
-import type { Article } from '../src/services/market'
-import { buildStorefrontSearchResults, filterStorefrontSearchResults, matchesSocialOfferSearch } from '../src/services/storefront-search'
-import { localizedPath } from '../src/i18n'
+import type { Article } from '../app/services/market'
+import { buildStorefrontSearchResults, filterStorefrontSearchResults, matchesSocialOfferSearch } from '../app/features/catalog/services/storefront-search'
+import { localizedPath } from '../app/i18n'
 
 const article = (category: string, slug: string, localized_slug?: string, title = `Synthetic ${category}`): Article => ({
   slug, localized_slug, title, summary: 'Synthetic public fixture', body: 'private-search-marker synthetic fixture',

@@ -63,7 +63,7 @@ for (const [engine, type] of Object.entries({ chromium: engines.chromium, firefo
   } catch (error) { results.push({ engine, test: 'admin service draft persists after reload', result: 'FAIL', error: String(error) }) }
   finally { await context.close(); await browser.close() }
 }
-const output = resolve(root, 'frontend/qa-artifacts/nuxt-transition-20261222')
+const output = resolve(process.env.APP_QA_OUTPUT || resolve(root, 'frontend/qa-artifacts/nuxt-transition-20261222'))
 mkdirSync(output, { recursive: true })
 writeFileSync(resolve(output, 'admin-workflows.json'), JSON.stringify(results, null, 2) + '\n')
 console.log(JSON.stringify(results))

@@ -2,8 +2,8 @@ import { renderToString } from '@vue/server-renderer'
 import { enableAutoUnmount, mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { createSSRApp, nextTick } from 'vue'
-import PwaUpdateNotice from '../src/components/PwaUpdateNotice.vue'
-import { makeI18n } from '../src/i18n'
+import PwaUpdateNotice from '../app/components/PwaUpdateNotice.vue'
+import { makeI18n } from '../app/i18n'
 
 enableAutoUnmount(afterEach)
 

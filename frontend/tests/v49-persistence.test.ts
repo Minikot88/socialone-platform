@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { createV49MockRepositories } from '../src/v49/mock-repositories'
-import { isMockSnapshot } from '../src/v49/mock-persistence'
+import { createV49MockRepositories } from '../app/features/reference-review/v49/mock-repositories'
+import { isMockSnapshot } from '../app/features/reference-review/v49/mock-persistence'
 
 describe('V49 local snapshot', () => {
   it('restores customer, commerce, activity and admin state without credentials or notes', () => {

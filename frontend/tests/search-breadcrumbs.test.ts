@@ -1,7 +1,7 @@
 import { mount } from '@vue/test-utils'
 import { ref } from 'vue'
 import { afterEach, expect, it, vi } from 'vitest'
-import SearchBreadcrumbs from '../src/components/SearchBreadcrumbs.vue'
+import SearchBreadcrumbs from '../app/components/SearchBreadcrumbs.vue'
 
 const routePath = vi.hoisted(() => ({ value: '/th/history/social/812' }))
 const navigableRoutes = new Set(['/th/', '/th/history', '/th/admin', '/th/admin/affiliate', '/th/offers/gear'])
@@ -18,7 +18,7 @@ vi.mock('vue-i18n', () => ({ useI18n: () => ({
   }[key] ?? key),
   te: (key: string) => ['customer.wallet', 'ui.notifications', 'ui.admin'].includes(key),
 }) }))
-vi.mock('../src/public-data', () => ({ usePublicData: () => ref(undefined) }))
+vi.mock('../app/public-data', () => ({ usePublicData: () => ref(undefined) }))
 
 function render(path: string) {
   routePath.value = path

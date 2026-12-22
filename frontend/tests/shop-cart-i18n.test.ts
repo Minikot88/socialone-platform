@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { locales, makeI18n } from '../src/i18n'
+import { locales, makeI18n } from '../app/i18n'
 
-const cartMessages = import.meta.glob<Record<string, string>>('../src/locales/*/shopCart.json', {
+const cartMessages = import.meta.glob<Record<string, string>>('../i18n/locales/*/shopCart.json', {
   eager: true, import: 'default',
 })
 const statusKeys = [
@@ -22,12 +22,12 @@ describe('Shop cart localization', () => {
   it('registers a cart pack for each of the 14 supported locales', () => {
     expect(locales).toHaveLength(14)
     expect(Object.keys(cartMessages).sort()).toEqual(
-      locales.map(({ code }) => `../src/locales/${code}/shopCart.json`).sort(),
+      locales.map(({ code }) => `../i18n/locales/${code}/shopCart.json`).sort(),
     )
   })
 
   it.each(locales.map(({ code }) => code))('resolves all cart messages in %s without fallback', async code => {
-    const pack = cartMessages[`../src/locales/${code}/shopCart.json`]
+    const pack = cartMessages[`../i18n/locales/${code}/shopCart.json`]
     expect(Object.keys(pack).sort()).toEqual([...keys].sort())
     expect(pack.lastReportedHeldTestCredit).not.toBe(pack.heldTestCredit)
 

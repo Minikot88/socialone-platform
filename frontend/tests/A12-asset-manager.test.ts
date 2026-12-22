@@ -1,11 +1,11 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { beforeEach, expect, it, vi } from 'vitest'
-import AssetManager from '../src/components/AssetManager.vue'
-import { api } from '../src/services/api'
+import AssetManager from '../app/features/admin/components/AssetManager.vue'
+import { api } from '../app/adapters/http/api'
 
 const mocks = vi.hoisted(() => ({ api: vi.fn(), uploadAsset: vi.fn(), success: vi.fn() }))
-vi.mock('../src/services/api', () => ({ api: mocks.api, uploadAsset: mocks.uploadAsset }))
-vi.mock('../src/stores/session', () => ({ useSession: () => ({ account: { csrf: 'fixture-csrf', permissions: [] } }) }))
+vi.mock('../app/adapters/http/api', () => ({ api: mocks.api, uploadAsset: mocks.uploadAsset }))
+vi.mock('../app/stores/session', () => ({ useSession: () => ({ account: { csrf: 'fixture-csrf', permissions: [] } }) }))
 vi.mock('vue-sonner', () => ({ toast: { success: mocks.success } }))
 
 const apiMock = vi.mocked(api)

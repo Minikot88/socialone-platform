@@ -1,8 +1,8 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { expect, it, vi } from 'vitest'
 import { createMemoryHistory, createRouter, RouterView } from 'vue-router'
-import { locales, makeI18n } from '../src/i18n'
-import PreviewSocial from '../src/preview/PreviewSocial.vue'
+import { locales, makeI18n } from '../app/i18n'
+import PreviewSocial from '../app/features/reference-review/preview/PreviewSocial.vue'
 
 async function openSocial(locale: string, route: string) {
   const router = createRouter({

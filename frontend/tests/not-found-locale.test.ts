@@ -1,5 +1,5 @@
 import { afterEach, expect, it } from 'vitest'
-import { createApplication } from '../src/app-factory'
+import { createApplication } from '../legacy/application'
 
 afterEach(() => {
   document.documentElement.lang = 'th'

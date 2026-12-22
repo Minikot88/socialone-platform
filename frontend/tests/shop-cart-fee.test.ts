@@ -1,11 +1,11 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { expect, it, vi } from 'vitest'
-import ShopCart from '../src/components/ShopCart.vue'
-import { makeI18n } from '../src/i18n'
-import { api } from '../src/services/api'
+import ShopCart from '../app/features/cart/components/ShopCart.vue'
+import { makeI18n } from '../app/i18n'
+import { api } from '../app/adapters/http/api'
 
-vi.mock('../src/services/api', () => ({ api: vi.fn(), money: (amount: number) => String(amount) }))
-vi.mock('../src/stores/session', () => ({ useSession: () => ({
+vi.mock('../app/adapters/http/api', () => ({ api: vi.fn(), money: (amount: number) => String(amount) }))
+vi.mock('../app/stores/session', () => ({ useSession: () => ({
   account: { csrf: 'fixture-csrf', balance: 10000, role: 'customer' }, refresh: vi.fn(),
 }) }))
 

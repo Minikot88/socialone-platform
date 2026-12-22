@@ -1,12 +1,12 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import AffiliateAdmin from '../src/pages/AffiliateAdmin.vue'
-import { makeI18n, messagesFor } from '../src/i18n'
+import AffiliateAdmin from '../app/features/admin/pages/AffiliateAdmin.vue'
+import { makeI18n, messagesFor } from '../app/i18n'
 
 const state = vi.hoisted(() => ({ account: { csrf: 'csrf-test', permissions: ['catalog', 'publish'] as string[] } }))
 const apiMock = vi.hoisted(() => vi.fn())
-vi.mock('../src/services/api', () => ({ api: apiMock }))
-vi.mock('../src/stores/session', () => ({ useSession: () => state }))
+vi.mock('../app/adapters/http/api', () => ({ api: apiMock }))
+vi.mock('../app/stores/session', () => ({ useSession: () => state }))
 
 const offer = {
   id: 8, type: 'gear', provider_name: 'Authorized network', provider_product_id: 'sku-8', title: 'Verified keyboard', category: 'Gaming Keyboard',

@@ -16,7 +16,7 @@ async function setup(enabled: boolean) {
     } },
   ] }))
   vi.stubGlobal('fetch', fetchMock)
-  const api = await import('../src/services/game-art')
+  const api = await import('../app/features/game-topup/services/game-art')
   return { ...api, fetchMock }
 }
 

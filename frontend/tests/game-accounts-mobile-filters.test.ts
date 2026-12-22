@@ -2,14 +2,14 @@ import { flushPromises, mount } from '@vue/test-utils'
 import { readFileSync } from 'node:fs'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createMemoryHistory, createRouter } from 'vue-router'
-import { makeI18n } from '../src/i18n'
-import GameAccounts from '../src/pages/PublishedGameAccounts.vue'
-import LocaleLink from '../src/components/LocaleLink.vue'
+import { makeI18n } from '../app/i18n'
+import GameAccounts from '../app/features/game-accounts/pages/PublishedGameAccounts.vue'
+import LocaleLink from '../app/components/navigation/LocaleLink.vue'
 
 const apiMock = vi.hoisted(() => vi.fn())
-vi.mock('../src/services/api', () => ({ api: apiMock }))
-const globalStyles = readFileSync('src/styles.css', 'utf8')
-const pageSource = readFileSync('src/pages/PublishedGameAccounts.vue', 'utf8')
+vi.mock('../app/adapters/http/api', () => ({ api: apiMock }))
+const globalStyles = readFileSync('app/assets/css/styles.css', 'utf8')
+const pageSource = readFileSync('app/features/game-accounts/pages/PublishedGameAccounts.vue', 'utf8')
 
 describe('Game Accounts mobile filter sheet', () => {
   let wrapper: ReturnType<typeof mount> | undefined

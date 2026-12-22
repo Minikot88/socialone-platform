@@ -4,16 +4,16 @@ import { createPinia } from 'pinia'
 import { createSSRApp, shallowRef } from 'vue'
 import { createMemoryHistory, createRouter } from 'vue-router'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { locales, makeI18n } from '../src/i18n'
-import { affiliateCollectionCopy } from '../src/i18n/affiliate-collection'
-import AffiliateMarketplace from '../src/pages/AffiliateMarketplace.vue'
-import { PublicKey, type PublicAffiliateOffer, type PublicData } from '../src/public-data'
-import { groupRelatedOffers } from '../src/services/affiliate-collection'
-import type { User } from '../src/services/api'
-import { useSession } from '../src/stores/session'
+import { locales, makeI18n } from '../app/i18n'
+import { affiliateCollectionCopy } from '../app/i18n/affiliate-collection'
+import AffiliateMarketplace from '../app/features/gaming-gear/pages/AffiliateMarketplace.vue'
+import { PublicKey, type PublicAffiliateOffer, type PublicData } from '../app/public-data'
+import { groupRelatedOffers } from '../app/features/affiliate/services/affiliate-collection'
+import type { User } from '../app/adapters/http/api'
+import { useSession } from '../app/stores/session'
 
 const apiMock = vi.hoisted(() => vi.fn())
-vi.mock('../src/services/api', () => ({ api: apiMock }))
+vi.mock('../app/adapters/http/api', () => ({ api: apiMock }))
 
 const keyboard: PublicAffiliateOffer = {
   id: 1, type: 'gear', state: 'published', title: 'Keyboard A', category: 'gear_keyboard',

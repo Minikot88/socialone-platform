@@ -4,7 +4,7 @@ import {
   filterAffiliateOffers,
   toggleAffiliateComparison,
   type AffiliateOfferSearchItem,
-} from '../src/services/affiliate-search'
+} from '../app/features/affiliate/services/affiliate-search'
 
 const offers: AffiliateOfferSearchItem[] = [
   {

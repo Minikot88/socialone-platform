@@ -1,14 +1,14 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import SocialCatalogAdmin from '../src/components/SocialCatalogAdmin.vue'
-import { makeI18n } from '../src/i18n'
-import { api } from '../src/services/api'
+import SocialCatalogAdmin from '../app/features/admin/components/SocialCatalogAdmin.vue'
+import { makeI18n } from '../app/i18n'
+import { api } from '../app/adapters/http/api'
 
-vi.mock('../src/services/api', async importOriginal => ({
-  ...await importOriginal<typeof import('../src/services/api')>(),
+vi.mock('../app/adapters/http/api', async importOriginal => ({
+  ...await importOriginal<typeof import('../app/adapters/http/api')>(),
   api: vi.fn(),
 }))
-vi.mock('../src/stores/session', () => ({ useSession: () => ({ account: { permissions: ['publish', 'catalog'] } }) }))
+vi.mock('../app/stores/session', () => ({ useSession: () => ({ account: { permissions: ['publish', 'catalog'] } }) }))
 
 const catalogPath = 'market/staff/social-catalog'
 const service = {

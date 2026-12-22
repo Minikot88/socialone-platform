@@ -5,9 +5,9 @@ import { createMemoryHistory, createRouter } from 'vue-router'
 import { beforeEach, expect, it, vi } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { locales } from '../src/i18n'
-import LanguageSwitcher from '../src/components/LanguageSwitcher.vue'
-import { makeI18n } from '../src/i18n'
+import { locales } from '../app/i18n'
+import LanguageSwitcher from '../app/components/LanguageSwitcher.vue'
+import { makeI18n } from '../app/i18n'
 
 beforeEach(() => {
   localStorage.clear()
@@ -47,7 +47,7 @@ it('keeps native Arabic direction and the compact, touch-sized theme-aware layou
   const { wrapper } = await setup()
   await wrapper.get('.language-control > button').trigger('click')
   expect(wrapper.get('bdi[lang="ar"]').attributes('dir')).toBe('rtl')
-  const styles = readFileSync(resolve(process.cwd(), 'src/styles.css'), 'utf8')
+  const styles = readFileSync(resolve(process.cwd(), 'app/assets/css/styles.css'), 'utf8')
   expect(styles).toMatch(/\.language-picker\s*\{[^}]*width:min\(15rem/)
   expect(styles).toMatch(/\.language-list\s*\{[^}]*max-block-size:min\(24rem,calc\(100dvh - 7rem\)\)/)
   expect(styles).toMatch(/\.language-list button\s*\{[^}]*min-block-size:44px/)
@@ -64,7 +64,7 @@ it.each(['en', 'ar'])('reserves the physical right edge for the only decorative 
     const check = wrapper.get('[aria-checked="true"] .language-check')
     expect(wrapper.findAll('.language-check')).toHaveLength(1)
     expect(check.attributes('aria-hidden')).toBe('true')
-    const styles = readFileSync(resolve(process.cwd(), 'src/styles.css'), 'utf8')
+    const styles = readFileSync(resolve(process.cwd(), 'app/assets/css/styles.css'), 'utf8')
     expect(styles).toMatch(/\.language-list button\s*\{[^}]*position:relative;[^}]*padding-right:2rem;/)
     expect(styles).toMatch(/\.language-check\s*\{[^}]*position:absolute;[^}]*\bright:\.7rem;/)
   } finally {

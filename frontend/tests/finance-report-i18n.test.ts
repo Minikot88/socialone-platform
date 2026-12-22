@@ -1,10 +1,10 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { describe, expect, it, vi } from 'vitest'
-import { locales, makeI18n } from '../src/i18n'
-import { api } from '../src/services/api'
-import FinancialReport from '../src/components/FinancialReport.vue'
+import { locales, makeI18n } from '../app/i18n'
+import { api } from '../app/adapters/http/api'
+import FinancialReport from '../app/features/admin/components/FinancialReport.vue'
 
-vi.mock('../src/services/api', () => ({ api: vi.fn() }))
+vi.mock('../app/adapters/http/api', () => ({ api: vi.fn() }))
 
 const report = {
   first_day: '2026-12-07', next_day: '2026-12-14', currency: 'THB', test_sales: '0', test_refunds: '0',
@@ -27,7 +27,7 @@ const fullReport = {
     occurred_at: '2026-12-07T05:00:00Z',
   }],
 }
-const financeReportPacks = import.meta.glob<Record<string, unknown>>('../src/locales/*/financeReport.json', {
+const financeReportPacks = import.meta.glob<Record<string, unknown>>('../i18n/locales/*/financeReport.json', {
   eager: true, import: 'default',
 })
 
@@ -42,7 +42,7 @@ function flattenStrings(value: unknown, prefix = '', result: Record<string, stri
 describe('Finance report localization', () => {
   it('keeps every locale pack key and interpolation placeholder aligned', () => {
     const packs = Object.entries(financeReportPacks)
-    const thai = flattenStrings(financeReportPacks['../src/locales/th/financeReport.json'])
+    const thai = flattenStrings(financeReportPacks['../i18n/locales/th/financeReport.json'])
     const thaiKeys = Object.keys(thai).sort()
     expect(packs).toHaveLength(14)
     for (const [path, pack] of packs) {

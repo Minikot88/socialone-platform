@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { matchesGameQuery } from '../src/services/game-catalog-search'
+import { matchesGameQuery } from '../app/features/game-topup/services/game-catalog-search'
 
 describe('game catalog search', () => {
   it('matches all terms regardless of order and repeated spacing', () => {

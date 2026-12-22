@@ -2,9 +2,9 @@ import { mount } from '@vue/test-utils'
 import { createMemoryHistory, createRouter } from 'vue-router'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { createPinia } from 'pinia'
-import CustomerNavigation from '../src/components/CustomerNavigation.vue'
-import LocaleLink from '../src/components/LocaleLink.vue'
-import { makeI18n } from '../src/i18n'
+import CustomerNavigation from '../app/features/customer/components/CustomerNavigation.vue'
+import LocaleLink from '../app/components/navigation/LocaleLink.vue'
+import { makeI18n } from '../app/i18n'
 
 describe('customer navigation', () => {
   let router: ReturnType<typeof createRouter>

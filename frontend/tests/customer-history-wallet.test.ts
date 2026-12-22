@@ -1,15 +1,15 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import CustomerHistory from '../src/pages/CustomerHistory.vue'
-import { makeI18n } from '../src/i18n'
-import { api } from '../src/services/api'
+import CustomerHistory from '../app/features/orders/pages/CustomerHistory.vue'
+import { makeI18n } from '../app/i18n'
+import { api } from '../app/adapters/http/api'
 
 const account = vi.hoisted(() => ({ account: { role: 'customer', balance: 12500, csrf: 'fixture-csrf' } }))
-vi.mock('../src/services/api', async importOriginal => {
-  const actual = await importOriginal<typeof import('../src/services/api')>()
+vi.mock('../app/adapters/http/api', async importOriginal => {
+  const actual = await importOriginal<typeof import('../app/adapters/http/api')>()
   return { ...actual, api: vi.fn(), money: (amount: number) => `${amount / 100} THB` }
 })
-vi.mock('../src/stores/session', async () => {
+vi.mock('../app/stores/session', async () => {
   const { reactive } = await import('vue')
   const state = reactive(account)
   return { useSession: () => state }

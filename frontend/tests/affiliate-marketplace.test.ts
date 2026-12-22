@@ -1,14 +1,14 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { shallowRef, nextTick } from 'vue'
 import { describe, expect, it, vi } from 'vitest'
-import { locales, makeI18n, messagesFor } from '../src/i18n'
-import AffiliateMarketplace from '../src/pages/AffiliateMarketplace.vue'
-import componentSource from '../src/pages/AffiliateMarketplace.vue?raw'
-import routesSource from '../src/app-factory.ts?raw'
-import { PublicKey, type PublicData } from '../src/public-data'
+import { locales, makeI18n, messagesFor } from '../app/i18n'
+import AffiliateMarketplace from '../app/features/gaming-gear/pages/AffiliateMarketplace.vue'
+import componentSource from '../app/features/gaming-gear/pages/AffiliateMarketplace.vue?raw'
+import routesSource from '../legacy/application.ts?raw'
+import { PublicKey, type PublicData } from '../app/public-data'
 
 const apiMock = vi.hoisted(() => vi.fn())
-vi.mock('../src/services/api', () => ({ api: apiMock }))
+vi.mock('../app/adapters/http/api', () => ({ api: apiMock }))
 
 const offer = {
   id: 7, type: 'gear', title: 'Source verified device', category: 'Gaming Mouse', brand: 'Example Brand',

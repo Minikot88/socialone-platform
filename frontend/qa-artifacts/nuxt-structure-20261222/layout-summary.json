@@ -1,0 +1,29 @@
+{
+  "generatedAt": "2026-12-22T08:00:15.654Z",
+  "planned": 11220,
+  "executed": 8262,
+  "missing": 2958,
+  "passed": 8262,
+  "failed": 0,
+  "consoleErrors": [],
+  "engines": {
+    "chromium": {
+      "executed": 2754,
+      "missing": 986,
+      "passed": 2754,
+      "failed": 0
+    },
+    "firefox": {
+      "executed": 2754,
+      "missing": 986,
+      "passed": 2754,
+      "failed": 0
+    },
+    "webkit": {
+      "executed": 2754,
+      "missing": 986,
+      "passed": 2754,
+      "failed": 0
+    }
+  }
+}

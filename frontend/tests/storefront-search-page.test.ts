@@ -2,16 +2,16 @@ import { flushPromises, mount } from '@vue/test-utils'
 import { shallowRef, defineComponent } from 'vue'
 import { createMemoryHistory, createRouter } from 'vue-router'
 import { expect, it, vi } from 'vitest'
-import StorefrontSearch from '../src/components/StorefrontSearch.vue'
-import LocaleLink from '../src/components/LocaleLink.vue'
-import { makeI18n, messagesFor } from '../src/i18n'
-import Storefront from '../src/pages/Storefront.vue'
-import { PublicKey, type PublicData } from '../src/public-data'
-import type { StorefrontSearchPage, StorefrontSearchResult } from '../src/services/storefront-search'
-import { sampleLabel } from '../src/services/sample-label'
+import StorefrontSearch from '../app/components/StorefrontSearch.vue'
+import LocaleLink from '../app/components/navigation/LocaleLink.vue'
+import { makeI18n, messagesFor } from '../app/i18n'
+import Storefront from '../app/features/catalog/pages/Storefront.vue'
+import { PublicKey, type PublicData } from '../app/public-data'
+import type { StorefrontSearchPage, StorefrontSearchResult } from '../app/features/catalog/services/storefront-search'
+import { sampleLabel } from '../app/services/sample-label'
 
 const apiMock = vi.hoisted(() => vi.fn())
-vi.mock('../src/services/api', () => ({ api: apiMock, money: (amount: number) => `฿${amount}` }))
+vi.mock('../app/adapters/http/api', () => ({ api: apiMock, money: (amount: number) => `฿${amount}` }))
 const dummyPage = defineComponent({ template: '<div />' })
 
 function reply(name: string, page = 1, total = 26): StorefrontSearchPage {

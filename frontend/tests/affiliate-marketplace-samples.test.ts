@@ -1,13 +1,13 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { describe, expect, it, vi } from 'vitest'
-import { locales, makeI18n, messagesFor } from '../src/i18n'
-import AffiliateMarketplace from '../src/pages/AffiliateMarketplace.vue'
-import marketplaceSource from '../src/pages/AffiliateMarketplace.vue?raw'
-import type { PublicAffiliateOffer } from '../src/public-data'
-import { sampleLabel } from '../src/services/sample-label'
+import { locales, makeI18n, messagesFor } from '../app/i18n'
+import AffiliateMarketplace from '../app/features/gaming-gear/pages/AffiliateMarketplace.vue'
+import marketplaceSource from '../app/features/gaming-gear/pages/AffiliateMarketplace.vue?raw'
+import type { PublicAffiliateOffer } from '../app/public-data'
+import { sampleLabel } from '../app/services/sample-label'
 
 const api = vi.hoisted(() => vi.fn())
-vi.mock('../src/services/api', () => ({ api }))
+vi.mock('../app/adapters/http/api', () => ({ api }))
 
 const categories = {
   gear: ['gear_mouse', 'gear_keyboard', 'gear_headset', 'gear_controller', 'gear_monitor', 'gear_chair', 'gear_streaming', 'gear_accessories'],

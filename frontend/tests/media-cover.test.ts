@@ -1,7 +1,7 @@
 import { mount } from '@vue/test-utils'
 import { expect, it } from 'vitest'
-import MediaCover from '../src/components/MediaCover.vue'
-import MediaGallery from '../src/components/MediaGallery.vue'
+import MediaCover from '../app/components/MediaCover.vue'
+import MediaGallery from '../app/components/MediaGallery.vue'
 const global = { mocks: { $t: (key: string) => key } }
 it('replaces a failed image with an explicit unavailable state and retries a changed URL', async () => {
   const wrapper=mount(MediaCover,{props:{src:'https://cdn.24term.in.th/isolated-fixture.webp',title:'Local fixture',credit:'Fixture owner'},global})

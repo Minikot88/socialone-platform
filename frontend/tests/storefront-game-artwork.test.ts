@@ -2,11 +2,11 @@ import { mount } from '@vue/test-utils'
 import { shallowRef } from 'vue'
 import { createMemoryHistory, createRouter } from 'vue-router'
 import { describe, expect, it } from 'vitest'
-import LocaleLink from '../src/components/LocaleLink.vue'
-import MediaCover from '../src/components/MediaCover.vue'
-import { makeI18n } from '../src/i18n'
-import Storefront from '../src/pages/Storefront.vue'
-import { PublicKey, type PublicData } from '../src/public-data'
+import LocaleLink from '../app/components/navigation/LocaleLink.vue'
+import MediaCover from '../app/components/MediaCover.vue'
+import { makeI18n } from '../app/i18n'
+import Storefront from '../app/features/catalog/pages/Storefront.vue'
+import { PublicKey, type PublicData } from '../app/public-data'
 
 const localPrefix = `/v4/assets/game-media/${'a'.repeat(64)}`
 const localCover = `${localPrefix}-960.webp`

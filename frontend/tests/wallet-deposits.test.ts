@@ -1,11 +1,11 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { beforeEach, expect, it, vi } from 'vitest'
-import WalletDeposits from '../src/components/WalletDeposits.vue'
-import { api } from '../src/services/api'
+import WalletDeposits from '../app/features/admin/components/WalletDeposits.vue'
+import { api } from '../app/adapters/http/api'
 
 const refresh = vi.hoisted(() => vi.fn())
-vi.mock('../src/stores/session', () => ({ useSession: () => ({ account: { csrf: 'fixture' }, refresh }) }))
-vi.mock('../src/services/api', () => ({ api: vi.fn(), money: (amount: number) => String(amount) }))
+vi.mock('../app/stores/session', () => ({ useSession: () => ({ account: { csrf: 'fixture' }, refresh }) }))
+vi.mock('../app/adapters/http/api', () => ({ api: vi.fn(), money: (amount: number) => String(amount) }))
 
 const mockApi = vi.mocked(api)
 const pending = {

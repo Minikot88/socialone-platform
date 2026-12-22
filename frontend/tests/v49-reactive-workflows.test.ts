@@ -1,8 +1,8 @@
 import { computed } from 'vue'
 import { createPinia, setActivePinia } from 'pinia'
 import { describe, expect, it } from 'vitest'
-import { useV49MockStore } from '../src/v49/mock-store'
-import { canonicalDestination } from '../src/v49/navigation'
+import { useV49MockStore } from '../app/features/reference-review/v49/mock-store'
+import { canonicalDestination } from '../app/features/reference-review/v49/navigation'
 
 describe('V49 shared workflow state', () => {
   it('updates derived cart, wallet and order views after mutations', () => {

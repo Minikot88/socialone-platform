@@ -1,8 +1,8 @@
 import { enableAutoUnmount, mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { nextTick } from 'vue'
-import PwaNetworkStatus from '../src/components/PwaNetworkStatus.vue'
-import { makeI18n } from '../src/i18n'
+import PwaNetworkStatus from '../app/components/PwaNetworkStatus.vue'
+import { makeI18n } from '../app/i18n'
 
 enableAutoUnmount(afterEach)
 afterEach(() => {

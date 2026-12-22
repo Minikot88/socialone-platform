@@ -1,10 +1,10 @@
 import { mount } from '@vue/test-utils'
 import { reactive, shallowRef } from 'vue'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { locales, makeI18n, messagesFor } from '../src/i18n'
-import SocialCatalog from '../src/pages/SocialCatalog.vue'
-import { PublicKey, type PublicData } from '../src/public-data'
-import type { SocialOffer } from '../src/services/social-catalog'
+import { locales, makeI18n, messagesFor } from '../app/i18n'
+import SocialCatalog from '../app/features/social-services/pages/SocialCatalog.vue'
+import { PublicKey, type PublicData } from '../app/public-data'
+import type { SocialOffer } from '../app/features/social-services/services/social-catalog'
 
 const route = reactive<{ query: Record<string, string> }>({ query: {} })
 vi.mock('vue-router', () => ({ useRoute: () => route }))

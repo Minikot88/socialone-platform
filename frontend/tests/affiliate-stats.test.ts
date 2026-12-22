@@ -1,12 +1,12 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { locales, makeI18n, messagesFor } from '../src/i18n'
-import AffiliateAdmin from '../src/pages/AffiliateAdmin.vue'
+import { locales, makeI18n, messagesFor } from '../app/i18n'
+import AffiliateAdmin from '../app/features/admin/pages/AffiliateAdmin.vue'
 
 const api = vi.hoisted(() => vi.fn())
 const session = vi.hoisted(() => ({ account: { permissions: ['catalog'] } }))
-vi.mock('../src/services/api', () => ({ api }))
-vi.mock('../src/stores/session', () => ({ useSession: () => session }))
+vi.mock('../app/adapters/http/api', () => ({ api }))
+vi.mock('../app/stores/session', () => ({ useSession: () => session }))
 
 const offer = {
   id: 1, type: 'gear', state: 'published', title: 'Keyboard', provider_name: 'Accessories',

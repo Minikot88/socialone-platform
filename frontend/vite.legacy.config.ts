@@ -89,9 +89,9 @@ export default defineConfig(({ isSsrBuild }) => ({
           includeDependenciesRecursively: false,
           groups: [
             // Bundle the small shared modules on the storefront's critical path together.
-            { test: /\/src\/(?:components\/(?:LocaleLink|MediaCover|EmptyPanel|EditorialSample)\.vue|services\/(?:api|storefront-search|content-status|sample-label|market)\.ts|i18n\.ts|public-data\.ts|stores\/session\.ts|business-pages\.json)$/, name: 'storefront-shared' },
+            { test: /\/app\/(?:components\/(?:navigation\/LocaleLink|MediaCover|EmptyPanel|EditorialSample)\.vue|adapters\/http\/api\.ts|features\/(?:catalog\/services\/storefront-search|activities\/services\/content-status)\.ts|services\/(?:sample-label|market)\.ts|i18n\.ts|public-data\.ts|stores\/session\.ts|business-pages\.json)$/, name: 'storefront-shared' },
             // Keep each locale lazy, without a request per translation namespace.
-            { test: /\/src\/locales\/[^/]+\/[^/]+\.json$/, name: id => 'locale-' + id.split('/').at(-2) },
+            { test: /\/i18n\/locales\/[^/]+\/[^/]+\.json$/, name: id => 'locale-' + id.split('/').at(-2) },
             { test: /\/lucide-vue-next\//, name: 'icons' },
             { test: /\/node_modules\/(?:@vue\/|vue-router\/|pinia\/|vue\/)/, name: 'vue-runtime' },
           ],
@@ -100,6 +100,6 @@ export default defineConfig(({ isSsrBuild }) => ({
     },
   },
   ssr: { noExternal: ['vue-i18n', 'reka-ui', 'vue-sonner', '@radix-icons/vue'] },
-  resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
+  resolve: { alias: { '@': fileURLToPath(new URL('./app', import.meta.url)) } },
   plugins: [vue(), tailwindcss(), !isSsrBuild && gamePreloads(), !isSsrBuild && pwaRelease()],
 }))

@@ -8,10 +8,10 @@ import {
   snapshotGameAccountFilters,
   validateGameAccountImageUrl,
   validateSellerContactUrl,
-} from '../src/services/game-accounts'
+} from '../app/features/game-accounts/services/game-accounts'
 
-const source = () => readFileSync('src/pages/PublishedGameAccounts.vue', 'utf8')
-const filtersSource = () => readFileSync('src/components/GameAccountFilterFields.vue', 'utf8')
+const source = () => readFileSync('app/features/game-accounts/pages/PublishedGameAccounts.vue', 'utf8')
+const filtersSource = () => readFileSync('app/features/game-accounts/components/GameAccountFilterFields.vue', 'utf8')
 
 describe('Game Accounts classifieds storefront contract', () => {
   it('loads only public listing data and exposes the catalog filters', () => {

@@ -2,10 +2,11 @@ import { readFileSync } from 'node:fs'
 import { expect, it } from 'vitest'
 
 const source = (file: string) => readFileSync(new URL(file, import.meta.url), 'utf8')
-const styles = source('../src/pwa.css')
+const styles = source('../app/assets/css/pwa.css')
 
 it('uses the same top inset for standalone media and the iOS fallback class', () => {
-  expect(source('../src/main.ts')).toMatch(/import '\.\/styles\.css'[\s\S]*import '\.\/pwa\.css'/)
+  expect(source('../nuxt.config.ts')).toMatch(/assets\/css\/styles\.css[\s\S]*assets\/css\/pwa\.css/)
+  expect(source('../legacy/main.ts')).toMatch(/import '\.\.\/app\/assets\/css\/styles\.css'[\s\S]*import '\.\.\/app\/assets\/css\/pwa\.css'/)
   expect(source('../index.html')).toContain('viewport-fit=cover')
   expect(styles).toMatch(/:root\.pwa-standalone\s*\{\s*--pwa-top-inset: env\(safe-area-inset-top, 0px\)/)
   expect(styles).toMatch(/@media \(display-mode: standalone\)\s*\{\s*:root\s*\{\s*--pwa-top-inset: env\(safe-area-inset-top, 0px\)/)
@@ -17,7 +18,7 @@ it('keeps notices in flow and reserves space around the notch in either writing 
   expect(notice).toContain('inline-size: min(calc(100% - 2 * var(--pwa-notice-gutter))')
   expect(notice).not.toMatch(/position:\s*(fixed|absolute|sticky)/)
 
-  const app = source('../src/App.vue')
+  const app = source('../app/components/layout/StorefrontShell.vue')
   expect(app).toMatch(/<PwaNetworkStatus\s*\/>\s*<PwaInstallPrompt v-show="!authSurface"\s*\/>\s*<PwaUpdateNotice\s*\/>[\s\S]*?<main\b/)
   expect(app.match(/class="market-quick-links"/g)).toHaveLength(1)
 })

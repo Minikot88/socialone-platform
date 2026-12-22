@@ -2,16 +2,16 @@ import { enableAutoUnmount, flushPromises, mount } from '@vue/test-utils'
 import { createPinia } from 'pinia'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { createMemoryHistory, createRouter } from 'vue-router'
-import LocaleLink from '../src/components/LocaleLink.vue'
-import { makeI18n } from '../src/i18n'
-import CustomerSaved from '../src/pages/CustomerSaved.vue'
-import type { User } from '../src/services/api'
-import { useSession } from '../src/stores/session'
-import { sampleLabel } from '../src/services/sample-label'
+import LocaleLink from '../app/components/navigation/LocaleLink.vue'
+import { makeI18n } from '../app/i18n'
+import CustomerSaved from '../app/features/favorites/pages/CustomerSaved.vue'
+import type { User } from '../app/adapters/http/api'
+import { useSession } from '../app/stores/session'
+import { sampleLabel } from '../app/services/sample-label'
 
 const request = vi.hoisted(() => vi.fn())
-vi.mock('../src/services/api', async importOriginal => ({
-  ...await importOriginal<typeof import('../src/services/api')>(), api: request,
+vi.mock('../app/adapters/http/api', async importOriginal => ({
+  ...await importOriginal<typeof import('../app/adapters/http/api')>(), api: request,
 }))
 
 enableAutoUnmount(afterEach)

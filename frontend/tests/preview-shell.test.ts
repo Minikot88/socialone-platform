@@ -3,9 +3,9 @@ import { createMemoryHistory, createRouter } from 'vue-router'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { beforeEach, describe, expect, it } from 'vitest'
-import PreviewShell from '../src/preview/PreviewShell.vue'
-import LocaleLink from '../src/components/LocaleLink.vue'
-import { makeI18n } from '../src/i18n'
+import PreviewShell from '../app/features/reference-review/preview/PreviewShell.vue'
+import LocaleLink from '../app/components/navigation/LocaleLink.vue'
+import { makeI18n } from '../app/i18n'
 
 const sections = [
   { id: 'home', label: 'หน้าหลัก', pages: [{ id: 'overview', label: 'ภาพรวม' }] },
@@ -70,7 +70,7 @@ describe('V49 preview shell fidelity', () => {
   })
 
   it('defines the published shell colors, width, responsive breakpoint, focus, and touch targets', () => {
-    const css = readFileSync(resolve(process.cwd(), 'src/preview/preview.css'), 'utf8').toLowerCase()
+    const css = readFileSync(resolve(process.cwd(), 'app/features/reference-review/preview/preview.css'), 'utf8').toLowerCase()
     expect(css).toContain('#122741')
     expect(css).toContain('#ff7b2c')
     expect(css).toContain('1470px')

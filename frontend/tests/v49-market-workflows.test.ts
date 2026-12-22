@@ -1,10 +1,10 @@
 import { mount } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
 import { beforeEach, describe, expect, it } from 'vitest'
-import V49UtilityMarket from '../src/v49/V49UtilityMarket.vue'
-import V49WorkflowScreen from '../src/v49/V49WorkflowScreen.vue'
-import { useV49MockStore } from '../src/v49/mock-store'
-import { v49Screen } from '../src/v49/screen-registry'
+import V49UtilityMarket from '../app/features/reference-review/v49/V49UtilityMarket.vue'
+import V49WorkflowScreen from '../app/features/reference-review/v49/V49WorkflowScreen.vue'
+import { useV49MockStore } from '../app/features/reference-review/v49/mock-store'
+import { v49Screen } from '../app/features/reference-review/v49/screen-registry'
 
 function openStore() {
   const pinia = createPinia()

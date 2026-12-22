@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { messagesFor } from '../src/i18n'
-import { api } from '../src/services/api'
+import { messagesFor } from '../app/i18n'
+import { api } from '../app/adapters/http/api'
 
 const jsonResponse = (status: number, error: string) => new Response(JSON.stringify({ error }), {
   status, headers: { 'Content-Type': 'application/json' },

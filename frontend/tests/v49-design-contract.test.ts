@@ -4,8 +4,8 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { createMemoryHistory, createRouter } from 'vue-router'
-import V49CanonicalScreen from '../src/v49/V49CanonicalScreen.vue'
-import V49Review from '../src/v49/V49Review.vue'
+import V49CanonicalScreen from '../app/features/reference-review/v49/V49CanonicalScreen.vue'
+import V49Review from '../app/features/reference-review/v49/V49Review.vue'
 
 const themeKey = 'socialone-preview-dark'
 const global = () => ({
@@ -61,7 +61,7 @@ describe('V49 design contract', () => {
   })
 
   it('defines responsive, focus-visible, touch-target, dark, and reduced-motion contracts', () => {
-    const css = readFileSync(resolve(process.cwd(), 'src/v49/v49.css'), 'utf8')
+    const css = readFileSync(resolve(process.cwd(), 'app/features/reference-review/v49/v49.css'), 'utf8')
 
     expect(css).toContain("[data-v49-theme='dark']")
     expect(css).toContain('.preview-shell--dark .v49-canonical')

@@ -4,16 +4,16 @@ import { createPinia } from 'pinia'
 import { shallowRef } from 'vue'
 import { createMemoryHistory, createRouter } from 'vue-router'
 import { afterEach, expect, it, vi } from 'vitest'
-import { makeI18n } from '../src/i18n'
-import { PublicKey, type PublicData } from '../src/public-data'
-import { api, money } from '../src/services/api'
-import LocaleLink from '../src/components/LocaleLink.vue'
-import PublicCatalog from '../src/pages/PublicCatalog.vue'
-import Games from '../src/pages/Games.vue'
-import GameDetail from '../src/pages/GameDetail.vue'
+import { makeI18n } from '../app/i18n'
+import { PublicKey, type PublicData } from '../app/public-data'
+import { api, money } from '../app/adapters/http/api'
+import LocaleLink from '../app/components/navigation/LocaleLink.vue'
+import PublicCatalog from '../app/features/catalog/pages/PublicCatalog.vue'
+import Games from '../app/features/game-topup/pages/Games.vue'
+import GameDetail from '../app/features/game-topup/pages/GameDetail.vue'
 
-vi.mock('../src/services/api', async original => ({
-  ...await original<typeof import('../src/services/api')>(), api: vi.fn(),
+vi.mock('../app/adapters/http/api', async original => ({
+  ...await original<typeof import('../app/adapters/http/api')>(), api: vi.fn(),
 }))
 enableAutoUnmount(afterEach)
 afterEach(() => {
@@ -24,7 +24,7 @@ afterEach(() => {
 
 it('keeps Latin game names intact on the 390px compact selector rail', () => {
   vi.stubGlobal('innerWidth', 390)
-  const source = readFileSync('src/pages/PublicCatalog.vue', 'utf8')
+  const source = readFileSync('app/features/catalog/pages/PublicCatalog.vue', 'utf8')
   const compactSelector = source.match(/\.public-topup-chooser \.game-options:not\(\.expanded\)\s*\{([^}]+)\}/)?.[1] ?? ''
   const compactLabel = source.match(/\.public-topup-chooser \.game-options:not\(\.expanded\) \.topup-game-card button > strong\s*\{([^}]+)\}/)?.[1] ?? ''
   expect(window.innerWidth).toBe(390)

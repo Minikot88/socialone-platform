@@ -1,13 +1,13 @@
 import { createPinia } from 'pinia'
 import { flushPromises, mount } from '@vue/test-utils'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { makeI18n } from '../src/i18n'
-import MyMarket from '../src/pages/MyMarket.vue'
-import { api } from '../src/services/api'
-import { useSession } from '../src/stores/session'
+import { makeI18n } from '../app/i18n'
+import MyMarket from '../app/features/notifications/pages/MyMarket.vue'
+import { api } from '../app/adapters/http/api'
+import { useSession } from '../app/stores/session'
 
-vi.mock('../src/services/api', async original => ({
-  ...await original<typeof import('../src/services/api')>(), api: vi.fn(),
+vi.mock('../app/adapters/http/api', async original => ({
+  ...await original<typeof import('../app/adapters/http/api')>(), api: vi.fn(),
 }))
 
 const request = vi.mocked(api)

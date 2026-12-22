@@ -1,7 +1,7 @@
 import { mount } from '@vue/test-utils'
 import { expect, it } from 'vitest'
-import { makeI18n } from '../src/i18n'
-import PreviewDeposit from '../src/preview/PreviewDeposit.vue'
+import { makeI18n } from '../app/i18n'
+import PreviewDeposit from '../app/features/reference-review/preview/PreviewDeposit.vue'
 
 it('credits only successful test deposits once and records every attempt', async () => {
   const i18n = await makeI18n('en')

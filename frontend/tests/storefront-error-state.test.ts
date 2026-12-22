@@ -3,13 +3,13 @@ import { createPinia } from 'pinia'
 import { shallowRef } from 'vue'
 import { createMemoryHistory, createRouter } from 'vue-router'
 import { expect, it, vi } from 'vitest'
-import LocaleLink from '../src/components/LocaleLink.vue'
-import { locales, makeI18n, messagesFor } from '../src/i18n'
-import { PublicKey } from '../src/public-data'
-import Storefront from '../src/pages/Storefront.vue'
+import LocaleLink from '../app/components/navigation/LocaleLink.vue'
+import { locales, makeI18n, messagesFor } from '../app/i18n'
+import { PublicKey } from '../app/public-data'
+import Storefront from '../app/features/catalog/pages/Storefront.vue'
 
 const apiMock = vi.hoisted(() => vi.fn())
-vi.mock('../src/services/api', () => ({ api: apiMock, money: (value: number) => String(value) }))
+vi.mock('../app/adapters/http/api', () => ({ api: apiMock, money: (value: number) => String(value) }))
 
 it('shows a localized catalog-unavailable state instead of exposing a raw API 404', async () => {
   apiMock.mockReset().mockRejectedValue(new Error('ไม่พบหน้า'))
