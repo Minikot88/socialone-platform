@@ -1,1 +1,0 @@
-export{vr as default}from"./locale-zh-hant-C4HsAVEB.js";

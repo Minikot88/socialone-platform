@@ -1,1 +1,0 @@
-export{St as default}from"./locale-en-BN_EH8ZY.js";

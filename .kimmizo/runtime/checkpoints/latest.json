@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "task": "socialone-clean-architecture-reset",
+  "phase": "foundation-created",
+  "executor": "main-task",
+  "model": "not-exposed-by-host",
+  "reasoning": "not-exposed-by-host",
+  "branch": "main",
+  "scope": "canonical-root-only",
+  "recovery_point": "/private/tmp/socialone-clean-reset-20261223",
+  "implementation_status": "NOT_STARTED",
+  "next": "run reset-only validation, commit locally, pause for owner approval"
+}

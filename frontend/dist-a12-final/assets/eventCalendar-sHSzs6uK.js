@@ -1,1 +1,0 @@
-export{Nr as default,Pr as yearLabel}from"./locale-zh-hant-CG3Gvbu7.js";

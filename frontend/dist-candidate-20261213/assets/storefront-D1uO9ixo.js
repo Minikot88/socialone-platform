@@ -1,1 +1,0 @@
-export{at as allGamesTitle,ot as catalogUnavailable,pt as default,st as eventsEmptyTitle,ct as featuredGamesTitle,lt as heroNewsEyebrow,ut as heroOffersEyebrow,dt as paymentUnavailable,ft as skinsEmptyTitle}from"./locale-fr-D_DM0GkB.js";

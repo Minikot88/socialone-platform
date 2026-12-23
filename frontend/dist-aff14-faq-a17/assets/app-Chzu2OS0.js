@@ -1,1 +1,0 @@
-export{$c as default,el as paymentUnavailable}from"./locale-zh-hant-b6Il2ArO.js";

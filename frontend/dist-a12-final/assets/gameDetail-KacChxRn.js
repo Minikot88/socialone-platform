@@ -1,1 +1,0 @@
-export{yr as default}from"./locale-fr-CoMftHVS.js";

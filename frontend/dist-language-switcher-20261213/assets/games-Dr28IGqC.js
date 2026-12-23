@@ -1,1 +1,0 @@
-export{vr as default}from"./locale-ko-DfraW2Nk.js";

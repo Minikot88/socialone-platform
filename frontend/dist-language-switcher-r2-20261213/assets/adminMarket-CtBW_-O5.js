@@ -1,1 +1,0 @@
-export{nd as default,rd as tabAssets,id as tabProviders,ad as tabSeo,od as tabSupport}from"./locale-id-4d-5ZhMF.js";

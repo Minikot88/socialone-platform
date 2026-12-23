@@ -1,1 +1,0 @@
-export{Ni as default}from"./locale-ja-BrQ_CQnE.js";

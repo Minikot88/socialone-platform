@@ -1,1 +1,0 @@
-export{Yf as default}from"./locale-ja-5TjkGBTf.js";

@@ -1,1 +1,0 @@
-export{td as default,nd as tabAssets,rd as tabProviders,id as tabSeo,ad as tabSupport}from"./locale-es-BHTm-SUZ.js";

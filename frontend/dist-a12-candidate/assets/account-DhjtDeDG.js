@@ -1,1 +1,0 @@
-export{Qf as default}from"./locale-ms-9phOlTo_.js";

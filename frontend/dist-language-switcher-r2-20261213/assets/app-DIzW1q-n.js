@@ -1,1 +1,0 @@
-export{el as default,tl as paymentUnavailable}from"./locale-pt-B8n1JArA.js";

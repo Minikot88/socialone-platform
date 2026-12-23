@@ -1,1 +1,0 @@
-export{Ir as conflict,Lr as default,Rr as forbidden,zr as rateLimited,Br as unauthorized}from"./locale-de-B3TLdaaT.js";

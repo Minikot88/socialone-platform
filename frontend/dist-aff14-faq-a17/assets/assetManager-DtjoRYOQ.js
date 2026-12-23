@@ -1,1 +1,0 @@
-export{Qc as default}from"./locale-ko-CgDBpwPw.js";

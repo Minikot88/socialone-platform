@@ -1,1 +1,0 @@
-export{Xn as default}from"./locale-id-BYU6Tjb2.js";

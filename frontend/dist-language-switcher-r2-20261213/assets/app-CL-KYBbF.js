@@ -1,1 +1,0 @@
-export{el as default,tl as paymentUnavailable}from"./locale-vi-BZmdGc6F.js";

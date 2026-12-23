@@ -1,1 +1,0 @@
-export{t as default}from"./locale-es-Bckpzxp7.js";

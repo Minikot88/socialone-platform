@@ -1,1 +1,0 @@
-export{Ot as default}from"./locale-ja-Bu_cdSYN.js";

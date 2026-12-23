@@ -1,1 +1,0 @@
-export{dr as default}from"./locale-pt-DCeukSfo.js";

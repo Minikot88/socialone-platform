@@ -1,1 +1,0 @@
-export{Br as default}from"./locale-zh-hans-DXBzfcRT.js";

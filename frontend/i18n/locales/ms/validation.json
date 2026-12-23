@@ -1,7 +1,0 @@
-{
-  "required": "Isi medan ini.",
-  "email": "Masukkan alamat e-mel yang sah.",
-  "invalid": "Semak nilai yang dimasukkan.",
-  "passwordMismatch": "Kata laluan tidak sepadan.",
-  "minimumLength": "Masukkan sekurang-kurangnya {count} aksara."
-}

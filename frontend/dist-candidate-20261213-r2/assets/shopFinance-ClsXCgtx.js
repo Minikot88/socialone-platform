@@ -1,1 +1,0 @@
-export{Dt as default}from"./locale-id-BC05_FjO.js";

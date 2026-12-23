@@ -1,1 +1,0 @@
-export{Xc as default}from"./locale-ja-DVDPtYm_.js";

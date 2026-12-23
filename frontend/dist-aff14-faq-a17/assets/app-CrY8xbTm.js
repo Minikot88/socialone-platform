@@ -1,1 +1,0 @@
-export{$c as default,el as paymentUnavailable}from"./locale-fr-DtMfa_sj.js";

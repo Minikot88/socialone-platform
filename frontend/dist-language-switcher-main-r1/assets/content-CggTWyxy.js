@@ -1,1 +1,0 @@
-export{Ni as default}from"./locale-zh-hant-Bf-J99is.js";

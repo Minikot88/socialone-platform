@@ -1,1 +1,0 @@
-export{Br as default}from"./locale-ar-CPKfz8w1.js";

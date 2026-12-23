@@ -1,1 +1,0 @@
-export{Ni as default}from"./locale-es-DU1cSxvE.js";

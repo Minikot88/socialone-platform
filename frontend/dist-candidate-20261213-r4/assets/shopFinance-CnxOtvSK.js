@@ -1,1 +1,0 @@
-export{Dt as default}from"./locale-fr-CITGfxYI.js";

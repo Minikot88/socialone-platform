@@ -1,1 +1,0 @@
-export{Ot as default}from"./locale-ms-CW_WcCEN.js";

@@ -1,1 +1,0 @@
-export{t as default}from"./locale-fr-Pyr2DMoF.js";

@@ -1,1 +1,0 @@
-export{Pr as default,Fr as yearLabel}from"./locale-vi-BZmdGc6F.js";

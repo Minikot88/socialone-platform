@@ -1,1 +1,0 @@
-export{Jc as default,Yc as page,Xc as saveFailure,Zc as saveSuccess}from"./locale-pt-CMyiIb19.js";

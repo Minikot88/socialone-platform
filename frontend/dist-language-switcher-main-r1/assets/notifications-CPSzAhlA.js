@@ -1,1 +1,0 @@
-export{Vn as bell,Hn as default}from"./locale-fr-Da1xJyJr.js";

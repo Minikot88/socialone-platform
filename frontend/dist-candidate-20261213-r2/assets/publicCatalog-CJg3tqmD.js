@@ -1,1 +1,0 @@
-export{Yn as default}from"./locale-id-BC05_FjO.js";

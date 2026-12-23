@@ -1,1 +1,0 @@
-export{t as default}from"./locale-ko-B2z0zJ2Q.js";

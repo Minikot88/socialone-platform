@@ -1,1 +1,0 @@
-export{$f as default}from"./locale-de-C1rIRiRS.js";

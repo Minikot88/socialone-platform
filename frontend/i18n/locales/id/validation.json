@@ -1,7 +1,0 @@
-{
-  "required": "Isi kolom ini.",
-  "email": "Masukkan alamat email yang valid.",
-  "invalid": "Periksa nilai yang dimasukkan.",
-  "passwordMismatch": "Kata sandi tidak cocok.",
-  "minimumLength": "Masukkan minimal {count} karakter."
-}

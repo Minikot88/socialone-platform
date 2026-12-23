@@ -1,1 +1,0 @@
-export{fr as default}from"./locale-zh-hans-BkIUxWCI.js";

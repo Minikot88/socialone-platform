@@ -1,1 +1,0 @@
-export{Eu as default,Du as tabAssets,Ou as tabProviders,ku as tabSeo,Au as tabSupport}from"./locale-en-BN_EH8ZY.js";

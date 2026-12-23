@@ -1,1 +1,0 @@
-export{it as default}from"./locale-id-4d-5ZhMF.js";

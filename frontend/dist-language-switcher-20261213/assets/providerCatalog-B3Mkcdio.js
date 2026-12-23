@@ -1,1 +1,0 @@
-export{Zn as default}from"./locale-es-Bckpzxp7.js";

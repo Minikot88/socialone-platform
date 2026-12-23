@@ -1,1 +1,0 @@
-export{Ms as default}from"./locale-ko-D6jXbDi_.js";

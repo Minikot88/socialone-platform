@@ -1,0 +1,11 @@
+{
+  "name": "socialone-platform",
+  "private": true,
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "validate:workspace": "node scripts/validate-workspace.mjs"
+  }
+}

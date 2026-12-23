@@ -1,1 +1,0 @@
-export{Qn as default}from"./locale-vi-BFCIdWsu.js";

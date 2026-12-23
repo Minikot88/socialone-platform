@@ -1,1 +1,0 @@
-export{pr as default,fr as gameGuides,mr as knowledge,hr as noResults,gr as paymentGuides,_r as search}from"./locale-ja-Bu_cdSYN.js";

@@ -1,1 +1,0 @@
-export{Nr as default,Pr as yearLabel}from"./locale-pt-BPc3cPz6.js";

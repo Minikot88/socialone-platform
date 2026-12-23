@@ -1,1 +1,0 @@
-export{Nr as default,Pr as yearLabel}from"./locale-ar-BKVw-jO5.js";

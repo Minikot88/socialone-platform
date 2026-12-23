@@ -1,1 +1,0 @@
-export{it as default}from"./locale-ms-DzAZnmEY.js";

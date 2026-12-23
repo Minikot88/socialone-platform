@@ -1,1 +1,0 @@
-export{ur as default}from"./locale-ja-5TjkGBTf.js";

@@ -1,1 +1,0 @@
-export{Zc as default,Qc as paymentUnavailable}from"./locale-ms-C8t3wEnl.js";

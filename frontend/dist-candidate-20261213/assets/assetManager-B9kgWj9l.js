@@ -1,1 +1,0 @@
-export{Xc as default}from"./locale-vi-wGElaxYA.js";

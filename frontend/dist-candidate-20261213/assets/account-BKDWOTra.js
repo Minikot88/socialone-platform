@@ -1,1 +1,0 @@
-export{Jf as default}from"./locale-es-DNVPaq-R.js";

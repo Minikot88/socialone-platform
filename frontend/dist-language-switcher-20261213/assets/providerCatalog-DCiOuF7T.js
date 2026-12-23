@@ -1,1 +1,0 @@
-export{Zn as default}from"./locale-zh-hant-Bv2yPcEK.js";
