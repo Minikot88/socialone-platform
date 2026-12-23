@@ -1,3 +1,5 @@
+> Canonical UI/UX reference and design requirements. The implementation directions below are not current execution authorization; follow the root `AGENTS.md` and project pause.
+
 # UX/UI design system — Calm Sapphire, slim Version 49
 **ความต้องการหลัก:** สมัยใหม่และมี fantasy นิด ๆ แต่ต้องเป็นทางการ สบายตา, Slim/Clean ไม่บวม, ใช้ได้จริง เข้าใจใน 3 วินาที, Thai first. ใช้ assets เดิมและ layout pattern เดียวกัน User/Admin. Version 49 เป็น source of truth สำหรับหน้าตาใหม่; old files ใน history ใช้อ้างอิงเท่านั้น.
 
@@ -42,4 +44,4 @@ Spacing v49: gap clamp(8px,.85vw,12px), panel padding clamp(12px,1vw,15px), comp
 ## Animation/accessibility
 Use transform/opacity transitions 150–250ms typical, route <=500ms, avoid layout thrash. Smooth scroll carousel with auto timer, no visible pause button per current request but pause on hover/focus/drag and reduced-motion; previous/next disabled appropriately, keyboard Home/End, swipe; hide scrollbar only if still navigable. Use `prefers-reduced-motion`, no movement/auto timer if requested. Respect keyboard focus, native form label, accessible names, live status and errors; AA 4.5:1 body text and 3:1 applicable large/nontext; no contrast dependent on color alone. Test visual screenshot plus DOM. 
 ## Reference assets
-Use latest assets in mockup-v49/dist/assets (see docs/05). User feedback screenshots in assets/reference-images/user-feedback-* show before slimming; latest v49 correct direction is in actual runnable mockup. Earlier uploaded reference images are inspiration, not final layout. Preserve design identity; don't reuse foreign marketplace branding, screenshots or exact interface as own.
+Use retained files in `references/assets/v49-design-references/01_Web_Assets/` and `03_Design_References/`; owner feedback and screen/action inventories remain canonical requirements. The removed handoff build is not part of this repository. Earlier uploaded reference images are inspiration, not final layout. Preserve design identity; don't reuse foreign marketplace branding, screenshots or exact interface as own.

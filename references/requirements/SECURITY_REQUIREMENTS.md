@@ -1,10 +1,12 @@
+> Historical security requirements and legacy-runtime notes retained for traceability. Current design must follow the approved architecture; no legacy Python/SQLite behavior described below is active.
+
 # Local Security
 
 ## V4 candidate
 
 FastAPI เพิ่ม request ID, กำหนด Host/Origin แบบเจาะจง, จำกัดขนาด JSON, แยกคุกกี้จากระบบ SQLite และอัปเกรดรหัสผ่านเป็น Argon2id เมื่อเข้าสู่ระบบ PostgreSQL ใช้บัญชี runtime แยกจากผู้ทำ migration และจำกัดการแก้/ลบ ledger คุกกี้ของสภาพแวดล้อมปัจจุบันใช้ข้อยกเว้น HTTP เฉพาะ loopback
 
-หลักฐานสแกนและขอบเขตที่ยังค้างอยู่ใน [รายงาน V4](V4_EXECUTION_REPORT.md) และ [OWASP ASVS 5.0 L2 checklist](docs/security/OWASP_ASVS_CHECKLIST.md)
+หลักฐานสแกนและขอบเขตที่ยังค้างอยู่ใน [รายงาน V4](../../SOCIALONE_MASTER_V4.md) และ OWASP ASVS 5.0 L2 checklist
 
 Bind ที่ 127.0.0.1 ตรวจ Host และ Origin, session cookie HttpOnly/SameSite, CSRF token, PBKDF2, RBAC, login rate limit, SQL parameters, output encoding, CSP และ audit log เฉพาะกิจกรรมที่รองรับ
 

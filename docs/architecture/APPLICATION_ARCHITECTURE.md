@@ -466,21 +466,15 @@ API and workers may share an image with separate entry points and queue responsi
 | ARCH-14 | Critical transactions must be auditable. |
 | ARCH-15 | Use the simplest structure that satisfies requirements. |
 
-## 10. Implementation and migration
+## 10. Implementation target and current execution boundary
 
-- Work directly on main in the existing project; no new project, branch or worktree. Inspect actual Git state and preserve existing user changes.
-- Read the approved target architecture and existing AGENTS.md. Check stable/LTS dependency compatibility, map existing files to the target structure, reuse suitable code, refactor imports and routing, and verify builds.
-- Do not create empty folders, placeholder components or dummy modules as evidence of completion.
-- Preserve canonical IDs, features, existing data and history. Prepare migration and rollback before replacing legacy code.
-- Current execution scope: frontend only. Backend, database, provider API and infrastructure structures are approved targets, not authorization to modify those systems in this round.
-- Implement real Nuxt frontend components, routes, state and interactions; mock adapters are test data sources only. No new preview application or iframe/screenshot substitution.
-- Reference: https://socialone-marketplace-mockup.cuppedmonk4.chatgpt.site/ ; use V49 handoff source and all approved visual assets. Preserve 110 screens (77 user, 33 admin), all actions, forms, modals, validation and workflows. Single-owner marketplace, no reseller expansion.
-- Preserve approved visual direction: premium gaming/fantasy, rich visual composition with slim UI, blue/navy primary, orange accents, approved logo and signature background, light/dark and responsive.
-- No real provider orders, payments, push or deployment in the current round.
+The structure and mapping below are the approved application target, not active authorization to implement it. Current status is `DEVELOPMENT_PAUSED`. Only owner-authorized repository foundation audits and structure/documentation cleanup may proceed. Business features, backend/database/provider runtime changes, migrations, and infrastructure execution remain paused.
 
-## 11. Documentation
+Preserve V49's 110 screen IDs and action inventory. The target remains feature-based Nuxt, with typed HTTP contracts and loopback-only fixtures for local testing.
 
-Update SOCIALONE_MASTER_V4.md, ARCHITECTURE.md, ROADMAP.md, TASK_REGISTER.md, PROJECT_STATUS.md and AGENTS.md consistently. Distinguish approved target from implemented architecture. No Master V5. Record migration mapping, deferred tasks and rollback strategy.
+## 11. Documentation authority and execution boundary
+
+This document defines the approved application target and migration mapping. It does not authorize implementation by itself. `SOCIALONE_MASTER_V4.md`, this document, `TARGET_ARCHITECTURE.md`, and the root `AGENTS.md` govern current structure. The current status remains `DEVELOPMENT_PAUSED`; do not follow historic handoff text that requests feature implementation or legacy runtime work.
 
 ## 12. Acceptance
 
