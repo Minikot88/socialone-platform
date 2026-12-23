@@ -281,7 +281,7 @@ These additions are candidates, not approved DDL. Current V49 also displays comp
 
 ## 9. Verification boundary and next design gate
 
-This document remains a proposed specification, not an accepted executable schema. It includes 17 schema sections and 130 table entries, but §7 contains unresolved feature additions, and the generic `E`/`A` timestamp conventions and abbreviated constraints still need a row-by-row comparison with legacy Alembic SQL and API behavior. No SQLAlchemy model, migration, Aiven database write, staging migration or CRUD/API integration has been verified. Before staging implementation, settle §7 additions and accounting/retention policies; map all current legacy tables and API fields; validate each FK/table/column/default/index and the workload for every proposed index; approve seed-data scope; and prepare dependency ordering, tested rollback/recovery and backup/restore evidence. The Aiven central database remains gated on all required evidence and explicit owner approval.
+This document remains a proposed specification, not a complete accepted executable schema. Initial SQLAlchemy metadata and Alembic source now implement 51 tables across six domains; the remaining 79 proposed entries and 11 schemas still need review and implementation. Reconcile §7 feature additions and accounting/retention policies; map all current legacy tables and API fields; validate each FK/table/column/default/index and workload; approve seed-data scope; then test dependency ordering, upgrade, recovery and backup/restore on isolated PostgreSQL. No migration has been applied to Aiven, and central deployment remains gated on all required evidence and explicit owner approval.
 
 ## Review checklist to complete before model generation
 

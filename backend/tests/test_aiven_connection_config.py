@@ -1,5 +1,5 @@
 import pytest
-from sqlalchemy import Engine
+from sqlalchemy import Engine, event
 
 from app.database.connection import build_engine, database_url
 
@@ -43,10 +43,17 @@ def test_aiven_runtime_engine_enforces_verified_tls_and_pool_cap(monkeypatch, tm
         assert engine.pool.size() == 3
         assert engine.pool._max_overflow == 2
         assert engine.pool.size() + engine.pool._max_overflow == 5
-        assert engine.dialect.create_connect_args(engine.url)[0] == []
-        connect_args = engine.dialect.create_connect_args(engine.url)[1]
-        assert connect_args["sslmode"] == "verify-full"
-        assert connect_args["sslrootcert"] == str(ca_file)
+        seen = {}
+
+        @event.listens_for(engine, "do_connect")
+        def inspect_connect_args(_dialect, _connection_record, _cargs, cparams):
+            seen.update(cparams)
+            raise RuntimeError("stop before opening network")
+
+        with pytest.raises(RuntimeError, match="stop before opening network"):
+            engine.connect()
+        assert seen["sslmode"] == "verify-full"
+        assert seen["sslrootcert"] == str(ca_file)
     finally:
         engine.dispose()
 
