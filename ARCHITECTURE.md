@@ -1,5 +1,13 @@
 # Architecture
 
+## Current backend and database decision — 2026-12-23
+
+The current implementation remains **FastAPI + SQLAlchemy + Alembic + PostgreSQL**. The approved shared development service is Aiven PostgreSQL `socialone-postgres`, database `socialone_db`; the application stays loopback-only and reads its connection settings from environment variables. SQLAlchemy uses verified TLS with the service CA and a per-process pool default of `pool_size=3`, `max_overflow=2` (maximum five connections). Runtime and migration identities are separate; the runtime identity must have least privilege. Do not introduce NestJS, Prisma, PgBouncer, or a second DDL system in this phase.
+
+The 17 schemas and 130 table entries in the database design files remain a proposed target to review against current migrations and API contracts. They are not yet SQLAlchemy models or approved migration DDL. No model/schema migration to these domains may be applied to Aiven `socialone_db` until physical-design acceptance, isolated staging upgrade and recovery/rollback evidence, verified backup/recovery, and owner approval are complete. The prior V4/target-architecture NestJS/Prisma direction below is retained as decision history; this 2026-12-23 backend decision supersedes it for the current phase.
+
+Read-only Aiven verification on 2026-12-23 observed PostgreSQL 18.7, one existing `public` schema, no non-system tables, constraints or indexes, only the built-in `plpgsql` extension, and a database size of about 7.8 MiB. The service limit is 20 connections. The service IP filter currently includes `0.0.0.0/0` and `::/0`; the Aiven endpoint is publicly reachable, so network exposure needs a separate least-access decision before any production or sensitive data use. No connection credential or CA was available in the workspace, no least-privilege `socialone_app`/`socialone_migrator` roles exist, and no local staging PostgreSQL was available, so migration and integration tests remain blocked.
+
 ## Approved structure and migration mapping — 2026-12-22
 
 The approved targets are [technical architecture](SOCIALONE_TARGET_ARCHITECTURE_APPROVED.md) and [application architecture](SOCIALONE_APPLICATION_ARCHITECTURE_APPROVED.md). Only frontend source and documentation are changed in this phase.
@@ -12,7 +20,7 @@ The approved targets are [technical architecture](SOCIALONE_TARGET_ARCHITECTURE_
 | `frontend/src/services` | `app/adapters/http`, `app/adapters/mock`, `app/features/*/services`, `app/services` | HTTP, local fixtures and domain helpers separated |
 | `frontend/src/assets`, `locales`, `stores` | `app/assets`, `i18n/locales`, `app/stores` | Existing assets, translations and client state retained |
 | `frontend/src/main.ts`, `entry-server.ts` | `frontend/legacy/` | Compatibility tooling only; Nuxt owns application runtime |
-| FastAPI modules and SQLAlchemy/Alembic | `backend/src/modules`, `backend/prisma` | Deferred. Map each endpoint, table, revision, authorization and ledger invariant before authorized migration |
+| FastAPI modules and SQLAlchemy/Alembic | Existing `backend/app`, `backend/migrations`, `backend/tests` | Current backend is retained. Map endpoint contracts, legacy tables, revisions, authorization and ledger invariants before proposing the 17-schema physical implementation |
 | Celery and Redis | `backend/src/workers`, BullMQ and outbox/inbox | Deferred. Map task identities, retries and reconciliation before cutover |
 | Existing REST types | `packages/contracts`, `packages/api-client` | Deferred shared OpenAPI generation; current frontend HTTP adapter preserves the existing contract |
 | Existing infrastructure | `infrastructure/{docker,kubernetes,helm,argocd,monitoring,security,backup}` | Deferred. Map workloads, secrets, network policy, backup and rollback with owner approval |
@@ -23,14 +31,14 @@ Root pnpm workspace and shared packages remain a future coordinated migration. D
 
 The active frontend is Nuxt 4, Vue 3 and TypeScript. Nuxt uses Vite, Tailwind CSS, the existing shadcn-vue/Reka components, Pinia, TanStack Query, VueUse, Motion for Vue, Nuxt Image and Nuxt i18n. VeeValidate and Zod validate utility input. The existing service worker and manifest retain the PWA update and offline behavior. Existing routes, assets and HTTP contracts remain in use under `/v4/`. The former Vite configuration is retained for compatibility checks and historical preview tooling.
 
-The current backend remains FastAPI, SQLAlchemy and Alembic with PostgreSQL, Redis and Celery. `backend/app/api/v1/` contains the typed HTTP contracts, including strict order request models. The migration history currently includes revision files through `0032_social_catalog_rejected.py`. The original Python/SQLite application and its data remain separate. None of these systems are migrated in this phase.
+The current backend remains FastAPI, SQLAlchemy and Alembic with PostgreSQL, Redis and Celery. `backend/app/api/v1/` contains the typed HTTP contracts, including strict order request models. The migration history currently includes revision files through `0032_social_catalog_rejected.py`. The original Python/SQLite application and its data remain separate. The 2026-12-23 decision explicitly keeps this stack for the current Aiven integration phase.
 
-The future backend is a TypeScript modular monolith using Node.js LTS, NestJS, Fastify, Prisma and PostgreSQL. Separate BullMQ worker processes consume a transactional outbox through Redis. Provider adapters remain behind explicit interfaces. REST/OpenAPI contracts, Pino logs and OpenTelemetry traces connect the modules. PostgreSQL owns financial truth. Use integer minor units, balanced append-only ledger entries, database constraints, row locks and idempotency keys in one ACID transaction. Consumers deduplicate through an inbox and reconcile with provider records. Redis is not the ledger.
+The previously approved future backend direction was a TypeScript modular monolith using Node.js LTS, NestJS, Fastify, Prisma and PostgreSQL. That decision is retained as historical direction only and is superseded for the current phase by the 2026-12-23 FastAPI/SQLAlchemy/Alembic decision above. Outbox/inbox, ledger, idempotency, constraints and reconciliation principles remain applicable independently of ORM/framework.
 
 ### Sequencing
 
 1. **Now** — Nuxt frontend, strict types, existing REST adapter, SSR for public pages, client navigation for private workflows, local-only fixtures and browser tests. Set `NUXT_SOCIALONE_API_ORIGIN` to an authorized API origin for server-side public snapshots. Set `NUXT_SOCIALONE_PUBLIC_ORIGIN` to an approved HTTPS origin to enable canonical URLs. Without these values, SSR uses safe defaults and remains noindex.
-2. **Backend preparation** — inventory endpoint schemas and authorization, define OpenAPI compatibility tests, implement Nest modules incrementally alongside the existing API in a separately authorized phase. Add Prisma schema and migrations only after mapping the current database and financial invariants.
+2. **Backend preparation (historical plan, superseded for this phase)** — the prior proposal was to inventory endpoints and authorization before a future Nest/Prisma migration. Current work instead maps the current FastAPI/Alembic database and tests SQLAlchemy/Alembic changes against isolated PostgreSQL first.
 3. **Worker migration** — introduce BullMQ with outbox/inbox deduplication, bounded retries, dead-letter handling, circuit breakers and reconciliation. Validate with isolated data and provider simulators before any cutover.
 4. **Production platform** — introduce Linux containers, BuildKit, Kubernetes, Cilium, Gateway API with Envoy Gateway, cert-manager, CoreDNS, HPA/KEDA, Metrics Server and CSI as capacity warrants. PgBouncer and pg_trgm/full-text indexes need measured workloads and migration review. R2/S3 and CDN require an asset access and retention policy. Helm, Argo CD, GHCR and Renovate require separately authorized delivery configuration. GitHub-hosted tests remain subject to project policy.
 5. **Operations** — add Prometheus, Grafana, Loki, Tempo, Alertmanager and exporters, plus pgBackRest/WAL/PITR, Velero and Restic off-site backups with isolated restore drills. Security design includes Argon2id, secure HttpOnly sessions, CSRF, RBAC, MFA/TOTP/WebAuthn, rate limiting, WAF/Turnstile and ASVS/API controls. Add Trivy, Gitleaks, Semgrep, ZAP, Syft, Cosign and Kyverno gates before release. Each requires its own operational validation.
@@ -39,7 +47,7 @@ The future backend is a TypeScript modular monolith using Node.js LTS, NestJS, F
 
 Keep the existing API and database as the source of truth until contract and reconciliation tests pass. Snapshot and verify backups before any future data migration. Rehearse schema mapping and financial balance reconciliation in isolation, then use a controlled read-only shadow comparison. Plan cutover with an explicit write freeze and verified idempotency. Roll back the application to the previous revision while retaining compatible schemas. If data has diverged, stop writes and reconcile before any restore. Never automatically restore a live database over new transactions. Frontend rollback in this phase is a local Git revert of the Nuxt transition; no data conversion is required.
 
-Microservices, Kafka, RabbitMQ, GraphQL and service mesh are outside the selected architecture absent measured need. No infrastructure or database changes are performed by this transition.
+Microservices, Kafka, RabbitMQ, GraphQL and service mesh are outside the selected architecture absent measured need. The 2026-12-22 frontend transition made no database changes; the later database execution gate is the one stated in the 2026-12-23 decision above.
 
 ## V4 candidate
 

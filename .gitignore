@@ -2,6 +2,8 @@ data/
 __pycache__/
 *.pyc
 .env
+backend/.env
+backend/aiven-ca.pem
 apikry.md
 apikey-24term.md
 aptkey-24Social.md

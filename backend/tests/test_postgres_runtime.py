@@ -24,6 +24,9 @@ def create_customer(client):
 
 def test_readiness_and_openapi(client):
     assert client.get("/api/v1/health").json()["database"] == "postgresql"
+    database_health = client.get("/api/v1/health/database")
+    assert database_health.status_code == 200
+    assert database_health.json()["database"] == "postgresql"
     assert client.get("/api/v1/ready").status_code == 200
     assert "/api/v1/login" in client.get("/openapi.json").json()["paths"]
     assert client.get("/api/v1/health").headers["X-Request-ID"]
