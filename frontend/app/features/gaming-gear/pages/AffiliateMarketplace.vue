@@ -2,7 +2,7 @@
 import { computed, inject, nextTick, onMounted, onScopeDispose, reactive, ref, watch } from 'vue'
 import { createReusableTemplate } from '@vueuse/core'
 import { useI18n } from 'vue-i18n'
-import { routeLocationKey } from 'vue-router'
+import { routeLocationKey, useRouter } from 'vue-router'
 import {
   Armchair, Cable, Clapperboard, Cloud, ExternalLink, Gamepad2, Headphones,
   Keyboard, ListChecks, Monitor, Mouse, PackageSearch, PenTool, Radio, Search, ShieldCheck,
@@ -49,8 +49,10 @@ const sampleIcons: Record<string, typeof Mouse> = {
 const props = defineProps<{ market: Market }>()
 const { locale, t } = useI18n()
 const route = inject(routeLocationKey, null)
+const router = useRouter()
 const targetOfferId = computed(() => affiliateRouteOfferId(route?.query.offer))
 const comparisonOnly = computed(() => route?.query.compare === '1' && !targetOfferId.value)
+const storeOffersOnly = computed(() => props.market === 'gear' && !!targetOfferId.value && route?.query.view === 'stores')
 const showMembershipWorkspace = computed(() => props.market === 'membership' && !targetOfferId.value && !comparisonOnly.value)
 const membershipDirectory = ref<HTMLDetailsElement>()
 const targetOffer = ref<AffiliateOffer>()
@@ -75,6 +77,9 @@ async function openMembershipDirectory(event: MouseEvent) {
   directory.open = true
   await nextTick()
   directory.querySelector('summary')?.focus()
+}
+function openStoreOffers(id: number | string) {
+  void router.push({ path: '/offers/gear', query: { offer: String(id), view: 'stores' } })
 }
 function offersFromSnapshot() {
   const data = snapshot.value
@@ -510,7 +515,7 @@ onScopeDispose(() => {
         <a href="#membership-directory" @click="openMembershipDirectory">{{ locale === 'th' ? 'ดูแค็ตตาล็อกและรายการบันทึก' : 'Browse catalog and saved offers' }}</a>
       </template>
     </MembershipWorkspace>
-    <component :is="showMembershipWorkspace ? 'details' : 'div'" :id="showMembershipWorkspace ? 'membership-directory' : undefined"
+    <component v-if="!storeOffersOnly" :is="showMembershipWorkspace ? 'details' : 'div'" :id="showMembershipWorkspace ? 'membership-directory' : undefined"
       ref="membershipDirectory" class="affiliate-directory">
     <summary v-if="showMembershipWorkspace">{{ locale === 'th' ? 'แค็ตตาล็อกข้อเสนอและรายการบันทึก' : 'Offer catalog and saved offers' }}</summary>
     <template v-if="!comparisonOnly">
@@ -682,6 +687,9 @@ onScopeDispose(() => {
           </details>
         </template>
         <Button v-if="!targetOfferId" type="button" variant="outline" :aria-pressed="browse.selectedIds.includes(offer.id)" @click="toggleCompare(offer.id)">{{ t(browse.selectedIds.includes(offer.id) ? 'affiliateMarketplace.comparison.remove' : 'affiliateMarketplace.comparison.add') }}</Button>
+        <Button v-if="targetOfferId && market === 'gear' && !storeOffersOnly" class="affiliate-store-offers-link" type="button" @click="openStoreOffers(offer.id)">
+          {{ locale === 'th' ? 'ดูข้อเสนอจากร้านค้า' : 'View store offers' }}
+        </Button>
       </article>
     </div>
     <section v-else-if="viewingPersonal || !error" class="affiliate-empty" role="status">
@@ -744,11 +752,41 @@ onScopeDispose(() => {
       </div>
     </section>
     </component>
+    <section v-else class="affiliate-store-offers" aria-labelledby="affiliate-store-offers-title">
+      <header class="affiliate-store-offers__heading">
+        <PackageSearch :size="24" aria-hidden="true" />
+        <div><h1 id="affiliate-store-offers-title">{{ locale === 'th' ? 'เปรียบเทียบข้อเสนอจากร้านค้า' : 'Store Offers' }}</h1><p>Store Offers</p></div>
+      </header>
+      <p v-if="targetLoading && !targetOffer" class="affiliate-state" role="status">{{ t('affiliateMarketplace.loading') }}</p>
+      <p v-else-if="!targetOffer" class="affiliate-state" role="alert">{{ t('common.notFound') }}</p>
+      <article v-else class="affiliate-store-offer">
+        <h2>{{ locale === 'th' ? 'ข้อเสนอ' : 'Offer' }} {{ targetOffer.title }}</h2>
+        <dl><div><dt>{{ t('affiliateMarketplace.price') }}</dt><dd>{{ formattedPrice(targetOffer) || '—' }}</dd></div>
+          <div><dt>{{ locale === 'th' ? 'ร้านค้า' : 'Store' }}</dt><dd>{{ targetOffer.merchant || (locale === 'th' ? 'ยังไม่กำหนด' : 'Not specified') }}</dd></div></dl>
+        <p class="affiliate-store-offer__notice" role="status">{{ t('affiliateMarketplace.destinationUnavailable') }}</p>
+        <LocaleLink class="affiliate-store-offer__back" :to="`/offers/${market}`">{{ locale === 'th' ? 'กลับรายการ' : 'Back to offers' }}</LocaleLink>
+      </article>
+    </section>
   </section>
 </template>
 
 <style scoped>
 .affiliate-market { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-grid); }
+.affiliate-store-offers-link { display: inline-flex; min-block-size: var(--touch-control); align-items: center; justify-content: center; padding: .45rem .7rem; border-radius: var(--radius-control); color: #fff; background: var(--link); font-weight: 700; }
+.affiliate-store-offers { display: grid; gap: .75rem; }
+.affiliate-store-offers__heading { display: flex; align-items: center; gap: .75rem; padding: .8rem 1rem; border: 1px solid var(--border); border-radius: var(--radius-card); background: linear-gradient(120deg, color-mix(in srgb, var(--link) 8%, var(--surface-raised)), var(--surface-raised)); }
+.affiliate-store-offers__heading > svg { flex: none; color: var(--link); }
+.affiliate-store-offers__heading h1,.affiliate-store-offers__heading p,.affiliate-store-offer h2 { margin: 0; }
+.affiliate-store-offers__heading h1 { font-size: clamp(1.15rem, 2.5vw, 1.65rem); }
+.affiliate-store-offers__heading p { margin-top: .15rem; color: var(--secondary); font-size: .82rem; }
+.affiliate-store-offer { display: grid; gap: .5rem; padding: .8rem 1rem; border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--surface-raised); }
+.affiliate-store-offer h2 { font-size: 1.2rem; }
+.affiliate-store-offer dl { display: grid; gap: .4rem; margin: 0; }
+.affiliate-store-offer dl div { display: flex; justify-content: space-between; gap: 1rem; padding-block: .45rem; border-bottom: 1px solid var(--border); }
+.affiliate-store-offer dt { color: var(--secondary); }
+.affiliate-store-offer dd { margin: 0; font-weight: 700; text-align: end; }
+.affiliate-store-offer__notice { margin: 0; padding: .55rem .7rem; border-inline-start: 3px solid var(--link); border-radius: .35rem; color: var(--secondary); background: color-mix(in srgb, var(--link) 9%, var(--surface-raised)); }
+.affiliate-store-offer__back { justify-self: start; padding: .5rem .7rem; border: 1px solid var(--border); border-radius: var(--radius-control); color: var(--ink); font-weight: 650; }
 .affiliate-directory:not(details), .affiliate-directory[open] { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-grid); }
 .affiliate-directory > summary { cursor: pointer; padding: .8rem 1rem; font-weight: 700; border: 1px solid var(--border); border-radius: var(--radius-control); background: var(--surface-raised); }
 .affiliate-directory > summary:focus-visible { outline: 2px solid var(--electric); outline-offset: 2px; }

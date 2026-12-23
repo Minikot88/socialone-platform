@@ -173,4 +173,12 @@ describe('safe customer login return routes', () => {
       expect(wrapper.get('.login-panel [role="alert"]').text()).toContain('เข้าสู่ระบบไม่สำเร็จ')
     } finally { wrapper.unmount() }
   })
+
+  it('renders the expired-session state from the canonical login route', async () => {
+    const { wrapper } = await renderLogin('/th/login?expired=1')
+    try {
+      expect(wrapper.get('.login-panel [role="alert"]').text()).toContain('เซสชันหมดอายุ')
+      expect(wrapper.get('form[data-auth-form="login"]').exists()).toBe(true)
+    } finally { wrapper.unmount() }
+  })
 })

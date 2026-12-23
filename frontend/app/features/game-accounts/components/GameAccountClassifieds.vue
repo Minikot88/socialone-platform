@@ -3,7 +3,7 @@ import { createReusableTemplate } from '@vueuse/core'
 import { computed, nextTick, onMounted, ref, useId, watch } from 'vue'
 import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Flag, Flame, Gamepad2, Heart, RotateCcw, Search, ShieldCheck, Shirt, SlidersHorizontal, Sparkles, Star, Trophy, X, ZoomIn } from 'lucide-vue-next'
 import { useI18n } from 'vue-i18n'
-import { useRoute, type LocationQueryRaw } from 'vue-router'
+import { useRoute, useRouter, type LocationQueryRaw } from 'vue-router'
 import LocaleLink from '../../../components/navigation/LocaleLink.vue'
 import GameTypographyCover from '../../game-topup/components/GameTypographyCover.vue'
 import { gameClassifiedsCopy } from './game-account-classifieds-copy'
@@ -18,6 +18,7 @@ import {
 
 const props = defineProps<{ previewPage?: string }>()
 const route = useRoute()
+const router = useRouter()
 const { locale, t } = useI18n()
 const labels = computed(() => gameClassifiedsCopy(locale.value))
 const number = computed(() => new Intl.NumberFormat(locale.value))
@@ -54,6 +55,8 @@ const rangeError = ref(false)
 const dialog = ref<HTMLDialogElement>()
 const modal = ref<'filters' | 'gallery' | 'contact' | 'report' | 'safety'>('safety')
 const message = ref('')
+const contactChannel = ref('')
+const reportReason = ref('')
 const brandName = 'SocialOne'
 const sortOptions = computed(() => [
   { id: 'latest', label: labels.value.latest }, { id: 'price-asc', label: labels.value.priceUp },
@@ -71,7 +74,6 @@ onMounted(() => {
     const saved: unknown = JSON.parse(sessionStorage.getItem(historyKey) ?? '[]')
     if (Array.isArray(saved)) favorites.value = classifiedListings.filter(item => saved.includes(item.id)).map(item => item.id)
   } catch { /* Continue with in-memory favorites. */ }
-  if (selectedId.value && requestedAction.value) void openDialog(requestedAction.value)
 })
 
 watch([selectedId, detailRequested], async ([, showingDetail]) => {
@@ -157,6 +159,14 @@ function toggleFavorite(id: string) {
 }
 
 async function openDialog(mode: typeof modal.value) {
+  if ((mode === 'contact' || mode === 'report') && detail.value) {
+    contactChannel.value = ''
+    reportReason.value = ''
+    message.value = ''
+    statusText.value = ''
+    void router.push({ query: { ...route.query, listing: detail.value.id, action: mode } })
+    return
+  }
   modal.value = mode
   message.value = ''
   statusText.value = ''
@@ -174,6 +184,17 @@ function submitMessage() {
   statusText.value = labels.value.localSaved
   message.value = ''
   dialog.value?.close()
+}
+
+function submitWorkflow() {
+  if (!detail.value || !requestedAction.value) return
+  if (requestedAction.value === 'contact' && (!contactChannel.value.trim() || message.value.trim().length < 5)) return
+  if (requestedAction.value === 'report' && (!reportReason.value || message.value.trim().length < 5)) return
+  if (requestedAction.value === 'report' && !reported.value.includes(detail.value.id)) reported.value.push(detail.value.id)
+  statusText.value = labels.value.localSaved
+  message.value = ''
+  contactChannel.value = ''
+  reportReason.value = ''
 }
 </script>
 
@@ -293,6 +314,32 @@ function submitMessage() {
       </div>
     </template>
 
+    <template v-else-if="detail && requestedAction">
+      <LocaleLink class="class-btn class-back" :to="marketLink('details', detail.id)"><ArrowLeft :size="16" aria-hidden="true" />{{ t('common.details') }}</LocaleLink>
+      <header class="class-workflow-header">
+        <h1 :id="headingId" tabindex="-1">{{ requestedAction === 'contact' ? (locale === 'th' ? 'ติดต่อผู้ลงประกาศ' : 'Contact Seller') : (locale === 'th' ? labels.report : 'Report Listing') }}</h1>
+        <p>{{ requestedAction === 'contact' ? 'Contact Seller' : 'Report Listing' }}</p>
+      </header>
+      <div class="class-workflow-layout">
+        <form class="class-workflow-form" @submit.prevent="submitWorkflow">
+          <template v-if="requestedAction === 'contact'">
+            <label>{{ locale === 'th' ? 'ชื่อผู้ลงประกาศ' : 'Seller name' }}<input :value="detail.seller" readonly></label>
+            <label>{{ locale === 'th' ? 'ช่องทางติดต่อ' : 'Contact channel' }}<input v-model.trim="contactChannel" required maxlength="120" :placeholder="locale === 'th' ? 'ช่องทางติดต่อ' : 'Contact channel'"></label>
+            <label>{{ locale === 'th' ? 'ข้อความถึงผู้ลงประกาศ' : 'Message to seller' }}<textarea v-model.trim="message" required minlength="5" maxlength="300" rows="3" :placeholder="locale === 'th' ? 'ข้อความถึงผู้ลงประกาศ' : 'Message to seller'"></textarea></label>
+          </template>
+          <template v-else>
+            <label>{{ locale === 'th' ? 'เหตุผลในการรายงาน' : 'Report reason' }}<select v-model="reportReason" required><option value="">{{ locale === 'th' ? 'เลือกเหตุผลในการรายงาน' : 'Select a reason' }}</option><option value="misleading">{{ locale === 'th' ? 'ข้อมูลประกาศไม่ถูกต้อง' : 'Misleading listing' }}</option><option value="suspicious">{{ locale === 'th' ? 'ประกาศน่าสงสัย' : 'Suspicious listing' }}</option><option value="other">{{ locale === 'th' ? 'อื่น ๆ' : 'Other' }}</option></select></label>
+            <label>{{ locale === 'th' ? 'รายละเอียดเพิ่มเติม' : 'Additional details' }}<textarea v-model.trim="message" required minlength="5" maxlength="500" rows="3" :placeholder="locale === 'th' ? 'รายละเอียดเพิ่มเติม' : 'Additional details'"></textarea></label>
+            <label>{{ locale === 'th' ? 'หลักฐานอ้างอิง' : 'Reference evidence' }}<input type="url" maxlength="500" :placeholder="locale === 'th' ? 'หลักฐานอ้างอิง' : 'Reference evidence'"></label>
+          </template>
+          <p class="class-workflow-note">{{ labels.sampleNotice }}</p>
+          <p v-if="statusText" class="class-workflow-status" role="status">{{ statusText }}</p>
+          <button type="submit" class="class-btn class-btn--primary">{{ requestedAction === 'contact' ? (locale === 'th' ? 'บันทึกข้อความตัวอย่าง' : 'Save sample message') : (locale === 'th' ? 'ส่งรายงานตัวอย่าง' : 'Submit sample report') }}</button>
+        </form>
+        <aside class="class-workflow-aside"><h2>{{ locale === 'th' ? 'ข้อควรทราบ' : 'Before you continue' }}</h2><p>{{ requestedAction === 'contact' ? labels.contactRule : (locale === 'th' ? 'รายงานนี้เป็นข้อมูลตัวอย่างสำหรับตรวจสอบหน้าจอ ไม่มีการส่งข้อมูลออกจากเว็บไซต์' : 'This is a local sample report. No information is sent outside the site.') }}</p><LocaleLink class="class-btn" to="/help">{{ t('common.help') }}</LocaleLink></aside>
+      </div>
+    </template>
+
     <template v-else-if="detail">
       <LocaleLink class="class-btn class-back" :to="marketLink('listings')"><ArrowLeft :size="16" aria-hidden="true" />{{ t('common.gameAccountsTitle') }}</LocaleLink>
       <header class="class-detail-header">
@@ -359,3 +406,19 @@ function submitMessage() {
 </template>
 
 <style src="../../../assets/css/game-account-classifieds.css"></style>
+<style scoped>
+.class-workflow-header { padding: 1rem 1.25rem; border: 1px solid var(--border); border-radius: .8rem; color: var(--ink); background: linear-gradient(115deg, color-mix(in srgb, var(--link) 8%, var(--surface-raised)), var(--surface-raised)); }
+.class-workflow-header h1,.class-workflow-header p,.class-workflow-aside h2,.class-workflow-aside p { margin: 0; }
+.class-workflow-header h1 { font-size: clamp(1.5rem, 2.5vw, 2rem); }
+.class-workflow-header p { margin-top: .25rem; color: var(--secondary); }
+.class-workflow-layout { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(14rem, 1fr); gap: .8rem; align-items: start; }
+.class-workflow-form,.class-workflow-aside { display: grid; gap: .7rem; padding: .9rem; border: 1px solid var(--border); border-radius: .75rem; background: var(--surface-raised); }
+.class-workflow-form label { display: grid; gap: .3rem; font-weight: 650; }
+.class-workflow-form :is(input,select,textarea) { width: 100%; min-height: 2.6rem; padding: .55rem .65rem; border: 1px solid var(--border); border-radius: .45rem; color: var(--ink); background: var(--surface); font: inherit; }
+.class-workflow-form textarea { min-height: 5rem; resize: vertical; }
+.class-workflow-form input[readonly] { background: color-mix(in srgb, var(--link) 4%, var(--surface)); }
+.class-workflow-note { margin: 0; padding: .6rem .7rem; border-inline-start: 3px solid var(--link); border-radius: .3rem; color: var(--secondary); background: color-mix(in srgb, var(--link) 8%, var(--surface)); }
+.class-workflow-status { margin: 0; color: var(--success, #16845b); }
+.class-workflow-aside p { color: var(--secondary); line-height: 1.6; }
+@media (max-width: 700px) { .class-workflow-layout { grid-template-columns: 1fr; } }
+</style>

@@ -120,6 +120,24 @@ describe('Public Social Catalog localization', () => {
     }
   })
 
+  it('opens the canonical Service Detail page state and validates a local sample request', async () => {
+    route.query = { service: offer.id }
+    const { wrapper } = await mountCatalog('th', [offer])
+    try {
+      await flushPromises()
+      expect(wrapper.get('#social-service-detail-title').text()).toBe('รายละเอียดบริการ')
+      expect(wrapper.get('.social-service-summary').text()).toContain(offer.name)
+      const form = wrapper.get('.social-service-form')
+      await form.get('input[type="url"]').setValue('https://example.test/sample-content')
+      await form.get('input[type="number"]').setValue('1500')
+      await form.trigger('submit')
+      expect(wrapper.get('.social-service-result[role="status"]').text()).toContain('ไม่มีการส่งคำสั่งซื้อ')
+      expect(apiMock).not.toHaveBeenCalled()
+    } finally {
+      wrapper.unmount()
+    }
+  })
+
   it.each([
     ['007', '.social-reset'],
     ['absent', '.empty-panel button'],

@@ -4,7 +4,7 @@ import { ArrowRight, Gamepad2, Headphones, ShieldCheck, Tag, Zap } from 'lucide-
 import { useI18n } from 'vue-i18n'
 import LocaleLink from '../navigation/LocaleLink.vue'
 import brandIcon from '../../assets/icons/brand-icon.svg'
-import defaultArtwork from '../../assets/auth/socialone-auth-hero.jpg'
+import defaultArtwork from '../../assets/v49/fantasy-hero.webp'
 import { websiteSettings } from '../../services/website'
 import { authLayoutCopy } from './auth-layout-copy'
 

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { BadgeCheck, ChevronRight, Grid2X2, Layers3, Network, Search, ShieldCheck, SlidersHorizontal } from 'lucide-vue-next'
+import { z } from 'zod'
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
@@ -11,7 +12,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { usePublicData, type PublicData } from '../../../public-data'
 import { api, displayLocale, money } from '../../../adapters/http/api'
 import { priceReviewLabel } from '../../../services/sample-label'
-import type { SocialOffer } from '../services/social-catalog'
+import { socialPlatforms, type SocialOffer } from '../services/social-catalog'
 import { matchesSocialOfferSearch } from '../../catalog/services/storefront-search'
 import '../../../assets/css/social-catalog.css'
 
@@ -40,6 +41,13 @@ const hasFilters = computed(() => Boolean(query.value || exactId.value || platfo
   minPrice.value || maxPrice.value || minPriceError.value || maxPriceError.value || priceSort.value))
 const picked = ref<SocialOffer>()
 const open = ref(false)
+const quantity = ref(1000)
+const contentUrl = ref('')
+const sampleRequestSaved = ref(false)
+const selectedPlatform = ref('')
+const serviceDetail = computed(() => typeof route.query.service === 'string' && picked.value ? picked.value : undefined)
+const estimatedTotal = computed(() => picked.value?.price === null || picked.value?.price === undefined || !picked.value.rate_unit
+  ? undefined : Math.round(picked.value.price * quantity.value / picked.value.rate_unit))
 let detailButton: HTMLButtonElement | undefined
 const catalog = computed(() => snapshot.value?.catalog ?? fallback.value)
 const rows = computed(() => catalog.value?.services)
@@ -102,12 +110,13 @@ function pick(item: SocialOffer, event: MouseEvent) {
   detailButton = event.currentTarget as HTMLButtonElement
   picked.value = item
   open.value = true
+  sampleRequestSaved.value = false
   void router.push({ query: { ...route.query, service: item.id } })
 }
 watch([() => route.query.service, catalogRows], ([id, rows]) => {
   if (typeof id !== 'string') { open.value = false; picked.value = undefined; return }
   const item = rows.find(row => row.id === id)
-  if (item) { picked.value = item; open.value = true }
+  if (item) { picked.value = item; open.value = false; selectedPlatform.value = item.platform }
   else { picked.value = undefined; open.value = false }
 }, { immediate: true })
 watch(open, visible => {
@@ -120,6 +129,19 @@ function restoreDetailFocus(event: Event) {
   if (detailButton?.isConnected) detailButton.focus()
   else searchInput.value?.focus()
   detailButton = undefined
+}
+function selectPlatform(value: string) {
+  selectedPlatform.value = value
+  const match = catalogRows.value.find(item => item.platform === value)
+  if (match) picked.value = match
+}
+function submitSampleRequest() {
+  const parsed = z.object({
+    quantity: z.number().int().min(picked.value?.minimum ?? 1).max(picked.value?.maximum ?? 1_000_000),
+    contentUrl: z.string().url().max(2048),
+  }).safeParse({ quantity: quantity.value, contentUrl: contentUrl.value.trim() })
+  if (!parsed.success || picked.value?.purchasable === true) return
+  sampleRequestSaved.value = true
 }
 function updatePriceLimit(event: Event, bound: 'min' | 'max') {
   const input = event.currentTarget as HTMLInputElement
@@ -149,6 +171,34 @@ onMounted(async () => {
 </script>
 
 <template>
+  <section v-if="serviceDetail" class="social-service-detail" aria-labelledby="social-service-detail-title">
+    <header class="social-service-detail__heading"><Layers3 :size="24" aria-hidden="true" /><div><h1 id="social-service-detail-title">{{ locale === 'th' ? 'รายละเอียดบริการ' : 'Service Detail' }}</h1><p>Service Detail</p></div></header>
+    <div class="social-service-detail__workspace">
+      <div class="social-service-detail__main">
+        <section class="social-service-platforms" :aria-label="$t('socialCatalog.platformLabel')"><h2>{{ $t('socialCatalog.platformLabel') }}</h2><div>
+          <Button v-for="value in socialPlatforms" :key="value" type="button" variant="outline" :aria-pressed="selectedPlatform === value" @click="selectPlatform(value)"><PlatformIcon :platform="value" />{{ value }}</Button>
+        </div></section>
+        <form class="social-service-form" @submit.prevent="submitSampleRequest">
+          <label>{{ $t('socialCatalog.categoryLabel') }}<select :value="serviceDetail.category" disabled><option>{{ serviceDetail.category }}</option></select></label>
+          <label>{{ locale === 'th' ? 'บริการ' : 'Service' }}<select :value="serviceDetail.id" disabled><option>{{ serviceDetail.name }}</option></select></label>
+          <div class="social-service-form__links"><label>{{ locale === 'th' ? 'ลิงก์คอนเทนต์' : 'Content URL' }}<input v-model.trim="contentUrl" type="url" required maxlength="2048" placeholder="https://..."></label><button type="button" class="social-service-secondary" @click="contentUrl = ''">{{ locale === 'th' ? 'ล้าง' : 'Clear' }}</button></div>
+          <label>{{ locale === 'th' ? 'จำนวนหน่วย' : 'Quantity' }}<input v-model.number="quantity" type="number" :min="serviceDetail.minimum" :max="serviceDetail.maximum" step="1" required></label>
+          <p class="social-service-safe">{{ $t('socialCatalog.018') }} · {{ locale === 'th' ? 'คำขอนี้เป็นตัวอย่างในเครื่อง ไม่มีการส่งไปยัง Provider หรือหักเงิน' : 'This is a local sample request. No provider is contacted and no payment is taken.' }}</p>
+          <p v-if="sampleRequestSaved" class="social-service-result" role="status">{{ locale === 'th' ? 'บันทึกคำขอตัวอย่างแล้ว ไม่มีการส่งคำสั่งซื้อหรือชำระเงินจริง' : 'Sample request saved locally. No order was sent and no payment was taken.' }}</p>
+          <Button class="social-service-submit" type="submit" :disabled="serviceDetail.purchasable === true">{{ locale === 'th' ? 'สร้างคำขอตัวอย่าง' : 'Create sample request' }}</Button>
+        </form>
+      </div>
+      <aside class="social-service-summary"><h2>{{ locale === 'th' ? 'สรุปรายการ' : 'Order summary' }}</h2><dl>
+        <div><dt>{{ locale === 'th' ? 'แพลตฟอร์ม' : 'Platform' }}</dt><dd>{{ serviceDetail.platform }}</dd></div>
+        <div><dt>{{ locale === 'th' ? 'บริการ' : 'Service' }}</dt><dd>{{ serviceDetail.name }}</dd></div>
+        <div><dt>{{ $t('socialCatalog.016') }}</dt><dd>{{ displayRate(serviceDetail) }}</dd></div>
+        <div><dt>{{ $t('socialCatalog.minimum') }} / {{ $t('socialCatalog.maximum') }}</dt><dd>{{ number(serviceDetail.minimum) }}–{{ number(serviceDetail.maximum) }}</dd></div>
+        <div><dt>{{ locale === 'th' ? 'ระยะเวลาดำเนินการ' : 'Estimated duration' }}</dt><dd>{{ locale === 'th' ? '1–2 วัน' : '1–2 days' }}</dd></div>
+        <div class="social-service-summary__total"><dt>{{ locale === 'th' ? 'ยอดชำระตัวอย่าง' : 'Sample total' }}</dt><dd>{{ estimatedTotal === undefined ? priceReviewLabel(locale) : money(estimatedTotal) }}</dd></div>
+      </dl><p>{{ serviceDetail.description }}</p></aside>
+    </div>
+  </section>
+  <template v-else>
   <MarketHero class="social-catalog-hero" market="social" :title="snapshot?.translation?.title || $t('socialCatalog.001')"
     :description="$t('socialCatalog.002')" :trust="heroTrust" trust-class="social-hero-meta" />
   <div class="social-catalog-shell">
@@ -273,6 +323,7 @@ onMounted(async () => {
       <div><dt>{{ $t('socialCatalog.017') }}</dt><dd>{{ picked.purchasable === true ? (picked.available ? $t('socialCatalog.009') : $t('socialCatalog.010')) : $t('socialCatalog.018') }}</dd></div></dl>
     <p v-if="picked.purchasable !== true" class="social-transaction-notice">{{ $t('socialCatalog.018') }}</p>
   </DialogContent></Dialog>
+  </template>
 </template>
 
 <style scoped>
@@ -483,6 +534,36 @@ onMounted(async () => {
 .social-offer-footer .social-detail-button:hover { background: color-mix(in srgb, var(--link) 12%, var(--surface-raised)); }
 .social-offer-footer .social-detail-button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 .social-detail-arrow:dir(rtl) { transform: scaleX(-1); }
+
+.social-service-detail { display: grid; gap: .8rem; min-inline-size: 0; }
+.social-service-detail__heading { display: flex; align-items: center; gap: .75rem; padding: .8rem 1rem; border: 1px solid var(--border); border-radius: var(--radius-card); background: linear-gradient(120deg, color-mix(in srgb, var(--link) 8%, var(--surface-raised)), var(--surface-raised)); }
+.social-service-detail__heading > svg { flex: none; color: var(--link); }
+.social-service-detail__heading h1,.social-service-detail__heading p,.social-service-platforms h2,.social-service-summary h2 { margin: 0; }
+.social-service-detail__heading h1 { font-size: clamp(1.35rem, 2.8vw, 1.9rem); }
+.social-service-detail__heading p { margin-top: .15rem; color: var(--secondary); font-size: .82rem; }
+.social-service-detail__workspace { display: grid; grid-template-columns: minmax(0, 1fr) minmax(15rem, 18rem); gap: .75rem; align-items: start; }
+.social-service-detail__main { display: grid; gap: .75rem; min-inline-size: 0; }
+.social-service-platforms,.social-service-form,.social-service-summary { display: grid; gap: .65rem; min-inline-size: 0; padding: .8rem; border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--surface-raised); }
+.social-service-platforms h2,.social-service-summary h2 { font-size: 1rem; }
+.social-service-platforms > div { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .45rem; }
+.social-service-platforms :deep(button) { justify-content: flex-start; gap: .45rem; min-inline-size: 0; min-block-size: 2.4rem; padding-inline: .55rem; white-space: normal; }
+.social-service-form { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; }
+.social-service-form label { display: grid; gap: .28rem; min-inline-size: 0; font-weight: 650; }
+.social-service-form :is(input,select) { inline-size: 100%; min-inline-size: 0; min-block-size: 2.5rem; padding: .5rem .6rem; border: 1px solid var(--border); border-radius: var(--radius-control); color: var(--ink); background: var(--surface); font: inherit; }
+.social-service-form__links { display: flex; align-items: end; gap: .4rem; grid-column: 1 / -1; }
+.social-service-form__links label { flex: 1; }
+.social-service-secondary { min-block-size: 2.5rem; padding: .45rem .7rem; border: 1px solid var(--border); border-radius: var(--radius-control); color: var(--ink); background: var(--surface-raised); }
+.social-service-safe,.social-service-result { grid-column: 1 / -1; margin: 0; padding: .55rem .7rem; border-inline-start: 3px solid var(--link); border-radius: .3rem; color: var(--secondary); background: color-mix(in srgb, var(--link) 8%, var(--surface-raised)); }
+.social-service-result { border-inline-start-color: var(--success, #16845b); }
+.social-service-submit { grid-column: 1 / -1; justify-self: start; }
+.social-service-summary dl { display: grid; gap: .42rem; margin: 0; }
+.social-service-summary dl div { display: flex; justify-content: space-between; gap: .65rem; padding-block: .4rem; border-bottom: 1px solid var(--border); }
+.social-service-summary dt { color: var(--secondary); }
+.social-service-summary dd { margin: 0; font-weight: 700; text-align: end; }
+.social-service-summary__total dd { color: var(--link); font-size: 1.25rem; }
+.social-service-summary > p { margin: .1rem 0 0; color: var(--secondary); font-size: .88rem; line-height: 1.5; }
+@media (max-width: 760px) { .social-service-detail__workspace { grid-template-columns: minmax(0, 1fr); }.social-service-platforms > div { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 430px) { .social-service-form { grid-template-columns: minmax(0, 1fr); }.social-service-form__links,.social-service-safe,.social-service-result,.social-service-submit { grid-column: 1; } }
 
 @media (min-width: 64rem) { .social-offer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 80rem) { .social-offer-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

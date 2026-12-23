@@ -1,6 +1,7 @@
 import { afterEach, beforeEach } from 'vitest'
 import { flushPromises, mount, config } from '@vue/test-utils'
 import { shallowRef, nextTick } from 'vue'
+import { createMemoryHistory, createRouter } from 'vue-router'
 import { describe, expect, it, vi } from 'vitest'
 import { locales, makeI18n, messagesFor } from '../app/i18n'
 import AffiliateMarketplace from '../app/features/gaming-gear/pages/AffiliateMarketplace.vue'
@@ -75,6 +76,35 @@ describe('Affiliate marketplace pages', () => {
       expect(links[0].attributes('target')).toBe('_blank')
       expect(links[0].attributes('rel')).toContain('noopener')
       expect(wrapper.text()).not.toMatch(/Add to cart|Checkout|ซื้อใน SocialOne/i)
+    } finally { wrapper.unmount() }
+  })
+
+  it('renders the V49 Store Offers state separately from product detail and comparison', async () => {
+    const target = { ...offer, id: 101, merchant: undefined, destination_url: undefined, image_url: undefined, is_sample: true }
+    apiMock.mockImplementation(async (endpoint: string) => endpoint === 'affiliate/offers/101'
+      ? { offer: target } : { offers: [target] })
+    const router = createRouter({
+      history: createMemoryHistory(),
+      routes: [{ path: '/:locale/offers/gear', component: AffiliateMarketplace, props: { market: 'gear' } }],
+    })
+    await router.push('/th/offers/gear?offer=101')
+    await router.isReady()
+    const wrapper = mount(AffiliateMarketplace, { props: { market: 'gear' }, global: {
+      plugins: [await makeI18n('th'), router],
+      provide: { [PublicKey]: shallowRef(publicSnapshot('gear', [target])) },
+    } })
+    try {
+      await flushPromises()
+      const storesLink = wrapper.get('.affiliate-store-offers-link')
+      await storesLink.trigger('click')
+      await flushPromises()
+      expect(router.currentRoute.value.query.view).toBe('stores')
+      expect(wrapper.get('#affiliate-store-offers-title').text()).toContain('เปรียบเทียบข้อเสนอจากร้านค้า')
+      expect(wrapper.get('.affiliate-store-offer h2').text()).toContain('Source verified device')
+      expect(wrapper.get('.affiliate-store-offer dd').text()).toContain('฿1,299.00')
+      expect(wrapper.text()).toContain('ยังไม่กำหนด')
+      expect(wrapper.find('.affiliate-comparison-table').exists()).toBe(false)
+      expect(wrapper.find('.affiliate-directory').exists()).toBe(false)
     } finally { wrapper.unmount() }
   })
 
