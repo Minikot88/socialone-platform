@@ -1,0 +1,82 @@
+{
+  "canonicalScreens": 110,
+  "screensWithReferenceCapture": 110,
+  "visualMatchedCasesBeforeAfter": 1320,
+  "beforeCapturedCases": 4620,
+  "afterCapturedCases": 1320,
+  "browserMatrix": {
+    "generatedAt": "2026-12-23T05:14:18.764Z",
+    "planned": 11220,
+    "executed": 11220,
+    "missing": 0,
+    "passed": 11220,
+    "failed": 0,
+    "consoleErrors": [],
+    "engines": {
+      "chromium": {
+        "executed": 3740,
+        "missing": 0,
+        "passed": 3740,
+        "failed": 0
+      },
+      "firefox": {
+        "executed": 3740,
+        "missing": 0,
+        "passed": 3740,
+        "failed": 0
+      },
+      "webkit": {
+        "executed": 3740,
+        "missing": 0,
+        "passed": 3740,
+        "failed": 0
+      }
+    }
+  },
+  "visualAcceptance": "PARTIAL — screenshots and per-ID differences are recorded; all-screen human visual acceptance is pending",
+  "homepageMeanMismatch3901440": {
+    "screenId": 1,
+    "screenName": "Homepage",
+    "route": "/",
+    "role": "guest",
+    "matchedCases": 12,
+    "beforeMeanMismatch": 0.618093,
+    "afterMeanMismatch": 0.562942,
+    "meanChange": -0.055151,
+    "status": "VISUAL_REVIEW_REQUIRED"
+  },
+  "gameCatalogMeanMismatch3901440": {
+    "screenId": 6,
+    "screenName": "Game Catalog",
+    "route": "/games",
+    "role": "guest",
+    "matchedCases": 12,
+    "beforeMeanMismatch": 0.571219,
+    "afterMeanMismatch": 0.499732,
+    "meanChange": -0.071487,
+    "status": "VISUAL_REVIEW_REQUIRED"
+  },
+  "comparisonWidths": [
+    390,
+    1440
+  ],
+  "engines": [
+    "chromium",
+    "firefox",
+    "webkit"
+  ],
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "captureErrors": 0,
+  "consoleErrors": 0,
+  "liveReference": "Unavailable in this runtime; used verified local V49 handoff source commit b935b810d0b84697acc1374c58a6103874d5f6eb",
+  "baselineCommit": "98fb333",
+  "approvedV49SourceCommit": "b935b810d0b84697acc1374c58a6103874d5f6eb",
+  "manualVisualReview": [
+    "ID 1 homepage",
+    "ID 6 game catalog"
+  ],
+  "screenshotStorage": "Local .local-tools only; screenshots are excluded from Git"
+}

@@ -109,15 +109,13 @@ watch(snapshot, data => { if (data) { games.value = normalizeGames(data.catalog?
  <p v-if="error" role="alert">{{ error }} <button @click="load">{{ $t('ui.retry') }}</button></p>
  <template v-for="block in enabledSections" :key="block.id">
  <HomepageHero v-if="block.id === 'hero'" :image="hero.image_url"
-  :subtitle="hero.subtitle || block.subtitle || snapshot?.translation?.description || t('common.subtitle')">
+  :subtitle="hero.subtitle || block.subtitle || t('common.subtitle')">
   <template v-if="hero.title || block.title">{{ hero.title || block.title }}</template>
-  <template v-else-if="snapshot?.translation?.title">{{ snapshot.translation.title }}</template>
-  <template v-else>{{ t('common.headline1') }} <em>{{ t('common.headline2') }}</em></template>
+  <template v-else>{{ t('common.headline1') }}<br><em>{{ t('common.headline2') }}</em></template>
   <template #actions>
-    <LocaleLink v-if="heroTargetEnabled" :to="hero.link">{{ t('common.cta') }} <ArrowRight :size="17" aria-hidden="true" /></LocaleLink>
-    <LocaleLink v-if="websiteSettings.markets.accounts" class="hero-secondary" to="/game-accounts">{{ t('common.marketGameAccounts') }} <Gamepad2 :size="17" aria-hidden="true" /></LocaleLink>
+    <LocaleLink v-if="heroTargetEnabled" :to="hero.link">{{ t('common.marketTopup') }} <ArrowRight :size="17" aria-hidden="true" /></LocaleLink>
   </template>
-  <template #note><span class="hero-trust"><ShieldCheck :size="16" aria-hidden="true" /> {{ $t('storefront.paymentUnavailable') }}</span></template>
+  <template #note><span class="hero-note-row"><span class="hero-trust"><ShieldCheck :size="16" aria-hidden="true" /> {{ $t('common.demoMode') }}</span> <LocaleLink class="hero-help-link" to="/help">ⓘ {{ $t('common.help') }}</LocaleLink></span></template>
  </HomepageHero>
  <form v-if="block.id === 'hero'" class="homepage-search" role="search" method="get">
   <label class="sr-only" for="homepage-search-input">{{ $t('app.002') }}</label>

@@ -54,6 +54,18 @@ const games: Game[] = [
     packages: [{ id: 501, name: '100 Diamonds · QA', retail: 4900 }] },
   { id: 6, name: 'Blood Strike', description: 'แพ็กเกจตัวอย่าง Local QA สำหรับ Blood Strike', source: 'mock', category: 'FPS',
     packages: [{ id: 601, name: '100 Gold · QA', retail: 4900 }] },
+  { id: 7, name: 'PUBG Mobile', description: 'แพ็กเกจ Local QA สำหรับ PUBG Mobile', source: 'mock', category: 'Battle Royale',
+    packages: [{ id: 701, name: '60 UC · QA', retail: 3609 }] },
+  { id: 8, name: 'Mobile Legends: Bang Bang', description: 'แพ็กเกจ Local QA สำหรับ Mobile Legends: Bang Bang', source: 'mock', category: 'MOBA',
+    packages: [{ id: 801, name: '100 Diamonds · QA', retail: 3335 }] },
+  { id: 9, name: 'Dragon Raja', description: 'แพ็กเกจ Local QA สำหรับ Dragon Raja', source: 'mock', category: 'RPG',
+    packages: [{ id: 901, name: '100 Diamonds · QA', retail: 2899 }] },
+  { id: 10, name: 'EOS RED', description: 'แพ็กเกจ Local QA สำหรับ EOS RED', source: 'mock', category: 'RPG',
+    packages: [{ id: 1001, name: '100 Diamonds · QA', retail: 5326 }] },
+  { id: 11, name: 'Honkai: Star Rail', description: 'แพ็กเกจ Local QA สำหรับ Honkai: Star Rail', source: 'mock', category: 'RPG',
+    packages: [{ id: 1101, name: '60 Oneiric Shards · QA', retail: 3900 }] },
+  { id: 12, name: 'Call of Duty Mobile', description: 'แพ็กเกจ Local QA สำหรับ Call of Duty Mobile', source: 'mock', category: 'FPS',
+    packages: [{ id: 1201, name: '80 CP · QA', retail: 3500 }] },
 ]
 const products: Product[] = [
   { id: 1, sku: 'DEMO-KEYBOARD', name: 'Mechanical Gaming Keyboard', game: '', category: 'license', platform: 'PC',

@@ -155,6 +155,8 @@ async function confirmOrder() {
 </script>
 
 <template>
+  <PublicCatalog v-if="session.account?.role !== 'customer'" domain="games" :catalog-fallback="catalogFallback" />
+  <template v-else>
   <MarketHero v-if="mockCheckoutAvailable" class="topup-hero" market="games" :title="$t('common.games')"
     :description="$t('games.001')" :trust="[{ icon: Zap, label: $t('games.002') }, { icon: ShieldCheck, label: $t('games.003') }]" />
   <header v-else class="topup-catalog-header"><h1>{{ $t('common.games') }}</h1></header>
@@ -261,6 +263,7 @@ async function confirmOrder() {
         </div>
       </section>
     </div>
+  </template>
   </template>
 </template>
 

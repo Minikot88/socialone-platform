@@ -15,6 +15,7 @@ import { PublicKey, type PublicData } from '../app/public-data'
 
 const fixturePage = defineComponent({ template: '<div />' })
 const marketPaths = ['/games', '/services', '/game-accounts', '/offers/gear', '/offers/membership']
+const utilityPaths = ['/mobile-topup', '/prepaid-cards']
 const marketNavigationCss = readFileSync(new NodeURL('../app/components/navigation/market-navigation.css', import.meta.url), 'utf8')
 
 vi.mock('../app/adapters/http/api', () => ({
@@ -28,7 +29,7 @@ function homeSnapshot(locale: string) {
   })
 }
 
-it('has no axe-core violations in the rendered three-market homepage navigation', async () => {
+it('has no axe-core violations in the rendered seven-market homepage navigation', async () => {
   const router = createRouter({ history: createMemoryHistory(),
     routes: [{ path: '/:locale/:rest(.*)*', component: fixturePage }] })
   await router.push('/en/')
@@ -41,13 +42,13 @@ it('has no axe-core violations in the rendered three-market homepage navigation'
     expect(navigation).not.toBeNull()
     const results = await axe.run(navigation as HTMLElement)
     expect(results.violations.map(({ id, help }) => ({ id, help }))).toEqual([])
-    expect(navigation?.querySelectorAll('a.market-nav-card')).toHaveLength(3)
+    expect(navigation?.querySelectorAll('a.market-nav-card')).toHaveLength(7)
   } finally {
     wrapper.unmount()
   }
 })
 
-it('keeps three homepage market cards and the full five-market mobile dock without duplicating a compact header row', async () => {
+it('keeps seven homepage market cards and the five-market mobile dock without duplicating a compact header row', async () => {
   const router = createRouter({ history: createMemoryHistory(),
     routes: [
       { path: '/:locale/', component: Storefront },
@@ -63,7 +64,7 @@ it('keeps three homepage market cards and the full five-market mobile dock witho
     await flushPromises()
     expect(wrapper.find('#site-navigation nav.market-nav-grid').exists()).toBe(false)
     expect(wrapper.get('.mobile-market-dock').findAll('a.market-nav-card')).toHaveLength(5)
-    expect(wrapper.get('.homepage-market-navigation').findAll('a.market-nav-card')).toHaveLength(3)
+    expect(wrapper.get('.homepage-market-navigation').findAll('a.market-nav-card')).toHaveLength(7)
   } finally {
     wrapper.unmount()
   }
@@ -122,21 +123,23 @@ it.each(['th', 'en', 'ar', 'ja'] as const)('renders a single home grid, with mat
     const hrefs = marketPaths.map(path => `/${locale}${path}`)
     const homepage = wrapper.get('.homepage-market-navigation')
     const homepageCards = homepage.findAll('a.market-nav-card')
-    function expectIconCards(cards: typeof homepageCards, expectedHrefs = hrefs) {
+    function expectIconCards(cards: typeof homepageCards, expectedHrefs = hrefs, descriptions = false) {
       expect(cards.map(card => card.attributes('href'))).toEqual(expectedHrefs)
       for (const card of cards) {
-        expect(Array.from(card.element.children, child => child.className)).toEqual(['market-nav-icon', 'market-nav-label'])
+        expect(Array.from(card.element.children, child => child.className)).toEqual(descriptions
+          ? ['market-nav-icon', 'market-nav-label', 'market-nav-description']
+          : ['market-nav-icon', 'market-nav-label'])
         expect(card.get('svg').attributes('aria-hidden')).toBe('true')
         expect(card.find('img, picture').exists()).toBe(false)
       }
     }
     expect(wrapper.findAll('#site-navigation nav.market-nav-grid')).toHaveLength(0)
     expect(wrapper.get('.mobile-market-dock').findAll('a.market-nav-card')).toHaveLength(5)
-    expectIconCards(homepageCards, hrefs.slice(0, 3))
-    const marketLabels = homepageCards.map(card => card.text())
+    expectIconCards(homepageCards, [...hrefs, ...utilityPaths.map(path => `/${locale}${path}`)], true)
+    const marketLabels = homepageCards.map(card => card.get('.market-nav-label').text())
     expect(wrapper.get(`.brand-footer a[href="${hrefs[1]}"]`).text()).toBe(marketLabels[1])
     if (locale === 'th') {
-      expect(marketLabels).toEqual(['เติมเกม', 'บริการโซเชียล', 'ตลาดไอดีเกม'])
+      expect(marketLabels.slice(0, 3)).toEqual(['เติมเกม', 'บริการโซเชียล', 'ตลาดไอดีเกม'])
     }
 
     const toggle = wrapper.get('button[aria-controls="site-navigation"]')
@@ -153,7 +156,7 @@ it.each(['th', 'en', 'ar', 'ja'] as const)('renders a single home grid, with mat
     expect(wrapper.find('.homepage-market-navigation').exists()).toBe(false)
     const headerCards = wrapper.get('#site-navigation nav.market-nav-grid').findAll('a.market-nav-card')
     expectIconCards(headerCards, hrefs)
-    expect(headerCards.map(card => card.text()).slice(0, 3)).toEqual(marketLabels)
+    expect(headerCards.map(card => card.text())).toEqual(marketLabels.slice(0, 5))
     expect(headerCards[2]?.attributes('aria-current')).toBe('page')
     expect(wrapper.findAll('.brand-footer .footer-markets a').map(a => a.attributes('href'))).toEqual(hrefs)
     const quickLinks = wrapper.get('.market-quick-links')

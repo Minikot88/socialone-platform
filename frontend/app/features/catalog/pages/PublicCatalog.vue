@@ -48,7 +48,7 @@ const visible = computed(() => catalog.value?.filter(x => (!category.value || (x
   [x.name, x.category, x.platform].join(' ').toLowerCase().includes(query.value.trim().toLowerCase())) || [])
 const categories = computed(() => [...new Set(catalog.value?.map(x => x.category || x.platform).filter((x): x is string => !!x) || [])])
 const isDuplicateGame = useDuplicateGameNames(catalog)
-const fullGameGrid = computed(() => props.domain === 'games' && !!termSync.value && expanded.value)
+const fullGameGrid = computed(() => props.domain === 'games' && (!props.signedIn || (!!termSync.value && expanded.value)))
 const gameCards = computed(() => (catalog.value ?? []).map(item => ({
   id: item.id,
   name: item.name,
@@ -142,14 +142,14 @@ onMounted(async () => {
     } catch (failure) {
       if (!catalogData.value) error.value = (failure as Error).message
     }
-  } else {
+  } else if (props.signedIn) {
     selectInitialGame()
   }
 })
 watch(() => route.path, resetGameRailPosition)
 watch(catalogData, data => {
   if (data) error.value = ''
-  selectInitialGame()
+  if (props.signedIn) selectInitialGame()
 })
 watch(() => route.query.game, () => { void nextTick(selectInitialGame) })
 watch(() => route.query.q, value => { query.value = typeof value === 'string' ? value : '' })

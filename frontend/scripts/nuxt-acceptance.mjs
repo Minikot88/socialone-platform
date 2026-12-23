@@ -16,13 +16,14 @@ mkdirSync(output, { recursive: true }); mkdirSync(visual, { recursive: true })
 const resultFile = resolve(output, 'layout.jsonl')
 writeFileSync(resultFile, '')
 const summary = { generatedAt: new Date().toISOString(), planned: 11220, executed: 0, missing: 0, passed: 0, failed: 0, consoleErrors: [], engines: {} }
-const admin = id => (id >= 72 && id <= 102) || id >= 109
+const customerPaths = /^\/(?:orders|account|wishlist|followed-games|notifications|membership|referral|checkin|wallet|deposit|cart|history|payments|refunds|support|mfa)(?:\/|$)/
+const roleFor = target => (target.id >= 72 && target.id <= 102) || target.id >= 109 ? 'admin' : (customerPaths.test((target.route || '').split(/[?#]/, 1)[0]) ? 'customer' : 'guest')
 for (const [engine, type] of Object.entries({ chromium, firefox, webkit })) {
   if (process.env.APP_ENGINE && process.env.APP_ENGINE !== engine) continue
   const browser = await launchBrowser(type, engine)
   const stats = { executed: 0, missing: 0, passed: 0, failed: 0 }
   try {
-    for (const theme of ['light', 'dark']) for (const role of ['customer', 'admin']) {
+    for (const theme of ['light', 'dark']) for (const role of ['guest', 'customer', 'admin']) {
       const context = await browser.newContext({ viewport: { width: 1440, height: 900 } })
       await context.addInitScript(({ theme, role }) => {
         localStorage.setItem('socialone-display-preferences', 'allow')
@@ -34,7 +35,7 @@ for (const [engine, type] of Object.entries({ chromium, firefox, webkit })) {
       let id = 0
       page.on('pageerror', e => summary.consoleErrors.push({ engine, theme, id, error: e.message }))
       page.on('console', m => { if (m.type() === 'error') summary.consoleErrors.push({ engine, theme, id, error: m.text().slice(0, 300) }) })
-      for (const target of targets.filter(t => admin(t.id) === (role === 'admin'))) {
+      for (const target of targets.filter(t => roleFor(t) === role)) {
         id = target.id
         if (!target.route) {
           stats.missing += sizes.length; summary.missing += sizes.length
@@ -45,8 +46,14 @@ for (const [engine, type] of Object.entries({ chromium, firefox, webkit })) {
         let navigationError
         try {
           const response = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 30000 })
-          if (!response?.ok()) throw new Error('HTTP ' + response?.status())
-          await page.waitForFunction(() => !!document.querySelector('main h1') && !!document.documentElement.dataset.theme, undefined, { timeout: 8000 })
+          // Playwright returns null for same-document navigations, including
+          // the reset-token hash that follows the recovery route. In that
+          // case the existing document is the navigation result; the render
+          // checks below still verify that the target screen is available.
+          if (response && !response.ok()) throw new Error('HTTP ' + response.status())
+          await page.waitForFunction(() => !!document.querySelector('main h1') && !!document.documentElement.dataset.theme && document.querySelector('main')?.dataset.localSessionReady === 'true', undefined, { timeout: 8000 })
+          const actualRole = await page.locator('#main-content').getAttribute('data-local-session-role')
+          if (actualRole !== role) throw new Error(`Local fixture role mismatch: expected ${role}, received ${actualRole}`)
           if (target.route.startsWith('/admin?section=')) {
             const section = new URL(target.route, 'http://local.invalid').searchParams.get('section')
             await page.waitForFunction(section => document.querySelector('.business-admin-picker select')?.value === section, section, { timeout: 8000 })
