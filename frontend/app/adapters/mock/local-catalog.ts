@@ -89,12 +89,15 @@ const articles: Article[] = [{ slug: 'sample-friends-game-night', title: 'กิ
   { slug: 'sample-skin-cloud-trail', title: 'Skyline Operative', summary: 'ตัวอย่างรายการสกินสำหรับตรวจการ์ด', body: 'เนื้อหาตัวอย่าง Local QA',
     category: 'skin', game: 'VALORANT', region: 'TH', source_url: null, verified: false, starts_at: '2026-12-01T00:00:00Z',
     ends_at: '2027-12-31T23:59:00Z', publish_at: '2026-12-01T00:00:00Z', is_sample: true, image: eventArt },
-  { slug: 'sample-strategy-after-a-patch', title: 'กลยุทธ์หลังอัปเดตเกม', summary: 'ตัวอย่างบทความเกม',
-    body: 'ทบทวนการเปลี่ยนแปลงก่อนเลือกกลยุทธ์', category: 'news', game: 'RoV', region: 'TH', source_url: null,
-    verified: false, starts_at: null, ends_at: null, publish_at: '2026-12-01T00:00:00Z', is_sample: true, image: skinArt },
-  { slug: 'sample-reviewing-a-close-match', title: 'แนวทางการเล่นเป็นทีม', summary: 'บทความประกอบ Local QA',
-    body: 'ตัวอย่างเนื้อหาสำหรับตรวจสอบหน้าข่าวและการค้นหา', category: 'news', game: 'Free Fire', region: 'TH', source_url: null,
-    verified: false, starts_at: null, ends_at: null, publish_at: '2026-12-01T00:00:00Z', is_sample: true, image: eventArt }]
+  { slug: 'sample-strategy-after-a-patch', title: 'ข่าวอัปเดตแพตช์', summary: 'รายละเอียดและข้อมูลตัวอย่าง',
+    body: 'ติดตามรายละเอียดแพตช์เกมและข้อมูลตัวอย่างใน Local QA', category: 'news', game: 'RoV', region: 'TH', source_url: null,
+    verified: false, starts_at: null, ends_at: null, publish_at: '2026-12-03T00:00:00Z', is_sample: true, is_featured: true, image: skinArt },
+  { slug: 'sample-reviewing-a-close-match', title: 'แนะนำเกมใหม่', summary: 'รายละเอียดและข้อมูลตัวอย่าง',
+    body: 'ข้อมูลแนะนำเกมสำหรับตรวจสอบหน้า Marketplace ใน Local QA', category: 'news', game: 'Free Fire', region: 'TH', source_url: null,
+    verified: false, starts_at: null, ends_at: null, publish_at: '2026-12-02T00:00:00Z', is_sample: true, is_featured: true, image: eventArt },
+  { slug: 'sample-monthly-game-activity', title: 'กิจกรรมประจำเดือน', summary: 'รายละเอียดและข้อมูลตัวอย่าง',
+    body: 'ปฏิทินกิจกรรมเกมตัวอย่างสำหรับ Local QA', category: 'news', game: 'VALORANT', region: 'TH', source_url: null,
+    verified: false, starts_at: null, ends_at: null, publish_at: '2026-12-01T00:00:00Z', is_sample: true, is_featured: true, image: eventArt }]
 
 export function localCatalogResponse(route: string, options?: { body: object }): unknown {
   const canonicalWorkflow = localCanonicalWorkflowResponse(route, options?.body)

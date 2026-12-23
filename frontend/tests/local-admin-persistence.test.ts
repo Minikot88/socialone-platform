@@ -38,7 +38,7 @@ describe('isolated local acceptance data', () => {
       total: 4, items: expect.arrayContaining([
         { kind: 'game', name: 'RoV', ref: '1', route: { path: '/games/1', query: { source_ref: '1' } } },
         expect.objectContaining({ kind: 'skin', name: 'Comet Pilot' }),
-        expect.objectContaining({ kind: 'news', name: 'กลยุทธ์หลังอัปเดตเกม' }),
+        expect.objectContaining({ kind: 'news', name: 'ข่าวอัปเดตแพตช์' }),
       ]),
     })
   })

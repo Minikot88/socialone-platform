@@ -11,6 +11,7 @@ import LocaleLink from '../app/components/navigation/LocaleLink.vue'
 import PublicCatalog from '../app/features/catalog/pages/PublicCatalog.vue'
 import Games from '../app/features/game-topup/pages/Games.vue'
 import GameDetail from '../app/features/game-topup/pages/GameDetail.vue'
+import { useSession } from '../app/stores/session'
 
 vi.mock('../app/adapters/http/api', async original => ({
   ...await original<typeof import('../app/adapters/http/api')>(), api: vi.fn(),
@@ -37,7 +38,7 @@ it('keeps Latin game names intact on the 390px compact selector rail', () => {
 it('starts the 390px game rail at its first card after route return and exposes the full long title', async () => {
   const options = await setup('18014', false, '/th/games', false, [{ ...first, name: 'Call of Duty Mobile' }])
   const router = options.plugins[0] as ReturnType<typeof createRouter>
-  const wrapper = mount(PublicCatalog, { props: { domain: 'games' }, global: options })
+  const wrapper = mount(PublicCatalog, { props: { domain: 'games', signedIn: true }, global: options })
   const rail = wrapper.get('#game-options').element as HTMLElement
   Object.defineProperty(rail, 'clientWidth', { configurable: true, value: 390 })
   Object.defineProperty(rail, 'scrollWidth', { configurable: true, value: 780 })
@@ -88,9 +89,17 @@ async function setup(port = '18014', fixtures = false, path = '/th/games', liveS
   return { plugins: [router, createPinia(), await makeI18n('th')], components: { LocaleLink }, provide: { [PublicKey]: snapshot } }
 }
 
+function authenticateCustomer(global: { plugins: unknown[] }) {
+  const pinia = global.plugins[1] as ReturnType<typeof createPinia>
+  useSession(pinia).account = {
+    id: 8, name: 'QA customer', email: 'qa@example.test', role: 'customer', membership: 'standard',
+    balance: 0, csrf: 'qa-csrf', permissions: [],
+  }
+}
+
 it('selects a specific offer, uses the approved game cover and links its selected price to the localized package anchor', async () => {
   vi.mocked(api).mockResolvedValue(detail)
-  const wrapper = mount(PublicCatalog, { props: { domain: 'games' }, global: await setup() })
+  const wrapper = mount(PublicCatalog, { props: { domain: 'games', signedIn: true }, global: await setup() })
   const buttons = wrapper.findAll('.topup-game-card button[aria-pressed]')
   expect(buttons).toHaveLength(2)
   expect(buttons[0]!.text()).toContain('#12')
@@ -166,7 +175,7 @@ it('ignores delayed responses after changing games and permits a fresh selection
   let finish!: (data: typeof detail) => void
   vi.mocked(api).mockReturnValueOnce(new Promise(resolve => { finish = resolve }))
     .mockRejectedValueOnce(new Error('Catalog error')).mockResolvedValueOnce({ id: 13, packages: [] })
-  const wrapper = mount(PublicCatalog, { props: { domain: 'games' }, global: await setup() })
+  const wrapper = mount(PublicCatalog, { props: { domain: 'games', signedIn: true }, global: await setup() })
   const buttons = wrapper.findAll('.topup-game-card button')
   await buttons[0]!.trigger('click')
   await buttons[1]!.trigger('click')
@@ -183,7 +192,9 @@ it('ignores delayed responses after changing games and permits a fresh selection
 
 it('allows signed-in browsing of the public live snapshot without revealing the private game-store result or enabling checkout', async () => {
   vi.mocked(api).mockResolvedValueOnce({ games: [{ ...first, name: 'Private fixture', packages: [] }] }).mockResolvedValueOnce(detail)
-  const wrapper = mount(Games, { global: await setup() })
+  const global = await setup()
+  authenticateCustomer(global)
+  const wrapper = mount(Games, { global })
   await flushPromises()
   await wrapper.get('.topup-game-card button').trigger('click')
   await flushPromises()
@@ -196,7 +207,9 @@ it('allows signed-in browsing of the public live snapshot without revealing the 
 
 it('uses the selected fixture radio for the quote and clears review on a package change', async () => {
   vi.mocked(api).mockResolvedValueOnce({ games: [{ ...first, ...detail }] }).mockResolvedValueOnce({ total: 1234 })
-  const wrapper = mount(Games, { global: await setup('18015', true) })
+  const global = await setup('18015', true)
+  authenticateCustomer(global)
+  const wrapper = mount(Games, { global })
   await flushPromises()
   expect(wrapper.get('.topup-game-cover').text()).toContain(first.name)
   expect(wrapper.get('.checkout-panel header .topup-summary-cover').text()).toContain(first.name)
@@ -209,7 +222,7 @@ it('uses the selected fixture radio for the quote and clears review on a package
   await wrapper.get('input[maxlength="50"]').setValue('00034')
   await wrapper.get('form').trigger('submit')
   await flushPromises()
-  expect(vi.mocked(api).mock.calls[1]).toEqual(['game-quote', { body: { package_id: 22, uid: '00034', coupon: '' }, csrf: undefined }])
+  expect(vi.mocked(api).mock.calls[1]).toEqual(['game-quote', { body: { package_id: 22, uid: '00034', coupon: '' }, csrf: 'qa-csrf' }])
   expect(wrapper.get('[aria-live="polite"]').text()).toContain(money(1234))
   await packs[0]!.setValue(true)
   expect(wrapper.find('[aria-live="polite"]').exists()).toBe(false)
@@ -218,7 +231,7 @@ it('uses the selected fixture radio for the quote and clears review on a package
 
 it('does not show mismatched package data and clears a failed search locally', async () => {
   vi.mocked(api).mockResolvedValueOnce({ ...detail, id: 13, image: '/different-game.webp' })
-  const wrapper = mount(PublicCatalog, { props: { domain: 'games' }, global: await setup() })
+  const wrapper = mount(PublicCatalog, { props: { domain: 'games', signedIn: true }, global: await setup() })
   await flushPromises()
   expect(wrapper.find('.topup-package').exists()).toBe(false)
   expect(wrapper.get('[role="alert"]').text()).toContain('เชื่อมต่อไม่สำเร็จ')
@@ -245,7 +258,7 @@ it('keeps read-only detail browsing for synced games without a published price',
   vi.mocked(api).mockResolvedValue({ id: first.id, packages: [] })
   const wrapper = mount(PublicCatalog, {
     props: { domain: 'games' },
-    global: await setup('18014', false, '/th/games', true, [pending, second]),
+    global: await setup('18014', false, '/th/games?game=12', true, [pending, second]),
   })
   await flushPromises()
 
@@ -253,7 +266,7 @@ it('keeps read-only detail browsing for synced games without a published price',
   expect(wrapper.get('.topup-selection h2').text()).toBe(pending.name)
   expect(wrapper.get('.topup-selection').text()).toContain('4')
   expect(wrapper.find('form, a[href*="/login"]').exists()).toBe(false)
-  expect(wrapper.get('.catalog-game-tile[data-game-id="12"] a').attributes('href')).toBe('/th/games/test-title')
+  expect(wrapper.get('.topup-actions a').attributes('href')).toBe('/th/games/test-title')
   expect(wrapper.get('.synced-package-status').text()).toContain('4')
 })
 
@@ -261,7 +274,7 @@ it('turns a stale detail 404 into an unavailable card and lets the customer choo
   const available = { ...second, price: 789 }
   vi.mocked(api).mockRejectedValueOnce(Object.assign(new Error('Not found'), { status: 404 }))
     .mockResolvedValueOnce({ id: 13, packages: [{ id: 23, name: 'Available pack', retail: 789 }] })
-  const wrapper = mount(PublicCatalog, { props: { domain: 'games' }, global: await setup('18014', false, '/th/games', false, [first, available]) })
+  const wrapper = mount(PublicCatalog, { props: { domain: 'games' }, global: await setup('18014', false, '/th/games?game=12', false, [first, available]) })
   await flushPromises()
 
   expect(wrapper.find('.topup-selection').exists()).toBe(false)

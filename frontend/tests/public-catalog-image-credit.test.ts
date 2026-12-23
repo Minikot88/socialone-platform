@@ -29,8 +29,8 @@ it('keeps unapproved remote game artwork out of guest catalog cards', async () =
   })
   try {
     await flushPromises()
-    expect(wrapper.get('.topup-game-card .game-typography-cover').attributes('aria-hidden')).toBe('true')
-    expect(wrapper.find('.topup-game-card img[src="https://cdn.24term.in.th/game.webp"]').exists()).toBe(false)
+    expect(wrapper.get('.catalog-game-tile .game-typography-cover').attributes('aria-hidden')).toBe('true')
+    expect(wrapper.find('.catalog-game-tile img[src="https://cdn.24term.in.th/game.webp"]').exists()).toBe(false)
   } finally {
     wrapper.unmount()
   }
