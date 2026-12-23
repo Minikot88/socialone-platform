@@ -14,7 +14,12 @@
     "lint": "eslint src prisma.config.ts",
     "test": "vitest run --config vitest.config.ts",
     "prisma:validate": "prisma validate",
-    "prisma:generate": "prisma generate"
+    "prisma:generate": "prisma generate",
+    "db:local:up": "docker compose --env-file .env.localdb -f ../compose.yaml up -d postgres",
+    "db:local:status": "docker compose --env-file .env.localdb -f ../compose.yaml ps postgres",
+    "db:local:migrate": "prisma migrate deploy && pnpm db:local:lockdown",
+    "db:local:lockdown": "docker compose --env-file .env.localdb -f ../compose.yaml exec -T postgres psql --no-psqlrc --set=ON_ERROR_STOP=1 --username socialone_local_bootstrap --dbname socialone_dev --command 'REVOKE CREATE ON DATABASE socialone_dev FROM socialone_migrator'",
+    "smoke:database": "pnpm build && node scripts/smoke-database-runtime.mjs"
   },
   "dependencies": {
     "@fastify/cors": "^11.0.1",
