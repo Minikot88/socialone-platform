@@ -11,3 +11,4 @@ allowBuilds:
   prisma: true
   vue-demi: true
   '@scarf/scarf': false
+  msgpackr-extract: false

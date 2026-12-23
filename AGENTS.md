@@ -12,7 +12,7 @@ The only active project root is `/Users/alongkot/git/socialone-platform` on `mai
 4. `docs/database/` and remaining canonical docs under `docs/`.
 5. Requirements and design references under `references/`.
 
-Target architecture is Nuxt 4/Vue 3/TypeScript and NestJS/Fastify/TypeScript/Prisma with PostgreSQL, Redis/BullMQ and the approved infrastructure direction across 29 business domains. Do not reintroduce FastAPI, SQLAlchemy, Alembic, Celery or Python as application backend. New implementation status is NOT_STARTED.
+Target architecture is Nuxt 4/Vue 3/TypeScript and NestJS/Fastify/TypeScript/Prisma with PostgreSQL, Redis/BullMQ and the approved infrastructure direction across 29 business domains. Do not reintroduce FastAPI, SQLAlchemy, Alembic, Celery or Python as application backend. The TypeScript development foundation is set up; business and database implementation remain paused.
 
 ## Project boundary and safety
 

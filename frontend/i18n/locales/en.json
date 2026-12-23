@@ -1,1 +1,7 @@
-{"appName":"SocialOne"}
+{
+  "appName": "SocialOne",
+  "app": {
+    "name": "SocialOne",
+    "foundationStatus": "Foundation setup in progress"
+  }
+}

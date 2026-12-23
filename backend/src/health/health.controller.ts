@@ -1,7 +1,10 @@
 import { Controller, Get } from '@nestjs/common';
+import type { HealthResponse } from '@socialone/contracts';
 
 @Controller('health')
 export class HealthController {
   @Get()
-  getHealth() { return { status: 'ok' as const }; }
+  getHealth(): HealthResponse {
+    return { status: 'ok', service: 'socialone-api', timestamp: new Date().toISOString() };
+  }
 }
