@@ -27,6 +27,7 @@ export interface Catalog {
 }
 export interface Article {
   is_sample?: boolean
+  is_featured?: boolean
   image_credit?: string | null
   assets?: PublicAsset[]
   game_id?: number | null

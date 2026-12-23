@@ -5,6 +5,7 @@ import { createSSRApp, defineComponent, shallowRef } from 'vue'
 import { createMemoryHistory, createRouter } from 'vue-router'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import LocaleLink from '../app/components/navigation/LocaleLink.vue'
+import EditorialSample from '../app/components/EditorialSample.vue'
 import { makeI18n } from '../app/i18n'
 import Content from '../app/features/activities/pages/Content.vue'
 import DocumentDetail from '../app/features/activities/pages/DocumentDetail.vue'
@@ -129,14 +130,21 @@ it('labels matching calendar samples and keeps the localized details route', asy
   page.unmount()
 })
 
-it('uses a non-game abstract fallback when a simulated editorial slug has no reviewed illustration', async () => {
+it('uses the V49 branded card design for simulated news items', async () => {
   const { global } = await setup('/en/news', { page: 'news', articles: [article('news', { slug: 'sample-unmapped-editorial' })] })
   const page = mount(Content, { props: { section: 'news' }, global })
   await flushPromises()
   const card = page.get('.editorial-card')
-  expect(card.find('.editorial-sample-art[aria-hidden="true"]').exists()).toBe(true)
-  expect(card.get('.editorial-sample').text()).toContain(sampleLabel('en'))
+  expect(card.get('.news-v49-art strong').text()).toBe('Example news')
   expect(card.find('img').exists()).toBe(false)
+  page.unmount()
+})
+
+it('keeps the non-game abstract fallback for editorial samples without reviewed artwork', async () => {
+  const page = mount(EditorialSample, { props: { slug: 'sample-unmapped-editorial', cover: true }, global: { plugins: [await makeI18n('en')] } })
+  expect(page.find('.editorial-sample-art[aria-hidden="true"]').exists()).toBe(true)
+  expect(page.get('.editorial-sample').text()).toContain(sampleLabel('en'))
+  expect(page.find('img').exists()).toBe(false)
   page.unmount()
 })
 

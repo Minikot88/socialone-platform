@@ -5,7 +5,7 @@
   "beforeCapturedCases": 4620,
   "afterCapturedCases": 1320,
   "browserMatrix": {
-    "generatedAt": "2026-12-23T05:14:18.764Z",
+    "generatedAt": "2026-12-23T06:30:40.697Z",
     "planned": 11220,
     "executed": 11220,
     "missing": 0,
@@ -33,7 +33,7 @@
       }
     }
   },
-  "visualAcceptance": "PARTIAL — screenshots and per-ID differences are recorded; all-screen human visual acceptance is pending",
+  "visualAcceptance": "PARTIAL — all 110 IDs were reviewed in comparison contact sheets at 1440px/light/Chromium; screen ID 54 received a source correction and 12 final captures across 3 engines × 2 themes × 2 viewports; large differences remain across shared shell/footer and screens, so visual parity is not accepted",
   "homepageMeanMismatch3901440": {
     "screenId": 1,
     "screenName": "Homepage",
@@ -75,8 +75,100 @@
   "baselineCommit": "98fb333",
   "approvedV49SourceCommit": "b935b810d0b84697acc1374c58a6103874d5f6eb",
   "manualVisualReview": [
-    "ID 1 homepage",
-    "ID 6 game catalog"
+    "IDs 1–110: direct contact-sheet visual review, 1440px/light/Chromium",
+    "ID 54: detailed after-source comparison at 390px and 1440px, light/dark, Chromium/Firefox/WebKit",
+    "ID 1 and ID 6: detailed visual review retained from prior baseline"
   ],
-  "screenshotStorage": "Local .local-tools only; screenshots are excluded from Git"
+  "screenshotStorage": "Local .local-tools only; screenshots are excluded from Git",
+  "latestScreen54": {
+    "screenId": 54,
+    "screenName": "Gaming News",
+    "captures": 12,
+    "meanMismatch": 0.562547,
+    "minMismatch": 0.265117,
+    "maxMismatch": 0.824121,
+    "allCapturesNoOverflow": true,
+    "allCapturesNoBrokenImages": true,
+    "status": "VISUAL_REVIEW_REQUIRED"
+  },
+  "localRegression": {
+    "vitest": {
+      "files": 156,
+      "passed": 1167,
+      "failed": 0
+    },
+    "typecheck": "PASS",
+    "eslint": "PASS",
+    "productionBuild": "PASS_WITH_WARNINGS",
+    "httpSmoke": {
+      "url": "http://127.0.0.1:3000/v4/th/",
+      "status": 200
+    },
+    "functionalInventory": {
+      "candidateActions": 188,
+      "verifiedInThisTurn": 0,
+      "status": "PARTIAL — 18 Vitest failures were resolved and suite is green; full 188 action inventory was not rerun"
+    }
+  },
+  "performanceLab": {
+    "lighthouseVersion": "12.8.2",
+    "url": "http://127.0.0.1:4174/v4/th/",
+    "run": "final production preview (local lab)",
+    "scores": {
+      "performance": 0.55,
+      "accessibility": 1,
+      "bestPractices": 1,
+      "seo": 0.58
+    },
+    "fcp": "13.1 s",
+    "lcp": "16.4 s",
+    "tbt": "10 ms",
+    "cls": 0,
+    "speedIndex": "13.1 s",
+    "totalPageSize": "5,514 KiB",
+    "unusedJavaScriptSavings": "360 KiB",
+    "responsiveImageSavings": "520 KiB",
+    "fieldMetrics": "not available"
+  },
+  "javascriptBundle": {
+    "largestChunk": "MyLSSAUD.js",
+    "bytes": 530366,
+    "source": "Nuxt app entry (from generated manifest)",
+    "decision": "Warning retained; no arbitrary split because it is the app entry and sourcemaps are not emitted for module-level attribution"
+  },
+  "securityReview": {
+    "status": "PARTIAL",
+    "verified": [
+      "Mock adapter runs only when VITE_LOCAL_FRONTEND=1 and hostname is loopback",
+      "API client uses same-origin credentials and X-CSRF-Token for writes",
+      "customer/admin UI controls are permission-aware"
+    ],
+    "notVerified": [
+      "Backend authorization, CSRF enforcement, server RBAC, ledger and wallet enforcement are out of frontend scope"
+    ]
+  },
+  "vitestFailureResolution": {
+    "before": 18,
+    "after": 0,
+    "classification": {
+      "obsoleteAssertions": [
+        "catalog card selector and V49 sample titles"
+      ],
+      "incorrectFixtures": [
+        "top-up selection tests lacked a customer session/CSRF fixture"
+      ],
+      "incorrectRouteExpectations": [
+        "guest public /games grid versus explicit read-only ?game detail"
+      ],
+      "regression": [
+        "guest returning from a selected game detail now resets to full catalog grid"
+      ]
+    },
+    "suiteEvidence": {
+      "files": 156,
+      "tests": 1167,
+      "passed": 1167,
+      "failed": 0
+    }
+  }
 }

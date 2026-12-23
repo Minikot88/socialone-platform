@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
+import { Heart, Newspaper } from 'lucide-vue-next'
 import { usePublicData } from '../../../public-data'
 import { useRoute } from 'vue-router'
 import { api } from '../../../adapters/http/api'
@@ -26,6 +27,9 @@ const contentFollows = ref<ContentFollow[]>([])
 const error = ref('')
 const busy = ref(false)
 const filter = ref('')
+const newsSearch = ref('')
+const newsView = ref<'all' | 'featured' | 'latest'>('all')
+const likedNews = ref(new Set<string>())
 const gameFilter = ref('')
 const regionFilter = ref('')
 const availabilityFilter = ref('')
@@ -37,13 +41,19 @@ const sectionArticles = computed(() => (articles.value ?? []).filter(({ category
 const gameOptions = computed(() => [...new Set(sectionArticles.value.map(article => article.game).filter(Boolean))])
 const regionOptions = computed(() => [...new Set(sectionArticles.value.map(article => article.region).filter(Boolean))])
 const articleStatus = (article: Article) => article.category === 'promotion' ? promotionStatus(article) : contentStatus(article)
+const articleHref = (article: Article & { studio?: boolean }) => article.studio ? '/pages/' + article.slug
+  : props.section === 'skins' || props.section === 'promotions' ? editorialDetailRoute(props.section, article.slug, article.localized_slug)
+    : publicDetailRoute('news', article.slug, article.localized_slug)
 const visible = computed(() => sectionArticles.value.filter(article => {
+  if (props.section === 'news' && newsSearch.value.trim() &&
+    !`${article.title} ${article.summary} ${article.body}`.toLocaleLowerCase().includes(newsSearch.value.trim().toLocaleLowerCase())) return false
+  if (props.section === 'news' && newsView.value === 'featured' && !article.is_featured) return false
   if (gameFilter.value && article.game !== gameFilter.value) return false
   if (regionFilter.value && article.region !== regionFilter.value) return false
   if (props.section !== 'skins') return true
   if (filter.value && article.category !== filter.value) return false
   return !availabilityFilter.value || contentStatus(article) === availabilityFilter.value
-}))
+}).sort((a, b) => newsView.value === 'latest' ? Date.parse(b.publish_at) - Date.parse(a.publish_at) : 0))
 function follows(game: string) { return followed.value.includes(game.toLowerCase()) }
 let studioLoad = 0
 async function loadStudioArticles() {
@@ -85,6 +95,12 @@ watch([gameOptions, regionOptions], ([games, regions]) => {
 function tracks(target: ContentFollow) {
   return contentFollows.value.some(f => f.game_id === target.game_id && f.kind === target.kind && f.reference === target.reference)
 }
+function toggleNewsLike(slug: string) {
+  const next = new Set(likedNews.value)
+  if (next.has(slug)) next.delete(slug)
+  else next.add(slug)
+  likedNews.value = next
+}
 async function track(target: ContentFollow) {
   if (!session.account || busy.value) return
   busy.value = true; error.value = ''
@@ -96,11 +112,21 @@ async function track(target: ContentFollow) {
 }
 </script>
 <template>
-  <div class="page-heading editorial-heading">
-    <h1>{{ snapshot?.translation?.title || $t('common.' + section) }}</h1>
-    <p>{{ section === 'skins' ? $t('content.001') : section === 'promotions' ? $t('content.002') : $t('content.003') }}</p>
+  <div class="page-heading editorial-heading" :class="{ 'editorial-heading--news': section === 'news' }">
+    <span v-if="section === 'news'" class="news-v49-heading-icon"><Newspaper :size="21" aria-hidden="true" /></span>
+    <div><h1>{{ snapshot?.translation?.title || $t('common.' + section) }}</h1>
+      <p>{{ section === 'news' ? 'Gaming News' : section === 'skins' ? $t('content.001') : $t('content.002') }}</p>
+    </div>
   </div>
-  <div class="form-grid surface"><label>{{ $t('common.games') }}<select v-model="gameFilter"><option value="">{{ $t('common.all') }}</option><option v-for="game in gameOptions" :key="game" :value="game">{{ game }}</option></select></label><label>{{ $t('ui.region') }}<select v-model="regionFilter"><option value="">{{ $t('common.all') }}</option><option v-for="region in regionOptions" :key="region" :value="region">{{ region }}</option></select></label><label v-if="section === 'skins'">{{ $t('realContent.availability') }}<select v-model="availabilityFilter"><option value="">{{ $t('common.all') }}</option><option v-for="state in ['upcoming','available','ended','unverified']" :key="state" :value="state">{{ $t('realContent.' + state) }}</option></select></label></div>
+  <div v-if="section === 'news'" class="news-v49-tools">
+    <label class="news-v49-search"><span class="sr-only">{{ $t('common.search') }}</span><input v-model="newsSearch" type="search" :placeholder="$t('common.search')"></label>
+    <div class="news-v49-tabs" role="group" :aria-label="$t('common.news')">
+      <button type="button" :aria-pressed="newsView === 'all'" @click="newsView = 'all'">{{ $t('common.all') }}</button>
+      <button type="button" :aria-pressed="newsView === 'featured'" @click="newsView = 'featured'">{{ $t('storefront.featuredGamesTitle') }}</button>
+      <button type="button" :aria-pressed="newsView === 'latest'" @click="newsView = 'latest'">{{ $t('affiliateMarketplace.filters.latest') }}</button>
+    </div>
+  </div>
+  <div v-else class="form-grid surface"><label>{{ $t('common.games') }}<select v-model="gameFilter"><option value="">{{ $t('common.all') }}</option><option v-for="game in gameOptions" :key="game" :value="game">{{ game }}</option></select></label><label>{{ $t('ui.region') }}<select v-model="regionFilter"><option value="">{{ $t('common.all') }}</option><option v-for="region in regionOptions" :key="region" :value="region">{{ region }}</option></select></label><label v-if="section === 'skins'">{{ $t('realContent.availability') }}<select v-model="availabilityFilter"><option value="">{{ $t('common.all') }}</option><option v-for="state in ['upcoming','available','ended','unverified']" :key="state" :value="state">{{ $t('realContent.' + state) }}</option></select></label></div>
   <div v-if="section === 'skins'" class="skin-gallery-tools surface">
     <p>{{ $t('content.004') }}</p>
     <label>{{ $t('ui.category') }}<select v-model="filter"><option value="">{{ $t('common.all') }}</option><option value="skin">{{ $t('content.005') }}</option><option value="event">{{ $t('content.006') }}</option></select></label>
@@ -112,20 +138,23 @@ async function track(target: ContentFollow) {
   <p v-if="!articles && !error" role="status">{{ $t('content.009') }}</p>
   <p v-else-if="articles && !visible.length" role="status">{{ $t('content.010') }}</p>
   <section class="editorial-grid">
-  <article v-for="article in visible" :key="article.slug" class="surface editorial-card space-y-3">
+  <article v-for="article in visible" :key="article.slug" class="surface editorial-card" :class="{ 'editorial-card--news': section === 'news', 'space-y-3': section !== 'news' }">
     <p class="eyebrow">
       {{ article.game || $t('common.' + section) }}
       <span v-if="section === 'skins' && article.is_sample !== true && article.verified"> · {{ $t('content.011') }}</span>
     </p>
-    <EditorialSample :slug="article.slug" v-if="article.is_sample === true" cover />
+    <div v-if="section === 'news' && article.is_sample === true" class="news-v49-art"><strong>{{ article.title }}</strong><span>SOCIALONE</span></div>
+    <EditorialSample :slug="article.slug" v-else-if="article.is_sample === true" cover />
     <MediaCover v-else :src="article.image" :alt="article.image_alt" :title="article.title" :credit="article.image_credit || undefined" />
-    <h2><LocaleLink :to="article.studio ? '/pages/' + article.slug : section === 'skins' || section === 'promotions' ? editorialDetailRoute(section, article.slug, article.localized_slug) : publicDetailRoute('news', article.slug, article.localized_slug)">{{ article.title }}</LocaleLink></h2><p>{{ article.summary }}</p>
+    <h2><LocaleLink :to="articleHref(article)">{{ article.title }}</LocaleLink></h2><p>{{ article.summary }}</p>
+    <LocaleLink v-if="section === 'news'" class="news-v49-more" :to="articleHref(article)">{{ $t('common.details') }}</LocaleLink>
     <MediaGallery v-if="article.is_sample !== true" :assets="article.assets" :title="article.title" />
     <p v-if="['skin','event','promotion'].includes(article.category)" class="status-badge" :data-availability="articleStatus(article)">{{ $t('realContent.' + articleStatus(article)) }}</p>
     <p v-if="article.release_date">{{ $t('realContent.dateOnly') }}: {{ article.release_date }}<template v-if="article.sale_end_date"> – {{ article.sale_end_date }}</template></p>
     <p v-if="article.starts_at">{{ $t('content.012') }} {{ thaiDate(article.starts_at) }} <span v-if="article.ends_at"> · {{ $t('content.013') }} {{ thaiDate(article.ends_at) }}</span></p>
-    <p v-if="article.region">{{ $t('ui.region') }} {{ article.region }}</p>
-    <details :open="route.query.article === article.slug"><summary>{{ $t('content.014') }}</summary><p class="prose-text">{{ article.body }}</p></details>
+    <p v-if="article.region && section !== 'news'">{{ $t('ui.region') }} {{ article.region }}</p>
+    <details v-if="section !== 'news'" :open="route.query.article === article.slug"><summary>{{ $t('content.014') }}</summary><p class="prose-text">{{ article.body }}</p></details>
+    <button v-if="section === 'news'" class="news-v49-like" type="button" :aria-pressed="likedNews.has(article.slug)" :aria-label="likedNews.has(article.slug) ? $t('content.008') : $t('content.016')" @click="toggleNewsLike(article.slug)"><Heart :size="16" aria-hidden="true" /></button>
     <template v-if="article.is_sample !== true">
       <a v-if="article.source_url" :href="article.source_url" target="_blank" rel="noopener noreferrer">{{ $t('content.015') }}</a>
       <div v-if="section === 'skins' && article.game && session.account?.role === 'customer'" class="article-actions">
@@ -157,6 +186,31 @@ async function track(target: ContentFollow) {
 .editorial-card h2 :deep(a), .editorial-card > :deep(a) { display: inline-flex; align-items: center; min-block-size: var(--touch-control); max-inline-size: 100%; }
 .editorial-card summary, :is(.skin-gallery-tools, .article-actions) button { min-block-size: var(--touch-control); }
 :is(.skin-gallery-tools, .article-actions) button { max-inline-size: 100%; white-space: normal; }
+.news-v49-tools { display: grid; gap: .55rem; margin-block-end: .15rem; }
+.news-v49-search { display: block; min-inline-size: 0; }
+.news-v49-search input { inline-size: 100%; min-inline-size: 0; min-block-size: 2.5rem; padding-inline: .7rem; border: 1px solid var(--border); border-radius: .45rem; background: var(--surface-raised); color: var(--foreground); }
+.editorial-heading--news { display: flex; align-items: center; gap: .9rem; inline-size: 100%; max-inline-size: none; min-block-size: 5.25rem; margin-block-start: -.65rem; padding: .8rem; }
+.editorial-heading--news h1 { margin: 0; font-size: 1.45rem; }
+.editorial-heading--news p { margin: .2rem 0 0; font-size: .84rem; }
+.news-v49-heading-icon { display: grid; flex: 0 0 2.4rem; inline-size: 2.4rem; block-size: 2.4rem; place-items: center; border: 1px solid #c5ddf9; border-radius: .5rem; color: #1767b5; background: white; }
+.news-v49-tabs { display: flex; flex-wrap: wrap; gap: .4rem; }
+.news-v49-tabs button { min-block-size: 2.25rem; padding-inline: .75rem; border: 1px solid var(--border); border-radius: .45rem; background: var(--surface-raised); color: var(--foreground); font-size: .82rem; font-weight: 700; }
+.news-v49-tabs button[aria-pressed='true'] { border-color: #1767b5; background: #1767b5; color: white; }
+.editorial-grid:has(.editorial-card--news) { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; margin-block-start: .25rem; }
+.editorial-card--news { position: relative; gap: .45rem; padding: .55rem; border: 1px solid #d6e0eb; box-shadow: 0 7px 18px #17375b0c; }
+.editorial-card--news > .eyebrow { display: none; }
+.news-v49-art { position: relative; display: grid; min-block-size: 8.45rem; align-content: center; justify-items: center; gap: .5rem; overflow: hidden; border-radius: .42rem .42rem 0 0; background: linear-gradient(118deg, #143e70, #2d70ad 66%, #1e4d83); color: white; text-align: center; }
+.news-v49-art::after { content: ''; position: absolute; inline-size: 8rem; block-size: 8rem; margin-inline-start: 68%; margin-block-start: 4rem; border: 2px dashed #a9d0f888; border-radius: 50%; transform: rotate(-24deg); pointer-events: none; }
+.news-v49-art strong { z-index: 1; max-inline-size: 90%; font-size: clamp(1rem, 1.5vw, 1.45rem); font-weight: 800; }
+.news-v49-art span { z-index: 1; font-size: .65rem; font-weight: 800; letter-spacing: .16em; color: #cae3ff; }
+.editorial-card--news h2 { margin-block: .15rem 0; font-size: .96rem; }
+.editorial-card--news > p { margin-block: 0; font-size: .82rem; }
+.news-v49-more { display: inline-flex; align-items: center; min-block-size: 2.25rem; width: fit-content; padding-inline: .6rem; border-radius: .4rem; background: #1767b5; color: white; font-size: .78rem; font-weight: 700; text-decoration: none; }
+.news-v49-like { position: absolute; inset-inline-end: .55rem; inset-block-end: .55rem; display: grid; inline-size: 2.25rem; block-size: 2.25rem; place-items: center; border: 1px solid #d8e2ee; border-radius: .45rem; background: white; color: #19334d; }
+.news-v49-like[aria-pressed='true'] { color: #e14568; }
 @media (max-width: 640px) { .editorial-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 1080px) { .editorial-grid:has(.editorial-card--news) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 820px) { .editorial-grid:has(.editorial-card--news) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .editorial-grid:has(.editorial-card--news) { grid-template-columns: minmax(0, 1fr); } }
 </style>
 

@@ -75,7 +75,8 @@ it.each(['guest', 'customer'])('shows only real unpriced games with sync status 
   if (role === 'customer') account = customer
   const router = await open()
   await vi.waitFor(() => expect(visibleGames()).toEqual([first.name, second.name]))
-  await vi.waitFor(() => expect(document.querySelector('main .topup-selection h2')?.textContent).toBe(first.name))
+  if (role === 'guest') expect(document.querySelector('main .topup-selection')).toBeNull()
+  else await vi.waitFor(() => expect(document.querySelector('main .topup-selection h2')?.textContent).toBe(first.name))
   expect(document.querySelectorAll('main .catalog-game-heading h1')).toHaveLength(1)
   expect(calls).not.toContain('game-store')
   expect(document.querySelector('main time')?.getAttribute('datetime')).toBe(syncedAt)
@@ -137,7 +138,8 @@ it('keeps a query-selected game ahead of synced package auto-selection', async (
   expect(document.querySelector('main .topup-selection header img')).toBeNull()
   expect(document.querySelector('main .topup-selection input[type=radio]')).toBeNull()
   await router.push('/en/games')
-  await vi.waitFor(() => expect(document.querySelector('main .topup-selection h2')?.textContent).toBe(first.name))
+  expect(document.querySelector('main .topup-selection')).toBeNull()
+  expect(visibleGames()).toEqual([first.name, second.name])
 })
 
 it.each(['guest', 'customer'])('uses the real-first market catalog when a %s snapshot is unavailable', async (role) => {

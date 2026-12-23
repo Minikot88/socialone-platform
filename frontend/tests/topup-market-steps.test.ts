@@ -9,6 +9,7 @@ import Games from '../app/features/game-topup/pages/Games.vue'
 import PublicCatalog from '../app/features/catalog/pages/PublicCatalog.vue'
 import { PublicKey, type PublicData } from '../app/public-data'
 import { api } from '../app/adapters/http/api'
+import { useSession } from '../app/stores/session'
 
 vi.mock('../app/adapters/http/api', async original => ({
   ...await original<typeof import('../app/adapters/http/api')>(), api: vi.fn(),
@@ -24,12 +25,12 @@ afterEach(() => {
 const game = { id: 47, name: 'Test game', source: 'live', category: 'Test category',
   price: null, localized_slug: 'test-game', synced_packages: 3 }
 
-async function market(catalog: PublicData['catalog'], fixtures = false, locale = 'en') {
+async function market(catalog: PublicData['catalog'], fixtures = false, locale = 'en', path = `/${locale}/games`) {
   const router = createRouter({
     history: createMemoryHistory(),
     routes: [{ path: '/:locale/:path(.*)*', component: Games }],
   })
-  await router.push('/' + locale + '/games')
+  await router.push(path)
   const snapshot = shallowRef<PublicData>({
     page: 'games', locale, fixtures, catalog,
     shop: { products: [], recommended: [] }, articles: [], faq: [], locales: [],
@@ -40,10 +41,18 @@ async function market(catalog: PublicData['catalog'], fixtures = false, locale =
   return { i18n, global: { plugins: [router, createPinia(), i18n], components: { LocaleLink }, provide: { [PublicKey]: snapshot } } }
 }
 
+function authenticateCustomer(global: { plugins: unknown[] }) {
+  const pinia = global.plugins[1] as ReturnType<typeof createPinia>
+  useSession(pinia).account = {
+    id: 8, name: 'QA customer', email: 'qa@example.test', role: 'customer', membership: 'standard',
+    balance: 0, csrf: 'qa-csrf', permissions: [],
+  }
+}
+
 it.each(['en', 'ar'])('uses a localized %s guide with a read-only detail action while live prices are pending', async locale => {
   const { i18n, global } = await market({
     games: [game], services: [], term_sync: { at: null, games: 1, packages: 3 },
-  }, false, locale)
+  }, false, locale, `/${locale}/games?game=${game.id}`)
   vi.mocked(api).mockResolvedValue({ ...game, packages: [] })
   const wrapper = mount(PublicCatalog, { props: { domain: 'games' }, global })
   await flushPromises()
@@ -58,6 +67,7 @@ it.each(['en', 'ar'])('uses a localized %s guide with a read-only detail action 
 
 it('tracks entry, package selection and pending review through the existing mock checkout controls', async () => {
   const { global } = await market({ games: [], services: [] }, true, 'th')
+  authenticateCustomer(global)
   vi.mocked(api).mockResolvedValueOnce({ games: [{
     ...game, source: 'mock', packages: [{ id: 21, name: 'First pack', retail: 110 }, { id: 22, name: 'Second pack', retail: 220 }],
   }] })
@@ -83,7 +93,7 @@ it('tracks entry, package selection and pending review through the existing mock
   expect(currentStep()).toBe('2')
   expect(wrapper.find('.topup-review').exists()).toBe(false)
   expect(vi.mocked(api).mock.calls).toEqual([
-    ['game-store'], ['game-quote', { body: { package_id: 22, uid: '00042', coupon: '' }, csrf: undefined }],
+    ['game-store'], ['game-quote', { body: { package_id: 22, uid: '00042', coupon: '' }, csrf: 'qa-csrf' }],
   ])
 })
 
@@ -94,10 +104,11 @@ it.each([
   fixtures, direction, clippedLeft, expectedOffset,
 }) => {
   const { global } = await market({ games: [game], services: [] }, fixtures)
+  if (fixtures) authenticateCustomer(global)
   const detail = { ...game, packages: [{ id: 21, name: 'First pack', retail: 110 }] }
   vi.mocked(api).mockResolvedValue(fixtures ? { games: [detail] } : detail)
   const mountOptions = { global, attachTo: document.body }
-  const wrapper = fixtures ? mount(Games, mountOptions) : mount(PublicCatalog, { props: { domain: 'games' }, ...mountOptions })
+  const wrapper = fixtures ? mount(Games, mountOptions) : mount(PublicCatalog, { props: { domain: 'games', signedIn: true }, ...mountOptions })
   await flushPromises()
 
   const rail = wrapper.get<HTMLElement>('.game-options').element
