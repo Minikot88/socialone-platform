@@ -1,8 +1,8 @@
 # SocialOne — Database Design
 
-Status: approved logical design basis; proposed schema/table inventory remains subject to owner review and is not executable database state.
+Status: owner-approved implementation baseline. The 17-schema / 130-table inventory has Prisma models and an initial Prisma migration; local database execution and acceptance are pending Docker Engine availability.
 
-Architecture alignment: PostgreSQL on Aiven, PostgreSQL multi-schema design, Prisma ORM and Prisma Migrate as migration authority. SQL-specific features Prisma cannot model belong in reviewed SQL migrations controlled by the same migration history. This design does not authorize connecting to or changing the real Aiven database. The historical 17-schema and 130-table counts are review inputs, not fixed requirements.
+Architecture alignment: PostgreSQL on Aiven, PostgreSQL multi-schema design, Prisma ORM and Prisma Migrate as the sole migration authority. SQL-specific features Prisma cannot model belong in reviewed SQL migrations controlled by the same migration history. Aiven application schema migration remains gated on local acceptance and separate owner approval. The 17-schema and 130-table inventory is the approved implementation baseline.
 
 ## 1. Architecture
 
@@ -267,14 +267,14 @@ Audit fields: id, actor_user_id nullable for system actors, actor_type, role sna
 
 ## 10. Implementation and acceptance plan
 
-1. Review the approved logical and physical design, API requirements, V49 110-screen inventory and approved architecture. Reconcile naming and feature gaps before physical implementation; do not treat legacy runtime state as the target schema.
-2. Produce and accept the complete column-level data dictionary (type, nullability, default, PK/FK, unique/check, index, deletion and sensitivity rules) and complete ERD. Verify Prisma model coverage and Prisma Migrate multi-schema/revision behavior on isolated PostgreSQL.
+1. Keep the approved logical and physical design, API requirements, V49 110-screen inventory and approved architecture as implementation inputs. Review documented gaps and policy dependencies in `DATABASE_PHYSICAL_DESIGN.md` before adding any table; do not treat legacy runtime state as the target schema.
+2. Review the column-level dictionary against the Prisma models and migration, then verify Prisma Migrate multi-schema and revision behavior on isolated PostgreSQL 18. Model coverage exists; actual PostgreSQL catalog verification remains pending local Docker Engine availability.
 3. Resolve explicitly: referral/check-in/benefits, stock code lifecycle, order cancellation/notes, provider refund/reconciliation, payment webhook deduplication via inbox, approval steps, typed content targets and inventory reservation. Extend inventory only where existing shared tables cannot express required semantics. Do not silently drop features.
-4. Build Prisma models under `backend/prisma/` with explicit schema names and reviewed Prisma Migrate revisions for accepted domains. Keep demo data separate and do not add seed data until each reference-data owner and idempotent upsert behavior is accepted.
+4. Prisma models and the initial migration now live under `backend/prisma/` with explicit schema names. Keep demo data separate and do not add seed data until each reference-data owner and idempotent upsert behavior is accepted.
 5. Migration order: master/media/identity/access (resolve FK cycles), catalog/extensions/content, commerce/finance/integration, support/notification/audit/system; actual dependency graph governs order. Use expand/backfill/validate/contract for existing data. Preserve old records, backup and test restore; no destructive reset.
-6. Test clean install and upgrade, cross-schema FKs, unique constraints, permission denials, concurrency, ledger balancing, duplicate callbacks, outbox crash recovery, ambiguous provider timeout, safe fallback, sync failures, CRUD audit, privacy retention and restore/PITR. Load test with local fixtures; no live provider load or spending.
-7. Report actual schema/table counts, migration evidence, tests and unresolved issues. No PASS without evidence. Keep Master V4; main only; no push/deploy or real database changes without separate authorization.
+6. Pending local acceptance: test clean install and upgrade, cross-schema FKs, unique constraints, permission denials, concurrency, ledger balancing, duplicate callbacks, outbox crash recovery, ambiguous provider timeout, safe fallback, sync failures, CRUD audit, privacy retention and restore/PITR. Use local fixtures only; no live provider load or spending.
+7. Report static model and migration counts separately from PostgreSQL catalog evidence. No PASS without runtime evidence. Keep Master V4; main only; no push/deploy or Aiven application schema changes without separate authorization.
 
 ## 11. Scope and limitations
 
-This is the consolidated logical proposal (17 schemas, 130 listed tables). It is not a verified executable Prisma schema or migration set. The table inventory deliberately consolidates previous overlapping names; no claim that any frontend screen or backend API has been implemented in the new architecture. Physical implementation and central integration remain gated on review, isolated staging migration/recovery, verified backup/restore and explicit owner approval.
+This is the consolidated logical baseline (17 schemas, 130 listed tables) with generated Prisma models and an initial migration. It has not yet been executed on PostgreSQL. No claim is made that any frontend screen or backend API has been implemented in the new architecture. Local acceptance, backup/restore verification and separate owner approval remain gates before Aiven migration.

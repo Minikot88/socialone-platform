@@ -5,6 +5,2687 @@ generator client {
 
 datasource db {
   provider = "postgresql"
+  schemas  = ["access", "audit", "catalog", "commerce", "content", "digital", "finance", "game", "identity", "integration", "marketplace", "master", "media", "notification", "social", "support", "system"]
 }
 
-// Phase 01 tooling baseline only. No models, tables, seeds, or migrations are defined.
+model MasterBrands {
+  id                                            String                     @id(map: "pk_brands_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  code                                          String
+  name                                          String
+  parent_brand_id                               String?                    @db.Uuid
+  logo_asset_id                                 String?                    @db.Uuid
+  status                                        String                     @default("active")
+  created_at                                    DateTime                   @default(now()) @db.Timestamptz(6)
+  updated_at                                    DateTime                   @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedParentBrandId                          MasterBrands?              @relation("r_brands_parent_brand_id", fields: [parent_brand_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_brands_parent_brand_id")
+  relatedLogoAssetId                            MediaAssets?               @relation("r_brands_logo_asset_id", fields: [logo_asset_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_brands_logo_asset_id")
+  fromMasterBrandsParentBrandId                 MasterBrands[]             @relation("r_brands_parent_brand_id")
+  fromMasterBrandTypeLinksBrandId               MasterBrandTypeLinks[]     @relation("r_brand_type_links_brand_id")
+  fromCatalogProductsBrandId                    CatalogProducts[]          @relation("r_products_brand_id")
+  fromGameGameDetailsPublisherBrandId           GameGameDetails[]          @relation("r_game_details_publisher_brand_id")
+  fromSocialServiceDetailsPlatformBrandId       SocialServiceDetails[]     @relation("r_service_details_platform_brand_id")
+  fromDigitalMembershipDetailsMembershipBrandId DigitalMembershipDetails[] @relation("r_membership_details_membership_brand_id")
+  fromDigitalMobileDetailsOperatorBrandId       DigitalMobileDetails[]     @relation("r_mobile_details_operator_brand_id")
+  fromMarketplaceGearDetailsManufacturerBrandId MarketplaceGearDetails[]   @relation("r_gear_details_manufacturer_brand_id")
+
+  @@unique([code], map: "uq_brands_1")
+  @@index([parent_brand_id], map: "ix_brands_1")
+  @@index([logo_asset_id], map: "ix_brands_2")
+  @@map("brands")
+  @@schema("master")
+}
+
+model MasterBrandTypes {
+  id                                  String                 @id(map: "pk_brand_types_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  code                                String
+  name                                String
+  description                         String?
+  created_at                          DateTime               @default(now()) @db.Timestamptz(6)
+  updated_at                          DateTime               @default(now()) @updatedAt @db.Timestamptz(6)
+  fromMasterBrandTypeLinksBrandTypeId MasterBrandTypeLinks[] @relation("r_brand_type_links_brand_type_id")
+
+  @@unique([code], map: "uq_brand_types_1")
+  @@map("brand_types")
+  @@schema("master")
+}
+
+model MasterBrandTypeLinks {
+  brand_id           String           @db.Uuid
+  brand_type_id      String           @db.Uuid
+  relatedBrandId     MasterBrands     @relation("r_brand_type_links_brand_id", fields: [brand_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_brand_type_links_brand_id")
+  relatedBrandTypeId MasterBrandTypes @relation("r_brand_type_links_brand_type_id", fields: [brand_type_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_brand_type_links_brand_type_id")
+
+  @@id([brand_id, brand_type_id], map: "pk_brand_type_links_composite")
+  @@index([brand_type_id, brand_id], map: "ix_brand_type_links_1")
+  @@map("brand_type_links")
+  @@schema("master")
+}
+
+model MasterCategoryTypes {
+  id                                 String             @id(map: "pk_category_types_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  code                               String
+  name                               String
+  description                        String?
+  created_at                         DateTime           @default(now()) @db.Timestamptz(6)
+  updated_at                         DateTime           @default(now()) @updatedAt @db.Timestamptz(6)
+  fromMasterCategoriesCategoryTypeId MasterCategories[] @relation("r_categories_category_type_id")
+
+  @@unique([code], map: "uq_category_types_1")
+  @@map("category_types")
+  @@schema("master")
+}
+
+model MasterCategories {
+  id                                     String                     @id(map: "pk_categories_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  category_type_id                       String                     @db.Uuid
+  parent_id                              String?                    @db.Uuid
+  code                                   String
+  name                                   String
+  slug                                   String
+  sort_order                             Int                        @default(0)
+  active                                 Boolean                    @default(true)
+  created_at                             DateTime                   @default(now()) @db.Timestamptz(6)
+  updated_at                             DateTime                   @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedCategoryTypeId                  MasterCategoryTypes        @relation("r_categories_category_type_id", fields: [category_type_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_categories_category_type_id")
+  relatedParentId                        MasterCategories?          @relation("r_categories_parent_id", fields: [parent_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_categories_parent_id")
+  fromMasterCategoriesParentId           MasterCategories[]         @relation("r_categories_parent_id")
+  fromCatalogProductCategoriesCategoryId CatalogProductCategories[] @relation("r_product_categories_category_id")
+  fromSupportTicketsCategoryId           SupportTickets[]           @relation("r_tickets_category_id")
+
+  @@unique([category_type_id, code], map: "uq_categories_1")
+  @@unique([category_type_id, slug], map: "uq_categories_2")
+  @@index([parent_id], map: "ix_categories_1")
+  @@map("categories")
+  @@schema("master")
+}
+
+model MasterCountries {
+  id                                        String                       @id(map: "pk_countries_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  code                                      String                       @db.Char(2)
+  name                                      String
+  active                                    Boolean                      @default(true)
+  created_at                                DateTime                     @default(now()) @db.Timestamptz(6)
+  updated_at                                DateTime                     @default(now()) @updatedAt @db.Timestamptz(6)
+  fromIdentityUserProfilesCountryCode       IdentityUserProfiles[]       @relation("r_user_profiles_country_code")
+  fromIdentityUserAddressesCountryCode      IdentityUserAddresses[]      @relation("r_user_addresses_country_code")
+  fromCatalogMarketsCountryCode             CatalogMarkets[]             @relation("r_markets_country_code")
+  fromMarketplaceAffiliateClicksCountryCode MarketplaceAffiliateClicks[] @relation("r_affiliate_clicks_country_code")
+  fromCommerceOrderAddressesCountryCode     CommerceOrderAddresses[]     @relation("r_order_addresses_country_code")
+
+  @@unique([code], map: "uq_countries_1")
+  @@map("countries")
+  @@schema("master")
+}
+
+model MasterCurrencies {
+  id                                                  String                                @id(map: "pk_currencies_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  code                                                String                                @db.Char(3)
+  name                                                String
+  minor_unit                                          Int                                   @db.SmallInt
+  active                                              Boolean                               @default(true)
+  created_at                                          DateTime                              @default(now()) @db.Timestamptz(6)
+  updated_at                                          DateTime                              @default(now()) @updatedAt @db.Timestamptz(6)
+  fromCatalogMarketsCurrencyCode                      CatalogMarkets[]                      @relation("r_markets_currency_code")
+  fromCatalogPricesCurrencyCode                       CatalogPrices[]                       @relation("r_prices_currency_code")
+  fromCatalogPriceHistoryCurrencyCode                 CatalogPriceHistory[]                 @relation("r_price_history_currency_code")
+  fromCatalogPricingRulesCurrencyCode                 CatalogPricingRules[]                 @relation("r_pricing_rules_currency_code")
+  fromDigitalMobileDetailsCurrencyCode                DigitalMobileDetails[]                @relation("r_mobile_details_currency_code")
+  fromDigitalPrepaidDetailsCurrencyCode               DigitalPrepaidDetails[]               @relation("r_prepaid_details_currency_code")
+  fromMarketplaceAffiliateConversionsCurrencyCode     MarketplaceAffiliateConversions[]     @relation("r_affiliate_conversions_currency_code")
+  fromContentPromotionsCurrencyCode                   ContentPromotions[]                   @relation("r_promotions_currency_code")
+  fromContentPromotionRedemptionsCurrencyCode         ContentPromotionRedemptions[]         @relation("r_promotion_redemptions_currency_code")
+  fromCommerceCartsCurrencyCode                       CommerceCarts[]                       @relation("r_carts_currency_code")
+  fromCommerceOrdersCurrencyCode                      CommerceOrders[]                      @relation("r_orders_currency_code")
+  fromCommerceOrderItemsCurrencyCode                  CommerceOrderItems[]                  @relation("r_order_items_currency_code")
+  fromCommerceReceiptsCurrencyCode                    CommerceReceipts[]                    @relation("r_receipts_currency_code")
+  fromFinanceWalletsCurrencyCode                      FinanceWallets[]                      @relation("r_wallets_currency_code")
+  fromFinanceLedgerAccountsCurrencyCode               FinanceLedgerAccounts[]               @relation("r_ledger_accounts_currency_code")
+  fromFinanceLedgerTransactionsCurrencyCode           FinanceLedgerTransactions[]           @relation("r_ledger_transactions_currency_code")
+  fromFinanceLedgerEntriesCurrencyCode                FinanceLedgerEntries[]                @relation("r_ledger_entries_currency_code")
+  fromFinancePaymentMethodsCurrencyCode               FinancePaymentMethods[]               @relation("r_payment_methods_currency_code")
+  fromFinancePaymentIntentsCurrencyCode               FinancePaymentIntents[]               @relation("r_payment_intents_currency_code")
+  fromFinancePaymentTransactionsCurrencyCode          FinancePaymentTransactions[]          @relation("r_payment_transactions_currency_code")
+  fromFinanceRefundsCurrencyCode                      FinanceRefunds[]                      @relation("r_refunds_currency_code")
+  fromFinanceReconciliationItemsCurrencyCode          FinanceReconciliationItems[]          @relation("r_reconciliation_items_currency_code")
+  fromIntegrationProviderPricesCurrencyCode           IntegrationProviderPrices[]           @relation("r_provider_prices_currency_code")
+  fromIntegrationProviderPriceHistoryCurrencyCode     IntegrationProviderPriceHistory[]     @relation("r_provider_price_history_currency_code")
+  fromIntegrationProviderSpendingLimitsCurrencyCode   IntegrationProviderSpendingLimits[]   @relation("r_provider_spending_limits_currency_code")
+  fromIntegrationProviderOrdersCurrencyCode           IntegrationProviderOrders[]           @relation("r_provider_orders_currency_code")
+  fromIntegrationProviderBalanceSnapshotsCurrencyCode IntegrationProviderBalanceSnapshots[] @relation("r_provider_balance_snapshots_currency_code")
+  fromSystemApprovalPoliciesCurrencyCode              SystemApprovalPolicies[]              @relation("r_approval_policies_currency_code")
+
+  @@unique([code], map: "uq_currencies_1")
+  @@map("currencies")
+  @@schema("master")
+}
+
+model MasterLanguages {
+  id                                String                    @id(map: "pk_languages_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  locale                            String
+  name                              String
+  native_name                       String
+  active                            Boolean                   @default(true)
+  created_at                        DateTime                  @default(now()) @db.Timestamptz(6)
+  updated_at                        DateTime                  @default(now()) @updatedAt @db.Timestamptz(6)
+  fromIdentityUserPreferencesLocale IdentityUserPreferences[] @relation("r_user_preferences_locale")
+  fromCatalogMarketsLocale          CatalogMarkets[]          @relation("r_markets_locale")
+  fromNotificationTemplatesLocale   NotificationTemplates[]   @relation("r_templates_locale")
+
+  @@unique([locale], map: "uq_languages_1")
+  @@map("languages")
+  @@schema("master")
+}
+
+model MasterUnits {
+  id                               String                   @id(map: "pk_units_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  code                             String
+  name                             String
+  quantity_scale                   Int                      @default(0) @db.SmallInt
+  created_at                       DateTime                 @default(now()) @db.Timestamptz(6)
+  updated_at                       DateTime                 @default(now()) @updatedAt @db.Timestamptz(6)
+  fromCatalogProductVariantsUnitId CatalogProductVariants[] @relation("r_product_variants_unit_id")
+
+  @@unique([code], map: "uq_units_1")
+  @@map("units")
+  @@schema("master")
+}
+
+model MasterTags {
+  id                          String               @id(map: "pk_tags_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  slug                        String
+  label                       String
+  tag_type                    String               @default("general")
+  created_at                  DateTime             @default(now()) @db.Timestamptz(6)
+  updated_at                  DateTime             @default(now()) @updatedAt @db.Timestamptz(6)
+  fromCatalogProductTagsTagId CatalogProductTags[] @relation("r_product_tags_tag_id")
+
+  @@unique([tag_type, slug], map: "uq_tags_1")
+  @@map("tags")
+  @@schema("master")
+}
+
+model MediaAssets {
+  id                                    String                     @id(map: "pk_assets_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  storage_key                           String
+  bucket                                String
+  mime_type                             String
+  byte_size                             BigInt
+  sha256                                Bytes                      @db.ByteA
+  visibility                            String
+  uploader_id                           String?                    @db.Uuid
+  scan_status                           String                     @default("pending")
+  rights_status                         String                     @default("unknown")
+  alt_text                              String?
+  metadata                              Json?                      @db.JsonB
+  created_at                            DateTime                   @default(now()) @db.Timestamptz(6)
+  updated_at                            DateTime                   @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedUploaderId                     IdentityUsers?             @relation("r_assets_uploader_id", fields: [uploader_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_assets_uploader_id")
+  fromMasterBrandsLogoAssetId           MasterBrands[]             @relation("r_brands_logo_asset_id")
+  fromMediaAssetVariantsAssetId         MediaAssetVariants[]       @relation("r_asset_variants_asset_id")
+  fromIdentityUserProfilesAvatarAssetId IdentityUserProfiles[]     @relation("r_user_profiles_avatar_asset_id")
+  fromCatalogProductImagesAssetId       CatalogProductImages[]     @relation("r_product_images_asset_id")
+  fromCatalogInventoryItemsAssetId      CatalogInventoryItems[]    @relation("r_inventory_items_asset_id")
+  fromMarketplaceListingImagesAssetId   MarketplaceListingImages[] @relation("r_listing_images_asset_id")
+  fromContentActivityAssetsAssetId      ContentActivityAssets[]    @relation("r_activity_assets_asset_id")
+  fromSupportTicketAttachmentsAssetId   SupportTicketAttachments[] @relation("r_ticket_attachments_asset_id")
+  fromSupportReviewImagesAssetId        SupportReviewImages[]      @relation("r_review_images_asset_id")
+
+  @@unique([bucket, storage_key], map: "uq_assets_1")
+  @@unique([sha256, bucket], map: "uq_assets_2")
+  @@index([uploader_id, created_at], map: "ix_assets_1")
+  @@index([scan_status, created_at], map: "ix_assets_2")
+  @@map("assets")
+  @@schema("media")
+}
+
+model MediaAssetVariants {
+  id             String      @id(map: "pk_asset_variants_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  asset_id       String      @db.Uuid
+  variant_key    String
+  storage_key    String
+  mime_type      String
+  byte_size      BigInt
+  width          Int?
+  height         Int?
+  created_at     DateTime    @default(now()) @db.Timestamptz(6)
+  updated_at     DateTime    @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedAssetId MediaAssets @relation("r_asset_variants_asset_id", fields: [asset_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_asset_variants_asset_id")
+
+  @@unique([asset_id, variant_key], map: "uq_asset_variants_1")
+  @@map("asset_variants")
+  @@schema("media")
+}
+
+model IdentityUsers {
+  id                                              String                              @id(map: "pk_users_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  email_normalized                                String
+  username_normalized                             String?
+  status                                          String                              @default("pending")
+  email_verified_at                               DateTime?                           @db.Timestamptz(6)
+  phone_verified_at                               DateTime?                           @db.Timestamptz(6)
+  last_login_at                                   DateTime?                           @db.Timestamptz(6)
+  row_version                                     Int                                 @default(1)
+  created_at                                      DateTime                            @default(now()) @db.Timestamptz(6)
+  updated_at                                      DateTime                            @default(now()) @updatedAt @db.Timestamptz(6)
+  fromMediaAssetsUploaderId                       MediaAssets[]                       @relation("r_assets_uploader_id")
+  fromIdentityUserProfilesUserId                  IdentityUserProfiles?               @relation("r_user_profiles_user_id")
+  fromIdentityUserCredentialsUserId               IdentityUserCredentials?            @relation("r_user_credentials_user_id")
+  fromIdentityUserSessionsUserId                  IdentityUserSessions[]              @relation("r_user_sessions_user_id")
+  fromIdentityUserAddressesUserId                 IdentityUserAddresses[]             @relation("r_user_addresses_user_id")
+  fromIdentityUserPreferencesUserId               IdentityUserPreferences?            @relation("r_user_preferences_user_id")
+  fromIdentityVerificationChallengesUserId        IdentityVerificationChallenges[]    @relation("r_verification_challenges_user_id")
+  fromIdentityMfaMethodsUserId                    IdentityMfaMethods[]                @relation("r_mfa_methods_user_id")
+  fromIdentityMfaRecoveryCodesUserId              IdentityMfaRecoveryCodes[]          @relation("r_mfa_recovery_codes_user_id")
+  fromIdentityUserStatusHistoryUserId             IdentityUserStatusHistory[]         @relation("r_user_status_history_user_id")
+  fromIdentityUserStatusHistoryActorUserId        IdentityUserStatusHistory[]         @relation("r_user_status_history_actor_user_id")
+  fromIdentityUserConsentsUserId                  IdentityUserConsents[]              @relation("r_user_consents_user_id")
+  fromIdentityUserDeletionRequestsUserId          IdentityUserDeletionRequests[]      @relation("r_user_deletion_requests_user_id")
+  fromAccessUserRolesUserId                       AccessUserRoles[]                   @relation("r_user_roles_user_id")
+  fromAccessUserRolesGrantedBy                    AccessUserRoles[]                   @relation("r_user_roles_granted_by")
+  fromAccessRolePermissionsGrantedBy              AccessRolePermissions[]             @relation("r_role_permissions_granted_by")
+  fromAccessInvitationsInvitedBy                  AccessInvitations[]                 @relation("r_invitations_invited_by")
+  fromCatalogPriceHistoryActorUserId              CatalogPriceHistory[]               @relation("r_price_history_actor_user_id")
+  fromCatalogInventoryMovementsActorUserId        CatalogInventoryMovements[]         @relation("r_inventory_movements_actor_user_id")
+  fromMarketplaceListingsSellerId                 MarketplaceListings[]               @relation("r_listings_seller_id")
+  fromMarketplaceListingReportsReporterId         MarketplaceListingReports[]         @relation("r_listing_reports_reporter_id")
+  fromMarketplaceListingReportsResolvedBy         MarketplaceListingReports[]         @relation("r_listing_reports_resolved_by")
+  fromContentActivitiesAuthorId                   ContentActivities[]                 @relation("r_activities_author_id")
+  fromContentPromotionRedemptionsUserId           ContentPromotionRedemptions[]       @relation("r_promotion_redemptions_user_id")
+  fromCommerceCartsUserId                         CommerceCarts[]                     @relation("r_carts_user_id")
+  fromCommerceOrdersUserId                        CommerceOrders[]                    @relation("r_orders_user_id")
+  fromCommerceOrderStatusHistoryActorUserId       CommerceOrderStatusHistory[]        @relation("r_order_status_history_actor_user_id")
+  fromCommerceFavoritesUserId                     CommerceFavorites[]                 @relation("r_favorites_user_id")
+  fromFinanceWalletsUserId                        FinanceWallets[]                    @relation("r_wallets_user_id")
+  fromFinanceLedgerAccountsOwnerUserId            FinanceLedgerAccounts[]             @relation("r_ledger_accounts_owner_user_id")
+  fromFinanceLedgerTransactionsActorUserId        FinanceLedgerTransactions[]         @relation("r_ledger_transactions_actor_user_id")
+  fromFinancePaymentIntentsUserId                 FinancePaymentIntents[]             @relation("r_payment_intents_user_id")
+  fromFinanceRefundsRequestedBy                   FinanceRefunds[]                    @relation("r_refunds_requested_by")
+  fromIntegrationProviderMappingsReviewedBy       IntegrationProviderMappings[]       @relation("r_provider_mappings_reviewed_by")
+  fromIntegrationProviderSpendingLimitsApprovedBy IntegrationProviderSpendingLimits[] @relation("r_provider_spending_limits_approved_by")
+  fromSupportTicketsUserId                        SupportTickets[]                    @relation("r_tickets_user_id")
+  fromSupportTicketsAssigneeId                    SupportTickets[]                    @relation("r_tickets_assignee_id")
+  fromSupportTicketMessagesAuthorId               SupportTicketMessages[]             @relation("r_ticket_messages_author_id")
+  fromSupportReviewsUserId                        SupportReviews[]                    @relation("r_reviews_user_id")
+  fromNotificationNotificationsUserId             NotificationNotifications[]         @relation("r_notifications_user_id")
+  fromNotificationPreferencesUserId               NotificationPreferences[]           @relation("r_preferences_user_id")
+  fromAuditEventsActorUserId                      AuditEvents[]                       @relation("r_events_actor_user_id")
+  fromAuditActivityEventsUserId                   AuditActivityEvents[]               @relation("r_activity_events_user_id")
+  fromAuditSecurityEventsUserId                   AuditSecurityEvents[]               @relation("r_security_events_user_id")
+  fromAuditExportEventsActorUserId                AuditExportEvents[]                 @relation("r_export_events_actor_user_id")
+  fromSystemSettingsUpdatedBy                     SystemSettings[]                    @relation("r_settings_updated_by")
+  fromSystemFeatureFlagsUpdatedBy                 SystemFeatureFlags[]                @relation("r_feature_flags_updated_by")
+  fromSystemApprovalRequestsRequestedBy           SystemApprovalRequests[]            @relation("r_approval_requests_requested_by")
+  fromSystemApprovalDecisionsApproverId           SystemApprovalDecisions[]           @relation("r_approval_decisions_approver_id")
+
+  @@unique([email_normalized], map: "uq_users_1")
+  @@unique([username_normalized], map: "uq_users_2")
+  @@index([status, created_at], map: "ix_users_1")
+  @@map("users")
+  @@schema("identity")
+}
+
+model IdentityUserProfiles {
+  id                   String           @id(map: "pk_user_profiles_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user_id              String           @db.Uuid
+  display_name         String
+  phone_e164           String?
+  avatar_asset_id      String?          @db.Uuid
+  birth_date           DateTime?        @db.Date
+  country_code         String?          @db.Char(2)
+  created_at           DateTime         @default(now()) @db.Timestamptz(6)
+  updated_at           DateTime         @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedUserId        IdentityUsers    @relation("r_user_profiles_user_id", fields: [user_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_user_profiles_user_id")
+  relatedAvatarAssetId MediaAssets?     @relation("r_user_profiles_avatar_asset_id", fields: [avatar_asset_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_user_profiles_avatar_asset_id")
+  relatedCountryCode   MasterCountries? @relation("r_user_profiles_country_code", fields: [country_code], references: [code], onDelete: Restrict, onUpdate: Cascade, map: "fk_user_profiles_country_code")
+
+  @@unique([user_id], map: "uq_user_profiles_1")
+  @@index([avatar_asset_id], map: "ix_user_profiles_1")
+  @@index([country_code], map: "ix_user_profiles_2")
+  @@map("user_profiles")
+  @@schema("identity")
+}
+
+model IdentityUserCredentials {
+  id                  String        @id(map: "pk_user_credentials_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user_id             String        @db.Uuid
+  password_hash       String
+  credential_version  Int           @default(1)
+  password_changed_at DateTime      @default(now()) @db.Timestamptz(6)
+  created_at          DateTime      @default(now()) @db.Timestamptz(6)
+  updated_at          DateTime      @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedUserId       IdentityUsers @relation("r_user_credentials_user_id", fields: [user_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_user_credentials_user_id")
+
+  @@unique([user_id], map: "uq_user_credentials_1")
+  @@map("user_credentials")
+  @@schema("identity")
+}
+
+model IdentityUserSessions {
+  id            String        @id(map: "pk_user_sessions_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user_id       String        @db.Uuid
+  token_hash    Bytes         @db.ByteA
+  context       String
+  auth_strength String
+  expires_at    DateTime      @db.Timestamptz(6)
+  revoked_at    DateTime?     @db.Timestamptz(6)
+  last_seen_at  DateTime?     @db.Timestamptz(6)
+  created_at    DateTime      @default(now()) @db.Timestamptz(6)
+  updated_at    DateTime      @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedUserId IdentityUsers @relation("r_user_sessions_user_id", fields: [user_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_user_sessions_user_id")
+
+  @@unique([token_hash], map: "uq_user_sessions_1")
+  @@index([user_id, expires_at], map: "ix_user_sessions_1")
+  @@map("user_sessions")
+  @@schema("identity")
+}
+
+model IdentityUserAddresses {
+  id                 String          @id(map: "pk_user_addresses_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user_id            String          @db.Uuid
+  label              String?
+  recipient          String
+  phone_e164         String?
+  line1              String
+  line2              String?
+  city               String
+  region             String?
+  postal_code        String?
+  country_code       String          @db.Char(2)
+  is_default         Boolean         @default(false)
+  created_at         DateTime        @default(now()) @db.Timestamptz(6)
+  updated_at         DateTime        @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedUserId      IdentityUsers   @relation("r_user_addresses_user_id", fields: [user_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_user_addresses_user_id")
+  relatedCountryCode MasterCountries @relation("r_user_addresses_country_code", fields: [country_code], references: [code], onDelete: Restrict, onUpdate: Cascade, map: "fk_user_addresses_country_code")
+
+  @@index([user_id, created_at], map: "ix_user_addresses_1")
+  @@index([country_code], map: "ix_user_addresses_2")
+  @@map("user_addresses")
+  @@schema("identity")
+}
+
+model IdentityUserPreferences {
+  id            String          @id(map: "pk_user_preferences_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user_id       String          @db.Uuid
+  locale        String
+  theme         String          @default("system")
+  timezone      String          @default("UTC")
+  preferences   Json            @default("{}") @db.JsonB
+  created_at    DateTime        @default(now()) @db.Timestamptz(6)
+  updated_at    DateTime        @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedUserId IdentityUsers   @relation("r_user_preferences_user_id", fields: [user_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_user_preferences_user_id")
+  relatedLocale MasterLanguages @relation("r_user_preferences_locale", fields: [locale], references: [locale], onDelete: Restrict, onUpdate: Cascade, map: "fk_user_preferences_locale")
+
+  @@unique([user_id], map: "uq_user_preferences_1")
+  @@index([locale], map: "ix_user_preferences_1")
+  @@map("user_preferences")
+  @@schema("identity")
+}
+
+model IdentityVerificationChallenges {
+  id             String        @id(map: "pk_verification_challenges_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user_id        String        @db.Uuid
+  challenge_type String
+  token_hash     Bytes         @db.ByteA
+  expires_at     DateTime      @db.Timestamptz(6)
+  consumed_at    DateTime?     @db.Timestamptz(6)
+  attempt_count  Int           @default(0) @db.SmallInt
+  max_attempts   Int           @default(5) @db.SmallInt
+  created_at     DateTime      @default(now()) @db.Timestamptz(6)
+  updated_at     DateTime      @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedUserId  IdentityUsers @relation("r_verification_challenges_user_id", fields: [user_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_verification_challenges_user_id")
+
+  @@unique([token_hash], map: "uq_verification_challenges_1")
+  @@index([user_id, challenge_type, expires_at], map: "ix_verification_challenges_1")
+  @@map("verification_challenges")
+  @@schema("identity")
+}
+
+model IdentityMfaMethods {
+  id                String        @id(map: "pk_mfa_methods_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user_id           String        @db.Uuid
+  method_type       String
+  label             String?
+  secret_ciphertext Bytes?        @db.ByteA
+  public_key        Bytes?        @db.ByteA
+  credential_id     Bytes?        @db.ByteA
+  enabled_at        DateTime?     @db.Timestamptz(6)
+  last_used_at      DateTime?     @db.Timestamptz(6)
+  created_at        DateTime      @default(now()) @db.Timestamptz(6)
+  updated_at        DateTime      @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedUserId     IdentityUsers @relation("r_mfa_methods_user_id", fields: [user_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_mfa_methods_user_id")
+
+  @@unique([credential_id], map: "uq_mfa_methods_1")
+  @@index([user_id, enabled_at], map: "ix_mfa_methods_1")
+  @@map("mfa_methods")
+  @@schema("identity")
+}
+
+model IdentityMfaRecoveryCodes {
+  id            String        @id(map: "pk_mfa_recovery_codes_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user_id       String        @db.Uuid
+  code_hash     Bytes         @db.ByteA
+  consumed_at   DateTime?     @db.Timestamptz(6)
+  created_at    DateTime      @default(now()) @db.Timestamptz(6)
+  relatedUserId IdentityUsers @relation("r_mfa_recovery_codes_user_id", fields: [user_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_mfa_recovery_codes_user_id")
+
+  @@unique([user_id, code_hash], map: "uq_mfa_recovery_codes_1")
+  @@index([user_id, consumed_at], map: "ix_mfa_recovery_codes_1")
+  @@map("mfa_recovery_codes")
+  @@schema("identity")
+}
+
+model IdentityUserStatusHistory {
+  id                 String         @id(map: "pk_user_status_history_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user_id            String         @db.Uuid
+  old_status         String?
+  new_status         String
+  reason             String
+  actor_user_id      String?        @db.Uuid
+  created_at         DateTime       @default(now()) @db.Timestamptz(6)
+  relatedUserId      IdentityUsers  @relation("r_user_status_history_user_id", fields: [user_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_user_status_history_user_id")
+  relatedActorUserId IdentityUsers? @relation("r_user_status_history_actor_user_id", fields: [actor_user_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_user_status_history_actor_user_id")
+
+  @@index([user_id, created_at(sort: Desc)], map: "ix_user_status_history_1")
+  @@index([actor_user_id], map: "ix_user_status_history_2")
+  @@map("user_status_history")
+  @@schema("identity")
+}
+
+model IdentityUserConsents {
+  id             String        @id(map: "pk_user_consents_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user_id        String        @db.Uuid
+  purpose        String
+  policy_version String
+  decision       String
+  recorded_at    DateTime      @default(now()) @db.Timestamptz(6)
+  source         String
+  created_at     DateTime      @default(now()) @db.Timestamptz(6)
+  relatedUserId  IdentityUsers @relation("r_user_consents_user_id", fields: [user_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_user_consents_user_id")
+
+  @@index([user_id, purpose, recorded_at(sort: Desc)], map: "ix_user_consents_1")
+  @@map("user_consents")
+  @@schema("identity")
+}
+
+model IdentityUserDeletionRequests {
+  id            String        @id(map: "pk_user_deletion_requests_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user_id       String        @db.Uuid
+  requested_at  DateTime      @default(now()) @db.Timestamptz(6)
+  due_at        DateTime      @db.Timestamptz(6)
+  status        String        @default("requested")
+  completed_at  DateTime?     @db.Timestamptz(6)
+  reason_code   String?
+  created_at    DateTime      @default(now()) @db.Timestamptz(6)
+  updated_at    DateTime      @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedUserId IdentityUsers @relation("r_user_deletion_requests_user_id", fields: [user_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_user_deletion_requests_user_id")
+
+  @@index([status, due_at], map: "ix_user_deletion_requests_1")
+  @@index([user_id], map: "ix_user_deletion_requests_2")
+  @@map("user_deletion_requests")
+  @@schema("identity")
+}
+
+model AccessRoles {
+  id                              String                  @id(map: "pk_roles_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  code                            String
+  name                            String
+  description                     String?
+  is_system                       Boolean                 @default(false)
+  created_at                      DateTime                @default(now()) @db.Timestamptz(6)
+  updated_at                      DateTime                @default(now()) @updatedAt @db.Timestamptz(6)
+  fromAccessUserRolesRoleId       AccessUserRoles[]       @relation("r_user_roles_role_id")
+  fromAccessRolePermissionsRoleId AccessRolePermissions[] @relation("r_role_permissions_role_id")
+  fromAccessInvitationsRoleId     AccessInvitations[]     @relation("r_invitations_role_id")
+
+  @@unique([code], map: "uq_roles_1")
+  @@map("roles")
+  @@schema("access")
+}
+
+model AccessPermissions {
+  id                                    String                  @id(map: "pk_permissions_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  key                                   String
+  description                           String
+  resource                              String
+  operation                             String
+  created_at                            DateTime                @default(now()) @db.Timestamptz(6)
+  updated_at                            DateTime                @default(now()) @updatedAt @db.Timestamptz(6)
+  fromAccessRolePermissionsPermissionId AccessRolePermissions[] @relation("r_role_permissions_permission_id")
+
+  @@unique([key], map: "uq_permissions_1")
+  @@unique([resource, operation], map: "uq_permissions_2")
+  @@map("permissions")
+  @@schema("access")
+}
+
+model AccessUserRoles {
+  id               String         @id(map: "pk_user_roles_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user_id          String         @db.Uuid
+  role_id          String         @db.Uuid
+  granted_by       String?        @db.Uuid
+  valid_from       DateTime       @default(now()) @db.Timestamptz(6)
+  valid_until      DateTime?      @db.Timestamptz(6)
+  revoked_at       DateTime?      @db.Timestamptz(6)
+  created_at       DateTime       @default(now()) @db.Timestamptz(6)
+  updated_at       DateTime       @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedUserId    IdentityUsers  @relation("r_user_roles_user_id", fields: [user_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_user_roles_user_id")
+  relatedGrantedBy IdentityUsers? @relation("r_user_roles_granted_by", fields: [granted_by], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_user_roles_granted_by")
+  relatedRoleId    AccessRoles    @relation("r_user_roles_role_id", fields: [role_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_user_roles_role_id")
+
+  @@unique([user_id, role_id, valid_from], map: "uq_user_roles_1")
+  @@index([user_id, revoked_at, valid_until], map: "ix_user_roles_1")
+  @@index([role_id, user_id], map: "ix_user_roles_2")
+  @@index([granted_by], map: "ix_user_roles_3")
+  @@map("user_roles")
+  @@schema("access")
+}
+
+model AccessRolePermissions {
+  role_id             String            @db.Uuid
+  permission_id       String            @db.Uuid
+  granted_by          String?           @db.Uuid
+  relatedRoleId       AccessRoles       @relation("r_role_permissions_role_id", fields: [role_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_role_permissions_role_id")
+  relatedPermissionId AccessPermissions @relation("r_role_permissions_permission_id", fields: [permission_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_role_permissions_permission_id")
+  relatedGrantedBy    IdentityUsers?    @relation("r_role_permissions_granted_by", fields: [granted_by], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_role_permissions_granted_by")
+
+  @@id([role_id, permission_id], map: "pk_role_permissions_composite")
+  @@index([permission_id, role_id], map: "ix_role_permissions_1")
+  @@index([granted_by], map: "ix_role_permissions_2")
+  @@map("role_permissions")
+  @@schema("access")
+}
+
+model AccessInvitations {
+  id               String        @id(map: "pk_invitations_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  email_normalized String
+  role_id          String        @db.Uuid
+  invited_by       String        @db.Uuid
+  token_hash       Bytes         @db.ByteA
+  expires_at       DateTime      @db.Timestamptz(6)
+  accepted_at      DateTime?     @db.Timestamptz(6)
+  revoked_at       DateTime?     @db.Timestamptz(6)
+  created_at       DateTime      @default(now()) @db.Timestamptz(6)
+  updated_at       DateTime      @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedRoleId    AccessRoles   @relation("r_invitations_role_id", fields: [role_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_invitations_role_id")
+  relatedInvitedBy IdentityUsers @relation("r_invitations_invited_by", fields: [invited_by], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_invitations_invited_by")
+
+  @@unique([token_hash], map: "uq_invitations_1")
+  @@index([email_normalized, expires_at], map: "ix_invitations_1")
+  @@index([role_id], map: "ix_invitations_2")
+  @@index([invited_by], map: "ix_invitations_3")
+  @@map("invitations")
+  @@schema("access")
+}
+
+model CatalogMarkets {
+  id                                    String                      @id(map: "pk_markets_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  code                                  String
+  name                                  String
+  locale                                String
+  currency_code                         String                      @db.Char(3)
+  country_code                          String?                     @db.Char(2)
+  active                                Boolean                     @default(true)
+  settings                              Json                        @default("{}") @db.JsonB
+  created_at                            DateTime                    @default(now()) @db.Timestamptz(6)
+  updated_at                            DateTime                    @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedLocale                         MasterLanguages             @relation("r_markets_locale", fields: [locale], references: [locale], onDelete: Restrict, onUpdate: Cascade, map: "fk_markets_locale")
+  relatedCurrencyCode                   MasterCurrencies            @relation("r_markets_currency_code", fields: [currency_code], references: [code], onDelete: Restrict, onUpdate: Cascade, map: "fk_markets_currency_code")
+  relatedCountryCode                    MasterCountries?            @relation("r_markets_country_code", fields: [country_code], references: [code], onDelete: Restrict, onUpdate: Cascade, map: "fk_markets_country_code")
+  fromCatalogProductsMarketId           CatalogProducts[]           @relation("r_products_market_id")
+  fromCatalogPricingRulesMarketId       CatalogPricingRules[]       @relation("r_pricing_rules_market_id")
+  fromContentActivityPlacementsMarketId ContentActivityPlacements[] @relation("r_activity_placements_market_id")
+  fromCommerceCartsMarketId             CommerceCarts[]             @relation("r_carts_market_id")
+  fromCommerceOrdersMarketId            CommerceOrders[]            @relation("r_orders_market_id")
+
+  @@unique([code], map: "uq_markets_1")
+  @@index([locale], map: "ix_markets_1")
+  @@index([currency_code], map: "ix_markets_2")
+  @@index([country_code], map: "ix_markets_3")
+  @@map("markets")
+  @@schema("catalog")
+}
+
+model CatalogProducts {
+  id                                      String                       @id(map: "pk_products_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  canonical_id                            String
+  market_id                               String                       @db.Uuid
+  brand_id                                String?                      @db.Uuid
+  product_type                            String
+  slug                                    String
+  name                                    String
+  description                             String?
+  status                                  String                       @default("draft")
+  published_at                            DateTime?                    @db.Timestamptz(6)
+  row_version                             Int                          @default(1)
+  created_at                              DateTime                     @default(now()) @db.Timestamptz(6)
+  updated_at                              DateTime                     @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedMarketId                         CatalogMarkets               @relation("r_products_market_id", fields: [market_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_products_market_id")
+  relatedBrandId                          MasterBrands?                @relation("r_products_brand_id", fields: [brand_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_products_brand_id")
+  fromCatalogProductVariantsProductId     CatalogProductVariants[]     @relation("r_product_variants_product_id")
+  fromCatalogProductCategoriesProductId   CatalogProductCategories[]   @relation("r_product_categories_product_id")
+  fromCatalogProductImagesProductId       CatalogProductImages[]       @relation("r_product_images_product_id")
+  fromCatalogProductTagsProductId         CatalogProductTags[]         @relation("r_product_tags_product_id")
+  fromCatalogPricingRulesProductId        CatalogPricingRules[]        @relation("r_pricing_rules_product_id")
+  fromGameGameDetailsProductId            GameGameDetails?             @relation("r_game_details_product_id")
+  fromSocialServiceDetailsProductId       SocialServiceDetails?        @relation("r_service_details_product_id")
+  fromMarketplaceListingsProductId        MarketplaceListings[]        @relation("r_listings_product_id")
+  fromMarketplaceGearDetailsProductId     MarketplaceGearDetails?      @relation("r_gear_details_product_id")
+  fromMarketplaceAffiliateOffersProductId MarketplaceAffiliateOffers[] @relation("r_affiliate_offers_product_id")
+  fromContentPromotionProductsProductId   ContentPromotionProducts[]   @relation("r_promotion_products_product_id")
+  fromCommerceFavoritesProductId          CommerceFavorites[]          @relation("r_favorites_product_id")
+
+  @@unique([canonical_id], map: "uq_products_1")
+  @@unique([market_id, slug], map: "uq_products_2")
+  @@index([market_id, status, created_at], map: "ix_products_1")
+  @@index([brand_id], map: "ix_products_2")
+  @@map("products")
+  @@schema("catalog")
+}
+
+model CatalogProductVariants {
+  id                                               String                        @id(map: "pk_product_variants_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  product_id                                       String                        @db.Uuid
+  sku                                              String
+  name                                             String
+  unit_id                                          String                        @db.Uuid
+  quantity                                         Decimal                       @db.Decimal(20, 8)
+  fulfillment_mode                                 String
+  status                                           String                        @default("active")
+  sort_order                                       Int                           @default(0)
+  created_at                                       DateTime                      @default(now()) @db.Timestamptz(6)
+  updated_at                                       DateTime                      @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedProductId                                 CatalogProducts               @relation("r_product_variants_product_id", fields: [product_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_product_variants_product_id")
+  relatedUnitId                                    MasterUnits                   @relation("r_product_variants_unit_id", fields: [unit_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_product_variants_unit_id")
+  fromCatalogPricesVariantId                       CatalogPrices[]               @relation("r_prices_variant_id")
+  fromCatalogPriceHistoryVariantId                 CatalogPriceHistory[]         @relation("r_price_history_variant_id")
+  fromCatalogPricingRulesVariantId                 CatalogPricingRules[]         @relation("r_pricing_rules_variant_id")
+  fromCatalogInputSchemasVariantId                 CatalogInputSchemas[]         @relation("r_input_schemas_variant_id")
+  fromCatalogInventoryItemsVariantId               CatalogInventoryItems[]       @relation("r_inventory_items_variant_id")
+  fromGameVariantDetailsVariantId                  GameVariantDetails?           @relation("r_variant_details_variant_id")
+  fromSocialVariantDetailsVariantId                SocialVariantDetails?         @relation("r_variant_details_variant_id")
+  fromDigitalMembershipDetailsVariantId            DigitalMembershipDetails?     @relation("r_membership_details_variant_id")
+  fromDigitalMobileDetailsVariantId                DigitalMobileDetails?         @relation("r_mobile_details_variant_id")
+  fromDigitalPrepaidDetailsVariantId               DigitalPrepaidDetails?        @relation("r_prepaid_details_variant_id")
+  fromContentPromotionProductsVariantId            ContentPromotionProducts[]    @relation("r_promotion_products_variant_id")
+  fromCommerceCartItemsVariantId                   CommerceCartItems[]           @relation("r_cart_items_variant_id")
+  fromCommerceOrderItemsVariantId                  CommerceOrderItems[]          @relation("r_order_items_variant_id")
+  fromIntegrationProviderMappingsInternalVariantId IntegrationProviderMappings[] @relation("r_provider_mappings_internal_variant_id")
+
+  @@unique([sku], map: "uq_product_variants_1")
+  @@index([product_id, status, sort_order], map: "ix_product_variants_1")
+  @@index([unit_id], map: "ix_product_variants_2")
+  @@map("product_variants")
+  @@schema("catalog")
+}
+
+model CatalogProductCategories {
+  product_id        String           @db.Uuid
+  category_id       String           @db.Uuid
+  relatedProductId  CatalogProducts  @relation("r_product_categories_product_id", fields: [product_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_product_categories_product_id")
+  relatedCategoryId MasterCategories @relation("r_product_categories_category_id", fields: [category_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_product_categories_category_id")
+
+  @@id([product_id, category_id], map: "pk_product_categories_composite")
+  @@index([category_id, product_id], map: "ix_product_categories_1")
+  @@map("product_categories")
+  @@schema("catalog")
+}
+
+model CatalogProductImages {
+  id               String          @id(map: "pk_product_images_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  product_id       String          @db.Uuid
+  asset_id         String          @db.Uuid
+  alt_text         String?
+  sort_order       Int             @default(0)
+  is_primary       Boolean         @default(false)
+  created_at       DateTime        @default(now()) @db.Timestamptz(6)
+  updated_at       DateTime        @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedProductId CatalogProducts @relation("r_product_images_product_id", fields: [product_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_product_images_product_id")
+  relatedAssetId   MediaAssets     @relation("r_product_images_asset_id", fields: [asset_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_product_images_asset_id")
+
+  @@unique([product_id, asset_id], map: "uq_product_images_1")
+  @@index([product_id, sort_order], map: "ix_product_images_1")
+  @@index([asset_id], map: "ix_product_images_2")
+  @@map("product_images")
+  @@schema("catalog")
+}
+
+model CatalogProductTags {
+  product_id       String          @db.Uuid
+  tag_id           String          @db.Uuid
+  relatedProductId CatalogProducts @relation("r_product_tags_product_id", fields: [product_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_product_tags_product_id")
+  relatedTagId     MasterTags      @relation("r_product_tags_tag_id", fields: [tag_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_product_tags_tag_id")
+
+  @@id([product_id, tag_id], map: "pk_product_tags_composite")
+  @@index([tag_id, product_id], map: "ix_product_tags_1")
+  @@map("product_tags")
+  @@schema("catalog")
+}
+
+model CatalogPrices {
+  id                  String                 @id(map: "pk_prices_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  variant_id          String                 @db.Uuid
+  currency_code       String                 @db.Char(3)
+  retail_minor        BigInt
+  effective_from      DateTime               @db.Timestamptz(6)
+  effective_until     DateTime?              @db.Timestamptz(6)
+  source              String                 @default("manual")
+  created_at          DateTime               @default(now()) @db.Timestamptz(6)
+  updated_at          DateTime               @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedVariantId    CatalogProductVariants @relation("r_prices_variant_id", fields: [variant_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_prices_variant_id")
+  relatedCurrencyCode MasterCurrencies       @relation("r_prices_currency_code", fields: [currency_code], references: [code], onDelete: Restrict, onUpdate: Cascade, map: "fk_prices_currency_code")
+
+  @@index([variant_id, currency_code, effective_from(sort: Desc)], map: "ix_prices_1")
+  @@index([currency_code], map: "ix_prices_2")
+  @@map("prices")
+  @@schema("catalog")
+}
+
+model CatalogPriceHistory {
+  id                  String                 @id(map: "pk_price_history_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  variant_id          String                 @db.Uuid
+  currency_code       String                 @db.Char(3)
+  old_minor           BigInt?
+  new_minor           BigInt
+  actor_user_id       String?                @db.Uuid
+  reason              String
+  effective_at        DateTime               @db.Timestamptz(6)
+  created_at          DateTime               @default(now()) @db.Timestamptz(6)
+  relatedVariantId    CatalogProductVariants @relation("r_price_history_variant_id", fields: [variant_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_price_history_variant_id")
+  relatedCurrencyCode MasterCurrencies       @relation("r_price_history_currency_code", fields: [currency_code], references: [code], onDelete: Restrict, onUpdate: Cascade, map: "fk_price_history_currency_code")
+  relatedActorUserId  IdentityUsers?         @relation("r_price_history_actor_user_id", fields: [actor_user_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_price_history_actor_user_id")
+
+  @@index([variant_id, effective_at(sort: Desc)], map: "ix_price_history_1")
+  @@index([currency_code], map: "ix_price_history_2")
+  @@index([actor_user_id], map: "ix_price_history_3")
+  @@map("price_history")
+  @@schema("catalog")
+}
+
+model CatalogPricingRules {
+  id                  String                  @id(map: "pk_pricing_rules_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  market_id           String?                 @db.Uuid
+  product_id          String?                 @db.Uuid
+  variant_id          String?                 @db.Uuid
+  currency_code       String                  @db.Char(3)
+  rule_type           String
+  rate                Decimal?                @db.Decimal(12, 8)
+  fixed_minor         BigInt?
+  minimum_minor       BigInt                  @default(0)
+  priority            Int                     @default(100)
+  active              Boolean                 @default(true)
+  created_at          DateTime                @default(now()) @db.Timestamptz(6)
+  updated_at          DateTime                @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedMarketId     CatalogMarkets?         @relation("r_pricing_rules_market_id", fields: [market_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_pricing_rules_market_id")
+  relatedProductId    CatalogProducts?        @relation("r_pricing_rules_product_id", fields: [product_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_pricing_rules_product_id")
+  relatedVariantId    CatalogProductVariants? @relation("r_pricing_rules_variant_id", fields: [variant_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_pricing_rules_variant_id")
+  relatedCurrencyCode MasterCurrencies        @relation("r_pricing_rules_currency_code", fields: [currency_code], references: [code], onDelete: Restrict, onUpdate: Cascade, map: "fk_pricing_rules_currency_code")
+
+  @@index([active, priority, market_id, product_id, variant_id], map: "ix_pricing_rules_1")
+  @@index([market_id], map: "ix_pricing_rules_2")
+  @@index([product_id], map: "ix_pricing_rules_3")
+  @@index([variant_id], map: "ix_pricing_rules_4")
+  @@index([currency_code], map: "ix_pricing_rules_5")
+  @@map("pricing_rules")
+  @@schema("catalog")
+}
+
+model CatalogInputSchemas {
+  id                                        String                     @id(map: "pk_input_schemas_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  variant_id                                String                     @db.Uuid
+  version                                   Int
+  schema_key                                String
+  status                                    String                     @default("draft")
+  published_at                              DateTime?                  @db.Timestamptz(6)
+  created_at                                DateTime                   @default(now()) @db.Timestamptz(6)
+  updated_at                                DateTime                   @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedVariantId                          CatalogProductVariants     @relation("r_input_schemas_variant_id", fields: [variant_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_input_schemas_variant_id")
+  fromCatalogInputSchemaFieldsInputSchemaId CatalogInputSchemaFields[] @relation("r_input_schema_fields_input_schema_id")
+
+  @@unique([variant_id, version], map: "uq_input_schemas_1")
+  @@index([variant_id, status], map: "ix_input_schemas_1")
+  @@map("input_schemas")
+  @@schema("catalog")
+}
+
+model CatalogInputSchemaFields {
+  id                   String              @id(map: "pk_input_schema_fields_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  input_schema_id      String              @db.Uuid
+  field_key            String
+  label                String
+  value_type           String
+  required             Boolean             @default(true)
+  sensitive            Boolean             @default(false)
+  validation           Json                @default("{}") @db.JsonB
+  sort_order           Int                 @default(0)
+  created_at           DateTime            @default(now()) @db.Timestamptz(6)
+  updated_at           DateTime            @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedInputSchemaId CatalogInputSchemas @relation("r_input_schema_fields_input_schema_id", fields: [input_schema_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_input_schema_fields_input_schema_id")
+
+  @@unique([input_schema_id, field_key], map: "uq_input_schema_fields_1")
+  @@index([input_schema_id, sort_order], map: "ix_input_schema_fields_1")
+  @@map("input_schema_fields")
+  @@schema("catalog")
+}
+
+model CatalogInventoryItems {
+  id                                           String                      @id(map: "pk_inventory_items_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  variant_id                                   String                      @db.Uuid
+  asset_id                                     String?                     @db.Uuid
+  external_ref                                 String?
+  state                                        String                      @default("available")
+  expires_at                                   DateTime?                   @db.Timestamptz(6)
+  created_at                                   DateTime                    @default(now()) @db.Timestamptz(6)
+  updated_at                                   DateTime                    @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedVariantId                             CatalogProductVariants      @relation("r_inventory_items_variant_id", fields: [variant_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_inventory_items_variant_id")
+  relatedAssetId                               MediaAssets?                @relation("r_inventory_items_asset_id", fields: [asset_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_inventory_items_asset_id")
+  fromCatalogInventoryMovementsInventoryItemId CatalogInventoryMovements[] @relation("r_inventory_movements_inventory_item_id")
+  fromDigitalDeliveryCodesInventoryItemId      DigitalDeliveryCodes?       @relation("r_delivery_codes_inventory_item_id")
+
+  @@index([variant_id, state, expires_at], map: "ix_inventory_items_1")
+  @@index([asset_id], map: "ix_inventory_items_2")
+  @@map("inventory_items")
+  @@schema("catalog")
+}
+
+model CatalogInventoryMovements {
+  id                     String                @id(map: "pk_inventory_movements_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  inventory_item_id      String                @db.Uuid
+  movement_type          String
+  from_state             String?
+  to_state               String
+  order_item_id          String?               @db.Uuid
+  actor_user_id          String?               @db.Uuid
+  reason                 String
+  created_at             DateTime              @default(now()) @db.Timestamptz(6)
+  relatedInventoryItemId CatalogInventoryItems @relation("r_inventory_movements_inventory_item_id", fields: [inventory_item_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_inventory_movements_inventory_item_id")
+  relatedOrderItemId     CommerceOrderItems?   @relation("r_inventory_movements_order_item_id", fields: [order_item_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_inventory_movements_order_item_id")
+  relatedActorUserId     IdentityUsers?        @relation("r_inventory_movements_actor_user_id", fields: [actor_user_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_inventory_movements_actor_user_id")
+
+  @@index([inventory_item_id, created_at(sort: Desc)], map: "ix_inventory_movements_1")
+  @@index([order_item_id], map: "ix_inventory_movements_2")
+  @@index([actor_user_id], map: "ix_inventory_movements_3")
+  @@map("inventory_movements")
+  @@schema("catalog")
+}
+
+model GameGameDetails {
+  product_id                          String                      @id(map: "pk_game_details_id") @db.Uuid
+  publisher_brand_id                  String?                     @db.Uuid
+  game_code                           String?
+  region_policy                       String                      @default("unspecified")
+  metadata                            Json                        @default("{}") @db.JsonB
+  relatedProductId                    CatalogProducts             @relation("r_game_details_product_id", fields: [product_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_game_details_product_id")
+  relatedPublisherBrandId             MasterBrands?               @relation("r_game_details_publisher_brand_id", fields: [publisher_brand_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_game_details_publisher_brand_id")
+  fromGameGameServersGameId           GameGameServers[]           @relation("r_game_servers_game_id")
+  fromGameVariantDetailsGameId        GameVariantDetails[]        @relation("r_variant_details_game_id")
+  fromMarketplaceListingDetailsGameId MarketplaceListingDetails[] @relation("r_listing_details_game_id")
+
+  @@unique([game_code], map: "uq_game_details_1")
+  @@index([publisher_brand_id], map: "ix_game_details_1")
+  @@map("game_details")
+  @@schema("game")
+}
+
+model GameGameServers {
+  id            String          @id(map: "pk_game_servers_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  game_id       String          @db.Uuid
+  region_code   String
+  server_code   String
+  label         String
+  verified_at   DateTime?       @db.Timestamptz(6)
+  active        Boolean         @default(true)
+  created_at    DateTime        @default(now()) @db.Timestamptz(6)
+  updated_at    DateTime        @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedGameId GameGameDetails @relation("r_game_servers_game_id", fields: [game_id], references: [product_id], onDelete: Restrict, onUpdate: Cascade, map: "fk_game_servers_game_id")
+
+  @@unique([game_id, region_code, server_code], map: "uq_game_servers_1")
+  @@index([game_id, active], map: "ix_game_servers_1")
+  @@map("game_servers")
+  @@schema("game")
+}
+
+model GameVariantDetails {
+  variant_id        String                 @id(map: "pk_variant_details_id") @db.Uuid
+  game_id           String                 @db.Uuid
+  game_currency     String?
+  quantity          Decimal?               @db.Decimal(20, 8)
+  region_code       String?
+  input_constraints Json                   @default("{}") @db.JsonB
+  relatedVariantId  CatalogProductVariants @relation("r_variant_details_variant_id", fields: [variant_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_variant_details_variant_id")
+  relatedGameId     GameGameDetails        @relation("r_variant_details_game_id", fields: [game_id], references: [product_id], onDelete: Restrict, onUpdate: Cascade, map: "fk_variant_details_game_id")
+
+  @@index([game_id], map: "ix_variant_details_1")
+  @@map("variant_details")
+  @@schema("game")
+}
+
+model SocialServiceDetails {
+  product_id             String          @id(map: "pk_service_details_id") @db.Uuid
+  platform_brand_id      String          @db.Uuid
+  service_kind           String
+  min_quantity           Int
+  max_quantity           Int
+  refill_supported       Boolean         @default(false)
+  cancel_supported       Boolean         @default(false)
+  compliance_review      String          @default("pending")
+  relatedProductId       CatalogProducts @relation("r_service_details_product_id", fields: [product_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_service_details_product_id")
+  relatedPlatformBrandId MasterBrands    @relation("r_service_details_platform_brand_id", fields: [platform_brand_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_service_details_platform_brand_id")
+
+  @@index([platform_brand_id, compliance_review], map: "ix_service_details_1")
+  @@map("service_details")
+  @@schema("social")
+}
+
+model SocialVariantDetails {
+  variant_id        String                 @id(map: "pk_variant_details_id") @db.Uuid
+  min_quantity      Int
+  max_quantity      Int
+  quantity_step     Int                    @default(1)
+  input_constraints Json                   @default("{}") @db.JsonB
+  relatedVariantId  CatalogProductVariants @relation("r_variant_details_variant_id", fields: [variant_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_variant_details_variant_id")
+
+  @@map("variant_details")
+  @@schema("social")
+}
+
+model DigitalMembershipDetails {
+  variant_id               String                 @id(map: "pk_membership_details_id") @db.Uuid
+  membership_brand_id      String                 @db.Uuid
+  duration_days            Int
+  delivery_method          String
+  relatedVariantId         CatalogProductVariants @relation("r_membership_details_variant_id", fields: [variant_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_membership_details_variant_id")
+  relatedMembershipBrandId MasterBrands           @relation("r_membership_details_membership_brand_id", fields: [membership_brand_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_membership_details_membership_brand_id")
+
+  @@index([membership_brand_id], map: "ix_membership_details_1")
+  @@map("membership_details")
+  @@schema("digital")
+}
+
+model DigitalMobileDetails {
+  variant_id             String                 @id(map: "pk_mobile_details_id") @db.Uuid
+  operator_brand_id      String                 @db.Uuid
+  denomination_minor     BigInt
+  currency_code          String                 @db.Char(3)
+  relatedVariantId       CatalogProductVariants @relation("r_mobile_details_variant_id", fields: [variant_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_mobile_details_variant_id")
+  relatedOperatorBrandId MasterBrands           @relation("r_mobile_details_operator_brand_id", fields: [operator_brand_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_mobile_details_operator_brand_id")
+  relatedCurrencyCode    MasterCurrencies       @relation("r_mobile_details_currency_code", fields: [currency_code], references: [code], onDelete: Restrict, onUpdate: Cascade, map: "fk_mobile_details_currency_code")
+
+  @@index([operator_brand_id], map: "ix_mobile_details_1")
+  @@index([currency_code], map: "ix_mobile_details_2")
+  @@map("mobile_details")
+  @@schema("digital")
+}
+
+model DigitalPrepaidDetails {
+  variant_id          String                 @id(map: "pk_prepaid_details_id") @db.Uuid
+  denomination_minor  BigInt
+  currency_code       String                 @db.Char(3)
+  redemption_terms    String?
+  validity_days       Int?
+  relatedVariantId    CatalogProductVariants @relation("r_prepaid_details_variant_id", fields: [variant_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_prepaid_details_variant_id")
+  relatedCurrencyCode MasterCurrencies       @relation("r_prepaid_details_currency_code", fields: [currency_code], references: [code], onDelete: Restrict, onUpdate: Cascade, map: "fk_prepaid_details_currency_code")
+
+  @@index([currency_code], map: "ix_prepaid_details_1")
+  @@map("prepaid_details")
+  @@schema("digital")
+}
+
+model DigitalDeliveryCodes {
+  id                          String                @id(map: "pk_delivery_codes_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  inventory_item_id           String                @db.Uuid
+  ciphertext                  Bytes                 @db.ByteA
+  key_version                 String
+  allocated_order_item_id     String?               @db.Uuid
+  allocated_at                DateTime?             @db.Timestamptz(6)
+  redeemed_at                 DateTime?             @db.Timestamptz(6)
+  created_at                  DateTime              @default(now()) @db.Timestamptz(6)
+  updated_at                  DateTime              @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedInventoryItemId      CatalogInventoryItems @relation("r_delivery_codes_inventory_item_id", fields: [inventory_item_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_delivery_codes_inventory_item_id")
+  relatedAllocatedOrderItemId CommerceOrderItems?   @relation("r_delivery_codes_allocated_order_item_id", fields: [allocated_order_item_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_delivery_codes_allocated_order_item_id")
+
+  @@unique([inventory_item_id], map: "uq_delivery_codes_1")
+  @@index([allocated_order_item_id], map: "ix_delivery_codes_1")
+  @@map("delivery_codes")
+  @@schema("digital")
+}
+
+model MarketplaceListings {
+  id                                      String                       @id(map: "pk_listings_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  canonical_id                            String
+  seller_id                               String                       @db.Uuid
+  product_id                              String?                      @db.Uuid
+  title                                   String
+  description                             String
+  status                                  String                       @default("draft")
+  published_at                            DateTime?                    @db.Timestamptz(6)
+  row_version                             Int                          @default(1)
+  created_at                              DateTime                     @default(now()) @db.Timestamptz(6)
+  updated_at                              DateTime                     @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedSellerId                         IdentityUsers                @relation("r_listings_seller_id", fields: [seller_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_listings_seller_id")
+  relatedProductId                        CatalogProducts?             @relation("r_listings_product_id", fields: [product_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_listings_product_id")
+  fromMarketplaceListingDetailsListingId  MarketplaceListingDetails?   @relation("r_listing_details_listing_id")
+  fromMarketplaceListingImagesListingId   MarketplaceListingImages[]   @relation("r_listing_images_listing_id")
+  fromMarketplaceListingContactsListingId MarketplaceListingContacts[] @relation("r_listing_contacts_listing_id")
+  fromMarketplaceListingReportsListingId  MarketplaceListingReports[]  @relation("r_listing_reports_listing_id")
+
+  @@unique([canonical_id], map: "uq_listings_1")
+  @@index([seller_id, status, created_at], map: "ix_listings_1")
+  @@index([status, published_at(sort: Desc)], map: "ix_listings_2")
+  @@index([product_id], map: "ix_listings_3")
+  @@map("listings")
+  @@schema("marketplace")
+}
+
+model MarketplaceListingDetails {
+  listing_id       String              @id(map: "pk_listing_details_id") @db.Uuid
+  game_id          String              @db.Uuid
+  rank             String?
+  level            Int?
+  region_code      String?
+  features         Json                @default("{}") @db.JsonB
+  relatedListingId MarketplaceListings @relation("r_listing_details_listing_id", fields: [listing_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_listing_details_listing_id")
+  relatedGameId    GameGameDetails     @relation("r_listing_details_game_id", fields: [game_id], references: [product_id], onDelete: Restrict, onUpdate: Cascade, map: "fk_listing_details_game_id")
+
+  @@index([game_id], map: "ix_listing_details_1")
+  @@map("listing_details")
+  @@schema("marketplace")
+}
+
+model MarketplaceListingImages {
+  id               String              @id(map: "pk_listing_images_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  listing_id       String              @db.Uuid
+  asset_id         String              @db.Uuid
+  sort_order       Int                 @default(0)
+  created_at       DateTime            @default(now()) @db.Timestamptz(6)
+  updated_at       DateTime            @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedListingId MarketplaceListings @relation("r_listing_images_listing_id", fields: [listing_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_listing_images_listing_id")
+  relatedAssetId   MediaAssets         @relation("r_listing_images_asset_id", fields: [asset_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_listing_images_asset_id")
+
+  @@unique([listing_id, asset_id], map: "uq_listing_images_1")
+  @@index([listing_id, sort_order], map: "ix_listing_images_1")
+  @@index([asset_id], map: "ix_listing_images_2")
+  @@map("listing_images")
+  @@schema("marketplace")
+}
+
+model MarketplaceListingContacts {
+  id                 String              @id(map: "pk_listing_contacts_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  listing_id         String              @db.Uuid
+  channel            String
+  contact_ciphertext Bytes               @db.ByteA
+  verified_at        DateTime?           @db.Timestamptz(6)
+  active             Boolean             @default(true)
+  created_at         DateTime            @default(now()) @db.Timestamptz(6)
+  updated_at         DateTime            @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedListingId   MarketplaceListings @relation("r_listing_contacts_listing_id", fields: [listing_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_listing_contacts_listing_id")
+
+  @@unique([listing_id, channel], map: "uq_listing_contacts_1")
+  @@map("listing_contacts")
+  @@schema("marketplace")
+}
+
+model MarketplaceListingReports {
+  id                String              @id(map: "pk_listing_reports_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  listing_id        String              @db.Uuid
+  reporter_id       String              @db.Uuid
+  reason_code       String
+  details           String?
+  status            String              @default("open")
+  resolved_by       String?             @db.Uuid
+  resolved_at       DateTime?           @db.Timestamptz(6)
+  created_at        DateTime            @default(now()) @db.Timestamptz(6)
+  updated_at        DateTime            @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedListingId  MarketplaceListings @relation("r_listing_reports_listing_id", fields: [listing_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_listing_reports_listing_id")
+  relatedReporterId IdentityUsers       @relation("r_listing_reports_reporter_id", fields: [reporter_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_listing_reports_reporter_id")
+  relatedResolvedBy IdentityUsers?      @relation("r_listing_reports_resolved_by", fields: [resolved_by], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_listing_reports_resolved_by")
+
+  @@index([status, created_at], map: "ix_listing_reports_1")
+  @@index([listing_id], map: "ix_listing_reports_2")
+  @@index([reporter_id], map: "ix_listing_reports_3")
+  @@index([resolved_by], map: "ix_listing_reports_4")
+  @@map("listing_reports")
+  @@schema("marketplace")
+}
+
+model MarketplaceGearDetails {
+  product_id                 String          @id(map: "pk_gear_details_id") @db.Uuid
+  manufacturer_brand_id      String?         @db.Uuid
+  specifications             Json            @default("{}") @db.JsonB
+  warranty_months            Int?
+  relatedProductId           CatalogProducts @relation("r_gear_details_product_id", fields: [product_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_gear_details_product_id")
+  relatedManufacturerBrandId MasterBrands?   @relation("r_gear_details_manufacturer_brand_id", fields: [manufacturer_brand_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_gear_details_manufacturer_brand_id")
+
+  @@index([manufacturer_brand_id], map: "ix_gear_details_1")
+  @@map("gear_details")
+  @@schema("marketplace")
+}
+
+model MarketplaceAffiliatePrograms {
+  id                                      String                       @id(map: "pk_affiliate_programs_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  code                                    String
+  name                                    String
+  network                                 String
+  status                                  String                       @default("inactive")
+  terms_url                               String?
+  created_at                              DateTime                     @default(now()) @db.Timestamptz(6)
+  updated_at                              DateTime                     @default(now()) @updatedAt @db.Timestamptz(6)
+  fromMarketplaceAffiliateOffersProgramId MarketplaceAffiliateOffers[] @relation("r_affiliate_offers_program_id")
+
+  @@unique([code], map: "uq_affiliate_programs_1")
+  @@map("affiliate_programs")
+  @@schema("marketplace")
+}
+
+model MarketplaceAffiliateOffers {
+  id                                         String                            @id(map: "pk_affiliate_offers_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  program_id                                 String                            @db.Uuid
+  product_id                                 String                            @db.Uuid
+  destination_url                            String
+  commission_rate                            Decimal?                          @db.Decimal(8, 5)
+  valid_from                                 DateTime                          @db.Timestamptz(6)
+  valid_until                                DateTime?                         @db.Timestamptz(6)
+  status                                     String                            @default("draft")
+  created_at                                 DateTime                          @default(now()) @db.Timestamptz(6)
+  updated_at                                 DateTime                          @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedProgramId                           MarketplaceAffiliatePrograms      @relation("r_affiliate_offers_program_id", fields: [program_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_affiliate_offers_program_id")
+  relatedProductId                           CatalogProducts                   @relation("r_affiliate_offers_product_id", fields: [product_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_affiliate_offers_product_id")
+  fromMarketplaceAffiliateClicksOfferId      MarketplaceAffiliateClicks[]      @relation("r_affiliate_clicks_offer_id")
+  fromMarketplaceAffiliateConversionsOfferId MarketplaceAffiliateConversions[] @relation("r_affiliate_conversions_offer_id")
+
+  @@index([program_id, status, valid_from], map: "ix_affiliate_offers_1")
+  @@index([product_id], map: "ix_affiliate_offers_2")
+  @@map("affiliate_offers")
+  @@schema("marketplace")
+}
+
+model MarketplaceAffiliateClicks {
+  id                 String                     @id(map: "pk_affiliate_clicks_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  offer_id           String                     @db.Uuid
+  occurred_at        DateTime                   @default(now()) @db.Timestamptz(6)
+  session_hash       Bytes?                     @db.ByteA
+  referrer_host      String?
+  country_code       String?                    @db.Char(2)
+  created_at         DateTime                   @default(now()) @db.Timestamptz(6)
+  relatedOfferId     MarketplaceAffiliateOffers @relation("r_affiliate_clicks_offer_id", fields: [offer_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_affiliate_clicks_offer_id")
+  relatedCountryCode MasterCountries?           @relation("r_affiliate_clicks_country_code", fields: [country_code], references: [code], onDelete: Restrict, onUpdate: Cascade, map: "fk_affiliate_clicks_country_code")
+
+  @@index([offer_id, occurred_at(sort: Desc)], map: "ix_affiliate_clicks_1")
+  @@index([country_code], map: "ix_affiliate_clicks_2")
+  @@map("affiliate_clicks")
+  @@schema("marketplace")
+}
+
+model MarketplaceAffiliateConversions {
+  id                     String                     @id(map: "pk_affiliate_conversions_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  offer_id               String                     @db.Uuid
+  external_conversion_id String
+  occurred_at            DateTime                   @db.Timestamptz(6)
+  commission_minor       BigInt
+  currency_code          String                     @db.Char(3)
+  status                 String
+  verified_at            DateTime?                  @db.Timestamptz(6)
+  created_at             DateTime                   @default(now()) @db.Timestamptz(6)
+  updated_at             DateTime                   @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedOfferId         MarketplaceAffiliateOffers @relation("r_affiliate_conversions_offer_id", fields: [offer_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_affiliate_conversions_offer_id")
+  relatedCurrencyCode    MasterCurrencies           @relation("r_affiliate_conversions_currency_code", fields: [currency_code], references: [code], onDelete: Restrict, onUpdate: Cascade, map: "fk_affiliate_conversions_currency_code")
+
+  @@unique([offer_id, external_conversion_id], map: "uq_affiliate_conversions_1")
+  @@index([status, occurred_at(sort: Desc)], map: "ix_affiliate_conversions_1")
+  @@index([currency_code], map: "ix_affiliate_conversions_2")
+  @@map("affiliate_conversions")
+  @@schema("marketplace")
+}
+
+model ContentActivities {
+  id                                      String                      @id(map: "pk_activities_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  canonical_id                            String
+  content_type                            String
+  slug                                    String
+  author_id                               String?                     @db.Uuid
+  status                                  String                      @default("draft")
+  starts_at                               DateTime?                   @db.Timestamptz(6)
+  ends_at                                 DateTime?                   @db.Timestamptz(6)
+  published_at                            DateTime?                   @db.Timestamptz(6)
+  body                                    Json                        @default("{}") @db.JsonB
+  created_at                              DateTime                    @default(now()) @db.Timestamptz(6)
+  updated_at                              DateTime                    @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedAuthorId                         IdentityUsers?              @relation("r_activities_author_id", fields: [author_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_activities_author_id")
+  fromContentActivityAssetsActivityId     ContentActivityAssets[]     @relation("r_activity_assets_activity_id")
+  fromContentActivityTargetsActivityId    ContentActivityTargets[]    @relation("r_activity_targets_activity_id")
+  fromContentActivityPlacementsActivityId ContentActivityPlacements[] @relation("r_activity_placements_activity_id")
+
+  @@unique([canonical_id], map: "uq_activities_1")
+  @@unique([content_type, slug], map: "uq_activities_2")
+  @@index([status, published_at(sort: Desc)], map: "ix_activities_1")
+  @@index([content_type, starts_at], map: "ix_activities_2")
+  @@index([author_id], map: "ix_activities_3")
+  @@map("activities")
+  @@schema("content")
+}
+
+model ContentActivityAssets {
+  activity_id       String            @db.Uuid
+  asset_id          String            @db.Uuid
+  usage             String
+  sort_order        Int               @default(0)
+  relatedActivityId ContentActivities @relation("r_activity_assets_activity_id", fields: [activity_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_activity_assets_activity_id")
+  relatedAssetId    MediaAssets       @relation("r_activity_assets_asset_id", fields: [asset_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_activity_assets_asset_id")
+
+  @@id([activity_id, asset_id, usage], map: "pk_activity_assets_composite")
+  @@index([asset_id], map: "ix_activity_assets_1")
+  @@map("activity_assets")
+  @@schema("content")
+}
+
+model ContentActivityTargets {
+  activity_id       String            @db.Uuid
+  target_type       String
+  target_id         String            @db.Uuid
+  relatedActivityId ContentActivities @relation("r_activity_targets_activity_id", fields: [activity_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_activity_targets_activity_id")
+
+  @@id([activity_id, target_type, target_id], map: "pk_activity_targets_composite")
+  @@index([target_type, target_id], map: "ix_activity_targets_1")
+  @@map("activity_targets")
+  @@schema("content")
+}
+
+model ContentActivityPlacements {
+  id                String            @id(map: "pk_activity_placements_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  activity_id       String            @db.Uuid
+  market_id         String            @db.Uuid
+  placement         String
+  sort_order        Int               @default(0)
+  starts_at         DateTime?         @db.Timestamptz(6)
+  ends_at           DateTime?         @db.Timestamptz(6)
+  created_at        DateTime          @default(now()) @db.Timestamptz(6)
+  updated_at        DateTime          @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedActivityId ContentActivities @relation("r_activity_placements_activity_id", fields: [activity_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_activity_placements_activity_id")
+  relatedMarketId   CatalogMarkets    @relation("r_activity_placements_market_id", fields: [market_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_activity_placements_market_id")
+
+  @@unique([activity_id, market_id, placement], map: "uq_activity_placements_1")
+  @@index([market_id, placement, sort_order], map: "ix_activity_placements_1")
+  @@map("activity_placements")
+  @@schema("content")
+}
+
+model ContentPromotions {
+  id                                         String                        @id(map: "pk_promotions_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  code                                       String
+  name                                       String
+  status                                     String                        @default("draft")
+  discount_type                              String
+  discount_value                             Decimal                       @db.Decimal(20, 8)
+  currency_code                              String?                       @db.Char(3)
+  starts_at                                  DateTime                      @db.Timestamptz(6)
+  ends_at                                    DateTime                      @db.Timestamptz(6)
+  max_redemptions                            Int?
+  per_user_limit                             Int                           @default(1)
+  created_at                                 DateTime                      @default(now()) @db.Timestamptz(6)
+  updated_at                                 DateTime                      @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedCurrencyCode                        MasterCurrencies?             @relation("r_promotions_currency_code", fields: [currency_code], references: [code], onDelete: Restrict, onUpdate: Cascade, map: "fk_promotions_currency_code")
+  fromContentPromotionConditionsPromotionId  ContentPromotionConditions[]  @relation("r_promotion_conditions_promotion_id")
+  fromContentPromotionProductsPromotionId    ContentPromotionProducts[]    @relation("r_promotion_products_promotion_id")
+  fromContentPromotionRedemptionsPromotionId ContentPromotionRedemptions[] @relation("r_promotion_redemptions_promotion_id")
+
+  @@unique([code], map: "uq_promotions_1")
+  @@index([status, starts_at, ends_at], map: "ix_promotions_1")
+  @@index([currency_code], map: "ix_promotions_2")
+  @@map("promotions")
+  @@schema("content")
+}
+
+model ContentPromotionConditions {
+  id                 String            @id(map: "pk_promotion_conditions_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  promotion_id       String            @db.Uuid
+  condition_type     String
+  condition_value    Json              @db.JsonB
+  sort_order         Int               @default(0)
+  created_at         DateTime          @default(now()) @db.Timestamptz(6)
+  updated_at         DateTime          @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedPromotionId ContentPromotions @relation("r_promotion_conditions_promotion_id", fields: [promotion_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_promotion_conditions_promotion_id")
+
+  @@unique([promotion_id, sort_order], map: "uq_promotion_conditions_1")
+  @@index([promotion_id], map: "ix_promotion_conditions_1")
+  @@map("promotion_conditions")
+  @@schema("content")
+}
+
+model ContentPromotionProducts {
+  id                 String                  @id(map: "pk_promotion_products_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  promotion_id       String                  @db.Uuid
+  product_id         String?                 @db.Uuid
+  variant_id         String?                 @db.Uuid
+  created_at         DateTime                @default(now()) @db.Timestamptz(6)
+  relatedPromotionId ContentPromotions       @relation("r_promotion_products_promotion_id", fields: [promotion_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_promotion_products_promotion_id")
+  relatedProductId   CatalogProducts?        @relation("r_promotion_products_product_id", fields: [product_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_promotion_products_product_id")
+  relatedVariantId   CatalogProductVariants? @relation("r_promotion_products_variant_id", fields: [variant_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_promotion_products_variant_id")
+
+  @@index([product_id], map: "ix_promotion_products_1")
+  @@index([variant_id], map: "ix_promotion_products_2")
+  @@index([promotion_id], map: "ix_promotion_products_3")
+  @@map("promotion_products")
+  @@schema("content")
+}
+
+model ContentPromotionRedemptions {
+  promotion_id        String            @db.Uuid
+  user_id             String            @db.Uuid
+  order_id            String            @db.Uuid
+  discount_minor      BigInt
+  currency_code       String            @db.Char(3)
+  redeemed_at         DateTime          @default(now()) @db.Timestamptz(6)
+  relatedPromotionId  ContentPromotions @relation("r_promotion_redemptions_promotion_id", fields: [promotion_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_promotion_redemptions_promotion_id")
+  relatedUserId       IdentityUsers     @relation("r_promotion_redemptions_user_id", fields: [user_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_promotion_redemptions_user_id")
+  relatedOrderId      CommerceOrders    @relation("r_promotion_redemptions_order_id", fields: [order_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_promotion_redemptions_order_id")
+  relatedCurrencyCode MasterCurrencies  @relation("r_promotion_redemptions_currency_code", fields: [currency_code], references: [code], onDelete: Restrict, onUpdate: Cascade, map: "fk_promotion_redemptions_currency_code")
+
+  @@id([promotion_id, user_id, order_id], map: "pk_promotion_redemptions_composite")
+  @@index([user_id, redeemed_at(sort: Desc)], map: "ix_promotion_redemptions_1")
+  @@index([order_id], map: "ix_promotion_redemptions_2")
+  @@index([currency_code], map: "ix_promotion_redemptions_3")
+  @@map("promotion_redemptions")
+  @@schema("content")
+}
+
+model CommerceCarts {
+  id                          String              @id(map: "pk_carts_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user_id                     String              @db.Uuid
+  market_id                   String              @db.Uuid
+  status                      String              @default("open")
+  currency_code               String              @db.Char(3)
+  expires_at                  DateTime?           @db.Timestamptz(6)
+  created_at                  DateTime            @default(now()) @db.Timestamptz(6)
+  updated_at                  DateTime            @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedUserId               IdentityUsers       @relation("r_carts_user_id", fields: [user_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_carts_user_id")
+  relatedMarketId             CatalogMarkets      @relation("r_carts_market_id", fields: [market_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_carts_market_id")
+  relatedCurrencyCode         MasterCurrencies    @relation("r_carts_currency_code", fields: [currency_code], references: [code], onDelete: Restrict, onUpdate: Cascade, map: "fk_carts_currency_code")
+  fromCommerceCartItemsCartId CommerceCartItems[] @relation("r_cart_items_cart_id")
+
+  @@index([user_id, status], map: "ix_carts_1")
+  @@index([market_id], map: "ix_carts_2")
+  @@index([currency_code], map: "ix_carts_3")
+  @@map("carts")
+  @@schema("commerce")
+}
+
+model CommerceCartItems {
+  id                         String                 @id(map: "pk_cart_items_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  cart_id                    String                 @db.Uuid
+  variant_id                 String                 @db.Uuid
+  quantity                   Decimal                @db.Decimal(20, 8)
+  input_data_redacted        Json                   @default("{}") @db.JsonB
+  sensitive_input_ciphertext Bytes?                 @db.ByteA
+  input_schema_version       Int
+  added_at                   DateTime               @default(now()) @db.Timestamptz(6)
+  created_at                 DateTime               @default(now()) @db.Timestamptz(6)
+  updated_at                 DateTime               @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedCartId              CommerceCarts          @relation("r_cart_items_cart_id", fields: [cart_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_cart_items_cart_id")
+  relatedVariantId           CatalogProductVariants @relation("r_cart_items_variant_id", fields: [variant_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_cart_items_variant_id")
+
+  @@unique([cart_id, variant_id], map: "uq_cart_items_1")
+  @@index([cart_id, added_at], map: "ix_cart_items_1")
+  @@index([variant_id], map: "ix_cart_items_2")
+  @@map("cart_items")
+  @@schema("commerce")
+}
+
+model CommerceOrders {
+  id                                     String                        @id(map: "pk_orders_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user_id                                String                        @db.Uuid
+  market_id                              String                        @db.Uuid
+  order_number                           String
+  currency_code                          String                        @db.Char(3)
+  subtotal_minor                         BigInt
+  discount_minor                         BigInt                        @default(0)
+  total_minor                            BigInt
+  status                                 String                        @default("pending")
+  mode                                   String                        @default("test")
+  idempotency_key_id                     String                        @db.Uuid
+  completed_at                           DateTime?                     @db.Timestamptz(6)
+  row_version                            Int                           @default(1)
+  created_at                             DateTime                      @default(now()) @db.Timestamptz(6)
+  updated_at                             DateTime                      @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedUserId                          IdentityUsers                 @relation("r_orders_user_id", fields: [user_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_orders_user_id")
+  relatedMarketId                        CatalogMarkets                @relation("r_orders_market_id", fields: [market_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_orders_market_id")
+  relatedCurrencyCode                    MasterCurrencies              @relation("r_orders_currency_code", fields: [currency_code], references: [code], onDelete: Restrict, onUpdate: Cascade, map: "fk_orders_currency_code")
+  relatedIdempotencyKeyId                SystemIdempotencyKeys         @relation("r_orders_idempotency_key_id", fields: [idempotency_key_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_orders_idempotency_key_id")
+  fromContentPromotionRedemptionsOrderId ContentPromotionRedemptions[] @relation("r_promotion_redemptions_order_id")
+  fromCommerceOrderItemsOrderId          CommerceOrderItems[]          @relation("r_order_items_order_id")
+  fromCommerceOrderStatusHistoryOrderId  CommerceOrderStatusHistory[]  @relation("r_order_status_history_order_id")
+  fromCommerceOrderAddressesOrderId      CommerceOrderAddresses[]      @relation("r_order_addresses_order_id")
+  fromCommerceReceiptsOrderId            CommerceReceipts?             @relation("r_receipts_order_id")
+  fromFinancePaymentIntentsOrderId       FinancePaymentIntents[]       @relation("r_payment_intents_order_id")
+  fromFinanceRefundsOrderId              FinanceRefunds[]              @relation("r_refunds_order_id")
+  fromSupportTicketsOrderId              SupportTickets[]              @relation("r_tickets_order_id")
+
+  @@unique([order_number], map: "uq_orders_1")
+  @@unique([idempotency_key_id], map: "uq_orders_2")
+  @@index([user_id, created_at(sort: Desc)], map: "ix_orders_1")
+  @@index([status, created_at], map: "ix_orders_2")
+  @@index([market_id, created_at(sort: Desc)], map: "ix_orders_3")
+  @@index([currency_code], map: "ix_orders_4")
+  @@map("orders")
+  @@schema("commerce")
+}
+
+model CommerceOrderItems {
+  id                                           String                      @id(map: "pk_order_items_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  order_id                                     String                      @db.Uuid
+  variant_id                                   String?                     @db.Uuid
+  canonical_id                                 String
+  product_name_snapshot                        String
+  variant_name_snapshot                        String
+  quantity                                     Decimal                     @db.Decimal(20, 8)
+  unit_price_minor                             BigInt
+  discount_minor                               BigInt                      @default(0)
+  line_total_minor                             BigInt
+  currency_code                                String                      @db.Char(3)
+  quoted_cost_minor                            BigInt?
+  input_schema_version                         Int?
+  input_ciphertext                             Bytes?                      @db.ByteA
+  metadata_redacted                            Json                        @default("{}") @db.JsonB
+  created_at                                   DateTime                    @default(now()) @db.Timestamptz(6)
+  updated_at                                   DateTime                    @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedOrderId                               CommerceOrders              @relation("r_order_items_order_id", fields: [order_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_order_items_order_id")
+  relatedVariantId                             CatalogProductVariants?     @relation("r_order_items_variant_id", fields: [variant_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_order_items_variant_id")
+  relatedCurrencyCode                          MasterCurrencies            @relation("r_order_items_currency_code", fields: [currency_code], references: [code], onDelete: Restrict, onUpdate: Cascade, map: "fk_order_items_currency_code")
+  fromCatalogInventoryMovementsOrderItemId     CatalogInventoryMovements[] @relation("r_inventory_movements_order_item_id")
+  fromDigitalDeliveryCodesAllocatedOrderItemId DigitalDeliveryCodes[]      @relation("r_delivery_codes_allocated_order_item_id")
+  fromCommerceFulfillmentsOrderItemId          CommerceFulfillments[]      @relation("r_fulfillments_order_item_id")
+  fromSupportReviewsOrderItemId                SupportReviews[]            @relation("r_reviews_order_item_id")
+
+  @@index([order_id, id], map: "ix_order_items_1")
+  @@index([variant_id], map: "ix_order_items_2")
+  @@index([currency_code], map: "ix_order_items_3")
+  @@map("order_items")
+  @@schema("commerce")
+}
+
+model CommerceOrderStatusHistory {
+  id                 String         @id(map: "pk_order_status_history_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  order_id           String         @db.Uuid
+  old_status         String?
+  new_status         String
+  actor_user_id      String?        @db.Uuid
+  reason             String?
+  correlation_id     String?        @db.Uuid
+  created_at         DateTime       @default(now()) @db.Timestamptz(6)
+  relatedOrderId     CommerceOrders @relation("r_order_status_history_order_id", fields: [order_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_order_status_history_order_id")
+  relatedActorUserId IdentityUsers? @relation("r_order_status_history_actor_user_id", fields: [actor_user_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_order_status_history_actor_user_id")
+
+  @@index([order_id, created_at], map: "ix_order_status_history_1")
+  @@index([actor_user_id, created_at(sort: Desc)], map: "ix_order_status_history_2")
+  @@map("order_status_history")
+  @@schema("commerce")
+}
+
+model CommerceOrderAddresses {
+  id                 String          @id(map: "pk_order_addresses_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  order_id           String          @db.Uuid
+  address_type       String
+  recipient          String
+  phone_e164         String?
+  line1              String
+  line2              String?
+  city               String
+  region             String?
+  postal_code        String?
+  country_code       String          @db.Char(2)
+  created_at         DateTime        @default(now()) @db.Timestamptz(6)
+  updated_at         DateTime        @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedOrderId     CommerceOrders  @relation("r_order_addresses_order_id", fields: [order_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_order_addresses_order_id")
+  relatedCountryCode MasterCountries @relation("r_order_addresses_country_code", fields: [country_code], references: [code], onDelete: Restrict, onUpdate: Cascade, map: "fk_order_addresses_country_code")
+
+  @@unique([order_id, address_type], map: "uq_order_addresses_1")
+  @@index([country_code], map: "ix_order_addresses_1")
+  @@map("order_addresses")
+  @@schema("commerce")
+}
+
+model CommerceFulfillments {
+  id                                         String                       @id(map: "pk_fulfillments_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  order_item_id                              String                       @db.Uuid
+  fulfillment_number                         Int                          @db.SmallInt
+  method                                     String
+  status                                     String                       @default("pending")
+  provider_mapping_id                        String?                      @db.Uuid
+  started_at                                 DateTime?                    @db.Timestamptz(6)
+  completed_at                               DateTime?                    @db.Timestamptz(6)
+  failure_code                               String?
+  created_at                                 DateTime                     @default(now()) @db.Timestamptz(6)
+  updated_at                                 DateTime                     @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedOrderItemId                         CommerceOrderItems           @relation("r_fulfillments_order_item_id", fields: [order_item_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_fulfillments_order_item_id")
+  relatedProviderMappingId                   IntegrationProviderMappings? @relation("r_fulfillments_provider_mapping_id", fields: [provider_mapping_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_fulfillments_provider_mapping_id")
+  fromIntegrationProviderOrdersFulfillmentId IntegrationProviderOrders[]  @relation("r_provider_orders_fulfillment_id")
+
+  @@unique([order_item_id, fulfillment_number], map: "uq_fulfillments_1")
+  @@index([status, created_at], map: "ix_fulfillments_1")
+  @@index([provider_mapping_id, status], map: "ix_fulfillments_2")
+  @@map("fulfillments")
+  @@schema("commerce")
+}
+
+model CommerceReceipts {
+  id                  String           @id(map: "pk_receipts_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  order_id            String           @db.Uuid
+  receipt_number      String
+  issued_at           DateTime         @default(now()) @db.Timestamptz(6)
+  currency_code       String           @db.Char(3)
+  amount_minor        BigInt
+  issuer_snapshot     Json             @db.JsonB
+  created_at          DateTime         @default(now()) @db.Timestamptz(6)
+  updated_at          DateTime         @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedOrderId      CommerceOrders   @relation("r_receipts_order_id", fields: [order_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_receipts_order_id")
+  relatedCurrencyCode MasterCurrencies @relation("r_receipts_currency_code", fields: [currency_code], references: [code], onDelete: Restrict, onUpdate: Cascade, map: "fk_receipts_currency_code")
+
+  @@unique([receipt_number], map: "uq_receipts_1")
+  @@unique([order_id], map: "uq_receipts_2")
+  @@index([currency_code], map: "ix_receipts_1")
+  @@map("receipts")
+  @@schema("commerce")
+}
+
+model CommerceFavorites {
+  user_id          String          @db.Uuid
+  product_id       String          @db.Uuid
+  relatedUserId    IdentityUsers   @relation("r_favorites_user_id", fields: [user_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_favorites_user_id")
+  relatedProductId CatalogProducts @relation("r_favorites_product_id", fields: [product_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_favorites_product_id")
+
+  @@id([user_id, product_id], map: "pk_favorites_composite")
+  @@index([product_id, user_id], map: "ix_favorites_1")
+  @@map("favorites")
+  @@schema("commerce")
+}
+
+model FinanceWallets {
+  id                     String                @id(map: "pk_wallets_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user_id                String                @db.Uuid
+  currency_code          String                @db.Char(3)
+  ledger_account_id      String                @db.Uuid
+  ledger_scope           String
+  balance_minor          BigInt                @default(0)
+  available_minor        BigInt                @default(0)
+  row_version            BigInt                @default(1)
+  status                 String                @default("active")
+  created_at             DateTime              @default(now()) @db.Timestamptz(6)
+  updated_at             DateTime              @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedUserId          IdentityUsers         @relation("r_wallets_user_id", fields: [user_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_wallets_user_id")
+  relatedCurrencyCode    MasterCurrencies      @relation("r_wallets_currency_code", fields: [currency_code], references: [code], onDelete: Restrict, onUpdate: Cascade, map: "fk_wallets_currency_code")
+  relatedLedgerAccountId FinanceLedgerAccounts @relation("r_wallets_ledger_account_id", fields: [ledger_account_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_wallets_ledger_account_id")
+
+  @@unique([user_id, currency_code, ledger_scope], map: "uq_wallets_1")
+  @@unique([ledger_account_id], map: "uq_wallets_2")
+  @@index([status, user_id], map: "ix_wallets_1")
+  @@index([currency_code], map: "ix_wallets_2")
+  @@map("wallets")
+  @@schema("finance")
+}
+
+model FinanceLedgerAccounts {
+  id                                String                 @id(map: "pk_ledger_accounts_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  code                              String
+  currency_code                     String                 @db.Char(3)
+  account_type                      String
+  owner_user_id                     String?                @db.Uuid
+  ledger_scope                      String
+  normal_side                       String
+  status                            String                 @default("active")
+  created_at                        DateTime               @default(now()) @db.Timestamptz(6)
+  updated_at                        DateTime               @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedCurrencyCode               MasterCurrencies       @relation("r_ledger_accounts_currency_code", fields: [currency_code], references: [code], onDelete: Restrict, onUpdate: Cascade, map: "fk_ledger_accounts_currency_code")
+  relatedOwnerUserId                IdentityUsers?         @relation("r_ledger_accounts_owner_user_id", fields: [owner_user_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_ledger_accounts_owner_user_id")
+  fromFinanceWalletsLedgerAccountId FinanceWallets?        @relation("r_wallets_ledger_account_id")
+  fromFinanceLedgerEntriesAccountId FinanceLedgerEntries[] @relation("r_ledger_entries_account_id")
+
+  @@unique([code, currency_code, ledger_scope], map: "uq_ledger_accounts_1")
+  @@index([owner_user_id, currency_code], map: "ix_ledger_accounts_1")
+  @@index([currency_code], map: "ix_ledger_accounts_2")
+  @@map("ledger_accounts")
+  @@schema("finance")
+}
+
+model FinanceLedgerTransactions {
+  id                                                String                       @id(map: "pk_ledger_transactions_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  transaction_number                                String
+  idempotency_key_id                                String                       @db.Uuid
+  transaction_type                                  String
+  currency_code                                     String                       @db.Char(3)
+  ledger_scope                                      String
+  status                                            String                       @default("posted")
+  reference_type                                    String
+  reference_id                                      String                       @db.Uuid
+  description                                       String
+  reversal_of_id                                    String?                      @db.Uuid
+  posted_at                                         DateTime?                    @db.Timestamptz(6)
+  actor_user_id                                     String?                      @db.Uuid
+  created_at                                        DateTime                     @default(now()) @db.Timestamptz(6)
+  relatedCurrencyCode                               MasterCurrencies             @relation("r_ledger_transactions_currency_code", fields: [currency_code], references: [code], onDelete: Restrict, onUpdate: Cascade, map: "fk_ledger_transactions_currency_code")
+  relatedReversalOfId                               FinanceLedgerTransactions?   @relation("r_ledger_transactions_reversal_of_id", fields: [reversal_of_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_ledger_transactions_reversal_of_id")
+  relatedActorUserId                                IdentityUsers?               @relation("r_ledger_transactions_actor_user_id", fields: [actor_user_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_ledger_transactions_actor_user_id")
+  relatedIdempotencyKeyId                           SystemIdempotencyKeys        @relation("r_ledger_transactions_idempotency_key_id", fields: [idempotency_key_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_ledger_transactions_idempotency_key_id")
+  fromFinanceLedgerTransactionsReversalOfId         FinanceLedgerTransactions?   @relation("r_ledger_transactions_reversal_of_id")
+  fromFinanceLedgerEntriesTransactionId             FinanceLedgerEntries[]       @relation("r_ledger_entries_transaction_id")
+  fromFinancePaymentTransactionsLedgerTransactionId FinancePaymentTransactions[] @relation("r_payment_transactions_ledger_transaction_id")
+  fromFinanceRefundsLedgerTransactionId             FinanceRefunds[]             @relation("r_refunds_ledger_transaction_id")
+
+  @@unique([transaction_number], map: "uq_ledger_transactions_1")
+  @@unique([idempotency_key_id], map: "uq_ledger_transactions_2")
+  @@unique([reversal_of_id], map: "uq_ledger_transactions_3")
+  @@index([reference_type, reference_id], map: "ix_ledger_transactions_1")
+  @@index([posted_at(sort: Desc)], map: "ix_ledger_transactions_2")
+  @@index([currency_code], map: "ix_ledger_transactions_3")
+  @@index([actor_user_id], map: "ix_ledger_transactions_4")
+  @@map("ledger_transactions")
+  @@schema("finance")
+}
+
+model FinanceLedgerEntries {
+  id                   String                    @id(map: "pk_ledger_entries_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  transaction_id       String                    @db.Uuid
+  account_id           String                    @db.Uuid
+  entry_side           String
+  amount_minor         BigInt
+  currency_code        String                    @db.Char(3)
+  line_number          Int                       @db.SmallInt
+  created_at           DateTime                  @default(now()) @db.Timestamptz(6)
+  relatedTransactionId FinanceLedgerTransactions @relation("r_ledger_entries_transaction_id", fields: [transaction_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_ledger_entries_transaction_id")
+  relatedAccountId     FinanceLedgerAccounts     @relation("r_ledger_entries_account_id", fields: [account_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_ledger_entries_account_id")
+  relatedCurrencyCode  MasterCurrencies          @relation("r_ledger_entries_currency_code", fields: [currency_code], references: [code], onDelete: Restrict, onUpdate: Cascade, map: "fk_ledger_entries_currency_code")
+
+  @@unique([transaction_id, line_number], map: "uq_ledger_entries_1")
+  @@index([account_id, created_at(sort: Desc)], map: "ix_ledger_entries_1")
+  @@index([transaction_id], map: "ix_ledger_entries_2")
+  @@index([currency_code], map: "ix_ledger_entries_3")
+  @@map("ledger_entries")
+  @@schema("finance")
+}
+
+model FinancePaymentMethods {
+  id                                            String                       @id(map: "pk_payment_methods_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  code                                          String
+  name                                          String
+  method_type                                   String
+  status                                        String                       @default("disabled")
+  currency_code                                 String?                      @db.Char(3)
+  configuration_ref                             String?
+  created_at                                    DateTime                     @default(now()) @db.Timestamptz(6)
+  updated_at                                    DateTime                     @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedCurrencyCode                           MasterCurrencies?            @relation("r_payment_methods_currency_code", fields: [currency_code], references: [code], onDelete: Restrict, onUpdate: Cascade, map: "fk_payment_methods_currency_code")
+  fromFinancePaymentIntentsPaymentMethodId      FinancePaymentIntents[]      @relation("r_payment_intents_payment_method_id")
+  fromFinancePaymentTransactionsPaymentMethodId FinancePaymentTransactions[] @relation("r_payment_transactions_payment_method_id")
+
+  @@unique([code], map: "uq_payment_methods_1")
+  @@index([currency_code], map: "ix_payment_methods_1")
+  @@map("payment_methods")
+  @@schema("finance")
+}
+
+model FinancePaymentIntents {
+  id                                            String                       @id(map: "pk_payment_intents_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user_id                                       String                       @db.Uuid
+  payment_method_id                             String                       @db.Uuid
+  purpose                                       String
+  order_id                                      String?                      @db.Uuid
+  amount_minor                                  BigInt
+  currency_code                                 String                       @db.Char(3)
+  idempotency_key_id                            String                       @db.Uuid
+  status                                        String                       @default("created")
+  mode                                          String                       @default("test")
+  expires_at                                    DateTime                     @db.Timestamptz(6)
+  confirmed_at                                  DateTime?                    @db.Timestamptz(6)
+  created_at                                    DateTime                     @default(now()) @db.Timestamptz(6)
+  updated_at                                    DateTime                     @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedUserId                                 IdentityUsers                @relation("r_payment_intents_user_id", fields: [user_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_payment_intents_user_id")
+  relatedPaymentMethodId                        FinancePaymentMethods        @relation("r_payment_intents_payment_method_id", fields: [payment_method_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_payment_intents_payment_method_id")
+  relatedOrderId                                CommerceOrders?              @relation("r_payment_intents_order_id", fields: [order_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_payment_intents_order_id")
+  relatedCurrencyCode                           MasterCurrencies             @relation("r_payment_intents_currency_code", fields: [currency_code], references: [code], onDelete: Restrict, onUpdate: Cascade, map: "fk_payment_intents_currency_code")
+  relatedIdempotencyKeyId                       SystemIdempotencyKeys        @relation("r_payment_intents_idempotency_key_id", fields: [idempotency_key_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_payment_intents_idempotency_key_id")
+  fromFinancePaymentTransactionsPaymentIntentId FinancePaymentTransactions[] @relation("r_payment_transactions_payment_intent_id")
+
+  @@unique([idempotency_key_id], map: "uq_payment_intents_1")
+  @@index([status, expires_at], map: "ix_payment_intents_1")
+  @@index([user_id, created_at(sort: Desc)], map: "ix_payment_intents_2")
+  @@index([payment_method_id], map: "ix_payment_intents_3")
+  @@index([order_id], map: "ix_payment_intents_4")
+  @@index([currency_code], map: "ix_payment_intents_5")
+  @@map("payment_intents")
+  @@schema("finance")
+}
+
+model FinancePaymentTransactions {
+  id                                     String                     @id(map: "pk_payment_transactions_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  payment_intent_id                      String                     @db.Uuid
+  payment_method_id                      String                     @db.Uuid
+  external_transaction_id                String
+  status                                 String
+  amount_minor                           BigInt
+  currency_code                          String                     @db.Char(3)
+  verified_at                            DateTime?                  @db.Timestamptz(6)
+  ledger_transaction_id                  String?                    @db.Uuid
+  provider_reference                     String?
+  created_at                             DateTime                   @default(now()) @db.Timestamptz(6)
+  relatedPaymentIntentId                 FinancePaymentIntents      @relation("r_payment_transactions_payment_intent_id", fields: [payment_intent_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_payment_transactions_payment_intent_id")
+  relatedPaymentMethodId                 FinancePaymentMethods      @relation("r_payment_transactions_payment_method_id", fields: [payment_method_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_payment_transactions_payment_method_id")
+  relatedCurrencyCode                    MasterCurrencies           @relation("r_payment_transactions_currency_code", fields: [currency_code], references: [code], onDelete: Restrict, onUpdate: Cascade, map: "fk_payment_transactions_currency_code")
+  relatedLedgerTransactionId             FinanceLedgerTransactions? @relation("r_payment_transactions_ledger_transaction_id", fields: [ledger_transaction_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_payment_transactions_ledger_transaction_id")
+  fromFinanceRefundsPaymentTransactionId FinanceRefunds[]           @relation("r_refunds_payment_transaction_id")
+
+  @@unique([payment_method_id, external_transaction_id], map: "uq_payment_transactions_1")
+  @@index([payment_intent_id, created_at], map: "ix_payment_transactions_1")
+  @@index([status, created_at], map: "ix_payment_transactions_2")
+  @@index([currency_code], map: "ix_payment_transactions_3")
+  @@index([ledger_transaction_id], map: "ix_payment_transactions_4")
+  @@map("payment_transactions")
+  @@schema("finance")
+}
+
+model FinanceRefunds {
+  id                          String                      @id(map: "pk_refunds_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  payment_transaction_id      String?                     @db.Uuid
+  order_id                    String?                     @db.Uuid
+  amount_minor                BigInt
+  currency_code               String                      @db.Char(3)
+  reason                      String
+  status                      String                      @default("requested")
+  idempotency_key_id          String                      @db.Uuid
+  ledger_transaction_id       String?                     @db.Uuid
+  external_refund_id          String?
+  requested_by                String                      @db.Uuid
+  completed_at                DateTime?                   @db.Timestamptz(6)
+  created_at                  DateTime                    @default(now()) @db.Timestamptz(6)
+  updated_at                  DateTime                    @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedPaymentTransactionId FinancePaymentTransactions? @relation("r_refunds_payment_transaction_id", fields: [payment_transaction_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_refunds_payment_transaction_id")
+  relatedOrderId              CommerceOrders?             @relation("r_refunds_order_id", fields: [order_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_refunds_order_id")
+  relatedCurrencyCode         MasterCurrencies            @relation("r_refunds_currency_code", fields: [currency_code], references: [code], onDelete: Restrict, onUpdate: Cascade, map: "fk_refunds_currency_code")
+  relatedLedgerTransactionId  FinanceLedgerTransactions?  @relation("r_refunds_ledger_transaction_id", fields: [ledger_transaction_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_refunds_ledger_transaction_id")
+  relatedRequestedBy          IdentityUsers               @relation("r_refunds_requested_by", fields: [requested_by], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_refunds_requested_by")
+  relatedIdempotencyKeyId     SystemIdempotencyKeys       @relation("r_refunds_idempotency_key_id", fields: [idempotency_key_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_refunds_idempotency_key_id")
+
+  @@unique([idempotency_key_id], map: "uq_refunds_1")
+  @@unique([payment_transaction_id, external_refund_id], map: "uq_refunds_2")
+  @@index([status, created_at], map: "ix_refunds_1")
+  @@index([order_id], map: "ix_refunds_2")
+  @@index([currency_code], map: "ix_refunds_3")
+  @@index([ledger_transaction_id], map: "ix_refunds_4")
+  @@index([requested_by], map: "ix_refunds_5")
+  @@map("refunds")
+  @@schema("finance")
+}
+
+model FinanceReconciliationRuns {
+  id                                  String                       @id(map: "pk_reconciliation_runs_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  scope                               String
+  provider_account_id                 String?                      @db.Uuid
+  started_at                          DateTime                     @default(now()) @db.Timestamptz(6)
+  finished_at                         DateTime?                    @db.Timestamptz(6)
+  status                              String                       @default("running")
+  source_reference                    String?
+  summary                             Json                         @default("{}") @db.JsonB
+  created_at                          DateTime                     @default(now()) @db.Timestamptz(6)
+  updated_at                          DateTime                     @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedProviderAccountId            IntegrationProviderAccounts? @relation("r_reconciliation_runs_provider_account_id", fields: [provider_account_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_reconciliation_runs_provider_account_id")
+  fromFinanceReconciliationItemsRunId FinanceReconciliationItems[] @relation("r_reconciliation_items_run_id")
+
+  @@index([scope, started_at(sort: Desc)], map: "ix_reconciliation_runs_1")
+  @@index([status, started_at(sort: Desc)], map: "ix_reconciliation_runs_2")
+  @@index([provider_account_id], map: "ix_reconciliation_runs_3")
+  @@map("reconciliation_runs")
+  @@schema("finance")
+}
+
+model FinanceReconciliationItems {
+  id                   String                    @id(map: "pk_reconciliation_items_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  run_id               String                    @db.Uuid
+  entity_type          String
+  entity_id            String?                   @db.Uuid
+  external_reference   String?
+  difference_minor     BigInt?
+  currency_code        String?                   @db.Char(3)
+  status               String                    @default("open")
+  resolution_reference String?
+  created_at           DateTime                  @default(now()) @db.Timestamptz(6)
+  updated_at           DateTime                  @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedRunId         FinanceReconciliationRuns @relation("r_reconciliation_items_run_id", fields: [run_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_reconciliation_items_run_id")
+  relatedCurrencyCode  MasterCurrencies?         @relation("r_reconciliation_items_currency_code", fields: [currency_code], references: [code], onDelete: Restrict, onUpdate: Cascade, map: "fk_reconciliation_items_currency_code")
+
+  @@index([run_id, status], map: "ix_reconciliation_items_1")
+  @@index([entity_type, entity_id], map: "ix_reconciliation_items_2")
+  @@index([currency_code], map: "ix_reconciliation_items_3")
+  @@map("reconciliation_items")
+  @@schema("finance")
+}
+
+model IntegrationProviders {
+  id                                           String                           @id(map: "pk_providers_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  code                                         String
+  name                                         String
+  adapter_key                                  String
+  status                                       String                           @default("disabled")
+  trust_level                                  String                           @default("unverified")
+  created_at                                   DateTime                         @default(now()) @db.Timestamptz(6)
+  updated_at                                   DateTime                         @default(now()) @updatedAt @db.Timestamptz(6)
+  fromIntegrationProviderAccountsProviderId    IntegrationProviderAccounts[]    @relation("r_provider_accounts_provider_id")
+  fromIntegrationProviderApiVersionsProviderId IntegrationProviderApiVersions[] @relation("r_provider_api_versions_provider_id")
+
+  @@unique([code], map: "uq_providers_1")
+  @@map("providers")
+  @@schema("integration")
+}
+
+model IntegrationProviderAccounts {
+  id                                                       String                                @id(map: "pk_provider_accounts_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  provider_id                                              String                                @db.Uuid
+  account_code                                             String
+  environment                                              String
+  external_account_id                                      String?
+  read_enabled                                             Boolean                               @default(false)
+  live_order_enabled                                       Boolean                               @default(false)
+  status                                                   String                                @default("disabled")
+  created_at                                               DateTime                              @default(now()) @db.Timestamptz(6)
+  updated_at                                               DateTime                              @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedProviderId                                        IntegrationProviders                  @relation("r_provider_accounts_provider_id", fields: [provider_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_provider_accounts_provider_id")
+  fromFinanceReconciliationRunsProviderAccountId           FinanceReconciliationRuns[]           @relation("r_reconciliation_runs_provider_account_id")
+  fromIntegrationProviderCredentialsProviderAccountId      IntegrationProviderCredentials[]      @relation("r_provider_credentials_provider_account_id")
+  fromIntegrationProviderCapabilitiesProviderAccountId     IntegrationProviderCapabilities[]     @relation("r_provider_capabilities_provider_account_id")
+  fromIntegrationProviderProductsProviderAccountId         IntegrationProviderProducts[]         @relation("r_provider_products_provider_account_id")
+  fromIntegrationProviderSpendingLimitsProviderAccountId   IntegrationProviderSpendingLimits[]   @relation("r_provider_spending_limits_provider_account_id")
+  fromIntegrationProviderOrdersProviderAccountId           IntegrationProviderOrders[]           @relation("r_provider_orders_provider_account_id")
+  fromIntegrationProviderBalanceSnapshotsProviderAccountId IntegrationProviderBalanceSnapshots[] @relation("r_provider_balance_snapshots_provider_account_id")
+  fromIntegrationProviderSyncRunsProviderAccountId         IntegrationProviderSyncRuns[]         @relation("r_provider_sync_runs_provider_account_id")
+  fromIntegrationProviderHealthProviderAccountId           IntegrationProviderHealth[]           @relation("r_provider_health_provider_account_id")
+  fromSystemInboxEventsProviderAccountId                   SystemInboxEvents[]                   @relation("r_inbox_events_provider_account_id")
+
+  @@unique([provider_id, environment, account_code], map: "uq_provider_accounts_1")
+  @@index([provider_id, status], map: "ix_provider_accounts_1")
+  @@map("provider_accounts")
+  @@schema("integration")
+}
+
+model IntegrationProviderApiVersions {
+  id                                              String                            @id(map: "pk_provider_api_versions_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  provider_id                                     String                            @db.Uuid
+  version_key                                     String
+  base_host                                       String
+  contract_status                                 String
+  verified_at                                     DateTime?                         @db.Timestamptz(6)
+  documentation_url                               String?
+  created_at                                      DateTime                          @default(now()) @db.Timestamptz(6)
+  updated_at                                      DateTime                          @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedProviderId                               IntegrationProviders              @relation("r_provider_api_versions_provider_id", fields: [provider_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_provider_api_versions_provider_id")
+  fromIntegrationProviderCapabilitiesApiVersionId IntegrationProviderCapabilities[] @relation("r_provider_capabilities_api_version_id")
+  fromIntegrationProviderOrdersApiVersionId       IntegrationProviderOrders[]       @relation("r_provider_orders_api_version_id")
+
+  @@unique([provider_id, version_key], map: "uq_provider_api_versions_1")
+  @@index([provider_id, contract_status], map: "ix_provider_api_versions_1")
+  @@map("provider_api_versions")
+  @@schema("integration")
+}
+
+model IntegrationProviderCredentials {
+  id                       String                      @id(map: "pk_provider_credentials_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  provider_account_id      String                      @db.Uuid
+  secret_ref               String
+  key_version              String?
+  rotated_at               DateTime?                   @db.Timestamptz(6)
+  expires_at               DateTime?                   @db.Timestamptz(6)
+  status                   String                      @default("active")
+  created_at               DateTime                    @default(now()) @db.Timestamptz(6)
+  updated_at               DateTime                    @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedProviderAccountId IntegrationProviderAccounts @relation("r_provider_credentials_provider_account_id", fields: [provider_account_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_provider_credentials_provider_account_id")
+
+  @@unique([provider_account_id, secret_ref], map: "uq_provider_credentials_1")
+  @@map("provider_credentials")
+  @@schema("integration")
+}
+
+model IntegrationProviderCapabilities {
+  id                       String                         @id(map: "pk_provider_capabilities_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  provider_account_id      String                         @db.Uuid
+  api_version_id           String                         @db.Uuid
+  operation                String
+  support_state            String
+  evidence_ref             String?
+  verified_at              DateTime?                      @db.Timestamptz(6)
+  created_at               DateTime                       @default(now()) @db.Timestamptz(6)
+  updated_at               DateTime                       @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedProviderAccountId IntegrationProviderAccounts    @relation("r_provider_capabilities_provider_account_id", fields: [provider_account_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_provider_capabilities_provider_account_id")
+  relatedApiVersionId      IntegrationProviderApiVersions @relation("r_provider_capabilities_api_version_id", fields: [api_version_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_provider_capabilities_api_version_id")
+
+  @@unique([provider_account_id, api_version_id, operation], map: "uq_provider_capabilities_1")
+  @@index([operation, support_state], map: "ix_provider_capabilities_1")
+  @@index([api_version_id], map: "ix_provider_capabilities_2")
+  @@map("provider_capabilities")
+  @@schema("integration")
+}
+
+model IntegrationProviderProducts {
+  id                                               String                        @id(map: "pk_provider_products_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  provider_account_id                              String                        @db.Uuid
+  external_product_id                              String
+  name                                             String
+  source_payload_redacted                          Json                          @default("{}") @db.JsonB
+  source_updated_at                                DateTime?                     @db.Timestamptz(6)
+  sync_state                                       String                        @default("staged")
+  last_seen_run_id                                 String?                       @db.Uuid
+  created_at                                       DateTime                      @default(now()) @db.Timestamptz(6)
+  updated_at                                       DateTime                      @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedProviderAccountId                         IntegrationProviderAccounts   @relation("r_provider_products_provider_account_id", fields: [provider_account_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_provider_products_provider_account_id")
+  relatedLastSeenRunId                             IntegrationProviderSyncRuns?  @relation("r_provider_products_last_seen_run_id", fields: [last_seen_run_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_provider_products_last_seen_run_id")
+  fromIntegrationProviderVariantsProviderProductId IntegrationProviderVariants[] @relation("r_provider_variants_provider_product_id")
+
+  @@unique([provider_account_id, external_product_id], map: "uq_provider_products_1")
+  @@index([provider_account_id, sync_state], map: "ix_provider_products_1")
+  @@index([last_seen_run_id], map: "ix_provider_products_2")
+  @@map("provider_products")
+  @@schema("integration")
+}
+
+model IntegrationProviderVariants {
+  id                                                   String                            @id(map: "pk_provider_variants_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  provider_product_id                                  String                            @db.Uuid
+  external_variant_id                                  String
+  name                                                 String
+  availability                                         String                            @default("unknown")
+  input_contract                                       Json                              @default("{}") @db.JsonB
+  created_at                                           DateTime                          @default(now()) @db.Timestamptz(6)
+  updated_at                                           DateTime                          @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedProviderProductId                             IntegrationProviderProducts       @relation("r_provider_variants_provider_product_id", fields: [provider_product_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_provider_variants_provider_product_id")
+  fromIntegrationProviderMappingsProviderVariantId     IntegrationProviderMappings[]     @relation("r_provider_mappings_provider_variant_id")
+  fromIntegrationProviderPricesProviderVariantId       IntegrationProviderPrices[]       @relation("r_provider_prices_provider_variant_id")
+  fromIntegrationProviderPriceHistoryProviderVariantId IntegrationProviderPriceHistory[] @relation("r_provider_price_history_provider_variant_id")
+
+  @@unique([provider_product_id, external_variant_id], map: "uq_provider_variants_1")
+  @@index([provider_product_id, availability], map: "ix_provider_variants_1")
+  @@map("provider_variants")
+  @@schema("integration")
+}
+
+model IntegrationProviderMappings {
+  id                                                   String                            @id(map: "pk_provider_mappings_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  internal_variant_id                                  String                            @db.Uuid
+  provider_variant_id                                  String                            @db.Uuid
+  verification_state                                   String
+  reviewed_by                                          String?                           @db.Uuid
+  reviewed_at                                          DateTime?                         @db.Timestamptz(6)
+  region_match                                         String
+  input_match                                          String
+  active                                               Boolean                           @default(false)
+  created_at                                           DateTime                          @default(now()) @db.Timestamptz(6)
+  updated_at                                           DateTime                          @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedInternalVariantId                             CatalogProductVariants            @relation("r_provider_mappings_internal_variant_id", fields: [internal_variant_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_provider_mappings_internal_variant_id")
+  relatedProviderVariantId                             IntegrationProviderVariants       @relation("r_provider_mappings_provider_variant_id", fields: [provider_variant_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_provider_mappings_provider_variant_id")
+  relatedReviewedBy                                    IdentityUsers?                    @relation("r_provider_mappings_reviewed_by", fields: [reviewed_by], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_provider_mappings_reviewed_by")
+  fromCommerceFulfillmentsProviderMappingId            CommerceFulfillments[]            @relation("r_fulfillments_provider_mapping_id")
+  fromIntegrationProviderRoutingRulesProviderMappingId IntegrationProviderRoutingRules[] @relation("r_provider_routing_rules_provider_mapping_id")
+
+  @@unique([internal_variant_id, provider_variant_id], map: "uq_provider_mappings_1")
+  @@index([provider_variant_id], map: "ix_provider_mappings_2")
+  @@index([reviewed_by], map: "ix_provider_mappings_3")
+  @@map("provider_mappings")
+  @@schema("integration")
+}
+
+model IntegrationProviderPrices {
+  id                       String                      @id(map: "pk_provider_prices_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  provider_variant_id      String                      @db.Uuid
+  currency_code            String                      @db.Char(3)
+  cost_numeric             Decimal                     @db.Decimal(20, 8)
+  pricing_basis            String
+  observed_at              DateTime                    @db.Timestamptz(6)
+  fresh_until              DateTime?                   @db.Timestamptz(6)
+  created_at               DateTime                    @default(now()) @db.Timestamptz(6)
+  updated_at               DateTime                    @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedProviderVariantId IntegrationProviderVariants @relation("r_provider_prices_provider_variant_id", fields: [provider_variant_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_provider_prices_provider_variant_id")
+  relatedCurrencyCode      MasterCurrencies            @relation("r_provider_prices_currency_code", fields: [currency_code], references: [code], onDelete: Restrict, onUpdate: Cascade, map: "fk_provider_prices_currency_code")
+
+  @@index([provider_variant_id, observed_at(sort: Desc)], map: "ix_provider_prices_1")
+  @@index([currency_code], map: "ix_provider_prices_2")
+  @@map("provider_prices")
+  @@schema("integration")
+}
+
+model IntegrationProviderPriceHistory {
+  id                       String                       @id(map: "pk_provider_price_history_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  provider_variant_id      String                       @db.Uuid
+  currency_code            String                       @db.Char(3)
+  cost_numeric             Decimal                      @db.Decimal(20, 8)
+  pricing_basis            String
+  observed_at              DateTime                     @db.Timestamptz(6)
+  sync_run_id              String?                      @db.Uuid
+  created_at               DateTime                     @default(now()) @db.Timestamptz(6)
+  relatedProviderVariantId IntegrationProviderVariants  @relation("r_provider_price_history_provider_variant_id", fields: [provider_variant_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_provider_price_history_provider_variant_id")
+  relatedCurrencyCode      MasterCurrencies             @relation("r_provider_price_history_currency_code", fields: [currency_code], references: [code], onDelete: Restrict, onUpdate: Cascade, map: "fk_provider_price_history_currency_code")
+  relatedSyncRunId         IntegrationProviderSyncRuns? @relation("r_provider_price_history_sync_run_id", fields: [sync_run_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_provider_price_history_sync_run_id")
+
+  @@index([provider_variant_id, observed_at(sort: Desc)], map: "ix_provider_price_history_1")
+  @@index([currency_code], map: "ix_provider_price_history_2")
+  @@index([sync_run_id], map: "ix_provider_price_history_3")
+  @@map("provider_price_history")
+  @@schema("integration")
+}
+
+model IntegrationProviderRoutingRules {
+  id                       String                      @id(map: "pk_provider_routing_rules_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  provider_mapping_id      String                      @db.Uuid
+  priority                 Int
+  policy                   String
+  fallback_allowed         Boolean                     @default(false)
+  active                   Boolean                     @default(true)
+  created_at               DateTime                    @default(now()) @db.Timestamptz(6)
+  updated_at               DateTime                    @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedProviderMappingId IntegrationProviderMappings @relation("r_provider_routing_rules_provider_mapping_id", fields: [provider_mapping_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_provider_routing_rules_provider_mapping_id")
+
+  @@unique([provider_mapping_id, priority], map: "uq_provider_routing_rules_1")
+  @@index([active, priority], map: "ix_provider_routing_rules_1")
+  @@map("provider_routing_rules")
+  @@schema("integration")
+}
+
+model IntegrationProviderSpendingLimits {
+  id                       String                      @id(map: "pk_provider_spending_limits_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  provider_account_id      String                      @db.Uuid
+  currency_code            String                      @db.Char(3)
+  period                   String
+  limit_minor              BigInt
+  effective_from           DateTime                    @db.Timestamptz(6)
+  effective_until          DateTime?                   @db.Timestamptz(6)
+  approved_by              String?                     @db.Uuid
+  created_at               DateTime                    @default(now()) @db.Timestamptz(6)
+  updated_at               DateTime                    @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedProviderAccountId IntegrationProviderAccounts @relation("r_provider_spending_limits_provider_account_id", fields: [provider_account_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_provider_spending_limits_provider_account_id")
+  relatedCurrencyCode      MasterCurrencies            @relation("r_provider_spending_limits_currency_code", fields: [currency_code], references: [code], onDelete: Restrict, onUpdate: Cascade, map: "fk_provider_spending_limits_currency_code")
+  relatedApprovedBy        IdentityUsers?              @relation("r_provider_spending_limits_approved_by", fields: [approved_by], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_provider_spending_limits_approved_by")
+
+  @@index([provider_account_id, effective_from(sort: Desc)], map: "ix_provider_spending_limits_1")
+  @@index([currency_code], map: "ix_provider_spending_limits_2")
+  @@index([approved_by], map: "ix_provider_spending_limits_3")
+  @@map("provider_spending_limits")
+  @@schema("integration")
+}
+
+model IntegrationProviderOrders {
+  id                                                  String                             @id(map: "pk_provider_orders_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  fulfillment_id                                      String                             @db.Uuid
+  provider_account_id                                 String                             @db.Uuid
+  api_version_id                                      String                             @db.Uuid
+  client_reference                                    String
+  external_order_id                                   String?
+  cost_minor                                          BigInt?
+  currency_code                                       String                             @db.Char(3)
+  raw_status                                          String?
+  normalized_status                                   String
+  request_snapshot_redacted                           Json                               @default("{}") @db.JsonB
+  response_snapshot_redacted                          Json?                              @db.JsonB
+  created_at                                          DateTime                           @default(now()) @db.Timestamptz(6)
+  updated_at                                          DateTime                           @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedFulfillmentId                                CommerceFulfillments               @relation("r_provider_orders_fulfillment_id", fields: [fulfillment_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_provider_orders_fulfillment_id")
+  relatedProviderAccountId                            IntegrationProviderAccounts        @relation("r_provider_orders_provider_account_id", fields: [provider_account_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_provider_orders_provider_account_id")
+  relatedApiVersionId                                 IntegrationProviderApiVersions     @relation("r_provider_orders_api_version_id", fields: [api_version_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_provider_orders_api_version_id")
+  relatedCurrencyCode                                 MasterCurrencies                   @relation("r_provider_orders_currency_code", fields: [currency_code], references: [code], onDelete: Restrict, onUpdate: Cascade, map: "fk_provider_orders_currency_code")
+  fromIntegrationProviderOrderAttemptsProviderOrderId IntegrationProviderOrderAttempts[] @relation("r_provider_order_attempts_provider_order_id")
+  fromIntegrationProviderOrderEventsProviderOrderId   IntegrationProviderOrderEvents[]   @relation("r_provider_order_events_provider_order_id")
+
+  @@unique([provider_account_id, client_reference], map: "uq_provider_orders_1")
+  @@unique([provider_account_id, external_order_id], map: "uq_provider_orders_2")
+  @@index([normalized_status, created_at], map: "ix_provider_orders_1")
+  @@index([fulfillment_id], map: "ix_provider_orders_2")
+  @@index([api_version_id], map: "ix_provider_orders_3")
+  @@index([currency_code], map: "ix_provider_orders_4")
+  @@map("provider_orders")
+  @@schema("integration")
+}
+
+model IntegrationProviderOrderAttempts {
+  id                     String                    @id(map: "pk_provider_order_attempts_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  provider_order_id      String                    @db.Uuid
+  attempt_number         Int                       @db.SmallInt
+  started_at             DateTime                  @db.Timestamptz(6)
+  finished_at            DateTime?                 @db.Timestamptz(6)
+  outcome                String
+  correlation_id         String                    @db.Uuid
+  error_code             String?
+  error_redacted         String?
+  created_at             DateTime                  @default(now()) @db.Timestamptz(6)
+  relatedProviderOrderId IntegrationProviderOrders @relation("r_provider_order_attempts_provider_order_id", fields: [provider_order_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_provider_order_attempts_provider_order_id")
+
+  @@unique([provider_order_id, attempt_number], map: "uq_provider_order_attempts_1")
+  @@index([correlation_id], map: "ix_provider_order_attempts_1")
+  @@index([provider_order_id, attempt_number], map: "ix_provider_order_attempts_2")
+  @@map("provider_order_attempts")
+  @@schema("integration")
+}
+
+model IntegrationProviderOrderEvents {
+  id                     String                    @id(map: "pk_provider_order_events_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  provider_order_id      String                    @db.Uuid
+  source_event_id        String?
+  raw_status             String?
+  normalized_status      String
+  occurred_at            DateTime                  @db.Timestamptz(6)
+  verified               Boolean                   @default(false)
+  payload_digest         Bytes?                    @db.ByteA
+  created_at             DateTime                  @default(now()) @db.Timestamptz(6)
+  relatedProviderOrderId IntegrationProviderOrders @relation("r_provider_order_events_provider_order_id", fields: [provider_order_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_provider_order_events_provider_order_id")
+
+  @@index([provider_order_id, occurred_at(sort: Desc)], map: "ix_provider_order_events_1")
+  @@map("provider_order_events")
+  @@schema("integration")
+}
+
+model IntegrationProviderBalanceSnapshots {
+  id                       String                       @id(map: "pk_provider_balance_snapshots_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  provider_account_id      String                       @db.Uuid
+  currency_code            String                       @db.Char(3)
+  balance_numeric          Decimal                      @db.Decimal(20, 8)
+  observed_at              DateTime                     @db.Timestamptz(6)
+  source_run_id            String?                      @db.Uuid
+  created_at               DateTime                     @default(now()) @db.Timestamptz(6)
+  relatedProviderAccountId IntegrationProviderAccounts  @relation("r_provider_balance_snapshots_provider_account_id", fields: [provider_account_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_provider_balance_snapshots_provider_account_id")
+  relatedCurrencyCode      MasterCurrencies             @relation("r_provider_balance_snapshots_currency_code", fields: [currency_code], references: [code], onDelete: Restrict, onUpdate: Cascade, map: "fk_provider_balance_snapshots_currency_code")
+  relatedSourceRunId       IntegrationProviderSyncRuns? @relation("r_provider_balance_snapshots_source_run_id", fields: [source_run_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_provider_balance_snapshots_source_run_id")
+
+  @@index([provider_account_id, currency_code, observed_at(sort: Desc)], map: "ix_provider_balance_snapshots_1")
+  @@index([currency_code], map: "ix_provider_balance_snapshots_2")
+  @@index([source_run_id], map: "ix_provider_balance_snapshots_3")
+  @@map("provider_balance_snapshots")
+  @@schema("integration")
+}
+
+model IntegrationProviderSyncRuns {
+  id                                                 String                                @id(map: "pk_provider_sync_runs_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  provider_account_id                                String                                @db.Uuid
+  sync_type                                          String
+  started_at                                         DateTime                              @default(now()) @db.Timestamptz(6)
+  finished_at                                        DateTime?                             @db.Timestamptz(6)
+  status                                             String                                @default("running")
+  complete_snapshot                                  Boolean                               @default(false)
+  items_seen                                         Int                                   @default(0)
+  error_code                                         String?
+  created_at                                         DateTime                              @default(now()) @db.Timestamptz(6)
+  updated_at                                         DateTime                              @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedProviderAccountId                           IntegrationProviderAccounts           @relation("r_provider_sync_runs_provider_account_id", fields: [provider_account_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_provider_sync_runs_provider_account_id")
+  fromIntegrationProviderProductsLastSeenRunId       IntegrationProviderProducts[]         @relation("r_provider_products_last_seen_run_id")
+  fromIntegrationProviderPriceHistorySyncRunId       IntegrationProviderPriceHistory[]     @relation("r_provider_price_history_sync_run_id")
+  fromIntegrationProviderBalanceSnapshotsSourceRunId IntegrationProviderBalanceSnapshots[] @relation("r_provider_balance_snapshots_source_run_id")
+  fromIntegrationProviderSyncItemsSyncRunId          IntegrationProviderSyncItems[]        @relation("r_provider_sync_items_sync_run_id")
+
+  @@index([provider_account_id, started_at(sort: Desc)], map: "ix_provider_sync_runs_1")
+  @@index([status, started_at], map: "ix_provider_sync_runs_2")
+  @@map("provider_sync_runs")
+  @@schema("integration")
+}
+
+model IntegrationProviderSyncItems {
+  id               String                      @id(map: "pk_provider_sync_items_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  sync_run_id      String                      @db.Uuid
+  external_id      String
+  entity_type      String
+  outcome          String
+  error_code       String?
+  record_digest    Bytes?                      @db.ByteA
+  created_at       DateTime                    @default(now()) @db.Timestamptz(6)
+  relatedSyncRunId IntegrationProviderSyncRuns @relation("r_provider_sync_items_sync_run_id", fields: [sync_run_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_provider_sync_items_sync_run_id")
+
+  @@unique([sync_run_id, entity_type, external_id], map: "uq_provider_sync_items_1")
+  @@index([sync_run_id, outcome], map: "ix_provider_sync_items_1")
+  @@map("provider_sync_items")
+  @@schema("integration")
+}
+
+model IntegrationProviderHealth {
+  id                       String                      @id(map: "pk_provider_health_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  provider_account_id      String                      @db.Uuid
+  state                    String
+  last_success_at          DateTime?                   @db.Timestamptz(6)
+  latency_ms               Int?
+  error_code               String?
+  created_at               DateTime                    @default(now()) @db.Timestamptz(6)
+  updated_at               DateTime                    @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedProviderAccountId IntegrationProviderAccounts @relation("r_provider_health_provider_account_id", fields: [provider_account_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_provider_health_provider_account_id")
+
+  @@index([provider_account_id, updated_at(sort: Desc)], map: "ix_provider_health_1")
+  @@map("provider_health")
+  @@schema("integration")
+}
+
+model SupportTickets {
+  id                                String                  @id(map: "pk_tickets_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user_id                           String                  @db.Uuid
+  category_id                       String?                 @db.Uuid
+  order_id                          String?                 @db.Uuid
+  subject                           String
+  status                            String                  @default("open")
+  priority                          String                  @default("normal")
+  assignee_id                       String?                 @db.Uuid
+  closed_at                         DateTime?               @db.Timestamptz(6)
+  created_at                        DateTime                @default(now()) @db.Timestamptz(6)
+  updated_at                        DateTime                @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedUserId                     IdentityUsers           @relation("r_tickets_user_id", fields: [user_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_tickets_user_id")
+  relatedAssigneeId                 IdentityUsers?          @relation("r_tickets_assignee_id", fields: [assignee_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_tickets_assignee_id")
+  relatedCategoryId                 MasterCategories?       @relation("r_tickets_category_id", fields: [category_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_tickets_category_id")
+  relatedOrderId                    CommerceOrders?         @relation("r_tickets_order_id", fields: [order_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_tickets_order_id")
+  fromSupportTicketMessagesTicketId SupportTicketMessages[] @relation("r_ticket_messages_ticket_id")
+
+  @@index([user_id, created_at(sort: Desc)], map: "ix_tickets_1")
+  @@index([assignee_id, status, created_at], map: "ix_tickets_2")
+  @@index([category_id], map: "ix_tickets_3")
+  @@index([order_id], map: "ix_tickets_4")
+  @@map("tickets")
+  @@schema("support")
+}
+
+model SupportTicketMessages {
+  id                                    String                     @id(map: "pk_ticket_messages_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  ticket_id                             String                     @db.Uuid
+  author_id                             String?                    @db.Uuid
+  author_type                           String
+  visibility                            String
+  body                                  String
+  edited_at                             DateTime?                  @db.Timestamptz(6)
+  created_at                            DateTime                   @default(now()) @db.Timestamptz(6)
+  relatedTicketId                       SupportTickets             @relation("r_ticket_messages_ticket_id", fields: [ticket_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_ticket_messages_ticket_id")
+  relatedAuthorId                       IdentityUsers?             @relation("r_ticket_messages_author_id", fields: [author_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_ticket_messages_author_id")
+  fromSupportTicketAttachmentsMessageId SupportTicketAttachments[] @relation("r_ticket_attachments_message_id")
+
+  @@index([ticket_id, created_at], map: "ix_ticket_messages_1")
+  @@index([author_id], map: "ix_ticket_messages_2")
+  @@map("ticket_messages")
+  @@schema("support")
+}
+
+model SupportTicketAttachments {
+  message_id       String                @db.Uuid
+  asset_id         String                @db.Uuid
+  relatedMessageId SupportTicketMessages @relation("r_ticket_attachments_message_id", fields: [message_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_ticket_attachments_message_id")
+  relatedAssetId   MediaAssets           @relation("r_ticket_attachments_asset_id", fields: [asset_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_ticket_attachments_asset_id")
+
+  @@id([message_id, asset_id], map: "pk_ticket_attachments_composite")
+  @@index([asset_id], map: "ix_ticket_attachments_1")
+  @@map("ticket_attachments")
+  @@schema("support")
+}
+
+model SupportReviews {
+  id                              String                @id(map: "pk_reviews_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user_id                         String                @db.Uuid
+  order_item_id                   String                @db.Uuid
+  rating                          Int                   @db.SmallInt
+  body                            String?
+  status                          String                @default("pending")
+  moderated_by                    String?               @db.Uuid
+  moderated_at                    DateTime?             @db.Timestamptz(6)
+  created_at                      DateTime              @default(now()) @db.Timestamptz(6)
+  updated_at                      DateTime              @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedUserId                   IdentityUsers         @relation("r_reviews_user_id", fields: [user_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_reviews_user_id")
+  relatedOrderItemId              CommerceOrderItems    @relation("r_reviews_order_item_id", fields: [order_item_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_reviews_order_item_id")
+  fromSupportReviewImagesReviewId SupportReviewImages[] @relation("r_review_images_review_id")
+
+  @@unique([user_id, order_item_id], map: "uq_reviews_1")
+  @@index([status, created_at(sort: Desc)], map: "ix_reviews_1")
+  @@index([order_item_id], map: "ix_reviews_2")
+  @@map("reviews")
+  @@schema("support")
+}
+
+model SupportReviewImages {
+  review_id       String         @db.Uuid
+  asset_id        String         @db.Uuid
+  sort_order      Int            @default(0)
+  relatedReviewId SupportReviews @relation("r_review_images_review_id", fields: [review_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_review_images_review_id")
+  relatedAssetId  MediaAssets    @relation("r_review_images_asset_id", fields: [asset_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_review_images_asset_id")
+
+  @@id([review_id, asset_id], map: "pk_review_images_composite")
+  @@index([review_id, sort_order], map: "ix_review_images_1")
+  @@index([asset_id], map: "ix_review_images_2")
+  @@map("review_images")
+  @@schema("support")
+}
+
+model NotificationNotifications {
+  id                                       String                   @id(map: "pk_notifications_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user_id                                  String                   @db.Uuid
+  notification_type                        String
+  content_ref_type                         String?
+  content_ref_id                           String?                  @db.Uuid
+  title                                    String
+  body                                     String
+  read_at                                  DateTime?                @db.Timestamptz(6)
+  created_by_event_id                      String?                  @db.Uuid
+  created_at                               DateTime                 @default(now()) @db.Timestamptz(6)
+  updated_at                               DateTime                 @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedUserId                            IdentityUsers            @relation("r_notifications_user_id", fields: [user_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_notifications_user_id")
+  relatedCreatedByEventId                  SystemOutboxEvents?      @relation("r_notifications_created_by_event_id", fields: [created_by_event_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_notifications_created_by_event_id")
+  fromNotificationDeliveriesNotificationId NotificationDeliveries[] @relation("r_deliveries_notification_id")
+
+  @@index([user_id, created_at(sort: Desc)], map: "ix_notifications_1")
+  @@index([created_by_event_id], map: "ix_notifications_3")
+  @@map("notifications")
+  @@schema("notification")
+}
+
+model NotificationTemplates {
+  id            String          @id(map: "pk_templates_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  template_key  String
+  channel       String
+  locale        String
+  version       Int
+  subject       String?
+  body_template String
+  status        String          @default("draft")
+  created_at    DateTime        @default(now()) @db.Timestamptz(6)
+  updated_at    DateTime        @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedLocale MasterLanguages @relation("r_templates_locale", fields: [locale], references: [locale], onDelete: Restrict, onUpdate: Cascade, map: "fk_templates_locale")
+
+  @@unique([template_key, channel, locale, version], map: "uq_templates_1")
+  @@index([template_key, status], map: "ix_templates_1")
+  @@index([locale], map: "ix_templates_2")
+  @@map("templates")
+  @@schema("notification")
+}
+
+model NotificationDeliveries {
+  id                    String                    @id(map: "pk_deliveries_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  notification_id       String                    @db.Uuid
+  channel               String
+  attempt_number        Int                       @db.SmallInt
+  status                String
+  provider_ref          String?
+  attempted_at          DateTime                  @db.Timestamptz(6)
+  delivered_at          DateTime?                 @db.Timestamptz(6)
+  error_code            String?
+  created_at            DateTime                  @default(now()) @db.Timestamptz(6)
+  updated_at            DateTime                  @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedNotificationId NotificationNotifications @relation("r_deliveries_notification_id", fields: [notification_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_deliveries_notification_id")
+
+  @@unique([notification_id, channel, attempt_number], map: "uq_deliveries_1")
+  @@index([status, attempted_at], map: "ix_deliveries_1")
+  @@map("deliveries")
+  @@schema("notification")
+}
+
+model NotificationPreferences {
+  user_id           String        @db.Uuid
+  channel           String
+  notification_type String
+  enabled           Boolean       @default(true)
+  relatedUserId     IdentityUsers @relation("r_preferences_user_id", fields: [user_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_preferences_user_id")
+
+  @@id([user_id, channel, notification_type], map: "pk_preferences_composite")
+  @@index([channel, notification_type, enabled], map: "ix_preferences_1")
+  @@map("preferences")
+  @@schema("notification")
+}
+
+model AuditEvents {
+  id                           String              @id(map: "pk_events_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  actor_user_id                String?             @db.Uuid
+  actor_type                   String
+  role_snapshot                Json                @default("[]") @db.JsonB
+  action                       String
+  entity_schema                String?
+  entity_type                  String
+  entity_id                    String?
+  outcome                      String
+  reason                       String?
+  request_id                   String?             @db.Uuid
+  correlation_id               String?             @db.Uuid
+  ip_hash                      Bytes?              @db.ByteA
+  user_agent_redacted          String?
+  created_at                   DateTime            @default(now()) @db.Timestamptz(6)
+  relatedActorUserId           IdentityUsers?      @relation("r_events_actor_user_id", fields: [actor_user_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_events_actor_user_id")
+  fromAuditEventChangesEventId AuditEventChanges[] @relation("r_event_changes_event_id")
+
+  @@index([entity_schema, entity_type, entity_id, created_at(sort: Desc)], map: "ix_events_1")
+  @@index([actor_user_id, created_at(sort: Desc)], map: "ix_events_2")
+  @@index([request_id], map: "ix_events_3")
+  @@map("events")
+  @@schema("audit")
+}
+
+model AuditEventChanges {
+  id              String      @id(map: "pk_event_changes_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  event_id        String      @db.Uuid
+  field_name      String
+  before_redacted Json?       @db.JsonB
+  after_redacted  Json?       @db.JsonB
+  redaction_class String
+  created_at      DateTime    @default(now()) @db.Timestamptz(6)
+  relatedEventId  AuditEvents @relation("r_event_changes_event_id", fields: [event_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_event_changes_event_id")
+
+  @@unique([event_id, field_name], map: "uq_event_changes_1")
+  @@index([event_id], map: "ix_event_changes_1")
+  @@map("event_changes")
+  @@schema("audit")
+}
+
+model AuditActivityEvents {
+  id                 String         @id(map: "pk_activity_events_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user_id            String?        @db.Uuid
+  event_type         String
+  entity_type        String?
+  entity_id          String?        @db.Uuid
+  occurred_at        DateTime       @default(now()) @db.Timestamptz(6)
+  metadata_minimized Json           @default("{}") @db.JsonB
+  created_at         DateTime       @default(now()) @db.Timestamptz(6)
+  relatedUserId      IdentityUsers? @relation("r_activity_events_user_id", fields: [user_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_activity_events_user_id")
+
+  @@index([user_id, occurred_at(sort: Desc)], map: "ix_activity_events_1")
+  @@index([event_type, occurred_at(sort: Desc)], map: "ix_activity_events_2")
+  @@map("activity_events")
+  @@schema("audit")
+}
+
+model AuditSecurityEvents {
+  id               String         @id(map: "pk_security_events_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user_id          String?        @db.Uuid
+  event_type       String
+  outcome          String
+  ip_hash          Bytes?         @db.ByteA
+  request_id       String?        @db.Uuid
+  details_redacted Json           @default("{}") @db.JsonB
+  created_at       DateTime       @default(now()) @db.Timestamptz(6)
+  relatedUserId    IdentityUsers? @relation("r_security_events_user_id", fields: [user_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_security_events_user_id")
+
+  @@index([event_type, created_at(sort: Desc)], map: "ix_security_events_1")
+  @@index([user_id, created_at(sort: Desc)], map: "ix_security_events_2")
+  @@index([request_id], map: "ix_security_events_3")
+  @@map("security_events")
+  @@schema("audit")
+}
+
+model AuditExportEvents {
+  id                 String        @id(map: "pk_export_events_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  actor_user_id      String        @db.Uuid
+  scope              String
+  reason             String
+  row_count          BigInt?
+  outcome            String
+  artifact_ref       String?
+  request_id         String?       @db.Uuid
+  created_at         DateTime      @default(now()) @db.Timestamptz(6)
+  relatedActorUserId IdentityUsers @relation("r_export_events_actor_user_id", fields: [actor_user_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_export_events_actor_user_id")
+
+  @@index([actor_user_id, created_at(sort: Desc)], map: "ix_export_events_1")
+  @@index([scope, created_at(sort: Desc)], map: "ix_export_events_2")
+  @@map("export_events")
+  @@schema("audit")
+}
+
+model SystemSettings {
+  id               String         @id(map: "pk_settings_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  key              String
+  value            Json           @db.JsonB
+  value_type       String
+  description      String?
+  updated_by       String?        @db.Uuid
+  created_at       DateTime       @default(now()) @db.Timestamptz(6)
+  updated_at       DateTime       @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedUpdatedBy IdentityUsers? @relation("r_settings_updated_by", fields: [updated_by], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_settings_updated_by")
+
+  @@unique([key], map: "uq_settings_1")
+  @@index([updated_by], map: "ix_settings_1")
+  @@map("settings")
+  @@schema("system")
+}
+
+model SystemFeatureFlags {
+  id               String         @id(map: "pk_feature_flags_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  key              String
+  enabled          Boolean        @default(false)
+  environment      String
+  rollout_percent  Int            @default(0) @db.SmallInt
+  config           Json           @default("{}") @db.JsonB
+  updated_by       String?        @db.Uuid
+  created_at       DateTime       @default(now()) @db.Timestamptz(6)
+  updated_at       DateTime       @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedUpdatedBy IdentityUsers? @relation("r_feature_flags_updated_by", fields: [updated_by], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_feature_flags_updated_by")
+
+  @@unique([key, environment], map: "uq_feature_flags_1")
+  @@index([updated_by], map: "ix_feature_flags_1")
+  @@map("feature_flags")
+  @@schema("system")
+}
+
+model SystemApprovalPolicies {
+  id                  String            @id(map: "pk_approval_policies_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  operation           String
+  threshold_minor     BigInt?
+  currency_code       String?           @db.Char(3)
+  required_approvals  Int               @default(1) @db.SmallInt
+  owner_only          Boolean           @default(false)
+  active              Boolean           @default(true)
+  created_at          DateTime          @default(now()) @db.Timestamptz(6)
+  updated_at          DateTime          @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedCurrencyCode MasterCurrencies? @relation("r_approval_policies_currency_code", fields: [currency_code], references: [code], onDelete: Restrict, onUpdate: Cascade, map: "fk_approval_policies_currency_code")
+
+  @@unique([operation], map: "uq_approval_policies_1")
+  @@index([currency_code], map: "ix_approval_policies_1")
+  @@map("approval_policies")
+  @@schema("system")
+}
+
+model SystemApprovalRequests {
+  id                                           String                    @id(map: "pk_approval_requests_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  operation                                    String
+  requested_by                                 String                    @db.Uuid
+  payload_digest                               Bytes                     @db.ByteA
+  payload_redacted                             Json                      @db.JsonB
+  expires_at                                   DateTime                  @db.Timestamptz(6)
+  status                                       String                    @default("pending")
+  executed_at                                  DateTime?                 @db.Timestamptz(6)
+  result_ref                                   String?
+  created_at                                   DateTime                  @default(now()) @db.Timestamptz(6)
+  updated_at                                   DateTime                  @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedRequestedBy                           IdentityUsers             @relation("r_approval_requests_requested_by", fields: [requested_by], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_approval_requests_requested_by")
+  fromSystemApprovalDecisionsApprovalRequestId SystemApprovalDecisions[] @relation("r_approval_decisions_approval_request_id")
+
+  @@index([status, expires_at], map: "ix_approval_requests_1")
+  @@index([requested_by, created_at(sort: Desc)], map: "ix_approval_requests_2")
+  @@map("approval_requests")
+  @@schema("system")
+}
+
+model SystemApprovalDecisions {
+  id                       String                 @id(map: "pk_approval_decisions_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  approval_request_id      String                 @db.Uuid
+  approver_id              String                 @db.Uuid
+  step                     Int                    @db.SmallInt
+  decision                 String
+  reason                   String
+  created_at               DateTime               @default(now()) @db.Timestamptz(6)
+  relatedApprovalRequestId SystemApprovalRequests @relation("r_approval_decisions_approval_request_id", fields: [approval_request_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_approval_decisions_approval_request_id")
+  relatedApproverId        IdentityUsers          @relation("r_approval_decisions_approver_id", fields: [approver_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_approval_decisions_approver_id")
+
+  @@unique([approval_request_id, step], map: "uq_approval_decisions_1")
+  @@unique([approval_request_id, approver_id], map: "uq_approval_decisions_2")
+  @@index([approver_id, created_at(sort: Desc)], map: "ix_approval_decisions_1")
+  @@map("approval_decisions")
+  @@schema("system")
+}
+
+model SystemOutboxEvents {
+  id                                            String                      @id(map: "pk_outbox_events_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  event_key                                     String
+  aggregate_type                                String
+  aggregate_id                                  String                      @db.Uuid
+  event_type                                    String
+  payload                                       Json                        @db.JsonB
+  occurred_at                                   DateTime                    @default(now()) @db.Timestamptz(6)
+  available_at                                  DateTime                    @default(now()) @db.Timestamptz(6)
+  attempts                                      Int                         @default(0)
+  dispatched_at                                 DateTime?                   @db.Timestamptz(6)
+  last_error_redacted                           String?
+  created_at                                    DateTime                    @default(now()) @db.Timestamptz(6)
+  updated_at                                    DateTime                    @default(now()) @updatedAt @db.Timestamptz(6)
+  fromNotificationNotificationsCreatedByEventId NotificationNotifications[] @relation("r_notifications_created_by_event_id")
+
+  @@unique([event_key], map: "uq_outbox_events_1")
+  @@index([aggregate_type, aggregate_id, occurred_at], map: "ix_outbox_events_2")
+  @@map("outbox_events")
+  @@schema("system")
+}
+
+model SystemInboxEvents {
+  id                       String                       @id(map: "pk_inbox_events_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  provider_account_id      String?                      @db.Uuid
+  source                   String
+  source_event_id          String
+  event_type               String
+  payload_digest           Bytes                        @db.ByteA
+  signature_verified_at    DateTime?                    @db.Timestamptz(6)
+  received_at              DateTime                     @default(now()) @db.Timestamptz(6)
+  processed_at             DateTime?                    @db.Timestamptz(6)
+  processing_status        String                       @default("received")
+  created_at               DateTime                     @default(now()) @db.Timestamptz(6)
+  updated_at               DateTime                     @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedProviderAccountId IntegrationProviderAccounts? @relation("r_inbox_events_provider_account_id", fields: [provider_account_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_inbox_events_provider_account_id")
+
+  @@index([processing_status, received_at], map: "ix_inbox_events_1")
+  @@index([provider_account_id], map: "ix_inbox_events_2")
+  @@map("inbox_events")
+  @@schema("system")
+}
+
+model SystemIdempotencyKeys {
+  id                                            String                     @id(map: "pk_idempotency_keys_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  principal_type                                String
+  principal_id                                  String                     @db.Uuid
+  operation                                     String
+  key                                           String
+  request_digest                                Bytes                      @db.ByteA
+  result_type                                   String?
+  result_id                                     String?                    @db.Uuid
+  expires_at                                    DateTime                   @db.Timestamptz(6)
+  completed_at                                  DateTime?                  @db.Timestamptz(6)
+  created_at                                    DateTime                   @default(now()) @db.Timestamptz(6)
+  updated_at                                    DateTime                   @default(now()) @updatedAt @db.Timestamptz(6)
+  fromCommerceOrdersIdempotencyKeyId            CommerceOrders?            @relation("r_orders_idempotency_key_id")
+  fromFinanceLedgerTransactionsIdempotencyKeyId FinanceLedgerTransactions? @relation("r_ledger_transactions_idempotency_key_id")
+  fromFinancePaymentIntentsIdempotencyKeyId     FinancePaymentIntents?     @relation("r_payment_intents_idempotency_key_id")
+  fromFinanceRefundsIdempotencyKeyId            FinanceRefunds?            @relation("r_refunds_idempotency_key_id")
+
+  @@unique([principal_type, principal_id, operation, key], map: "uq_idempotency_keys_1")
+  @@index([expires_at], map: "ix_idempotency_keys_1")
+  @@index([result_type, result_id], map: "ix_idempotency_keys_2")
+  @@map("idempotency_keys")
+  @@schema("system")
+}
+
+model SystemScheduledJobs {
+  id          String    @id(map: "pk_scheduled_jobs_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  job_key     String
+  job_type    String
+  schedule    String
+  timezone    String    @default("UTC")
+  enabled     Boolean   @default(false)
+  payload     Json      @default("{}") @db.JsonB
+  next_run_at DateTime? @db.Timestamptz(6)
+  last_run_at DateTime? @db.Timestamptz(6)
+  created_at  DateTime  @default(now()) @db.Timestamptz(6)
+  updated_at  DateTime  @default(now()) @updatedAt @db.Timestamptz(6)
+
+  @@unique([job_key], map: "uq_scheduled_jobs_1")
+  @@index([enabled, next_run_at], map: "ix_scheduled_jobs_1")
+  @@map("scheduled_jobs")
+  @@schema("system")
+}
