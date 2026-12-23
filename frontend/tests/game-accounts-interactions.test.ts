@@ -70,10 +70,19 @@ describe('Game Accounts public interactions', () => {
     await router.push(`/th/game-accounts?listing=sample-rov-01&action=${action}`)
     wrapper = mount(GameAccountClassifieds, { attachTo: document.body, global: { plugins: [router, await makeI18n('th')], components: { LocaleLink } } })
     await flushPromises()
-    const dialog = wrapper.get('dialog')
-    expect((dialog.element as HTMLDialogElement).open).toBe(true)
-    expect(dialog.text()).toContain(action === 'contact' ? 'ติดต่อผู้ขาย' : 'รายงานประกาศ')
-    expect(dialog.get('textarea').attributes('required')).toBeDefined()
+    const form = wrapper.get('.class-workflow-form')
+    expect(wrapper.get('.class-workflow-header h1').text()).toContain(action === 'contact' ? 'ติดต่อผู้ลงประกาศ' : 'รายงานประกาศ')
+    expect(form.get('textarea').attributes('required')).toBeDefined()
+    if (action === 'contact') {
+      await form.get('input:not([readonly])').setValue('LINE sample contact')
+      await form.get('textarea').setValue('สอบถามรายละเอียดบัญชีตัวอย่าง')
+    } else {
+      await form.get('select').setValue('misleading')
+      await form.get('textarea').setValue('ข้อมูลตัวอย่างไม่ตรงกับรายการ')
+    }
+    await form.trigger('submit')
+    expect(wrapper.get('.class-workflow-status[role="status"]').exists()).toBe(true)
+    expect(api).not.toHaveBeenCalledWith(expect.stringMatching(/contact|report/), expect.anything())
     wrapper.unmount()
     wrapper = undefined
   })

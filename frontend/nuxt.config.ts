@@ -16,7 +16,7 @@ export default defineNuxtConfig({
   vite: { plugins: [tailwindcss()], ssr: { noExternal: ['vue-i18n', 'reka-ui', 'vue-sonner', '@radix-icons/vue'] } },
   // Windows without symlink privileges can run locally with installed dependencies.
   // Linux production builds retain Nitro's default dependency tracing.
-  nitro: { externals: { trace: process.platform !== 'win32' } },
+  nitro: { externals: { trace: process.platform !== 'win32', inline: ['@vue/shared', 'hookable'] } },
   routeRules: { '/th/account/**': { headers: { 'cache-control': 'no-store' } }, '/th/admin/**': { headers: { 'cache-control': 'no-store' } } },
   runtimeConfig: { socialoneApiOrigin: '', socialonePublicOrigin: '' },
   devServer: { host: '127.0.0.1', port: 5175 },

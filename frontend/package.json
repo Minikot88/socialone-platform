@@ -5,7 +5,7 @@
   "type": "module",
   "packageManager": "pnpm@11.25.0",
   "scripts": {
-    "dev": "nuxt dev --host 127.0.0.1",
+    "dev": "node --conditions=development ./node_modules/nuxt/bin/nuxt.mjs dev --host 127.0.0.1",
     "local:qa": "node scripts/local-frontend.mjs",
     "dev:v49": "vite --config vite.legacy.config.ts --mode v49 --host 127.0.0.1",
     "build": "nuxt build",

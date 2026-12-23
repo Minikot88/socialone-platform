@@ -121,7 +121,7 @@
   },
   {
     "id": 25,
-    "route": "/offers/gear",
+    "route": "/offers/gear?offer=101&view=stores",
     "coverage": "candidate"
   },
   {
@@ -156,7 +156,7 @@
   },
   {
     "id": 32,
-    "route": "/recovery",
+    "route": "/recovery#1234567890123456789012345678901234567890123",
     "coverage": "candidate"
   },
   {
@@ -171,7 +171,7 @@
   },
   {
     "id": 35,
-    "route": "/login",
+    "route": "/login?expired=1",
     "coverage": "candidate"
   },
   {

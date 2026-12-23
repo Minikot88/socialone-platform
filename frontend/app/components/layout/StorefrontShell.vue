@@ -394,7 +394,7 @@ function switchAuth() {
         :registering="registering"
         :busy="busy"
         :checked="session.checked"
-        :expired="session.expired"
+        :expired="session.expired || route.query.expired === '1'"
         :password-updated="route.query.updated === '1'"
         :error="error"
         :switch-to="credentialsSwitch"
