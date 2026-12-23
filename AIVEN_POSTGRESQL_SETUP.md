@@ -45,7 +45,7 @@ uv run --env-file .env uvicorn app.main:app --host 127.0.0.1 --port 8000
 
 ## Current rollout blockers
 
-The code supports the Aiven target with separate runtime/migration role guards, but no credential environment file or Aiven CA certificate was provided in this workspace, no Python test environment is installed here, and Docker/PostgreSQL are unavailable for the isolated rehearsal. Read-only checks confirm neither `socialone_app` nor `socialone_migrator` exists on Aiven. The live `socialone_db` was freshly checked and has only `public`, with no application tables, constraints or indexes. Therefore no connection, migration, seed, CRUD, or API integration was run against Aiven, and no claim of end-to-end acceptance is made. The existing Alembic migration chain remains the only executable schema; this change does not invent tables or seed accounts.
+The code supports the Aiven target with separate runtime/migration role guards. A Python 3.12 `.venv` is now prepared and focused configuration/model tests pass, but no valid credential file or Aiven CA certificate was supplied. Docker/PostgreSQL are unavailable for isolated rehearsal. Read-only checks confirm neither `socialone_app` nor `socialone_migrator` exists on Aiven. SQLAlchemy models and static Alembic revisions now cover all 17 namespace creations and 51 tables across six domains; Aiven `socialone_db` remains unchanged. No connection, applied migration, seed, CRUD, or API integration was run against Aiven.
 
 ## Acceptance snapshot — 2026-12-23
 
@@ -59,7 +59,8 @@ The code supports the Aiven target with separate runtime/migration role guards, 
 | Aiven least-privilege roles | BLOCKED | `socialone_app` and `socialone_migrator` are absent. `masteradmin` can create databases and objects in `public`; it is not used as runtime by the updated guard. |
 | Aiven network exposure | BLOCKED | Aiven IP filter includes `0.0.0.0/0` and `::/0`; no provider network setting was changed. |
 | Isolated PostgreSQL test database | BLOCKED | No local PostgreSQL binaries or reachable Docker daemon; no staging target credentials were supplied. |
-| Automated tests | NOT_RUN | Python 3.12 exists, but pytest and SQLAlchemy are not installed. Syntax compilation and diff checks only. |
-| Staging Alembic upgrade/downgrade, schema/FK/index/CRUD/API/concurrency/recovery | NOT_RUN | Requires accepted physical design and isolated PostgreSQL. |
+| Automated tests | PASS (focused) | 13 configuration/model tests pass in the project-local Python 3.12 environment. |
+| Offline Alembic SQL | PASS (offline) | Revisions 0033–0036 render with 17 schemas and 51 tables. |
+| Staging Alembic upgrade/downgrade, CRUD/API/concurrency/recovery | NOT_RUN | Requires isolated PostgreSQL. |
 | Aiven migration/seed/CRUD/API | NOT_RUN | Central database remains unchanged; migration gate stays disabled. |
 | Backup/restore acceptance | BLOCKED | Aiven lists a service backup, but no restore drill or source snapshot reconciliation was performed. |
