@@ -144,6 +144,17 @@ def health() -> Health:
     return Health(fixtures=fixture_mode())
 
 
+@app.get("/api/v1/health/database", response_model=Health)
+def database_health(request: Request) -> Health:
+    """Check PostgreSQL availability without exposing credentials or query details."""
+    try:
+        with request.app.state.engine.connect() as connection:
+            connection.execute(text("SELECT 1"))
+    except SQLAlchemyError:
+        raise HTTPException(503, "PostgreSQL ยังไม่พร้อม") from None
+    return Health(fixtures=fixture_mode())
+
+
 @app.get("/api/v1/ready", response_model=Health)
 def readiness(request: Request) -> Health:
     try:

@@ -4,6 +4,14 @@
 สถานะ PARTIAL บน main ใช้ Nuxt 4 ตามโครงสร้างอนุมัติ เพิ่ม workflow และหลักฐานทดสอบใน [Frontend acceptance](frontend/FRONTEND_COMPLETE_ACCEPTANCE_20261222.md) ผล layout ผ่าน 9,690 จาก 11,220 กรณี ยังขาด 1,530 กรณี ต้องตรวจ visual และ action ต่อ ไม่มีการเปลี่ยน Backend, Database หรือ Infrastructure
  SOCIALONE — MASTER DEVELOPMENT & ARCHITECTURE MIGRATION V4
 
+## Current backend/database decision — 2026-12-23
+
+Owner-authorized current backend stack is **Python 3.12, FastAPI, SQLAlchemy, Alembic and PostgreSQL on Aiven**. Do not change to NestJS or Prisma in this phase. The Aiven shared-development service is `socialone-postgres` and the target database is `socialone_db`. The backend reads credentials through local environment variables, verifies TLS with Aiven's CA, and keeps its HTTP listener on `127.0.0.1`. SQLAlchemy connection pooling defaults to `pool_size=3` plus `max_overflow=2`, with no more than five connections per process. Runtime and migration identities must be distinct; runtime credentials must use least privilege.
+
+The proposed logical database design lists 17 domain schemas and 130 candidate tables. This remains subject to physical-design review and mapping against the current Alembic history, source tables and API contracts; it does not itself authorize an Aiven schema change. Do not migrate or create objects in Aiven `socialone_db` until all of these gates pass: physical design accepted, isolated staging migration/recovery tested, backup and restore validated, and owner approval for the central database change. No reset, destructive DDL or test/demo financial data is permitted there.
+
+The older V4 and target-architecture statements below that propose a future NestJS/Prisma backend are retained as decision history. They are superseded for this current phase by this section. Current implementation and acceptance evidence are tracked in [Architecture](ARCHITECTURE.md) and [Aiven setup](AIVEN_POSTGRESQL_SETUP.md).
+
 ## Approved application structure — 2026-12-22
 
 [Target Architecture](SOCIALONE_TARGET_ARCHITECTURE_APPROVED.md) และ [Application Architecture](SOCIALONE_APPLICATION_ARCHITECTURE_APPROVED.md) เป็นข้อกำหนดที่ Owner อนุมัติแล้ว รอบนี้ดำเนินงานเฉพาะ Frontend และเอกสารควบคุม
