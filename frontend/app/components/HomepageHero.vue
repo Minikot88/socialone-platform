@@ -2,7 +2,7 @@
 import { motion } from 'motion-v'
 import { usePreferredReducedMotion } from '@vueuse/core'
 import { useHeroImage } from '../services/hero-image'
-import artwork from '../assets/v49/m03-hero.webp'
+import artwork from '../assets/v49/fantasy-hero.webp'
 import signature from '../assets/v49/socialone-signature-background.webp'
 
 const HeroImage = useHeroImage()
@@ -15,6 +15,7 @@ defineProps<{ image?: string | null; subtitle: string }>()
   <section class="homepage-hero" :data-motion="reducedMotion" :style="{ '--signature-art': 'url(' + signature + ')' }" data-hero-layout="responsive" aria-labelledby="homepage-title">
     <component :is="HeroImage" provider="passthrough" class="hero-artwork" :src="image || artwork" width="1536" height="1024" alt="" fetchpriority="high" />
     <motion.div class="homepage-hero-copy" :initial="reducedMotion === 'reduce' ? false : { opacity: 0.94, y: 3 }" :animate="{ opacity: 1, y: 0 }" :transition="{ duration: 0.22 }">
+      <p class="hero-eyebrow">🎮 SocialOne Marketplace</p>
       <h1 id="homepage-title"><slot /></h1>
       <p v-if="subtitle">{{ subtitle }}</p>
       <div class="homepage-hero-actions"><slot name="actions" /></div>
@@ -59,6 +60,7 @@ defineProps<{ image?: string | null; subtitle: string }>()
   mask-image: linear-gradient(to right, #000, transparent 80%);
 }
 .homepage-hero-copy > * { max-inline-size: min(100%, 48rem); }
+.hero-eyebrow { margin: 0; color: #d7ebff; font-size: .86rem; font-weight: 750; }
 .homepage-hero-copy h1 { font-size: clamp(30px, 3.7vw, 55px); line-height: 1.12; margin: 0; color: inherit; text-wrap: balance; overflow-wrap: anywhere; font-weight: 900; letter-spacing: -1.3px; text-shadow: 0 2px 13px #05183c70; }
 .homepage-hero-copy h1 :slotted(em) { color: #7cdfff; font-style: normal; }
 .homepage-hero-copy p { color: #e8f5ff; margin: 0; font-size: 17px; line-height: 1.5; }
@@ -68,6 +70,9 @@ defineProps<{ image?: string | null; subtitle: string }>()
 .homepage-hero .homepage-hero-actions :slotted(a:hover) { background: #174cbe; }
 .homepage-hero .homepage-hero-actions :slotted(a:focus-visible) { outline: 2px solid #abecff; outline-offset: 2px; }
 .homepage-hero:dir(rtl) .homepage-hero-actions :slotted(a) .lucide-arrow-right { transform: scaleX(-1); }
+.homepage-hero-copy :slotted(.hero-note-row) { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; color: #d8eaff; font-size: .86rem; }
+.homepage-hero-copy :slotted(.hero-note-row a) { color: inherit; text-decoration: none; }
+.homepage-hero-copy :slotted(.hero-note-row a:hover) { text-decoration: underline; }
 @media (max-width: 40rem) {
   .homepage-hero { min-block-size: 245px; border-radius: 16px; background-position: 62% center; }
   .homepage-hero::before { background: linear-gradient(90deg, #071c3ded, #082b64b0 48%, #071e4a35 90%); }

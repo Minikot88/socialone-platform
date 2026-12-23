@@ -6,6 +6,8 @@ import { fileURLToPath } from 'node:url'
 const frontendRoot = fileURLToPath(new URL('../', import.meta.url))
 
 export async function launchBrowser(browserType, engine, options = {}) {
+  const executablePath = process.env[`SOCIALONE_${engine.toUpperCase()}_EXECUTABLE_PATH`]
+  if (executablePath) options = { ...options, executablePath }
   if (engine !== 'firefox' || process.platform !== 'darwin') return browserType.launch(options)
 
   const appDataHome = mkdtempSync(join(resolve(frontendRoot, '../.local-tools'), 'firefox-appdata-'))

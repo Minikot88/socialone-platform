@@ -83,10 +83,13 @@ describe('five-market navigation', () => {
     try {
       expect(cards.findAll('nav a').map(link => link.attributes('href'))).toEqual([
         '/v4/th/games', '/v4/th/game-accounts', '/v4/th/offers/membership',
+        '/v4/th/mobile-topup', '/v4/th/prepaid-cards',
       ])
       websiteSettings.value = { ...settings, markets: { games: false, social: false, accounts: false, gear: false, membership: false } }
       await flushPromises()
-      expect(cards.find('nav').exists()).toBe(false)
+      expect(cards.findAll('nav a').map(link => link.attributes('href'))).toEqual([
+        '/v4/th/mobile-topup', '/v4/th/prepaid-cards',
+      ])
     } finally {
       cards.unmount()
       websiteSettings.value = settings

@@ -19,8 +19,10 @@ const styles = source('../app/assets/css/styles.css')
 const thaiStorefront = JSON.parse(source('../i18n/locales/th/storefront.json')) as Record<string, string>
 
 describe('P0 storefront design contracts', () => {
-  it('promotes the enabled game-accounts market from the homepage hero', () => {
-    expect(storefront).toMatch(/v-if="websiteSettings\.markets\.accounts" class="hero-secondary" to="\/game-accounts">\{\{ t\('common\.marketGameAccounts'\) \}\}/)
+  it('keeps one V49 game-topup hero action and the full market selector below it', () => {
+    expect(storefront).toContain("{{ t('common.marketTopup') }}")
+    expect(storefront).toContain('<HomepageMarketCards />')
+    expect(storefront).toMatch(/class="hero-note-row"[\s\S]*?to="\/help"/)
     expect(storefront).not.toMatch(/class="hero-secondary" to="\/shop"/)
     expect(thaiStorefront['001']).toBe('สำรวจตลาดไอดีเกม')
   })
@@ -76,7 +78,7 @@ describe('P0 storefront design contracts', () => {
   })
 
   it('uses the V49 home hero asset and sizing while retaining preview-local navigation', () => {
-    expect(homeHero).toContain("'../assets/v49/m03-hero.webp'")
+    expect(homeHero).toContain("'../assets/v49/fantasy-hero.webp'")
     expect(homeHero).toContain('socialone-signature-background.webp')
     expect(homeHero).toMatch(/\.homepage-hero\s*\{[^}]*min-block-size:\s*350px;/s)
     expect(homeHero).toMatch(/\.hero-artwork\s*\{[^}]*position:\s*absolute;[^}]*object-fit:\s*cover;/s)
