@@ -4,7 +4,7 @@
 -   Status: Target approved; implementation and production acceptance not verified.
 -   Project: `/Users/alongkot/git/socialone-platform` / `main`
 -   Governing master: `SOCIALONE_MASTER_V4.md` (do not create Master V5).
--   New implementation status: NOT_STARTED; current HEAD is the local foundation baseline.
+-   Development environment status: FOUNDATION_READY; business implementation and database engineering remain paused.
 -   Reference: https://socialone-marketplace-mockup.cuppedmonk4.chatgpt.site/
 
 ## 1. Architecture decision

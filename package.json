@@ -3,9 +3,23 @@
   "private": true,
   "packageManager": "pnpm@11.25.0",
   "engines": {
-    "node": ">=22"
+    "node": "^22.12.0 || ^24.11.0 || >=26.0.0"
   },
   "scripts": {
-    "validate:workspace": "node scripts/validate-workspace.mjs"
+    "build": "pnpm --recursive --if-present build",
+    "typecheck": "pnpm --filter @socialone/contracts build && pnpm --filter @socialone/shared build && pnpm --filter @socialone/config build && pnpm --filter @socialone/api-client build && pnpm --filter @socialone/backend typecheck && pnpm --filter @socialone/frontend typecheck",
+    "lint": "pnpm --recursive --if-present lint",
+    "test": "vitest run",
+    "test:frontend": "pnpm --filter @socialone/frontend test",
+    "test:e2e": "pnpm --filter @socialone/contracts build && pnpm --filter @socialone/shared build && pnpm --filter @socialone/config build && pnpm --filter @socialone/api-client build && playwright test",
+    "format:check": "prettier --check \"**/*.{js,mjs,cjs,ts,tsx,vue,json,yaml,yml}\""
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.1",
+    "eslint": "^10.4.0",
+    "prettier": "^3.6.2",
+    "typescript-eslint": "^8.47.0",
+    "vitest": "^5.1.0"
   }
 }

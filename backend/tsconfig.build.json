@@ -1,1 +1,5 @@
-{"extends":"./tsconfig.json","exclude":["node_modules","tests","dist"]}
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "noEmit": false, "declaration": true, "sourceMap": true },
+  "exclude": ["node_modules", "tests", "src/**/*.spec.ts", "dist"]
+}

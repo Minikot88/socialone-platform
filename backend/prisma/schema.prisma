@@ -1,11 +1,10 @@
 generator client {
-  provider = "prisma-client-js"
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
 }
 
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
-  schemas  = ["identity"]
 }
 
-// Foundation only. No application models or migrations are created in this phase.
+// Phase 01 tooling baseline only. No models, tables, seeds, or migrations are defined.

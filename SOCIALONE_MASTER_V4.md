@@ -4,9 +4,9 @@
 
 - Requirements approved: product requirements and V49 screen/action inventories are preserved under `references/requirements/`; provider and security requirements are preserved under `references/`.
 - Architecture approved: Nuxt 4 + Vue 3 + TypeScript frontend; NestJS + Fastify + TypeScript backend; Prisma ORM and Prisma Migrate; PostgreSQL; Redis/BullMQ; approved infrastructure direction and 29 business domain boundaries.
-- Repository foundation: pnpm monorepo skeleton with empty approved domain boundaries in the canonical root.
-- Implementation status: **NOT_STARTED**.
-- Testing status: foundation structure only; legacy test results are historical and do not validate this architecture.
+- Repository foundation: Nuxt 4/Vue 3 frontend, NestJS/Fastify API and worker entry points, Prisma 7 tooling, shared workspace packages, and loopback smoke-test setup in the canonical root. Business domain boundaries remain unimplemented.
+- Implementation status: **DEVELOPMENT_ENVIRONMENT_READY**; business features and database engineering are paused.
+- Testing status: foundation typecheck, lint, package builds, Prisma validation/generation, unit smoke tests and loopback HTTP smoke tests pass. Legacy test results remain historical and do not validate this architecture.
 - Production readiness: **NOT_READY**. No database, provider, deployment, or production authorization is implied.
 
 ## Governing documents
@@ -17,4 +17,4 @@ The historical 17-schema and 130-table inventory is a review input rather than a
 
 ## Development pause
 
-The clean architecture foundation is ready for owner review. Frontend, backend, database, provider integration and features remain paused pending explicit owner approval. Do not create Master V5.
+The development environment foundation is ready for owner review. Business frontend/backend work, database engineering, provider integration, migrations and features remain paused pending explicit owner approval. Do not create Master V5.
