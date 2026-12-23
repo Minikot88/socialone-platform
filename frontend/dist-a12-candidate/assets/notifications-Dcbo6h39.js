@@ -1,1 +1,0 @@
-export{$n as admin,er as bell,ir as default,tr as empty,nr as follow,rr as more,ar as preferences,or as refresh,sr as required,cr as saved,lr as unfollow,ur as unread}from"./locale-ar-CPKfz8w1.js";

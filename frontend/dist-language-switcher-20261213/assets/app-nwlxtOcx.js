@@ -1,1 +1,0 @@
-export{$c as default,el as paymentUnavailable}from"./locale-ar-D1geTCO1.js";

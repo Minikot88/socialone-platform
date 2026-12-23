@@ -1,1 +1,0 @@
-export{mt as default}from"./locale-fr-CITGfxYI.js";

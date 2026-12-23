@@ -1,6 +1,0 @@
-{
-  "unauthorized": "請登入後繼續。",
-  "forbidden": "此帳戶無權執行此操作。",
-  "rateLimited": "請求過多，請稍後再試。",
-  "conflict": "項目已變更或無法完成。請檢查詳情後再試。"
-}

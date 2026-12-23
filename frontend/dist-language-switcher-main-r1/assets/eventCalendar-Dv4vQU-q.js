@@ -1,1 +1,0 @@
-export{lr as default,ur as yearLabel}from"./locale-ar-BM0_mkVc.js";

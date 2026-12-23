@@ -1,1 +1,0 @@
-export{Zc as default,Qc as paymentUnavailable}from"./locale-zh-hant-C4HsAVEB.js";

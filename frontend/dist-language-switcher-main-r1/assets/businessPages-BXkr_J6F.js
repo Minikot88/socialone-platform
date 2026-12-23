@@ -1,1 +1,0 @@
-export{Ba as default,Va as page,Ha as saveFailure,Ua as saveSuccess}from"./locale-fr-Da1xJyJr.js";

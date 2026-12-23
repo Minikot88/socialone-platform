@@ -1,1 +1,0 @@
-export{el as default,tl as paymentUnavailable}from"./locale-zh-hant-8jVvnOle.js";

@@ -1,23 +1,11 @@
-# SocialOne
+# SocialOne Platform
 
-เปิด [SocialOne บนเครื่อง](http://localhost:8000/) จากหน้าแรกด้วย `start-local.bat` ใช้ Vue SSR, FastAPI และ PostgreSQL ใน Docker Desktop ส่วน [18014](http://127.0.0.1:18014/v4/) เก็บไว้ย้อนกลับเท่านั้น การทดสอบที่เขียนข้อมูลต้องใช้ [QA 18015](http://127.0.0.1:18015/v4/) ที่ตรวจตัวตนฐานแล้ว
+SocialOne is a TypeScript monorepo foundation for the approved marketplace architecture. Frontend and backend implementation status is **NOT_STARTED**.
 
-- [วิธีเปิด สำรองและย้อนกลับ](LOCAL_SETUP.md) และ [สถานะปัจจุบัน](PROJECT_STATUS.md)
-- [Master V4](SOCIALONE_MASTER_V4.md), [ทะเบียนเดิม](TASK_REGISTER.md) และ [ผลการทดสอบ](V4_EXECUTION_REPORT.md)
+- Frontend target: Nuxt 4, Vue 3 and TypeScript.
+- Backend target: NestJS with Fastify, TypeScript and Prisma.
+- Data target: PostgreSQL with Prisma Migrate as migration authority.
+- Background target: Redis and BullMQ.
+- Local services bind to loopback.
 
-## บันทึกระบบก่อนหน้า
-
-คำแนะนำ Demo และการเปิดระบบด้านล่างเป็นข้อมูลย้อนหลัง ใช้คู่มือปัจจุบันด้านบนสำหรับการตั้งค่าและทดสอบ
-
-## Reference UI และ Provider
-
-เปิด Dashboard ได้ที่ http://localhost:8000/ โดยใช้ TEST WALLET. การอ่าน 24Social เป็น opt-in และควบคุมจาก Provider API ในหน้าแอดมิน. [รายงานล่าสุด](REFERENCE_LIVE_REPORT.md) · [วิธีเปิดการอ่านจริง](API_INTEGRATION.md)
-
-
-## ทดลองเติมเกม
-
-เปิด Demo Admin → จัดการเกม → สร้าง Draft จำลอง ตั้งราคา และตรวจสิทธิ์เพื่อเผยแพร่ TEST MODE. จาก Demo ลูกค้าเลือก เติมเกม. [คู่มือ](GAME_TOPUP_REQUIREMENTS.md)
-
-## 24term API และราคาเกม
-
-ดู [API Reference](24TERM_API_REFERENCE.md), [Read-Only Setup](24TERM_API_INTEGRATION.md) และ [ผลทดสอบรอบล่าสุด](24TERM_TEST_REPORT.md). Admin มี Catalog, คูปอง, กำไรขั้นต่ำ, Provider Sync, รายการตรวจสอบ และบัญชี Provider แยกจาก Test Wallet. Live Order แสดงวงเงินส่งจริง 0 THB ใน Local.
+Start with [the Master V4](SOCIALONE_MASTER_V4.md), [the architecture docs](docs/INDEX.md), and preserved requirements under `references/`. This foundation does not connect to the real database, call providers, deploy, or claim legacy acceptance.

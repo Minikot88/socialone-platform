@@ -1,1 +1,0 @@
-export{_r as default}from"./locale-fr-CITGfxYI.js";

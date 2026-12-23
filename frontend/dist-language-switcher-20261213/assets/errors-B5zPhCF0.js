@@ -1,1 +1,0 @@
-export{Fr as conflict,Ir as default,Lr as forbidden,Rr as rateLimited,zr as unauthorized}from"./locale-ja-Bu_cdSYN.js";

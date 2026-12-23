@@ -1,1 +1,0 @@
-export{Qc as default,$c as paymentUnavailable}from"./locale-ms-BXFcTV4Y.js";

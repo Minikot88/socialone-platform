@@ -1,1 +1,0 @@
-export{Ns as default}from"./locale-vi-BFCIdWsu.js";

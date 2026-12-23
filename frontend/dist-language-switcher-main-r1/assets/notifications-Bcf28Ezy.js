@@ -1,1 +1,0 @@
-export{Wn as admin,Gn as bell,Yn as default,Kn as empty,qn as follow,Jn as more,Xn as preferences,Zn as refresh,Qn as required,$n as saved,er as unfollow,tr as unread}from"./locale-en-BN_EH8ZY.js";

@@ -1,1 +1,0 @@
-export{Zc as default,Qc as paymentUnavailable}from"./locale-ar-BC-biUT0.js";

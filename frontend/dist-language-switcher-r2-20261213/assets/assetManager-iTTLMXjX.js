@@ -1,1 +1,0 @@
-export{$c as default}from"./locale-zh-hans-BkIUxWCI.js";

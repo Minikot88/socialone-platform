@@ -1,1 +1,0 @@
-export{$f as default}from"./locale-vi-BiC1587Q.js";

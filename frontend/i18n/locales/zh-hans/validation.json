@@ -1,7 +1,0 @@
-{
-  "required": "请填写此项。",
-  "email": "请输入有效的电子邮件地址。",
-  "invalid": "请检查输入的值。",
-  "passwordMismatch": "两次输入的密码不一致。",
-  "minimumLength": "请至少输入 {count} 个字符。"
-}

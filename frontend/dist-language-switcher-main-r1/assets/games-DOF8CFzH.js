@@ -1,1 +1,0 @@
-export{Yn as default}from"./locale-vi-CLUVXetx.js";

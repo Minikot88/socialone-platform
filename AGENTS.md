@@ -1,13 +1,24 @@
+# Repository Instructions
 
+## Canonical workspace
 
+The only active project root is `/Users/alongkot/git/socialone-platform` on `main`. Before repository work and before edits, verify `pwd -P`, `git rev-parse --show-toplevel`, `git branch --show-current`, remote, status and worktrees. Stop on a mismatch. Do not create a branch/worktree, push or deploy unless the owner separately authorizes it. Preserve `.git` and Git history.
 
-## Project boundary: Social Studio Local
+## Authority order
 
-This is an independent local prototype and is unrelated to organizational server infrastructure. Its Python loopback application server and SQLite database are components of this project only. Do not import another project's server inventory, SSH key or path, credentials, access profile, server-service skill, runtime evidence, or approval state. Use the optional 24Social integration only within the documented read-only scope and with authorization for that task. Keep the app bound to `127.0.0.1`; do not expose it to the Internet.
+1. The latest direct owner directive.
+2. This file and `SOCIALONE_MASTER_V4.md`.
+3. `docs/architecture/TARGET_ARCHITECTURE.md` and `APPLICATION_ARCHITECTURE.md`.
+4. `docs/database/` and remaining canonical docs under `docs/`.
+5. Requirements and design references under `references/`.
 
-## SocialOne approved architecture
+Target architecture is Nuxt 4/Vue 3/TypeScript and NestJS/Fastify/TypeScript/Prisma with PostgreSQL, Redis/BullMQ and the approved infrastructure direction across 14 domains. Do not reintroduce FastAPI, SQLAlchemy, Alembic, Celery or Python as application backend. New implementation status is NOT_STARTED.
 
-The approved technical and application targets are recorded in `SOCIALONE_TARGET_ARCHITECTURE_APPROVED.md` and `SOCIALONE_APPLICATION_ARCHITECTURE_APPROVED.md`. Follow `SOCIALONE_MASTER_V4.md` and the migration mapping in `ARCHITECTURE.md`. Nuxt file routes compose features under `frontend/app`; use the HTTP adapter for server contracts and loopback-only fixtures for local testing. Preserve V49 canonical IDs and existing data. Backend, database, provider and infrastructure changes require a separately authorized execution scope. No Master V5, push or deployment in the current phase.
+## Project boundary and safety
+
+SocialOne is an independent local prototype unrelated to organizational infrastructure. Keep local services on `127.0.0.1`. Never import another project’s server, credentials, access profile, skills or runtime evidence. Do not connect to or alter Aiven `socialone_db`, call provider mutations, migrate or seed a database, push, deploy, or start feature implementation without separate owner authorization.
+
+Preserve approved assets, canonical V49 screen/action IDs, requirements, provider specifications and database design as reference material. Legacy acceptance is historical evidence only.
 
 <!-- BEGIN KIMMIZO MANAGED BLOCK v1.0.0 checksum:ee8f675213f6199ccb786ef960240738929190d735849e5106ed064f554fcd8b -->
 ## เลขาคิม (Kimmizo v1)

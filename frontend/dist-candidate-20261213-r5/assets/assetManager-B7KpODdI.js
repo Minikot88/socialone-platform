@@ -1,1 +1,0 @@
-export{Zc as default}from"./locale-es-DOYlNNVV.js";

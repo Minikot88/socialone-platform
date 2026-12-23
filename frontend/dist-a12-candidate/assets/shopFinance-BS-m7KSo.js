@@ -1,1 +1,0 @@
-export{Ot as default}from"./locale-vi--SZykozF.js";

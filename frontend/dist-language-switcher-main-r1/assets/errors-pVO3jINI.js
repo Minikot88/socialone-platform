@@ -1,1 +1,0 @@
-export{wr as conflict,Tr as default,Er as forbidden,Dr as rateLimited,Or as unauthorized}from"./locale-en-BN_EH8ZY.js";

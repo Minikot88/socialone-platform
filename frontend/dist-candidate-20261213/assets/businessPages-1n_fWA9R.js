@@ -1,1 +1,0 @@
-export{Kc as default,qc as page,Jc as saveFailure,Yc as saveSuccess}from"./locale-de-Bh5jKctL.js";

@@ -1,1 +1,0 @@
-export{dr as conflict,fr as default,pr as forbidden,mr as rateLimited,hr as unauthorized}from"./locale-ar-BM0_mkVc.js";

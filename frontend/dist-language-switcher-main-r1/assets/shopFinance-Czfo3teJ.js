@@ -1,1 +1,0 @@
-export{St as default}from"./locale-vi-CLUVXetx.js";

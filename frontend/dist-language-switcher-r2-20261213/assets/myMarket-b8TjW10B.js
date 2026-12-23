@@ -1,1 +1,0 @@
-export{fr as default}from"./locale-vi-BZmdGc6F.js";

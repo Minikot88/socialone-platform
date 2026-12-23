@@ -1,1 +1,0 @@
-export{Ni as default}from"./locale-pt-BN0Bb7eL.js";

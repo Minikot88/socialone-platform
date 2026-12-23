@@ -1,1 +1,0 @@
-export{lr as default,ur as yearLabel}from"./locale-zh-hant-Bf-J99is.js";

@@ -1,1 +1,0 @@
-export{Ms as default}from"./locale-es-DOYlNNVV.js";

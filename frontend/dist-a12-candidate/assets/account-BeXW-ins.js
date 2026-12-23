@@ -1,1 +1,0 @@
-export{Qf as default}from"./locale-ko-Bib0otak.js";

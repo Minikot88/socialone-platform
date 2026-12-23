@@ -1,1 +1,0 @@
-export{dr as default}from"./locale-fr-DtMfa_sj.js";

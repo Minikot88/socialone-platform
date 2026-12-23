@@ -1,1 +1,0 @@
-export{o as default,t as email,n as invalid,r as minimumLength,i as passwordMismatch,a as required}from"./locale-fr-Da1xJyJr.js";

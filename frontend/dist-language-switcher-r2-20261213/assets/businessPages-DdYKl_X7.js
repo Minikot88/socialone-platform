@@ -1,1 +1,0 @@
-export{Yc as default,Xc as page,Zc as saveFailure,Qc as saveSuccess}from"./locale-id-4d-5ZhMF.js";

@@ -1,1 +1,0 @@
-export{Sr as default,Cr as yearLabel}from"./locale-en-BN_EH8ZY.js";

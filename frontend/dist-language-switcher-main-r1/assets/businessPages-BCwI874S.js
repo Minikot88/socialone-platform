@@ -1,1 +1,0 @@
-export{xc as default,Sc as page,Cc as saveFailure,wc as saveSuccess}from"./locale-en-BN_EH8ZY.js";

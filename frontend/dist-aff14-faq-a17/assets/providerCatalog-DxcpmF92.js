@@ -1,1 +1,0 @@
-export{Zn as default}from"./locale-fr-DtMfa_sj.js";

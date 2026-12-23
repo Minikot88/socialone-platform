@@ -1,1 +1,0 @@
-export{qc as default,Jc as page,Yc as saveFailure,Xc as saveSuccess}from"./locale-es-DOYlNNVV.js";

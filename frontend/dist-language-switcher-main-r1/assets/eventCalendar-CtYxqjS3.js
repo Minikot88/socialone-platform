@@ -1,1 +1,0 @@
-export{lr as default,ur as yearLabel}from"./locale-ja-BrQ_CQnE.js";

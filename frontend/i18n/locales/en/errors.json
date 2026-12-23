@@ -1,6 +1,0 @@
-{
-  "unauthorized": "Sign in to continue.",
-  "forbidden": "Your account cannot perform this action.",
-  "rateLimited": "Too many requests. Try again later.",
-  "conflict": "The item changed or could not be completed. Review the details and try again."
-}

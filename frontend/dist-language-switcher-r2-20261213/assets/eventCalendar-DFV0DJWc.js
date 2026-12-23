@@ -1,1 +1,0 @@
-export{Pr as default,Fr as yearLabel}from"./locale-zh-hans-BkIUxWCI.js";

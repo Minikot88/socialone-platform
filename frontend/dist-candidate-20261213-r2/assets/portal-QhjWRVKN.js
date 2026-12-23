@@ -1,1 +1,0 @@
-export{Zn as default}from"./locale-fr-D_DM0GkB.js";

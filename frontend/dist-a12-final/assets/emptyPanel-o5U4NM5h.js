@@ -1,1 +1,0 @@
-export{Br as default}from"./locale-de-GUdsCJUN.js";
