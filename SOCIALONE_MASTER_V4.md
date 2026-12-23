@@ -3,7 +3,7 @@
 ## Project status
 
 - Requirements approved: product requirements and V49 screen/action inventories are preserved under `references/requirements/`; provider and security requirements are preserved under `references/`.
-- Architecture approved: Nuxt 4 + Vue 3 + TypeScript frontend; NestJS + Fastify + TypeScript backend; Prisma ORM and Prisma Migrate; PostgreSQL; Redis/BullMQ; approved infrastructure direction across 14 technology domains.
+- Architecture approved: Nuxt 4 + Vue 3 + TypeScript frontend; NestJS + Fastify + TypeScript backend; Prisma ORM and Prisma Migrate; PostgreSQL; Redis/BullMQ; approved infrastructure direction and 29 business domain boundaries.
 - Repository foundation: pnpm monorepo skeleton with empty approved domain boundaries in the canonical root.
 - Implementation status: **NOT_STARTED**.
 - Testing status: foundation structure only; legacy test results are historical and do not validate this architecture.

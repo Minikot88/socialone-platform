@@ -1,3 +1,5 @@
+> Provider API and requirement reference only. This document does not authorize provider calls, live reads, business logic, migrations, or legacy implementation in the paused phase.
+
 # 24Term Provider Specification
 
 Status: preserved requirements and provider API reference. Runtime reports and prior acceptance are historical evidence only; they do not authorize provider calls or claim the new implementation is complete.
@@ -55,7 +57,7 @@ Error มี `error` แม้บางกรณี HTTP สำเร็จ. ส
 - เว็บไซต์ลูกค้าระบุฟังก์ชันตรวจชื่อผู้เล่น ส่วน Developer ไม่มี endpoint ยืนยันชื่อหรือ Server ID. Cashcard reseller, refill, refill status และ cancel ระบุว่าไม่รองรับ. Webhook/เพิ่ม rate limit ให้ติดต่อทีมงาน. Sandbox, reference lookup และ webhook contract ยัง NOT_VERIFIED.
 - ชื่อเกมและภาพในเว็บมีสิทธิ์ของเจ้าของที่เกี่ยวข้อง. ระบบเผยแพร่เฉพาะ URL HTTPS host ที่อนุญาตและภาพที่ Owner บันทึกหลักฐานสิทธิ์ทีละเกม.
 
-[API Coverage Matrix](24TERM_API_COVERAGE_MATRIX.md) · [Error Codes](24TERM_ERROR_CODES.md) · [Lifecycle](24TERM_ORDER_LIFECYCLE.md)
+API Coverage Matrix · Error Codes · Lifecycle
 
 ---
 
@@ -116,7 +118,7 @@ try {
 - SOCIALONE_24TERM_LEGACY_REQUESTS_PER_MINUTE ค่าเริ่มต้นและเพดาน 50 ต่อ process
 - Legacy Preview เปิดจาก Admin หลังตั้ง read opt-in. ข้อมูล Legacy ใช้ตรวจการเชื่อมต่อโดยไม่ import ต้นทุนทับ v1
 
-ดู [Reference](24TERM_API_REFERENCE.md), [Coverage](24TERM_API_COVERAGE_MATRIX.md) และ [ผลทดสอบ](24TERM_TEST_REPORT.md).
+ดู Reference, Coverage และ ผลทดสอบ.
 
 ---
 
@@ -185,20 +187,20 @@ Provider ledger, Test Wallet, balance cache ของแต่ละ Provider �
 
 ## หลักฐานการอ่านจริง 14 ธันวาคม 2569
 
-- v1 อ่าน `products` และ `products/detail` ได้ 62 เกม 660 แพ็กเกจ มีแพ็กเกจใน 55 เกม และพบข้อมูลอ้างอิงภาพ 62 เกม ตัวนำเข้า QA ปฏิเสธ snapshot นี้เพราะเกมที่เคยมีแพ็กเกจขาดไปจากชุดที่มีแพ็กเกจ Source ที่ตรวจแล้วให้ Main และ manual sync รักษาชุดเดิมเมื่อพบกรณีดังกล่าวเช่นกัน [หลักฐานอ่านจริง](reports/private/provider-api-continuation-20261214/live-24term.json) [หลักฐาน QA](reports/private/provider-api-continuation-20261214/qa-live-catalog.log)
+- v1 อ่าน `products` และ `products/detail` ได้ 62 เกม 660 แพ็กเกจ มีแพ็กเกจใน 55 เกม และพบข้อมูลอ้างอิงภาพ 62 เกม ตัวนำเข้า QA ปฏิเสธ snapshot นี้เพราะเกมที่เคยมีแพ็กเกจขาดไปจากชุดที่มีแพ็กเกจ Source ที่ตรวจแล้วให้ Main และ manual sync รักษาชุดเดิมเมื่อพบกรณีดังกล่าวเช่นกัน หลักฐานอ่านจริง หลักฐาน QA
 - เอกสาร v1 ระบุว่าใช้ `reference` เดิมแล้วได้รับรายการเดิมใน `DUPLICATE_REFERENCE` และระบุว่าการตอบ `TOPUP_ERROR` อาจมีรายการที่ตัดยอดแล้วและต้องติดตามด้วย ID คำขอ `topup` ไม่มีฟิลด์จำกัดราคาสูงสุด ราคาที่ใช้ตัดเงินจริงอยู่ในผล Order จึงคงสถานะพักรายการจริงไว้ ระบุรายการและวงเงินก่อนทดสอบเมื่อมีกลไกคุมวงเงินที่ยืนยันได้ [24term Developer](https://24term.in.th/en/developer/)
-- การทดสอบ fixture ครอบคลุม checkout แบบจำลอง คำขอซ้ำ การอ่านสถานะออเดอร์ที่รู้ ID การกระทบยอด debit/refund การตอบกลับกำกวม และการรักษา catalog เมื่อเกมเดิมหายหรือไม่มีแพ็กเกจ สิทธิ์ตรวจออเดอร์จริงยังไม่มี และไม่มีการสร้างออเดอร์จริงรอบนี้ [ผลทดสอบ](reports/private/provider-api-continuation-20261214/provider-focused-retry.log)
+- การทดสอบ fixture ครอบคลุม checkout แบบจำลอง คำขอซ้ำ การอ่านสถานะออเดอร์ที่รู้ ID การกระทบยอด debit/refund การตอบกลับกำกวม และการรักษา catalog เมื่อเกมเดิมหายหรือไม่มีแพ็กเกจ สิทธิ์ตรวจออเดอร์จริงยังไม่มี และไม่มีการสร้างออเดอร์จริงรอบนี้ ผลทดสอบ
 
 ## หลักฐานการอ่านจริง 12 ธันวาคม 2569
 
-ยืนยันการอ่าน 5 จาก 12 กรณีในตารางเดิม รอบนี้อ่านจากโฮสต์แล้วนำเฉพาะแค็ตตาล็อกเข้า QA 18015 ผ่าน [ตัวนำเข้า](scripts/qa_catalog_sync.py) ระบบเว็บแยกอยู่บน loopback และปิดการเรียกผู้ให้บริการ การสั่งซื้อและรับเงินจริงยังปิดอยู่
+ยืนยันการอ่าน 5 จาก 12 กรณีในตารางเดิม รอบนี้อ่านจากโฮสต์แล้วนำเฉพาะแค็ตตาล็อกเข้า QA 18015 ผ่าน ตัวนำเข้า ระบบเว็บแยกอยู่บน loopback และปิดการเรียกผู้ให้บริการ การสั่งซื้อและรับเงินจริงยังปิดอยู่
 
-- [v1](reports/private/real-first-1212/sync3.jsonl) พบ 62 เกม แพ็กเกจ 662 รายการใน 56 เกม โดย 6 เกมไม่มีแพ็กเกจ ยังไม่อนุมัติราคาขาย
-- [v2](reports/private/real-first-1212/term-v2.json) อ่าน 662 บริการ 49 หมวด รหัสแพ็กเกจ v1 ต้องจับคู่กับเกม [ตรวจรหัส](reports/private/real-first-1212/term-crosscheck.json) แล้วไม่รวมราคาข้ามรุ่นโดยอาศัยเลขรหัสอย่างเดียว
-- [ผลการอ่านยอดทั้งสองรุ่นและ Legacy](reports/private/real-first-1212/term-api-check.json) ตรวจเฉพาะความสำเร็จและสกุลเงิน ไม่มีมูลค่ายอดเหลือหรือคีย์ในรายงาน Legacy คืน ProviderError จึงไม่เลือกเกมไปอ่านรายละเอียด การตอบ HTTP 403 เป็นหลักฐานเก่า
+- v1 พบ 62 เกม แพ็กเกจ 662 รายการใน 56 เกม โดย 6 เกมไม่มีแพ็กเกจ ยังไม่อนุมัติราคาขาย
+- v2 อ่าน 662 บริการ 49 หมวด รหัสแพ็กเกจ v1 ต้องจับคู่กับเกม ตรวจรหัส แล้วไม่รวมราคาข้ามรุ่นโดยอาศัยเลขรหัสอย่างเดียว
+- ผลการอ่านยอดทั้งสองรุ่นและ Legacy ตรวจเฉพาะความสำเร็จและสกุลเงิน ไม่มีมูลค่ายอดเหลือหรือคีย์ในรายงาน Legacy คืน ProviderError จึงไม่เลือกเกมไปอ่านรายละเอียด การตอบ HTTP 403 เป็นหลักฐานเก่า
 - ไม่มีเลขคำสั่งซื้อเดิมที่ระบุสิทธิ์ให้ตรวจ จึงไม่มีการเรียก status หรือสร้างคำสั่งซื้อเพื่อทดสอบ
 
-แหล่งข้อมูล [Developer 24term](https://24term.in.th/developer#quickstart) ตรวจ 9 ธ.ค. 2569. ฟิลด์และขีดจำกัดรายกรณีอยู่ใน [API Reference](24TERM_API_REFERENCE.md) และสถานะทุก error อยู่ใน [Error Codes](24TERM_ERROR_CODES.md).
+แหล่งข้อมูล [Developer 24term](https://24term.in.th/developer#quickstart) ตรวจ 9 ธ.ค. 2569. ฟิลด์และขีดจำกัดรายกรณีอยู่ใน API Reference และสถานะทุก error อยู่ใน Error Codes.
 
 | API | กรณี | โค้ดที่ใช้ได้ใน SocialOne | หลักฐาน Local | Live |
 |---|---|---|---|---|
@@ -435,6 +437,6 @@ The direct browser fetch exposed a shorter JavaScript fallback; indexed full dev
 
 ## Complete 24TERM Addendum — 9 ธ.ค. 2569
 
-ตรวจ Developer ทั้งหน้าและเทียบข้อกำหนดใหม่กับ [API Reference](24TERM_API_REFERENCE.md). ขอบเขต Local รวม v1 read, v2 compatibility read, Legacy preview, v1/v2 purchase contracts, Sync เต็มและรายเกม, Scheduled Sync, รูปที่ Owner ตรวจสิทธิ์, pricing, Test Wallet, receipt, notifications, Admin Audit, polling และกระทบยอด. Runtime อนุญาตการอ่าน 10 จาก 12 กรณี และมี Local contract fixtures ครบ 12 จาก 12 กรณีตามวิธีนับใน [Coverage Matrix](24TERM_API_COVERAGE_MATRIX.md).
+ตรวจ Developer ทั้งหน้าและเทียบข้อกำหนดใหม่กับ API Reference. ขอบเขต Local รวม v1 read, v2 compatibility read, Legacy preview, v1/v2 purchase contracts, Sync เต็มและรายเกม, Scheduled Sync, รูปที่ Owner ตรวจสิทธิ์, pricing, Test Wallet, receipt, notifications, Admin Audit, polling และกระทบยอด. Runtime อนุญาตการอ่าน 10 จาก 12 กรณี และมี Local contract fixtures ครบ 12 จาก 12 กรณีตามวิธีนับใน Coverage Matrix.
 
-ยืนยันราคาเท่าที่ Provider เปิดเผยและตรวจยอดก่อนบันทึก held approval. Controlled Live Purchase ยังคง DISABLED. เอกสารปัจจุบันไม่ได้ระบุการล็อกต้นทุนหรือเพดานตัดจริง. Local tests ผ่าน 42/42. Live Read-Only ยัง NOT_VERIFIED และ Local Acceptance HOLD ตาม [รายงาน Complete 24TERM](24TERM_TEST_REPORT.md).
+ยืนยันราคาเท่าที่ Provider เปิดเผยและตรวจยอดก่อนบันทึก held approval. Controlled Live Purchase ยังคง DISABLED. เอกสารปัจจุบันไม่ได้ระบุการล็อกต้นทุนหรือเพดานตัดจริง. Local tests ผ่าน 42/42. Live Read-Only ยัง NOT_VERIFIED และ Local Acceptance HOLD ตาม รายงาน Complete 24TERM.

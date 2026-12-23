@@ -1,3 +1,5 @@
+> Historical acceptance record for the retired implementation. All PASS claims below refer only to that old runtime and are not evidence about the approved Nuxt/Nest foundation. Do not use this document to reintroduce Python, SQLite, Alembic, Celery or legacy backend implementation.
+
 # SocialOne Admin Center
 
 หน้า Admin อยู่ที่ `/v4/th/admin` ใน V4 และอ่านข้อมูลจาก PostgreSQL ผ่าน API ตามสิทธิ์ของบัญชี หน้าจัดการเฉพาะทาง เช่น สต็อก เนื้อหา SEO และ Support เปิดได้จากเมนูที่เกี่ยวข้อง

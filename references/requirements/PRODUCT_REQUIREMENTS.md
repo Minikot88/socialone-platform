@@ -1,6 +1,8 @@
+> Historical V3 requirements retained for traceability. Current scope and authority are defined by [Master V4](../../SOCIALONE_MASTER_V4.md) and the approved architecture.
+
 # Requirements
 
-[Master V4](SOCIALONE_MASTER_V4.md) ใช้กับงานปัจจุบัน รวม phased migration, Local Adoption และเกณฑ์ทดสอบใหม่ ข้อกำหนด V3 ด้านล่างเก็บไว้ตรวจสอบฟังก์ชันที่ต้องรักษา [สถานะเกณฑ์ V4](TASK_REGISTER.md)
+[Master V4](../../SOCIALONE_MASTER_V4.md) ใช้กับงานปัจจุบัน รวม phased migration, Local Adoption และเกณฑ์ทดสอบใหม่ ข้อกำหนด V3 ด้านล่างเก็บไว้ตรวจสอบฟังก์ชันที่ต้องรักษา [สถานะเกณฑ์ V4](../../SOCIALONE_MASTER_V4.md)
 
 V3 §4 กำหนดให้สำรวจเว็บไซต์ต้นแบบและบันทึกหลักฐาน §5 กำหนดให้สำรองและทดสอบ baseline §6–13 ครอบคลุม UI, Customer/Admin, SQLite, Provider, Payment และความปลอดภัย §14–16 ครอบคลุมการทดสอบ เอกสาร และสถานะรายงาน
 

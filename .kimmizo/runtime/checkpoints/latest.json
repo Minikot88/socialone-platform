@@ -1,13 +1,22 @@
 {
   "schema_version": 1,
-  "task": "socialone-clean-architecture-reset",
-  "phase": "foundation-created",
+  "task": "socialone-final-foundation-audit",
+  "phase": "foundation-audit-pre-commit",
   "executor": "main-task",
   "model": "not-exposed-by-host",
   "reasoning": "not-exposed-by-host",
   "branch": "main",
   "scope": "canonical-root-only",
-  "recovery_point": "/private/tmp/socialone-clean-reset-20261223",
+  "base_commit": "f71900bb5ee14c5496769f9b19870fa4e75056da",
+  "permanent_recovery": "/Users/alongkot/.codex/recovery/socialone-platform-foundation-audit-20261223",
+  "preserve_worktrees": [
+    "152b (active node_repl working directory)",
+    "4f18 (local .env plus 67,907 ignored files)"
+  ],
   "implementation_status": "NOT_STARTED",
-  "next": "run reset-only validation, commit locally, pause for owner approval"
+  "next": "commit local audit, create and verify permanent all-refs recovery bundle, remove only clean inactive worktrees, report partial owner review",
+  "removed_worktrees": [
+    "4474 (clean; no ignored or untracked files; no unique commits; no open file handles)",
+    "f91e (clean; no ignored or untracked files; no unique commits; no open file handles)"
+  ]
 }

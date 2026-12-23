@@ -1,22 +1,47 @@
 {
-  "domains": [],
-  "git_commit_count": 0,
-  "git_repository": false,
+  "domains": [
+    "auth",
+    "users",
+    "access-control",
+    "catalog",
+    "pricing",
+    "game-topup",
+    "social-services",
+    "game-accounts",
+    "gaming-gear",
+    "memberships",
+    "mobile-topup",
+    "prepaid-cards",
+    "activities",
+    "favorites",
+    "cart",
+    "checkout",
+    "orders",
+    "payments",
+    "wallet",
+    "ledger",
+    "refunds",
+    "receipts",
+    "providers",
+    "notifications",
+    "support",
+    "admin",
+    "reports",
+    "audit",
+    "reconciliation"
+  ],
+  "git_commit_count": 32,
+  "git_repository": true,
   "language_file_counts": {
-    "javascript": 49,
-    "python": 197,
-    "typescript": 4
+    "javascript": 0,
+    "typescript": 10,
+    "vue": 2
   },
   "languages": [
-    "python",
-    "javascript",
-    "typescript"
+    "typescript",
+    "vue"
   ],
   "name": "socialone-platform",
   "schema_version": 1,
-  "tier2_recommendations": [
-    "sites",
-    "build-web-apps",
-    "agent-browser"
-  ]
+  "tier2_recommendations": []
 }
