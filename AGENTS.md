@@ -18,6 +18,8 @@ Target architecture is Nuxt 4/Vue 3/TypeScript and NestJS/Fastify/TypeScript/Pri
 
 SocialOne is an independent project unrelated to organizational infrastructure. Keep any local services on `127.0.0.1`. Never import another project’s server, credentials, access profile, skills or runtime evidence. Owner-authorized development may connect to and migrate Aiven `socialone_db` through the approved service with verified TLS, a confirmed recovery point, and current migration approval. The owner has approved `masteradmin` as a development-only runtime and migration exception; store its credentials only in ignored local environment files and do not use this exception for Production. Do not bypass role-management controls, run destructive tests or seeds on Aiven, push, or deploy without separate owner authorization. Direct Aiven migration approval is recorded in `SOCIALONE_MASTER_V4.md`.
 
+Backend Phase 05 is owner-authorized against the existing Aiven schema. Email delivery is only for account verification and password recovery/reset. Authentication uses username/email plus password, verified email, TOTP/recovery codes, and server-side sessions. Google/Facebook login is `DEFERRED_POST_PRODUCTION_ACCEPTANCE`; keep both flags false and do not add OAuth routes or UI until separately authorized. Do not change Aiven schema in this phase. Passkeys remain blocked pending a narrowly scoped schema migration for WebAuthn counters/transports/device state.
+
 Preserve approved assets, canonical V49 screen/action IDs, requirements, provider specifications and database design as reference material. Legacy acceptance is historical evidence only.
 
 <!-- BEGIN KIMMIZO MANAGED BLOCK v1.0.0 checksum:ee8f675213f6199ccb786ef960240738929190d735849e5106ed064f554fcd8b -->

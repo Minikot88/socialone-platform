@@ -14,19 +14,39 @@ export class ApiRequestError extends Error {
 
 export function createApiClient({ baseUrl, fetcher = fetch }: ApiClientOptions) {
   const base = baseUrl.replace(/\/$/, '');
+  const csrfToken = () => typeof document === 'undefined' ? undefined : document.cookie.split(';').map((value) => value.trim()).find((value) => value.startsWith('csrf_token='))?.slice('csrf_token='.length);
+  async function requestJson<T>(path: string, init: RequestInit): Promise<T> {
+    const response = await fetcher(new URL(path.replace(/^\//, ''), `${base}/`), {
+      ...init,
+      credentials: 'include',
+      headers: { accept: 'application/json', ...init.headers },
+    });
+    if (!response.ok) {
+      const payload: unknown = await response.json().catch(() => null);
+      const error = apiErrorSchema.safeParse(payload);
+      throw new ApiRequestError(response.status, error.success ? error.data.error.message : `Request failed (${response.status})`, error.success ? error.data.requestId : undefined);
+    }
+    if (response.status === 204) return undefined as T;
+    return await response.json() as T;
+  }
+  function statefulHeaders(headers?: HeadersInit): Headers {
+    const merged = new Headers(headers);
+    const token = csrfToken();
+    if (token) merged.set('x-csrf-token', token);
+    return merged;
+  }
   return {
     async getJson<T>(path: string, init?: RequestInit): Promise<T> {
-      const response = await fetcher(new URL(path.replace(/^\//, ''), `${base}/`), {
-        ...init,
-        method: 'GET',
-        headers: { accept: 'application/json', ...init?.headers },
-      });
-      if (!response.ok) {
-        const payload: unknown = await response.json().catch(() => null);
-        const error = apiErrorSchema.safeParse(payload);
-        throw new ApiRequestError(response.status, error.success ? error.data.message : `Request failed (${response.status})`, error.success ? error.data.requestId : undefined);
-      }
-      return await response.json() as T;
+      return requestJson<T>(path, { ...init, method: 'GET' });
+    },
+    postJson<TInput, TOutput>(path: string, body: TInput): Promise<TOutput> {
+      return requestJson<TOutput>(path, { method: 'POST', headers: statefulHeaders({ 'content-type': 'application/json' }), body: JSON.stringify(body) });
+    },
+    patchJson<TInput, TOutput>(path: string, body: TInput): Promise<TOutput> {
+      return requestJson<TOutput>(path, { method: 'PATCH', headers: statefulHeaders({ 'content-type': 'application/json' }), body: JSON.stringify(body) });
+    },
+    deleteJson<TOutput>(path: string): Promise<TOutput> {
+      return requestJson<TOutput>(path, { method: 'DELETE', headers: statefulHeaders() });
     },
   };
 }

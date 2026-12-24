@@ -4,6 +4,13 @@ import { LoggerModule } from 'nestjs-pino';
 import { environmentSchema } from './config/environment.schema.js';
 import { HealthController } from './health/health.controller.js';
 import { DatabaseModule } from './infrastructure/database/database.module.js';
+import { AccessControlModule } from './modules/access-control/access-control.module.js';
+import { MasterDataModule } from './modules/master-data/master-data.module.js';
+import { AuthModule } from './modules/auth/auth.module.js';
+import { UsersModule } from './modules/users/users.module.js';
+import { AuditModule } from './modules/audit/audit.module.js';
+import { AdminModule } from './modules/admin/admin.module.js';
+import { SystemModule } from './modules/system/system.module.js';
 
 @Module({
   imports: [
@@ -11,10 +18,17 @@ import { DatabaseModule } from './infrastructure/database/database.module.js';
     LoggerModule.forRoot({
       pinoHttp: {
         level: process.env.LOG_LEVEL ?? 'info',
-        redact: { paths: ['req.headers.authorization', 'req.headers.cookie'], censor: '[REDACTED]' },
+        redact: { paths: ['req.headers.authorization', 'req.headers.cookie', 'req.headers.x-csrf-token', 'req.headers.x-api-key', 'res.headers.set-cookie'], censor: '[REDACTED]' },
       },
     }),
     DatabaseModule,
+    AccessControlModule,
+    MasterDataModule,
+    AuthModule,
+    UsersModule,
+    AuditModule,
+    AdminModule,
+    SystemModule,
   ],
   controllers: [HealthController],
 })
