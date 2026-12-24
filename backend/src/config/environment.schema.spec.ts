@@ -35,4 +35,11 @@ describe('environment security validation', () => {
     expect(environmentSchema.safeParse({ ...validEnvironment(), MARKETPLACE_CONTACT_ENCRYPTION_KEY: key }).success).toBe(true);
     expect(environmentSchema.safeParse({ ...validEnvironment(), MARKETPLACE_CONTACT_ENCRYPTION_KEY: validEnvironment().MFA_ENCRYPTION_KEY }).success).toBe(false);
   });
+
+  it('requires a distinct key for dynamic sensitive inputs and keeps live purchases disabled', () => {
+    const key = Buffer.alloc(32, 11).toString('base64url');
+    expect(environmentSchema.safeParse({ ...validEnvironment(), DYNAMIC_INPUT_ENCRYPTION_KEY: key }).success).toBe(true);
+    expect(environmentSchema.safeParse({ ...validEnvironment(), DYNAMIC_INPUT_ENCRYPTION_KEY: validEnvironment().MFA_ENCRYPTION_KEY }).success).toBe(false);
+    expect(environmentSchema.safeParse({ ...validEnvironment(), LIVE_PURCHASE_ENABLED: 'true' }).success).toBe(false);
+  });
 });

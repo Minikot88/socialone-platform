@@ -306,6 +306,8 @@ model IdentityUsers {
   fromSupportTicketsAssigneeId                    SupportTickets[]                    @relation("r_tickets_assignee_id")
   fromSupportTicketMessagesAuthorId               SupportTicketMessages[]             @relation("r_ticket_messages_author_id")
   fromSupportReviewsUserId                        SupportReviews[]                    @relation("r_reviews_user_id")
+  fromSupportReviewReportsReporterId              SupportReviewReports[]              @relation("r_review_reports_reporter_id")
+  fromSupportReviewReportsModeratedBy              SupportReviewReports[]              @relation("r_review_reports_moderated_by")
   fromNotificationNotificationsUserId             NotificationNotifications[]         @relation("r_notifications_user_id")
   fromNotificationPreferencesUserId               NotificationPreferences[]           @relation("r_preferences_user_id")
   fromAuditEventsActorUserId                      AuditEvents[]                       @relation("r_events_actor_user_id")
@@ -2319,6 +2321,7 @@ model SupportReviews {
   relatedUserId                   IdentityUsers         @relation("r_reviews_user_id", fields: [user_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_reviews_user_id")
   relatedOrderItemId              CommerceOrderItems    @relation("r_reviews_order_item_id", fields: [order_item_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_reviews_order_item_id")
   fromSupportReviewImagesReviewId SupportReviewImages[] @relation("r_review_images_review_id")
+  fromSupportReviewReportsReviewId SupportReviewReports[] @relation("r_review_reports_review_id")
 
   @@unique([user_id, order_item_id], map: "uq_reviews_1")
   @@index([status, created_at(sort: Desc)], map: "ix_reviews_1")
@@ -2338,6 +2341,31 @@ model SupportReviewImages {
   @@index([review_id, sort_order], map: "ix_review_images_1")
   @@index([asset_id], map: "ix_review_images_2")
   @@map("review_images")
+  @@schema("support")
+}
+
+model SupportReviewReports {
+  id                    String         @id(map: "pk_review_reports_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  review_id             String         @db.Uuid
+  reporter_user_id      String         @db.Uuid
+  reason_code           String
+  details_redacted      String?
+  status                String         @default("pending")
+  moderated_by          String?        @db.Uuid
+  moderation_reason     String?
+  resolution            String?
+  resolved_at           DateTime?      @db.Timestamptz(6)
+  created_at            DateTime       @default(now()) @db.Timestamptz(6)
+  updated_at            DateTime       @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedReviewId       SupportReviews @relation("r_review_reports_review_id", fields: [review_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_review_reports_review_id")
+  relatedReporterId     IdentityUsers  @relation("r_review_reports_reporter_id", fields: [reporter_user_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_review_reports_reporter_id")
+  relatedModeratedById  IdentityUsers? @relation("r_review_reports_moderated_by", fields: [moderated_by], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_review_reports_moderated_by")
+
+  @@unique([review_id, reporter_user_id], map: "uq_review_reports_review_reporter")
+  @@index([status, created_at(sort: Desc)], map: "ix_review_reports_status_created")
+  @@index([review_id, created_at(sort: Desc)], map: "ix_review_reports_review_created")
+  @@index([reporter_user_id, created_at(sort: Desc)], map: "ix_review_reports_reporter_created")
+  @@map("review_reports")
   @@schema("support")
 }
 

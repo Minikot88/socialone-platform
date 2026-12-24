@@ -10,6 +10,7 @@ import { promotionEligibilityFailure } from '../content/content-eligibility.js';
 import { calculatePromotionDiscount } from '../content/content-validation.js';
 import { ContentService } from '../content/content.service.js';
 import { assertPurchasableProduct, calculateLineTotalMinor } from './commerce-domain.js';
+import { decryptSensitiveInput, encryptSensitiveInput } from './sensitive-input-crypto.js';
 
 type PageQuery = { page?: number; pageSize?: number; q?: string; status?: string };
 type CartItemInput = { variantId: string; quantity: string; inputs?: unknown };
@@ -42,20 +43,20 @@ export class CommerceService {
     if (variant.relatedProductId.market_id !== cart.market_id) throw new ConflictException('Product is not available in this cart market');
     const existing = await this.prisma.commerceCartItems.findFirst({ where: { cart_id: cart.id, variant_id: variant.id } });
     const saved = existing
-      ? await this.prisma.commerceCartItems.update({ where: { id: existing.id }, data: { quantity: new Prisma.Decimal(quantity), input_data_redacted: variant.safeInputs, input_schema_version: variant.schemaVersion } })
-      : await this.prisma.commerceCartItems.create({ data: { cart_id: cart.id, variant_id: variant.id, quantity: new Prisma.Decimal(quantity), input_data_redacted: variant.safeInputs, input_schema_version: variant.schemaVersion } });
-    return { id: saved.id, variant_id: saved.variant_id, quantity: saved.quantity.toString(), input_data: saved.input_data_redacted };
+      ? await this.prisma.commerceCartItems.update({ where: { id: existing.id }, data: { quantity: new Prisma.Decimal(quantity), input_data_redacted: variant.safeInputs, sensitive_input_ciphertext: variant.sensitiveCiphertext, input_schema_version: variant.schemaVersion } })
+      : await this.prisma.commerceCartItems.create({ data: { cart_id: cart.id, variant_id: variant.id, quantity: new Prisma.Decimal(quantity), input_data_redacted: variant.safeInputs, sensitive_input_ciphertext: variant.sensitiveCiphertext, input_schema_version: variant.schemaVersion } });
+    return { id: saved.id, variant_id: saved.variant_id, quantity: saved.quantity.toString(), input_data: saved.input_data_redacted, has_sensitive_inputs: Boolean(saved.sensitive_input_ciphertext) };
   }
 
   async updateCartItem(userId: string, cartId: string, itemId: string, input: Pick<CartItemInput, 'quantity' | 'inputs'>) {
     const cart = await this.ownedOpenCart(userId, cartId);
-    const item = await this.prisma.commerceCartItems.findFirst({ where: { id: itemId, cart_id: cart.id }, select: { id: true, variant_id: true } });
+    const item = await this.prisma.commerceCartItems.findFirst({ where: { id: itemId, cart_id: cart.id }, select: { id: true, variant_id: true, input_data_redacted: true, sensitive_input_ciphertext: true } });
     if (!item) throw new NotFoundException('Cart item not found');
-    const variant = await this.variantForCheckout(item.variant_id, cart.currency_code, input.inputs);
+    const variant = await this.variantForCheckout(item.variant_id, cart.currency_code, input.inputs ?? item.input_data_redacted, this.prisma, item.sensitive_input_ciphertext);
     const quantity = this.validQuantity(input.quantity);
     if (variant.stockRequired && !Number.isSafeInteger(Number(quantity))) throw new ConflictException('Digital inventory quantity must be a whole number');
-    const saved = await this.prisma.commerceCartItems.update({ where: { id: item.id }, data: { quantity: new Prisma.Decimal(quantity), input_data_redacted: variant.safeInputs, input_schema_version: variant.schemaVersion } });
-    return { id: saved.id, variant_id: saved.variant_id, quantity: saved.quantity.toString(), input_data: saved.input_data_redacted };
+    const saved = await this.prisma.commerceCartItems.update({ where: { id: item.id }, data: { quantity: new Prisma.Decimal(quantity), input_data_redacted: variant.safeInputs, sensitive_input_ciphertext: variant.sensitiveCiphertext, input_schema_version: variant.schemaVersion } });
+    return { id: saved.id, variant_id: saved.variant_id, quantity: saved.quantity.toString(), input_data: saved.input_data_redacted, has_sensitive_inputs: Boolean(saved.sensitive_input_ciphertext) };
   }
 
   async removeCartItem(userId: string, cartId: string, itemId: string) {
@@ -75,7 +76,7 @@ export class CommerceService {
     return value;
   }
 
-  private async variantForCheckout(variantId: string, currencyCode: string, values: unknown, database: Prisma.TransactionClient | PrismaService = this.prisma) {
+  private async variantForCheckout(variantId: string, currencyCode: string, values: unknown, database: Prisma.TransactionClient | PrismaService = this.prisma, sensitiveCiphertext?: Uint8Array | null) {
     const now = new Date();
     const variant = await database.catalogProductVariants.findUnique({ where: { id: variantId }, include: {
       relatedProductId: { include: { relatedMarketId: true } },
@@ -90,25 +91,43 @@ export class CommerceService {
     if (!price) throw new ServiceUnavailableException('Current backend price is unavailable');
     const schema = variant.fromCatalogInputSchemasVariantId[0];
     const fields = schema?.fromCatalogInputSchemaFieldsInputSchemaId ?? [];
-    const validation = validateConfiguredInput(fields.map((field) => ({ field_key: field.field_key, value_type: field.value_type, required: field.required, validation: field.validation })), values ?? {});
+    const decodedSensitive = sensitiveCiphertext ? this.decryptSensitiveInputs(sensitiveCiphertext) : {};
+    const combinedValues = { ...((values && typeof values === 'object' && !Array.isArray(values) ? values : {}) as Record<string, unknown>), ...decodedSensitive, ...((values && typeof values === 'object' && !Array.isArray(values) ? values : {}) as Record<string, unknown>) };
+    const validation = validateConfiguredInput(fields.map((field) => ({ field_key: field.field_key, value_type: field.value_type, required: field.required, validation: field.validation })), combinedValues);
     if (!validation.valid) throw new ConflictException({ message: 'Product inputs are invalid', errors: validation.errors });
-    if (fields.some((field) => field.sensitive)) throw new ServiceUnavailableException('Sensitive product inputs are unavailable until the approved encryption key is configured');
+    const sensitiveFields = fields.filter((field) => field.sensitive);
+    const sensitiveValues = Object.fromEntries(sensitiveFields.filter((field) => combinedValues[field.field_key] !== undefined).map((field) => [field.field_key, combinedValues[field.field_key]]));
+    const safeValues = Object.fromEntries(Object.entries(combinedValues).filter(([key]) => !sensitiveFields.some((field) => field.field_key === key)));
+    let sensitiveInputCiphertext: Uint8Array<ArrayBuffer> | null = null;
+    if (Object.keys(sensitiveValues).length) {
+      const key = process.env.DYNAMIC_INPUT_ENCRYPTION_KEY;
+      if (!key) throw new ServiceUnavailableException('Sensitive product inputs are unavailable until the approved encryption key is configured');
+      try { sensitiveInputCiphertext = encryptSensitiveInput(sensitiveValues, key, process.env.DYNAMIC_INPUT_ENCRYPTION_KEY_VERSION ?? 'v1'); }
+      catch { throw new ServiceUnavailableException('Sensitive product input encryption is unavailable'); }
+    }
     const stockRequired = variant.relatedProductId.product_type === 'prepaid' || (variant.relatedProductId.product_type === 'membership' && variant.fromDigitalMembershipDetailsVariantId?.delivery_method === 'code');
     const stockCount = stockRequired ? await database.catalogInventoryItems.count({ where: { variant_id: variant.id, state: 'available', OR: [{ expires_at: null }, { expires_at: { gt: now } }], fromDigitalDeliveryCodesInventoryItemId: { isNot: null } } }) : null;
-    return { id: variant.id, fulfillmentMode: variant.fulfillment_mode, relatedProductId: variant.relatedProductId, priceMinor: price.retail_minor, schemaVersion: schema?.version ?? 0, safeInputs: (values ?? {}) as Prisma.InputJsonValue, stockRequired, stockCount };
+    return { id: variant.id, fulfillmentMode: variant.fulfillment_mode, relatedProductId: variant.relatedProductId, priceMinor: price.retail_minor, schemaVersion: schema?.version ?? 0, safeInputs: safeValues as Prisma.InputJsonValue, sensitiveCiphertext: sensitiveInputCiphertext, stockRequired, stockCount };
+  }
+
+  private decryptSensitiveInputs(ciphertext: Uint8Array): Record<string, unknown> {
+    const key = process.env.DYNAMIC_INPUT_ENCRYPTION_KEY;
+    if (!key) throw new ServiceUnavailableException('Sensitive product inputs are unavailable until the approved encryption key is configured');
+    try { return decryptSensitiveInput(ciphertext, { current: { key, version: process.env.DYNAMIC_INPUT_ENCRYPTION_KEY_VERSION ?? 'v1' }, ...(process.env.DYNAMIC_INPUT_ENCRYPTION_KEY_PREVIOUS && process.env.DYNAMIC_INPUT_ENCRYPTION_KEY_PREVIOUS_VERSION ? { previous: { key: process.env.DYNAMIC_INPUT_ENCRYPTION_KEY_PREVIOUS, version: process.env.DYNAMIC_INPUT_ENCRYPTION_KEY_PREVIOUS_VERSION } } : {}) }); }
+    catch { throw new ServiceUnavailableException('Stored sensitive product input could not be decrypted'); }
   }
 
   private async cartSummary(cartId: string, userId: string) {
-    const cart = await this.prisma.commerceCarts.findFirst({ where: { id: cartId, user_id: userId }, include: { fromCommerceCartItemsCartId: { orderBy: { added_at: 'asc' }, select: { id: true, quantity: true, input_data_redacted: true, variant_id: true } } } });
+    const cart = await this.prisma.commerceCarts.findFirst({ where: { id: cartId, user_id: userId }, include: { fromCommerceCartItemsCartId: { orderBy: { added_at: 'asc' }, select: { id: true, quantity: true, input_data_redacted: true, sensitive_input_ciphertext: true, variant_id: true } } } });
     if (!cart) throw new NotFoundException('Cart not found');
     let subtotal = 0n;
     const items = [];
     for (const item of cart.fromCommerceCartItemsCartId) {
-      const variant = await this.variantForCheckout(item.variant_id, cart.currency_code, item.input_data_redacted);
+      const variant = await this.variantForCheckout(item.variant_id, cart.currency_code, item.input_data_redacted, this.prisma, item.sensitive_input_ciphertext);
       const lineTotal = calculateLineTotalMinor(variant.priceMinor, item.quantity.toString());
       subtotal += lineTotal;
         const stockAvailable = !variant.stockRequired || (variant.stockCount ?? 0) >= Number(item.quantity);
-        items.push({ id: item.id, variant_id: item.variant_id, product_name: variant.relatedProductId.name, variant_name: (await this.prisma.catalogProductVariants.findUniqueOrThrow({ where: { id: item.variant_id }, select: { name: true } })).name, quantity: item.quantity.toString(), unit_price_minor: variant.priceMinor.toString(), line_total_minor: lineTotal.toString(), currency_code: cart.currency_code, available: stockAvailable, input_data: item.input_data_redacted });
+        items.push({ id: item.id, variant_id: item.variant_id, product_name: variant.relatedProductId.name, variant_name: (await this.prisma.catalogProductVariants.findUniqueOrThrow({ where: { id: item.variant_id }, select: { name: true } })).name, quantity: item.quantity.toString(), unit_price_minor: variant.priceMinor.toString(), line_total_minor: lineTotal.toString(), currency_code: cart.currency_code, available: stockAvailable, input_data: item.input_data_redacted, has_sensitive_inputs: Boolean(item.sensitive_input_ciphertext) });
     }
     return { cart_id: cart.id, market_id: cart.market_id, currency_code: cart.currency_code, items, subtotal_minor: subtotal.toString(), discount_minor: '0', total_minor: subtotal.toString() };
   }
@@ -139,7 +158,7 @@ export class CommerceService {
         const priced = [];
         let subtotal = 0n;
         for (const item of cart.fromCommerceCartItemsCartId) {
-          const variant = await this.variantForCheckout(item.variant_id, cart.currency_code, item.input_data_redacted, tx);
+          const variant = await this.variantForCheckout(item.variant_id, cart.currency_code, item.input_data_redacted, tx, item.sensitive_input_ciphertext);
           if (variant.relatedProductId.market_id !== cart.market_id) throw new ConflictException('Cart contains a product from another market');
           const lineTotal = calculateLineTotalMinor(variant.priceMinor, item.quantity.toString());
           if (variant.stockRequired && (!Number.isSafeInteger(Number(item.quantity.toString())) || (variant.stockCount ?? 0) < Number(item.quantity.toString()))) throw new ConflictException('Required digital inventory is unavailable for this cart item');
@@ -159,7 +178,7 @@ export class CommerceService {
         for (const line of priced) {
           const lineDiscount = !discount.eligibleVariantIds.includes(line.variant.id) ? 0n : line.variant.id === lastEligibleVariantId ? discount.amount - allocatedDiscount : eligibleSubtotal ? discount.amount * line.lineTotal / eligibleSubtotal : 0n;
           allocatedDiscount += lineDiscount;
-          const orderItem = await tx.commerceOrderItems.create({ data: { order_id: order.id, variant_id: line.variant.id, canonical_id: line.variant.relatedProductId.canonical_id, product_name_snapshot: line.variant.relatedProductId.name, variant_name_snapshot: (await tx.catalogProductVariants.findUniqueOrThrow({ where: { id: line.variant.id }, select: { name: true } })).name, quantity: line.item.quantity, unit_price_minor: line.variant.priceMinor, discount_minor: lineDiscount, line_total_minor: line.lineTotal - lineDiscount, currency_code: cart.currency_code, input_schema_version: line.item.input_schema_version, metadata_redacted: (line.item.input_data_redacted ?? {}) as Prisma.InputJsonValue } });
+          const orderItem = await tx.commerceOrderItems.create({ data: { order_id: order.id, variant_id: line.variant.id, canonical_id: line.variant.relatedProductId.canonical_id, product_name_snapshot: line.variant.relatedProductId.name, variant_name_snapshot: (await tx.catalogProductVariants.findUniqueOrThrow({ where: { id: line.variant.id }, select: { name: true } })).name, quantity: line.item.quantity, unit_price_minor: line.variant.priceMinor, discount_minor: lineDiscount, line_total_minor: line.lineTotal - lineDiscount, currency_code: cart.currency_code, input_schema_version: line.item.input_schema_version, input_ciphertext: line.variant.sensitiveCiphertext, metadata_redacted: line.variant.safeInputs }, select: { id: true, canonical_id: true, product_name_snapshot: true, variant_name_snapshot: true, quantity: true, unit_price_minor: true, discount_minor: true, line_total_minor: true, currency_code: true, metadata_redacted: true } });
           createdOrderItems.push(orderItem);
           await tx.commerceFulfillments.create({ data: { order_item_id: orderItem.id, fulfillment_number: 1, method: line.variant.fulfillmentMode ?? 'pending', status: 'pending' } });
           if (line.variant.stockRequired) await this.reserveDigitalInventory(tx, line.variant.id, Number(line.item.quantity), orderItem.id, userId);
