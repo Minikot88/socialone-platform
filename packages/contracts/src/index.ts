@@ -13,7 +13,11 @@ export const financePaymentReadinessSchema = z.object({ available: z.boolean(), 
 export type FinancePaymentReadiness = z.infer<typeof financePaymentReadinessSchema>;
 export const financeMoneyRecordSchema = z.object({ id: z.string().uuid(), amount_minor: z.string().regex(/^\d+$/), currency_code: z.string().length(3), status: z.string(), created_at: z.string().datetime() });
 export type FinanceMoneyRecord = z.infer<typeof financeMoneyRecordSchema>;
-export const financeRefundRequestSchema = z.object({ paymentTransactionId: z.string().uuid(), amountMinor: z.string().regex(/^[1-9]\d{0,18}$/), reason: z.string().trim().min(3).max(500), idempotencyKey: z.string().regex(/^[A-Za-z0-9_-]{16,128}$/) }).strict();
+const financeRefundFields = { amountMinor: z.string().regex(/^[1-9]\d{0,18}$/), reason: z.string().trim().min(3).max(500), idempotencyKey: z.string().regex(/^[A-Za-z0-9_-]{16,128}$/) };
+export const financeRefundRequestSchema = z.union([
+  z.object({ ...financeRefundFields, paymentTransactionId: z.string().uuid() }).strict(),
+  z.object({ ...financeRefundFields, orderId: z.string().uuid() }).strict(),
+]);
 export type FinanceRefundRequest = z.infer<typeof financeRefundRequestSchema>;
 export const financeRefundResultSchema = z.object({ id: z.string().uuid(), amount_minor: z.string().regex(/^[1-9]\d*$/), currency_code: z.string().length(3), status: z.string(), created_at: z.string().datetime(), replayed: z.boolean() });
 export type FinanceRefundResult = z.infer<typeof financeRefundResultSchema>;

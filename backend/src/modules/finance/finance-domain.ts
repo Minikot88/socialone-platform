@@ -69,9 +69,22 @@ export function ledgerDifferenceMinor(debitMinor: bigint, creditMinor: bigint): 
   return debitMinor - creditMinor;
 }
 
+export function walletReconciliationDifferences(balanceMinor: bigint, availableMinor: bigint, ledgerLiabilityMinor: bigint, outstandingReservedMinor: bigint) {
+  if ([balanceMinor, availableMinor, ledgerLiabilityMinor, outstandingReservedMinor].some((value) => value < 0n)) throw new RangeError('Wallet reconciliation amounts cannot be negative');
+  return { balanceDifferenceMinor: balanceMinor - ledgerLiabilityMinor - outstandingReservedMinor, availableDifferenceMinor: availableMinor - ledgerLiabilityMinor };
+}
+
 export function accountBalanceDelta(side: 'debit' | 'credit', amountMinor: bigint, normalSide: 'debit' | 'credit'): bigint {
   if (amountMinor <= 0n || amountMinor > MAX_DATABASE_BIGINT) throw new RangeError('Invalid ledger amount');
   return side === normalSide ? amountMinor : -amountMinor;
+}
+
+export function reversalWalletProjection(transactionType: string, walletId: string, amountMinor: bigint): { walletId: string; balanceDelta: bigint; availableDelta: bigint } | undefined {
+  if (!walletId || amountMinor <= 0n || amountMinor > MAX_DATABASE_BIGINT) throw new RangeError('Invalid wallet reversal projection');
+  if (transactionType === 'wallet_reserve') return { walletId, balanceDelta: 0n, availableDelta: amountMinor };
+  if (transactionType === 'wallet_release') return { walletId, balanceDelta: 0n, availableDelta: -amountMinor };
+  if (transactionType === 'wallet_capture') return { walletId, balanceDelta: amountMinor, availableDelta: 0n };
+  return undefined;
 }
 
 export function assertRefundAllowed(paymentStatus: string, verifiedAt: Date | null, settledMinor: bigint, completedMinor: bigint, pendingMinor: bigint, requestedMinor: bigint): void {
