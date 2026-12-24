@@ -68,8 +68,9 @@ export class IntegrationAdminService {
         }
         return { provider: code, system, product_count: catalog.items.length, preview_page: page.page, preview_page_size: page.pageSize, detail_count: items.length, package_count_in_preview: items.reduce((total, item) => total + item.choices_count, 0), currency: catalog.currency ?? null, currency_verified: Boolean(catalog.currency), items, mapping_status: 'NOT_MAPPED', import_preview: { calculated: false, reason: 'Provider registry persistence and target diff require an owner-approved database change preview' }, data_written: false };
       }
-      await this.ads4u.services();
-      return { provider: code, data_written: false };
+      const services = await this.ads4u.services();
+      const pageItems = services.slice((page.page - 1) * page.pageSize, page.page * page.pageSize);
+      return { provider: code, product_count: services.length, service_count: services.length, category_count: new Set(services.map((item) => item.category)).size, preview_page: page.page, preview_page_size: page.pageSize, rate_currency: null, rate_currency_verified: false, rate_unit: 'not_verified', items: pageItems.map((item) => ({ external_product_id: String(item.service), name: item.name, service_type: item.type, category: item.category, provider_rate: String(item.rate), minimum: String(item.min), maximum: String(item.max), refill_supported: item.refill ?? null, cancel_supported: item.cancel ?? null, required_inputs: 'not_verified' })), data_written: false };
     } catch (error) {
       if (error instanceof ProviderReadError) throw new ServiceUnavailableException(`Provider read is unavailable (${error.code})`);
       throw new ServiceUnavailableException('Provider read is unavailable');

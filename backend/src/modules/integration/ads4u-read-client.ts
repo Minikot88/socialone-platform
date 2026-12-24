@@ -17,7 +17,7 @@ export class Ads4uReadClient {
 
   private async requestRead<T>(action: 'services' | 'balance' | 'status' | 'refill_status', fields: Record<string, string>, parse: (value: unknown) => T, permission = false): Promise<T> {
     if (!this.config.get<boolean>('ADS4U_API_ENABLED')) throw new ProviderReadError('disabled');
-    if (permission && !this.config.get<boolean>('ADS4U_COMMERCIAL_API_USE_APPROVED')) throw new ProviderReadError('commercial_use_unapproved');
+    if (permission && !this.config.get<boolean>('ADS4U_COMMERCIAL_API_USE_APPROVED') && !this.config.get<boolean>('ADS4U_INTERNAL_CATALOG_READ_ENABLED')) throw new ProviderReadError('commercial_use_unapproved');
     if (['status', 'refill_status'].includes(action) && !this.config.get<boolean>('ADS4U_STATUS_READ_ENABLED')) throw new ProviderReadError('restricted_read_disabled');
     const key = this.config.get<string>('ADS4U_API_KEY');
     if (!key) throw new ProviderReadError('credential_missing');
