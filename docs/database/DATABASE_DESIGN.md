@@ -1,12 +1,12 @@
 # SocialOne — Database Design
 
-Status: owner-approved implementation baseline. The 17-schema / 130-table inventory has Prisma models and an initial Prisma migration; local database execution and acceptance are pending Docker Engine availability.
+Status: owner-approved implementation baseline. The 17-schema / 130-table inventory has Prisma models and an initial Prisma migration. The owner approved direct Aiven migration and waived local PostgreSQL/Docker rehearsal and local acceptance as prerequisites. Actual migration is blocked until designated service users and credentials are available.
 
-Architecture alignment: PostgreSQL on Aiven, PostgreSQL multi-schema design, Prisma ORM and Prisma Migrate as the sole migration authority. SQL-specific features Prisma cannot model belong in reviewed SQL migrations controlled by the same migration history. Aiven application schema migration remains gated on local acceptance and separate owner approval. The 17-schema and 130-table inventory is the approved implementation baseline.
+Architecture alignment: PostgreSQL on Aiven, PostgreSQL multi-schema design, Prisma ORM and Prisma Migrate as the sole migration authority. SQL-specific features Prisma cannot model belong in reviewed SQL migrations controlled by the same migration history. The owner approved direct Aiven application schema migration without local rehearsal. Migration still requires the designated migration role and verified recovery point. The 17-schema and 130-table inventory is the approved implementation baseline.
 
 ## 1. Architecture
 
-Single PostgreSQL database `socialone_db` with domain schemas is the proposed logical target. Prisma ORM models and Prisma Migrate are the application schema and migration authority; PostgreSQL remains the transactional source of truth. Use normalization (3NF as baseline), shared master data, explicit foreign keys and domain ownership. No provider-specific tables or duplicate customer/admin identities. Use cross-schema FKs; schemas are namespaces, not automatic security boundaries. Keep Redis/BullMQ and file storage as separate infrastructure concerns. Validate Prisma schema, Prisma Migrate ordering and cross-schema constraints in an isolated PostgreSQL environment before any separately authorized deployment.
+Single Aiven PostgreSQL database `socialone_db` with domain schemas is the approved development target. Prisma ORM models and Prisma Migrate are the application schema and migration authority; PostgreSQL remains the transactional source of truth. Use normalization (3NF as baseline), shared master data, explicit foreign keys and domain ownership. No provider-specific tables or duplicate customer/admin identities. Use cross-schema FKs; schemas are namespaces, not automatic security boundaries. Keep Redis/BullMQ and file storage as separate infrastructure concerns. Local PostgreSQL rehearsal is waived by the owner; verify catalog and permissions directly on Aiven after migration.
 
 ## 2. Canonical logical table inventory
 
@@ -268,13 +268,13 @@ Audit fields: id, actor_user_id nullable for system actors, actor_type, role sna
 ## 10. Implementation and acceptance plan
 
 1. Keep the approved logical and physical design, API requirements, V49 110-screen inventory and approved architecture as implementation inputs. Review documented gaps and policy dependencies in `DATABASE_PHYSICAL_DESIGN.md` before adding any table; do not treat legacy runtime state as the target schema.
-2. Review the column-level dictionary against the Prisma models and migration, then verify Prisma Migrate multi-schema and revision behavior on isolated PostgreSQL 18. Model coverage exists; actual PostgreSQL catalog verification remains pending local Docker Engine availability.
+2. Review the column-level dictionary against the Prisma models and migration, then verify Prisma Migrate multi-schema and revision behavior directly on Aiven PostgreSQL 18.7. Local rehearsal and acceptance are waived by the owner.
 3. Resolve explicitly: referral/check-in/benefits, stock code lifecycle, order cancellation/notes, provider refund/reconciliation, payment webhook deduplication via inbox, approval steps, typed content targets and inventory reservation. Extend inventory only where existing shared tables cannot express required semantics. Do not silently drop features.
 4. Prisma models and the initial migration now live under `backend/prisma/` with explicit schema names. Keep demo data separate and do not add seed data until each reference-data owner and idempotent upsert behavior is accepted.
 5. Migration order: master/media/identity/access (resolve FK cycles), catalog/extensions/content, commerce/finance/integration, support/notification/audit/system; actual dependency graph governs order. Use expand/backfill/validate/contract for existing data. Preserve old records, backup and test restore; no destructive reset.
-6. Pending local acceptance: test clean install and upgrade, cross-schema FKs, unique constraints, permission denials, concurrency, ledger balancing, duplicate callbacks, outbox crash recovery, ambiguous provider timeout, safe fallback, sync failures, CRUD audit, privacy retention and restore/PITR. Use local fixtures only; no live provider load or spending.
-7. Report static model and migration counts separately from PostgreSQL catalog evidence. No PASS without runtime evidence. Keep Master V4; main only; no push/deploy or Aiven application schema changes without separate authorization.
+6. Local CRUD, concurrency, load, performance and destructive tests are `SKIPPED_BY_OWNER` for this direct-development phase. Verify migration structure, role grants, and application connectivity on Aiven without writing test data or changing existing data.
+7. Report static model and migration counts separately from PostgreSQL catalog evidence. No PASS without runtime evidence. Keep Master V4; main only; no push/deploy.
 
 ## 11. Scope and limitations
 
-This is the consolidated logical baseline (17 schemas, 130 listed tables) with generated Prisma models and an initial migration. It has not yet been executed on PostgreSQL. No claim is made that any frontend screen or backend API has been implemented in the new architecture. Local acceptance, backup/restore verification and separate owner approval remain gates before Aiven migration.
+This is the consolidated logical baseline (17 schemas, 130 listed tables) with generated Prisma models and an initial migration. The owner approved direct Aiven migration and waived local rehearsal. The migration has not run because required service users and credentials are not available. No claim is made that any frontend screen or backend API has been implemented in the new architecture.
