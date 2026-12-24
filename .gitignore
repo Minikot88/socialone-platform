@@ -20,7 +20,6 @@ playwright/.cache/
 .env.*
 !.env.example
 !backend/.env.migrate.example
-!backend/.env.localdb.example
 *.pem
 *.key
 *.crt

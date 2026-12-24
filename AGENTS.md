@@ -12,11 +12,11 @@ The only active project root is `/Users/alongkot/git/socialone-platform` on `mai
 4. `docs/database/` and remaining canonical docs under `docs/`.
 5. Requirements and design references under `references/`.
 
-Target architecture is Nuxt 4/Vue 3/TypeScript and NestJS/Fastify/TypeScript/Prisma with PostgreSQL, Redis/BullMQ and the approved infrastructure direction across 29 business domains. Do not reintroduce FastAPI, SQLAlchemy, Alembic, Celery or Python as application backend. The TypeScript development foundation is set up; business and database implementation remain paused.
+Target architecture is Nuxt 4/Vue 3/TypeScript and NestJS/Fastify/TypeScript/Prisma with PostgreSQL, Redis/BullMQ and the approved infrastructure direction across 29 business domains. Run frontend and backend natively on macOS with Node.js and pnpm. Aiven PostgreSQL `socialone_db` is the approved primary development database; Prisma Migrate is the only schema migration authority. Local PostgreSQL and Docker are not development prerequisites. Keep Docker, Kubernetes and container configuration for a future deployment phase inactive during native development. Do not reintroduce FastAPI, SQLAlchemy, Alembic, Celery or Python as application backend.
 
 ## Project boundary and safety
 
-SocialOne is an independent local prototype unrelated to organizational infrastructure. Keep local services on `127.0.0.1`. Never import another project’s server, credentials, access profile, skills or runtime evidence. Do not connect to or alter Aiven `socialone_db`, call provider mutations, migrate or seed a database, push, deploy, or start feature implementation without separate owner authorization.
+SocialOne is an independent project unrelated to organizational infrastructure. Keep any local services on `127.0.0.1`. Never import another project’s server, credentials, access profile, skills or runtime evidence. Owner-authorized development may connect to and migrate Aiven `socialone_db` only through the approved service and designated roles, with verified TLS, least privilege, a confirmed recovery point, and current migration approval. Never use `masteradmin` as runtime or migration account, bypass role-management controls, run destructive tests or seeds on Aiven, push, or deploy without separate owner authorization. Direct Aiven migration approval is recorded in `SOCIALONE_MASTER_V4.md`; it is blocked until the owner creates the required service users and migration credentials.
 
 Preserve approved assets, canonical V49 screen/action IDs, requirements, provider specifications and database design as reference material. Legacy acceptance is historical evidence only.
 
