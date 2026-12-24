@@ -43,7 +43,7 @@ export class AuditService {
         user_agent_redacted: input.userAgent ? redactSensitiveText(input.userAgent).slice(0, 180) : undefined,
       } });
       const changes = (input.changes ?? []).filter((item) => /^[a-z][a-z0-9_]{0,63}$/u.test(item.fieldName)).slice(0, 50);
-      if (changes.length) await tx.auditEventChanges.createMany({ data: changes.map((change) => { const sensitiveField = prohibitedKey.test(change.fieldName); return { event_id: event.id, field_name: change.fieldName, before_redacted: sensitiveField ? '[REDACTED]' : redact(change.before), after_redacted: sensitiveField ? '[REDACTED]' : redact(change.after), redaction_class: (change.redactionClass ?? 'content').slice(0, 40) }; }) });
+      if (changes.length) await tx.auditEventChanges.createMany({ data: changes.map((change) => { const sensitiveField = prohibitedKey.test(change.fieldName); const redactionClass = ['public', 'personal', 'sensitive', 'secret'].includes(change.redactionClass ?? '') ? change.redactionClass! : 'sensitive'; return { event_id: event.id, field_name: change.fieldName, before_redacted: sensitiveField ? '[REDACTED]' : redact(change.before), after_redacted: sensitiveField ? '[REDACTED]' : redact(change.after), redaction_class: redactionClass }; }) });
       return event;
     });
   }

@@ -7,6 +7,17 @@ export const healthResponseSchema = z.object({
 });
 export type HealthResponse = z.infer<typeof healthResponseSchema>;
 
+export const financeWalletSchema = z.object({ id: z.string().uuid(), currency_code: z.string().length(3), ledger_scope: z.string(), balance_minor: z.string().regex(/^\d+$/), available_minor: z.string().regex(/^\d+$/), reserved_minor: z.string().regex(/^\d+$/), row_version: z.string().regex(/^\d+$/), status: z.string() });
+export type FinanceWallet = z.infer<typeof financeWalletSchema>;
+export const financePaymentReadinessSchema = z.object({ available: z.boolean(), enabledMethodCount: z.number().int().nonnegative(), reason: z.string() });
+export type FinancePaymentReadiness = z.infer<typeof financePaymentReadinessSchema>;
+export const financeMoneyRecordSchema = z.object({ id: z.string().uuid(), amount_minor: z.string().regex(/^\d+$/), currency_code: z.string().length(3), status: z.string(), created_at: z.string().datetime() });
+export type FinanceMoneyRecord = z.infer<typeof financeMoneyRecordSchema>;
+export const financeRefundRequestSchema = z.object({ paymentTransactionId: z.string().uuid(), amountMinor: z.string().regex(/^[1-9]\d{0,18}$/), reason: z.string().trim().min(3).max(500), idempotencyKey: z.string().regex(/^[A-Za-z0-9_-]{16,128}$/) }).strict();
+export type FinanceRefundRequest = z.infer<typeof financeRefundRequestSchema>;
+export const financeRefundResultSchema = z.object({ id: z.string().uuid(), amount_minor: z.string().regex(/^[1-9]\d*$/), currency_code: z.string().length(3), status: z.string(), created_at: z.string().datetime(), replayed: z.boolean() });
+export type FinanceRefundResult = z.infer<typeof financeRefundResultSchema>;
+
 export const apiErrorSchema = z.object({
   error: z.object({ code: z.string().min(1), message: z.string().min(1) }),
   requestId: z.string().optional(),

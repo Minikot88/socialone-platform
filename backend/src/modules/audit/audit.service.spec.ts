@@ -15,8 +15,8 @@ describe('AuditService redaction', () => {
     expect(JSON.stringify(stored)).not.toContain('never-store');
     expect(create.mock.calls[0]?.[0].data.reason).toBe('token=[REDACTED]');
     expect(changesCreateMany.mock.calls[0]?.[0].data).toEqual([
-      { event_id: 'event-id', field_name: 'status', before_redacted: 'draft', after_redacted: 'published', redaction_class: 'content' },
-      { event_id: 'event-id', field_name: 'api_key', before_redacted: '[REDACTED]', after_redacted: '[REDACTED]', redaction_class: 'content' },
+      { event_id: 'event-id', field_name: 'status', before_redacted: 'draft', after_redacted: 'published', redaction_class: 'sensitive' },
+      { event_id: 'event-id', field_name: 'api_key', before_redacted: '[REDACTED]', after_redacted: '[REDACTED]', redaction_class: 'sensitive' },
     ]);
   });
 });
