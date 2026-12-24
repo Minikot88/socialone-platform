@@ -36,6 +36,8 @@ export const environmentSchema = z.object({
   DIGITAL_DELIVERY_IMPORT_ENABLED: z.enum(['true', 'false']).default('false').transform((value) => value === 'true'),
   DIGITAL_DELIVERY_ENCRYPTION_KEY: z.preprocess((value) => value === '' ? undefined : value, z.string().regex(/^[A-Za-z0-9_-]{43}=?$/u, 'Digital delivery key must be 32-byte base64url').optional()),
   DIGITAL_DELIVERY_ENCRYPTION_KEY_VERSION: z.string().regex(/^[A-Za-z0-9._-]{1,32}$/u).default('v1'),
+  MARKETPLACE_CONTACT_ENCRYPTION_KEY: z.preprocess((value) => value === '' ? undefined : value, z.string().regex(/^[A-Za-z0-9_-]{43}=?$/u, 'Marketplace contact key must be 32-byte base64url').optional()),
+  MARKETPLACE_CONTACT_ENCRYPTION_KEY_VERSION: z.string().regex(/^[A-Za-z0-9._-]{1,32}$/u).default('v1'),
   OWNER_BOOTSTRAP_TOKEN: optionalString,
   OWNER_BOOTSTRAP_EMAIL: optionalEmail,
   AUTH_GOOGLE_ENABLED: z.enum(['true', 'false']).default('false').transform((value) => value === 'true'),
@@ -46,6 +48,9 @@ export const environmentSchema = z.object({
   }
   if (environment.DIGITAL_DELIVERY_ENCRYPTION_KEY === environment.MFA_ENCRYPTION_KEY || (environment.DIGITAL_DELIVERY_IMPORT_ENABLED && !environment.DIGITAL_DELIVERY_ENCRYPTION_KEY)) {
     context.addIssue({ code: 'custom', path: ['DIGITAL_DELIVERY_ENCRYPTION_KEY'], message: 'Encrypted stock import requires a separate digital delivery key' });
+  }
+  if (environment.MARKETPLACE_CONTACT_ENCRYPTION_KEY && (environment.MARKETPLACE_CONTACT_ENCRYPTION_KEY === environment.MFA_ENCRYPTION_KEY || environment.MARKETPLACE_CONTACT_ENCRYPTION_KEY === environment.DIGITAL_DELIVERY_ENCRYPTION_KEY)) {
+    context.addIssue({ code: 'custom', path: ['MARKETPLACE_CONTACT_ENCRYPTION_KEY'], message: 'Marketplace contact encryption requires its own key' });
   }
   const smtpValues = [environment.SMTP_HOST, environment.SMTP_PORT, environment.SMTP_USER, environment.SMTP_PASSWORD, environment.SMTP_FROM];
   if (smtpValues.some((value) => value !== undefined) && smtpValues.some((value) => value === undefined)) {

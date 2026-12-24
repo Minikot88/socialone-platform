@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { catalogAvailabilitySchema, catalogPriceSchema, catalogProductQuerySchema, digitalAvailabilitySchema, digitalPricePreviewSchema, digitalProductQuerySchema, digitalStockImportRequestSchema, digitalStockImportResponseSchema, gameAvailabilitySchema, gameProviderMappingInputSchema, gameQuerySchema, gameServerSchema, mobileTopupInputSchema, paginationQuerySchema, socialPricePreviewRequestSchema, socialPricePreviewSchema, socialServiceAvailabilitySchema, socialServiceQuerySchema } from './index.js';
+import { catalogAvailabilitySchema, catalogPriceSchema, catalogProductQuerySchema, digitalAvailabilitySchema, digitalPricePreviewSchema, digitalProductQuerySchema, digitalStockImportRequestSchema, digitalStockImportResponseSchema, gameAvailabilitySchema, gameProviderMappingInputSchema, gameQuerySchema, gameServerSchema, marketplaceGearQuerySchema, marketplaceImageReferenceSchema, marketplaceListingInputSchema, marketplaceListingQuerySchema, marketplaceReportInputSchema, mobileTopupInputSchema, paginationQuerySchema, socialPricePreviewRequestSchema, socialPricePreviewSchema, socialServiceAvailabilitySchema, socialServiceQuerySchema } from './index.js';
 
 describe('catalog shared API contracts', () => {
   it('keeps price in integer minor-unit string form', () => {
@@ -38,5 +38,17 @@ describe('catalog shared API contracts', () => {
     expect(digitalStockImportRequestSchema.parse({ codes: ['A-001'] }).codes[0]).toBe('A-001');
     expect(digitalStockImportRequestSchema.safeParse({ codes: [1001] }).success).toBe(false);
     expect(digitalStockImportResponseSchema.parse({ imported: 1, duplicate_count: 2 }).duplicate_count).toBe(2);
+  });
+  it('validates Marketplace listing filters, integer price strings, and report reasons', () => {
+    expect(marketplaceListingQuerySchema.parse({ q: 'account', sort: 'price_asc', currency_code: 'THB', page: '2' }).page).toBe(2);
+    expect(marketplaceListingQuerySchema.safeParse({ sort: 'price_asc' }).success).toBe(false);
+    const input = { game_id: 'c1aa2c90-31f5-4c05-80a6-1f1a184637b5', title: 'Sample account listing', description: 'A plain text description long enough to describe this game account listing.', asking_price_minor: '250000', currency_code: 'THB', policy_accepted: true };
+    expect(marketplaceListingInputSchema.parse(input).asking_price_minor).toBe('250000');
+    expect(marketplaceListingInputSchema.safeParse({ ...input, asking_price_minor: 250000 }).success).toBe(false);
+    expect(marketplaceListingInputSchema.safeParse({ ...input, features: { contact_email: 'private@example.test' } }).success).toBe(false);
+    expect(marketplaceReportInputSchema.parse({ reason_code: 'scam' }).reason_code).toBe('scam');
+    expect(marketplaceGearQuerySchema.parse({ brand_id: 'c1aa2c90-31f5-4c05-80a6-1f1a184637b5', sort: 'name' }).sort).toBe('name');
+    expect(marketplaceImageReferenceSchema.safeParse({ id: 'c1aa2c90-31f5-4c05-80a6-1f1a184637b5', mime_type: 'image/webp' }).success).toBe(true);
+    expect(marketplaceImageReferenceSchema.safeParse({ id: 'c1aa2c90-31f5-4c05-80a6-1f1a184637b5', mime_type: 'text/html' }).success).toBe(false);
   });
 });

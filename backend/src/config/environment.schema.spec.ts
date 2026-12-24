@@ -29,4 +29,10 @@ describe('environment security validation', () => {
     expect(environmentSchema.safeParse({ ...validEnvironment(), DIGITAL_DELIVERY_IMPORT_ENABLED: 'true', DIGITAL_DELIVERY_ENCRYPTION_KEY: key }).success).toBe(true);
     expect(environmentSchema.safeParse({ ...validEnvironment(), DIGITAL_DELIVERY_IMPORT_ENABLED: 'true', DIGITAL_DELIVERY_ENCRYPTION_KEY: validEnvironment().MFA_ENCRYPTION_KEY }).success).toBe(false);
   });
+
+  it('accepts optional marketplace contact encryption only with a distinct key', () => {
+    const key = Buffer.alloc(32, 7).toString('base64url');
+    expect(environmentSchema.safeParse({ ...validEnvironment(), MARKETPLACE_CONTACT_ENCRYPTION_KEY: key }).success).toBe(true);
+    expect(environmentSchema.safeParse({ ...validEnvironment(), MARKETPLACE_CONTACT_ENCRYPTION_KEY: validEnvironment().MFA_ENCRYPTION_KEY }).success).toBe(false);
+  });
 });

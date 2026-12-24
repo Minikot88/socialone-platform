@@ -15,6 +15,7 @@ import { CatalogModule } from './modules/catalog/catalog.module.js';
 import { GameModule } from './modules/game/game.module.js';
 import { SocialModule } from './modules/social/social.module.js';
 import { DigitalModule } from './modules/digital/digital.module.js';
+import { MarketplaceModule } from './modules/marketplace/marketplace.module.js';
 
 @Module({
   imports: [
@@ -37,6 +38,7 @@ import { DigitalModule } from './modules/digital/digital.module.js';
     GameModule,
     SocialModule,
     DigitalModule,
+    MarketplaceModule,
   ],
   controllers: [HealthController],
 })
