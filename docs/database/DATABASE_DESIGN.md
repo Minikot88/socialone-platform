@@ -97,6 +97,8 @@ Digital Membership, Mobile Top-up and Prepaid share catalog products, variants, 
 - affiliate_clicks: privacy-minimized referral tracking.
 - affiliate_conversions: verified conversion and commission amounts.
 
+Phase 06E reuses these Marketplace tables for classified game-account listings, gear catalog extensions and affiliate tracking. Listing asking price and consent to marketplace rules are stored in `listing_details.features` as validated JSON strings/flags because the approved schema has no asking-price columns; listings remain outside commerce checkout. Listing contacts use `listing_contacts.contact_ciphertext` with a distinct `MARKETPLACE_CONTACT_ENCRYPTION_KEY` and an authenticated encryption envelope containing the key version. Preserve each key version for decrypting existing contacts; do not reuse the MFA or digital-delivery key. Contact routes remain unavailable until this key is configured. A contact is shown publicly only after moderator verification. Affiliate clicks retain only offer ID, timestamp and a validated referrer hostname; `session_hash` remains unset. The application does not create conversion records, and only records with a provider-set `verified_at` contribute to verified conversion/commission reports. Gear images and listing images link to existing Media assets; uploads remain disabled until the approved storage/scanning flow is configured.
+
 ### content — CMS and marketing
 - activities: news, activities, editorial content and publication dates.
 - activity_assets: activity/asset junction.

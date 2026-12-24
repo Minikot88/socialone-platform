@@ -141,6 +141,96 @@ export function createApiClient({ baseUrl, fetcher = fetch }: ApiClientOptions) 
     listAffiliateOffers<TOutput>(query = ''): Promise<TOutput> {
       return requestJson<TOutput>(`v1/digital/affiliate-offers${query ? `?${query.replace(/^\?/, '')}` : ''}`, { method: 'GET' });
     },
+    listMarketplaceListings<TOutput>(query = ''): Promise<TOutput> {
+      return requestJson<TOutput>(`v1/marketplace/listings${query ? `?${query.replace(/^\?/, '')}` : ''}`, { method: 'GET' });
+    },
+    getMarketplaceListing<TOutput>(id: string): Promise<TOutput> {
+      return requestJson<TOutput>(`v1/marketplace/listings/${encodeURIComponent(id)}`, { method: 'GET' });
+    },
+    listMyMarketplaceListings<TOutput>(query = ''): Promise<TOutput> {
+      return requestJson<TOutput>(`v1/marketplace/me/listings${query ? `?${query.replace(/^\?/, '')}` : ''}`, { method: 'GET' });
+    },
+    listMarketplaceAdminListings<TOutput>(query = ''): Promise<TOutput> {
+      return requestJson<TOutput>(`v1/marketplace/admin/listings${query ? `?${query.replace(/^\?/, '')}` : ''}`, { method: 'GET' });
+    },
+    moderateMarketplaceListing<TInput, TOutput>(id: string, body: TInput): Promise<TOutput> {
+      return requestJson<TOutput>(`v1/marketplace/admin/listings/${encodeURIComponent(id)}/moderation`, { method: 'PATCH', headers: statefulHeaders({ 'content-type': 'application/json' }), body: JSON.stringify(body) });
+    },
+    listMarketplaceListingReports<TOutput>(query = ''): Promise<TOutput> {
+      return requestJson<TOutput>(`v1/marketplace/admin/listing-reports${query ? `?${query.replace(/^\?/, '')}` : ''}`, { method: 'GET' });
+    },
+    createMarketplaceListing<TInput, TOutput>(body: TInput): Promise<TOutput> {
+      return requestJson<TOutput>('v1/marketplace/listings', { method: 'POST', headers: statefulHeaders({ 'content-type': 'application/json' }), body: JSON.stringify(body) });
+    },
+    updateMarketplaceListing<TInput, TOutput>(id: string, body: TInput): Promise<TOutput> {
+      return requestJson<TOutput>(`v1/marketplace/listings/${encodeURIComponent(id)}`, { method: 'PATCH', headers: statefulHeaders({ 'content-type': 'application/json' }), body: JSON.stringify(body) });
+    },
+    submitMarketplaceListing<TOutput>(id: string): Promise<TOutput> {
+      return requestJson<TOutput>(`v1/marketplace/listings/${encodeURIComponent(id)}/submit`, { method: 'POST', headers: statefulHeaders({ 'content-type': 'application/json' }), body: '{}' });
+    },
+    archiveMarketplaceListing<TOutput>(id: string): Promise<TOutput> {
+      return requestJson<TOutput>(`v1/marketplace/listings/${encodeURIComponent(id)}/archive`, { method: 'POST', headers: statefulHeaders({ 'content-type': 'application/json' }), body: '{}' });
+    },
+    reportMarketplaceListing<TInput, TOutput>(id: string, body: TInput): Promise<TOutput> {
+      return requestJson<TOutput>(`v1/marketplace/listings/${encodeURIComponent(id)}/reports`, { method: 'POST', headers: statefulHeaders({ 'content-type': 'application/json' }), body: JSON.stringify(body) });
+    },
+    addMarketplaceListingContact<TInput, TOutput>(id: string, body: TInput): Promise<TOutput> {
+      return requestJson<TOutput>(`v1/marketplace/listings/${encodeURIComponent(id)}/contacts`, { method: 'POST', headers: statefulHeaders({ 'content-type': 'application/json' }), body: JSON.stringify(body) });
+    },
+    addMarketplaceListingImage<TInput, TOutput>(id: string, body: TInput): Promise<TOutput> {
+      return requestJson<TOutput>(`v1/marketplace/listings/${encodeURIComponent(id)}/images`, { method: 'POST', headers: statefulHeaders({ 'content-type': 'application/json' }), body: JSON.stringify(body) });
+    },
+    listMarketplaceGear<TOutput>(query = ''): Promise<TOutput> {
+      return requestJson<TOutput>(`v1/marketplace/gear${query ? `?${query.replace(/^\?/, '')}` : ''}`, { method: 'GET' });
+    },
+    getMarketplaceGear<TOutput>(id: string): Promise<TOutput> {
+      return requestJson<TOutput>(`v1/marketplace/gear/${encodeURIComponent(id)}`, { method: 'GET' });
+    },
+    listMarketplaceGearOffers<TOutput>(productId: string): Promise<TOutput> {
+      return requestJson<TOutput>(`v1/marketplace/gear/${encodeURIComponent(productId)}/offers`, { method: 'GET' });
+    },
+    listMarketplaceGearCategories<TOutput>(): Promise<TOutput> {
+      return requestJson<TOutput>('v1/marketplace/gear/categories', { method: 'GET' });
+    },
+    listMarketplaceGearBrands<TOutput>(): Promise<TOutput> {
+      return requestJson<TOutput>('v1/marketplace/gear/brands', { method: 'GET' });
+    },
+    createMarketplaceGear<TInput, TOutput>(body: TInput): Promise<TOutput> {
+      return requestJson<TOutput>('v1/marketplace/admin/gear', { method: 'POST', headers: statefulHeaders({ 'content-type': 'application/json' }), body: JSON.stringify(body) });
+    },
+    updateMarketplaceGear<TInput, TOutput>(productId: string, body: TInput): Promise<TOutput> {
+      return requestJson<TOutput>(`v1/marketplace/admin/gear/${encodeURIComponent(productId)}`, { method: 'PATCH', headers: statefulHeaders({ 'content-type': 'application/json' }), body: JSON.stringify(body) });
+    },
+    createMarketplaceGearAffiliateOffer<TInput, TOutput>(productId: string, body: TInput): Promise<TOutput> {
+      return requestJson<TOutput>(`v1/marketplace/admin/gear/${encodeURIComponent(productId)}/offers`, { method: 'POST', headers: statefulHeaders({ 'content-type': 'application/json' }), body: JSON.stringify(body) });
+    },
+    marketplaceAffiliateRedirectUrl(productId: string, offerId: string): URL {
+      return new URL(`v1/marketplace/gear/${encodeURIComponent(productId)}/offers/${encodeURIComponent(offerId)}/redirect`, `${base}/`);
+    },
+    listMarketplaceAffiliatePrograms<TOutput>(): Promise<TOutput> {
+      return requestJson<TOutput>('v1/digital/admin/affiliate-programs', { method: 'GET' });
+    },
+    createMarketplaceAffiliateProgram<TInput, TOutput>(body: TInput): Promise<TOutput> {
+      return requestJson<TOutput>('v1/digital/admin/affiliate-programs', { method: 'POST', headers: statefulHeaders({ 'content-type': 'application/json' }), body: JSON.stringify(body) });
+    },
+    updateMarketplaceAffiliateProgram<TInput, TOutput>(id: string, body: TInput): Promise<TOutput> {
+      return requestJson<TOutput>(`v1/digital/admin/affiliate-programs/${encodeURIComponent(id)}`, { method: 'PATCH', headers: statefulHeaders({ 'content-type': 'application/json' }), body: JSON.stringify(body) });
+    },
+    createMarketplaceAffiliateOffer<TInput, TOutput>(body: TInput): Promise<TOutput> {
+      return requestJson<TOutput>('v1/digital/admin/affiliate-offers', { method: 'POST', headers: statefulHeaders({ 'content-type': 'application/json' }), body: JSON.stringify(body) });
+    },
+    updateMarketplaceAffiliateOffer<TInput, TOutput>(id: string, body: TInput): Promise<TOutput> {
+      return requestJson<TOutput>(`v1/digital/admin/affiliate-offers/${encodeURIComponent(id)}`, { method: 'PATCH', headers: statefulHeaders({ 'content-type': 'application/json' }), body: JSON.stringify(body) });
+    },
+    setMarketplaceAffiliateOfferStatus<TOutput>(id: string, status: 'draft' | 'active' | 'inactive'): Promise<TOutput> {
+      return requestJson<TOutput>(`v1/digital/admin/affiliate-offers/${encodeURIComponent(id)}/status`, { method: 'PATCH', headers: statefulHeaders({ 'content-type': 'application/json' }), body: JSON.stringify({ status }) });
+    },
+    getMarketplaceAffiliateReport<TOutput>(query = ''): Promise<TOutput> {
+      return requestJson<TOutput>(`v1/marketplace/admin/affiliate-report${query ? `?${query.replace(/^\?/, '')}` : ''}`, { method: 'GET' });
+    },
+    listFeaturedMarketplaceGear<TOutput>(): Promise<TOutput> {
+      return requestJson<TOutput>('v1/marketplace/gear/featured', { method: 'GET' });
+    },
     getDigitalInputRequirements<TOutput>(variantId: string): Promise<TOutput> {
       return requestJson<TOutput>(`v1/digital/variants/${encodeURIComponent(variantId)}/input-requirements`, { method: 'GET' });
     },

@@ -283,6 +283,16 @@ export class DigitalService {
     return this.prisma.marketplaceAffiliatePrograms.findMany({ orderBy: { name: 'asc' }, select: { id: true, code: true, name: true, network: true, status: true, terms_url: true } });
   }
 
+  async updateAffiliateProgram(id: string, raw: unknown, actorId: string, requestId?: string, correlationId?: string) {
+    uuid.parse(id);
+    const input = affiliateProgramInput.partial().strict().parse(raw);
+    if (!Object.keys(input).length) throw new BadRequestException('At least one field is required');
+    if (input.terms_url) validateAffiliateUrl(input.terms_url);
+    const result = await this.prisma.marketplaceAffiliatePrograms.update({ where: { id }, data: input, select: { id: true, code: true, name: true, network: true, status: true, terms_url: true } });
+    await this.audit.record({ actorUserId: actorId, actorType: 'user', action: 'digital.affiliate_program.update', entitySchema: 'marketplace', entityType: 'affiliate_programs', entityId: id, outcome: 'success', requestId, correlationId });
+    return result;
+  }
+
   async updateAffiliateOffer(id: string, raw: unknown, actorId: string, requestId?: string, correlationId?: string) {
     uuid.parse(id);
     const input = affiliateOfferInput.partial().strict().omit({ program_id: true, market_id: true, brand_id: true, slug: true, name: true, description: true, status: true }).parse(raw);
