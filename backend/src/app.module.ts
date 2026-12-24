@@ -12,6 +12,7 @@ import { AuditModule } from './modules/audit/audit.module.js';
 import { AdminModule } from './modules/admin/admin.module.js';
 import { SystemModule } from './modules/system/system.module.js';
 import { CatalogModule } from './modules/catalog/catalog.module.js';
+import { GameModule } from './modules/game/game.module.js';
 
 @Module({
   imports: [
@@ -31,6 +32,7 @@ import { CatalogModule } from './modules/catalog/catalog.module.js';
     AdminModule,
     SystemModule,
     CatalogModule,
+    GameModule,
   ],
   controllers: [HealthController],
 })
