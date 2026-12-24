@@ -14,4 +14,10 @@ describe('createApiClient', () => {
     await client.listSocialServices<{ data: unknown[] }>('q=likes&page=2');
     expect(fetcher).toHaveBeenCalledWith(new URL('v1/social/services?q=likes&page=2', 'http://127.0.0.1:3001/'), expect.objectContaining({ method: 'GET' }));
   });
+  it('uses the live Digital API versioned route for Membership queries', async () => {
+    const fetcher = vi.fn<typeof fetch>().mockResolvedValue(new Response(JSON.stringify({ data: [] }), { status: 200 }));
+    const client = createApiClient({ baseUrl: 'http://127.0.0.1:3001', fetcher });
+    await client.listMemberships<{ data: unknown[] }>('q=storage&pageSize=10');
+    expect(fetcher).toHaveBeenCalledWith(new URL('v1/digital/memberships?q=storage&pageSize=10', 'http://127.0.0.1:3001/'), expect.objectContaining({ method: 'GET' }));
+  });
 });

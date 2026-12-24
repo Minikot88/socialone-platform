@@ -22,4 +22,11 @@ describe('environment security validation', () => {
   it('rejects partial SMTP configuration', () => {
     expect(environmentSchema.safeParse({ ...validEnvironment(), SMTP_HOST: 'smtp.example.test' }).success).toBe(false);
   });
+
+  it('requires the digital stock encryption key to be separate from MFA and explicit', () => {
+    const key = Buffer.alloc(32, 5).toString('base64url');
+    expect(environmentSchema.safeParse({ ...validEnvironment(), DIGITAL_DELIVERY_IMPORT_ENABLED: 'true' }).success).toBe(false);
+    expect(environmentSchema.safeParse({ ...validEnvironment(), DIGITAL_DELIVERY_IMPORT_ENABLED: 'true', DIGITAL_DELIVERY_ENCRYPTION_KEY: key }).success).toBe(true);
+    expect(environmentSchema.safeParse({ ...validEnvironment(), DIGITAL_DELIVERY_IMPORT_ENABLED: 'true', DIGITAL_DELIVERY_ENCRYPTION_KEY: validEnvironment().MFA_ENCRYPTION_KEY }).success).toBe(false);
+  });
 });

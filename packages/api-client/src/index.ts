@@ -123,6 +123,36 @@ export function createApiClient({ baseUrl, fetcher = fetch }: ApiClientOptions) 
     updateSocialProviderMapping<TOutput>(mappingId: string, active: boolean): Promise<TOutput> {
       return requestJson<TOutput>(`v1/social/admin/provider-mappings/${encodeURIComponent(mappingId)}/status`, { method: 'PATCH', headers: statefulHeaders({ 'content-type': 'application/json' }), body: JSON.stringify({ active }) });
     },
+    listMemberships<TOutput>(query = ''): Promise<TOutput> {
+      return requestJson<TOutput>(`v1/digital/memberships${query ? `?${query.replace(/^\?/, '')}` : ''}`, { method: 'GET' });
+    },
+    getMembership<TOutput>(id: string): Promise<TOutput> {
+      return requestJson<TOutput>(`v1/digital/memberships/${encodeURIComponent(id)}`, { method: 'GET' });
+    },
+    listMembershipBrands<TOutput>(): Promise<TOutput> { return requestJson<TOutput>('v1/digital/memberships/brands', { method: 'GET' }); },
+    listMobileNetworks<TOutput>(): Promise<TOutput> { return requestJson<TOutput>('v1/digital/mobile/networks', { method: 'GET' }); },
+    listMobileTopups<TOutput>(query = ''): Promise<TOutput> {
+      return requestJson<TOutput>(`v1/digital/mobile/products${query ? `?${query.replace(/^\?/, '')}` : ''}`, { method: 'GET' });
+    },
+    listPrepaidCards<TOutput>(query = ''): Promise<TOutput> {
+      return requestJson<TOutput>(`v1/digital/prepaid/cards${query ? `?${query.replace(/^\?/, '')}` : ''}`, { method: 'GET' });
+    },
+    listPrepaidBrands<TOutput>(): Promise<TOutput> { return requestJson<TOutput>('v1/digital/prepaid/brands', { method: 'GET' }); },
+    listAffiliateOffers<TOutput>(query = ''): Promise<TOutput> {
+      return requestJson<TOutput>(`v1/digital/affiliate-offers${query ? `?${query.replace(/^\?/, '')}` : ''}`, { method: 'GET' });
+    },
+    getDigitalInputRequirements<TOutput>(variantId: string): Promise<TOutput> {
+      return requestJson<TOutput>(`v1/digital/variants/${encodeURIComponent(variantId)}/input-requirements`, { method: 'GET' });
+    },
+    validateDigitalInput<TInput, TOutput>(variantId: string, body: TInput): Promise<TOutput> {
+      return requestJson<TOutput>(`v1/digital/variants/${encodeURIComponent(variantId)}/input-validation`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+    },
+    previewDigitalPrice<TInput, TOutput>(variantId: string, body: TInput): Promise<TOutput> {
+      return requestJson<TOutput>(`v1/digital/variants/${encodeURIComponent(variantId)}/price-preview`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+    },
+    importDigitalStock<TInput, TOutput>(variantId: string, body: TInput): Promise<TOutput> {
+      return requestJson<TOutput>(`v1/digital/admin/variants/${encodeURIComponent(variantId)}/stock/import`, { method: 'POST', headers: statefulHeaders({ 'content-type': 'application/json' }), body: JSON.stringify(body) });
+    },
     getGame<TOutput>(id: string): Promise<TOutput> {
       return requestJson<TOutput>(`api/v1/games/${encodeURIComponent(id)}`, { method: 'GET' });
     },

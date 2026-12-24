@@ -55,6 +55,21 @@ export type SocialPricePreview = z.infer<typeof socialPricePreviewSchema>;
 export const gameProviderMappingInputSchema = z.object({ provider_variant_id: z.string().uuid(), verification_state: z.enum(['pending', 'verified', 'rejected']).default('pending'), region_match: z.enum(['exact', 'compatible', 'unknown', 'mismatch']).default('unknown'), input_match: z.enum(['exact', 'compatible', 'unknown', 'mismatch']).default('unknown') });
 export const socialProviderMappingInputSchema = gameProviderMappingInputSchema;
 export type SocialProviderMappingInput = z.infer<typeof socialProviderMappingInputSchema>;
+
+export const digitalProductQuerySchema = paginationQuerySchema.extend({ q: z.string().trim().max(120).optional(), category: z.string().uuid().optional(), brand: z.string().uuid().optional(), country: z.string().regex(/^[A-Z]{2}$/).optional(), sort: z.enum(['newest', 'name']).default('newest') });
+export type DigitalProductQuery = z.infer<typeof digitalProductQuerySchema>;
+export const digitalAvailabilitySchema = z.object({ available: z.boolean(), variant_count: z.number().int().nonnegative(), fulfillment_ready: z.boolean(), catalog_available: z.boolean().optional() });
+export type DigitalAvailability = z.infer<typeof digitalAvailabilitySchema>;
+export const mobileTopupInputSchema = z.object({ mobile_number: z.string().min(1).max(40) });
+export type MobileTopupInput = z.infer<typeof mobileTopupInputSchema>;
+export const digitalPricePreviewSchema = z.object({ currency_code: z.string().length(3), retail_minor: z.string().regex(/^\d+$/) });
+export type DigitalPricePreview = z.infer<typeof digitalPricePreviewSchema>;
+export const digitalStockImportRequestSchema = z.object({ codes: z.array(z.string().min(1).max(512).refine((code) => code === code.trim() && ![...code].some((character) => { const point = character.codePointAt(0)!; return point <= 0x1f || point === 0x7f; }))).min(1).max(100), expires_at: z.string().datetime().optional() }).strict();
+export type DigitalStockImportRequest = z.infer<typeof digitalStockImportRequestSchema>;
+export const digitalStockImportResponseSchema = z.object({ imported: z.number().int().nonnegative(), duplicate_count: z.number().int().nonnegative() });
+export type DigitalStockImportResponse = z.infer<typeof digitalStockImportResponseSchema>;
+export const affiliateOfferSchema = z.object({ id: z.string().uuid(), destination_url: z.string().url().nullable(), valid_from: z.string().datetime(), valid_until: z.string().datetime().nullable(), relatedProgramId: z.object({ code: z.string(), name: z.string() }), relatedProductId: z.object({ id: z.string().uuid(), slug: z.string(), name: z.string(), description: z.string().nullable(), brand_id: z.string().uuid().nullable() }) });
+export type AffiliateOffer = z.infer<typeof affiliateOfferSchema>;
 export type GameProviderMappingInput = z.infer<typeof gameProviderMappingInputSchema>;
 
 export function paginatedResponseSchema<T extends z.ZodTypeAny>(item: T) {

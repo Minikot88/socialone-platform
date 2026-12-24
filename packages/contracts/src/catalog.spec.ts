@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { catalogAvailabilitySchema, catalogPriceSchema, catalogProductQuerySchema, gameAvailabilitySchema, gameProviderMappingInputSchema, gameQuerySchema, gameServerSchema, paginationQuerySchema, socialPricePreviewRequestSchema, socialPricePreviewSchema, socialServiceAvailabilitySchema, socialServiceQuerySchema } from './index.js';
+import { catalogAvailabilitySchema, catalogPriceSchema, catalogProductQuerySchema, digitalAvailabilitySchema, digitalPricePreviewSchema, digitalProductQuerySchema, digitalStockImportRequestSchema, digitalStockImportResponseSchema, gameAvailabilitySchema, gameProviderMappingInputSchema, gameQuerySchema, gameServerSchema, mobileTopupInputSchema, paginationQuerySchema, socialPricePreviewRequestSchema, socialPricePreviewSchema, socialServiceAvailabilitySchema, socialServiceQuerySchema } from './index.js';
 
 describe('catalog shared API contracts', () => {
   it('keeps price in integer minor-unit string form', () => {
@@ -28,5 +28,15 @@ describe('catalog shared API contracts', () => {
     expect(socialPricePreviewRequestSchema.safeParse({ quantity: '2', currency_code: 'thb' }).success).toBe(false);
     expect(socialPricePreviewSchema.parse({ currency_code: 'THB', quantity: '2000', price_basis_quantity: 1000, retail_minor: '2500' }).retail_minor).toBe('2500');
     expect(socialPricePreviewSchema.safeParse({ currency_code: 'THB', quantity: '1', price_basis_quantity: 1000, retail_minor: 1 }).success).toBe(false);
+  });
+  it('validates digital product filters, string mobile numbers and secure stock import shape', () => {
+    expect(digitalProductQuerySchema.parse({ country: 'TH', page: '2' }).page).toBe(2);
+    expect(mobileTopupInputSchema.parse({ mobile_number: '0812345678' }).mobile_number).toBe('0812345678');
+    expect(mobileTopupInputSchema.safeParse({ mobile_number: 812345678 }).success).toBe(false);
+    expect(digitalAvailabilitySchema.parse({ available: false, catalog_available: true, fulfillment_ready: false, variant_count: 1 }).fulfillment_ready).toBe(false);
+    expect(digitalPricePreviewSchema.parse({ currency_code: 'THB', retail_minor: '5000' }).retail_minor).toBe('5000');
+    expect(digitalStockImportRequestSchema.parse({ codes: ['A-001'] }).codes[0]).toBe('A-001');
+    expect(digitalStockImportRequestSchema.safeParse({ codes: [1001] }).success).toBe(false);
+    expect(digitalStockImportResponseSchema.parse({ imported: 1, duplicate_count: 2 }).duplicate_count).toBe(2);
   });
 });
