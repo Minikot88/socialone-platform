@@ -18,6 +18,10 @@ import { DigitalModule } from './modules/digital/digital.module.js';
 import { MarketplaceModule } from './modules/marketplace/marketplace.module.js';
 import { ContentModule } from './modules/content/content.module.js';
 import { FinanceModule } from './modules/finance/finance.module.js';
+import { CommerceModule } from './modules/commerce/commerce.module.js';
+import { NotificationModule } from './modules/notification/notification.module.js';
+import { SupportModule } from './modules/support/support.module.js';
+import { ReportsModule } from './modules/reports/reports.module.js';
 
 @Module({
   imports: [
@@ -43,6 +47,10 @@ import { FinanceModule } from './modules/finance/finance.module.js';
     MarketplaceModule,
     ContentModule,
     FinanceModule,
+    CommerceModule,
+    NotificationModule,
+    SupportModule,
+    ReportsModule,
   ],
   controllers: [HealthController],
 })

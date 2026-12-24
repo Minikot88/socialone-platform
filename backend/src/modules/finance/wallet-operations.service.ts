@@ -7,12 +7,13 @@ import { parseMinor, requestDigest, remainingRefundableMinor } from './finance-d
 import type { LedgerLine } from './finance-domain.js';
 import { LedgerService } from './ledger.service.js';
 import { redactSensitiveText } from '../audit/audit.service.js';
+import { NotificationService } from '../notification/notification.service.js';
 
 type LockedWallet = { id: string; user_id: string; currency_code: string; ledger_scope: string; ledger_account_id: string; status: string; balance_minor: bigint; available_minor: bigint };
 
 @Injectable()
 export class WalletOperationsService {
-  constructor(private readonly prisma: PrismaService, private readonly ledger: LedgerService) {}
+  constructor(private readonly prisma: PrismaService, private readonly ledger: LedgerService, private readonly notifications: NotificationService) {}
 
   private idemKey(operation: string, key: string) {
     return `${operation}_${createHash('sha256').update(key).digest('hex').slice(0, 48)}`;
@@ -52,7 +53,8 @@ export class WalletOperationsService {
       ] }, tx);
       if (payment.ledger_transaction_id && payment.ledger_transaction_id !== posted.id) throw new ConflictException('Payment was already posted to a different ledger transaction');
       await tx.financePaymentTransactions.update({ where: { id: payment.id }, data: { ledger_transaction_id: posted.id } });
-      await tx.systemOutboxEvents.create({ data: { event_key: `finance:wallet-credit:${payment.id}`, aggregate_type: 'wallet', aggregate_id: wallet.id, event_type: 'finance.wallet.credited', payload: { paymentTransactionId: payment.id, amountMinor: payment.amount_minor.toString(), currencyCode: payment.currency_code } } });
+      const event = await tx.systemOutboxEvents.create({ data: { event_key: `finance:wallet-credit:${payment.id}`, aggregate_type: 'wallet', aggregate_id: wallet.id, event_type: 'finance.wallet.credited', payload: { paymentTransactionId: payment.id, amountMinor: payment.amount_minor.toString(), currencyCode: payment.currency_code } } });
+      await this.notifications.createInApp(tx, { userId: wallet.user_id, type: 'wallet_transaction', title: 'Wallet credited', body: `Your wallet was credited ${payment.amount_minor.toString()} ${payment.currency_code}.`, refType: 'wallet', refId: wallet.id, outboxEventId: event.id });
       return { ledgerTransactionId: posted.id, replayed: false };
     }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable, maxWait: 3000, timeout: 10000 });
   }
@@ -60,7 +62,7 @@ export class WalletOperationsService {
   async debitForOrder(orderId: string, walletId: string, idempotencyKey: string) {
     return this.prisma.$transaction(async (tx) => {
       await tx.$queryRaw`SELECT id FROM commerce.orders WHERE id = ${orderId}::uuid FOR UPDATE`;
-      const order = await tx.commerceOrders.findUnique({ where: { id: orderId }, select: { id: true, user_id: true, currency_code: true, total_minor: true, status: true, mode: true } });
+      const order = await tx.commerceOrders.findUnique({ where: { id: orderId }, select: { id: true, order_number: true, user_id: true, currency_code: true, total_minor: true, status: true, mode: true } });
       if (!order || order.status !== 'awaiting_payment' || order.total_minor <= 0n) throw new ConflictException('Order is not ready for wallet payment');
       const wallet = await this.walletSnapshot(tx, walletId);
       if (wallet.user_id !== order.user_id || wallet.currency_code !== order.currency_code || wallet.ledger_scope !== order.mode || wallet.status !== 'active') throw new ConflictException('Wallet is incompatible with this order');
@@ -74,15 +76,17 @@ export class WalletOperationsService {
         { accountId: wallet.ledger_account_id, currencyCode: order.currency_code, ledgerScope: order.mode, side: 'debit', amountMinor: order.total_minor },
         { accountId: revenue.id, currencyCode: order.currency_code, ledgerScope: order.mode, side: 'credit', amountMinor: order.total_minor },
       ] }, tx);
-      await tx.systemOutboxEvents.create({ data: { event_key: `finance:order-wallet-debit:${order.id}`, aggregate_type: 'order', aggregate_id: order.id, event_type: 'finance.order.wallet_debited', payload: { orderId: order.id, amountMinor: order.total_minor.toString(), currencyCode: order.currency_code, ledgerTransactionId: posted.id } } });
+      const event = await tx.systemOutboxEvents.create({ data: { event_key: `finance:order-wallet-debit:${order.id}`, aggregate_type: 'order', aggregate_id: order.id, event_type: 'finance.order.wallet_debited', payload: { orderId: order.id, amountMinor: order.total_minor.toString(), currencyCode: order.currency_code, ledgerTransactionId: posted.id } } });
+      await this.notifications.createInApp(tx, { userId: order.user_id, type: 'wallet_transaction', title: 'Wallet payment processed', body: `Wallet payment for order ${order.order_number} was processed.`, refType: 'order', refId: order.id, outboxEventId: event.id });
+      await this.issueReceipt(tx, order.id, order.order_number, order.currency_code, order.total_minor);
       return { ledgerTransactionId: posted.id, amount_minor: order.total_minor.toString(), currency_code: order.currency_code, replayed: posted.replayed };
     }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable, maxWait: 3000, timeout: 10000 });
   }
 
-  async reserveForOrder(orderId: string, walletId: string, idempotencyKey: string) {
-    return this.prisma.$transaction(async (tx) => {
+  async reserveForOrder(orderId: string, walletId: string, idempotencyKey: string, dbTx?: Prisma.TransactionClient) {
+    const execute = async (tx: Prisma.TransactionClient) => {
       await tx.$queryRaw`SELECT id FROM commerce.orders WHERE id = ${orderId}::uuid FOR UPDATE`;
-      const order = await tx.commerceOrders.findUnique({ where: { id: orderId }, select: { id: true, user_id: true, currency_code: true, total_minor: true, status: true, mode: true } });
+      const order = await tx.commerceOrders.findUnique({ where: { id: orderId }, select: { id: true, order_number: true, user_id: true, currency_code: true, total_minor: true, status: true, mode: true } });
       if (!order || order.status !== 'awaiting_payment' || order.total_minor <= 0n) throw new ConflictException('Order is not ready for wallet reservation');
       const wallet = await this.walletSnapshot(tx, walletId);
       if (wallet.user_id !== order.user_id || wallet.currency_code !== order.currency_code || wallet.ledger_scope !== order.mode || wallet.status !== 'active') throw new ConflictException('Wallet is incompatible with this order');
@@ -96,17 +100,19 @@ export class WalletOperationsService {
         { accountId: wallet.ledger_account_id, currencyCode: order.currency_code, ledgerScope: order.mode, side: 'debit', amountMinor: order.total_minor },
         { accountId: reserved.id, currencyCode: order.currency_code, ledgerScope: order.mode, side: 'credit', amountMinor: order.total_minor },
       ], walletProjection: { walletId: wallet.id, balanceDelta: 0n, availableDelta: -order.total_minor } }, tx);
-      await tx.systemOutboxEvents.create({ data: { event_key: `finance:wallet-reserve:${order.id}`, aggregate_type: 'order', aggregate_id: order.id, event_type: 'finance.wallet.funds_reserved', payload: { orderId: order.id, reservationId: posted.id, amountMinor: order.total_minor.toString(), currencyCode: order.currency_code } } });
+      const event = await tx.systemOutboxEvents.create({ data: { event_key: `finance:wallet-reserve:${order.id}`, aggregate_type: 'order', aggregate_id: order.id, event_type: 'finance.wallet.funds_reserved', payload: { orderId: order.id, reservationId: posted.id, amountMinor: order.total_minor.toString(), currencyCode: order.currency_code } } });
+      await this.notifications.createInApp(tx, { userId: order.user_id, type: 'wallet_transaction', title: 'Wallet funds reserved', body: `Funds for order ${order.order_number} are reserved.`, refType: 'order', refId: order.id, outboxEventId: event.id });
       return { reservationId: posted.id, replayed: posted.replayed };
-    }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable, maxWait: 3000, timeout: 10000 });
+    };
+    return dbTx ? execute(dbTx) : this.prisma.$transaction(execute, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable, maxWait: 3000, timeout: 10000 });
   }
 
-  async captureReservation(reservationId: string) {
-    return this.closeReservation(reservationId, 'capture');
+  async captureReservation(reservationId: string, dbTx?: Prisma.TransactionClient) {
+    return this.closeReservation(reservationId, 'capture', dbTx);
   }
 
-  async releaseReservation(reservationId: string) {
-    return this.closeReservation(reservationId, 'release');
+  async releaseReservation(reservationId: string, dbTx?: Prisma.TransactionClient) {
+    return this.closeReservation(reservationId, 'release', dbTx);
   }
 
   async requestWalletOrderRefund(userId: string, input: { orderId: string; amountMinor: string; reason: string; idempotencyKey: string }) {
@@ -180,7 +186,8 @@ export class WalletOperationsService {
         { accountId: wallet.ledger_account_id, currencyCode: order.currency_code, ledgerScope: order.mode, side: 'credit', amountMinor: refund.amount_minor },
       ] }, tx);
       await tx.financeRefunds.update({ where: { id: refund.id }, data: { status: 'succeeded', ledger_transaction_id: posted.id, completed_at: new Date() } });
-      await tx.systemOutboxEvents.create({ data: { event_key: `finance:wallet-refund:${refund.id}`, aggregate_type: 'wallet', aggregate_id: wallet.id, event_type: 'finance.wallet.refunded', payload: { refundId: refund.id, amountMinor: refund.amount_minor.toString(), currencyCode: order.currency_code, ledgerTransactionId: posted.id } } });
+      const event = await tx.systemOutboxEvents.create({ data: { event_key: `finance:wallet-refund:${refund.id}`, aggregate_type: 'wallet', aggregate_id: wallet.id, event_type: 'finance.wallet.refunded', payload: { refundId: refund.id, amountMinor: refund.amount_minor.toString(), currencyCode: order.currency_code, ledgerTransactionId: posted.id } } });
+      await this.notifications.createInApp(tx, { userId: order.user_id, type: 'refund_status', title: 'Refund completed', body: `A refund of ${refund.amount_minor.toString()} ${order.currency_code} for your order was credited to your wallet.`, refType: 'refund', refId: refund.id, outboxEventId: event.id });
       return { ledgerTransactionId: posted.id, replayed: posted.replayed };
     }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable, maxWait: 3000, timeout: 10000 });
   }
@@ -217,8 +224,8 @@ export class WalletOperationsService {
     }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable, maxWait: 3000, timeout: 12000 });
   }
 
-  private async closeReservation(reservationId: string, action: 'capture' | 'release') {
-    return this.prisma.$transaction(async (tx) => {
+  private async closeReservation(reservationId: string, action: 'capture' | 'release', dbTx?: Prisma.TransactionClient) {
+    const execute = async (tx: Prisma.TransactionClient) => {
       await tx.$queryRaw`SELECT id FROM finance.ledger_transactions WHERE id = ${reservationId}::uuid FOR UPDATE`;
       const reservation = await tx.financeLedgerTransactions.findUnique({
         where: { id: reservationId },
@@ -247,8 +254,20 @@ export class WalletOperationsService {
         ? [{ accountId: reservedEntry.account_id, currencyCode: reservation.currency_code, ledgerScope: reservation.ledger_scope, side: 'debit', amountMinor: amount }, { accountId: revenue!.id, currencyCode: reservation.currency_code, ledgerScope: reservation.ledger_scope, side: 'credit', amountMinor: amount }]
         : [{ accountId: reservedEntry.account_id, currencyCode: reservation.currency_code, ledgerScope: reservation.ledger_scope, side: 'debit', amountMinor: amount }, { accountId: wallet.ledger_account_id, currencyCode: reservation.currency_code, ledgerScope: reservation.ledger_scope, side: 'credit', amountMinor: amount }];
       const posted = await this.ledger.post({ actorUserId: wallet.user_id, idempotencyKey: this.idemKey(`wallet_${action}`, reservationId), transactionType: `wallet_${action}`, referenceType: 'wallet_reservation_action', referenceId: reservationId, description: `Wallet reservation ${action}`, currencyCode: reservation.currency_code, ledgerScope: reservation.ledger_scope, lines, walletProjection: action === 'capture' ? { walletId: wallet.id, balanceDelta: -amount, availableDelta: 0n } : { walletId: wallet.id, balanceDelta: 0n, availableDelta: amount } }, tx);
-      await tx.systemOutboxEvents.create({ data: { event_key: `finance:wallet-${action}:${reservationId}`, aggregate_type: 'order', aggregate_id: reservation.reference_id, event_type: `finance.wallet.funds_${action === 'capture' ? 'captured' : 'released'}`, payload: { orderId: reservation.reference_id, reservationId, amountMinor: amount.toString(), currencyCode: reservation.currency_code, ledgerTransactionId: posted.id } } });
+      const event = await tx.systemOutboxEvents.create({ data: { event_key: `finance:wallet-${action}:${reservationId}`, aggregate_type: 'order', aggregate_id: reservation.reference_id, event_type: `finance.wallet.funds_${action === 'capture' ? 'captured' : 'released'}`, payload: { orderId: reservation.reference_id, reservationId, amountMinor: amount.toString(), currencyCode: reservation.currency_code, ledgerTransactionId: posted.id } } });
+      await this.notifications.createInApp(tx, { userId: wallet.user_id, type: 'wallet_transaction', title: action === 'capture' ? 'Wallet payment captured' : 'Wallet reservation released', body: action === 'capture' ? `Wallet funds for order ${reservation.reference_id} were captured.` : `Reserved wallet funds for order ${reservation.reference_id} were released.`, refType: 'order', refId: reservation.reference_id, outboxEventId: event.id });
+      if (action === 'capture') {
+        const order = await tx.commerceOrders.findUniqueOrThrow({ where: { id: reservation.reference_id }, select: { order_number: true } });
+        await this.issueReceipt(tx, reservation.reference_id, order.order_number, reservation.currency_code, amount);
+      }
       return { ledgerTransactionId: posted.id, replayed: posted.replayed };
-    }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable, maxWait: 3000, timeout: 10000 });
+    };
+    return dbTx ? execute(dbTx) : this.prisma.$transaction(execute, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable, maxWait: 3000, timeout: 10000 });
+  }
+
+  private async issueReceipt(tx: Prisma.TransactionClient, orderId: string, orderNumber: string, currencyCode: string, amountMinor: bigint) {
+    const existing = await tx.commerceReceipts.findUnique({ where: { order_id: orderId }, select: { id: true } });
+    if (existing) return existing;
+    return tx.commerceReceipts.create({ data: { order_id: orderId, receipt_number: `R-${orderNumber}`, currency_code: currencyCode, amount_minor: amountMinor, issuer_snapshot: { name: 'SocialOne', document_type: 'payment_receipt' } } });
   }
 }

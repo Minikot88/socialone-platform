@@ -39,6 +39,31 @@ export function createApiClient({ baseUrl, fetcher = fetch }: ApiClientOptions) 
     async getJson<T>(path: string, init?: RequestInit): Promise<T> {
       return requestJson<T>(path, { ...init, method: 'GET' });
     },
+    getCommerceCart<TOutput>(marketId?: string): Promise<TOutput> {
+      return requestJson<TOutput>(`v1/commerce/cart${marketId ? `?marketId=${encodeURIComponent(marketId)}` : ''}`, { method: 'GET' });
+    },
+    createCommerceCart<TOutput>(marketId: string): Promise<TOutput> {
+      return requestJson<TOutput>('v1/commerce/cart', { method: 'POST', headers: statefulHeaders({ 'content-type': 'application/json' }), body: JSON.stringify({ marketId }) });
+    },
+    addCommerceCartItem<TInput, TOutput>(cartId: string, body: TInput): Promise<TOutput> {
+      return requestJson<TOutput>(`v1/commerce/cart/${encodeURIComponent(cartId)}/items`, { method: 'POST', headers: statefulHeaders({ 'content-type': 'application/json' }), body: JSON.stringify(body) });
+    },
+    previewCommerceCheckout<TOutput>(cartId: string, promotionCode?: string): Promise<TOutput> {
+      const query = new URLSearchParams({ cartId }); if (promotionCode) query.set('promotionCode', promotionCode);
+      return requestJson<TOutput>(`v1/commerce/checkout/preview?${query}`, { method: 'GET' });
+    },
+    checkoutCommerce<TInput, TOutput>(body: TInput): Promise<TOutput> {
+      return requestJson<TOutput>('v1/commerce/checkout', { method: 'POST', headers: statefulHeaders({ 'content-type': 'application/json' }), body: JSON.stringify(body) });
+    },
+    listMyOrders<TOutput>(query = ''): Promise<TOutput> { return requestJson<TOutput>(`v1/commerce/orders/me${query ? `?${query.replace(/^\?/, '')}` : ''}`, { method: 'GET' }); },
+    getMyOrder<TOutput>(id: string): Promise<TOutput> { return requestJson<TOutput>(`v1/commerce/orders/me/${encodeURIComponent(id)}`, { method: 'GET' }); },
+    listMyReceipts<TOutput>(query = ''): Promise<TOutput> { return requestJson<TOutput>(`v1/commerce/receipts/me${query ? `?${query.replace(/^\?/, '')}` : ''}`, { method: 'GET' }); },
+    listNotifications<TOutput>(query = ''): Promise<TOutput> { return requestJson<TOutput>(`v1/notifications${query ? `?${query.replace(/^\?/, '')}` : ''}`, { method: 'GET' }); },
+    setNotificationPreference<TInput, TOutput>(body: TInput): Promise<TOutput> { return requestJson<TOutput>('v1/notifications/preferences', { method: 'PATCH', headers: statefulHeaders({ 'content-type': 'application/json' }), body: JSON.stringify(body) }); },
+    listMySupportTickets<TOutput>(query = ''): Promise<TOutput> { return requestJson<TOutput>(`v1/support/tickets/me${query ? `?${query.replace(/^\?/, '')}` : ''}`, { method: 'GET' }); },
+    createSupportTicket<TInput, TOutput>(body: TInput): Promise<TOutput> { return requestJson<TOutput>('v1/support/tickets', { method: 'POST', headers: statefulHeaders({ 'content-type': 'application/json' }), body: JSON.stringify(body) }); },
+    createProductReview<TInput, TOutput>(body: TInput): Promise<TOutput> { return requestJson<TOutput>('v1/support/reviews', { method: 'POST', headers: statefulHeaders({ 'content-type': 'application/json' }), body: JSON.stringify(body) }); },
+    getAdminReport<TOutput>(scope: string, query = ''): Promise<TOutput> { return requestJson<TOutput>(`v1/reports/admin/${encodeURIComponent(scope)}${query ? `?${query.replace(/^\?/, '')}` : ''}`, { method: 'GET' }); },
     listMyFinanceWallets<TOutput>(): Promise<TOutput> {
       return requestJson<TOutput>('v1/finance/wallets/me', { method: 'GET' });
     },

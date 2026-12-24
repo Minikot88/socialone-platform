@@ -114,3 +114,18 @@ export const marketplaceGearCardSchema = z.object({ id: z.string().uuid(), slug:
 export function paginatedResponseSchema<T extends z.ZodTypeAny>(item: T) {
   return z.object({ data: z.array(item), page: z.number().int(), pageSize: z.number().int(), total: z.number().int().nonnegative() });
 }
+
+export const commerceCartItemInputSchema = z.object({ variantId: z.string().uuid(), quantity: z.string().regex(/^(?:0|[1-9]\d{0,7})(?:\.\d{1,8})?$/u), inputs: z.record(z.string(), z.unknown()).optional() }).strict();
+export const commerceCheckoutRequestSchema = z.object({ cartId: z.string().uuid(), walletId: z.string().uuid(), idempotencyKey: z.string().regex(/^[A-Za-z0-9_-]{16,128}$/u), promotionCode: z.string().trim().min(3).max(64).optional() }).strict();
+export const commerceOrderSchema = z.object({ id: z.string().uuid(), order_number: z.string(), currency_code: z.string().length(3), status: z.string(), subtotal_minor: z.string().regex(/^\d+$/u), discount_minor: z.string().regex(/^\d+$/u), total_minor: z.string().regex(/^\d+$/u) }).passthrough();
+export const notificationPreferenceSchema = z.object({ channel: z.literal('in_app'), notificationType: z.string().trim().min(1).max(80), enabled: z.boolean() }).strict();
+export const supportTicketInputSchema = z.object({ subject: z.string().trim().min(3).max(180), body: z.string().trim().min(3).max(8000), categoryId: z.string().uuid().optional(), orderId: z.string().uuid().optional() }).strict();
+export const supportReviewInputSchema = z.object({ orderItemId: z.string().uuid(), rating: z.number().int().min(1).max(5), body: z.string().trim().max(4000).optional(), imageAssetIds: z.array(z.string().uuid()).max(5).default([]) }).strict();
+export const reportScopeSchema = z.enum(['sales', 'orders', 'products', 'customers', 'payments', 'wallets', 'refunds', 'promotions', 'affiliates', 'support', 'audit']);
+export type CommerceCartItemInput = z.infer<typeof commerceCartItemInputSchema>;
+export type CommerceCheckoutRequest = z.infer<typeof commerceCheckoutRequestSchema>;
+export type CommerceOrder = z.infer<typeof commerceOrderSchema>;
+export type NotificationPreference = z.infer<typeof notificationPreferenceSchema>;
+export type SupportTicketInput = z.infer<typeof supportTicketInputSchema>;
+export type SupportReviewInput = z.infer<typeof supportReviewInputSchema>;
+export type ReportScope = z.infer<typeof reportScopeSchema>;

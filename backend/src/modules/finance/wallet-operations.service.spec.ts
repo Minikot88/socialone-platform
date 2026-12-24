@@ -5,20 +5,25 @@ import { WalletOperationsService } from './wallet-operations.service.js';
 const wallet = { id: 'wallet-id', user_id: 'user-id', currency_code: 'THB', ledger_scope: 'live', ledger_account_id: 'wallet-account', status: 'active', balance_minor: 1000n, available_minor: 700n };
 const txBase = () => ({
   $queryRaw: vi.fn(),
-  commerceOrders: { findUnique: vi.fn().mockResolvedValue({ id: 'order-id', user_id: 'user-id', currency_code: 'THB', total_minor: 500n, status: 'awaiting_payment', mode: 'live' }) },
+  commerceOrders: { findUnique: vi.fn().mockResolvedValue({ id: 'order-id', order_number: 'SO-TEST', user_id: 'user-id', currency_code: 'THB', total_minor: 500n, status: 'awaiting_payment', mode: 'live' }), findUniqueOrThrow: vi.fn().mockResolvedValue({ order_number: 'SO-TEST' }) },
   financeWallets: { findUnique: vi.fn().mockResolvedValue(wallet) },
   financeLedgerAccounts: {
     findUnique: vi.fn().mockResolvedValue({ code: 'wallet.customer.user-id', normal_side: 'credit', status: 'active', currency_code: 'THB', ledger_scope: 'live' }),
     findFirst: vi.fn().mockResolvedValue({ id: 'reserved-account', normal_side: 'credit' }),
   },
   financeLedgerTransactions: { findFirst: vi.fn().mockResolvedValue(null), findUnique: vi.fn() },
+  commerceReceipts: { findUnique: vi.fn().mockResolvedValue(null), create: vi.fn().mockResolvedValue({ id: 'receipt-id' }) },
+  notificationPreferences: { findUnique: vi.fn().mockResolvedValue(null) },
+  notificationNotifications: { create: vi.fn().mockResolvedValue({ id: 'notification-id' }) },
+  notificationDeliveries: { create: vi.fn().mockResolvedValue({ id: 'delivery-id' }) },
   systemOutboxEvents: { create: vi.fn().mockResolvedValue({ id: 'outbox-id' }) },
 });
 
 function serviceFor(tx: ReturnType<typeof txBase>) {
   const prisma = { $transaction: vi.fn(async (callback: (value: typeof tx) => unknown) => callback(tx)) };
   const ledger = { post: vi.fn().mockResolvedValue({ id: 'ledger-id', replayed: false }) };
-  return { service: new WalletOperationsService(prisma as unknown as PrismaService, ledger as never), ledger, prisma };
+  const notifications = { createInApp: vi.fn().mockResolvedValue({ id: 'notification-id' }) };
+  return { service: new WalletOperationsService(prisma as unknown as PrismaService, ledger as never, notifications as never), ledger, prisma };
 }
 
 describe('WalletOperationsService reservation lifecycle', () => {
