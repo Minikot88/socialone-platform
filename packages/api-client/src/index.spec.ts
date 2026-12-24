@@ -8,4 +8,10 @@ describe('createApiClient', () => {
     await expect(client.getJson<{ ok: boolean }>('/health')).resolves.toEqual({ ok: true });
     expect(fetcher).toHaveBeenCalledWith(new URL('health', 'http://127.0.0.1:3001/'), expect.objectContaining({ method: 'GET' }));
   });
+  it('exposes typed social service catalog request paths', async () => {
+    const fetcher = vi.fn<typeof fetch>().mockResolvedValue(new Response(JSON.stringify({ data: [] }), { status: 200 }));
+    const client = createApiClient({ baseUrl: 'http://127.0.0.1:3001', fetcher });
+    await client.listSocialServices<{ data: unknown[] }>('q=likes&page=2');
+    expect(fetcher).toHaveBeenCalledWith(new URL('v1/social/services?q=likes&page=2', 'http://127.0.0.1:3001/'), expect.objectContaining({ method: 'GET' }));
+  });
 });

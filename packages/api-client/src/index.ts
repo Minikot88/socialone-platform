@@ -63,6 +63,66 @@ export function createApiClient({ baseUrl, fetcher = fetch }: ApiClientOptions) 
     listGames<TOutput>(query = ''): Promise<TOutput> {
       return requestJson<TOutput>(`api/v1/games${query ? `?${query.replace(/^\?/, '')}` : ''}`, { method: 'GET' });
     },
+    listSocialServices<TOutput>(query = ''): Promise<TOutput> {
+      return requestJson<TOutput>(`v1/social/services${query ? `?${query.replace(/^\?/, '')}` : ''}`, { method: 'GET' });
+    },
+    listSocialPlatforms<TOutput>(): Promise<TOutput> {
+      return requestJson<TOutput>('v1/social/platforms', { method: 'GET' });
+    },
+    listSocialServiceCategories<TOutput>(): Promise<TOutput> {
+      return requestJson<TOutput>('v1/social/categories', { method: 'GET' });
+    },
+    getSocialService<TOutput>(id: string): Promise<TOutput> {
+      return requestJson<TOutput>(`v1/social/services/${encodeURIComponent(id)}`, { method: 'GET' });
+    },
+    getSocialServiceAvailability<TOutput>(id: string): Promise<TOutput> {
+      return requestJson<TOutput>(`v1/social/services/${encodeURIComponent(id)}/availability`, { method: 'GET' });
+    },
+    getSocialServiceInputRequirements<TOutput>(variantId: string): Promise<TOutput> {
+      return requestJson<TOutput>(`v1/social/variants/${encodeURIComponent(variantId)}/input-requirements`, { method: 'GET' });
+    },
+    validateSocialServiceInput<TInput, TOutput>(variantId: string, body: TInput): Promise<TOutput> {
+      return requestJson<TOutput>(`v1/social/variants/${encodeURIComponent(variantId)}/input-validation`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+    },
+    previewSocialServicePrice<TInput, TOutput>(variantId: string, body: TInput): Promise<TOutput> {
+      return requestJson<TOutput>(`v1/social/variants/${encodeURIComponent(variantId)}/price-preview`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+    },
+    listAdminSocialServices<TOutput>(query = ''): Promise<TOutput> {
+      return requestJson<TOutput>(`v1/social/admin/services${query ? `?${query.replace(/^\?/, '')}` : ''}`, { method: 'GET' });
+    },
+    getAdminSocialService<TOutput>(id: string): Promise<TOutput> {
+      return requestJson<TOutput>(`v1/social/admin/services/${encodeURIComponent(id)}`, { method: 'GET' });
+    },
+    createSocialService<TInput, TOutput>(body: TInput): Promise<TOutput> {
+      return requestJson<TOutput>('v1/social/admin/services', { method: 'POST', headers: statefulHeaders({ 'content-type': 'application/json' }), body: JSON.stringify(body) });
+    },
+    updateSocialService<TInput, TOutput>(id: string, body: TInput): Promise<TOutput> {
+      return requestJson<TOutput>(`v1/social/admin/services/${encodeURIComponent(id)}`, { method: 'PATCH', headers: statefulHeaders({ 'content-type': 'application/json' }), body: JSON.stringify(body) });
+    },
+    archiveSocialService<TOutput>(id: string): Promise<TOutput> {
+      return requestJson<TOutput>(`v1/social/admin/services/${encodeURIComponent(id)}`, { method: 'DELETE', headers: statefulHeaders() });
+    },
+    setSocialServiceAvailability<TOutput>(id: string, enabled: boolean): Promise<TOutput> {
+      return requestJson<TOutput>(`v1/social/admin/services/${encodeURIComponent(id)}/${enabled ? 'resume' : 'pause'}`, { method: 'POST', headers: statefulHeaders({ 'content-type': 'application/json' }), body: '{}' });
+    },
+    createSocialServiceVariant<TInput, TOutput>(serviceId: string, body: TInput): Promise<TOutput> {
+      return requestJson<TOutput>(`v1/social/admin/services/${encodeURIComponent(serviceId)}/variants`, { method: 'POST', headers: statefulHeaders({ 'content-type': 'application/json' }), body: JSON.stringify(body) });
+    },
+    updateSocialServiceVariant<TInput, TOutput>(variantId: string, body: TInput): Promise<TOutput> {
+      return requestJson<TOutput>(`v1/social/admin/variants/${encodeURIComponent(variantId)}`, { method: 'PATCH', headers: statefulHeaders({ 'content-type': 'application/json' }), body: JSON.stringify(body) });
+    },
+    setSocialServicePrice<TInput, TOutput>(variantId: string, body: TInput): Promise<TOutput> {
+      return requestJson<TOutput>(`v1/social/admin/variants/${encodeURIComponent(variantId)}/prices`, { method: 'POST', headers: statefulHeaders({ 'content-type': 'application/json' }), body: JSON.stringify(body) });
+    },
+    getSocialProviderReadiness<TOutput>(variantId: string): Promise<TOutput> {
+      return requestJson<TOutput>(`v1/social/admin/variants/${encodeURIComponent(variantId)}/provider-readiness`, { method: 'GET' });
+    },
+    createSocialProviderMapping<TInput, TOutput>(variantId: string, body: TInput): Promise<TOutput> {
+      return requestJson<TOutput>(`v1/social/admin/variants/${encodeURIComponent(variantId)}/provider-mappings`, { method: 'POST', headers: statefulHeaders({ 'content-type': 'application/json' }), body: JSON.stringify(body) });
+    },
+    updateSocialProviderMapping<TOutput>(mappingId: string, active: boolean): Promise<TOutput> {
+      return requestJson<TOutput>(`v1/social/admin/provider-mappings/${encodeURIComponent(mappingId)}/status`, { method: 'PATCH', headers: statefulHeaders({ 'content-type': 'application/json' }), body: JSON.stringify({ active }) });
+    },
     getGame<TOutput>(id: string): Promise<TOutput> {
       return requestJson<TOutput>(`api/v1/games/${encodeURIComponent(id)}`, { method: 'GET' });
     },
