@@ -18,8 +18,10 @@ try {
 if (!['postgres:', 'postgresql:'].includes(migrationUrl.protocol)) {
   throw new Error('DIRECT_URL must use the standard PostgreSQL URL scheme');
 }
-if (decodeURIComponent(migrationUrl.username) !== 'socialone_migrator') {
-  throw new Error('DIRECT_URL must use the socialone_migrator role');
+const migrationUser = decodeURIComponent(migrationUrl.username);
+const developmentMasteradminException = migrationUser === 'masteradmin' && process.env.NODE_ENV === 'development';
+if (migrationUser !== 'socialone_migrator' && !developmentMasteradminException) {
+  throw new Error('DIRECT_URL must use socialone_migrator; masteradmin is allowed only for explicit development mode');
 }
 if (migrationUrl.searchParams.get('schema') !== 'system') {
   throw new Error('DIRECT_URL must set schema=system for Prisma migration metadata');

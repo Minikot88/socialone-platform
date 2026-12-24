@@ -1,8 +1,8 @@
 # SocialOne — Database Design
 
-Status: owner-approved implementation baseline. The 17-schema / 130-table inventory has Prisma models and an initial Prisma migration. The owner approved direct Aiven migration and waived local PostgreSQL/Docker rehearsal and local acceptance as prerequisites. Actual migration is blocked until designated service users and credentials are available.
+Status: owner-approved 17-schema / 130-table baseline is applied to Aiven. Catalog verification passed: 130 PK, 225 FK, 218 CHECK, 101 unique and 225 non-unique indexes. Prisma Migrate status is up to date, schema diff is empty, and NestJS `/health/database` passed. The owner waived local PostgreSQL/Docker rehearsal and approved `masteradmin` for Development runtime/migration only; separate least-privilege roles remain a Production Release prerequisite.
 
-Architecture alignment: PostgreSQL on Aiven, PostgreSQL multi-schema design, Prisma ORM and Prisma Migrate as the sole migration authority. SQL-specific features Prisma cannot model belong in reviewed SQL migrations controlled by the same migration history. The owner approved direct Aiven application schema migration without local rehearsal. Migration still requires the designated migration role and verified recovery point. The 17-schema and 130-table inventory is the approved implementation baseline.
+Architecture alignment: PostgreSQL on Aiven, PostgreSQL multi-schema design, Prisma ORM and Prisma Migrate as the sole migration authority. SQL-specific features Prisma cannot model belong in reviewed SQL migrations controlled by the same migration history. The owner approved direct Aiven application schema migration without local rehearsal and approved existing `masteradmin` credentials as a Development-only exception. A managed recovery point was confirmed before migration. The 17-schema and 130-table inventory is the approved implementation baseline and is now applied to Aiven.
 
 ## 1. Architecture
 
@@ -268,13 +268,13 @@ Audit fields: id, actor_user_id nullable for system actors, actor_type, role sna
 ## 10. Implementation and acceptance plan
 
 1. Keep the approved logical and physical design, API requirements, V49 110-screen inventory and approved architecture as implementation inputs. Review documented gaps and policy dependencies in `DATABASE_PHYSICAL_DESIGN.md` before adding any table; do not treat legacy runtime state as the target schema.
-2. Review the column-level dictionary against the Prisma models and migration, then verify Prisma Migrate multi-schema and revision behavior directly on Aiven PostgreSQL 18.7. Local rehearsal and acceptance are waived by the owner.
+2. Reviewed the column-level dictionary against the Prisma models; Prisma Migrate applied the initial multi-schema revision to Aiven PostgreSQL 18.7. Local rehearsal and acceptance were waived by the owner.
 3. Resolve explicitly: referral/check-in/benefits, stock code lifecycle, order cancellation/notes, provider refund/reconciliation, payment webhook deduplication via inbox, approval steps, typed content targets and inventory reservation. Extend inventory only where existing shared tables cannot express required semantics. Do not silently drop features.
 4. Prisma models and the initial migration now live under `backend/prisma/` with explicit schema names. Keep demo data separate and do not add seed data until each reference-data owner and idempotent upsert behavior is accepted.
 5. Migration order: master/media/identity/access (resolve FK cycles), catalog/extensions/content, commerce/finance/integration, support/notification/audit/system; actual dependency graph governs order. Use expand/backfill/validate/contract for existing data. Preserve old records, backup and test restore; no destructive reset.
 6. Local CRUD, concurrency, load, performance and destructive tests are `SKIPPED_BY_OWNER` for this direct-development phase. Verify migration structure, role grants, and application connectivity on Aiven without writing test data or changing existing data.
-7. Report static model and migration counts separately from PostgreSQL catalog evidence. No PASS without runtime evidence. Keep Master V4; main only; no push/deploy.
+7. Static migration counts and PostgreSQL catalog counts match. Runtime database health passed. Keep Master V4; main only; no push/deploy.
 
 ## 11. Scope and limitations
 
-This is the consolidated logical baseline (17 schemas, 130 listed tables) with generated Prisma models and an initial migration. The owner approved direct Aiven migration and waived local rehearsal. The migration has not run because required service users and credentials are not available. No claim is made that any frontend screen or backend API has been implemented in the new architecture.
+This is the consolidated logical baseline (17 schemas, 130 listed tables) with generated Prisma models and an initial migration. The migration is applied to Aiven; catalog counts match, Prisma reports the schema up to date with no diff, and the NestJS database health endpoint passed. The owner waived local rehearsal and approved `masteradmin` for Development runtime and migration only. No claim is made that any frontend screen or backend API has been implemented in the new architecture.

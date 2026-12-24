@@ -9,6 +9,7 @@ const postgresUrl = z.string().url().refine((value) => {
 }, 'Must be a standard PostgreSQL connection URL');
 
 export const environmentSchema = z.object({
+  NODE_ENV: z.enum(['development', 'test', 'production']).default('production'),
   HOST: z.string().ip().default('127.0.0.1'),
   PORT: z.coerce.number().int().min(1).max(65535).default(3001),
   FRONTEND_ORIGIN: z.string().url().default('http://127.0.0.1:3000'),
@@ -22,8 +23,9 @@ export const environmentSchema = z.object({
 }).superRefine((environment, context) => {
   const url = new URL(environment.DATABASE_URL);
   const username = decodeURIComponent(url.username);
-  if (username !== 'socialone_app') {
-    context.addIssue({ code: 'custom', path: ['DATABASE_URL'], message: 'Runtime must use the socialone_app role' });
+  const developmentMasteradminException = username === 'masteradmin' && environment.NODE_ENV === 'development';
+  if (username !== 'socialone_app' && !developmentMasteradminException) {
+    context.addIssue({ code: 'custom', path: ['DATABASE_URL'], message: 'Runtime must use socialone_app; masteradmin is allowed only in development mode' });
   }
 
   const localHosts = new Set(['127.0.0.1', 'localhost', '::1', 'postgres']);
