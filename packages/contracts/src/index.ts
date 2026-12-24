@@ -44,7 +44,17 @@ export const gameServerSchema = z.object({ id: z.string().uuid(), region_code: z
 export type GameServer = z.infer<typeof gameServerSchema>;
 export const gameAvailabilitySchema = z.object({ available: z.boolean(), package_count: z.number().int().nonnegative() });
 export type GameAvailability = z.infer<typeof gameAvailabilitySchema>;
+export const socialServiceQuerySchema = catalogProductQuerySchema.omit({ market: true, brand: true, productType: true }).extend({ platform: z.string().uuid().optional(), kind: z.string().trim().max(60).optional(), sort: z.enum(['newest', 'name']).default('newest') });
+export type SocialServiceQuery = z.infer<typeof socialServiceQuerySchema>;
+export const socialServiceAvailabilitySchema = z.object({ available: z.boolean(), variant_count: z.number().int().nonnegative() });
+export type SocialServiceAvailability = z.infer<typeof socialServiceAvailabilitySchema>;
+export const socialPricePreviewRequestSchema = z.object({ quantity: z.string().regex(/^\d{1,10}$/), currency_code: z.string().regex(/^[A-Z]{3}$/) });
+export type SocialPricePreviewRequest = z.infer<typeof socialPricePreviewRequestSchema>;
+export const socialPricePreviewSchema = z.object({ currency_code: z.string().length(3), quantity: z.string().regex(/^\d+$/), price_basis_quantity: z.number().int().positive(), retail_minor: z.string().regex(/^\d+$/) });
+export type SocialPricePreview = z.infer<typeof socialPricePreviewSchema>;
 export const gameProviderMappingInputSchema = z.object({ provider_variant_id: z.string().uuid(), verification_state: z.enum(['pending', 'verified', 'rejected']).default('pending'), region_match: z.enum(['exact', 'compatible', 'unknown', 'mismatch']).default('unknown'), input_match: z.enum(['exact', 'compatible', 'unknown', 'mismatch']).default('unknown') });
+export const socialProviderMappingInputSchema = gameProviderMappingInputSchema;
+export type SocialProviderMappingInput = z.infer<typeof socialProviderMappingInputSchema>;
 export type GameProviderMappingInput = z.infer<typeof gameProviderMappingInputSchema>;
 
 export function paginatedResponseSchema<T extends z.ZodTypeAny>(item: T) {

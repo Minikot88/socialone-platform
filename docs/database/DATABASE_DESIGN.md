@@ -74,8 +74,8 @@ Phase 06A uses these existing catalog tables for shared product records, effecti
 - variant_details: variant PK/FK, game currency/quantity and game-specific constraints.
 
 ### social — social-specific extensions
-- service_details: product PK/FK, platform and service characteristics.
-- variant_details: variant PK/FK, quantity limits, service conditions.
+- service_details: product PK/FK, platform and service characteristics, quantity limits and compliance review state.
+- variant_details: variant PK/FK, quantity limits/step and JSONB input constraints. The approved Phase 06C API stores price-basis quantity, estimated delivery and service conditions in this existing JSONB field; dynamic customer input requirements continue to use shared `catalog.input_schemas` and `catalog.input_schema_fields`. No additional social/provider tables or Aiven schema migration are required for this implementation.
 
 ### digital — membership, mobile and prepaid
 - membership_details: variant PK/FK, duration and delivery method.
