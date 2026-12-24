@@ -11,6 +11,7 @@ import { UsersModule } from './modules/users/users.module.js';
 import { AuditModule } from './modules/audit/audit.module.js';
 import { AdminModule } from './modules/admin/admin.module.js';
 import { SystemModule } from './modules/system/system.module.js';
+import { CatalogModule } from './modules/catalog/catalog.module.js';
 
 @Module({
   imports: [
@@ -29,6 +30,7 @@ import { SystemModule } from './modules/system/system.module.js';
     AuditModule,
     AdminModule,
     SystemModule,
+    CatalogModule,
   ],
   controllers: [HealthController],
 })

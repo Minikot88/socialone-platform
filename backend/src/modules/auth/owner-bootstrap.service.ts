@@ -5,7 +5,7 @@ import { PrismaService } from '../../infrastructure/database/prisma.service.js';
 
 const roleNames = ['OWNER', 'SUPER_ADMIN', 'PRODUCT_ADMIN', 'ORDER_ADMIN', 'FINANCE_ADMIN', 'PROVIDER_ADMIN', 'CONTENT_ADMIN', 'SUPPORT_ADMIN', 'AUDITOR', 'CUSTOMER'] as const;
 const permissions = [
-  'identity.users.read', 'identity.users.status.update', 'identity.sessions.revoke', 'access.roles.read', 'access.roles.assign', 'access.roles.permissions.manage', 'access.permissions.read', 'access.invitations.manage', 'master.data.manage', 'system.settings.read', 'system.settings.update', 'system.feature_flags.read', 'system.feature_flags.update',
+  'identity.users.read', 'identity.users.status.update', 'identity.sessions.revoke', 'access.roles.read', 'access.roles.assign', 'access.roles.permissions.manage', 'access.permissions.read', 'access.invitations.manage', 'master.data.manage', 'catalog.manage', 'catalog.pricing.manage', 'catalog.inventory.manage', 'system.settings.read', 'system.settings.update', 'system.feature_flags.read', 'system.feature_flags.update',
 ];
 
 @Injectable()

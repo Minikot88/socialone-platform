@@ -48,5 +48,14 @@ export function createApiClient({ baseUrl, fetcher = fetch }: ApiClientOptions) 
     deleteJson<TOutput>(path: string): Promise<TOutput> {
       return requestJson<TOutput>(path, { method: 'DELETE', headers: statefulHeaders() });
     },
+    listCatalogProducts<TOutput>(query = ''): Promise<TOutput> {
+      return requestJson<TOutput>(`api/v1/catalog/products${query ? `?${query.replace(/^\?/, '')}` : ''}`, { method: 'GET' });
+    },
+    getCatalogAvailability<TOutput>(variantId: string): Promise<TOutput> {
+      return requestJson<TOutput>(`api/v1/catalog/variants/${encodeURIComponent(variantId)}/availability`, { method: 'GET' });
+    },
+    validateCatalogInput<TInput, TOutput>(variantId: string, body: TInput): Promise<TOutput> {
+      return requestJson<TOutput>(`api/v1/catalog/variants/${encodeURIComponent(variantId)}/input-validation`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+    },
   };
 }
