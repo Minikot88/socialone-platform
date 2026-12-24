@@ -1,14 +1,14 @@
 # SocialOne — Physical Database Design & Data Dictionary
 
-**Status:** owner-approved 17-schema / 130-table baseline is implemented as Prisma models and one initial Prisma migration in `backend/prisma/`. The owner approved applying it directly to Aiven and waived local PostgreSQL/Docker rehearsal. Aiven application schema migration has not run because designated service users are unavailable.
+**Status:** the owner-approved 17-schema / 130-table baseline is applied and verified on Aiven with Prisma Migrate. Local PostgreSQL/Docker rehearsal was waived. `masteradmin` is approved for Development runtime and migration only.
 
-**Architecture alignment:** Prisma ORM with Prisma Migrate is the sole migration authority. SQL that Prisma cannot represent remains in the same reviewed migration history. The owner approved the existing 17-schema / 130-table baseline and direct Aiven migration. `public.newtable` remains protected and untouched.
+**Architecture alignment:** Prisma ORM with Prisma Migrate is the sole migration authority. SQL that Prisma cannot represent remains in the same reviewed migration history. The owner approved the existing 17-schema / 130-table baseline and direct Aiven migration. `masteradmin` is a Development-only exception; distinct least-privilege roles are required before Production. `public.newtable` remains protected and untouched.
 
 ## 1. Review result and decisions
 
 - Inventory count is 130 tables: master 10, media 2, identity 12, access 5, catalog 13, game 3, social 2, digital 4, marketplace 10, content 8, commerce 9, finance 10, integration 19, support 5, notification 4, audit 5, system 9.
 - `backend/prisma/schema.prisma` contains 130 models across those 17 schemas. The initial migration defines 225 foreign keys, 218 CHECK constraints, 101 unique indexes (including partial unique indexes), and 225 non-unique index definitions. The non-unique indexes include indexes added for FK columns that otherwise were not leading columns of a PK/unique/index; the data dictionary is updated to make these explicit.
-- Static Prisma validation, client generation, TypeScript typecheck, lint, build and current unit tests passed. The owner waived local PostgreSQL/Docker rehearsal and local acceptance. Direct Aiven preflight found no application schemas/tables, confirmed `public.newtable` has 0 rows, and found a managed backup point; Aiven migration and NestJS runtime database smoke test are blocked pending designated service credentials.
+- Static Prisma validation, client generation, typecheck, lint, build and unit tests passed. Direct Aiven catalog counts match the baseline: 17 schemas, 130 tables, 130 PK, 225 FK, 218 CHECK, 101 unique and 225 non-unique indexes. All application schemas/tables are owned by `masteradmin`. Prisma status is up to date, live schema diff is empty, and NestJS `/health/database` passed with verify-full TLS. `public.newtable` remains present with 0 rows; database size is 17,659,583 bytes. The managed recovery point was present before migration. Local and load/performance/destructive acceptance were waived or skipped by owner.
 - Keep one database and cross-schema foreign keys. Schemas express ownership and naming; grants must provide actual access isolation.
 - Keep `identity.users` as the only person/account identity for customers, administrators and owner. `access` holds roles and permissions. Do not create separate admin/customer user tables.
 - Keep one shared catalog, order, payment, ledger, provider and audit model. Provider names, markets and user roles are data values, not duplicated schemas/tables.
@@ -256,7 +256,7 @@ The 110-entry `references/requirements/screen-inventory-v49.json` and V49 screen
 
 The preserved requirements and API-contract references cover those domain groups. They are inputs for new contracts, not claims that a running implementation exists. The data model preserves key contract concepts: normalized status plus raw provider status, external IDs as text, stable request/idempotency references, provider capability flags, status history, immutable price/order snapshots, TEST/fixture separation through environment/market and data classification, and permission-backed admin actions. Compatibility adapters must map existing IDs/fields; do not make API request/response types equal to Prisma models.
 
-The 110 canonical targets are preserved product requirements; no frontend screens or backend APIs are implemented in the new architecture. The approved baseline has Prisma models and a migration, but those DDL artifacts are not runtime evidence until the migration is applied and verified on Aiven. Cross-row rules (same category type for category parent/assignment, one active price window, product-type extension matching, order totals, ledger balancing/scope/currency, and wallet projection parity) need reviewed SQL constraints/triggers or service transactions because a row-local CHECK cannot enforce them. The migration currently adds deferred ledger balance/currency/scope checks and posted-ledger immutability; the other listed invariants remain outstanding.
+The 110 canonical targets are preserved product requirements; no frontend screens or backend APIs are implemented in the new architecture. The approved baseline is applied and verified on Aiven. Cross-row rules (same category type for category parent/assignment, one active price window, product-type extension matching, order totals, ledger balancing/scope/currency, and wallet projection parity) need reviewed SQL constraints/triggers or service transactions because a row-local CHECK cannot enforce them. The migration currently adds deferred ledger balance/currency/scope checks and posted-ledger immutability; the other listed invariants remain outstanding.
 
 ## 7. Gaps and recommendations outside the 130-table baseline
 
@@ -283,7 +283,7 @@ These additions are candidates, not approved DDL. Current V49 also displays comp
 
 ## 9. Implementation status and acceptance gate
 
-The owner-approved baseline has a complete static Prisma schema and initial migration. The owner approved direct Aiven migration and waived local rehearsal. Before migration, confirm the service users, migration permissions and managed recovery point. Direct Aiven preflight currently finds no application schemas/tables and confirms `public.newtable` exists with 0 rows. The migration is blocked until credentials for `socialone_migrator` and `socialone_app` are provisioned through Aiven Service User Management.
+The owner-approved baseline has been applied through `prisma migrate deploy`. Catalog totals match the approved structure, `prisma migrate status` reports up to date, and `prisma migrate diff` reports no difference. `masteradmin` has database CREATE permission but no CREATEROLE and owns the application schemas/tables under the approved Development exception. A managed recovery point was present before migration; restore was not tested. `public.newtable` remains present with 0 rows. Separate roles remain required before Production.
 
 ## Implementation and acceptance checklist
 
@@ -292,7 +292,7 @@ The owner-approved baseline has a complete static Prisma schema and initial migr
 - [x] Encode SQL types, nullability, defaults, PK/FK, unique/check rules, index predicates and referential actions in Prisma and the initial migration; verify them against the Aiven PostgreSQL catalog after migration.
 - [x] Representative EXPLAIN/performance work is `SKIPPED_BY_OWNER` for direct Aiven development; no performance claim is made.
 - [x] Implement the owner-approved 17-schema / 130-table inventory without adding the optional models in §7. The V49 completeness gaps and policy dependencies in §7 remain explicit follow-up design questions; API compatibility mapping and reference/demo seed ownership are also not implemented here.
-- [ ] Run the approved Prisma migration directly on Aiven, then inspect catalog metadata, roles, permissions, migration status and verify `public.newtable` is unchanged. Blocked until required service users and credentials are provisioned.
-- [ ] Smoke test the compiled NestJS runtime against Aiven with `socialone_app`, verify TLS and `/health/database`, and confirm shared Prisma pool behavior. Blocked until the runtime role is provisioned.
+- [x] Run the approved Prisma migration directly on Aiven; inspect catalog metadata, ownership, permissions, migration status and verify `public.newtable` is unchanged.
+- [x] Smoke test the compiled NestJS runtime against Aiven with the Development-only `masteradmin` exception; verified TLS and `/health/database`, pool max configured to 3.
 - [x] Local PostgreSQL, Docker rehearsal, local CRUD, concurrency, load, performance and destructive acceptance are `SKIPPED_BY_OWNER` for direct Aiven development.
-- [ ] Confirm the managed recovery point remains available immediately before migration. Do not test restore or destructive recovery against the active Aiven database.
+- [x] Confirmed a managed recovery point before migration. Restore and destructive recovery testing remain skipped; do not test against active Aiven.
