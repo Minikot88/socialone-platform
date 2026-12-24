@@ -17,6 +17,7 @@ import { SocialModule } from './modules/social/social.module.js';
 import { DigitalModule } from './modules/digital/digital.module.js';
 import { MarketplaceModule } from './modules/marketplace/marketplace.module.js';
 import { ContentModule } from './modules/content/content.module.js';
+import { FinanceModule } from './modules/finance/finance.module.js';
 
 @Module({
   imports: [
@@ -41,6 +42,7 @@ import { ContentModule } from './modules/content/content.module.js';
     DigitalModule,
     MarketplaceModule,
     ContentModule,
+    FinanceModule,
   ],
   controllers: [HealthController],
 })

@@ -39,6 +39,33 @@ export function createApiClient({ baseUrl, fetcher = fetch }: ApiClientOptions) 
     async getJson<T>(path: string, init?: RequestInit): Promise<T> {
       return requestJson<T>(path, { ...init, method: 'GET' });
     },
+    listMyFinanceWallets<TOutput>(): Promise<TOutput> {
+      return requestJson<TOutput>('v1/finance/wallets/me', { method: 'GET' });
+    },
+    listMyFinanceWalletEntries<TOutput>(walletId: string, query = ''): Promise<TOutput> {
+      return requestJson<TOutput>(`v1/finance/wallets/me/${encodeURIComponent(walletId)}/entries${query ? `?${query.replace(/^\?/, '')}` : ''}`, { method: 'GET' });
+    },
+    listFinancePaymentMethods<TOutput>(): Promise<TOutput> {
+      return requestJson<TOutput>('v1/finance/payment-methods', { method: 'GET' });
+    },
+    getFinancePaymentReadiness<TOutput>(): Promise<TOutput> {
+      return requestJson<TOutput>('v1/finance/payment-readiness', { method: 'GET' });
+    },
+    listMyFinancePayments<TOutput>(query = ''): Promise<TOutput> {
+      return requestJson<TOutput>(`v1/finance/payments/me${query ? `?${query.replace(/^\?/, '')}` : ''}`, { method: 'GET' });
+    },
+    listMyFinanceRefunds<TOutput>(query = ''): Promise<TOutput> {
+      return requestJson<TOutput>(`v1/finance/refunds/me${query ? `?${query.replace(/^\?/, '')}` : ''}`, { method: 'GET' });
+    },
+    getMyFinancePayment<TOutput>(paymentId: string): Promise<TOutput> {
+      return requestJson<TOutput>(`v1/finance/payments/me/${encodeURIComponent(paymentId)}`, { method: 'GET' });
+    },
+    getMyFinanceRefund<TOutput>(refundId: string): Promise<TOutput> {
+      return requestJson<TOutput>(`v1/finance/refunds/me/${encodeURIComponent(refundId)}`, { method: 'GET' });
+    },
+    requestFinanceRefund<TInput, TOutput>(body: TInput): Promise<TOutput> {
+      return requestJson<TOutput>('v1/finance/refunds', { method: 'POST', headers: statefulHeaders({ 'content-type': 'application/json' }), body: JSON.stringify(body) });
+    },
     listActivities<TOutput>(query = ''): Promise<TOutput> {
       return requestJson<TOutput>(`v1/content/activities${query ? `?${query.replace(/^\?/, '')}` : ''}`, { method: 'GET' });
     },
