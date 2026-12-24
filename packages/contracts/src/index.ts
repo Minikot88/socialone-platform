@@ -38,6 +38,14 @@ export const catalogProductQuerySchema = paginationQuerySchema.extend({
   sort: z.enum(['newest', 'name']).default('newest'),
 });
 export type CatalogProductQuery = z.infer<typeof catalogProductQuerySchema>;
+export const gameQuerySchema = catalogProductQuerySchema.omit({ market: true, brand: true, productType: true }).extend({ sort: z.enum(['newest', 'name']).default('newest') });
+export type GameQuery = z.infer<typeof gameQuerySchema>;
+export const gameServerSchema = z.object({ id: z.string().uuid(), region_code: z.string(), server_code: z.string(), label: z.string() });
+export type GameServer = z.infer<typeof gameServerSchema>;
+export const gameAvailabilitySchema = z.object({ available: z.boolean(), package_count: z.number().int().nonnegative() });
+export type GameAvailability = z.infer<typeof gameAvailabilitySchema>;
+export const gameProviderMappingInputSchema = z.object({ provider_variant_id: z.string().uuid(), verification_state: z.enum(['pending', 'verified', 'rejected']).default('pending'), region_match: z.enum(['exact', 'compatible', 'unknown', 'mismatch']).default('unknown'), input_match: z.enum(['exact', 'compatible', 'unknown', 'mismatch']).default('unknown') });
+export type GameProviderMappingInput = z.infer<typeof gameProviderMappingInputSchema>;
 
 export function paginatedResponseSchema<T extends z.ZodTypeAny>(item: T) {
   return z.object({ data: z.array(item), page: z.number().int(), pageSize: z.number().int(), total: z.number().int().nonnegative() });

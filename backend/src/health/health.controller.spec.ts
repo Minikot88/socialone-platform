@@ -55,4 +55,9 @@ describe('API foundation health endpoint', () => {
     const response = await app.getHttpAdapter().getInstance().inject({ method: 'GET', url: '/v1/admin/users' });
     expect(response.statusCode).toBe(401);
   });
+
+  it('denies Game Top-up administration without an authenticated session', async () => {
+    const response = await app.getHttpAdapter().getInstance().inject({ method: 'GET', url: '/v1/games/admin' });
+    expect(response.statusCode).toBe(401);
+  });
 });

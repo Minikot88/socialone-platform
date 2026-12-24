@@ -60,5 +60,26 @@ export function createApiClient({ baseUrl, fetcher = fetch }: ApiClientOptions) 
     validateCatalogInput<TInput, TOutput>(variantId: string, body: TInput): Promise<TOutput> {
       return requestJson<TOutput>(`api/v1/catalog/variants/${encodeURIComponent(variantId)}/input-validation`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
     },
+    listGames<TOutput>(query = ''): Promise<TOutput> {
+      return requestJson<TOutput>(`api/v1/games${query ? `?${query.replace(/^\?/, '')}` : ''}`, { method: 'GET' });
+    },
+    getGame<TOutput>(id: string): Promise<TOutput> {
+      return requestJson<TOutput>(`api/v1/games/${encodeURIComponent(id)}`, { method: 'GET' });
+    },
+    getGameServers<TOutput>(id: string): Promise<TOutput> {
+      return requestJson<TOutput>(`api/v1/games/${encodeURIComponent(id)}/servers`, { method: 'GET' });
+    },
+    validateGamePackageInput<TInput, TOutput>(gameId: string, variantId: string, body: TInput): Promise<TOutput> {
+      return requestJson<TOutput>(`api/v1/games/${encodeURIComponent(gameId)}/packages/${encodeURIComponent(variantId)}/input-validation`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+    },
+    getGameProviderReadiness<TOutput>(variantId: string): Promise<TOutput> {
+      return requestJson<TOutput>(`api/v1/games/admin/packages/${encodeURIComponent(variantId)}/provider-readiness`, { method: 'GET' });
+    },
+    createGameProviderMapping<TInput, TOutput>(variantId: string, body: TInput): Promise<TOutput> {
+      return requestJson<TOutput>(`api/v1/games/packages/${encodeURIComponent(variantId)}/provider-mappings`, { method: 'POST', headers: statefulHeaders({ 'content-type': 'application/json' }), body: JSON.stringify(body) });
+    },
+    updateGameProviderMapping<TOutput>(mappingId: string, active: boolean): Promise<TOutput> {
+      return requestJson<TOutput>(`api/v1/games/provider-mappings/${encodeURIComponent(mappingId)}/status`, { method: 'PATCH', headers: statefulHeaders({ 'content-type': 'application/json' }), body: JSON.stringify({ active }) });
+    },
   };
 }

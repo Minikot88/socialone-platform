@@ -1,4 +1,4 @@
-> Historical acceptance notes retained as requirements input. They do not authorize provider calls, backend work, or business feature implementation in the current paused phase.
+> Historical acceptance notes are retained as requirements input. Phase 06B owner approval authorizes the Game Top-up catalog, configuration, and provider-mapping readiness described in the current Phase prompt. Provider calls, real top-up submission, wallet, and order processing remain outside this phase.
 
 # Game Top-up Requirements and Acceptance
 
