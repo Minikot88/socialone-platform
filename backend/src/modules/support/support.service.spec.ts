@@ -8,8 +8,12 @@ describe('SupportService ownership and schema boundaries', () => {
     await service.ticketForUser('customer-id', 'ticket-id');
     expect(findFirst).toHaveBeenCalledWith(expect.objectContaining({ where: { id: 'ticket-id', user_id: 'customer-id' }, include: expect.objectContaining({ fromSupportTicketMessagesTicketId: expect.objectContaining({ where: { visibility: 'public' } }) }) }));
   });
-  it('does not pretend review reports can be persisted without a schema table', async () => {
-    const service = new SupportService({} as never, {} as never);
-    await expect(service.reportReview('user-id', 'review-id', 'reason')).rejects.toThrow('no review report table');
+  it('maps the unique review/reporter constraint to a duplicate-report conflict', async () => {
+    const prisma = {
+      supportReviews: { findFirst: vi.fn().mockResolvedValue({ id: 'review-id' }) },
+      $transaction: vi.fn(async (callback: (tx: unknown) => Promise<unknown>) => callback({ supportReviewReports: { create: vi.fn().mockRejectedValue({ code: 'P2002' }) } })),
+    };
+    const service = new SupportService(prisma as never, {} as never);
+    await expect(service.reportReview('user-id', 'review-id', 'spam')).rejects.toThrow('already reported');
   });
 });

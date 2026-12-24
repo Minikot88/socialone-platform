@@ -10,6 +10,7 @@ const postgresUrl = z.string().url().refine((value) => {
 const optionalString = z.preprocess((value) => value === '' ? undefined : value, z.string().min(1).optional());
 const optionalPort = z.preprocess((value) => value === '' ? undefined : value, z.coerce.number().int().min(1).max(65535).optional());
 const optionalEmail = z.preprocess((value) => value === '' ? undefined : value, z.string().email().optional());
+const optionalHttpsUrl = (host: string, path: string) => z.string().url().refine((value) => { const url = new URL(value); return url.protocol === 'https:' && url.hostname === host && url.pathname.replace(/\/$/u, '') === path && !url.username && !url.password && !url.search && !url.hash; }, `Must be an HTTPS URL on ${host}${path}`);
 
 export const environmentSchema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('production'),
@@ -33,6 +34,10 @@ export const environmentSchema = z.object({
   SMTP_FROM: optionalEmail,
   MFA_ENCRYPTION_KEY: z.string().regex(/^[A-Za-z0-9_-]{43}=?$/, 'MFA key must be 32-byte base64url'),
   MFA_ENCRYPTION_KEY_PREVIOUS: z.preprocess((value) => value === '' ? undefined : value, z.string().regex(/^[A-Za-z0-9_-]{43}=?$/u).optional()),
+  DYNAMIC_INPUT_ENCRYPTION_KEY: z.preprocess((value) => value === '' ? undefined : value, z.string().regex(/^[A-Za-z0-9_-]{43}=?$/u, 'Dynamic input key must be 32-byte base64url').optional()),
+  DYNAMIC_INPUT_ENCRYPTION_KEY_VERSION: z.string().regex(/^[A-Za-z0-9._-]{1,32}$/u).default('v1'),
+  DYNAMIC_INPUT_ENCRYPTION_KEY_PREVIOUS: z.preprocess((value) => value === '' ? undefined : value, z.string().regex(/^[A-Za-z0-9_-]{43}=?$/u).optional()),
+  DYNAMIC_INPUT_ENCRYPTION_KEY_PREVIOUS_VERSION: z.preprocess((value) => value === '' ? undefined : value, z.string().regex(/^[A-Za-z0-9._-]{1,32}$/u).optional()),
   DIGITAL_DELIVERY_IMPORT_ENABLED: z.enum(['true', 'false']).default('false').transform((value) => value === 'true'),
   DIGITAL_DELIVERY_ENCRYPTION_KEY: z.preprocess((value) => value === '' ? undefined : value, z.string().regex(/^[A-Za-z0-9_-]{43}=?$/u, 'Digital delivery key must be 32-byte base64url').optional()),
   DIGITAL_DELIVERY_ENCRYPTION_KEY_VERSION: z.string().regex(/^[A-Za-z0-9._-]{1,32}$/u).default('v1'),
@@ -42,16 +47,29 @@ export const environmentSchema = z.object({
   OWNER_BOOTSTRAP_EMAIL: optionalEmail,
   AUTH_GOOGLE_ENABLED: z.enum(['true', 'false']).default('false').transform((value) => value === 'true'),
   AUTH_FACEBOOK_ENABLED: z.enum(['true', 'false']).default('false').transform((value) => value === 'true'),
+  LIVE_PURCHASE_ENABLED: z.enum(['true', 'false']).default('false').transform((value) => value === 'true'),
+  REXZY_API_BASE_URL: optionalHttpsUrl('rexzy.app', '/api/v1').default('https://rexzy.app/api/v1'),
+  REXZY_API_KEY: optionalString,
+  REXZY_API_ENABLED: z.enum(['true', 'false']).default('false').transform((value) => value === 'true'),
+  ADS4U_API_BASE_URL: optionalHttpsUrl('ads4u.co', '/api/v2').default('https://ads4u.co/api/v2'),
+  ADS4U_API_KEY: optionalString,
+  ADS4U_API_ENABLED: z.enum(['true', 'false']).default('false').transform((value) => value === 'true'),
+  ADS4U_COMMERCIAL_API_USE_APPROVED: z.enum(['true', 'false']).default('false').transform((value) => value === 'true'),
 }).superRefine((environment, context) => {
   if (Boolean(environment.OWNER_BOOTSTRAP_TOKEN) !== Boolean(environment.OWNER_BOOTSTRAP_EMAIL) || (environment.OWNER_BOOTSTRAP_TOKEN && environment.OWNER_BOOTSTRAP_TOKEN.length < 32)) {
     context.addIssue({ code: 'custom', path: ['OWNER_BOOTSTRAP_TOKEN'], message: 'Owner bootstrap requires a matching email and a high-entropy token' });
   }
-  if (environment.DIGITAL_DELIVERY_ENCRYPTION_KEY === environment.MFA_ENCRYPTION_KEY || (environment.DIGITAL_DELIVERY_IMPORT_ENABLED && !environment.DIGITAL_DELIVERY_ENCRYPTION_KEY)) {
+  const encryptionKeys = [environment.MFA_ENCRYPTION_KEY, environment.MFA_ENCRYPTION_KEY_PREVIOUS, environment.DYNAMIC_INPUT_ENCRYPTION_KEY, environment.DYNAMIC_INPUT_ENCRYPTION_KEY_PREVIOUS, environment.DIGITAL_DELIVERY_ENCRYPTION_KEY, environment.MARKETPLACE_CONTACT_ENCRYPTION_KEY].filter(Boolean);
+  if (new Set(encryptionKeys).size !== encryptionKeys.length) {
+    context.addIssue({ code: 'custom', path: ['DYNAMIC_INPUT_ENCRYPTION_KEY'], message: 'Each encryption purpose requires a distinct key' });
+  }
+  if (Boolean(environment.DYNAMIC_INPUT_ENCRYPTION_KEY_PREVIOUS) !== Boolean(environment.DYNAMIC_INPUT_ENCRYPTION_KEY_PREVIOUS_VERSION) || environment.DYNAMIC_INPUT_ENCRYPTION_KEY_PREVIOUS_VERSION === environment.DYNAMIC_INPUT_ENCRYPTION_KEY_VERSION) context.addIssue({ code: 'custom', path: ['DYNAMIC_INPUT_ENCRYPTION_KEY_PREVIOUS_VERSION'], message: 'Previous dynamic input key requires its own distinct version' });
+  if (environment.DIGITAL_DELIVERY_IMPORT_ENABLED && !environment.DIGITAL_DELIVERY_ENCRYPTION_KEY) {
     context.addIssue({ code: 'custom', path: ['DIGITAL_DELIVERY_ENCRYPTION_KEY'], message: 'Encrypted stock import requires a separate digital delivery key' });
   }
-  if (environment.MARKETPLACE_CONTACT_ENCRYPTION_KEY && (environment.MARKETPLACE_CONTACT_ENCRYPTION_KEY === environment.MFA_ENCRYPTION_KEY || environment.MARKETPLACE_CONTACT_ENCRYPTION_KEY === environment.DIGITAL_DELIVERY_ENCRYPTION_KEY)) {
-    context.addIssue({ code: 'custom', path: ['MARKETPLACE_CONTACT_ENCRYPTION_KEY'], message: 'Marketplace contact encryption requires its own key' });
-  }
+  if (environment.REXZY_API_ENABLED && !environment.REXZY_API_KEY) context.addIssue({ code: 'custom', path: ['REXZY_API_KEY'], message: 'Rexzy read API cannot be enabled without a local API key' });
+  if (environment.ADS4U_API_ENABLED && (!environment.ADS4U_API_KEY || !environment.ADS4U_COMMERCIAL_API_USE_APPROVED)) context.addIssue({ code: 'custom', path: ['ADS4U_API_KEY'], message: 'ADS4U API requires a local key and explicit commercial API usage approval' });
+  if (environment.LIVE_PURCHASE_ENABLED) context.addIssue({ code: 'custom', path: ['LIVE_PURCHASE_ENABLED'], message: 'Live provider purchases are disabled in this development phase' });
   const smtpValues = [environment.SMTP_HOST, environment.SMTP_PORT, environment.SMTP_USER, environment.SMTP_PASSWORD, environment.SMTP_FROM];
   if (smtpValues.some((value) => value !== undefined) && smtpValues.some((value) => value === undefined)) {
     context.addIssue({ code: 'custom', path: ['SMTP_HOST'], message: 'SMTP configuration must include host, port, user, password, and from address' });

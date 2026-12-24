@@ -1,4 +1,4 @@
-import { ConflictException, Injectable, NotFoundException, ServiceUnavailableException } from '@nestjs/common';
+import { ConflictException, Injectable, NotFoundException } from '@nestjs/common';
 import { Prisma } from '../../generated/prisma/client.js';
 import { PrismaService } from '../../infrastructure/database/prisma.service.js';
 import { NotificationService } from '../notification/notification.service.js';
@@ -124,8 +124,41 @@ export class SupportService {
     });
   }
 
-  async reportReview(userId: string, reviewId: string, reason: string): Promise<never> {
-    void userId; void reviewId; void reason;
-    throw new ServiceUnavailableException('Review reports require a persisted report record; the approved database schema has no review report table');
+  async reportReview(userId: string, reviewId: string, reasonCode: 'spam' | 'harassment' | 'misleading' | 'privacy' | 'other', details?: string) {
+    const review = await this.prisma.supportReviews.findFirst({ where: { id: reviewId, status: 'approved' }, select: { id: true } });
+    if (!review) throw new NotFoundException('Approved review not found');
+    try {
+      return await this.prisma.$transaction(async (tx) => {
+        const report = await tx.supportReviewReports.create({ data: { review_id: review.id, reporter_user_id: userId, reason_code: reasonCode, details_redacted: details ? redactSensitiveText(details).slice(0, 1000) : undefined }, select: { id: true, review_id: true, reason_code: true, status: true, created_at: true } });
+        await tx.auditEvents.create({ data: { actor_user_id: userId, actor_type: 'user', action: 'support.review.report', entity_schema: 'support', entity_type: 'review_reports', entity_id: report.id, outcome: 'success', role_snapshot: [] } });
+        return report;
+      }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable, maxWait: 3000, timeout: 10000 });
+    } catch (error) {
+      if ((error as { code?: string }).code === 'P2002') throw new ConflictException('You have already reported this review');
+      throw error;
+    }
+  }
+
+  async adminReviewReports(query: Page) {
+    const { page, pageSize } = pageValues(query); const where = query.status ? { status: query.status } : {};
+    const [data, total] = await Promise.all([
+      this.prisma.supportReviewReports.findMany({ where, skip: (page - 1) * pageSize, take: pageSize, orderBy: { created_at: 'desc' }, include: { relatedReviewId: { select: { id: true, status: true, rating: true, body: true } }, relatedReporterId: { select: { id: true } }, relatedModeratedById: { select: { id: true } } } }),
+      this.prisma.supportReviewReports.count({ where }),
+    ]);
+    return { data, total, page, pageSize };
+  }
+
+  async resolveReviewReport(actorId: string, reportId: string, status: 'reviewing' | 'resolved' | 'rejected', moderationReason: string, resolution?: string) {
+    return this.prisma.$transaction(async (tx) => {
+      await tx.$queryRaw`SELECT id FROM support.review_reports WHERE id = ${reportId}::uuid FOR UPDATE`;
+      const report = await tx.supportReviewReports.findUnique({ where: { id: reportId }, select: { id: true, status: true } });
+      if (!report) throw new NotFoundException('Review report not found');
+      if (!['pending', 'reviewing'].includes(report.status)) throw new ConflictException('Review report is already resolved');
+      if (status !== 'reviewing' && !resolution?.trim()) throw new ConflictException('A resolution note is required for a terminal decision');
+      const terminal = status === 'resolved' || status === 'rejected';
+      const updated = await tx.supportReviewReports.update({ where: { id: reportId }, data: { status, moderated_by: actorId, moderation_reason: redactSensitiveText(moderationReason).slice(0, 500), resolution: resolution ? redactSensitiveText(resolution).slice(0, 1000) : undefined, resolved_at: terminal ? new Date() : null } });
+      await tx.auditEvents.create({ data: { actor_user_id: actorId, actor_type: 'admin', action: 'support.review_report.moderate', entity_schema: 'support', entity_type: 'review_reports', entity_id: reportId, outcome: 'success', reason: redactSensitiveText(moderationReason).slice(0, 500), role_snapshot: [] } });
+      return updated;
+    }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable, maxWait: 3000, timeout: 10000 });
   }
 }
