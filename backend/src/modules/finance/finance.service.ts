@@ -1,6 +1,6 @@
 import { BadRequestException, ConflictException, Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../../infrastructure/database/prisma.service.js';
-import { parseMinor, requestDigest, assertRefundAllowed } from './finance-domain.js';
+import { parseMinor, requestDigest, assertRefundAllowed, walletReconciliationDifferences } from './finance-domain.js';
 import { redactSensitiveText } from '../audit/audit.service.js';
 
 export type PageQuery = { page?: number; pageSize?: number; q?: string };
@@ -167,7 +167,7 @@ export class FinanceService {
   }
 
   walletFundingReadiness() { return { available: false, reason: 'No verified payment provider adapter or clearing-account policy is configured' }; }
-  walletReservationReadiness() { return { available: false, reason: 'Wallet reservation/release policy and dedicated reservation records are not available in the approved schema' }; }
+  walletReservationReadiness() { return { available: false, reason: 'Internal reserve/capture/release logic is implemented; required logical ledger account records must be provisioned and PostgreSQL concurrency behavior verified before use' }; }
 
   async paymentsForUser(userId: string, query: PageQuery) {
     const page = query.page ?? 1; const pageSize = query.pageSize ?? 25; const where = { relatedPaymentIntentId: { user_id: userId } };
@@ -214,13 +214,14 @@ export class FinanceService {
     return { data, total, page, pageSize };
   }
 
-  async runInternalReconciliation(actorUserId: string, scope: 'wallet' | 'ledger') {
-    if (scope !== 'wallet' && scope !== 'ledger') throw new BadRequestException('Only wallet and ledger reconciliation can run without an external provider source');
+  async runInternalReconciliation(actorUserId: string, scope: 'wallet' | 'ledger' | 'payment') {
     return this.prisma.$transaction(async (tx) => {
       const run = await tx.financeReconciliationRuns.create({ data: { scope, status: 'running', summary: { mode: 'internal_read_only_comparison' } } });
       try {
-        const accounts = await tx.financeLedgerAccounts.findMany({ select: { id: true, currency_code: true, ledger_scope: true, normal_side: true, status: true, fromFinanceWalletsLedgerAccountId: { select: { id: true, user_id: true, balance_minor: true, currency_code: true, ledger_scope: true, status: true } } } });
-        const grouped = await tx.financeLedgerEntries.groupBy({ by: ['account_id', 'entry_side'], where: { relatedTransactionId: { status: 'posted' } }, _sum: { amount_minor: true } });
+        const accounts = scope === 'wallet' || scope === 'ledger' ? await tx.financeLedgerAccounts.findMany({ select: { id: true, currency_code: true, ledger_scope: true, normal_side: true, status: true, fromFinanceWalletsLedgerAccountId: { select: { id: true, user_id: true, balance_minor: true, available_minor: true, currency_code: true, ledger_scope: true, status: true } } } }) : [];
+        const grouped = scope === 'wallet' || scope === 'ledger' ? await tx.financeLedgerEntries.groupBy({ by: ['account_id', 'entry_side'], where: { relatedTransactionId: { status: 'posted' } }, _sum: { amount_minor: true } }) : [];
+        const reserveRows = scope === 'wallet' ? await tx.$queryRaw<Array<{ wallet_id: string; reserved_minor: bigint }>>`SELECT w.id AS wallet_id, COALESCE(SUM(e.amount_minor), 0)::bigint AS reserved_minor FROM finance.wallets w JOIN finance.ledger_entries e ON e.account_id = w.ledger_account_id JOIN finance.ledger_transactions reserve ON reserve.id = e.transaction_id LEFT JOIN finance.ledger_transactions terminal ON terminal.reference_type = 'wallet_reservation_action' AND terminal.reference_id = reserve.id AND terminal.transaction_type IN ('wallet_capture','wallet_release') AND terminal.status = 'posted' LEFT JOIN finance.ledger_transactions terminal_reversal ON terminal_reversal.reversal_of_id = terminal.id AND terminal_reversal.status = 'posted' LEFT JOIN finance.ledger_transactions reserve_reversal ON reserve_reversal.reversal_of_id = reserve.id AND reserve_reversal.status = 'posted' WHERE reserve.transaction_type = 'wallet_reserve' AND reserve.status = 'posted' AND e.entry_side = 'debit' AND reserve_reversal.id IS NULL AND (terminal.id IS NULL OR terminal_reversal.id IS NOT NULL) GROUP BY w.id` : [];
+        const reservedByWallet = new Map(reserveRows.map((row) => [row.wallet_id, row.reserved_minor]));
         const totals = new Map<string, { debit: bigint; credit: bigint }>();
         for (const row of grouped) {
           const current = totals.get(row.account_id) ?? { debit: 0n, credit: 0n };
@@ -234,12 +235,33 @@ export class FinanceService {
           const ledgerBalance = account.normal_side === 'debit' ? total.debit - total.credit : total.credit - total.debit;
           if (scope === 'wallet' && account.fromFinanceWalletsLedgerAccountId) {
             const wallet = account.fromFinanceWalletsLedgerAccountId;
-            if (wallet.balance_minor !== ledgerBalance) discrepancies.push({ entity_type: 'wallet', entity_id: wallet.id, difference_minor: wallet.balance_minor - ledgerBalance, currency_code: wallet.currency_code });
+            const outstandingReserved = reservedByWallet.get(wallet.id) ?? 0n;
+            const difference = walletReconciliationDifferences(wallet.balance_minor, wallet.available_minor, ledgerBalance, outstandingReserved);
+            if (difference.balanceDifferenceMinor !== 0n) discrepancies.push({ entity_type: 'wallet_balance', entity_id: wallet.id, difference_minor: difference.balanceDifferenceMinor, currency_code: wallet.currency_code });
+            if (difference.availableDifferenceMinor !== 0n) discrepancies.push({ entity_type: 'wallet_available', entity_id: wallet.id, difference_minor: difference.availableDifferenceMinor, currency_code: wallet.currency_code });
           }
           if (scope === 'ledger' && account.status === 'active' && ledgerBalance < 0n) discrepancies.push({ entity_type: 'ledger_account', entity_id: account.id, difference_minor: ledgerBalance, currency_code: account.currency_code });
         }
+        let paymentsChecked = 0; let refundsChecked = 0;
+        if (scope === 'payment') {
+          const payments = await tx.financePaymentTransactions.findMany({ select: { id: true, status: true, verified_at: true, amount_minor: true, currency_code: true, ledger_transaction_id: true, relatedPaymentIntentId: { select: { purpose: true } }, relatedLedgerTransactionId: { select: { id: true, status: true, transaction_type: true, reference_type: true, reference_id: true, currency_code: true, fromFinanceLedgerEntriesTransactionId: { select: { amount_minor: true, entry_side: true, currency_code: true } } } } } });
+          paymentsChecked = payments.length;
+          for (const payment of payments) {
+            if (payment.status !== 'settled' || !payment.verified_at || payment.relatedPaymentIntentId.purpose !== 'wallet_funding') continue;
+            const ledger = payment.relatedLedgerTransactionId;
+            const postedAmount = ledger?.fromFinanceLedgerEntriesTransactionId.filter((entry) => entry.entry_side === 'debit' && entry.currency_code === payment.currency_code).reduce((sum, entry) => sum + entry.amount_minor, 0n) ?? 0n;
+            if (!ledger || ledger.id !== payment.ledger_transaction_id || ledger.status !== 'posted' || ledger.transaction_type !== 'wallet_funding' || ledger.reference_type !== 'payment_transaction' || ledger.reference_id !== payment.id || ledger.currency_code !== payment.currency_code || postedAmount !== payment.amount_minor) discrepancies.push({ entity_type: 'payment_transaction', entity_id: payment.id, difference_minor: payment.amount_minor - postedAmount, currency_code: payment.currency_code });
+          }
+          const refunds = await tx.financeRefunds.findMany({ where: { status: 'succeeded', order_id: { not: null } }, select: { id: true, amount_minor: true, currency_code: true, ledger_transaction_id: true, relatedLedgerTransactionId: { select: { id: true, status: true, transaction_type: true, reference_type: true, reference_id: true, currency_code: true, fromFinanceLedgerEntriesTransactionId: { select: { amount_minor: true, entry_side: true, currency_code: true } } } } } });
+          refundsChecked = refunds.length;
+          for (const refund of refunds) {
+            const ledger = refund.relatedLedgerTransactionId;
+            const postedAmount = ledger?.fromFinanceLedgerEntriesTransactionId.filter((entry) => entry.entry_side === 'credit' && entry.currency_code === refund.currency_code).reduce((sum, entry) => sum + entry.amount_minor, 0n) ?? 0n;
+            if (!ledger || ledger.id !== refund.ledger_transaction_id || ledger.status !== 'posted' || ledger.transaction_type !== 'wallet_order_refund' || ledger.reference_type !== 'refund' || ledger.reference_id !== refund.id || ledger.currency_code !== refund.currency_code || postedAmount !== refund.amount_minor) discrepancies.push({ entity_type: 'refund', entity_id: refund.id, difference_minor: refund.amount_minor - postedAmount, currency_code: refund.currency_code });
+          }
+        }
         if (discrepancies.length) await tx.financeReconciliationItems.createMany({ data: discrepancies.map((item) => ({ run_id: run.id, entity_type: item.entity_type, entity_id: item.entity_id, difference_minor: item.difference_minor, currency_code: item.currency_code, status: 'open' })) });
-        const finished = await tx.financeReconciliationRuns.update({ where: { id: run.id }, data: { status: 'completed', finished_at: new Date(), summary: { mode: 'internal_read_only_comparison', checked_accounts: accounts.length, discrepancies: discrepancies.length, auto_adjusted: false } }, select: { id: true, scope: true, status: true, started_at: true, finished_at: true, summary: true } });
+        const finished = await tx.financeReconciliationRuns.update({ where: { id: run.id }, data: { status: 'completed', finished_at: new Date(), summary: { mode: 'internal_read_only_comparison', checked_accounts: accounts.length, payments_checked: paymentsChecked, refunds_checked: refundsChecked, discrepancies: discrepancies.length, auto_adjusted: false } }, select: { id: true, scope: true, status: true, started_at: true, finished_at: true, summary: true } });
         await tx.auditEvents.create({ data: { actor_user_id: actorUserId, actor_type: 'user', action: 'finance.reconciliation.run', entity_schema: 'finance', entity_type: 'reconciliation_runs', entity_id: run.id, outcome: 'success', reason: `scope=${scope}; discrepancies=${discrepancies.length}; auto_adjusted=false`, role_snapshot: [] } });
         return finished;
       } catch (error) {

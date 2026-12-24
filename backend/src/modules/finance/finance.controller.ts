@@ -8,11 +8,12 @@ import { AuthorizationService } from '../access-control/authorization.service.js
 import { SessionAuthGuard } from '../auth/session-auth.guard.js';
 import { FinanceService } from './finance.service.js';
 import { LedgerService } from './ledger.service.js';
+import { WalletOperationsService } from './wallet-operations.service.js';
 
 type FinanceRequest = { user: { id: string; sessionId: string } };
 const pageSchema = z.object({ page: z.coerce.number().int().min(1).default(1), pageSize: z.coerce.number().int().min(1).max(100).default(25), q: z.string().trim().max(120).optional() });
-const refundSchema = z.object({ paymentTransactionId: z.string().uuid(), amountMinor: z.string().regex(/^[1-9]\d{0,18}$/), reason: z.string().trim().min(3).max(500), idempotencyKey: z.string().regex(/^[A-Za-z0-9_-]{16,128}$/) }).strict();
-const reconciliationSchema = z.object({ scope: z.enum(['wallet', 'ledger']) }).strict();
+const refundSchema = z.object({ paymentTransactionId: z.string().uuid().optional(), orderId: z.string().uuid().optional(), amountMinor: z.string().regex(/^[1-9]\d{0,18}$/), reason: z.string().trim().min(3).max(500), idempotencyKey: z.string().regex(/^[A-Za-z0-9_-]{16,128}$/) }).strict().refine((value) => Boolean(value.paymentTransactionId) !== Boolean(value.orderId), { message: 'Provide exactly one paymentTransactionId or orderId' });
+const reconciliationSchema = z.object({ scope: z.enum(['wallet', 'ledger', 'payment']) }).strict();
 const walletStatusSchema = z.object({ status: z.enum(['active', 'frozen']), reason: z.string().trim().min(3).max(500) }).strict();
 const reversalSchema = z.object({ reason: z.string().trim().min(3).max(500), idempotencyKey: z.string().regex(/^[A-Za-z0-9_-]{16,128}$/) }).strict();
 const refundDecisionSchema = z.object({ decision: z.enum(['approved', 'rejected']), reason: z.string().trim().min(3).max(500) }).strict();
@@ -22,7 +23,7 @@ const financePermissions = ['finance.wallets.read', 'finance.wallets.manage', 'f
 @Controller({ path: 'finance', version: '1' })
 @UseGuards(SessionAuthGuard)
 export class FinanceController {
-  constructor(private readonly finance: FinanceService, private readonly ledger: LedgerService, private readonly authorization: AuthorizationService) {}
+  constructor(private readonly finance: FinanceService, private readonly ledger: LedgerService, private readonly walletOperations: WalletOperationsService, private readonly authorization: AuthorizationService) {}
 
   @Post('admin/permissions/bootstrap')
   @UseGuards(PermissionGuard)
@@ -87,7 +88,8 @@ export class FinanceController {
   @Post('refunds')
   @ApiOperation({ summary: 'Request a refund for a verified successful payment' })
   requestRefund(@Req() request: FinanceRequest, @Body(new ZodValidationPipe(refundSchema)) body: z.infer<typeof refundSchema>) {
-    return this.finance.requestRefund(request.user.id, body);
+    if (body.orderId) return this.walletOperations.requestWalletOrderRefund(request.user.id, { orderId: body.orderId, amountMinor: body.amountMinor, reason: body.reason, idempotencyKey: body.idempotencyKey });
+    return this.finance.requestRefund(request.user.id, { paymentTransactionId: body.paymentTransactionId!, amountMinor: body.amountMinor, reason: body.reason, idempotencyKey: body.idempotencyKey });
   }
 
   @Get('admin/wallets')
@@ -141,6 +143,14 @@ export class FinanceController {
   async decideRefund(@Req() request: FinanceRequest, @Param('refundId') refundId: string, @Body(new ZodValidationPipe(refundDecisionSchema)) body: z.infer<typeof refundDecisionSchema>) {
     if (!(await this.finance.hasMfaSession(request.user.id, request.user.sessionId))) throw new ForbiddenException('MFA reauthentication is required');
     return this.finance.decideRefund(request.user.id, refundId, body.decision, body.reason);
+  }
+
+  @Post('admin/refunds/:refundId/process-wallet')
+  @UseGuards(PermissionGuard)
+  @RequirePermissions('finance.refunds.manage')
+  async processWalletRefund(@Req() request: FinanceRequest, @Param('refundId') refundId: string) {
+    if (!(await this.finance.hasMfaSession(request.user.id, request.user.sessionId))) throw new ForbiddenException('MFA reauthentication is required');
+    return this.walletOperations.processApprovedWalletRefund(refundId, request.user.id);
   }
 
   @Get('admin/reconciliation-runs')
