@@ -7,6 +7,9 @@ const postgresUrl = z.string().url().refine((value) => {
     return false;
   }
 }, 'Must be a standard PostgreSQL connection URL');
+const optionalString = z.preprocess((value) => value === '' ? undefined : value, z.string().min(1).optional());
+const optionalPort = z.preprocess((value) => value === '' ? undefined : value, z.coerce.number().int().min(1).max(65535).optional());
+const optionalEmail = z.preprocess((value) => value === '' ? undefined : value, z.string().email().optional());
 
 export const environmentSchema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('production'),
@@ -20,7 +23,28 @@ export const environmentSchema = z.object({
   DATABASE_POOL_MAX: z.coerce.number().int().min(1).max(5).default(3),
   DATABASE_CONNECTION_TIMEOUT_MS: z.coerce.number().int().min(1000).max(30000).default(5000),
   DATABASE_QUERY_TIMEOUT_MS: z.coerce.number().int().min(1000).max(60000).default(10000),
+  API_RATE_LIMIT_MAX: z.coerce.number().int().min(1).max(10000).default(120),
+  API_RATE_LIMIT_WINDOW_MS: z.coerce.number().int().min(1000).max(3600000).default(60000),
+  SMTP_HOST: optionalString,
+  SMTP_PORT: optionalPort,
+  SMTP_SECURE: z.enum(['true', 'false']).default('false').transform((value) => value === 'true'),
+  SMTP_USER: optionalString,
+  SMTP_PASSWORD: optionalString,
+  SMTP_FROM: optionalEmail,
+  MFA_ENCRYPTION_KEY: z.string().regex(/^[A-Za-z0-9_-]{43}=?$/, 'MFA key must be 32-byte base64url'),
+  MFA_ENCRYPTION_KEY_PREVIOUS: z.preprocess((value) => value === '' ? undefined : value, z.string().regex(/^[A-Za-z0-9_-]{43}=?$/u).optional()),
+  OWNER_BOOTSTRAP_TOKEN: optionalString,
+  OWNER_BOOTSTRAP_EMAIL: optionalEmail,
+  AUTH_GOOGLE_ENABLED: z.enum(['true', 'false']).default('false').transform((value) => value === 'true'),
+  AUTH_FACEBOOK_ENABLED: z.enum(['true', 'false']).default('false').transform((value) => value === 'true'),
 }).superRefine((environment, context) => {
+  if (Boolean(environment.OWNER_BOOTSTRAP_TOKEN) !== Boolean(environment.OWNER_BOOTSTRAP_EMAIL) || (environment.OWNER_BOOTSTRAP_TOKEN && environment.OWNER_BOOTSTRAP_TOKEN.length < 32)) {
+    context.addIssue({ code: 'custom', path: ['OWNER_BOOTSTRAP_TOKEN'], message: 'Owner bootstrap requires a matching email and a high-entropy token' });
+  }
+  const smtpValues = [environment.SMTP_HOST, environment.SMTP_PORT, environment.SMTP_USER, environment.SMTP_PASSWORD, environment.SMTP_FROM];
+  if (smtpValues.some((value) => value !== undefined) && smtpValues.some((value) => value === undefined)) {
+    context.addIssue({ code: 'custom', path: ['SMTP_HOST'], message: 'SMTP configuration must include host, port, user, password, and from address' });
+  }
   const url = new URL(environment.DATABASE_URL);
   const username = decodeURIComponent(url.username);
   const developmentMasteradminException = username === 'masteradmin' && environment.NODE_ENV === 'development';

@@ -42,6 +42,8 @@ Each line specifies table ownership and purpose. `id` is UUID unless a natural k
 - user_consents: policy version and consent history.
 - user_deletion_requests: privacy request workflow.
 
+`user_credentials` currently represents the local password credential and cannot store multiple external provider identities. Social login is deferred until after production acceptance. That future change should add a provider identity relation keyed by `(provider, provider_user_id)` with a foreign key to `identity.users`; it must not create provider-specific user tables or auto-link by email. No migration is part of Phase 05.
+
 ### access — RBAC and admin
 - roles: role code and description.
 - permissions: unique operation key.
@@ -155,6 +157,8 @@ Each line specifies table ownership and purpose. `id` is UUID unless a natural k
 ### notification — shared notification service
 - notifications: recipient, type, content reference, read timestamp.
 - templates: versioned notification templates.
+
+Use in-app notifications for login, order, payment, receipt, support and promotion notices. SMTP is restricted to account verification and password recovery/reset; it is not a general notification or marketing transport. Receipts remain available from the website.
 - deliveries: channel, attempt and delivery result.
 - preferences: user/channel/type preferences.
 

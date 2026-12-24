@@ -1,0 +1,56 @@
+import { createHash } from 'node:crypto';
+import { Injectable } from '@nestjs/common';
+import { PrismaService } from '../../infrastructure/database/prisma.service.js';
+import type { Prisma } from '../../generated/prisma/client.js';
+
+const prohibitedKey = /(password|token|secret|credential|api.?key|authorization|cookie)/i;
+const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+const uuidOrUndefined = (value?: string) => value && uuidPattern.test(value) ? value : undefined;
+export function redactSensitiveText(value: string): string {
+  return value.replace(/\b(password|token|secret|api[_ -]?key|authorization|cookie)\b\s*[:=]\s*[^\s,;]+/gi, '$1=[REDACTED]').replace(/\b(Bearer|Basic)\s+[^\s,;]+/gi, '$1 [REDACTED]').slice(0, 2000);
+}
+
+function redact(value: unknown): Prisma.InputJsonValue {
+  if (Array.isArray(value)) return value.slice(0, 50).map(redact);
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(Object.entries(value).slice(0, 100).map(([key, item]) => [key, prohibitedKey.test(key) ? '[REDACTED]' : redact(item)]));
+  }
+  if (typeof value === 'string') return value.slice(0, 2000);
+  if (value === null) return 'null';
+  if (typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean') return value;
+  return String(value).slice(0, 2000);
+}
+
+@Injectable()
+export class AuditService {
+  constructor(private readonly prisma: PrismaService) {}
+
+  async record(input: { actorUserId?: string; actorType: string; action: string; entityType: string; entitySchema?: string; entityId?: string; outcome: string; reason?: string; requestId?: string; correlationId?: string; ip?: string; userAgent?: string; roleSnapshot?: string[] }) {
+    return this.prisma.auditEvents.create({ data: {
+      actor_user_id: input.actorUserId,
+      actor_type: input.actorType.slice(0, 40),
+      role_snapshot: redact(input.roleSnapshot ?? []),
+      action: input.action.slice(0, 120),
+      entity_schema: input.entitySchema?.slice(0, 80),
+      entity_type: input.entityType.slice(0, 100),
+      entity_id: input.entityId?.slice(0, 100),
+      outcome: input.outcome.slice(0, 30),
+      reason: input.reason ? redactSensitiveText(input.reason).slice(0, 500) : undefined,
+      request_id: uuidOrUndefined(input.requestId),
+      correlation_id: uuidOrUndefined(input.correlationId),
+      ip_hash: input.ip ? createHash('sha256').update(input.ip).digest() : undefined,
+      user_agent_redacted: input.userAgent ? redactSensitiveText(input.userAgent).slice(0, 180) : undefined,
+    } });
+  }
+
+  async recordSecurity(input: { userId?: string; eventType: string; outcome: string; requestId?: string; ip?: string; details?: Record<string, unknown> }) {
+    return this.prisma.auditSecurityEvents.create({ data: {
+      user_id: input.userId,
+      event_type: input.eventType.slice(0, 120),
+      outcome: input.outcome.slice(0, 30),
+      request_id: uuidOrUndefined(input.requestId),
+      ip_hash: input.ip ? createHash('sha256').update(input.ip).digest() : undefined,
+      details_redacted: redact(input.details ?? {}),
+    } });
+  }
+}

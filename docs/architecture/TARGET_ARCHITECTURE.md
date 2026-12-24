@@ -437,7 +437,7 @@ Current authorized execution remains **Frontend only** plus architecture documen
 
 ## 10. Current execution boundary
 
-This document records the approved target architecture. It is not authorization to implement business features. The current project phase is `DEVELOPMENT_PAUSED`; repository foundation, structure, configuration and documentation audits are allowed only under a separately stated owner directive. Backend, database, provider and infrastructure runtime changes require separate authorization.
+This document records the approved target architecture. The owner has separately authorized Backend Phase 05 core/security implementation using the existing Aiven development schema. This does not authorize business modules, additional database migrations, provider integrations, or production deployment; follow the latest direct owner directive for phase boundaries.
 
 Implementation has not started. Existing historical test counts and runtime reports elsewhere in this document are historical evidence, not current validation. Do not use the prior handoff instructions below this architecture as active task instructions when they conflict with the current owner directive.
 

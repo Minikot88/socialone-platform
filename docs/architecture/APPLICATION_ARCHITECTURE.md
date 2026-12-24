@@ -468,13 +468,13 @@ API and workers may share an image with separate entry points and queue responsi
 
 ## 10. Implementation target and current execution boundary
 
-The structure and mapping below are the approved application target, not active authorization to implement it. Current status is `DEVELOPMENT_PAUSED`. Only owner-authorized repository foundation audits and structure/documentation cleanup may proceed. Business features, backend/database/provider runtime changes, migrations, and infrastructure execution remain paused.
+The structure and mapping below define the approved application target. The owner has separately authorized Backend Phase 05 (core, security, identity, access control, audit, and master data) against the existing Aiven development schema. Native macOS Node.js/pnpm remains the development runtime; Docker and Local PostgreSQL are not prerequisites. Business modules, schema migrations, provider work, and production deployment remain outside this authorization unless separately approved.
 
 Preserve V49's 110 screen IDs and action inventory. The target remains feature-based Nuxt, with typed HTTP contracts and loopback-only fixtures for local testing.
 
 ## 11. Documentation authority and execution boundary
 
-This document defines the approved application target and migration mapping. It does not authorize implementation by itself. `SOCIALONE_MASTER_V4.md`, this document, `TARGET_ARCHITECTURE.md`, and the root `AGENTS.md` govern current structure. The current status remains `DEVELOPMENT_PAUSED`; do not follow historic handoff text that requests feature implementation or legacy runtime work.
+This document defines the approved application target and migration mapping. `SOCIALONE_MASTER_V4.md`, this document, `TARGET_ARCHITECTURE.md`, and the root `AGENTS.md` govern current structure. Phase 05 uses local username/email authentication, email verification/recovery, TOTP and server-side RBAC. SMTP is auth-only. Google/Facebook login is deferred until after Production Acceptance. Passkeys need a future focused schema migration to record WebAuthn signature counters and authenticator state; no schema change is authorized in Phase 05.
 
 ## 12. Acceptance
 

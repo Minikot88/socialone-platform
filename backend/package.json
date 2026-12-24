@@ -16,7 +16,8 @@
     "prisma:validate": "prisma validate",
     "prisma:generate": "prisma generate",
     "db:migrate:deploy": "prisma migrate deploy",
-    "smoke:database": "pnpm build && node scripts/smoke-database-runtime.mjs"
+    "smoke:database": "pnpm build && node scripts/smoke-database-runtime.mjs",
+    "mfa:rotate-key": "tsx scripts/rotate-mfa-key.ts"
   },
   "dependencies": {
     "@fastify/cors": "^11.0.1",
@@ -30,8 +31,10 @@
     "@prisma/adapter-pg": "7.10.1",
     "@prisma/client": "7.10.1",
     "@socialone/contracts": "workspace:*",
+    "argon2": "^0.45.3",
     "bullmq": "^5.58.5",
     "nestjs-pino": "^4.4.0",
+    "nodemailer": "^11.1.0",
     "pg": "^8.16.3",
     "pino": "^9.6.0",
     "reflect-metadata": "^0.2.2",
