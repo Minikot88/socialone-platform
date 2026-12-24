@@ -66,6 +66,8 @@ Each line specifies table ownership and purpose. `id` is UUID unless a natural k
 - inventory_items: locally controlled stock or stock units.
 - inventory_movements: stock reservation, release and consumption history.
 
+Phase 06A uses these existing catalog tables for shared product records, effective-dated retail prices and immutable price history, versioned dynamic input requirements, and stock item/movement history. Do not create provider-specific product tables. Provider cost and live quotes remain deferred to the integration phase; never expose internal cost or provider configuration through public Catalog APIs.
+
 ### game — game-specific extensions
 - game_details: product PK/FK, publisher and game-specific metadata.
 - game_servers: game, region/server code; only verified values.

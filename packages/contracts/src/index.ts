@@ -21,6 +21,15 @@ export const paginationQuerySchema = z.object({
 });
 export type PaginationQuery = z.infer<typeof paginationQuerySchema>;
 
+export const catalogProductSchema = z.object({ id: z.string().uuid(), canonical_id: z.string(), market_id: z.string().uuid(), product_type: z.string(), slug: z.string(), name: z.string(), description: z.string().nullable(), status: z.string() });
+export type CatalogProduct = z.infer<typeof catalogProductSchema>;
+export const catalogPriceSchema = z.object({ currency_code: z.string().length(3), retail_minor: z.string().regex(/^\d+$/) });
+export type CatalogPrice = z.infer<typeof catalogPriceSchema>;
+export const catalogAvailabilitySchema = z.object({ available: z.boolean(), stock_available: z.number().int().nonnegative().nullable() });
+export type CatalogAvailability = z.infer<typeof catalogAvailabilitySchema>;
+export const catalogInputValidationSchema = z.object({ valid: z.boolean(), errors: z.record(z.string(), z.string()) });
+export type CatalogInputValidation = z.infer<typeof catalogInputValidationSchema>;
+
 export function paginatedResponseSchema<T extends z.ZodTypeAny>(item: T) {
   return z.object({ data: z.array(item), page: z.number().int(), pageSize: z.number().int(), total: z.number().int().nonnegative() });
 }
