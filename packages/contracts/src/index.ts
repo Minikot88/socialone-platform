@@ -22,6 +22,13 @@ export type FinanceRefundRequest = z.infer<typeof financeRefundRequestSchema>;
 export const financeRefundResultSchema = z.object({ id: z.string().uuid(), amount_minor: z.string().regex(/^[1-9]\d*$/), currency_code: z.string().length(3), status: z.string(), created_at: z.string().datetime(), replayed: z.boolean() });
 export type FinanceRefundResult = z.infer<typeof financeRefundResultSchema>;
 
+export const providerCodeSchema = z.enum(['rexzy', 'ads4u', '24term', '24social']);
+export const providerPageSchema = z.object({ page: z.number().int().positive(), pageSize: z.number().int().positive().max(100), total: z.number().int().nonnegative(), data: z.array(z.record(z.string(), z.unknown())) });
+export const providerCatalogPreviewSchema = z.object({ provider: z.enum(['rexzy', 'ads4u']), system: z.string().optional(), count: z.number().int().nonnegative(), category_count: z.number().int().nonnegative().optional(), currency_hint: z.string().length(3).nullable().optional(), data_written: z.literal(false), sample: z.array(z.record(z.string(), z.unknown())) });
+export type ProviderCode = z.infer<typeof providerCodeSchema>;
+export type ProviderPage = z.infer<typeof providerPageSchema>;
+export type ProviderCatalogPreview = z.infer<typeof providerCatalogPreviewSchema>;
+
 export const apiErrorSchema = z.object({
   error: z.object({ code: z.string().min(1), message: z.string().min(1) }),
   requestId: z.string().optional(),
@@ -121,6 +128,8 @@ export const commerceOrderSchema = z.object({ id: z.string().uuid(), order_numbe
 export const notificationPreferenceSchema = z.object({ channel: z.literal('in_app'), notificationType: z.string().trim().min(1).max(80), enabled: z.boolean() }).strict();
 export const supportTicketInputSchema = z.object({ subject: z.string().trim().min(3).max(180), body: z.string().trim().min(3).max(8000), categoryId: z.string().uuid().optional(), orderId: z.string().uuid().optional() }).strict();
 export const supportReviewInputSchema = z.object({ orderItemId: z.string().uuid(), rating: z.number().int().min(1).max(5), body: z.string().trim().max(4000).optional(), imageAssetIds: z.array(z.string().uuid()).max(5).default([]) }).strict();
+export const supportReviewReportInputSchema = z.object({ reasonCode: z.enum(['spam', 'harassment', 'misleading', 'privacy', 'other']), details: z.string().trim().max(1000).optional() }).strict();
+export const supportReviewReportResolutionSchema = z.object({ status: z.enum(['reviewing', 'resolved', 'rejected']), moderationReason: z.string().trim().min(3).max(500), resolution: z.string().trim().min(3).max(1000).optional() }).strict();
 export const reportScopeSchema = z.enum(['sales', 'orders', 'products', 'customers', 'payments', 'wallets', 'refunds', 'promotions', 'affiliates', 'support', 'audit']);
 export type CommerceCartItemInput = z.infer<typeof commerceCartItemInputSchema>;
 export type CommerceCheckoutRequest = z.infer<typeof commerceCheckoutRequestSchema>;
@@ -128,4 +137,6 @@ export type CommerceOrder = z.infer<typeof commerceOrderSchema>;
 export type NotificationPreference = z.infer<typeof notificationPreferenceSchema>;
 export type SupportTicketInput = z.infer<typeof supportTicketInputSchema>;
 export type SupportReviewInput = z.infer<typeof supportReviewInputSchema>;
+export type SupportReviewReportInput = z.infer<typeof supportReviewReportInputSchema>;
+export type SupportReviewReportResolution = z.infer<typeof supportReviewReportResolutionSchema>;
 export type ReportScope = z.infer<typeof reportScopeSchema>;

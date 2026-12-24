@@ -22,6 +22,7 @@ import { CommerceModule } from './modules/commerce/commerce.module.js';
 import { NotificationModule } from './modules/notification/notification.module.js';
 import { SupportModule } from './modules/support/support.module.js';
 import { ReportsModule } from './modules/reports/reports.module.js';
+import { IntegrationModule } from './modules/integration/integration.module.js';
 
 @Module({
   imports: [
@@ -51,6 +52,7 @@ import { ReportsModule } from './modules/reports/reports.module.js';
     NotificationModule,
     SupportModule,
     ReportsModule,
+    IntegrationModule,
   ],
   controllers: [HealthController],
 })
