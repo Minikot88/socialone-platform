@@ -14,15 +14,16 @@ export class IntegrationAdminService {
   private readonly rexzy: RexzyReadClient;
   private readonly ads4u: Ads4uReadClient;
 
-  constructor(private readonly prisma: PrismaService, config: ConfigService) {
+  constructor(private readonly prisma: PrismaService, private readonly config: ConfigService) {
     this.rexzy = new RexzyReadClient(config);
     this.ads4u = new Ads4uReadClient(config);
   }
 
   async registry() {
     const providers = await this.prisma.integrationProviders.findMany({ orderBy: { code: 'asc' }, select: { code: true, name: true, adapter_key: true, status: true, trust_level: true, fromIntegrationProviderAccountsProviderId: { select: { account_code: true, environment: true, read_enabled: true, live_order_enabled: true, status: true, fromIntegrationProviderCredentialsProviderAccountId: { select: { status: true } } } } } });
-    const configured = (key: string) => Boolean(process.env[key]);
-    return { primary_routes: PROVIDER_ROUTING, live_purchase_enabled: false, providers: providers.map((provider) => ({ ...provider, accounts: provider.fromIntegrationProviderAccountsProviderId.map((account) => ({ account_code: account.account_code, environment: account.environment, read_enabled: account.read_enabled, live_order_enabled: account.live_order_enabled, status: account.status, credential_records: account.fromIntegrationProviderCredentialsProviderAccountId.length })) })), local_credentials: { rexzy: configured('REXZY_API_KEY'), ads4u: configured('ADS4U_API_KEY') && process.env.ADS4U_COMMERCIAL_API_USE_APPROVED === 'true' }, api_clients_enabled: { rexzy: process.env.REXZY_API_ENABLED === 'true', ads4u: process.env.ADS4U_API_ENABLED === 'true' }, legacy_policy: { '24term': 'inactive_no_fallback', '24social': 'inactive_no_fallback' } };
+    const configured = (key: string) => Boolean(this.config.get<string>(key));
+    const registeredIp = this.config.get<string>('REXZY_REGISTERED_IP') ?? null;
+    return { primary_routes: PROVIDER_ROUTING, live_purchase_enabled: false, providers: providers.map((provider) => ({ ...provider, accounts: provider.fromIntegrationProviderAccountsProviderId.map((account) => ({ account_code: account.account_code, environment: account.environment, read_enabled: account.read_enabled, live_order_enabled: account.live_order_enabled, status: account.status, credential_records: account.fromIntegrationProviderCredentialsProviderAccountId.length })) })), local_credentials: { rexzy: configured('REXZY_API_KEY'), ads4u: configured('ADS4U_API_KEY') }, api_clients_enabled: { rexzy: this.config.get<boolean>('REXZY_API_ENABLED') === true, ads4u: this.config.get<boolean>('ADS4U_API_ENABLED') === true }, ads4u_catalog_commercial_use_approved: this.config.get<boolean>('ADS4U_COMMERCIAL_API_USE_APPROVED') === true, network_readiness: { provider: 'rexzy', registered_ip: registeredIp, detected_egress_ip: null, state: registeredIp ? 'OWNER_REGISTERED_IP_CONFIGURED_PROVIDER_VALIDATION_PENDING' : 'OWNER_MUST_REGISTER_EGRESS_IP', source: 'manual_owner_configuration_only' }, legacy_policy: { '24term': 'inactive_no_fallback', '24social': 'inactive_no_fallback' } };
   }
 
   async syncRuns(code: ProviderCode, page: Page) {
@@ -53,14 +54,32 @@ export class IntegrationAdminService {
     return { data: data.map((item) => ({ ...item, balance_numeric: item.balance_numeric.toString() })), total, ...page };
   }
 
-  async catalogPreview(code: 'rexzy' | 'ads4u', system: 'game-topup' | 'mobile-topup' | 'cash-card' = 'game-topup') {
+  async catalogPreview(code: 'rexzy' | 'ads4u', system: 'game-topup' | 'mobile-topup' | 'cash-card' = 'game-topup', page: Page = { page: 1, pageSize: 10 }) {
     try {
       if (code === 'rexzy') {
         const catalog = await this.rexzy.products(system);
-        return { provider: code, system, count: catalog.items.length, currency_hint: catalog.currency ?? null, sample: catalog.items.slice(0, 5).map((item) => ({ external_product_id: item.company_id, name: item.name, choices_count: item.choices_count ?? null })), data_written: false };
+        const items = [];
+        const pageItems = catalog.items.slice((page.page - 1) * page.pageSize, page.page * page.pageSize);
+        for (const item of pageItems) {
+          const detail = await this.rexzy.product(system, item.company_id);
+          const choices = detail.choices ?? [];
+          const amounts = choices.map((choice) => String(choice.amount));
+          items.push({ external_product_id: item.company_id, name: detail.name, image_url: detail.image_url ?? null, choices_count: choices.length, choices: choices.map((choice) => ({ amount: String(choice.amount), provider_cost: String(choice.price), description: choice.description ?? null })), amount_unique: new Set(amounts).size === amounts.length });
+        }
+        return { provider: code, system, product_count: catalog.items.length, preview_page: page.page, preview_page_size: page.pageSize, detail_count: items.length, package_count_in_preview: items.reduce((total, item) => total + item.choices_count, 0), currency: catalog.currency ?? null, currency_verified: Boolean(catalog.currency), items, mapping_status: 'NOT_MAPPED', import_preview: { calculated: false, reason: 'Provider registry persistence and target diff require an owner-approved database change preview' }, data_written: false };
       }
-      const services = await this.ads4u.services();
-      return { provider: code, count: services.length, category_count: new Set(services.map((service) => service.category)).size, sample: services.slice(0, 5).map((service) => ({ external_id: String(service.service), name: service.name, category: service.category, rate: String(service.rate), rate_unit: 'not_verified' })), data_written: false };
+      await this.ads4u.services();
+      return { provider: code, data_written: false };
+    } catch (error) {
+      if (error instanceof ProviderReadError) throw new ServiceUnavailableException(`Provider read is unavailable (${error.code})`);
+      throw new ServiceUnavailableException('Provider read is unavailable');
+    }
+  }
+
+  async liveBalance(code: 'rexzy' | 'ads4u') {
+    try {
+      if (code === 'rexzy') return { provider: code, data: await this.rexzy.balance('game-topup'), data_written: false };
+      return { provider: code, data: await this.ads4u.balance(), data_written: false };
     } catch (error) {
       if (error instanceof ProviderReadError) throw new ServiceUnavailableException(`Provider read is unavailable (${error.code})`);
       throw new ServiceUnavailableException('Provider read is unavailable');

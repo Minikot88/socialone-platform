@@ -15,18 +15,96 @@ export const LEGACY_PROVIDER_POLICY = {
   '24social': { status: 'inactive', fallback: false },
 } as const;
 
+export const REXZY_ENDPOINT_CONTRACTS = [
+  { method: 'GET', path: '/slip/balance', scope: 'slip:read', mode: 'LIVE_READ' },
+  { method: 'GET', path: '/slip/history', scope: 'slip:read', mode: 'RESTRICTED_READ' },
+  { method: 'GET', path: '/slip/history/{id}', scope: 'slip:read', mode: 'RESTRICTED_READ' },
+  { method: 'POST', path: '/slip/verify/base64', scope: 'slip:verify', mode: 'TRANSACTION_DISABLED' },
+  { method: 'POST', path: '/slip/verify/payload', scope: 'slip:verify', mode: 'TRANSACTION_DISABLED' },
+  { method: 'POST', path: '/slip/verify/image', scope: 'slip:verify', mode: 'TRANSACTION_DISABLED' },
+  ...(['game-topup', 'mobile-topup', 'cash-card'] as const).flatMap((system) => [
+    { method: 'GET', path: `/${system}/balance`, scope: `${system.replace('-', '_')}:read`, mode: 'LIVE_READ' },
+    { method: 'GET', path: `/${system}/products`, scope: `${system.replace('-', '_')}:read`, mode: system === 'cash-card' ? 'LIVE_READ_INTERNAL' : 'LIVE_READ' },
+    { method: 'GET', path: `/${system}/products/{company_id}`, scope: `${system.replace('-', '_')}:read`, mode: system === 'cash-card' ? 'LIVE_READ_INTERNAL' : 'LIVE_READ' },
+    { method: 'GET', path: `/${system}/orders`, scope: `${system.replace('-', '_')}:read`, mode: 'RESTRICTED_READ' },
+    { method: 'GET', path: `/${system}/orders/{order_id}`, scope: `${system.replace('-', '_')}:read`, mode: 'RESTRICTED_READ' },
+    { method: 'POST', path: `/${system}/orders`, scope: `${system.replace('-', '_')}:order`, mode: 'TRANSACTION_DISABLED' },
+  ]),
+] as const;
+
+export const ADS4U_OPERATION_CONTRACTS = [
+  { action: 'services', mode: 'LIVE_READ_CATALOG_PERMISSION_REQUIRED' },
+  { action: 'balance', mode: 'LIVE_READ' },
+  { action: 'add', mode: 'TRANSACTION_DISABLED' },
+  { action: 'status:single', mode: 'RESTRICTED_READ' },
+  { action: 'status:multiple', mode: 'RESTRICTED_READ' },
+  { action: 'refill:single', mode: 'TRANSACTION_DISABLED' },
+  { action: 'refill:multiple', mode: 'TRANSACTION_DISABLED' },
+  { action: 'refill_status:single', mode: 'RESTRICTED_READ' },
+  { action: 'refill_status:multiple', mode: 'RESTRICTED_READ' },
+  { action: 'cancel', mode: 'TRANSACTION_DISABLED' },
+] as const;
+
+export type ProviderReadErrorCode =
+  | 'disabled' | 'credential_missing' | 'credential_invalid' | 'commercial_use_unapproved'
+  | 'restricted_read_disabled' | 'ip_not_set' | 'ip_not_allowed' | 'insufficient_scope'
+  | 'timeout' | 'rate_limited' | 'upstream_unavailable' | 'http_error' | 'invalid_response';
+
 export class ProviderReadError extends Error {
-  constructor(readonly code: 'disabled' | 'credential_missing' | 'commercial_use_unapproved' | 'timeout' | 'http_error' | 'invalid_response') {
+  constructor(readonly code: ProviderReadErrorCode, readonly requestId?: string, readonly retryAfterSeconds?: number) {
     super('Provider read request unavailable');
     this.name = 'ProviderReadError';
   }
 }
 
+const exactDecimalKeys = new Set(['amount', 'balance', 'fee_per_slip', 'max', 'min', 'price', 'rate']);
+
+function parseProviderJson(text: string): unknown {
+  return JSON.parse(text, function preserveExactDecimalTokens(key: string, value: unknown, context?: { source?: string }) {
+    if (typeof value === 'number' && exactDecimalKeys.has(key)) return context?.source ?? String(value);
+    return value;
+  });
+}
+
+function retryAfterSeconds(value: string | null): number | undefined {
+  if (!value) return undefined;
+  const seconds = Number(value);
+  if (Number.isFinite(seconds)) return Math.max(0, Math.min(3600, Math.ceil(seconds)));
+  const date = Date.parse(value);
+  return Number.isFinite(date) ? Math.max(0, Math.min(3600, Math.ceil((date - Date.now()) / 1000))) : undefined;
+}
+
+async function knownProviderError(response: Response): Promise<ProviderReadErrorCode | undefined> {
+  try {
+    const payload: unknown = await response.clone().json();
+    if (!payload || typeof payload !== 'object') return undefined;
+    const root = payload as Record<string, unknown>;
+    const nested = root.error && typeof root.error === 'object' ? root.error as Record<string, unknown> : undefined;
+    const value = root.code ?? nested?.code ?? (typeof root.error === 'string' ? root.error : undefined);
+    if (value === 'MISSING_API_KEY' || value === 'INVALID_API_KEY') return 'credential_invalid';
+    if (value === 'IP_NOT_SET') return 'ip_not_set';
+    if (value === 'IP_NOT_ALLOWED') return 'ip_not_allowed';
+    if (value === 'INSUFFICIENT_SCOPE') return 'insufficient_scope';
+  } catch {
+    return undefined;
+  }
+  return undefined;
+}
+
 export async function providerJson<T>(request: ProviderReadTransport, url: URL, init: RequestInit, parse: (value: unknown) => T): Promise<T> {
   try {
     const response = await request(url, { ...init, signal: AbortSignal.timeout(8000) });
-    if (!response.ok) throw new ProviderReadError('http_error');
-    const body: unknown = await response.json();
+    if (!response.ok) {
+      const known = await knownProviderError(response);
+      const code = known ?? (response.status === 401 ? 'credential_invalid' : response.status === 403 ? 'insufficient_scope' : response.status === 429 ? 'rate_limited' : response.status >= 500 ? 'upstream_unavailable' : 'http_error');
+      throw new ProviderReadError(code, response.headers.get('x-request-id') ?? response.headers.get('x-correlation-id') ?? undefined, retryAfterSeconds(response.headers.get('retry-after')));
+    }
+    let body: unknown;
+    try {
+      body = parseProviderJson(await response.text());
+    } catch {
+      throw new ProviderReadError('invalid_response');
+    }
     try { return parse(body); } catch { throw new ProviderReadError('invalid_response'); }
   } catch (error) {
     if (error instanceof ProviderReadError) throw error;

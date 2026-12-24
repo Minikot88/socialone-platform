@@ -10,6 +10,7 @@ const postgresUrl = z.string().url().refine((value) => {
 const optionalString = z.preprocess((value) => value === '' ? undefined : value, z.string().min(1).optional());
 const optionalPort = z.preprocess((value) => value === '' ? undefined : value, z.coerce.number().int().min(1).max(65535).optional());
 const optionalEmail = z.preprocess((value) => value === '' ? undefined : value, z.string().email().optional());
+const optionalIp = z.preprocess((value) => value === '' ? undefined : value, z.string().ip().optional());
 const optionalHttpsUrl = (host: string, path: string) => z.string().url().refine((value) => { const url = new URL(value); return url.protocol === 'https:' && url.hostname === host && url.pathname.replace(/\/$/u, '') === path && !url.username && !url.password && !url.search && !url.hash; }, `Must be an HTTPS URL on ${host}${path}`);
 
 export const environmentSchema = z.object({
@@ -51,9 +52,14 @@ export const environmentSchema = z.object({
   REXZY_API_BASE_URL: optionalHttpsUrl('rexzy.app', '/api/v1').default('https://rexzy.app/api/v1'),
   REXZY_API_KEY: optionalString,
   REXZY_API_ENABLED: z.enum(['true', 'false']).default('false').transform((value) => value === 'true'),
+  REXZY_API_AUTH: z.literal('bearer').default('bearer'),
+  REXZY_REQUESTS_PER_MINUTE: z.coerce.number().int().min(1).max(60).default(30),
+  REXZY_REGISTERED_IP: optionalIp,
+  REXZY_HISTORY_READ_ENABLED: z.enum(['true', 'false']).default('false').transform((value) => value === 'true'),
   ADS4U_API_BASE_URL: optionalHttpsUrl('ads4u.co', '/api/v2').default('https://ads4u.co/api/v2'),
   ADS4U_API_KEY: optionalString,
   ADS4U_API_ENABLED: z.enum(['true', 'false']).default('false').transform((value) => value === 'true'),
+  ADS4U_STATUS_READ_ENABLED: z.enum(['true', 'false']).default('false').transform((value) => value === 'true'),
   ADS4U_COMMERCIAL_API_USE_APPROVED: z.enum(['true', 'false']).default('false').transform((value) => value === 'true'),
 }).superRefine((environment, context) => {
   if (Boolean(environment.OWNER_BOOTSTRAP_TOKEN) !== Boolean(environment.OWNER_BOOTSTRAP_EMAIL) || (environment.OWNER_BOOTSTRAP_TOKEN && environment.OWNER_BOOTSTRAP_TOKEN.length < 32)) {
@@ -68,7 +74,7 @@ export const environmentSchema = z.object({
     context.addIssue({ code: 'custom', path: ['DIGITAL_DELIVERY_ENCRYPTION_KEY'], message: 'Encrypted stock import requires a separate digital delivery key' });
   }
   if (environment.REXZY_API_ENABLED && !environment.REXZY_API_KEY) context.addIssue({ code: 'custom', path: ['REXZY_API_KEY'], message: 'Rexzy read API cannot be enabled without a local API key' });
-  if (environment.ADS4U_API_ENABLED && (!environment.ADS4U_API_KEY || !environment.ADS4U_COMMERCIAL_API_USE_APPROVED)) context.addIssue({ code: 'custom', path: ['ADS4U_API_KEY'], message: 'ADS4U API requires a local key and explicit commercial API usage approval' });
+  if (environment.ADS4U_API_ENABLED && !environment.ADS4U_API_KEY) context.addIssue({ code: 'custom', path: ['ADS4U_API_KEY'], message: 'ADS4U read API cannot be enabled without a local API key' });
   if (environment.LIVE_PURCHASE_ENABLED) context.addIssue({ code: 'custom', path: ['LIVE_PURCHASE_ENABLED'], message: 'Live provider purchases are disabled in this development phase' });
   const smtpValues = [environment.SMTP_HOST, environment.SMTP_PORT, environment.SMTP_USER, environment.SMTP_PASSWORD, environment.SMTP_FROM];
   if (smtpValues.some((value) => value !== undefined) && smtpValues.some((value) => value === undefined)) {
