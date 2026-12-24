@@ -81,7 +81,9 @@ Phase 06A uses these existing catalog tables for shared product records, effecti
 - membership_details: variant PK/FK, duration and delivery method.
 - mobile_details: variant PK/FK, operator reference and denomination.
 - prepaid_details: variant PK/FK, denomination and redemption conditions.
-- delivery_codes: encrypted stock codes, inventory reference, allocation status; never expose unallocated codes.
+- delivery_codes: encrypted stock codes, inventory reference, key version and allocation timestamps; join to catalog inventory for state, expiry and movement history. Phase 06D uses AES-256-GCM with random nonces and a separately derived keyed fingerprint for duplicate checks. The encryption key has its own `DIGITAL_DELIVERY_ENCRYPTION_KEY`; it must not reuse the MFA key and must be stored/backed up outside Git. Import is disabled unless an explicit flag and that key are configured. Never persist plaintext, expose ciphertext/code content through APIs, or put codes in audit/log fields.
+
+Digital Membership, Mobile Top-up and Prepaid share catalog products, variants, prices, input schemas, master brands/categories and markets. Mobile number input stays a string; its network-specific format is configured per variant in the shared input schema. Affiliate offers use `marketplace.affiliate_programs` and `marketplace.affiliate_offers` and are exposed through separate browse routes; affiliate-only product records stay unpublished in the direct-sale Catalog.
 
 ### marketplace — classified listings and affiliate
 - listings: game account advertisement, owner/author, publication status; not automatically checkoutable.

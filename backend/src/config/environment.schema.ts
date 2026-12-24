@@ -33,6 +33,9 @@ export const environmentSchema = z.object({
   SMTP_FROM: optionalEmail,
   MFA_ENCRYPTION_KEY: z.string().regex(/^[A-Za-z0-9_-]{43}=?$/, 'MFA key must be 32-byte base64url'),
   MFA_ENCRYPTION_KEY_PREVIOUS: z.preprocess((value) => value === '' ? undefined : value, z.string().regex(/^[A-Za-z0-9_-]{43}=?$/u).optional()),
+  DIGITAL_DELIVERY_IMPORT_ENABLED: z.enum(['true', 'false']).default('false').transform((value) => value === 'true'),
+  DIGITAL_DELIVERY_ENCRYPTION_KEY: z.preprocess((value) => value === '' ? undefined : value, z.string().regex(/^[A-Za-z0-9_-]{43}=?$/u, 'Digital delivery key must be 32-byte base64url').optional()),
+  DIGITAL_DELIVERY_ENCRYPTION_KEY_VERSION: z.string().regex(/^[A-Za-z0-9._-]{1,32}$/u).default('v1'),
   OWNER_BOOTSTRAP_TOKEN: optionalString,
   OWNER_BOOTSTRAP_EMAIL: optionalEmail,
   AUTH_GOOGLE_ENABLED: z.enum(['true', 'false']).default('false').transform((value) => value === 'true'),
@@ -40,6 +43,9 @@ export const environmentSchema = z.object({
 }).superRefine((environment, context) => {
   if (Boolean(environment.OWNER_BOOTSTRAP_TOKEN) !== Boolean(environment.OWNER_BOOTSTRAP_EMAIL) || (environment.OWNER_BOOTSTRAP_TOKEN && environment.OWNER_BOOTSTRAP_TOKEN.length < 32)) {
     context.addIssue({ code: 'custom', path: ['OWNER_BOOTSTRAP_TOKEN'], message: 'Owner bootstrap requires a matching email and a high-entropy token' });
+  }
+  if (environment.DIGITAL_DELIVERY_ENCRYPTION_KEY === environment.MFA_ENCRYPTION_KEY || (environment.DIGITAL_DELIVERY_IMPORT_ENABLED && !environment.DIGITAL_DELIVERY_ENCRYPTION_KEY)) {
+    context.addIssue({ code: 'custom', path: ['DIGITAL_DELIVERY_ENCRYPTION_KEY'], message: 'Encrypted stock import requires a separate digital delivery key' });
   }
   const smtpValues = [environment.SMTP_HOST, environment.SMTP_PORT, environment.SMTP_USER, environment.SMTP_PASSWORD, environment.SMTP_FROM];
   if (smtpValues.some((value) => value !== undefined) && smtpValues.some((value) => value === undefined)) {
