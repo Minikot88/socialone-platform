@@ -39,6 +39,33 @@ export function createApiClient({ baseUrl, fetcher = fetch }: ApiClientOptions) 
     async getJson<T>(path: string, init?: RequestInit): Promise<T> {
       return requestJson<T>(path, { ...init, method: 'GET' });
     },
+    listActivities<TOutput>(query = ''): Promise<TOutput> {
+      return requestJson<TOutput>(`v1/content/activities${query ? `?${query.replace(/^\?/, '')}` : ''}`, { method: 'GET' });
+    },
+    getActivity<TOutput>(idOrSlug: string): Promise<TOutput> {
+      return requestJson<TOutput>(`v1/content/activities/${encodeURIComponent(idOrSlug)}`, { method: 'GET' });
+    },
+    listActivePromotions<TOutput>(): Promise<TOutput> {
+      return requestJson<TOutput>('v1/content/promotions', { method: 'GET' });
+    },
+    evaluatePromotion<TInput, TOutput>(body: TInput): Promise<TOutput> {
+      return requestJson<TOutput>('v1/content/promotions/evaluate', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+    },
+    createAdminActivity<TInput, TOutput>(body: TInput): Promise<TOutput> {
+      return requestJson<TOutput>('v1/content/admin/activities', { method: 'POST', headers: statefulHeaders({ 'content-type': 'application/json' }), body: JSON.stringify(body) });
+    },
+    updateAdminActivity<TInput, TOutput>(id: string, body: TInput): Promise<TOutput> {
+      return requestJson<TOutput>(`v1/content/admin/activities/${encodeURIComponent(id)}`, { method: 'PATCH', headers: statefulHeaders({ 'content-type': 'application/json' }), body: JSON.stringify(body) });
+    },
+    listAdminPromotions<TOutput>(query = ''): Promise<TOutput> {
+      return requestJson<TOutput>(`v1/content/admin/promotions${query ? `?${query.replace(/^\?/, '')}` : ''}`, { method: 'GET' });
+    },
+    createAdminPromotion<TInput, TOutput>(body: TInput): Promise<TOutput> {
+      return requestJson<TOutput>('v1/content/admin/promotions', { method: 'POST', headers: statefulHeaders({ 'content-type': 'application/json' }), body: JSON.stringify(body) });
+    },
+    updateAdminPromotion<TInput, TOutput>(id: string, body: TInput): Promise<TOutput> {
+      return requestJson<TOutput>(`v1/content/admin/promotions/${encodeURIComponent(id)}`, { method: 'PATCH', headers: statefulHeaders({ 'content-type': 'application/json' }), body: JSON.stringify(body) });
+    },
     postJson<TInput, TOutput>(path: string, body: TInput): Promise<TOutput> {
       return requestJson<TOutput>(path, { method: 'POST', headers: statefulHeaders({ 'content-type': 'application/json' }), body: JSON.stringify(body) });
     },

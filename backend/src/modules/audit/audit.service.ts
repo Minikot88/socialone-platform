@@ -25,22 +25,27 @@ function redact(value: unknown): Prisma.InputJsonValue {
 export class AuditService {
   constructor(private readonly prisma: PrismaService) {}
 
-  async record(input: { actorUserId?: string; actorType: string; action: string; entityType: string; entitySchema?: string; entityId?: string; outcome: string; reason?: string; requestId?: string; correlationId?: string; ip?: string; userAgent?: string; roleSnapshot?: string[] }) {
-    return this.prisma.auditEvents.create({ data: {
-      actor_user_id: input.actorUserId,
-      actor_type: input.actorType.slice(0, 40),
-      role_snapshot: redact(input.roleSnapshot ?? []),
-      action: input.action.slice(0, 120),
-      entity_schema: input.entitySchema?.slice(0, 80),
-      entity_type: input.entityType.slice(0, 100),
-      entity_id: input.entityId?.slice(0, 100),
-      outcome: input.outcome.slice(0, 30),
-      reason: input.reason ? redactSensitiveText(input.reason).slice(0, 500) : undefined,
-      request_id: uuidOrUndefined(input.requestId),
-      correlation_id: uuidOrUndefined(input.correlationId),
-      ip_hash: input.ip ? createHash('sha256').update(input.ip).digest() : undefined,
-      user_agent_redacted: input.userAgent ? redactSensitiveText(input.userAgent).slice(0, 180) : undefined,
-    } });
+  async record(input: { actorUserId?: string; actorType: string; action: string; entityType: string; entitySchema?: string; entityId?: string; outcome: string; reason?: string; requestId?: string; correlationId?: string; ip?: string; userAgent?: string; roleSnapshot?: string[]; changes?: Array<{ fieldName: string; before: unknown; after: unknown; redactionClass?: string }> }) {
+    return this.prisma.$transaction(async (tx) => {
+      const event = await tx.auditEvents.create({ data: {
+        actor_user_id: input.actorUserId,
+        actor_type: input.actorType.slice(0, 40),
+        role_snapshot: redact(input.roleSnapshot ?? []),
+        action: input.action.slice(0, 120),
+        entity_schema: input.entitySchema?.slice(0, 80),
+        entity_type: input.entityType.slice(0, 100),
+        entity_id: input.entityId?.slice(0, 100),
+        outcome: input.outcome.slice(0, 30),
+        reason: input.reason ? redactSensitiveText(input.reason).slice(0, 500) : undefined,
+        request_id: uuidOrUndefined(input.requestId),
+        correlation_id: uuidOrUndefined(input.correlationId),
+        ip_hash: input.ip ? createHash('sha256').update(input.ip).digest() : undefined,
+        user_agent_redacted: input.userAgent ? redactSensitiveText(input.userAgent).slice(0, 180) : undefined,
+      } });
+      const changes = (input.changes ?? []).filter((item) => /^[a-z][a-z0-9_]{0,63}$/u.test(item.fieldName)).slice(0, 50);
+      if (changes.length) await tx.auditEventChanges.createMany({ data: changes.map((change) => { const sensitiveField = prohibitedKey.test(change.fieldName); return { event_id: event.id, field_name: change.fieldName, before_redacted: sensitiveField ? '[REDACTED]' : redact(change.before), after_redacted: sensitiveField ? '[REDACTED]' : redact(change.after), redaction_class: (change.redactionClass ?? 'content').slice(0, 40) }; }) });
+      return event;
+    });
   }
 
   async recordSecurity(input: { userId?: string; eventType: string; outcome: string; requestId?: string; ip?: string; details?: Record<string, unknown> }) {
