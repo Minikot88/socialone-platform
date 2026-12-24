@@ -16,4 +16,7 @@ describe('catalog dynamic input validation', () => {
   it('rejects values that do not match configured input rules', () => {
     expect(validateConfiguredInput(fields, { player_id: 'valid', profile_url: 'http://example.test' }).errors.profile_url).toBe('Value has an invalid format');
   });
+  it('rejects unsafe configured patterns before evaluating customer input', () => {
+    expect(validateConfiguredInput([{ field_key: 'x', value_type: 'text', required: true, validation: { pattern: '(a+)+$' } }], { x: 'aaaa' }).errors.x).toBe('Invalid configured validation rule');
+  });
 });

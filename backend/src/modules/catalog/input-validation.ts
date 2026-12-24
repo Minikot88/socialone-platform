@@ -14,10 +14,14 @@ export function validateConfiguredInput(fields: ConfiguredInputField[], values: 
     if (typeof value === 'string') {
       if (rules.min !== undefined && value.length < rules.min) errors[field.field_key] = 'Value is too short';
       if (rules.max !== undefined && value.length > rules.max) errors[field.field_key] = 'Value is too long';
-      if (rules.pattern) { try { if (rules.pattern.length > 128 || !new RegExp(rules.pattern).test(value)) errors[field.field_key] = 'Value has an invalid format'; } catch { errors[field.field_key] = 'Invalid configured validation rule'; } }
+      if (rules.pattern) { try { if (!isSafePattern(rules.pattern)) errors[field.field_key] = 'Invalid configured validation rule'; else if (!new RegExp(rules.pattern).test(value)) errors[field.field_key] = 'Value has an invalid format'; } catch { errors[field.field_key] = 'Invalid configured validation rule'; } }
       if (field.value_type === 'select' && (!Array.isArray(rules.options) || !rules.options.includes(value))) errors[field.field_key] = 'Value is not an allowed option';
     }
   }
   for (const key of Object.keys(input)) if (!allowed.has(key)) errors[key] = 'Unknown field';
   return { valid: Object.keys(errors).length === 0, errors };
+}
+
+function isSafePattern(pattern: string) {
+  return pattern.length <= 128 && !/\\[1-9]|\(\?|\([^)]*[+*][^)]*\)[+*{]/u.test(pattern);
 }

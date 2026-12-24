@@ -54,6 +54,9 @@ export function createApiClient({ baseUrl, fetcher = fetch }: ApiClientOptions) 
     getCatalogAvailability<TOutput>(variantId: string): Promise<TOutput> {
       return requestJson<TOutput>(`api/v1/catalog/variants/${encodeURIComponent(variantId)}/availability`, { method: 'GET' });
     },
+    getCatalogInputRequirements<TOutput>(variantId: string): Promise<TOutput> {
+      return requestJson<TOutput>(`api/v1/catalog/variants/${encodeURIComponent(variantId)}/input-requirements`, { method: 'GET' });
+    },
     validateCatalogInput<TInput, TOutput>(variantId: string, body: TInput): Promise<TOutput> {
       return requestJson<TOutput>(`api/v1/catalog/variants/${encodeURIComponent(variantId)}/input-validation`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
     },
