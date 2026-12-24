@@ -49,6 +49,13 @@ describe('provider read-only clients', () => {
     expect(request).not.toHaveBeenCalled();
   });
 
+  it('allows owner-scoped internal ADS4U catalog reads without enabling commercial publication', async () => {
+    const request = vi.fn().mockResolvedValue(response([{ service: 9, name: 'Internal review', type: 'Default', category: 'Review', rate: '1.25', min: '1', max: '500' }]));
+    const client = new Ads4uReadClient(config({ ADS4U_API_ENABLED: true, ADS4U_INTERNAL_CATALOG_READ_ENABLED: true, ADS4U_COMMERCIAL_API_USE_APPROVED: false, ADS4U_API_KEY: 'hidden', ADS4U_API_BASE_URL: 'https://ads4u.co/api/v2' }), request);
+    await expect(client.services()).resolves.toMatchObject([{ service: 9, rate: '1.25' }]);
+    expect(request).toHaveBeenCalledTimes(1);
+  });
+
   it('allows read-only ADS4U balance without catalog permission and blocks restricted order reads by default', async () => {
     const request = vi.fn().mockResolvedValue(response({ balance: '120.50', currency: 'THB' }));
     const client = new Ads4uReadClient(config({ ADS4U_API_ENABLED: true, ADS4U_STATUS_READ_ENABLED: false, ADS4U_COMMERCIAL_API_USE_APPROVED: false, ADS4U_API_KEY: 'hidden', ADS4U_API_BASE_URL: 'https://ads4u.co/api/v2' }), request);

@@ -59,6 +59,7 @@ export const environmentSchema = z.object({
   ADS4U_API_BASE_URL: optionalHttpsUrl('ads4u.co', '/api/v2').default('https://ads4u.co/api/v2'),
   ADS4U_API_KEY: optionalString,
   ADS4U_API_ENABLED: z.enum(['true', 'false']).default('false').transform((value) => value === 'true'),
+  ADS4U_INTERNAL_CATALOG_READ_ENABLED: z.enum(['true', 'false']).default('false').transform((value) => value === 'true'),
   ADS4U_STATUS_READ_ENABLED: z.enum(['true', 'false']).default('false').transform((value) => value === 'true'),
   ADS4U_COMMERCIAL_API_USE_APPROVED: z.enum(['true', 'false']).default('false').transform((value) => value === 'true'),
 }).superRefine((environment, context) => {
