@@ -1,19 +1,21 @@
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
 import { z } from 'zod';
+import { catalogProductQuerySchema } from '@socialone/contracts';
 import { Prisma } from '../../generated/prisma/client.js';
 import { PrismaService } from '../../infrastructure/database/prisma.service.js';
 import { AuditService } from '../audit/audit.service.js';
 import { validateConfiguredInput } from './input-validation.js';
-import { isVariantAvailable } from './pricing.js';
+import { applyPricingRule, isVariantAvailable } from './pricing.js';
 
 const uuid = z.string().uuid();
 const productInput = z.object({ canonical_id: z.string().min(1).max(120), market_id: uuid, brand_id: uuid.optional(), product_type: z.enum(['game', 'social_service', 'gear', 'membership', 'mobile', 'prepaid']), slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).max(160), name: z.string().min(1).max(240), description: z.string().max(10000).optional(), status: z.enum(['draft', 'published', 'archived']).default('draft') }).strict();
 const variantInput = z.object({ sku: z.string().min(1).max(120), name: z.string().min(1).max(240), unit_id: uuid, quantity: z.string().regex(/^\d+(\.\d{1,8})?$/), fulfillment_mode: z.enum(['automatic', 'manual', 'redirect']), status: z.enum(['active', 'inactive', 'retired']).default('active'), sort_order: z.number().int().min(0).default(0) }).strict();
 const priceInput = z.object({ currency_code: z.string().regex(/^[A-Z]{3}$/), retail_minor: z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER), effective_from: z.string().datetime(), effective_until: z.string().datetime().optional() }).strict();
-const pageInput = z.object({ page: z.coerce.number().int().min(1).default(1), pageSize: z.coerce.number().int().min(1).max(100).default(25), market: z.string().optional(), category: uuid.optional(), brand: uuid.optional(), productType: z.enum(['game', 'social_service', 'gear', 'membership', 'mobile', 'prepaid']).optional(), q: z.string().trim().max(120).optional(), sort: z.enum(['newest', 'name']).default('newest') });
+const pageInput = catalogProductQuerySchema;
 const pricingRuleInput = z.object({ market_id: uuid.optional(), product_id: uuid.optional(), variant_id: uuid.optional(), currency_code: z.string().regex(/^[A-Z]{3}$/), rule_type: z.enum(['markup_rate', 'markup_fixed', 'fixed_price']), rate: z.string().regex(/^\d{1,3}(\.\d{1,8})?$/).optional(), fixed_minor: z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER).optional(), minimum_minor: z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER).default(0), priority: z.number().int().min(0).max(10000).default(100), active: z.boolean().default(true) }).strict().superRefine((rule, ctx) => { if (Number(Boolean(rule.market_id)) + Number(Boolean(rule.product_id)) + Number(Boolean(rule.variant_id)) !== 1) ctx.addIssue({ code: 'custom', message: 'Exactly one pricing scope is required' }); if (rule.rule_type === 'markup_rate' && rule.rate === undefined) ctx.addIssue({ code: 'custom', path: ['rate'], message: 'Percentage rules require a rate' }); if (rule.rule_type !== 'markup_rate' && rule.fixed_minor === undefined) ctx.addIssue({ code: 'custom', path: ['fixed_minor'], message: 'Fixed rules require fixed_minor' }); });
 const inputSchema = z.object({ fields: z.array(z.object({ field_key: z.string().regex(/^[a-z][a-z0-9_]{0,63}$/), label: z.string().min(1).max(120), value_type: z.enum(['text', 'integer', 'decimal', 'boolean', 'select']), required: z.boolean().default(true), sensitive: z.boolean().default(false), validation: z.record(z.string(), z.unknown()).default({}), sort_order: z.number().int().min(0).default(0) }).strict()).min(1).max(50) }).strict();
+const marketInput = z.object({ code: z.string().regex(/^[A-Z0-9_-]{2,20}$/), name: z.string().min(2).max(120), locale: z.string().min(2).max(20), currency_code: z.string().regex(/^[A-Z]{3}$/), country_code: z.string().regex(/^[A-Z]{2}$/).optional(), active: z.boolean().default(true) }).strict();
 
 @Injectable()
 export class CatalogService {
@@ -25,13 +27,72 @@ export class CatalogService {
     const skip = (query.page - 1) * query.pageSize;
     const [total, data] = await this.prisma.$transaction([
       this.prisma.catalogProducts.count({ where }),
-      this.prisma.catalogProducts.findMany({ where, skip, take: query.pageSize, orderBy: query.sort === 'name' ? { name: 'asc' } : { created_at: 'desc' }, select: { id: true, canonical_id: true, market_id: true, brand_id: true, product_type: true, slug: true, name: true, description: true, status: true, fromCatalogProductCategoriesProductId: { select: { category_id: true } }, fromCatalogProductImagesProductId: { orderBy: { sort_order: 'asc' }, select: { asset_id: true, alt_text: true, is_primary: true } }, fromCatalogProductVariantsProductId: { where: { status: 'active' }, orderBy: { sort_order: 'asc' }, select: { id: true, sku: true, name: true, quantity: true, unit_id: true, fulfillment_mode: true, fromCatalogPricesVariantId: { where: { effective_from: { lte: new Date() }, OR: [{ effective_until: null }, { effective_until: { gt: new Date() } }] }, orderBy: { effective_from: 'desc' }, take: 1, select: { currency_code: true, retail_minor: true } }, fromCatalogInventoryItemsVariantId: { where: { state: 'available' }, select: { id: true } } } } } }),
+      this.prisma.catalogProducts.findMany({ where, skip, take: query.pageSize, orderBy: query.sort === 'name' ? { name: 'asc' } : { created_at: 'desc' }, select: { id: true, canonical_id: true, market_id: true, brand_id: true, product_type: true, slug: true, name: true, description: true, status: true, fromCatalogProductCategoriesProductId: { select: { category_id: true } }, fromCatalogProductImagesProductId: { orderBy: { sort_order: 'asc' }, select: { asset_id: true, alt_text: true, is_primary: true } }, fromCatalogProductVariantsProductId: { where: { status: 'active' }, orderBy: { sort_order: 'asc' }, select: { id: true, sku: true, name: true, quantity: true, unit_id: true, fulfillment_mode: true, fromCatalogPricesVariantId: { where: { effective_from: { lte: new Date() }, OR: [{ effective_until: null }, { effective_until: { gt: new Date() } }] }, orderBy: { effective_from: 'desc' }, take: 1, select: { currency_code: true, retail_minor: true } }, _count: { select: { fromCatalogInventoryItemsVariantId: true } }, fromCatalogInventoryItemsVariantId: { where: { state: 'available', OR: [{ expires_at: null }, { expires_at: { gt: new Date() } }] }, select: { id: true } } } } } }),
     ]);
-    return { data: data.map((product) => ({ ...product, fromCatalogProductVariantsProductId: product.fromCatalogProductVariantsProductId.map((variant) => ({ ...variant, stock_available: variant.fulfillment_mode === 'stock' ? variant.fromCatalogInventoryItemsVariantId.length : null, fromCatalogInventoryItemsVariantId: undefined, fromCatalogPricesVariantId: variant.fromCatalogPricesVariantId.map((price) => ({ ...price, retail_minor: price.retail_minor.toString() })) })) })), page: query.page, pageSize: query.pageSize, total };
+    return { data: data.map((product) => ({ ...product, fromCatalogProductVariantsProductId: product.fromCatalogProductVariantsProductId.map((variant) => ({ ...variant, stock_available: variant._count.fromCatalogInventoryItemsVariantId ? variant.fromCatalogInventoryItemsVariantId.length : null, _count: undefined, fromCatalogInventoryItemsVariantId: undefined, fromCatalogPricesVariantId: variant.fromCatalogPricesVariantId.map((price) => ({ ...price, retail_minor: price.retail_minor.toString() })) })) })), page: query.page, pageSize: query.pageSize, total };
   }
 
   async markets() {
     return this.prisma.catalogMarkets.findMany({ where: { active: true }, orderBy: { code: 'asc' }, select: { id: true, code: true, name: true, locale: true, currency_code: true, country_code: true } });
+  }
+
+  async createMarket(raw: unknown, actorId: string, requestId?: string, correlationId?: string) {
+    const input = marketInput.parse(raw);
+    const result = await this.prisma.catalogMarkets.create({ data: input });
+    await this.audit.record({ actorUserId: actorId, actorType: 'user', action: 'catalog.market.create', entitySchema: 'catalog', entityType: 'markets', entityId: result.id, outcome: 'success', requestId, correlationId });
+    return result;
+  }
+
+  async updateMarket(id: string, raw: unknown, actorId: string, requestId?: string, correlationId?: string) {
+    uuid.parse(id);
+    const input = marketInput.partial().strict().parse(raw);
+    if (!Object.keys(input).length) throw new BadRequestException('At least one field is required');
+    const result = await this.prisma.catalogMarkets.update({ where: { id }, data: input });
+    await this.audit.record({ actorUserId: actorId, actorType: 'user', action: 'catalog.market.update', entitySchema: 'catalog', entityType: 'markets', entityId: id, outcome: 'success', requestId, correlationId });
+    return result;
+  }
+
+  async adminProduct(id: string) {
+    uuid.parse(id);
+    const result = await this.prisma.catalogProducts.findUnique({ where: { id }, include: { fromCatalogProductVariantsProductId: { orderBy: { sort_order: 'asc' } }, fromCatalogProductCategoriesProductId: true, fromCatalogProductImagesProductId: true, fromCatalogProductTagsProductId: true } });
+    if (!result) throw new NotFoundException('Product not found');
+    return result;
+  }
+
+  async adminProducts(raw: unknown) {
+    const query = pageInput.parse(raw);
+    const where: Prisma.CatalogProductsWhereInput = { ...(query.market ? { relatedMarketId: { code: query.market } } : {}), ...(query.brand ? { brand_id: query.brand } : {}), ...(query.productType ? { product_type: query.productType } : {}), ...(query.q ? { OR: [{ name: { contains: query.q, mode: 'insensitive' } }, { canonical_id: { contains: query.q, mode: 'insensitive' } }, { slug: { contains: query.q, mode: 'insensitive' } }] } : {}) };
+    const [total, data] = await this.prisma.$transaction([
+      this.prisma.catalogProducts.count({ where }),
+      this.prisma.catalogProducts.findMany({ where, orderBy: query.sort === 'name' ? { name: 'asc' } : { created_at: 'desc' }, skip: (query.page - 1) * query.pageSize, take: query.pageSize, select: { id: true, canonical_id: true, market_id: true, brand_id: true, product_type: true, slug: true, name: true, status: true, published_at: true, row_version: true, created_at: true } }),
+    ]);
+    return { data, page: query.page, pageSize: query.pageSize, total };
+  }
+
+  async unlinkProduct(productId: string, kind: 'category' | 'image' | 'tag', linkId: string, actorId: string, requestId?: string, correlationId?: string) {
+    uuid.parse(productId);
+    uuid.parse(linkId);
+    if (kind === 'category') await this.prisma.catalogProductCategories.deleteMany({ where: { product_id: productId, category_id: linkId } });
+    else if (kind === 'tag') await this.prisma.catalogProductTags.deleteMany({ where: { product_id: productId, tag_id: linkId } });
+    else await this.prisma.catalogProductImages.deleteMany({ where: { product_id: productId, id: linkId } });
+    await this.audit.record({ actorUserId: actorId, actorType: 'user', action: `catalog.product.${kind}.unlink`, entitySchema: 'catalog', entityType: `product_${kind}s`, entityId: productId, outcome: 'success', requestId, correlationId });
+    return { removed: true };
+  }
+
+  async archiveProduct(id: string, actorId: string, requestId?: string, correlationId?: string) {
+    uuid.parse(id);
+    const result = await this.prisma.catalogProducts.update({ where: { id }, data: { status: 'archived', row_version: { increment: 1 } }, select: { id: true, status: true, row_version: true } });
+    await this.audit.record({ actorUserId: actorId, actorType: 'user', action: 'catalog.product.archive', entitySchema: 'catalog', entityType: 'products', entityId: id, outcome: 'success', requestId, correlationId });
+    return result;
+  }
+
+  async setVariantStatus(id: string, raw: unknown, actorId: string, requestId?: string, correlationId?: string) {
+    uuid.parse(id);
+    const input = variantInput.partial().strict().parse(raw);
+    if (!Object.keys(input).length) throw new BadRequestException('At least one field is required');
+    const result = await this.prisma.catalogProductVariants.update({ where: { id }, data: { ...input, ...(input.quantity ? { quantity: new Prisma.Decimal(input.quantity) } : {}) }, select: { id: true, status: true } });
+    await this.audit.record({ actorUserId: actorId, actorType: 'user', action: 'catalog.variant.update', entitySchema: 'catalog', entityType: 'product_variants', entityId: id, outcome: 'success', requestId, correlationId });
+    return result;
   }
 
   async detail(id: string) {
@@ -118,6 +179,13 @@ export class CatalogService {
     return validateConfiguredInput(schema.fromCatalogInputSchemaFieldsInputSchemaId, values);
   }
 
+  async inputRequirements(variantId: string) {
+    uuid.parse(variantId);
+    const schema = await this.prisma.catalogInputSchemas.findFirst({ where: { variant_id: variantId, status: 'published' }, orderBy: { version: 'desc' }, select: { schema_key: true, version: true, fromCatalogInputSchemaFieldsInputSchemaId: { orderBy: { sort_order: 'asc' }, select: { field_key: true, label: true, value_type: true, required: true, sensitive: true, validation: true, sort_order: true } } } });
+    if (!schema) throw new NotFoundException('Input requirements not found');
+    return schema;
+  }
+
   async setInventory(variantId: string, raw: unknown, actorId: string, requestId?: string, correlationId?: string) {
     uuid.parse(variantId);
     const input = z.object({ state: z.enum(['available', 'reserved', 'consumed', 'void']), quantity: z.number().int().min(1).max(1000).default(1), reason: z.string().trim().min(3).max(300) }).strict().parse(raw);
@@ -140,7 +208,7 @@ export class CatalogService {
 
   async availability(variantId: string) {
     uuid.parse(variantId);
-    const variant = await this.prisma.catalogProductVariants.findUnique({ where: { id: variantId }, select: { status: true, fulfillment_mode: true, relatedProductId: { select: { status: true, published_at: true, relatedMarketId: { select: { active: true } } } }, _count: { select: { fromCatalogInventoryItemsVariantId: true } }, fromCatalogInventoryItemsVariantId: { where: { state: 'available' }, select: { id: true } } } });
+    const variant = await this.prisma.catalogProductVariants.findUnique({ where: { id: variantId }, select: { status: true, fulfillment_mode: true, relatedProductId: { select: { status: true, published_at: true, relatedMarketId: { select: { active: true } } } }, _count: { select: { fromCatalogInventoryItemsVariantId: true } }, fromCatalogInventoryItemsVariantId: { where: { state: 'available', OR: [{ expires_at: null }, { expires_at: { gt: new Date() } }] }, select: { id: true } } } });
     if (!variant) throw new NotFoundException('Variant not found');
     return { available: isVariantAvailable({ variantActive: variant.status === 'active', productActive: variant.relatedProductId.status === 'published', published: variant.relatedProductId.published_at !== null, marketActive: variant.relatedProductId.relatedMarketId.active, fulfillmentMode: variant.fulfillment_mode, stockCount: variant.fromCatalogInventoryItemsVariantId.length, inventoryManaged: variant._count.fromCatalogInventoryItemsVariantId > 0 }), stock_available: variant._count.fromCatalogInventoryItemsVariantId > 0 ? variant.fromCatalogInventoryItemsVariantId.length : null };
   }
@@ -189,5 +257,14 @@ export class CatalogService {
     const result = await this.prisma.catalogPricingRules.update({ where: { id }, data: { active }, select: { id: true, active: true } });
     await this.audit.record({ actorUserId: actorId, actorType: 'user', action: active ? 'catalog.pricing_rule.enable' : 'catalog.pricing_rule.disable', entitySchema: 'catalog', entityType: 'pricing_rules', entityId: id, outcome: 'success', requestId, correlationId });
     return result;
+  }
+
+  async previewPrice(ruleId: string, raw: unknown) {
+    uuid.parse(ruleId);
+    const { base_minor } = z.object({ base_minor: z.string().regex(/^\d{1,18}$/) }).strict().parse(raw);
+    const rule = await this.prisma.catalogPricingRules.findUnique({ where: { id: ruleId }, select: { rule_type: true, rate: true, fixed_minor: true, minimum_minor: true, active: true } });
+    if (!rule || !rule.active) throw new NotFoundException('Active pricing rule not found');
+    const retail = applyPricingRule(BigInt(base_minor), { rule_type: rule.rule_type as 'markup_rate' | 'markup_fixed' | 'fixed_price', rate: rule.rate?.toString() ?? null, fixed_minor: rule.fixed_minor, minimum_minor: rule.minimum_minor });
+    return { retail_minor: retail.toString() };
   }
 }
