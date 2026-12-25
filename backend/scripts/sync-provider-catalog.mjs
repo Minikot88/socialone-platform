@@ -1,6 +1,7 @@
 /* global process, console */
 import 'reflect-metadata';
 import { createHash } from 'node:crypto';
+import { fileURLToPath } from 'node:url';
 import { NestFactory } from '@nestjs/core';
 import { ConfigService } from '@nestjs/config';
 import { AppModule } from '../dist/app.module.js';
@@ -8,12 +9,14 @@ import { PrismaService } from '../dist/infrastructure/database/prisma.service.js
 import { Ads4uReadClient } from '../dist/modules/integration/ads4u-read-client.js';
 import { RexzyReadClient } from '../dist/modules/integration/rexzy-read-client.js';
 import { ProviderReadError } from '../dist/modules/integration/provider-contracts.js';
+import { clearRexzySyncCheckpoint, loadRexzySyncCheckpoint, rexzyCatalogFingerprint, saveRexzySyncCheckpoint } from '../dist/modules/integration/rexzy-sync-checkpoint.js';
 
 if (process.env.SOCIALONE_PROVIDER_CATALOG_IMPORT_APPROVED !== 'true') throw new Error('Provider catalog import requires the owner-approved local execution flag');
 const verifyIdempotency = process.argv.includes('--verify-idempotency');
 const app = await NestFactory.createApplicationContext(AppModule, { logger: false });
 const prisma = app.get(PrismaService);
 const config = app.get(ConfigService);
+const rexzyCheckpointPath = fileURLToPath(new URL('../.local-cache/provider-sync/rexzy.json', import.meta.url));
 
 function digest(payload) {
   return createHash('sha256').update(JSON.stringify(payload)).digest();
@@ -188,14 +191,27 @@ async function persistSnapshot(providerCode, accountId, snapshot, details) {
 
 async function fetchRexzy() {
   const client = new RexzyReadClient(config);
+  const checkpoint = await loadRexzySyncCheckpoint(rexzyCheckpointPath);
   const products = [];
   let packageCount = 0;
   const currencies = new Set();
   for (const system of ['game-topup', 'mobile-topup', 'cash-card']) {
     const catalog = await client.products(system);
     if (catalog.currency) currencies.add(catalog.currency);
+    const fingerprint = rexzyCatalogFingerprint(system, catalog.currency, catalog.items);
+    let systemCheckpoint = checkpoint.catalogs[system];
+    if (!systemCheckpoint || systemCheckpoint.fingerprint !== fingerprint) {
+      systemCheckpoint = { fingerprint, currency: catalog.currency ?? null, products: {} };
+      checkpoint.catalogs[system] = systemCheckpoint;
+      await saveRexzySyncCheckpoint(rexzyCheckpointPath, checkpoint);
+    }
     for (const item of catalog.items) {
-      const detail = await client.product(system, item.company_id);
+      let detail = systemCheckpoint.products[item.company_id];
+      if (!detail || detail.company_id !== item.company_id || typeof detail.name !== 'string' || (detail.choices !== undefined && !Array.isArray(detail.choices))) {
+        detail = await client.product(system, item.company_id);
+        systemCheckpoint.products[item.company_id] = detail;
+        await saveRexzySyncCheckpoint(rexzyCheckpointPath, checkpoint);
+      }
       if (detail.company_id !== item.company_id) throw new Error('Rexzy product ID mismatch');
       const choices = (detail.choices ?? []).map((choice) => ({ amount: String(choice.amount), provider_cost: String(choice.price), description: choice.description ?? null }));
       packageCount += choices.length;
@@ -228,8 +244,12 @@ async function sync(providerCode, fetchSnapshot) {
     throw error;
   }
   const first = await persistSnapshot(providerCode, accountId, snapshot.products, snapshot.details);
-  if (!verifyIdempotency) return first;
+  if (!verifyIdempotency) {
+    if (providerCode === 'rexzy') await clearRexzySyncCheckpoint(rexzyCheckpointPath);
+    return first;
+  }
   const second = await persistSnapshot(providerCode, accountId, snapshot.products, snapshot.details);
+  if (providerCode === 'rexzy') await clearRexzySyncCheckpoint(rexzyCheckpointPath);
   return { ...first, idempotency_replay: { created: second.created, updated: second.updated, provider_products: second.provider_products, provider_variants_created: second.provider_variants_created, provider_prices_created: second.provider_prices_created, provider_price_history_created: second.provider_price_history_created }, duplicate_provider_products_after_replay: second.created !== 0 || second.provider_variants_created !== 0 || second.provider_prices_created !== 0 };
 }
 

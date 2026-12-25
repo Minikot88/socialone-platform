@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
+import { z } from 'zod';
 import { Ads4uReadClient } from './ads4u-read-client.js';
-import { ADS4U_OPERATION_CONTRACTS, LEGACY_PROVIDER_POLICY, ProviderReadError, PROVIDER_ROUTING, REXZY_ENDPOINT_CONTRACTS } from './provider-contracts.js';
+import { ADS4U_OPERATION_CONTRACTS, LEGACY_PROVIDER_POLICY, providerJson, ProviderReadError, PROVIDER_ROUTING, REXZY_ENDPOINT_CONTRACTS } from './provider-contracts.js';
 import { RexzyReadClient } from './rexzy-read-client.js';
 
 function config(values: Record<string, unknown>) { return { get: (key: string, fallback?: unknown) => values[key] ?? fallback } as never; }
@@ -40,6 +41,38 @@ describe('provider read-only clients', () => {
     const readRequest = vi.fn().mockResolvedValue(new Response('{"success":true,"data":{"company_id":"001","name":"Example","choices":[{"amount":0.10000000000000001,"price":12.34000000000000001}]}}', { status: 200 }));
     const client = new RexzyReadClient(config({ REXZY_API_ENABLED: true, REXZY_API_KEY: 'hidden', REXZY_API_BASE_URL: 'https://rexzy.app/api/v1', REXZY_REQUESTS_PER_MINUTE: 60 }), readRequest);
     await expect(client.product('game-topup', '001')).resolves.toMatchObject({ choices: [{ amount: '0.10000000000000001', price: '12.34000000000000001' }] });
+  });
+
+  it('retries a transient Rexzy read timeout with bounded backoff and returns the recovered response', async () => {
+    const request = vi.fn()
+      .mockRejectedValueOnce(new DOMException('timed out', 'TimeoutError'))
+      .mockResolvedValueOnce(response({ success: true, data: { value: 'ok' } }));
+    const sleep = vi.fn().mockResolvedValue(undefined);
+    const result = await providerJson(request, new URL('https://rexzy.app/api/v1/game-topup/products'), { method: 'GET' }, (body) => z.object({ value: z.string() }).parse((body as { data: unknown }).data), { timeoutMs: 1500, maxAttempts: 2, baseDelayMs: 100, maxDelayMs: 500, random: () => 0, sleep });
+    expect(result).toEqual({ value: 'ok' });
+    expect(request).toHaveBeenCalledTimes(2);
+    expect(sleep).toHaveBeenCalledWith(50);
+    expect(request.mock.calls[0]?.[1]?.signal).toBeInstanceOf(AbortSignal);
+  });
+
+  it('honors a bounded Retry-After for rate-limited provider reads', async () => {
+    const request = vi.fn()
+      .mockResolvedValueOnce(new Response('{"error":"busy"}', { status: 429, headers: { 'retry-after': '2' } }))
+      .mockResolvedValueOnce(response({ success: true, data: 'ok' }));
+    const sleep = vi.fn().mockResolvedValue(undefined);
+    await expect(providerJson(request, new URL('https://rexzy.app/api/v1/game-topup/products'), { method: 'GET' }, (body) => (body as { data: string }).data, { maxAttempts: 2, maxDelayMs: 3000, sleep })).resolves.toBe('ok');
+    expect(sleep).toHaveBeenCalledWith(2000);
+  });
+
+  it('does not retry invalid client responses or retry-after values outside the configured bound', async () => {
+    const clientError = vi.fn().mockResolvedValue(new Response('bad request', { status: 400 }));
+    await expect(providerJson(clientError, new URL('https://rexzy.app/api/v1/game-topup/products'), { method: 'GET' }, (body) => body, { maxAttempts: 3 })).rejects.toMatchObject({ code: 'http_error' });
+    expect(clientError).toHaveBeenCalledTimes(1);
+    const limited = vi.fn().mockResolvedValue(new Response('busy', { status: 429, headers: { 'retry-after': '10' } }));
+    const sleep = vi.fn().mockResolvedValue(undefined);
+    await expect(providerJson(limited, new URL('https://rexzy.app/api/v1/game-topup/products'), { method: 'GET' }, (body) => body, { maxAttempts: 3, maxDelayMs: 1000, sleep })).rejects.toMatchObject({ code: 'rate_limited' });
+    expect(limited).toHaveBeenCalledTimes(1);
+    expect(sleep).not.toHaveBeenCalled();
   });
 
   it('does not call ADS4U without explicit commercial API-use approval', async () => {

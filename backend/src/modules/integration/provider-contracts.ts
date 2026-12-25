@@ -91,24 +91,52 @@ async function knownProviderError(response: Response): Promise<ProviderReadError
   return undefined;
 }
 
-export async function providerJson<T>(request: ProviderReadTransport, url: URL, init: RequestInit, parse: (value: unknown) => T): Promise<T> {
-  try {
-    const response = await request(url, { ...init, signal: AbortSignal.timeout(8000) });
-    if (!response.ok) {
-      const known = await knownProviderError(response);
-      const code = known ?? (response.status === 401 ? 'credential_invalid' : response.status === 403 ? 'insufficient_scope' : response.status === 429 ? 'rate_limited' : response.status >= 500 ? 'upstream_unavailable' : 'http_error');
-      throw new ProviderReadError(code, response.headers.get('x-request-id') ?? response.headers.get('x-correlation-id') ?? undefined, retryAfterSeconds(response.headers.get('retry-after')));
-    }
-    let body: unknown;
+export type ProviderReadRetryOptions = {
+  timeoutMs?: number;
+  maxAttempts?: number;
+  baseDelayMs?: number;
+  maxDelayMs?: number;
+  sleep?: (milliseconds: number) => Promise<void>;
+  random?: () => number;
+};
+
+const defaultSleep = (milliseconds: number) => new Promise<void>((resolve) => setTimeout(resolve, milliseconds));
+
+export async function providerJson<T>(request: ProviderReadTransport, url: URL, init: RequestInit, parse: (value: unknown) => T, retry: ProviderReadRetryOptions = {}): Promise<T> {
+  const timeoutMs = Math.max(250, Math.min(60_000, retry.timeoutMs ?? 8000));
+  const maxAttempts = Math.max(1, Math.min(4, Math.trunc(retry.maxAttempts ?? 1)));
+  const baseDelayMs = Math.max(0, Math.min(10_000, retry.baseDelayMs ?? 250));
+  const maxDelayMs = Math.max(baseDelayMs, Math.min(30_000, retry.maxDelayMs ?? 5000));
+  const sleep = retry.sleep ?? defaultSleep;
+  const random = retry.random ?? Math.random;
+  for (let attempt = 1; ; attempt += 1) {
     try {
-      body = parseProviderJson(await response.text());
-    } catch {
-      throw new ProviderReadError('invalid_response');
+      const response = await request(url, { ...init, signal: AbortSignal.timeout(timeoutMs) });
+      if (!response.ok) {
+        const known = await knownProviderError(response);
+        const code = known ?? (response.status === 401 ? 'credential_invalid' : response.status === 403 ? 'insufficient_scope' : response.status === 429 ? 'rate_limited' : response.status >= 500 ? 'upstream_unavailable' : 'http_error');
+        throw new ProviderReadError(code, response.headers.get('x-request-id') ?? response.headers.get('x-correlation-id') ?? undefined, retryAfterSeconds(response.headers.get('retry-after')));
+      }
+      let body: unknown;
+      try {
+        body = parseProviderJson(await response.text());
+      } catch {
+        throw new ProviderReadError('invalid_response');
+      }
+      try { return parse(body); } catch { throw new ProviderReadError('invalid_response'); }
+    } catch (error) {
+      let classified: ProviderReadError;
+      if (error instanceof ProviderReadError) classified = error;
+      else if (error instanceof DOMException && error.name === 'TimeoutError') classified = new ProviderReadError('timeout');
+      else classified = new ProviderReadError('http_error');
+
+      const retryable = classified.code === 'timeout' || classified.code === 'rate_limited' || classified.code === 'upstream_unavailable';
+      if (!retryable || attempt >= maxAttempts) throw classified;
+      const exponential = Math.min(maxDelayMs, baseDelayMs * 2 ** (attempt - 1));
+      const requested = classified.retryAfterSeconds === undefined ? 0 : classified.retryAfterSeconds * 1000;
+      if (requested > maxDelayMs) throw classified;
+      const delay = requested || Math.min(maxDelayMs, Math.round(exponential * (0.5 + random())));
+      await sleep(delay);
     }
-    try { return parse(body); } catch { throw new ProviderReadError('invalid_response'); }
-  } catch (error) {
-    if (error instanceof ProviderReadError) throw error;
-    if (error instanceof DOMException && error.name === 'TimeoutError') throw new ProviderReadError('timeout');
-    throw new ProviderReadError('http_error');
   }
 }
