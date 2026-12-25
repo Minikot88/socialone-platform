@@ -19,6 +19,122 @@ function digest(payload) {
   return createHash('sha256').update(JSON.stringify(payload)).digest();
 }
 
+function decimalKey(value) {
+  const source = String(value);
+  if (!/^\d+(?:\.\d+)?$/u.test(source)) throw new Error('Provider decimal is invalid');
+  const [whole, fraction = ''] = source.split('.');
+  const canonicalFraction = fraction.replace(/0+$/u, '');
+  return `${whole.replace(/^0+(?=\d)/u, '')}${canonicalFraction ? `.${canonicalFraction}` : ''}`;
+}
+
+function decimalIsPositive(value) {
+  return /[1-9]/u.test(decimalKey(value));
+}
+
+function isProviderCostRepresentable(value) {
+  const [whole, fraction = ''] = decimalKey(value).split('.');
+  const wholeDigits = whole === '0' ? 0 : whole.length;
+  return fraction.length <= 8 && wholeDigits + fraction.length <= 20 && wholeDigits <= 12;
+}
+
+function sameDecimal(left, right) {
+  return decimalKey(left) === decimalKey(right);
+}
+
+function rexzyInputContract(system) {
+  if (system === 'mobile-topup') return { state: 'verified', source: 'rexzy-mobile-order-contract', fields: [{ name: 'phone', type: 'string', required: true, pattern: '^0[0-9]{9}$' }] };
+  if (system === 'game-topup') return { state: 'partial', source: 'rexzy-game-order-contract', fields: [{ name: 'account', type: 'string', required: true }, { name: 'server', type: 'string', required: 'per_product_unverified' }] };
+  return { state: 'verified_no_extra_fields', source: 'rexzy-cash-card-order-contract', fields: [] };
+}
+
+async function syncRexzyPackageData(tx, accountId, runId, snapshot, observedAt) {
+  const providerProducts = await tx.integrationProviderProducts.findMany({ where: { provider_account_id: accountId, external_product_id: { in: snapshot.map((item) => item.external_product_id) } }, select: { id: true, external_product_id: true } });
+  const productByExternalId = new Map(providerProducts.map((item) => [item.external_product_id, item.id]));
+  const desiredVariants = [];
+  for (const product of snapshot) {
+    const providerProductId = productByExternalId.get(product.external_product_id);
+    if (!providerProductId) throw new Error('Rexzy provider product persistence is incomplete');
+    const amountKeys = new Set();
+    for (const choice of product.payload.packages ?? []) {
+      const amount = decimalKey(choice.amount);
+      if (amountKeys.has(amount)) throw new Error('Rexzy package amount is ambiguous within a product');
+      amountKeys.add(amount);
+      const amountIsPositive = decimalIsPositive(choice.amount);
+      const costIsPositive = decimalIsPositive(choice.provider_cost);
+      const costIsRepresentable = isProviderCostRepresentable(choice.provider_cost);
+      desiredVariants.push({
+        provider_product_id: providerProductId,
+        external_variant_id: amount,
+        name: choice.description?.trim() || amount,
+        availability: amountIsPositive && costIsPositive && costIsRepresentable ? 'available' : 'unavailable',
+        input_contract: rexzyInputContract(product.payload.system),
+      });
+    }
+  }
+
+  let variantsCreated = 0;
+  for (let offset = 0; offset < desiredVariants.length; offset += 250) {
+    const result = await tx.integrationProviderVariants.createMany({ data: desiredVariants.slice(offset, offset + 250), skipDuplicates: true });
+    variantsCreated += result.count;
+  }
+  for (let offset = 0; offset < desiredVariants.length; offset += 250) {
+    await tx.$executeRawUnsafe(
+      `UPDATE integration.provider_variants AS target
+          SET name = incoming.name,
+              availability = incoming.availability,
+              input_contract = incoming.input_contract,
+              updated_at = now()
+         FROM jsonb_to_recordset($1::jsonb) AS incoming(provider_product_id uuid, external_variant_id text, name text, availability text, input_contract jsonb)
+        WHERE target.provider_product_id = incoming.provider_product_id
+          AND target.external_variant_id = incoming.external_variant_id`,
+      JSON.stringify(desiredVariants.slice(offset, offset + 250)),
+    );
+  }
+
+  const variants = await tx.integrationProviderVariants.findMany({ where: { provider_product_id: { in: providerProducts.map((item) => item.id) } }, select: { id: true, provider_product_id: true, external_variant_id: true } });
+  const variantIdByIdentity = new Map(variants.map((item) => [`${item.provider_product_id}\u0000${item.external_variant_id}`, item.id]));
+  const desiredPrices = [];
+  for (const product of snapshot) {
+    const providerProductId = productByExternalId.get(product.external_product_id);
+    for (const choice of product.payload.packages ?? []) {
+      if (!decimalIsPositive(choice.amount) || !decimalIsPositive(choice.provider_cost) || !isProviderCostRepresentable(choice.provider_cost)) continue;
+      const providerVariantId = variantIdByIdentity.get(`${providerProductId}\u0000${decimalKey(choice.amount)}`);
+      if (!providerVariantId) throw new Error('Rexzy provider variant persistence is incomplete');
+      desiredPrices.push({ provider_variant_id: providerVariantId, currency_code: 'THB', cost_numeric: String(choice.provider_cost), pricing_basis: 'provider_package_total' });
+    }
+  }
+
+  const existingPrices = await tx.integrationProviderPrices.findMany({ where: { provider_variant_id: { in: desiredPrices.map((item) => item.provider_variant_id) } }, orderBy: [{ observed_at: 'desc' }, { created_at: 'desc' }], select: { id: true, provider_variant_id: true, currency_code: true, cost_numeric: true, pricing_basis: true } });
+  const latestPriceByVariant = new Map();
+  for (const item of existingPrices) if (!latestPriceByVariant.has(item.provider_variant_id)) latestPriceByVariant.set(item.provider_variant_id, item);
+  const currentCreates = [];
+  const currentUpdates = [];
+  const historyCreates = [];
+  for (const price of desiredPrices) {
+    const current = latestPriceByVariant.get(price.provider_variant_id);
+    const changed = !current || current.currency_code !== price.currency_code || current.pricing_basis !== price.pricing_basis || !sameDecimal(current.cost_numeric, price.cost_numeric);
+    if (!current) currentCreates.push({ ...price, observed_at: observedAt });
+    else currentUpdates.push({ id: current.id, cost_numeric: price.cost_numeric, observed_at: observedAt });
+    if (changed) historyCreates.push({ ...price, observed_at: observedAt, sync_run_id: runId });
+  }
+  for (let offset = 0; offset < currentCreates.length; offset += 500) await tx.integrationProviderPrices.createMany({ data: currentCreates.slice(offset, offset + 500), skipDuplicates: true });
+  for (let offset = 0; offset < currentUpdates.length; offset += 250) {
+    await tx.$executeRawUnsafe(
+      `UPDATE integration.provider_prices AS target
+          SET cost_numeric = incoming.cost_numeric::numeric,
+              currency_code = 'THB',
+              pricing_basis = 'provider_package_total',
+              observed_at = incoming.observed_at::timestamptz,
+              updated_at = now()
+         FROM jsonb_to_recordset($1::jsonb) AS incoming(id uuid, cost_numeric text, observed_at text)
+        WHERE target.id = incoming.id`,
+      JSON.stringify(currentUpdates.slice(offset, offset + 250)),
+    );
+  }
+  for (let offset = 0; offset < historyCreates.length; offset += 500) await tx.integrationProviderPriceHistory.createMany({ data: historyCreates.slice(offset, offset + 500), skipDuplicates: true });
+  return { provider_variants_created: variantsCreated, provider_variants: desiredVariants.length, provider_prices_created: currentCreates.length, provider_price_history_created: historyCreates.length, provider_prices_refreshed: currentUpdates.length, unpriced_choices: desiredVariants.length - desiredPrices.length };
+}
+
 async function accountFor(providerCode) {
   const account = await prisma.integrationProviderAccounts.findFirst({
     where: { environment: 'production', account_code: 'development-read-only', read_enabled: true, live_order_enabled: false, relatedProviderId: { code: providerCode } },
@@ -59,10 +175,11 @@ async function persistSnapshot(providerCode, accountId, snapshot, details) {
       }
       const syncItems = snapshot.map((item) => ({ sync_run_id: run.id, external_id: item.external_product_id, entity_type: 'provider_product', outcome: priorByExternalId.has(item.external_product_id) ? 'updated' : 'inserted', record_digest: digest(item.payload) }));
       for (let offset = 0; offset < syncItems.length; offset += 500) await tx.integrationProviderSyncItems.createMany({ data: syncItems.slice(offset, offset + 500), skipDuplicates: true });
+      const packageData = providerCode === 'rexzy' ? await syncRexzyPackageData(tx, accountId, run.id, snapshot, new Date()) : { provider_variants_created: 0, provider_variants: 0, provider_prices_created: 0, provider_price_history_created: 0, provider_prices_refreshed: 0, unpriced_choices: 0 };
       await tx.integrationProviderSyncRuns.update({ where: { id: run.id }, data: { status: 'succeeded', complete_snapshot: true, items_seen: snapshot.length, finished_at: new Date() } });
-      return { created: creates.length, updated: updates.length, provider_products: snapshot.length };
+      return { created: creates.length, updated: updates.length, provider_products: snapshot.length, ...packageData };
     }, { isolationLevel: 'Serializable', maxWait: 5000, timeout: 120000 });
-    return { provider: providerCode, run_id: run.id, ...details, ...result, provider_variants_created: 0, provider_price_rows_created: 0, mappings_created: 0 };
+    return { provider: providerCode, run_id: run.id, ...details, ...result, mappings_created: 0 };
   } catch (error) {
     await prisma.integrationProviderSyncRuns.update({ where: { id: run.id }, data: { status: 'failed', complete_snapshot: false, error_code: error instanceof ProviderReadError ? error.code : 'catalog_sync_failed', finished_at: new Date() } }).catch(() => undefined);
     throw error;
@@ -82,12 +199,12 @@ async function fetchRexzy() {
       if (detail.company_id !== item.company_id) throw new Error('Rexzy product ID mismatch');
       const choices = (detail.choices ?? []).map((choice) => ({ amount: String(choice.amount), provider_cost: String(choice.price), description: choice.description ?? null }));
       packageCount += choices.length;
-      products.push({ external_product_id: item.company_id, name: detail.name, payload: { system, company_id: item.company_id, name: detail.name, image_url: detail.image_url ?? null, currency: catalog.currency ?? null, package_identity_state: 'not_verified', availability: 'unknown', required_inputs: 'not_verified', canonical_mapping_state: 'not_mapped', packages: choices } });
+      products.push({ external_product_id: item.company_id, name: detail.name, payload: { system, company_id: item.company_id, name: detail.name, image_url: detail.image_url ?? null, currency: catalog.currency ?? null, package_identity_state: 'verified_company_id_amount_composite', availability: 'listed_by_provider_at_sync', required_inputs: system === 'mobile-topup' ? 'verified_phone_string_10_digits_starting_0' : system === 'cash-card' ? 'verified_no_additional_order_input' : 'partially_verified_account_string_server_rules_unverified', canonical_mapping_state: 'not_mapped', packages: choices } });
     }
   }
-  if (!products.length || currencies.size !== 1) throw new Error('Rexzy catalog completeness or currency validation failed');
+  if (!products.length || currencies.size !== 1 || [...currencies][0] !== 'THB') throw new Error('Rexzy catalog completeness or currency validation failed');
   if (new Set(products.map((item) => item.external_product_id)).size !== products.length) throw new Error('Rexzy external product IDs collide across systems');
-  return { products, details: { systems: 3, currency: [...currencies][0], product_count: products.length, package_count: packageCount, package_identity_state: 'not_verified', provider_costs_retained_as_exact_decimal_strings: true } };
+  return { products, details: { systems: 3, currency: [...currencies][0], product_count: products.length, package_count: packageCount, package_identity_state: 'verified_company_id_amount_composite', provider_costs_retained_as_exact_decimal_strings: true } };
 }
 
 async function fetchAds4u() {
@@ -113,11 +230,20 @@ async function sync(providerCode, fetchSnapshot) {
   const first = await persistSnapshot(providerCode, accountId, snapshot.products, snapshot.details);
   if (!verifyIdempotency) return first;
   const second = await persistSnapshot(providerCode, accountId, snapshot.products, snapshot.details);
-  return { ...first, idempotency_replay: { created: second.created, updated: second.updated, provider_products: second.provider_products }, duplicate_provider_products_after_replay: second.created !== 0 };
+  return { ...first, idempotency_replay: { created: second.created, updated: second.updated, provider_products: second.provider_products, provider_variants_created: second.provider_variants_created, provider_prices_created: second.provider_prices_created, provider_price_history_created: second.provider_price_history_created }, duplicate_provider_products_after_replay: second.created !== 0 || second.provider_variants_created !== 0 || second.provider_prices_created !== 0 };
 }
 
 try {
   const selectedArg = process.argv.find((arg) => arg.startsWith('--provider='))?.slice('--provider='.length) ?? 'all';
+  if (process.argv.includes('--finalize-staged-rexzy')) {
+    const accountId = await accountFor('rexzy');
+    const lastRun = await prisma.integrationProviderSyncRuns.findFirst({ where: { provider_account_id: accountId, sync_type: 'catalog', status: 'succeeded', complete_snapshot: true }, orderBy: { finished_at: 'desc' }, select: { id: true, finished_at: true } });
+    if (!lastRun?.finished_at) throw new Error('No successful Rexzy catalog snapshot is available to finalize');
+    const staged = await prisma.integrationProviderProducts.findMany({ where: { provider_account_id: accountId, last_seen_run_id: lastRun.id }, orderBy: { external_product_id: 'asc' }, select: { external_product_id: true, name: true, source_payload_redacted: true } });
+    const snapshot = staged.map((item) => ({ external_product_id: item.external_product_id, name: item.name, payload: item.source_payload_redacted }));
+    const result = await prisma.$transaction((tx) => syncRexzyPackageData(tx, accountId, lastRun.id, snapshot, lastRun.finished_at), { isolationLevel: 'Serializable', maxWait: 5000, timeout: 120000 });
+    console.log(JSON.stringify({ status: 'staged_catalog_finalized', source_sync_run_id: lastRun.id, provider_products: snapshot.length, source_observed_at: lastRun.finished_at, ...result, canonical_products_created: 0, mappings_created: 0, live_purchase_enabled: false }));
+  } else {
   const selected = selectedArg === 'all' ? ['rexzy', 'ads4u'] : [selectedArg];
   if (selected.some((provider) => !['rexzy', 'ads4u'].includes(provider))) throw new Error('Invalid provider selector');
   const results = [];
@@ -132,6 +258,7 @@ try {
     }
   }
   console.log(JSON.stringify({ status: results.every((result) => result.status === 'succeeded') ? 'completed' : 'partial', live_purchase_enabled: false, catalog_rows_only: true, results }));
+  }
 } finally {
   await app.close();
 }
