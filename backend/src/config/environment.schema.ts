@@ -71,6 +71,8 @@ export const environmentSchema = z.object({
   ADS4U_INTERNAL_CATALOG_READ_ENABLED: z.enum(['true', 'false']).default('false').transform((value) => value === 'true'),
   ADS4U_STATUS_READ_ENABLED: z.enum(['true', 'false']).default('false').transform((value) => value === 'true'),
   ADS4U_COMMERCIAL_API_USE_APPROVED: z.enum(['true', 'false']).default('false').transform((value) => value === 'true'),
+  BYSHOP_APIKEY: optionalString,
+  BYSHOP_LIVE_PURCHASE_ENABLED: z.enum(['true', 'false']).default('false').transform((value) => value === 'true'),
 }).superRefine((environment, context) => {
   if (Boolean(environment.OWNER_BOOTSTRAP_TOKEN) !== Boolean(environment.OWNER_BOOTSTRAP_EMAIL) || (environment.OWNER_BOOTSTRAP_TOKEN && environment.OWNER_BOOTSTRAP_TOKEN.length < 32)) {
     context.addIssue({ code: 'custom', path: ['OWNER_BOOTSTRAP_TOKEN'], message: 'Owner bootstrap requires a matching email and a high-entropy token' });
@@ -88,6 +90,7 @@ export const environmentSchema = z.object({
   if (environment.REXZY_PROXY_ENABLED && !environment.REXZY_PROXY_URL) context.addIssue({ code: 'custom', path: ['REXZY_PROXY_URL'], message: 'Rexzy proxy URL is required when proxy transport is enabled' });
   if (environment.ADS4U_API_ENABLED && !environment.ADS4U_API_KEY) context.addIssue({ code: 'custom', path: ['ADS4U_API_KEY'], message: 'ADS4U read API cannot be enabled without a local API key' });
   if (environment.LIVE_PURCHASE_ENABLED) context.addIssue({ code: 'custom', path: ['LIVE_PURCHASE_ENABLED'], message: 'Live provider purchases are disabled in this development phase' });
+  if (environment.BYSHOP_LIVE_PURCHASE_ENABLED) context.addIssue({ code: 'custom', path: ['BYSHOP_LIVE_PURCHASE_ENABLED'], message: 'BYShop live purchases are disabled in this development phase' });
   const smtpValues = [environment.SMTP_HOST, environment.SMTP_PORT, environment.SMTP_USER, environment.SMTP_PASSWORD, environment.SMTP_FROM];
   if (smtpValues.some((value) => value !== undefined) && smtpValues.some((value) => value === undefined)) {
     context.addIssue({ code: 'custom', path: ['SMTP_HOST'], message: 'SMTP configuration must include host, port, user, password, and from address' });

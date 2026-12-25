@@ -1,4 +1,4 @@
-import { BadRequestException, ConflictException, Injectable, NotFoundException, ServiceUnavailableException } from '@nestjs/common';
+import { BadRequestException, ConflictException, Inject, Injectable, NotFoundException, ServiceUnavailableException } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
 import { ConfigService } from '@nestjs/config';
 import { Prisma } from '../../generated/prisma/client.js';
@@ -43,7 +43,7 @@ function safeSpecifications(value: Prisma.JsonValue | null) {
 @Injectable()
 export class MarketplaceService {
   private readonly contactCrypto?: MarketplaceContactCrypto;
-  constructor(private readonly prisma: PrismaService, private readonly catalog: CatalogService, private readonly audit: AuditService, config: ConfigService) {
+  constructor(private readonly prisma: PrismaService, private readonly catalog: CatalogService, private readonly audit: AuditService, @Inject(ConfigService) config: ConfigService) {
     const key = config.get<string>('MARKETPLACE_CONTACT_ENCRYPTION_KEY');
     if (key) this.contactCrypto = new MarketplaceContactCrypto(key, config.get<string>('MARKETPLACE_CONTACT_ENCRYPTION_KEY_VERSION', 'v1'));
   }

@@ -170,6 +170,8 @@ model MasterLanguages {
   fromIdentityUserPreferencesLocale IdentityUserPreferences[] @relation("r_user_preferences_locale")
   fromCatalogMarketsLocale          CatalogMarkets[]          @relation("r_markets_locale")
   fromNotificationTemplatesLocale   NotificationTemplates[]   @relation("r_templates_locale")
+  fromContentSeoMetadataLocale      ContentSeoMetadata[]       @relation("r_seo_metadata_locale")
+  fromContentLegalDocumentVersionsLocale ContentLegalDocumentVersions[] @relation("r_legal_document_versions_locale")
 
   @@unique([locale], map: "uq_languages_1")
   @@map("languages")
@@ -279,6 +281,11 @@ model IdentityUsers {
   fromIdentityUserStatusHistoryUserId             IdentityUserStatusHistory[]         @relation("r_user_status_history_user_id")
   fromIdentityUserStatusHistoryActorUserId        IdentityUserStatusHistory[]         @relation("r_user_status_history_actor_user_id")
   fromIdentityUserConsentsUserId                  IdentityUserConsents[]              @relation("r_user_consents_user_id")
+  fromIdentityReferralsInviterUserId               IdentityReferrals[]                 @relation("r_referrals_inviter_user_id")
+  fromIdentityReferralsInviteeUserId               IdentityReferrals[]                 @relation("r_referrals_invitee_user_id")
+  fromIdentityReferralCodesUserId                  IdentityReferralCodes[]             @relation("r_referral_codes_user_id")
+  fromIdentityDailyCheckInsUserId                  IdentityDailyCheckIns[]             @relation("r_daily_check_ins_user_id")
+  fromDigitalLoyaltyTierHistoryActorUserId          DigitalLoyaltyTierHistory[]          @relation("r_loyalty_tier_history_actor_user_id")
   fromIdentityUserDeletionRequestsUserId          IdentityUserDeletionRequests[]      @relation("r_user_deletion_requests_user_id")
   fromAccessUserRolesUserId                       AccessUserRoles[]                   @relation("r_user_roles_user_id")
   fromAccessUserRolesGrantedBy                    AccessUserRoles[]                   @relation("r_user_roles_granted_by")
@@ -299,6 +306,7 @@ model IdentityUsers {
   fromFinanceLedgerAccountsOwnerUserId            FinanceLedgerAccounts[]             @relation("r_ledger_accounts_owner_user_id")
   fromFinanceLedgerTransactionsActorUserId        FinanceLedgerTransactions[]         @relation("r_ledger_transactions_actor_user_id")
   fromFinancePaymentIntentsUserId                 FinancePaymentIntents[]             @relation("r_payment_intents_user_id")
+  fromDigitalLoyaltyAccountsUserId                DigitalLoyaltyAccounts[]             @relation("r_loyalty_accounts_user_id")
   fromFinanceRefundsRequestedBy                   FinanceRefunds[]                    @relation("r_refunds_requested_by")
   fromIntegrationProviderMappingsReviewedBy       IntegrationProviderMappings[]       @relation("r_provider_mappings_reviewed_by")
   fromIntegrationProviderSpendingLimitsApprovedBy IntegrationProviderSpendingLimits[] @relation("r_provider_spending_limits_approved_by")
@@ -501,11 +509,89 @@ model IdentityUserConsents {
   decision       String
   recorded_at    DateTime      @default(now()) @db.Timestamptz(6)
   source         String
+  legal_document_version_id String? @db.Uuid
   created_at     DateTime      @default(now()) @db.Timestamptz(6)
   relatedUserId  IdentityUsers @relation("r_user_consents_user_id", fields: [user_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_user_consents_user_id")
+  relatedLegalDocumentVersionId ContentLegalDocumentVersions? @relation("r_user_consents_legal_document_version_id", fields: [legal_document_version_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_user_consents_legal_document_version_id")
 
   @@index([user_id, purpose, recorded_at(sort: Desc)], map: "ix_user_consents_1")
+  @@index([legal_document_version_id], map: "ix_user_consents_2")
   @@map("user_consents")
+  @@schema("identity")
+}
+
+model IdentityReferralCodes {
+  id             String        @id(map: "pk_referral_codes_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user_id        String        @db.Uuid
+  code           String
+  status         String        @default("inactive")
+  created_at     DateTime      @default(now()) @db.Timestamptz(6)
+  updated_at     DateTime      @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedUserId  IdentityUsers @relation("r_referral_codes_user_id", fields: [user_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_referral_codes_user_id")
+  fromIdentityReferralsReferralCodeId IdentityReferrals[] @relation("r_referrals_referral_code_id")
+
+  @@unique([user_id], map: "uq_referral_codes_user_id")
+  @@unique([code], map: "uq_referral_codes_code")
+  @@index([status, created_at(sort: Desc)], map: "ix_referral_codes_status_created")
+  @@map("referral_codes")
+  @@schema("identity")
+}
+
+model IdentityReferrals {
+  id                 String                @id(map: "pk_referrals_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  referral_code_id   String                @db.Uuid
+  inviter_user_id    String                @db.Uuid
+  invitee_user_id    String                @db.Uuid
+  status             String                @default("pending")
+  qualified_at       DateTime?             @db.Timestamptz(6)
+  created_at         DateTime              @default(now()) @db.Timestamptz(6)
+  updated_at         DateTime              @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedReferralCodeId IdentityReferralCodes @relation("r_referrals_referral_code_id", fields: [referral_code_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_referrals_referral_code_id")
+  relatedInviterUserId IdentityUsers        @relation("r_referrals_inviter_user_id", fields: [inviter_user_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_referrals_inviter_user_id")
+  relatedInviteeUserId IdentityUsers        @relation("r_referrals_invitee_user_id", fields: [invitee_user_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_referrals_invitee_user_id")
+
+  @@unique([invitee_user_id], map: "uq_referrals_invitee_user_id")
+  @@index([inviter_user_id, created_at(sort: Desc)], map: "ix_referrals_inviter_created")
+  @@index([referral_code_id, status], map: "ix_referrals_code_status")
+  @@map("referrals")
+  @@schema("identity")
+}
+
+model IdentityDailyCheckInPrograms {
+  id             String              @id(map: "pk_daily_checkin_programs_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  code           String
+  status         String              @default("inactive")
+  reward_enabled Boolean             @default(false)
+  points_award   BigInt              @default(0)
+  timezone       String              @default("UTC")
+  starts_at      DateTime?           @db.Timestamptz(6)
+  ends_at        DateTime?           @db.Timestamptz(6)
+  created_at     DateTime            @default(now()) @db.Timestamptz(6)
+  updated_at     DateTime            @default(now()) @updatedAt @db.Timestamptz(6)
+  fromIdentityDailyCheckInsProgramId IdentityDailyCheckIns[] @relation("r_daily_check_ins_program_id")
+
+  @@unique([code], map: "uq_daily_checkin_programs_code")
+  @@index([status, starts_at, ends_at], map: "ix_daily_checkin_programs_status_window")
+  @@map("daily_checkin_programs")
+  @@schema("identity")
+}
+
+model IdentityDailyCheckIns {
+  id            String                    @id(map: "pk_daily_check_ins_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  program_id    String                    @db.Uuid
+  user_id       String                    @db.Uuid
+  checkin_date  DateTime                  @db.Date
+  points_awarded BigInt                   @default(0)
+  loyalty_transaction_id String?            @unique(map: "uq_daily_check_ins_transaction_id") @db.Uuid
+  status        String                    @default("recorded")
+  created_at    DateTime                  @default(now()) @db.Timestamptz(6)
+  relatedProgramId IdentityDailyCheckInPrograms @relation("r_daily_check_ins_program_id", fields: [program_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_daily_check_ins_program_id")
+  relatedUserId IdentityUsers             @relation("r_daily_check_ins_user_id", fields: [user_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_daily_check_ins_user_id")
+  relatedLoyaltyTransactionId DigitalLoyaltyTransactions? @relation("r_daily_check_ins_transaction_id", fields: [loyalty_transaction_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_daily_check_ins_transaction_id")
+
+  @@unique([program_id, user_id, checkin_date], map: "uq_daily_check_ins_program_user_date")
+  @@index([user_id, checkin_date(sort: Desc)], map: "ix_daily_check_ins_user_date")
+  @@map("daily_check_ins")
   @@schema("identity")
 }
 
@@ -990,6 +1076,134 @@ model SocialVariantDetails {
   @@schema("social")
 }
 
+model DigitalLoyaltyPrograms {
+  id                           String                  @id(map: "pk_loyalty_programs_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  code                         String
+  name                         String
+  status                       String                  @default("inactive")
+  qualification_enabled        Boolean                 @default(false)
+  rewards_enabled              Boolean                 @default(false)
+  starts_at                    DateTime?               @db.Timestamptz(6)
+  ends_at                      DateTime?               @db.Timestamptz(6)
+  created_at                   DateTime                @default(now()) @db.Timestamptz(6)
+  updated_at                   DateTime                @default(now()) @updatedAt @db.Timestamptz(6)
+  fromDigitalLoyaltyAccountsProgramId DigitalLoyaltyAccounts[] @relation("r_loyalty_accounts_program_id")
+  fromDigitalLoyaltyTiersProgramId DigitalLoyaltyTiers[]   @relation("r_loyalty_tiers_program_id")
+
+  @@unique([code], map: "uq_loyalty_programs_code")
+  @@index([status, starts_at, ends_at], map: "ix_loyalty_programs_status_window")
+  @@map("loyalty_programs")
+  @@schema("digital")
+}
+
+model DigitalLoyaltyAccounts {
+  id              String                   @id(map: "pk_loyalty_accounts_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  program_id      String                   @db.Uuid
+  user_id         String                   @db.Uuid
+  balance_points  BigInt                   @default(0)
+  current_tier_id String?                  @db.Uuid
+  tier_progress   Json                     @default("{}") @db.JsonB
+  status          String                   @default("inactive")
+  created_at      DateTime                 @default(now()) @db.Timestamptz(6)
+  updated_at      DateTime                 @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedProgramId DigitalLoyaltyPrograms   @relation("r_loyalty_accounts_program_id", fields: [program_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_loyalty_accounts_program_id")
+  relatedUserId   IdentityUsers             @relation("r_loyalty_accounts_user_id", fields: [user_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_loyalty_accounts_user_id")
+  relatedCurrentTierId DigitalLoyaltyTiers? @relation("r_loyalty_accounts_current_tier_id", fields: [current_tier_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_loyalty_accounts_current_tier_id")
+  fromDigitalLoyaltyTransactionsAccountId DigitalLoyaltyTransactions[] @relation("r_loyalty_transactions_account_id")
+  fromDigitalLoyaltyRedemptionsAccountId DigitalLoyaltyRedemptions[] @relation("r_loyalty_redemptions_account_id")
+  fromDigitalLoyaltyTierHistoryAccountId DigitalLoyaltyTierHistory[] @relation("r_loyalty_tier_history_account_id")
+
+  @@unique([program_id, user_id], map: "uq_loyalty_accounts_program_user")
+  @@index([user_id, status], map: "ix_loyalty_accounts_user_status")
+  @@map("loyalty_accounts")
+  @@schema("digital")
+}
+
+model DigitalLoyaltyTransactions {
+  id              String                   @id(map: "pk_loyalty_transactions_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  account_id      String                   @db.Uuid
+  entry_type      String
+  points_delta    BigInt
+  idempotency_key String
+  reference_type  String?
+  reference_id    String?
+  reversal_of_id  String?                  @db.Uuid
+  created_at      DateTime                 @default(now()) @db.Timestamptz(6)
+  relatedAccountId DigitalLoyaltyAccounts   @relation("r_loyalty_transactions_account_id", fields: [account_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_loyalty_transactions_account_id")
+  relatedReversalOfId DigitalLoyaltyTransactions? @relation("r_loyalty_transactions_reversal_of_id", fields: [reversal_of_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_loyalty_transactions_reversal_of_id")
+  fromDigitalLoyaltyTransactionsReversalOfId DigitalLoyaltyTransactions[] @relation("r_loyalty_transactions_reversal_of_id")
+  fromDigitalLoyaltyRedemptionsTransactionId DigitalLoyaltyRedemptions[] @relation("r_loyalty_redemptions_transaction_id")
+  fromIdentityDailyCheckInsTransactionId IdentityDailyCheckIns[] @relation("r_daily_check_ins_transaction_id")
+
+  @@unique([idempotency_key], map: "uq_loyalty_transactions_idempotency_key")
+  @@unique([reversal_of_id], map: "uq_loyalty_transactions_reversal_of_id")
+  @@index([account_id, created_at(sort: Desc)], map: "ix_loyalty_transactions_account_created")
+  @@index([reference_type, reference_id], map: "ix_loyalty_transactions_reference")
+  @@map("loyalty_transactions")
+  @@schema("digital")
+}
+
+model DigitalLoyaltyRedemptions {
+  id                    String                    @id(map: "pk_loyalty_redemptions_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  account_id            String                    @db.Uuid
+  points                BigInt
+  status                String                    @default("pending")
+  idempotency_key       String
+  loyalty_transaction_id String?                  @unique(map: "uq_loyalty_redemptions_transaction_id") @db.Uuid
+  created_at            DateTime                  @default(now()) @db.Timestamptz(6)
+  updated_at            DateTime                  @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedAccountId      DigitalLoyaltyAccounts     @relation("r_loyalty_redemptions_account_id", fields: [account_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_loyalty_redemptions_account_id")
+  relatedTransactionId  DigitalLoyaltyTransactions? @relation("r_loyalty_redemptions_transaction_id", fields: [loyalty_transaction_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_loyalty_redemptions_transaction_id")
+
+  @@unique([idempotency_key], map: "uq_loyalty_redemptions_idempotency_key")
+  @@index([account_id, created_at(sort: Desc)], map: "ix_loyalty_redemptions_account_created")
+  @@index([status, created_at(sort: Desc)], map: "ix_loyalty_redemptions_status_created")
+  @@map("loyalty_redemptions")
+  @@schema("digital")
+}
+
+model DigitalLoyaltyTiers {
+  id                         String                    @id(map: "pk_loyalty_tiers_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  program_id                 String                    @db.Uuid
+  code                       String
+  name                       String
+  rank                       Int
+  status                     String                    @default("inactive")
+  qualification_rules        Json                      @default("{}") @db.JsonB
+  benefits                   Json                      @default("{}") @db.JsonB
+  created_at                 DateTime                  @default(now()) @db.Timestamptz(6)
+  updated_at                 DateTime                  @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedProgramId           DigitalLoyaltyPrograms     @relation("r_loyalty_tiers_program_id", fields: [program_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_loyalty_tiers_program_id")
+  fromDigitalLoyaltyAccountsCurrentTierId DigitalLoyaltyAccounts[] @relation("r_loyalty_accounts_current_tier_id")
+  fromDigitalLoyaltyTierHistoryOldTierId DigitalLoyaltyTierHistory[] @relation("r_loyalty_tier_history_old_tier_id")
+  fromDigitalLoyaltyTierHistoryNewTierId DigitalLoyaltyTierHistory[] @relation("r_loyalty_tier_history_new_tier_id")
+
+  @@unique([program_id, code], map: "uq_loyalty_tiers_program_code")
+  @@unique([program_id, rank], map: "uq_loyalty_tiers_program_rank")
+  @@index([program_id, status, rank], map: "ix_loyalty_tiers_program_status_rank")
+  @@map("loyalty_tiers")
+  @@schema("digital")
+}
+
+model DigitalLoyaltyTierHistory {
+  id               String                 @id(map: "pk_loyalty_tier_history_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  account_id       String                 @db.Uuid
+  old_tier_id      String?                @db.Uuid
+  new_tier_id      String?                @db.Uuid
+  actor_user_id    String?                @db.Uuid
+  reason           String
+  changed_at       DateTime               @default(now()) @db.Timestamptz(6)
+  relatedAccountId DigitalLoyaltyAccounts  @relation("r_loyalty_tier_history_account_id", fields: [account_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_loyalty_tier_history_account_id")
+  relatedOldTierId DigitalLoyaltyTiers?    @relation("r_loyalty_tier_history_old_tier_id", fields: [old_tier_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_loyalty_tier_history_old_tier_id")
+  relatedNewTierId DigitalLoyaltyTiers?    @relation("r_loyalty_tier_history_new_tier_id", fields: [new_tier_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_loyalty_tier_history_new_tier_id")
+  relatedActorUserId IdentityUsers?        @relation("r_loyalty_tier_history_actor_user_id", fields: [actor_user_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_loyalty_tier_history_actor_user_id")
+
+  @@index([account_id, changed_at(sort: Desc)], map: "ix_loyalty_tier_history_account_changed")
+  @@index([actor_user_id], map: "ix_loyalty_tier_history_actor")
+  @@map("loyalty_tier_history")
+  @@schema("digital")
+}
+
 model DigitalMembershipDetails {
   variant_id               String                 @id(map: "pk_membership_details_id") @db.Uuid
   membership_brand_id      String                 @db.Uuid
@@ -1236,6 +1450,69 @@ model MarketplaceAffiliateConversions {
   @@index([currency_code], map: "ix_affiliate_conversions_2")
   @@map("affiliate_conversions")
   @@schema("marketplace")
+}
+
+model ContentSeoMetadata {
+  id              String        @id(map: "pk_seo_metadata_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  entity_type     String
+  entity_id       String         @db.Uuid
+  locale          String
+  path             String
+  title            String
+  description      String?
+  canonical_url    String?
+  robots           String         @default("index,follow")
+  open_graph       Json           @default("{}") @db.JsonB
+  include_in_sitemap Boolean      @default(false)
+  status           String         @default("draft")
+  published_at     DateTime?      @db.Timestamptz(6)
+  created_at       DateTime       @default(now()) @db.Timestamptz(6)
+  updated_at       DateTime       @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedLocale    MasterLanguages @relation("r_seo_metadata_locale", fields: [locale], references: [locale], onDelete: Restrict, onUpdate: Cascade, map: "fk_seo_metadata_locale")
+
+  @@unique([entity_type, entity_id, locale], map: "uq_seo_metadata_entity_locale")
+  @@unique([locale, path], map: "uq_seo_metadata_locale_path")
+  @@index([status, published_at(sort: Desc)], map: "ix_seo_metadata_status_published")
+  @@map("seo_metadata")
+  @@schema("content")
+}
+
+model ContentLegalDocuments {
+  id                         String                         @id(map: "pk_legal_documents_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  code                       String
+  required                   Boolean                        @default(true)
+  enabled                    Boolean                        @default(false)
+  created_at                 DateTime                       @default(now()) @db.Timestamptz(6)
+  updated_at                 DateTime                       @default(now()) @updatedAt @db.Timestamptz(6)
+  fromContentLegalDocumentVersionsDocumentId ContentLegalDocumentVersions[] @relation("r_legal_document_versions_document_id")
+
+  @@unique([code], map: "uq_legal_documents_code")
+  @@map("legal_documents")
+  @@schema("content")
+}
+
+model ContentLegalDocumentVersions {
+  id                String                @id(map: "pk_legal_document_versions_id") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  document_id       String                @db.Uuid
+  locale            String
+  version           String
+  title             String
+  body              String
+  status            String                @default("draft")
+  effective_at      DateTime?             @db.Timestamptz(6)
+  published_at      DateTime?             @db.Timestamptz(6)
+  content_sha256    String?
+  created_at        DateTime              @default(now()) @db.Timestamptz(6)
+  updated_at        DateTime              @default(now()) @updatedAt @db.Timestamptz(6)
+  relatedDocumentId ContentLegalDocuments @relation("r_legal_document_versions_document_id", fields: [document_id], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "fk_legal_document_versions_document_id")
+  relatedLocale     MasterLanguages       @relation("r_legal_document_versions_locale", fields: [locale], references: [locale], onDelete: Restrict, onUpdate: Cascade, map: "fk_legal_document_versions_locale")
+  fromIdentityUserConsentsLegalDocumentVersionId IdentityUserConsents[] @relation("r_user_consents_legal_document_version_id")
+
+  @@unique([document_id, locale, version], map: "uq_legal_document_versions_document_locale_version")
+  @@index([document_id, locale, status, effective_at(sort: Desc)], map: "ix_legal_document_versions_current")
+  @@index([locale, status, effective_at(sort: Desc)], map: "ix_legal_document_versions_locale_status_effective")
+  @@map("legal_document_versions")
+  @@schema("content")
 }
 
 model ContentActivities {

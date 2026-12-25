@@ -50,9 +50,9 @@ test('protected customer and admin routes state the authentication or permission
 });
 
 test('desktop and mobile header navigation, theme toggle and search remain operable without horizontal overflow', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
   for (const width of [1440, 1024, 768, 390, 360]) {
     await page.setViewportSize({ width, height: 850 });
-    await page.goto('/');
     await expect(page.getByRole('link', { name: 'SocialOne หน้าแรก' }).first()).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
     if (width <= 700) {
@@ -61,7 +61,7 @@ test('desktop and mobile header navigation, theme toggle and search remain opera
     }
   }
   await page.setViewportSize({ width: 1440, height: 850 });
-  await page.goto('/');
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
   await page.getByRole('button', { name: 'สลับธีม' }).click();
   await expect(page.locator('html')).toHaveClass(/dark|light/);
   await page.getByRole('searchbox', { name: 'ค้นหาเกมและสินค้า' }).fill('valorant');

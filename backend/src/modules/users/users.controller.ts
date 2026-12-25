@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, NotFoundException, Param, Patch, Post, Req, UseGuards } from '@nestjs/common';
+import { BadRequestException, Body, Controller, Delete, Get, NotFoundException, Param, Patch, Post, Req, UseGuards } from '@nestjs/common';
 import { z } from 'zod';
 import { ZodValidationPipe } from '../../common/zod-validation.pipe.js';
 import { PrismaService } from '../../infrastructure/database/prisma.service.js';
@@ -8,7 +8,7 @@ type UserRequest = { user: { id: string; email: string; sessionId: string }; req
 const profileSchema = z.object({ displayName: z.string().trim().min(1).max(120), phoneE164: z.string().regex(/^\+[1-9]\d{7,14}$/u).optional() });
 const preferenceSchema = z.object({ locale: z.string().min(2).max(35), theme: z.enum(['system', 'light', 'dark']), timezone: z.string().min(1).max(80) });
 const addressSchema = z.object({ label: z.string().max(60).optional(), recipient: z.string().min(1).max(160), phoneE164: z.string().regex(/^\+[1-9]\d{7,14}$/u).optional(), line1: z.string().min(1).max(200), line2: z.string().max(200).optional(), city: z.string().min(1).max(100), region: z.string().max(100).optional(), postalCode: z.string().max(24).optional(), countryCode: z.string().length(2).toUpperCase(), isDefault: z.boolean().default(false) });
-const consentSchema = z.object({ purpose: z.string().min(1).max(80), policyVersion: z.string().min(1).max(40), decision: z.enum(['granted', 'denied']), source: z.enum(['web', 'mobile', 'admin']) });
+const consentSchema = z.object({ purpose: z.string().min(1).max(80), policyVersion: z.string().min(1).max(40), decision: z.enum(['granted', 'denied']), source: z.enum(['web', 'mobile', 'admin']), legalDocumentVersionId: z.string().uuid().optional() }).strict();
 
 @Controller({ path: 'users/me', version: '1' })
 @UseGuards(SessionAuthGuard)
@@ -88,7 +88,11 @@ export class UsersController {
   @Post('consents')
   async recordConsent(@Req() request: UserRequest, @Body(new ZodValidationPipe(consentSchema)) body: z.infer<typeof consentSchema>) {
     return this.prisma.$transaction(async (tx) => {
-      const consent = await tx.identityUserConsents.create({ data: { user_id: request.user.id, purpose: body.purpose, policy_version: body.policyVersion, decision: body.decision, source: body.source } });
+      if (body.legalDocumentVersionId) {
+        const legalVersion = await tx.contentLegalDocumentVersions.findFirst({ where: { id: body.legalDocumentVersionId, version: body.policyVersion, status: 'published', relatedDocumentId: { code: body.purpose, enabled: true } }, select: { id: true } });
+        if (!legalVersion) throw new BadRequestException('Legal document version is not published or does not match the consent');
+      }
+      const consent = await tx.identityUserConsents.create({ data: { user_id: request.user.id, purpose: body.purpose, policy_version: body.policyVersion, decision: body.decision, source: body.source, legal_document_version_id: body.legalDocumentVersionId } });
       await tx.auditEvents.create({ data: { actor_user_id: request.user.id, actor_type: 'user', action: 'user.consent.record', entity_schema: 'identity', entity_type: 'user_consents', entity_id: consent.id, outcome: 'success', request_id: request.requestId, correlation_id: request.correlationId, role_snapshot: [] } });
       return consent;
     });

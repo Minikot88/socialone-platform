@@ -23,6 +23,7 @@ import { NotificationModule } from './modules/notification/notification.module.j
 import { SupportModule } from './modules/support/support.module.js';
 import { ReportsModule } from './modules/reports/reports.module.js';
 import { IntegrationModule } from './modules/integration/integration.module.js';
+import { MembershipsModule } from './modules/memberships/memberships.module.js';
 
 @Module({
   imports: [
@@ -53,6 +54,7 @@ import { IntegrationModule } from './modules/integration/integration.module.js';
     SupportModule,
     ReportsModule,
     IntegrationModule,
+    MembershipsModule,
   ],
   controllers: [HealthController],
 })
