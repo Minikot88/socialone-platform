@@ -29,13 +29,14 @@ function toHeaders(headers: Record<string, string | string[] | undefined>): Head
   return output;
 }
 
-function transportFailure(error: unknown): ProviderReadError {
+export function classifyRexzyTransportFailure(error: unknown): ProviderReadError {
   if (error instanceof ProviderReadError) return error;
   if (error instanceof DOMException && error.name === 'TimeoutError') return new ProviderReadError('timeout');
   const candidate = error instanceof Error ? error as NodeJS.ErrnoException : undefined;
   const code = candidate?.code ?? '';
+  const message = candidate?.message ?? '';
   if (/CERT|TLS|SSL/u.test(code) || /certificate|tls|ssl/u.test(candidate?.name ?? '')) return new ProviderReadError('tls_failure');
-  if (/Socks/u.test(candidate?.name ?? '') || ['ECONNREFUSED', 'ECONNRESET', 'EHOSTUNREACH'].includes(code)) return new ProviderReadError('proxy_unavailable');
+  if (/Socks/u.test(candidate?.name ?? '') || ['ECONNREFUSED', 'ECONNRESET', 'EHOSTUNREACH'].includes(code) || /ECONNREFUSED 127\.0\.0\.1:1080/u.test(message)) return new ProviderReadError('proxy_unavailable');
   return new ProviderReadError('network_failure');
 }
 
@@ -67,7 +68,7 @@ export function createRexzyTransport(proxyValue: string | undefined): ProviderRe
         if (settled) return;
         settled = true;
         cleanup();
-        reject(transportFailure(error));
+        reject(classifyRexzyTransportFailure(error));
       };
       const req = httpsRequest(url, {
         method: 'GET',

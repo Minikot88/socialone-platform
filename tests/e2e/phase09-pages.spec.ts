@@ -55,7 +55,10 @@ test('desktop and mobile header navigation, theme toggle and search remain opera
     await page.goto('/');
     await expect(page.getByRole('link', { name: 'SocialOne หน้าแรก' }).first()).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
-    if (width <= 700) await expect(page.getByRole('navigation', { name: 'เมนูด้านล่าง' })).toBeVisible();
+    if (width <= 700) {
+      await expect(page.getByRole('button', { name: 'เปิดเมนู' })).toBeVisible();
+      await expect(page.getByRole('navigation', { name: 'เมนูด้านล่าง' })).toBeVisible();
+    }
   }
   await page.setViewportSize({ width: 1440, height: 850 });
   await page.goto('/');

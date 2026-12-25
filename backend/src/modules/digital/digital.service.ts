@@ -20,6 +20,7 @@ const priceInput = z.object({ currency_code: z.string().regex(/^[A-Z]{3}$/), ret
 const mappingInput = z.object({ provider_variant_id: uuid, verification_state: z.enum(['pending', 'verified', 'rejected']).default('pending'), region_match: z.enum(['exact', 'compatible', 'unknown', 'mismatch']).default('unknown'), input_match: z.enum(['exact', 'compatible', 'unknown', 'mismatch']).default('unknown') }).strict();
 const affiliateOfferInput = z.object({ program_id: uuid, market_id: uuid, brand_id: uuid.optional(), slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).max(160), name: z.string().trim().min(1).max(240), description: z.string().max(10000).optional(), destination_url: z.string().url().max(2048), commission_rate: z.string().regex(/^(0(\.\d{1,5})?|1(\.0{1,5})?)$/).optional(), valid_from: z.string().datetime(), valid_until: z.string().datetime().optional(), status: z.enum(['draft', 'active', 'inactive']).default('draft') }).strict();
 const affiliateProgramInput = z.object({ code: z.string().trim().min(1).max(80), name: z.string().trim().min(1).max(160), network: z.string().trim().min(1).max(120), status: z.enum(['inactive', 'active', 'suspended']).default('inactive'), terms_url: z.string().url().max(2048).optional() }).strict();
+const affiliateOfferListSchema = z.object({ page: z.coerce.number().int().min(1).default(1), pageSize: z.coerce.number().int().min(1).max(100).default(25), q: z.string().trim().max(120).optional(), status: z.enum(['draft', 'active', 'inactive']).optional() }).strict();
 
 @Injectable()
 export class DigitalService {
@@ -281,6 +282,24 @@ export class DigitalService {
 
   async affiliatePrograms() {
     return this.prisma.marketplaceAffiliatePrograms.findMany({ orderBy: { name: 'asc' }, select: { id: true, code: true, name: true, network: true, status: true, terms_url: true } });
+  }
+
+  async adminAffiliateOffers(raw: unknown) {
+    const query = affiliateOfferListSchema.parse(raw);
+    const where: Prisma.MarketplaceAffiliateOffersWhereInput = {
+      ...(query.status ? { status: query.status } : {}),
+      ...(query.q ? { OR: [
+        { relatedProgramId: { name: { contains: query.q, mode: 'insensitive' } } },
+        { relatedProductId: { name: { contains: query.q, mode: 'insensitive' } } },
+        { relatedProductId: { slug: { contains: query.q, mode: 'insensitive' } } },
+      ] } : {}),
+    };
+    const skip = (query.page - 1) * query.pageSize;
+    const [offers, total] = await Promise.all([
+      this.prisma.marketplaceAffiliateOffers.findMany({ where, skip, take: query.pageSize, orderBy: { created_at: 'desc' }, select: { id: true, status: true, destination_url: true, commission_rate: true, valid_from: true, valid_until: true, created_at: true, relatedProgramId: { select: { code: true, name: true } }, relatedProductId: { select: { id: true, slug: true, name: true } } } }),
+      this.prisma.marketplaceAffiliateOffers.count({ where }),
+    ]);
+    return { data: offers.map((offer) => ({ id: offer.id, status: offer.status, destination_url: isSafeAffiliateUrl(offer.destination_url) ? offer.destination_url : null, commission_rate: offer.commission_rate?.toString() ?? null, valid_from: offer.valid_from, valid_until: offer.valid_until, created_at: offer.created_at, program_code: offer.relatedProgramId.code, program_name: offer.relatedProgramId.name, product_id: offer.relatedProductId.id, product_slug: offer.relatedProductId.slug, product_name: offer.relatedProductId.name })), total, page: query.page, pageSize: query.pageSize };
   }
 
   async updateAffiliateProgram(id: string, raw: unknown, actorId: string, requestId?: string, correlationId?: string) {

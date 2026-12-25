@@ -1,0 +1,6 @@
+<script setup lang="ts">
+import { ApiRequestError } from '@socialone/api-client'
+const route=useRoute();const { $api }=useNuxtApp();const slug=computed(()=>String(route.params.slug));type Game={id:string;name:string;slug:string;product_type:string}
+const {data,status,error,refresh}=await useAsyncData<Game>(()=>`uid-guide-game:${slug.value}`,()=> $api.getJson<Game>(`v1/catalog/products/${encodeURIComponent(slug.value)}`),{watch:[slug]})
+</script>
+<template><section class="page-wrap"><p class="breadcrumb"><NuxtLink to="/catalog/game-topup">เติมเกม</NuxtLink> / คู่มือค้นหา UID</p><div v-if="status==='pending'" class="state-panel">กำลังตรวจสอบเกม…</div><div v-else-if="error||data?.product_type!=='game'" class="state-panel error-panel" role="alert">{{ error instanceof ApiRequestError?'ไม่พบเกมที่เผยแพร่':'ไม่สามารถแสดงคู่มือของรายการนี้ได้' }} <button class="button-secondary" @click="refresh()">ลองอีกครั้ง</button></div><template v-else-if="data"><span class="eyebrow">คู่มือสำหรับเกม</span><h1 class="page-title">{{ data.name }}</h1><div class="state-panel empty-state"><strong>ยังไม่มีคู่มือ UID ที่ยืนยันสำหรับเกมนี้</strong><p>อย่าส่งข้อมูลบัญชีจนกว่าจะตรวจพบช่องทางและรูปแบบที่เกมกำหนดไว้</p><NuxtLink :to="`/games/${data.id}`">กลับไปหน้ารายละเอียดเกม</NuxtLink></div></template></section></template>

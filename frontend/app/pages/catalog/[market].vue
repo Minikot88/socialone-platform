@@ -26,6 +26,14 @@ function productPrice(product: Product) {
   const minor = BigInt(price.retail_minor)
   return price.currency_code + ' ' + new Intl.NumberFormat('th-TH').format(minor / 100n) + '.' + String(minor % 100n).padStart(2, '0')
 }
+function detailRoute(product: Product) {
+  if (product.product_type === 'game') return `/games/${product.id}`
+  if (product.product_type === 'social_service') return `/social/${product.id}`
+  if (product.product_type === 'mobile') return `/utility/mobile/${product.id}`
+  if (product.product_type === 'prepaid') return `/utility/prepaid/${product.id}`
+  if (product.product_type === 'membership') return `/digital/memberships/${product.id}`
+  return `/product/${product.id}`
+}
 </script>
 
 <template>
@@ -39,7 +47,7 @@ function productPrice(product: Product) {
         <div v-if="status === 'pending'" class="product-grid"><div v-for="n in 8" :key="n" class="product-skeleton" /></div>
         <div v-else-if="error" class="state-panel error-panel" role="alert"><div><strong>ไม่สามารถโหลดแค็ตตาล็อกได้</strong><p>กรุณาลองใหม่อีกครั้ง</p></div><button class="button-secondary" @click="refresh()">ลองอีกครั้ง</button></div>
         <div v-else-if="!data?.data.length" class="state-panel empty-state"><span class="empty-mark">✦</span><strong>ยังไม่มีสินค้าเปิดให้บริการในหมวดนี้</strong><p>จะแสดงเฉพาะสินค้าที่ผ่านการตรวจสอบ มีราคาขาย และเปิดเผยได้</p></div>
-        <template v-else><div class="catalog-summary">แสดง {{ data.data.length }} จาก {{ data.total }} รายการ</div><div class="product-grid"><NuxtLink v-for="product in data.data" :key="product.id" :to="`/product/${product.id}`" class="product-card"><div class="product-art product-art-icon" aria-hidden="true">✦</div><div class="product-copy"><h2>{{ product.name }}</h2><p>{{ product.description || 'รายละเอียดสินค้า' }}</p><div class="product-price"><span>ราคา</span><strong>{{ productPrice(product) ?? 'ดูรายละเอียด' }}</strong></div></div></NuxtLink></div><nav class="pagination" aria-label="แบ่งหน้า"><button :disabled="page <= 1" @click="page--; refresh()">ก่อนหน้า</button><span>หน้า {{ page }}</span><button :disabled="page * data.pageSize >= data.total" @click="page++; refresh()">ถัดไป</button></nav></template>
+        <template v-else><div class="catalog-summary">แสดง {{ data.data.length }} จาก {{ data.total }} รายการ</div><div class="product-grid"><NuxtLink v-for="product in data.data" :key="product.id" :to="detailRoute(product)" class="product-card"><div class="product-art product-art-icon" aria-hidden="true">✦</div><div class="product-copy"><h2>{{ product.name }}</h2><p>{{ product.description || 'รายละเอียดสินค้า' }}</p><div class="product-price"><span>ราคา</span><strong>{{ productPrice(product) ?? 'ดูรายละเอียด' }}</strong></div></div></NuxtLink></div><nav class="pagination" aria-label="แบ่งหน้า"><button :disabled="page <= 1" @click="page--; refresh()">ก่อนหน้า</button><span>หน้า {{ page }}</span><button :disabled="page * data.pageSize >= data.total" @click="page++; refresh()">ถัดไป</button></nav></template>
       </div>
     </section>
   </div>
