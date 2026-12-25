@@ -11,7 +11,7 @@ async function submit() {
   busy.value = true; message.value = ''; failure.value = false
   try {
     const result = await $api.postJson<{ identifier: string; password: string; rememberMe: boolean }, { mfaRequired?: boolean }>('v1/auth/login', { identifier: identifier.value, password: password.value, rememberMe: rememberMe.value })
-    if (result.mfaRequired) { message.value = 'บัญชีนี้ต้องยืนยัน MFA เพิ่มเติม ระบบจะดำเนินการในหน้าจอยืนยันตัวตน' } else await navigateTo('/account')
+    if (result.mfaRequired) { const challenge = result as { mfaRequired: true; challengeToken: string }; sessionStorage.setItem('socialone.mfa.challenge', challenge.challengeToken); await navigateTo('/auth/mfa') } else await navigateTo('/account')
   } catch (error) {
     failure.value = true
     message.value = error instanceof ApiRequestError && error.status === 503 ? 'ระบบเข้าสู่ระบบยังไม่พร้อมใช้งาน กรุณาลองอีกครั้งภายหลัง' : 'เข้าสู่ระบบไม่สำเร็จ โปรดตรวจสอบข้อมูลหรือสถานะบัญชี'

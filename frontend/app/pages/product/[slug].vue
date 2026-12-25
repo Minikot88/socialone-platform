@@ -3,6 +3,16 @@ type Product = { id: string; canonical_id: string; name: string; description: st
 const route = useRoute()
 const { $api } = useNuxtApp()
 const { data, status, error, refresh } = await useAsyncData(`product:${route.params.slug}`, () => $api.getJson<Product>(`v1/catalog/products/${encodeURIComponent(String(route.params.slug))}`))
+onMounted(() => {
+  const product = data.value
+  if (!product?.id) return
+  try {
+    const key = 'socialone.recent-products'
+    const previous: unknown = JSON.parse(localStorage.getItem(key) ?? '[]')
+    const ids = Array.isArray(previous) ? previous.filter((value): value is string => typeof value === 'string') : []
+    localStorage.setItem(key, JSON.stringify([product.id, ...ids.filter((id) => id !== product.id)].slice(0, 12)))
+  } catch { /* Local history is optional; product view still works. */ }
+})
 function money(currency: string, value: string) {
   const minor = BigInt(value)
   return currency + ' ' + new Intl.NumberFormat('th-TH').format(minor / 100n) + '.' + String(minor % 100n).padStart(2, '0')

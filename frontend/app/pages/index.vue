@@ -2,9 +2,13 @@
 type Product = { id: string; slug: string; name: string; description: string | null; product_type: string; fromCatalogProductVariantsProductId?: Array<{ id: string; name: string; fromCatalogPricesVariantId?: Array<{ currency_code: string; retail_minor: string }> }> }
 type Page<T> = { data: T[]; page: number; pageSize: number; total: number }
 type Market = { id: string; code: string; name: string; currency_code: string }
+type Activity = { id: string; slug?: string; body?: { title?: string; summary?: string | null }; starts_at?: string | null }
 const { $api } = useNuxtApp()
+const homeSearch = ref('')
+function submitHomeSearch() { const value = homeSearch.value.trim(); if (value) navigateTo({ path: '/search', query: { q: value } }) }
 const { data: markets, status: marketStatus, error: marketError, refresh: refreshMarkets } = await useAsyncData('store-markets', () => $api.getJson<Market[]>('v1/catalog/markets'))
 const { data: games, status: productStatus, error: productError, refresh: refreshProducts } = await useAsyncData('store-featured-games', () => $api.getJson<Page<Product>>('v1/catalog/products?productType=game&page=1&pageSize=10&sort=newest'))
+const { data: activities } = await useAsyncData<{data: Activity[]}>('home-activities', () => $api.getJson<{data: Activity[]}>('v1/content/activities/homepage/slider?page=1&pageSize=6'))
 const marketCards: Record<string, { english: string; desc: string; to: string; image?: string; icon: string }> = {
   GAME_TOPUP: { english: 'GAME TOP-UP', desc: 'เลือกเกมและแพ็กเกจที่เปิดให้บริการ', to: '/catalog/game-topup', image: '/v49/socialone-market-games.webp', icon: '✦' },
   SOCIAL_SERVICES: { english: 'SOCIAL SERVICES', desc: 'บริการสำหรับแพลตฟอร์มที่รองรับ', to: '/catalog/social-services', image: '/v49/socialone-market-social.webp', icon: '◎' },
@@ -31,10 +35,9 @@ function price(product: Product) {
 <template>
   <main class="home-page">
   <section class="home-hero">
-    <div class="hero-copy"><span class="eyebrow">SOCIALONE · DIGITAL MARKETPLACE</span><h1>ความบันเทิงดิจิทัล<br ><span>เริ่มต้นที่นี่</span></h1><p>เลือกบริการและสินค้าในแบบของคุณ<br class="desktop-break" > ใช้งานง่าย พร้อมข้อมูลที่ตรวจสอบได้</p><div class="hero-actions"><NuxtLink class="button-primary" to="/catalog/game-topup">เลือกดูสินค้า <span aria-hidden="true">→</span></NuxtLink><NuxtLink class="button-secondary" to="/activities">ดูกิจกรรม</NuxtLink></div></div>
-    <div class="hero-art" aria-hidden="true"><img src="/v49/socialone-hero-controller.webp" alt="" ><span class="hero-glow" /></div>
-    <div class="hero-pagination" aria-label="สไลด์แนะนำ"><span class="active" /><span /><span /></div>
+    <div class="hero-copy"><span class="eyebrow">SOCIALONE MARKETPLACE</span><h1>โลกแห่งเกมและ<br ><span>ไลฟ์สไตล์ดิจิทัล</span></h1><p>เติมเกม ค้นหาสินค้า และบริการดิจิทัลในที่เดียว</p><div class="hero-actions"><NuxtLink class="button-primary" to="/catalog/game-topup">เริ่มเติมเกม</NuxtLink><NuxtLink class="button-secondary" to="/help">ศูนย์ช่วยเหลือ</NuxtLink></div></div>
   </section>
+  <form class="home-search" role="search" @submit.prevent="submitHomeSearch"><span class="search-icon" aria-hidden="true"/><input v-model="homeSearch" aria-label="ค้นหาเกม บริการ หรือกิจกรรม" placeholder="ค้นหาเกม บริการ หรือกิจกรรม…"><button class="button-primary" type="submit" :disabled="!homeSearch.trim()">ค้นหา</button></form>
 
   <section class="section-block market-section" aria-labelledby="markets-title">
     <div class="section-heading"><div><span class="eyebrow">เลือกหมวดที่สนใจ</span><h2 id="markets-title">สำรวจตลาด SocialOne</h2></div><NuxtLink class="text-link" to="/catalog">ดูทั้งหมด <span aria-hidden="true">→</span></NuxtLink></div>
@@ -48,6 +51,8 @@ function price(product: Product) {
       </NuxtLink>
     </div>
   </section>
+
+  <section v-if="activities?.data?.length" class="section-block" aria-labelledby="activity-title"><div class="section-heading"><div><span class="eyebrow">ข่าวสารและกิจกรรม</span><h2 id="activity-title">กิจกรรมเกมและอีเวนต์</h2></div><NuxtLink class="text-link" to="/activities">ดูทั้งหมด →</NuxtLink></div><div class="activity-rail"><NuxtLink v-for="item in activities.data" :key="item.id" class="activity-tile" :to="`/activities/${encodeURIComponent(item.slug ?? item.id)}`"><div class="activity-tile-copy"><strong>{{ item.body?.title ?? item.slug }}</strong><span>{{ item.body?.summary ?? (item.starts_at ? new Date(item.starts_at).toLocaleDateString('th-TH') : 'อ่านรายละเอียด') }}</span></div></NuxtLink></div></section>
 
   <section class="feature-band"><div class="feature-icon">✓</div><div><span class="eyebrow">SHOP WITH CONFIDENCE</span><h2>เลือกซื้อได้อย่างมั่นใจ</h2><p>รายละเอียด ราคา และสถานะจะแสดงตามข้อมูลที่ระบบยืนยันได้เท่านั้น</p></div><NuxtLink to="/help" class="text-link">วิธีใช้งาน <span aria-hidden="true">→</span></NuxtLink></section>
 
