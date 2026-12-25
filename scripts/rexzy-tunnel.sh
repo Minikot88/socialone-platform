@@ -60,6 +60,7 @@ start_tunnel() {
   ssh -f -N -M -S "$rexzy_socket" -D 127.0.0.1:1080 \
     -i "$rexzy_key" -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
     -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -o ServerAliveCountMax=3 \
+    -o UseKeychain=yes -o AddKeysToAgent=yes \
     -o PreferredAuthentications=publickey -o PasswordAuthentication=no \
     -o KbdInteractiveAuthentication=no -o BatchMode=no "$rexzy_target"
   verify_proxy

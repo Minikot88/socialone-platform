@@ -1,0 +1,6 @@
+<script setup lang="ts">
+const route = useRoute()
+const returnTo = computed(() => typeof route.query.returnTo === 'string' && route.query.returnTo.startsWith('/') && !route.query.returnTo.startsWith('//') ? route.query.returnTo : '/account')
+</script>
+<template><section class="status-page" aria-labelledby="expired-title"><span class="status-mark" aria-hidden="true">◷</span><span class="eyebrow">SOCIALONE · ความปลอดภัย</span><h1 id="expired-title">เซสชันหมดอายุ</h1><p>เข้าสู่ระบบอีกครั้งเพื่อกลับไปยังหน้าที่ต้องการ ระบบจะไม่ส่งข้อมูลส่วนตัวผ่านลิงก์กลับอัตโนมัติ</p><NuxtLink class="button-primary" :to="{path:'/auth/login',query:{returnTo}}">เข้าสู่ระบบ</NuxtLink><NuxtLink to="/">กลับหน้าร้าน</NuxtLink></section></template>
+<style scoped>.status-page{width:min(560px,100%);min-height:340px;display:grid;justify-items:center;align-content:center;gap:12px;margin:42px auto;padding:30px;border:1px solid var(--border);border-radius:13px;background:var(--surface);text-align:center}.status-page h1{margin:0;font-size:24px}.status-page p{max-width:440px;margin:0;color:var(--muted);line-height:1.7}.status-mark{display:grid;width:54px;height:54px;place-items:center;border-radius:50%;color:var(--primary);background:var(--surface-soft);font-size:27px}</style>

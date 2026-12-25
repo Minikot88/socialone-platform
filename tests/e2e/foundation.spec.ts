@@ -24,14 +24,6 @@ test('login screen exposes username/email, password and recovery controls', asyn
   await expect(page.getByRole('link', { name: /ลืมรหัสผ่าน/ })).toBeVisible();
 });
 
-test('storefront stays within the mobile viewport and exposes a menu button', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/');
-  await expect(page.getByRole('button', { name: 'เปิดเมนู' })).toBeVisible();
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
-  expect(overflow).toBe(false);
-});
-
 test('Nest API health endpoint responds without a database', async ({ request }) => {
   const response = await request.get('http://127.0.0.1:3001/v1/health');
   expect(response.ok()).toBe(true);

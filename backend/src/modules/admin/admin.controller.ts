@@ -12,6 +12,7 @@ import { redactSensitiveText } from '../audit/audit.service.js';
 
 type AdminRequest = { user: { id: string }; requestId?: string; correlationId?: string };
 const listSchema = z.object({ page: z.coerce.number().int().min(1).default(1), pageSize: z.coerce.number().int().min(1).max(100).default(25), q: z.string().trim().max(120).optional(), status: z.enum(['pending', 'active', 'suspended', 'disabled']).optional() });
+const mediaListSchema = z.object({ page: z.coerce.number().int().min(1).default(1), pageSize: z.coerce.number().int().min(1).max(100).default(25), q: z.string().trim().max(120).optional(), scanStatus: z.enum(['pending', 'clean', 'rejected']).optional(), rightsStatus: z.enum(['unknown', 'pending', 'approved', 'rejected']).optional() }).strict();
 const statusSchema = z.object({ status: z.enum(['active', 'suspended', 'disabled']), reason: z.string().trim().min(3).max(500) });
 const roleAssignSchema = z.object({ roleId: z.string().uuid(), validUntil: z.string().datetime().optional() });
 const permissionChangeSchema = z.object({ permissionId: z.string().uuid() });
@@ -25,6 +26,22 @@ const roleTemplates = [
 @UseGuards(SessionAuthGuard, PermissionGuard)
 export class AdminController {
   constructor(private readonly prisma: PrismaService, private readonly authorization: AuthorizationService, private readonly email: EmailDeliveryService) {}
+
+  @Get('media-assets')
+  @RequirePermissions('catalog.manage')
+  async listMediaAssets(@Query(new ZodValidationPipe(mediaListSchema)) query: z.infer<typeof mediaListSchema>) {
+    const where = {
+      ...(query.scanStatus ? { scan_status: query.scanStatus } : {}),
+      ...(query.rightsStatus ? { rights_status: query.rightsStatus } : {}),
+      ...(query.q ? { OR: [{ mime_type: { contains: query.q, mode: 'insensitive' as const } }, { alt_text: { contains: query.q, mode: 'insensitive' as const } }] } : {}),
+    };
+    const skip = (query.page - 1) * query.pageSize;
+    const [data, total] = await Promise.all([
+      this.prisma.mediaAssets.findMany({ where, skip, take: query.pageSize, orderBy: { created_at: 'desc' }, select: { id: true, mime_type: true, byte_size: true, visibility: true, scan_status: true, rights_status: true, alt_text: true, created_at: true, fromMediaAssetVariantsAssetId: { select: { id: true, variant_key: true, mime_type: true, byte_size: true, width: true, height: true } } } }),
+      this.prisma.mediaAssets.count({ where }),
+    ]);
+    return { data: data.map((asset) => ({ ...asset, byte_size: asset.byte_size.toString(), fromMediaAssetVariantsAssetId: asset.fromMediaAssetVariantsAssetId.map((variant) => ({ ...variant, byte_size: variant.byte_size.toString() })) })), total, page: query.page, pageSize: query.pageSize };
+  }
 
   @Get('role-templates')
   @RequirePermissions('access.roles.read')

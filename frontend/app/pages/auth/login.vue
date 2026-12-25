@@ -7,11 +7,13 @@ const rememberMe = ref(false)
 const busy = ref(false)
 const message = ref('')
 const failure = ref(false)
+const route = useRoute()
+const returnTo = computed(() => typeof route.query.returnTo === 'string' && route.query.returnTo.startsWith('/') && !route.query.returnTo.startsWith('//') ? route.query.returnTo : '/account')
 async function submit() {
   busy.value = true; message.value = ''; failure.value = false
   try {
     const result = await $api.postJson<{ identifier: string; password: string; rememberMe: boolean }, { mfaRequired?: boolean }>('v1/auth/login', { identifier: identifier.value, password: password.value, rememberMe: rememberMe.value })
-    if (result.mfaRequired) { const challenge = result as { mfaRequired: true; challengeToken: string }; sessionStorage.setItem('socialone.mfa.challenge', challenge.challengeToken); await navigateTo('/auth/mfa') } else await navigateTo('/account')
+    if (result.mfaRequired) { const challenge = result as { mfaRequired: true; challengeToken: string }; sessionStorage.setItem('socialone.mfa.challenge', challenge.challengeToken); sessionStorage.setItem('socialone.mfa.returnTo', returnTo.value); await navigateTo('/auth/mfa') } else await navigateTo(returnTo.value)
   } catch (error) {
     failure.value = true
     message.value = error instanceof ApiRequestError && error.status === 503 ? 'ระบบเข้าสู่ระบบยังไม่พร้อมใช้งาน กรุณาลองอีกครั้งภายหลัง' : 'เข้าสู่ระบบไม่สำเร็จ โปรดตรวจสอบข้อมูลหรือสถานะบัญชี'

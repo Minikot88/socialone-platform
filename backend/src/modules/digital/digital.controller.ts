@@ -80,6 +80,8 @@ export class DigitalController {
 
   @Get('admin/affiliate-programs') @UseGuards(SessionAuthGuard, PermissionGuard) @RequirePermissions('catalog.manage')
   affiliatePrograms() { return this.service.affiliatePrograms(); }
+  @Get('admin/affiliate-offers') @UseGuards(SessionAuthGuard, PermissionGuard) @RequirePermissions('catalog.manage')
+  adminAffiliateOffers(@Query() query: unknown) { return this.service.adminAffiliateOffers(query); }
   @Post('admin/affiliate-programs') @UseGuards(SessionAuthGuard, PermissionGuard) @RequirePermissions('catalog.manage')
   createAffiliateProgram(@Req() req: RequestWithUser, @Body() body: unknown) { return this.service.createAffiliateProgram(body, req.user.id, req.requestId, req.correlationId); }
   @Patch('admin/affiliate-programs/:id') @UseGuards(SessionAuthGuard, PermissionGuard) @RequirePermissions('catalog.manage')

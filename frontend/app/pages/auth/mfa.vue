@@ -5,7 +5,7 @@ async function submit() {
   const challengeToken = sessionStorage.getItem('socialone.mfa.challenge')
   if (!challengeToken) { errorText.value = 'ขั้นตอนยืนยันหมดอายุ กรุณาเข้าสู่ระบบใหม่'; return }
   busy.value = true; errorText.value = ''
-  try { await $api.postJson('v1/auth/mfa/login', { challengeToken, code: code.value.trim() }); sessionStorage.removeItem('socialone.mfa.challenge'); await navigateTo('/account') }
+  try { await $api.postJson('v1/auth/mfa/login', { challengeToken, code: code.value.trim() }); const destination = sessionStorage.getItem('socialone.mfa.returnTo'); sessionStorage.removeItem('socialone.mfa.challenge'); sessionStorage.removeItem('socialone.mfa.returnTo'); await navigateTo(destination?.startsWith('/') && !destination.startsWith('//') ? destination : '/account') }
   catch (error) { errorText.value = error instanceof ApiRequestError ? 'รหัสไม่ถูกต้องหรือหมดอายุ' : 'เชื่อมต่อระบบไม่ได้' }
   finally { busy.value = false }
 }

@@ -14,6 +14,7 @@ import { clearRexzySyncCheckpoint, loadRexzySyncCheckpoint, rexzyCatalogFingerpr
 if (process.env.SOCIALONE_PROVIDER_CATALOG_IMPORT_APPROVED !== 'true') throw new Error('Provider catalog import requires the owner-approved local execution flag');
 const verifyIdempotency = process.argv.includes('--verify-idempotency');
 const previewOnly = process.argv.includes('--preview');
+const reconcilePreview = process.argv.includes('--reconcile-preview');
 const app = await NestFactory.createApplicationContext(AppModule, { logger: false });
 const prisma = app.get(PrismaService);
 const config = app.get(ConfigService);
@@ -23,10 +24,34 @@ function digest(payload) {
   return createHash('sha256').update(JSON.stringify(payload)).digest();
 }
 
+function catalogErrorCode(error) {
+  if (error instanceof ProviderReadError) return error.code;
+  if (typeof error?.code === 'string') return error.code;
+  if (error instanceof Error && /transaction.*(?:closed|timeout|expired)/iu.test(error.message)) return 'database_transaction_timeout';
+  if (error instanceof Error && /constraint/iu.test(error.message)) return 'database_constraint_failed';
+  if (error?.name === 'ZodError') return 'invalid_provider_response';
+  if (typeof error?.catalogStage === 'string') return `catalog_sync_failed_${error.catalogStage}`;
+  return error instanceof Error ? `catalog_sync_failed_${error.name.toLowerCase()}` : 'catalog_sync_failed';
+}
+
 function stableJson(value) {
   if (Array.isArray(value)) return `[${value.map(stableJson).join(',')}]`;
   if (value && typeof value === 'object') return `{${Object.keys(value).sort().map((key) => `${JSON.stringify(key)}:${stableJson(value[key])}`).join(',')}}`;
   return JSON.stringify(value);
+}
+
+function classifySnapshot(existing, snapshot) {
+  const existingById = new Map(existing.map((item) => [item.external_product_id, item]));
+  const incomingById = new Map(snapshot.map((item) => [item.external_product_id, item]));
+  const added = snapshot.filter((item) => !existingById.has(item.external_product_id));
+  const removed = existing.filter((item) => !incomingById.has(item.external_product_id));
+  const changed = snapshot.filter((item) => {
+    const previous = existingById.get(item.external_product_id);
+    return previous && (previous.name !== item.name || stableJson(previous.source_payload_redacted) !== stableJson(item.payload));
+  });
+  const changedIds = new Set(changed.map((item) => item.external_product_id));
+  const unchanged = snapshot.filter((item) => existingById.has(item.external_product_id) && !changedIds.has(item.external_product_id));
+  return { added, removed, changed, unchanged };
 }
 
 function decimalKey(value) {
@@ -156,26 +181,25 @@ async function accountFor(providerCode) {
 
 async function persistSnapshot(providerCode, accountId, snapshot, details) {
   const run = await prisma.integrationProviderSyncRuns.create({ data: { provider_account_id: accountId, sync_type: 'catalog', status: 'running', complete_snapshot: false, items_seen: 0 } });
+  let failureStage = 'transaction_start';
   try {
     const result = await prisma.$transaction(async (tx) => {
+      failureStage = 'advisory_lock';
       await tx.$executeRawUnsafe('SELECT pg_advisory_xact_lock(hashtext($1))', `socialone-provider-catalog:${providerCode}:${accountId}`);
       const ids = snapshot.map((item) => item.external_product_id);
-      const prior = await tx.integrationProviderProducts.findMany({ where: { provider_account_id: accountId, external_product_id: { in: ids } }, select: { id: true, external_product_id: true, name: true, source_payload_redacted: true } });
+      failureStage = 'load_existing';
+      const prior = await tx.integrationProviderProducts.findMany({ where: { provider_account_id: accountId, ...(providerCode === 'ads4u' ? {} : { external_product_id: { in: ids } }) }, select: { id: true, external_product_id: true, name: true, source_payload_redacted: true, sync_state: true } });
+      failureStage = 'classify_snapshot';
+      if (providerCode === 'ads4u' && prior.length >= 100 && snapshot.length < Math.floor(prior.length * 0.9)) throw new Error('ADS4U snapshot is materially smaller than staging; refusing lifecycle reconciliation');
+      const { added: creates, removed, changed: updates, unchanged } = classifySnapshot(prior, snapshot);
       const priorByExternalId = new Map(prior.map((row) => [row.external_product_id, row]));
-      const creates = snapshot.filter((item) => !priorByExternalId.has(item.external_product_id));
-      const updates = snapshot.filter((item) => {
-        const previous = priorByExternalId.get(item.external_product_id);
-        return previous && (previous.name !== item.name || stableJson(previous.source_payload_redacted) !== stableJson(item.payload));
-      });
-      const unchanged = snapshot.filter((item) => {
-        const previous = priorByExternalId.get(item.external_product_id);
-        return previous && previous.name === item.name && stableJson(previous.source_payload_redacted) === stableJson(item.payload);
-      });
       for (let offset = 0; offset < creates.length; offset += 250) {
+        failureStage = 'insert_products';
         const chunk = creates.slice(offset, offset + 250);
         await tx.integrationProviderProducts.createMany({ data: chunk.map((item) => ({ provider_account_id: accountId, external_product_id: item.external_product_id, name: item.name, source_payload_redacted: item.payload, sync_state: 'staged', last_seen_run_id: run.id })), skipDuplicates: true });
       }
       for (let offset = 0; offset < updates.length; offset += 250) {
+        failureStage = 'update_products';
         const chunk = updates.slice(offset, offset + 250).map(({ external_product_id, name, payload }) => ({ external_product_id, name, payload }));
         await tx.$executeRawUnsafe(
           `UPDATE integration.provider_products AS target
@@ -191,19 +215,30 @@ async function persistSnapshot(providerCode, accountId, snapshot, details) {
         );
       }
       for (let offset = 0; offset < unchanged.length; offset += 500) {
+        failureStage = 'refresh_unchanged';
         const externalIds = unchanged.slice(offset, offset + 500).map((item) => item.external_product_id);
-        await tx.integrationProviderProducts.updateMany({ where: { provider_account_id: accountId, external_product_id: { in: externalIds } }, data: { last_seen_run_id: run.id } });
+        await tx.integrationProviderProducts.updateMany({ where: { provider_account_id: accountId, external_product_id: { in: externalIds } }, data: { last_seen_run_id: run.id, sync_state: 'staged' } });
       }
       const updatedIds = new Set(updates.map((item) => item.external_product_id));
-      const syncItems = snapshot.map((item) => ({ sync_run_id: run.id, external_id: item.external_product_id, entity_type: 'provider_product', outcome: !priorByExternalId.has(item.external_product_id) ? 'inserted' : updatedIds.has(item.external_product_id) ? 'updated' : 'unchanged', record_digest: digest(item.payload) }));
+      const newlyUnavailable = removed.filter((item) => item.sync_state !== 'unavailable');
+      failureStage = 'mark_unavailable';
+      if (providerCode === 'ads4u' && removed.length) await tx.integrationProviderProducts.updateMany({ where: { provider_account_id: accountId, external_product_id: { in: removed.map((item) => item.external_product_id) } }, data: { sync_state: 'unavailable' } });
+      const syncItems = [
+        ...snapshot.map((item) => ({ sync_run_id: run.id, external_id: item.external_product_id, entity_type: 'provider_product', outcome: !priorByExternalId.has(item.external_product_id) ? 'inserted' : updatedIds.has(item.external_product_id) ? 'updated' : 'unchanged', record_digest: digest(item.payload) })),
+        ...removed.map((item) => ({ sync_run_id: run.id, external_id: item.external_product_id, entity_type: 'provider_product', outcome: 'missing', record_digest: digest(item.source_payload_redacted) })),
+      ];
+      failureStage = 'record_sync_items';
       for (let offset = 0; offset < syncItems.length; offset += 500) await tx.integrationProviderSyncItems.createMany({ data: syncItems.slice(offset, offset + 500), skipDuplicates: true });
+      failureStage = 'provider_details';
       const packageData = providerCode === 'rexzy' ? await syncRexzyPackageData(tx, accountId, run.id, snapshot, new Date()) : { provider_variants_created: 0, provider_variants: 0, provider_prices_created: 0, provider_price_history_created: 0, provider_prices_refreshed: 0, unpriced_choices: 0 };
+      failureStage = 'finalize_run';
       await tx.integrationProviderSyncRuns.update({ where: { id: run.id }, data: { status: 'succeeded', complete_snapshot: true, items_seen: snapshot.length, finished_at: new Date() } });
-      return { created: creates.length, updated: updates.length, unchanged: unchanged.length, provider_products: snapshot.length, ...packageData };
+      return { created: creates.length, updated: updates.length, unchanged: unchanged.length, removed: removed.length, newly_unavailable: newlyUnavailable.length, provider_products: snapshot.length, ...packageData };
     }, { isolationLevel: 'Serializable', maxWait: 5000, timeout: 120000 });
     return { provider: providerCode, run_id: run.id, ...details, ...result, mappings_created: 0 };
   } catch (error) {
-    await prisma.integrationProviderSyncRuns.update({ where: { id: run.id }, data: { status: 'failed', complete_snapshot: false, error_code: error instanceof ProviderReadError ? error.code : 'catalog_sync_failed', finished_at: new Date() } }).catch(() => undefined);
+    if (error instanceof Error && !('catalogStage' in error)) Object.assign(error, { catalogStage: failureStage });
+    await prisma.integrationProviderSyncRuns.update({ where: { id: run.id }, data: { status: 'failed', complete_snapshot: false, error_code: catalogErrorCode(error), finished_at: new Date() } }).catch(() => undefined);
     throw error;
   }
 }
@@ -259,7 +294,7 @@ async function sync(providerCode, fetchSnapshot) {
   try {
     snapshot = await fetchSnapshot();
   } catch (error) {
-    await prisma.integrationProviderSyncRuns.create({ data: { provider_account_id: accountId, sync_type: 'catalog', status: 'failed', complete_snapshot: false, items_seen: 0, error_code: error instanceof ProviderReadError ? error.code : 'catalog_sync_failed', finished_at: new Date() } }).catch(() => undefined);
+    await prisma.integrationProviderSyncRuns.create({ data: { provider_account_id: accountId, sync_type: 'catalog', status: 'failed', complete_snapshot: false, items_seen: 0, error_code: catalogErrorCode(error), finished_at: new Date() } }).catch(() => undefined);
     throw error;
   }
   const first = await persistSnapshot(providerCode, accountId, snapshot.products, snapshot.details);
@@ -274,7 +309,15 @@ async function sync(providerCode, fetchSnapshot) {
 
 try {
   const selectedArg = process.argv.find((arg) => arg.startsWith('--provider='))?.slice('--provider='.length) ?? 'all';
-  if (previewOnly) {
+  if (reconcilePreview) {
+    if (selectedArg !== 'ads4u') throw new Error('Reconciliation preview is available only for ADS4U');
+    const accountId = await accountFor('ads4u');
+    const snapshot = await fetchAds4u();
+    const existing = await prisma.integrationProviderProducts.findMany({ where: { provider_account_id: accountId }, orderBy: { external_product_id: 'asc' }, select: { external_product_id: true, name: true, source_payload_redacted: true, sync_state: true } });
+    if (existing.length >= 100 && snapshot.products.length < Math.floor(existing.length * 0.9)) throw new Error('ADS4U snapshot is materially smaller than staging; refusing reconciliation preview');
+    const comparison = classifySnapshot(existing, snapshot.products);
+    console.log(JSON.stringify({ status: 'reconciliation_preview_complete', provider: 'ads4u', connection: 'direct', database_written: false, snapshot_complete_candidate: true, staged: existing.length, incoming: snapshot.products.length, categories: snapshot.details.category_count, added: comparison.added.length, removed: comparison.removed.length, changed: comparison.changed.length, unchanged: comparison.unchanged.length, added_ids: comparison.added.map((item) => item.external_product_id), removed_ids: comparison.removed.map((item) => item.external_product_id), changed_ids: comparison.changed.map((item) => item.external_product_id), publication_state: 'internal_unpublished', live_purchase_enabled: false }));
+  } else if (previewOnly) {
     if (!['rexzy', 'ads4u'].includes(selectedArg)) throw new Error('Read-only provider preview must explicitly select one provider');
     if (selectedArg === 'ads4u') {
       const client = new Ads4uReadClient(config);
@@ -320,7 +363,7 @@ try {
       const result = providerCode === 'rexzy' ? await sync('rexzy', fetchRexzy) : await sync('ads4u', fetchAds4u);
       results.push({ provider: providerCode, status: 'succeeded', ...result });
     } catch (error) {
-      const diagnostic = error instanceof ProviderReadError ? error.code : typeof error?.code === 'string' ? error.code : error?.name === 'ZodError' ? 'invalid_provider_response' : 'catalog_sync_failed';
+      const diagnostic = catalogErrorCode(error);
       results.push({ provider: providerCode, status: 'failed', code: diagnostic });
       process.exitCode = 1;
     }

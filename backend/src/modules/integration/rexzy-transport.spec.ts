@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { ProviderReadError } from './provider-contracts.js';
-import { createRexzyTransport } from './rexzy-transport.js';
+import { classifyRexzyTransportFailure, createRexzyTransport } from './rexzy-transport.js';
 
 describe('Rexzy SOCKS5 transport', () => {
   it('fails closed without the approved proxy and never falls back to direct fetch', async () => {
@@ -18,5 +18,9 @@ describe('Rexzy SOCKS5 transport', () => {
     expect(() => createRexzyTransport('socks5h://user:secret@127.0.0.1:1080')).toThrow(ProviderReadError);
     expect(() => createRexzyTransport('socks5://127.0.0.1:1080')).toThrow(ProviderReadError);
     expect(() => createRexzyTransport('socks5h://0.0.0.0:1080')).toThrow(ProviderReadError);
+  });
+
+  it('classifies the loopback listener being down as proxy unavailable', () => {
+    expect(classifyRexzyTransportFailure(new Error('connect ECONNREFUSED 127.0.0.1:1080'))).toMatchObject({ code: 'proxy_unavailable' });
   });
 });

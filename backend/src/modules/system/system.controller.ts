@@ -24,6 +24,13 @@ export class SystemController {
     return rows.filter((row) => !secretKey.test(row.key));
   }
 
+  @Get('languages')
+  @UseGuards(SessionAuthGuard, PermissionGuard)
+  @RequirePermissions('system.settings.read')
+  languages() {
+    return this.prisma.masterLanguages.findMany({ select: { id: true, locale: true, name: true, native_name: true, active: true, updated_at: true }, orderBy: { locale: 'asc' } });
+  }
+
   @Patch('settings/:key')
   @UseGuards(SessionAuthGuard, PermissionGuard)
   @RequirePermissions('system.settings.update')
