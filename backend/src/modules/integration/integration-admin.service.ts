@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException, ServiceUnavailableException } from '@nestjs/common';
+import { Inject, Injectable, NotFoundException, ServiceUnavailableException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { PrismaService } from '../../infrastructure/database/prisma.service.js';
 import { Ads4uReadClient } from './ads4u-read-client.js';
@@ -14,7 +14,7 @@ export class IntegrationAdminService {
   private readonly rexzy: RexzyReadClient;
   private readonly ads4u: Ads4uReadClient;
 
-  constructor(private readonly prisma: PrismaService, private readonly config: ConfigService) {
+  constructor(private readonly prisma: PrismaService, @Inject(ConfigService) private readonly config: ConfigService) {
     this.rexzy = new RexzyReadClient(config);
     this.ads4u = new Ads4uReadClient(config);
   }

@@ -60,5 +60,7 @@ describe('environment security validation', () => {
     expect(environmentSchema.safeParse({ ...validEnvironment(), DYNAMIC_INPUT_ENCRYPTION_KEY: key }).success).toBe(true);
     expect(environmentSchema.safeParse({ ...validEnvironment(), DYNAMIC_INPUT_ENCRYPTION_KEY: validEnvironment().MFA_ENCRYPTION_KEY }).success).toBe(false);
     expect(environmentSchema.safeParse({ ...validEnvironment(), LIVE_PURCHASE_ENABLED: 'true' }).success).toBe(false);
+    expect(environmentSchema.safeParse(validEnvironment()).data?.BYSHOP_LIVE_PURCHASE_ENABLED).toBe(false);
+    expect(environmentSchema.safeParse({ ...validEnvironment(), BYSHOP_LIVE_PURCHASE_ENABLED: 'true' }).success).toBe(false);
   });
 });

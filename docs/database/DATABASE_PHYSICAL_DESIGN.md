@@ -291,8 +291,12 @@ The owner-approved baseline has been applied through `prisma migrate deploy`. Ca
 - [ ] Resolve identity, order, provider, wallet/ledger, payment and audit policy questions without duplicating current persisted truth.
 - [x] Encode SQL types, nullability, defaults, PK/FK, unique/check rules, index predicates and referential actions in Prisma and the initial migration; verify them against the Aiven PostgreSQL catalog after migration.
 - [x] Representative EXPLAIN/performance work is `SKIPPED_BY_OWNER` for direct Aiven development; no performance claim is made.
-- [x] Implement the owner-approved 17-schema / 130-table inventory without adding the optional models in §7. The V49 completeness gaps and policy dependencies in §7 remain explicit follow-up design questions; API compatibility mapping and reference/demo seed ownership are also not implemented here.
+- [x] Implement the initial owner-approved 17-schema / 130-table baseline. Phase 09 later added Loyalty, referral, check-in, SEO and Legal models through the reviewed additive migration recorded below; defaults keep programs inactive and legal content unpublished.
 - [x] Run the approved Prisma migration directly on Aiven; inspect catalog metadata, ownership, permissions, migration status and verify `public.newtable` is unchanged.
 - [x] Smoke test the compiled NestJS runtime against Aiven with the Development-only `masteradmin` exception; verified TLS and `/health/database`, pool max configured to 3.
 - [x] Local PostgreSQL, Docker rehearsal, local CRUD, concurrency, load, performance and destructive acceptance are `SKIPPED_BY_OWNER` for direct Aiven development.
 - [x] Confirmed a managed recovery point before migration. Restore and destructive recovery testing remain skipped; do not test against active Aiven.
+
+## Phase 09 additive migration
+
+`20261226120000_phase09_engagement_seo_legal` was reviewed as additive DDL: it creates only new tables/indexes/constraints and adds one nullable `identity.user_consents.legal_document_version_id` FK/index. It contains no destructive DDL, data seed or provider call. Before applying, Aiven `socialone-postgres` was RUNNING, its latest managed backup was `2026-12-25T10:26:13.813241Z`, and Prisma showed this as the only unapplied migration. `prisma migrate deploy` then reported the migration applied successfully, and a post-apply `prisma migrate status` confirmed the schema is up to date. Restore was not tested and no test records were written.
