@@ -52,6 +52,11 @@ export const environmentSchema = z.object({
   REXZY_API_BASE_URL: optionalHttpsUrl('rexzy.app', '/api/v1').default('https://rexzy.app/api/v1'),
   REXZY_API_KEY: optionalString,
   REXZY_API_ENABLED: z.enum(['true', 'false']).default('false').transform((value) => value === 'true'),
+  REXZY_PROXY_ENABLED: z.enum(['true', 'false']).default('false').transform((value) => value === 'true'),
+  REXZY_PROXY_URL: z.preprocess((value) => value === '' ? undefined : value, z.string().url().refine((value) => {
+    const url = new URL(value);
+    return url.protocol === 'socks5h:' && url.hostname === '127.0.0.1' && url.port === '1080' && !url.username && !url.password && ['', '/'].includes(url.pathname) && !url.search && !url.hash;
+  }, 'Rexzy proxy must use the approved loopback SOCKS5 remote-DNS endpoint').optional()),
   REXZY_API_AUTH: z.literal('bearer').default('bearer'),
   REXZY_REQUESTS_PER_MINUTE: z.coerce.number().int().min(1).max(60).default(30),
   REXZY_REQUEST_TIMEOUT_MS: z.coerce.number().int().min(1000).max(60000).default(15000),
@@ -79,6 +84,8 @@ export const environmentSchema = z.object({
     context.addIssue({ code: 'custom', path: ['DIGITAL_DELIVERY_ENCRYPTION_KEY'], message: 'Encrypted stock import requires a separate digital delivery key' });
   }
   if (environment.REXZY_API_ENABLED && !environment.REXZY_API_KEY) context.addIssue({ code: 'custom', path: ['REXZY_API_KEY'], message: 'Rexzy read API cannot be enabled without a local API key' });
+  if (environment.REXZY_API_ENABLED && !environment.REXZY_PROXY_ENABLED) context.addIssue({ code: 'custom', path: ['REXZY_PROXY_ENABLED'], message: 'Rexzy API requires the approved static-egress proxy; direct fallback is disabled' });
+  if (environment.REXZY_PROXY_ENABLED && !environment.REXZY_PROXY_URL) context.addIssue({ code: 'custom', path: ['REXZY_PROXY_URL'], message: 'Rexzy proxy URL is required when proxy transport is enabled' });
   if (environment.ADS4U_API_ENABLED && !environment.ADS4U_API_KEY) context.addIssue({ code: 'custom', path: ['ADS4U_API_KEY'], message: 'ADS4U read API cannot be enabled without a local API key' });
   if (environment.LIVE_PURCHASE_ENABLED) context.addIssue({ code: 'custom', path: ['LIVE_PURCHASE_ENABLED'], message: 'Live provider purchases are disabled in this development phase' });
   const smtpValues = [environment.SMTP_HOST, environment.SMTP_PORT, environment.SMTP_USER, environment.SMTP_PASSWORD, environment.SMTP_FROM];

@@ -36,6 +36,9 @@ export class CatalogController {
   @Get('admin/products') @UseGuards(SessionAuthGuard, PermissionGuard) @RequirePermissions('catalog.manage')
   adminProducts(@Query() query: unknown) { return this.service.adminProducts(query); }
 
+  @Get('admin/variants') @UseGuards(SessionAuthGuard, PermissionGuard) @RequirePermissions('catalog.manage')
+  adminVariants(@Query() query: unknown) { return this.service.adminVariants(query); }
+
   @Post('products/:id/archive') @UseGuards(SessionAuthGuard, PermissionGuard) @RequirePermissions('catalog.manage')
   archive(@Req() req: RequestWithUser, @Param('id') id: string) { return this.service.archiveProduct(id, req.user.id, req.requestId, req.correlationId); }
 

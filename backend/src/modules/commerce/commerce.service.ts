@@ -315,6 +315,12 @@ export class CommerceService {
     return { data: data.map((order) => ({ ...order, subtotal_minor: order.subtotal_minor.toString(), discount_minor: order.discount_minor.toString(), total_minor: order.total_minor.toString() })), total, page, pageSize };
   }
 
+  async adminOrder(orderId: string) {
+    const order = await this.prisma.commerceOrders.findUnique({ where: { id: orderId }, select: { id: true, order_number: true, user_id: true, market_id: true, status: true, currency_code: true, subtotal_minor: true, discount_minor: true, total_minor: true, created_at: true, completed_at: true, fromCommerceOrderItemsOrderId: { orderBy: { id: 'asc' }, select: { id: true, canonical_id: true, product_name_snapshot: true, variant_name_snapshot: true, quantity: true, unit_price_minor: true, discount_minor: true, line_total_minor: true, currency_code: true, metadata_redacted: true } }, fromCommerceOrderStatusHistoryOrderId: { orderBy: { created_at: 'asc' }, select: { old_status: true, new_status: true, reason: true, created_at: true } } } });
+    if (!order) throw new NotFoundException('Order not found');
+    return { ...order, subtotal_minor: order.subtotal_minor.toString(), discount_minor: order.discount_minor.toString(), total_minor: order.total_minor.toString(), fromCommerceOrderItemsOrderId: order.fromCommerceOrderItemsOrderId.map((item) => ({ ...item, unit_price_minor: item.unit_price_minor.toString(), discount_minor: item.discount_minor.toString(), line_total_minor: item.line_total_minor.toString() })) };
+  }
+
   async adminOrderStatus(orderId: string, status: string, actorUserId: string, reason: string) {
     return this.prisma.$transaction(async (tx) => {
       await tx.$queryRaw`SELECT id FROM commerce.orders WHERE id = ${orderId}::uuid FOR UPDATE`;

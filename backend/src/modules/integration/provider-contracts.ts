@@ -48,7 +48,8 @@ export const ADS4U_OPERATION_CONTRACTS = [
 export type ProviderReadErrorCode =
   | 'disabled' | 'credential_missing' | 'credential_invalid' | 'commercial_use_unapproved'
   | 'restricted_read_disabled' | 'ip_not_set' | 'ip_not_allowed' | 'insufficient_scope'
-  | 'timeout' | 'rate_limited' | 'upstream_unavailable' | 'http_error' | 'invalid_response';
+  | 'timeout' | 'rate_limited' | 'upstream_unavailable' | 'http_error' | 'invalid_response'
+  | 'proxy_unavailable' | 'tls_failure' | 'network_failure';
 
 export class ProviderReadError extends Error {
   constructor(readonly code: ProviderReadErrorCode, readonly requestId?: string, readonly retryAfterSeconds?: number) {
@@ -128,7 +129,7 @@ export async function providerJson<T>(request: ProviderReadTransport, url: URL, 
       let classified: ProviderReadError;
       if (error instanceof ProviderReadError) classified = error;
       else if (error instanceof DOMException && error.name === 'TimeoutError') classified = new ProviderReadError('timeout');
-      else classified = new ProviderReadError('http_error');
+      else classified = new ProviderReadError('network_failure');
 
       const retryable = classified.code === 'timeout' || classified.code === 'rate_limited' || classified.code === 'upstream_unavailable';
       if (!retryable || attempt >= maxAttempts) throw classified;
