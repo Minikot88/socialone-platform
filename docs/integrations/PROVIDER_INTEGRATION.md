@@ -39,3 +39,5 @@ Rexzy's 24 contract entries are 18 GET and 6 POST. The 18 GET entries are implem
 - Redis/BullMQ: `backend/.env` has a local loopback Redis URL. A read-only PING returned `not_running`; do not start Docker. Provider-sync, status-sync, order-processing, outbox and reconciliation workers remain disabled until a real authorized Redis runtime is available.
 
 References: [24Term Provider Specification](../../references/providers/24TERM_PROVIDER_SPECIFICATION.md) is retained as legacy history; it is not active routing evidence.
+
+Phase 09 owner-authorized Aiven update: Rexzy remains read-only. The stored 73-product snapshot has 73 draft/unpublished canonical products, 863 positive-quantity inactive variants and 863 pending/inactive provider mappings. Six unavailable zero-amount provider choices remain unmapped. Draft mobile phone input schemas reference the verified phone format; game server requirements remain unresolved. Seven markets exist but remain disabled. There are no canonical retail prices, category links or brand links. ADS4U remains staged/internal-only, with no canonical mapping or public catalog data.
