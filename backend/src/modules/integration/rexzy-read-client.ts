@@ -33,13 +33,21 @@ export class RexzyReadClient {
     if (auth !== 'bearer') throw new ProviderReadError('invalid_response');
     const minimumInterval = Math.ceil(60_000 / this.config.get<number>('REXZY_REQUESTS_PER_MINUTE', 30));
     const task = this.requestQueue.then(async () => {
-      const wait = Math.max(0, this.nextRequestAt - Date.now());
-      if (wait) await new Promise((resolve) => setTimeout(resolve, wait));
-      this.nextRequestAt = Date.now() + minimumInterval;
-      return providerJson(this.request, url, { method: 'GET', redirect: 'error', headers: { accept: 'application/json', authorization: `Bearer ${key}` } }, (body) => {
+      const throttledRequest: ProviderReadTransport = async (requestUrl, init) => {
+        const wait = Math.max(0, this.nextRequestAt - Date.now());
+        if (wait) await new Promise((resolve) => setTimeout(resolve, wait));
+        this.nextRequestAt = Date.now() + minimumInterval;
+        return this.request(requestUrl, init);
+      };
+      return providerJson(throttledRequest, url, { method: 'GET', redirect: 'error', headers: { accept: 'application/json', authorization: `Bearer ${key}` } }, (body) => {
       const result = envelope.safeParse(body);
       if (!result.success) throw new ProviderReadError('invalid_response');
       return parse(result.data.data);
+      }, {
+        timeoutMs: this.config.get<number>('REXZY_REQUEST_TIMEOUT_MS', 15_000),
+        maxAttempts: this.config.get<number>('REXZY_READ_MAX_ATTEMPTS', 3),
+        baseDelayMs: this.config.get<number>('REXZY_READ_RETRY_BASE_DELAY_MS', 500),
+        maxDelayMs: this.config.get<number>('REXZY_READ_RETRY_MAX_DELAY_MS', 5000),
       });
     });
     this.requestQueue = task.then(() => undefined, () => undefined);
@@ -89,13 +97,21 @@ export class RexzyReadClient {
     if (auth !== 'bearer') throw new ProviderReadError('invalid_response');
     const minimumInterval = Math.ceil(60_000 / this.config.get<number>('REXZY_REQUESTS_PER_MINUTE', 30));
     const task = this.requestQueue.then(async () => {
-      const wait = Math.max(0, this.nextRequestAt - Date.now());
-      if (wait) await new Promise((resolve) => setTimeout(resolve, wait));
-      this.nextRequestAt = Date.now() + minimumInterval;
-      return providerJson(this.request, url, { method: 'GET', redirect: 'error', headers: { accept: 'application/json', authorization: `Bearer ${key}` } }, (body) => {
+      const throttledRequest: ProviderReadTransport = async (requestUrl, init) => {
+        const wait = Math.max(0, this.nextRequestAt - Date.now());
+        if (wait) await new Promise((resolve) => setTimeout(resolve, wait));
+        this.nextRequestAt = Date.now() + minimumInterval;
+        return this.request(requestUrl, init);
+      };
+      return providerJson(throttledRequest, url, { method: 'GET', redirect: 'error', headers: { accept: 'application/json', authorization: `Bearer ${key}` } }, (body) => {
         const result = envelope.safeParse(body);
         if (!result.success) throw new ProviderReadError('invalid_response');
         return parse(result.data.data);
+      }, {
+        timeoutMs: this.config.get<number>('REXZY_REQUEST_TIMEOUT_MS', 15_000),
+        maxAttempts: this.config.get<number>('REXZY_READ_MAX_ATTEMPTS', 3),
+        baseDelayMs: this.config.get<number>('REXZY_READ_RETRY_BASE_DELAY_MS', 500),
+        maxDelayMs: this.config.get<number>('REXZY_READ_RETRY_MAX_DELAY_MS', 5000),
       });
     });
     this.requestQueue = task.then(() => undefined, () => undefined);

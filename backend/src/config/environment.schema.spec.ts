@@ -15,6 +15,16 @@ describe('environment security validation', () => {
     expect(parsed.SMTP_HOST).toBeUndefined();
   });
 
+  it('bounds Rexzy read timeout, retries and backoff configuration', () => {
+    const parsed = environmentSchema.parse(validEnvironment());
+    expect(parsed.REXZY_REQUEST_TIMEOUT_MS).toBe(15000);
+    expect(parsed.REXZY_READ_MAX_ATTEMPTS).toBe(3);
+    expect(parsed.REXZY_READ_RETRY_BASE_DELAY_MS).toBe(500);
+    expect(parsed.REXZY_READ_RETRY_MAX_DELAY_MS).toBe(5000);
+    expect(environmentSchema.safeParse({ ...validEnvironment(), REXZY_READ_MAX_ATTEMPTS: '5' }).success).toBe(false);
+    expect(environmentSchema.safeParse({ ...validEnvironment(), REXZY_REQUEST_TIMEOUT_MS: '70000' }).success).toBe(false);
+  });
+
   it('rejects the development masteradmin exception in production', () => {
     expect(environmentSchema.safeParse({ ...validEnvironment(), NODE_ENV: 'production' }).success).toBe(false);
   });
