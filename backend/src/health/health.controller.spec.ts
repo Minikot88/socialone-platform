@@ -11,6 +11,8 @@ describe('API foundation health endpoint', () => {
     vi.stubEnv('DATABASE_URL', 'postgresql://masteradmin:test-only@127.0.0.1:5432/socialone_db');
     vi.stubEnv('DATABASE_SSL_MODE', 'disable');
     vi.stubEnv('MFA_ENCRYPTION_KEY', 'A'.repeat(43));
+    vi.stubEnv('REXZY_PROXY_ENABLED', 'true');
+    vi.stubEnv('REXZY_PROXY_URL', 'socks5h://127.0.0.1:1080');
     const { AppModule } = await import('../app.module.js');
     const moduleRef = await Test.createTestingModule({ imports: [AppModule] })
       .overrideProvider(PrismaService)

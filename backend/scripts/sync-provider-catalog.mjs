@@ -13,6 +13,7 @@ import { clearRexzySyncCheckpoint, loadRexzySyncCheckpoint, rexzyCatalogFingerpr
 
 if (process.env.SOCIALONE_PROVIDER_CATALOG_IMPORT_APPROVED !== 'true') throw new Error('Provider catalog import requires the owner-approved local execution flag');
 const verifyIdempotency = process.argv.includes('--verify-idempotency');
+const previewOnly = process.argv.includes('--preview');
 const app = await NestFactory.createApplicationContext(AppModule, { logger: false });
 const prisma = app.get(PrismaService);
 const config = app.get(ConfigService);
@@ -20,6 +21,12 @@ const rexzyCheckpointPath = fileURLToPath(new URL('../.local-cache/provider-sync
 
 function digest(payload) {
   return createHash('sha256').update(JSON.stringify(payload)).digest();
+}
+
+function stableJson(value) {
+  if (Array.isArray(value)) return `[${value.map(stableJson).join(',')}]`;
+  if (value && typeof value === 'object') return `{${Object.keys(value).sort().map((key) => `${JSON.stringify(key)}:${stableJson(value[key])}`).join(',')}}`;
+  return JSON.stringify(value);
 }
 
 function decimalKey(value) {
@@ -153,10 +160,17 @@ async function persistSnapshot(providerCode, accountId, snapshot, details) {
     const result = await prisma.$transaction(async (tx) => {
       await tx.$executeRawUnsafe('SELECT pg_advisory_xact_lock(hashtext($1))', `socialone-provider-catalog:${providerCode}:${accountId}`);
       const ids = snapshot.map((item) => item.external_product_id);
-      const prior = await tx.integrationProviderProducts.findMany({ where: { provider_account_id: accountId, external_product_id: { in: ids } }, select: { id: true, external_product_id: true } });
-      const priorByExternalId = new Map(prior.map((row) => [row.external_product_id, row.id]));
+      const prior = await tx.integrationProviderProducts.findMany({ where: { provider_account_id: accountId, external_product_id: { in: ids } }, select: { id: true, external_product_id: true, name: true, source_payload_redacted: true } });
+      const priorByExternalId = new Map(prior.map((row) => [row.external_product_id, row]));
       const creates = snapshot.filter((item) => !priorByExternalId.has(item.external_product_id));
-      const updates = snapshot.filter((item) => priorByExternalId.has(item.external_product_id));
+      const updates = snapshot.filter((item) => {
+        const previous = priorByExternalId.get(item.external_product_id);
+        return previous && (previous.name !== item.name || stableJson(previous.source_payload_redacted) !== stableJson(item.payload));
+      });
+      const unchanged = snapshot.filter((item) => {
+        const previous = priorByExternalId.get(item.external_product_id);
+        return previous && previous.name === item.name && stableJson(previous.source_payload_redacted) === stableJson(item.payload);
+      });
       for (let offset = 0; offset < creates.length; offset += 250) {
         const chunk = creates.slice(offset, offset + 250);
         await tx.integrationProviderProducts.createMany({ data: chunk.map((item) => ({ provider_account_id: accountId, external_product_id: item.external_product_id, name: item.name, source_payload_redacted: item.payload, sync_state: 'staged', last_seen_run_id: run.id })), skipDuplicates: true });
@@ -176,11 +190,16 @@ async function persistSnapshot(providerCode, accountId, snapshot, details) {
           JSON.stringify(chunk), accountId, run.id,
         );
       }
-      const syncItems = snapshot.map((item) => ({ sync_run_id: run.id, external_id: item.external_product_id, entity_type: 'provider_product', outcome: priorByExternalId.has(item.external_product_id) ? 'updated' : 'inserted', record_digest: digest(item.payload) }));
+      for (let offset = 0; offset < unchanged.length; offset += 500) {
+        const externalIds = unchanged.slice(offset, offset + 500).map((item) => item.external_product_id);
+        await tx.integrationProviderProducts.updateMany({ where: { provider_account_id: accountId, external_product_id: { in: externalIds } }, data: { last_seen_run_id: run.id } });
+      }
+      const updatedIds = new Set(updates.map((item) => item.external_product_id));
+      const syncItems = snapshot.map((item) => ({ sync_run_id: run.id, external_id: item.external_product_id, entity_type: 'provider_product', outcome: !priorByExternalId.has(item.external_product_id) ? 'inserted' : updatedIds.has(item.external_product_id) ? 'updated' : 'unchanged', record_digest: digest(item.payload) }));
       for (let offset = 0; offset < syncItems.length; offset += 500) await tx.integrationProviderSyncItems.createMany({ data: syncItems.slice(offset, offset + 500), skipDuplicates: true });
       const packageData = providerCode === 'rexzy' ? await syncRexzyPackageData(tx, accountId, run.id, snapshot, new Date()) : { provider_variants_created: 0, provider_variants: 0, provider_prices_created: 0, provider_price_history_created: 0, provider_prices_refreshed: 0, unpriced_choices: 0 };
       await tx.integrationProviderSyncRuns.update({ where: { id: run.id }, data: { status: 'succeeded', complete_snapshot: true, items_seen: snapshot.length, finished_at: new Date() } });
-      return { created: creates.length, updated: updates.length, provider_products: snapshot.length, ...packageData };
+      return { created: creates.length, updated: updates.length, unchanged: unchanged.length, provider_products: snapshot.length, ...packageData };
     }, { isolationLevel: 'Serializable', maxWait: 5000, timeout: 120000 });
     return { provider: providerCode, run_id: run.id, ...details, ...result, mappings_created: 0 };
   } catch (error) {
@@ -250,12 +269,41 @@ async function sync(providerCode, fetchSnapshot) {
   }
   const second = await persistSnapshot(providerCode, accountId, snapshot.products, snapshot.details);
   if (providerCode === 'rexzy') await clearRexzySyncCheckpoint(rexzyCheckpointPath);
-  return { ...first, idempotency_replay: { created: second.created, updated: second.updated, provider_products: second.provider_products, provider_variants_created: second.provider_variants_created, provider_prices_created: second.provider_prices_created, provider_price_history_created: second.provider_price_history_created }, duplicate_provider_products_after_replay: second.created !== 0 || second.provider_variants_created !== 0 || second.provider_prices_created !== 0 };
+  return { ...first, idempotency_replay: { created: second.created, updated: second.updated, unchanged: second.unchanged, provider_products: second.provider_products, provider_variants_created: second.provider_variants_created, provider_prices_created: second.provider_prices_created, provider_price_history_created: second.provider_price_history_created }, duplicate_provider_products_after_replay: second.created !== 0 || second.updated !== 0 || second.provider_variants_created !== 0 || second.provider_prices_created !== 0 };
 }
 
 try {
   const selectedArg = process.argv.find((arg) => arg.startsWith('--provider='))?.slice('--provider='.length) ?? 'all';
-  if (process.argv.includes('--finalize-staged-rexzy')) {
+  if (previewOnly) {
+    if (!['rexzy', 'ads4u'].includes(selectedArg)) throw new Error('Read-only provider preview must explicitly select one provider');
+    if (selectedArg === 'ads4u') {
+      const client = new Ads4uReadClient(config);
+      let balanceCheck;
+      try {
+        const balance = await client.balance();
+        balanceCheck = { status: 'passed', currency: balance.currency };
+      } catch (error) {
+        balanceCheck = { status: 'failed', code: error instanceof ProviderReadError ? error.code : 'provider_read_failed' };
+      }
+      const snapshot = await fetchAds4u();
+      console.log(JSON.stringify({ status: balanceCheck.status === 'passed' ? 'internal_read_preview_complete' : 'internal_read_preview_partial', provider: 'ads4u', connection: 'direct', balance_check: balanceCheck, services: snapshot.products.length, categories: snapshot.details.category_count, currency: 'not_verified', rate_unit: 'not_verified', publication_state: 'internal_unpublished', database_written: false, commercial_use_approved: false, live_purchase_enabled: false }));
+    } else {
+    const balanceClient = new RexzyReadClient(config);
+    const balanceChecks = [];
+    for (const system of ['game-topup', 'mobile-topup', 'cash-card']) {
+      try {
+        const result = await balanceClient.balance(system);
+        balanceChecks.push({ system, status: 'passed', currency: result.currency });
+      } catch (error) {
+        balanceChecks.push({ system, status: 'failed', code: error instanceof ProviderReadError ? error.code : 'provider_read_failed' });
+      }
+    }
+    const snapshot = await fetchRexzy();
+    const choices = snapshot.products.flatMap((product) => product.payload.packages ?? []);
+    const priced = choices.filter((choice) => decimalIsPositive(choice.amount) && decimalIsPositive(choice.provider_cost) && isProviderCostRepresentable(choice.provider_cost));
+    console.log(JSON.stringify({ status: balanceChecks.every((item) => item.status === 'passed') ? 'read_only_preview_complete' : 'read_only_preview_partial', provider: 'rexzy', balance_checks: balanceChecks, systems: snapshot.details.systems, currency: snapshot.details.currency, provider_products: snapshot.products.length, package_choices: choices.length, provider_prices: priced.length, invalid_or_unavailable_choices: choices.length - priced.length, product_ids_unique: new Set(snapshot.products.map((item) => item.external_product_id)).size === snapshot.products.length, database_written: false, live_purchase_enabled: false }));
+    }
+  } else if (process.argv.includes('--finalize-staged-rexzy')) {
     const accountId = await accountFor('rexzy');
     const lastRun = await prisma.integrationProviderSyncRuns.findFirst({ where: { provider_account_id: accountId, sync_type: 'catalog', status: 'succeeded', complete_snapshot: true }, orderBy: { finished_at: 'desc' }, select: { id: true, finished_at: true } });
     if (!lastRun?.finished_at) throw new Error('No successful Rexzy catalog snapshot is available to finalize');

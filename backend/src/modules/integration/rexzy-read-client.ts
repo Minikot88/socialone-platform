@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import type { ConfigService } from '@nestjs/config';
 import { ProviderReadError, providerJson, type ProviderReadTransport, type ReadProviderSystem } from './provider-contracts.js';
+import { createRexzyTransport } from './rexzy-transport.js';
 
 const envelope = z.object({ success: z.literal(true), data: z.unknown(), request_id: z.string().optional() });
 const balanceSchema = z.object({ balance: z.union([z.string(), z.number()]), currency: z.string().length(3) }).passthrough();
@@ -16,8 +17,11 @@ export type RexzyProductList = z.infer<typeof productListSchema>;
 export class RexzyReadClient {
   private nextRequestAt = 0;
   private requestQueue: Promise<unknown> = Promise.resolve();
+  private readonly request: ProviderReadTransport;
 
-  constructor(private readonly config: ConfigService, private readonly request: ProviderReadTransport = fetch) {}
+  constructor(private readonly config: ConfigService, request?: ProviderReadTransport) {
+    this.request = request ?? createRexzyTransport(this.config.get<boolean>('REXZY_PROXY_ENABLED') ? this.config.get<string>('REXZY_PROXY_URL') : undefined);
+  }
 
   private endpoint(path: string) {
     if (!this.config.get<boolean>('REXZY_API_ENABLED')) throw new ProviderReadError('disabled');

@@ -25,6 +25,15 @@ describe('environment security validation', () => {
     expect(environmentSchema.safeParse({ ...validEnvironment(), REXZY_REQUEST_TIMEOUT_MS: '70000' }).success).toBe(false);
   });
 
+  it('requires the approved loopback SOCKS5 remote-DNS proxy whenever Rexzy reads are enabled', () => {
+    const rexzyEnabled = { ...validEnvironment(), REXZY_API_ENABLED: 'true', REXZY_API_KEY: 'present' };
+    expect(environmentSchema.safeParse(rexzyEnabled).success).toBe(false);
+    expect(environmentSchema.safeParse({ ...rexzyEnabled, REXZY_PROXY_ENABLED: 'true' }).success).toBe(false);
+    expect(environmentSchema.safeParse({ ...rexzyEnabled, REXZY_PROXY_ENABLED: 'true', REXZY_PROXY_URL: 'socks5h://127.0.0.1:1080' }).success).toBe(true);
+    expect(environmentSchema.safeParse({ ...rexzyEnabled, REXZY_PROXY_ENABLED: 'true', REXZY_PROXY_URL: 'socks5://127.0.0.1:1080' }).success).toBe(false);
+    expect(environmentSchema.safeParse({ ...rexzyEnabled, REXZY_PROXY_ENABLED: 'true', REXZY_PROXY_URL: 'socks5h://0.0.0.0:1080' }).success).toBe(false);
+  });
+
   it('rejects the development masteradmin exception in production', () => {
     expect(environmentSchema.safeParse({ ...validEnvironment(), NODE_ENV: 'production' }).success).toBe(false);
   });

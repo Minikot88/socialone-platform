@@ -69,6 +69,16 @@ export class CatalogService {
     return { data, page: query.page, pageSize: query.pageSize, total };
   }
 
+  async adminVariants(raw: unknown) {
+    const query = z.object({ page: z.coerce.number().int().min(1).default(1), pageSize: z.coerce.number().int().min(1).max(100).default(25), q: z.string().trim().max(120).optional(), productType: z.enum(['game', 'social_service', 'gear', 'membership', 'mobile', 'prepaid']).optional(), status: z.enum(['active', 'inactive', 'retired']).optional() }).strict().parse(raw);
+    const where: Prisma.CatalogProductVariantsWhereInput = { ...(query.status ? { status: query.status } : {}), ...(query.q ? { OR: [{ name: { contains: query.q, mode: 'insensitive' as const } }, { sku: { contains: query.q, mode: 'insensitive' as const } }, { relatedProductId: { name: { contains: query.q, mode: 'insensitive' as const } } }] } : {}), relatedProductId: { product_type: query.productType ?? 'game' } };
+    const [data, total] = await this.prisma.$transaction([
+      this.prisma.catalogProductVariants.findMany({ where, skip: (query.page - 1) * query.pageSize, take: query.pageSize, orderBy: [{ relatedProductId: { name: 'asc' } }, { sort_order: 'asc' }], select: { id: true, product_id: true, sku: true, name: true, quantity: true, unit_id: true, fulfillment_mode: true, status: true, sort_order: true, relatedProductId: { select: { name: true, product_type: true } }, fromCatalogPricesVariantId: { where: { effective_from: { lte: new Date() }, OR: [{ effective_until: null }, { effective_until: { gt: new Date() } }] }, orderBy: { effective_from: 'desc' }, take: 1, select: { currency_code: true, retail_minor: true } } } }),
+      this.prisma.catalogProductVariants.count({ where }),
+    ]);
+    return { data: data.map((variant) => ({ ...variant, quantity: variant.quantity.toString(), fromCatalogPricesVariantId: variant.fromCatalogPricesVariantId.map((price) => ({ ...price, retail_minor: price.retail_minor.toString() })) })), total, page: query.page, pageSize: query.pageSize };
+  }
+
   async unlinkProduct(productId: string, kind: 'category' | 'image' | 'tag', linkId: string, actorId: string, requestId?: string, correlationId?: string) {
     uuid.parse(productId);
     uuid.parse(linkId);

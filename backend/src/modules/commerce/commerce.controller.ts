@@ -47,6 +47,8 @@ export class CommerceController {
 
   @Get('admin/orders') @UseGuards(PermissionGuard) @RequirePermissions('commerce.orders.read')
   adminOrders(@Query(new ZodValidationPipe(pageSchema)) query: z.infer<typeof pageSchema>) { return this.commerce.adminOrders(query); }
+  @Get('admin/orders/:orderId') @UseGuards(PermissionGuard) @RequirePermissions('commerce.orders.read')
+  adminOrder(@Param('orderId') orderId: string) { return this.commerce.adminOrder(orderId); }
   @Patch('admin/orders/:orderId/status') @UseGuards(PermissionGuard) @RequirePermissions('commerce.orders.manage')
   updateOrderStatus(@Req() req: UserRequest, @Param('orderId') orderId: string, @Body(new ZodValidationPipe(orderStatusSchema)) body: z.infer<typeof orderStatusSchema>) { return this.commerce.adminOrderStatus(orderId, body.status, req.user.id, body.reason); }
   @Get('admin/dashboard') @UseGuards(PermissionGuard) @RequirePermissions('reports.read')
