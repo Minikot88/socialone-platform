@@ -336,22 +336,22 @@
   },
   {
     "id": 68,
-    "route": "/policies",
+    "route": "/policies/terms",
     "coverage": "candidate"
   },
   {
     "id": 69,
-    "route": "/policies",
+    "route": "/policies/privacy",
     "coverage": "candidate"
   },
   {
     "id": 70,
-    "route": "/policies",
+    "route": "/policies/refunds",
     "coverage": "candidate"
   },
   {
     "id": 71,
-    "route": "/policies",
+    "route": "/offers/gear#affiliate-disclosure",
     "coverage": "candidate"
   },
   {
@@ -511,8 +511,8 @@
   },
   {
     "id": 103,
-    "route": null,
-    "coverage": "missing"
+    "route": "/wishlist",
+    "coverage": "candidate"
   },
   {
     "id": 104,

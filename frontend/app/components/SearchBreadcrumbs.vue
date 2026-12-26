@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 import { localeCode, localizedPath, stripLocale } from '../i18n'
 import { usePublicData } from '../public-data'
+import { businessCopyKey } from '../features/support/services/business-content'
 
 const route = useRoute()
 const router = useRouter()
@@ -25,6 +26,12 @@ const hasNavigableRoute = (path: string) => {
 const crumbs = computed(() => stripLocale(route.path).split('/').filter(Boolean).map((part, index, all) => {
   const path = '/' + all.slice(0, index + 1).join('/')
   if (markets[path]) return { path, label: t('common.' + markets[path]), linked: true }
+  if (path === '/policies') return { path, label: t('businessPages.001'), linked: hasNavigableRoute(path) }
+  const businessKey = businessCopyKey(path.slice(1))
+  if (businessKey) {
+    const title = snapshot.value?.page === path.slice(1) ? snapshot.value.translation?.title : undefined
+    return { path, label: title || t(`${businessKey}.title`), linked: hasNavigableRoute(path) }
+  }
   const key = routeLabels[part] || 'common.' + part.replace(/-([a-z])/g, (_match, letter: string) => letter.toUpperCase())
   const data = index === all.length - 1 ? snapshot.value : undefined
   const title = data?.guide?.title || data?.detail?.name || data?.detail?.title || data?.translation?.title || data?.heading

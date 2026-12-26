@@ -8,9 +8,9 @@ import pytest
 
 from app.affiliate_categories import _ALIASES, _LABELS, affiliate_category_label
 
-FRONTEND = Path(__file__).resolve().parents[2] / "frontend" / "src"
-LOCALES = FRONTEND / "locales"
-MARKETPLACE = FRONTEND / "pages" / "AffiliateMarketplace.vue"
+FRONTEND = Path(__file__).resolve().parents[2] / "frontend"
+LOCALES = FRONTEND / "i18n" / "locales"
+MARKETPLACE = FRONTEND / "app/features/gaming-gear/pages/AffiliateMarketplace.vue"
 LOCALE_CODES = [
     entry["code"]
     for entry in json.loads((LOCALES / "manifest.json").read_text(encoding="utf-8"))

@@ -7,10 +7,11 @@ const require = createRequire(import.meta.url)
 const { chromium, firefox, webkit } = require(process.env.PLAYWRIGHT_MODULE || resolve(root, '.local-tools/v49-playwright/node_modules/playwright'))
 const targets = JSON.parse(readFileSync(resolve(root, 'frontend/qa/canonical-targets.json'), 'utf8'))
 const inventory = JSON.parse(readFileSync(resolve(root, 'zip/socialone-handoff-v49/docs/screen-inventory.json'), 'utf8')).screens
+const thaiCustomer = JSON.parse(readFileSync(resolve(root, 'frontend/i18n/locales/th/customer.json'), 'utf8'))
 const sizes = [[320,720],[360,800],[390,844],[430,932],[640,900],[641,900],[768,1024],[820,1024],[844,390],[960,720],[961,720],[1024,768],[1180,820],[1181,820],[1440,900],[1920,1080],[2560,1440]]
 const base = process.env.APP_BASE_URL || 'http://127.0.0.1:5176/v4'
 const output = resolve(process.env.APP_QA_OUTPUT || resolve(root, 'frontend/qa-artifacts/nuxt-transition-20261222'))
-const visual = resolve(root, '.local-tools/nuxt-visual-20261222')
+const visual = process.env.APP_QA_OUTPUT ? resolve(output, 'screenshots') : resolve(root, '.local-tools/nuxt-visual-20261222')
 mkdirSync(output, { recursive: true }); mkdirSync(visual, { recursive: true })
 const resultFile = resolve(output, 'layout.jsonl')
 writeFileSync(resultFile, '')
@@ -53,6 +54,7 @@ for (const [engine, type] of Object.entries({ chromium, firefox, webkit })) {
           if (role === 'admin' && !['/admin/game-accounts', '/admin/sync-history', '/admin/product-feeds'].includes(target.route))
             await page.locator('.business-admin, .utility-admin, .affiliate-admin').first().waitFor({ timeout: 8000 })
           if (target.id === 15) await page.getByRole('dialog').waitFor({ timeout: 8000 })
+          if (target.id === 103) await page.locator('.customer-saved-panel').getByText(thaiCustomer.empty, { exact: true }).waitFor({ timeout: 8000 })
         } catch (e) { navigationError = String(e).slice(0, 250) }
         for (const [width, height] of sizes) {
           let state
