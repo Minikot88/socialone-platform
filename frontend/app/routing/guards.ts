@@ -26,7 +26,7 @@ export function installApplicationGuards(router: Router, i18n: ApplicationTransl
   if (!server && !(initialNavigation && snapshot)) {
    const path = stripLocale(to.path).replace(/^\//, '').split('/').map(segment => {
     try { return decodeURIComponent(segment) } catch { return segment }
-   }).join('/')
+   }).join('/').replace(/\/$/, '')
    const kind = path.split('/')[0] || ''
    if (Object.hasOwn(businessPages, path) || ['','games','services','shop','offers','game-accounts','promotions','news','skins','events','help','faq','knowledge','guides','game-guides','payment-guides'].includes(kind)) {
     try {

@@ -16,7 +16,7 @@ def test_local_spa_entry_serves_new_storefront_routes(monkeypatch, tmp_path):
     monkeypatch.setenv('SOCIALONE_HTTP_PORT', '8014')
     connection = SimpleNamespace(scalar=lambda *_: 1)
     monkeypatch.setattr(main.app.state, 'engine', SimpleNamespace(connect=lambda: nullcontext(connection)), raising=False)
-    business_pages = json.loads((main.ROOT / 'frontend/src/business-pages.json').read_text(encoding='utf-8'))
+    business_pages = json.loads((main.ROOT / 'frontend/app/business-pages.json').read_text(encoding='utf-8'))
     paths = [*KNOWLEDGE_PAGES, *('guides/' + slug for slug in KNOWLEDGE), 'policies', *business_pages, 'service-simulation']
     client = TestClient(main.app, base_url='http://127.0.0.1:8014')
 

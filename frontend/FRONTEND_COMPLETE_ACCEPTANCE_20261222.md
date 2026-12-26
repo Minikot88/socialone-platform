@@ -1,5 +1,19 @@
 # SocialOne Frontend Acceptance — 2026-12-22
 
+## ตรวจซ้ำบน Windows — 2026-12-26
+
+ใช้ checkout `D:\git\socialone-platform` บน `main` ที่เริ่มจาก `3d0bed7ad75b6162a8dd22829af319f9a5d4b7af` งานรอบนี้เพิ่ม Nuxt routes ของหน้าข้อมูลธุรกิจและนโยบาย ใช้เนื้อหาที่ผ่านการเผยแพร่จาก public snapshot เดิม แสดงข้อความรอตรวจเมื่อยังไม่มีเนื้อหา และให้ URL ที่ไม่มีอยู่ตอบ HTTP 404 พร้อมหัวข้อหน้าและลิงก์กลับหน้าหลัก หน้า fixture ใช้ `noindex` และไม่ส่ง canonical URL
+
+แก้ canonical candidates 68–71 ให้เข้าหน้าข้อกำหนด ความเป็นส่วนตัว คืนเงิน และส่วนเปิดเผยข้อมูล Affiliate ตามลำดับ เพิ่ม candidate 103 จาก wishlist ที่ว่างจริง รวมเป็น 96 จาก 110 IDs ตรวจพบความต่างของ hierarchy และการนำทางกับ V49 ในการเปรียบเทียบหน้าข้อกำหนดที่ 390 พิกเซล ผลตรวจ layout จึงยังไม่ครอบคลุม Visual Parity หรือ Action Parity ทั้งระบบ
+
+ใช้ Windows PowerShell และ fixture ที่ bind `127.0.0.1` กำหนด `VITE_LOCAL_FRONTEND=1` ตอน `pnpm.cmd build` และ `HOST=127.0.0.1` ตอนรัน `node .output/server/index.mjs` ชุดตรวจ `scripts/nuxt-complete-workflows.mjs` เลือก browser ด้วย `APP_ENGINE` และเก็บผลในตำแหน่งที่กำหนดด้วย `APP_QA_OUTPUT`
+
+Workflow ผ่าน 15 กรณีต่อ browser บน Chromium, Firefox และ WebKit รวม 45 กรณี ครอบคลุมสมาชิก เช็กอิน คัดลอก Referral code นโยบาย SEO หน้า 404 และการตรวจ accessibility เฉพาะส่วนเนื้อหานโยบาย Chromium ผ่าน PWA offline fallback HTTP 503 ชุดตรวจ layout รอบ Phase 09 ผ่าน 9,792 กรณีจาก 11,220 กรณีใน 17 ขนาด สองธีม สาม browser โดย 1,428 กรณียังไม่มีการจับคู่หน้าจอ เก็บผลทดสอบไว้ใน `.local-tools/windows-continuation`
+
+Nuxt build, typecheck และ ESLint ผ่าน Vitest ผ่าน 1,150 กรณีใน 154 ไฟล์โดยใช้ `--maxWorkers 4` ชุด `backend/tests` ผ่าน 1,010 กรณีและข้าม 238 กรณี รวมถึงชุด integration ที่ต้องใช้ฐาน rehearsal แยก
+
+ตรวจ handoff V49 บน loopback แบบอ่าน DOM ครบ 110 IDs ที่ความกว้าง 390 และ 1,440 พิกเซล พบ 3,405 control instances จาก 220 screen views และ 746 ค่า `data-action` ที่แตกต่างกัน ผลใน `v49-visible-action-inventory.json` ครอบคลุมเฉพาะ control ที่ปรากฏก่อนทำ action ยังต้องตรวจเมนูและ modal ที่เปิดภายหลัง รวมถึง action แบบ keyboard, touch และ delegated event
+
 สถานะ **PARTIAL** บน main ต่อจาก d1bd792848b1c8395362e56f2c078fec9fdb67a8 ใช้ Nuxt 4 และโครงสร้าง feature-based เดิม ไม่มีการเปลี่ยน Backend, Database, Provider หรือ Infrastructure และไม่มีธุรกรรมจริง
 
 ## Source และผลที่ทำ

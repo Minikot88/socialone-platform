@@ -4,7 +4,7 @@ import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import pages from '../../../business-pages.json'
 import { stripLocale } from '../../../i18n'
-import { businessMeta } from '../services/business-content'
+import { businessCopyKey, businessMeta } from '../services/business-content'
 import { remembersDisplay, saveDisplayPreference } from '../../../services/browser-preferences'
 import { useSession } from '../../../stores/session'
 import { usePublicData } from '../../../public-data'
@@ -13,20 +13,15 @@ const route = useRoute()
 const session = useSession()
 const snapshot = usePublicData()
 const { t } = useI18n()
-const path = computed(() => stripLocale(route.path).replace(/^\//, ''))
+const path = computed(() => stripLocale(route.path).replace(/^\/|\/$/g, ''))
 const language = computed(() => String(route.params.locale || 'th'))
 const current = computed(() => businessMeta(path.value))
 const reviewed = computed(() => snapshot.value?.page === path.value ? snapshot.value.translation : undefined)
-const pageKeys: Record<string, string> = {
-  about: 'about', contact: 'contact', 'policies/terms': 'terms', 'policies/privacy': 'privacy',
-  'policies/cookies': 'cookies', 'policies/refunds': 'refunds', 'policies/warranty': 'warranty',
-  'policies/payments': 'payments', 'policies/game-code-delivery': 'gameCodeDelivery',
-}
-const pageKey = computed(() => pageKeys[path.value] || 'about')
-const title = computed(() => reviewed.value?.title || (current.value
-  ? t(`businessPages.page.${pageKey.value}.title`) : t('businessPages.001')))
-const description = computed(() => reviewed.value?.description || t(`businessPages.page.${pageKey.value}.description`))
-const pending = computed(() => t(`businessPages.page.${pageKey.value}.pending`))
+const copyKey = computed(() => businessCopyKey(path.value))
+const title = computed(() => reviewed.value?.title || t(copyKey.value ? `${copyKey.value}.title` : 'businessPages.001'))
+const description = computed(() => reviewed.value?.description || (copyKey.value ? t(`${copyKey.value}.description`) : ''))
+const hasReviewedBody = computed(() => Boolean(reviewed.value?.body?.trim()))
+const pending = computed(() => copyKey.value ? t(`${copyKey.value}.pending`) : '')
 const remember = ref(false)
 const resultKey = ref('')
 const result = computed(() => resultKey.value ? t(`businessPages.${resultKey.value}`) : '')
@@ -42,24 +37,20 @@ function save() {
     resultKey.value = 'saveFailure'
   }
 }
-function pageTitleKey(key: string) {
-  const id = pageKeys[key] || 'about'
-  return `businessPages.page.${id}.title`
-}
 </script>
 
 <template>
-  <div class="page-heading business-heading" :lang="reviewed?.locale || language">
+  <div class="surface page-heading business-heading" :lang="reviewed?.locale || language">
     <h1>{{ title }}</h1>
     <p v-if="current">{{ description }}</p>
   </div>
   <section v-if="current" class="surface business-content space-y-4" :lang="reviewed?.locale || language">
     <p v-if="reviewed?.body" :lang="reviewed.locale" class="prose-text">{{ reviewed.body }}</p>
-    <div v-if="current.pending" class="space-y-2">
+    <div v-if="current.pending && !hasReviewedBody" class="space-y-2">
       <h2>{{ $t('businessPages.002') }}</h2>
       <p>{{ pending }}</p>
-      <p v-if="language !== 'th' && reviewed?.locale !== language">{{ $t('businessPages.003') }}</p>
     </div>
+    <p v-if="language !== 'th' && reviewed?.locale !== language">{{ $t(hasReviewedBody ? 'common.translationPending' : 'businessPages.003') }}</p>
     <template v-if="path === 'contact'">
       <LocaleLink v-if="session.account?.role === 'customer'" to="/support">{{ $t('businessPages.004') }}</LocaleLink>
       <LocaleLink v-else-if="!session.account" :to="{ path: '/login', query: { next: 'support' } }">{{ $t('businessPages.005') }}</LocaleLink>
@@ -77,7 +68,8 @@ function pageTitleKey(key: string) {
   <nav class="surface business-nav space-y-3" :lang="language" :aria-label="$t('businessPages.001')">
     <h2 v-if="current">{{ $t('businessPages.001') }}</h2>
     <ul class="space-y-2">
-      <li v-for="(_, key) in pages" :key="key"><LocaleLink :to="'/' + key">{{ $t(pageTitleKey(key)) }}</LocaleLink></li>
+      <li v-for="(_, key) in pages" :key="key"><LocaleLink :to="'/' + key">{{ $t(`${businessCopyKey(key)}.title`) }}</LocaleLink></li>
+      <li><LocaleLink to="/offers/gear#affiliate-disclosure">{{ $t('affiliateMarketplace.disclosureTitle') }}</LocaleLink></li>
     </ul>
   </nav>
 </template>

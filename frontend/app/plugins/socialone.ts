@@ -8,6 +8,7 @@ import { PublicKey, type PublicData } from '../public-data'
 import { localeCode, locales, messagesFor, stripLocale } from '../i18n'
 import { registerSocialOnePwa } from '../services/pwa-registration'
 import { publicSnapshotPath } from '../services/public-snapshot-path'
+import { businessCopyKey, businessMeta } from '../features/support/services/business-content'
 
 export default defineNuxtPlugin({
   name: 'socialone',
@@ -21,19 +22,31 @@ export default defineNuxtPlugin({
     }
     const pathname = requestUrl.pathname.replace(/^\/v4(?=\/|$)/, '') || '/'
     const code = localeCode(pathname.split('/')[1])
-    const path = stripLocale(pathname).replace(/^\//, '')
+    const path = stripLocale(pathname).replace(/^\/|\/$/g, '')
     const config = useRuntimeConfig()
+    const publicOrigin = useState('socialone-public-origin', () => {
+      if (!import.meta.server || !config.socialonePublicOrigin) return ''
+      try {
+        const origin = new URL(String(config.socialonePublicOrigin))
+        return origin.protocol === 'https:' && !['localhost', '127.0.0.1', '[::1]'].includes(origin.hostname) ? origin.origin : ''
+      } catch { return '' }
+    })
     const route = nuxtApp.$router.currentRoute
     const routeLocale = computed(() => locales.find(item => item.code === localeCode(route.value.params.locale))!)
+    const routePath = computed(() => stripLocale(route.value.path).replace(/^\/|\/$/g, ''))
+    const businessTitle = computed(() => {
+      const key = businessCopyKey(routePath.value)
+      return key ? nuxtApp.$i18n.t(`${key}.title`) : routePath.value === 'policies' ? nuxtApp.$i18n.t('businessPages.001') : undefined
+    })
+    const activeTranslation = computed(() => publicData.value?.page === routePath.value || !businessMeta(routePath.value)
+      ? publicData.value?.translation : undefined)
     const privatePage = computed(() => route.value.meta.account === true || route.value.meta.preview === true || route.value.matched.some(record => record.path.includes(':pathMatch')) ||
       /\/(login|register|recovery)(?:\/|$)/.test(route.value.path) || Object.keys(route.value.query).length > 0)
     const canonical = computed(() => {
-      if (!config.socialonePublicOrigin || privatePage.value) return undefined
-      try {
-        const origin = new URL(String(config.socialonePublicOrigin))
-        if (origin.protocol !== 'https:' || ['localhost', '127.0.0.1'].includes(origin.hostname)) return undefined
-        return new URL('/v4' + route.value.path, origin.origin).href
-      } catch { return undefined }
+      if (import.meta.env.VITE_LOCAL_FRONTEND === '1' || !publicOrigin.value || privatePage.value) return undefined
+      const translation = activeTranslation.value
+      if (businessMeta(routePath.value) && (translation?.locale !== routeLocale.value.code || !translation.body?.trim())) return undefined
+      return new URL('/v4' + route.value.path, publicOrigin.value).href
     })
     const editorial = computed(() => {
       const match = /^(events|skins|promotions)\/([^/]+)$/.exec(stripLocale(route.value.path).replace(/^\//, ''))
@@ -43,17 +56,17 @@ export default defineNuxtPlugin({
     })
     useHead({
       htmlAttrs: { lang: () => routeLocale.value.htmlLang, dir: () => routeLocale.value.dir === 'rtl' ? 'rtl' : 'ltr' },
-      link: [{ rel: 'canonical', href: () => canonical.value }],
+      link: () => canonical.value ? [{ rel: 'canonical', href: canonical.value }] : [],
     })
     useSeoMeta({
-      title: () => editorial.value?.title || publicData.value?.translation?.seo_title || 'SocialOne',
-      description: () => editorial.value?.summary || publicData.value?.translation?.seo_description || 'SocialOne Digital Marketplace',
+      title: () => editorial.value?.title || activeTranslation.value?.seo_title || businessTitle.value || 'SocialOne',
+      description: () => editorial.value?.summary || activeTranslation.value?.seo_description || 'SocialOne Digital Marketplace',
       robots: () => canonical.value ? 'index,follow' : 'noindex,nofollow,noarchive',
-      ogTitle: () => publicData.value?.translation?.seo_title || 'SocialOne',
-      ogDescription: () => publicData.value?.translation?.seo_description || 'SocialOne Digital Marketplace',
+      ogTitle: () => activeTranslation.value?.seo_title || businessTitle.value || 'SocialOne',
+      ogDescription: () => activeTranslation.value?.seo_description || 'SocialOne Digital Marketplace',
     })
     const kind = path.split('/')[0] || ''
-    const publicRoute = ['', 'games', 'services', 'shop', 'offers', 'game-accounts', 'promotions', 'news', 'skins', 'events', 'help', 'faq', 'knowledge', 'guides', 'game-guides', 'payment-guides'].includes(kind)
+    const publicRoute = businessMeta(path) || ['', 'games', 'services', 'shop', 'offers', 'game-accounts', 'promotions', 'news', 'skins', 'events', 'help', 'faq', 'knowledge', 'guides', 'game-guides', 'payment-guides'].includes(kind)
     if (import.meta.server && publicRoute) {
       const query = new URLSearchParams({ locale: code, path: publicSnapshotPath(path) })
       try {

@@ -124,18 +124,22 @@ def test_static_webp_is_served_as_an_image_without_platform_mime_support(monkeyp
     assert unchanged.status_code == 304 and 'content-type' not in unchanged.headers
 
 
-def test_preload_matches_responsive_home_covers(monkeypatch):
-    from app.main import DIST
-
+def test_preload_matches_responsive_home_covers(monkeypatch, tmp_path):
     monkeypatch.setenv('SOCIALONE_HTTP_PORT', '18015')
     monkeypatch.setattr(app.state, 'engine', type('LocaleEngine', (), {
         'connect': lambda self: _LocaleConnection()
     })(), raising=False)
+    monkeypatch.setattr('app.main.DIST', tmp_path)
+    (tmp_path / 'index.html').write_text('<main>SocialOne</main>', encoding='utf-8')
+    assets = tmp_path / 'assets'
+    assets.mkdir()
+    cover = assets / 'socialone-hero-controller-Ab12_cd-.jpg'
+    compact = assets / 'socialone-controller-banner-Bc34_ef-.webp'
+    cover.touch()
+    compact.touch()
     client = TestClient(app, base_url='http://127.0.0.1:18015')
-    cover, = (DIST / 'assets').glob('socialone-hero-controller-*.jpg')
     home = client.get('/v4/th/')
     assert home.status_code == 200
-    compact, = (DIST / 'assets').glob('socialone-controller-banner-*.webp')
     small = f'</v4/assets/{compact.name}>; rel=preload; as=image; fetchpriority=high'
     large = f'</v4/assets/{cover.name}>; rel=preload; as=image; fetchpriority=high'
     assert home.headers.get('link') == f'{small}; media="(max-width: 767px)", {large}; media="(min-width: 768px)"'

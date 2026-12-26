@@ -10,6 +10,7 @@ import AuthLayout from '../auth/AuthLayout.vue'
 import { authCredentialsCopy } from '../auth/auth-credentials-copy'
 import { marketNavigation as navigation, isMarketPathActive, marketSettingByHref } from '../navigation/market-navigation'
 import CustomerNavigation from '../../features/customer/components/CustomerNavigation.vue'
+import { businessMeta } from '../../features/support/services/business-content'
 import { localizedPath, storedLocale, stripLocale, supportedLocale } from '../../i18n'
 import { computed, defineAsyncComponent, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
@@ -66,6 +67,10 @@ function clearValidation(event: Event) {
   if (input && localizedControls.delete(input)) input.setCustomValidity('')
 }
 const currentPath = computed(() => stripLocale(route.path))
+const publicBusinessPage = computed(() => {
+  const path = currentPath.value.replace(/^\/|\/$/g, '')
+  return path === 'policies' || !!businessMeta(path)
+})
 const previewMode = computed(() => route.meta.preview === true)
 // Reserve the final market spacing before the session and the lazy route resolve.
 const marketClosed = computed(() => navigation.some(({ href }) =>
@@ -82,7 +87,7 @@ function syncQuickLinksVisibility() {
   quickLinksVisible.value = currentPath.value !== '/' || window.scrollY > Math.max(120, window.innerHeight * .55)
 }
 function updateSeoMetadata() {
-  if (typeof document === 'undefined') return
+  if (typeof document === 'undefined' || route.meta.businessPage === true) return
   const settings = websiteSettings.value
   if (settings.seo.title) document.title = settings.seo.title
   if (settings.seo.description) {
@@ -410,7 +415,7 @@ function switchAuth() {
       <LocaleLink to="/help">{{ $t('common.help') }}</LocaleLink>
     </section>
     <PublicCatalog v-else-if="session.checked && !session.account && currentPath === '/games'" domain="games" />
-    <p v-else-if="!session.checked && !error" role="status">{{ $t('ui.checkingSession') }}</p>
+    <p v-else-if="!session.checked && !error && !publicBusinessPage" role="status">{{ $t('ui.checkingSession') }}</p>
     <slot v-else-if="unifiedAccount"><component :is="ApplicationOutlet" key="my-account" /></slot>
     <div v-else-if="customerPage" class="customer-layout">
       <CustomerNavigation />

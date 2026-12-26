@@ -4,7 +4,7 @@ import { afterEach, expect, it, vi } from 'vitest'
 import SearchBreadcrumbs from '../app/components/SearchBreadcrumbs.vue'
 
 const routePath = vi.hoisted(() => ({ value: '/th/history/social/812' }))
-const navigableRoutes = new Set(['/th/', '/th/history', '/th/admin', '/th/admin/affiliate', '/th/offers/gear'])
+const navigableRoutes = new Set(['/th/', '/th/history', '/th/admin', '/th/admin/affiliate', '/th/offers/gear', '/th/policies'])
 
 vi.mock('vue-router', () => ({
   useRoute: () => ({ path: routePath.value, params: { locale: 'th' } }),
@@ -15,6 +15,8 @@ vi.mock('vue-i18n', () => ({ useI18n: () => ({
     'customer.wallet': 'กระเป๋าเครดิต',
     'ui.notifications': 'การแจ้งเตือน',
     'ui.admin': 'จัดการระบบ',
+    'businessPages.001': 'นโยบายและข้อมูลธุรกิจ',
+    'businessPages.page.terms.title': 'ข้อกำหนดการให้บริการ',
   }[key] ?? key),
   te: (key: string) => ['customer.wallet', 'ui.notifications', 'ui.admin'].includes(key),
 }) }))
@@ -32,6 +34,13 @@ function render(path: string) {
 }
 
 afterEach(() => vi.restoreAllMocks())
+
+it('uses translated policy names and links to the policy index', () => {
+  const wrapper = render('/th/policies/terms')
+  expect(wrapper.get('a[href="/policies"]').text()).toBe('นโยบายและข้อมูลธุรกิจ')
+  expect(wrapper.get('[aria-current="page"]').text()).toBe('ข้อกำหนดการให้บริการ')
+  wrapper.unmount()
+})
 
 it.each(['social', 'game', 'shop'])('does not link to the invalid history intermediate for %s orders', kind => {
   const wrapper = render(`/th/history/${kind}/812`)
