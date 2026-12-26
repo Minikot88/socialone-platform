@@ -154,7 +154,15 @@ export class MembershipsService {
     for (let attempt = 0; attempt < 5; attempt += 1) {
       const generated = randomBytes(8).toString('base64url').replace(/[-_]/gu, '').slice(0, 10).toUpperCase();
       if (await this.prisma.identityReferralCodes.findUnique({ where: { code: generated }, select: { id: true } })) continue;
-      const created = await this.prisma.identityReferralCodes.create({ data: { user_id: userId, code: generated, status: 'active' } });
+      let created;
+      try {
+        created = await this.prisma.identityReferralCodes.create({ data: { user_id: userId, code: generated, status: 'active' } });
+      } catch (error) {
+        if (!(error instanceof Prisma.PrismaClientKnownRequestError) || error.code !== 'P2002') throw error;
+        const replay = await this.prisma.identityReferralCodes.findUnique({ where: { user_id: userId } });
+        if (replay) return { ...replay, share_path: `/auth/register?ref=${encodeURIComponent(replay.code)}` };
+        continue;
+      }
       await this.audit.record({ actorUserId: userId, actorType: 'user', action: 'referral.code.create', entitySchema: 'identity', entityType: 'referral_codes', entityId: created.id, outcome: 'success', requestId, correlationId });
       return { ...created, share_path: `/auth/register?ref=${encodeURIComponent(created.code)}` };
     }
@@ -170,7 +178,15 @@ export class MembershipsService {
     const blocker = referralAttributionBlocker({ inviterUserId: referralCode.user_id, inviteeUserId: userId, alreadyAttributed: Boolean(existing) });
     if (blocker === 'self_referral') throw new BadRequestException('Self-referral is not allowed');
     if (blocker === 'already_attributed') throw new ConflictException('Referral was already attributed');
-    const created = await this.prisma.identityReferrals.create({ data: { referral_code_id: referralCode.id, inviter_user_id: referralCode.user_id, invitee_user_id: userId, status: 'pending' } });
+    let created;
+    try {
+      created = await this.prisma.identityReferrals.create({ data: { referral_code_id: referralCode.id, inviter_user_id: referralCode.user_id, invitee_user_id: userId, status: 'pending' } });
+    } catch (error) {
+      if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') {
+        throw new ConflictException('Referral was already attributed');
+      }
+      throw error;
+    }
     await this.audit.record({ actorUserId: userId, actorType: 'user', action: 'referral.attribute', entitySchema: 'identity', entityType: 'referrals', entityId: created.id, outcome: 'success', requestId, correlationId });
     return { id: created.id, status: created.status, rewards_issued: false };
   }
@@ -199,14 +215,20 @@ export class MembershipsService {
     const awarded = loyaltyProgram ? checkInPoints({ rewardEnabled: true, configuredPoints: program.points_award }) : 0n;
     try {
       const created = await this.prisma.$transaction(async (tx) => {
-        if (awarded === 0n || !loyaltyProgram) return tx.identityDailyCheckIns.create({ data: { program_id: program.id, user_id: userId, checkin_date: today, points_awarded: 0n, status: 'recorded' } });
+        const recordWithoutReward = () => tx.identityDailyCheckIns.create({ data: { program_id: program.id, user_id: userId, checkin_date: today, points_awarded: 0n, status: 'recorded' } });
+        if (awarded === 0n || !loyaltyProgram) return recordWithoutReward();
         const account = await tx.digitalLoyaltyAccounts.upsert({
           where: { program_id_user_id: { program_id: loyaltyProgram.id, user_id: userId } },
           create: { program_id: loyaltyProgram.id, user_id: userId, balance_points: 0n, status: 'active' },
-          update: { status: 'active' },
+          update: {},
+          select: { id: true },
         });
+        const balance = await tx.digitalLoyaltyAccounts.updateMany({
+          where: { id: account.id, status: 'active' },
+          data: { balance_points: { increment: awarded } },
+        });
+        if (!balance.count) return recordWithoutReward();
         const transaction = await tx.digitalLoyaltyTransactions.create({ data: { account_id: account.id, entry_type: 'earn', points_delta: awarded, idempotency_key: `check-in:${program.id}:${userId}:${today.toISOString().slice(0, 10)}`, reference_type: 'daily_check_in', reference_id: program.id } });
-        await tx.digitalLoyaltyAccounts.update({ where: { id: account.id }, data: { balance_points: { increment: awarded } } });
         return tx.identityDailyCheckIns.create({ data: { program_id: program.id, user_id: userId, checkin_date: today, points_awarded: awarded, loyalty_transaction_id: transaction.id, status: 'awarded' } });
       });
       await this.audit.record({ actorUserId: userId, actorType: 'user', action: 'daily_check_in.record', entitySchema: 'identity', entityType: 'daily_check_ins', entityId: created.id, outcome: 'success', requestId, correlationId });

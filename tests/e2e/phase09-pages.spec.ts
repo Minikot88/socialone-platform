@@ -68,3 +68,24 @@ test('desktop and mobile header navigation, theme toggle and search remain opera
   await page.getByRole('searchbox', { name: 'ค้นหาเกมและสินค้า' }).press('Enter');
   await expect(page).toHaveURL(/\/search\?q=valorant/);
 });
+
+test('keyboard navigation skips the header and closes the mobile menu with focus restored', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/status/empty');
+  const skipLink = page.getByRole('link', { name: 'ข้ามไปยังเนื้อหาหลัก' });
+  await page.keyboard.press('Tab');
+  await expect(skipLink).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('main')).toBeFocused();
+
+  const menu = page.locator('button[aria-controls="primary-navigation"]');
+  const navigation = page.getByRole('navigation', { name: 'เมนูหลัก' });
+  await menu.focus();
+  await page.keyboard.press('Enter');
+  await expect(menu).toHaveAttribute('aria-expanded', 'true');
+  await navigation.getByRole('link').first().focus();
+  await page.keyboard.press('Escape');
+  await expect(menu).toBeFocused();
+  await expect(menu).toHaveAttribute('aria-expanded', 'false');
+  await expect(navigation).toBeHidden();
+});
