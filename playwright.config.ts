@@ -21,13 +21,16 @@ export default defineConfig({
   },
   webServer: [
     {
-      command: "cd backend && export API_RATE_LIMIT_MAX=10000 && ./node_modules/.bin/tsc -p tsconfig.build.json && node dist/main.js",
+      cwd: "backend",
+      command: "pnpm build && node dist/main.js",
+      env: { API_RATE_LIMIT_MAX: "10000" },
       url: "http://127.0.0.1:3001/v1/health",
       reuseExistingServer: !process.env.CI,
       timeout: 60000,
     },
     {
-      command: "cd frontend && ./node_modules/.bin/nuxt dev --host 127.0.0.1",
+      cwd: "frontend",
+      command: "pnpm dev",
       url: "http://127.0.0.1:3000/",
       reuseExistingServer: !process.env.CI,
       timeout: 120000,

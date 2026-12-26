@@ -2,7 +2,7 @@
 
 ## Reset foundation
 
-- Canonical root is `/Users/alongkot/git/socialone-platform` on `main`.
+- Canonical Windows root is `D:\git\socialone-platform` on `main`.
 - Approved target architecture and V49 requirements are present in canonical docs/references.
 - Nuxt 4 and NestJS/Fastify workspace skeletons are isolated from legacy runtime code.
 - `pnpm-workspace.yaml`, lockfile and package metadata are consistent.

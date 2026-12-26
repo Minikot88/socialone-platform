@@ -17,13 +17,24 @@ const productSchema = z.object({
 const productListSchema = z.array(productSchema);
 const balanceSchema = z.object({ status: z.union([z.string(), z.boolean()]).transform(String), money: decimal }).passthrough();
 const historyRecordSchema = z.object({
-  id: identifier.optional(), name: z.string().optional(), price: decimal.optional(), username_customer: z.string().optional(),
-  report: z.unknown().optional(), status_fix: z.unknown().optional(), time: z.unknown().optional(), img: z.string().optional(),
-}).passthrough();
+  id: identifier.optional(),
+  price: decimal.optional(),
+  time: z.union([z.string(), z.number().finite()]).optional().catch(undefined),
+});
 
 export type ByshopProduct = z.infer<typeof productSchema>;
 export type ByshopBalance = z.infer<typeof balanceSchema>;
-export type ByshopHistoryRecord = Pick<z.infer<typeof historyRecordSchema>, 'id' | 'name' | 'price' | 'username_customer' | 'report' | 'status_fix' | 'time' | 'img'>;
+export type ByshopHistoryRecord = z.infer<typeof historyRecordSchema>;
+
+const availableStock = new Set(['true', 'available', 'active', 'พร้อม', 'พร้อมจำหน่าย', 'มีสินค้า', 'in stock', 'in_stock']);
+const availableStatus = new Set(['1', ...availableStock]);
+
+export function hasByshopStock(product: Pick<ByshopProduct, 'id' | 'stock' | 'status'>): boolean {
+  const stock = product.stock.trim().toLowerCase();
+  const status = product.status.trim().toLowerCase();
+  const inStock = /^\d+(?:\.\d+)?$/u.test(stock) ? /[1-9]/u.test(stock) : availableStock.has(stock);
+  return product.id !== '100' && inStock && availableStatus.has(status);
+}
 
 function unwrap(value: unknown): unknown {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return value;
@@ -34,10 +45,7 @@ function unwrap(value: unknown): unknown {
 function redactHistory(value: unknown): ByshopHistoryRecord[] {
   const unwrapped = unwrap(value);
   const rows = Array.isArray(unwrapped) ? unwrapped : [unwrapped];
-  return rows.map((row) => {
-    const parsed = historyRecordSchema.parse(row);
-    return { id: parsed.id, name: parsed.name, price: parsed.price, username_customer: parsed.username_customer, report: parsed.report, status_fix: parsed.status_fix, time: parsed.time, img: parsed.img };
-  });
+  return rows.map((row) => historyRecordSchema.parse(row));
 }
 
 export class ByshopReadClient {
@@ -48,7 +56,7 @@ export class ByshopReadClient {
     const key = this.config.get<string>('BYSHOP_APIKEY');
     if (!key) throw new ProviderReadError('credential_missing');
     const base = new URL(this.config.get<string>('BYSHOP_API_BASE_URL', 'https://byshop.me/api'));
-    if (base.protocol !== 'https:' || base.hostname !== 'byshop.me' || base.pathname.replace(/\/$/u, '') !== '/api') throw new ProviderReadError('tls_failure');
+    if (base.origin !== 'https://byshop.me' || base.pathname.replace(/\/$/u, '') !== '/api' || base.username || base.password || base.search || base.hash) throw new ProviderReadError('tls_failure');
     return { url: new URL(path, `${base.toString().replace(/\/$/u, '')}/`), key };
   }
 

@@ -2,7 +2,7 @@
 
 -   Decision: APPROVED by project owner, 2026-12-22
 -   Status: Target approved; implementation and production acceptance not verified.
--   Project: `/Users/alongkot/git/socialone-platform` / `main`
+-   Project: `D:\git\socialone-platform` / `main`
 -   Governing master: `SOCIALONE_MASTER_V4.md` (do not create Master V5).
 -   Development environment status: FOUNDATION_READY; business implementation and database engineering remain paused.
 -   Reference: https://socialone-marketplace-mockup.cuppedmonk4.chatgpt.site/

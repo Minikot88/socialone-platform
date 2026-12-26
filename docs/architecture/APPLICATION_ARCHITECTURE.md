@@ -2,7 +2,7 @@
 
 **Decision: APPROVED | 2026-12-22**
 
-Canonical application structure for `/Users/alongkot/git/socialone-platform`, branch `main`. Companion to `TARGET_ARCHITECTURE.md` and the root `SOCIALONE_MASTER_V4.md`. Do not create Master V5. Principle: Simple, Practical, Maintainable.
+Canonical application structure for `D:\git\socialone-platform` on `main`. See `TARGET_ARCHITECTURE.md` and `SOCIALONE_MASTER_V4.md`.
 
 ## 1. Overall structure
 
