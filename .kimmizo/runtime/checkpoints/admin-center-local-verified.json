@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "status": "partial",
+  "goal": "SocialOne V4 Admin Center and menu acceptance",
+  "execution_mode": "solo",
+  "assurance": "standard",
+  "phase": "Local verification complete",
+  "files": ["ADMIN_CENTER_ACCEPTANCE.md", "frontend/src/pages/AdminCenter.vue", "backend/app/api/v1/admin_center.py", "backend/migrations/versions/0010_admin_center.py"],
+  "tests": ["Chrome PASS: 22 owner menus, delegated editing and approval, customer denial, mobile, CSV", "Backend 166 PASS plus 5 Customer Care PASS", "Focused latest backend 22 PASS", "Frontend 26 PASS, typecheck, ESLint, SPA and SSR builds", "Ruff and Pyright PASS"],
+  "remaining": ["Execute provider schedules through Redis/Beat with authorized read-only provider settings", "Merchant integration and real business data still unverified"],
+  "evidence": ["ADMIN_CENTER_ACCEPTANCE.md", ".local-tools/admin-verified-tests.log", ".local-tools/admin-browser-final.log"],
+  "next_actions": ["Use the V4 Local setup and keep the acceptance matrix as the scope of verified behavior"]
+}

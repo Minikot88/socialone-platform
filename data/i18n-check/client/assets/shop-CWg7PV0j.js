@@ -1,0 +1,1 @@
+var e=`Códigos de resgate`,t=`Chaves de jogos`,n=`Cartões-presente`,r={categoriesRedeem:e,categoriesLicense:t,categoriesGift:n};export{n as categoriesGift,t as categoriesLicense,e as categoriesRedeem,r as default};

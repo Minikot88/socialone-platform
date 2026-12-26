@@ -1,0 +1,143 @@
+{
+  "assignments": [
+    {
+      "backend": "gpt-6.1-sol",
+      "focused_verification": [],
+      "functional_role": "review",
+      "owner": "vera",
+      "ownership": {
+        "mode": "bounded",
+        "paths": []
+      },
+      "runtime_evidence": "configured",
+      "sandbox_mode": "read-only"
+    }
+  ],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "reviewed",
+    "review": {
+      "accepted": true,
+      "evidence": [
+        "reports/private/agents/goal-review-r1.json#sha256=f29093f35e6e17bca37e560dd78ae4bc6694d6a5d28329f5ab8ecb2e6e752353",
+        "reports/private/agents/goal-review-r2.json#sha256=4bd49c60dd6f0cb65c584fd90708ce7f96240e5de64d0453127a4fbe83d00ed3"
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "72a7a48b-d378-4757-8cb3-82cf25a10bcf",
+        "evidence": [
+          "reports/private/agents/goal-review-r1.json#sha256=f29093f35e6e17bca37e560dd78ae4bc6694d6a5d28329f5ab8ecb2e6e752353"
+        ],
+        "outcome": "fix-first",
+        "state": "closed"
+      },
+      {
+        "attempt_id": "e99d527d-22d1-4ffd-b6f7-300443688e29",
+        "evidence": [
+          "reports/private/agents/goal-review-r2.json#sha256=4bd49c60dd6f0cb65c584fd90708ce7f96240e5de64d0453127a4fbe83d00ed3"
+        ],
+        "outcome": "accept",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": 2,
+      "target": 1,
+      "used": 2
+    },
+    "review_exhausted": false,
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "secretary-coordination",
+    "assurance_level": "reviewed",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "team",
+    "fallback": null,
+    "reason": "role_first_assignment",
+    "reason_codes": [
+      "role_first_assignment",
+      "adapter:secretary-coordination"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      "reports/private/agents/goal-parent-verification.json#sha256=5d2a851d68cb93254005f265dd6b18c6e04641feb994b7e5bdfa0b9f9f85ee37",
+      "reports/private/agents/goal-r2-parent-verification.json#sha256=98bfd99a348162de81f684869bc1c1ab4b0d052ca8b15920a00cb7f10362bc8a"
+    ],
+    "review": [
+      "reports/private/agents/goal-review-r1.json#sha256=f29093f35e6e17bca37e560dd78ae4bc6694d6a5d28329f5ab8ecb2e6e752353",
+      "reports/private/agents/goal-review-r2.json#sha256=4bd49c60dd6f0cb65c584fd90708ce7f96240e5de64d0453127a4fbe83d00ed3"
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-11T03:31:42Z",
+    "mode": "team",
+    "revision": 10,
+    "state": "complete",
+    "updated_at": "2026-12-11T04:00:53Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "999e21c8-3c99-4b70-9803-85247d5fa028"
+  },
+  "parent_proof": {
+    "evidence": [
+      "reports/private/agents/goal-r2-parent-verification.json#sha256=98bfd99a348162de81f684869bc1c1ab4b0d052ca8b15920a00cb7f10362bc8a"
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "focused and integrated verification with exact A24 verdict"
+    ],
+    "approval_boundary": "no release, real orders or real funds",
+    "authority_sources": [
+      "AGENTS.md",
+      "TASK_REGISTER.md"
+    ],
+    "constraints": [
+      "18014 read-only, 18015 isolated writes, no runtime security changes"
+    ],
+    "goal": "SocialOne Native Goal, first technical candidate: finance range, admin recovery, quote transitions, CMS publication integrity and targeted contract proof",
+    "in_scope": [
+      "source, synthetic QA tests, independently reviewed local candidate"
+    ],
+    "intent": {
+      "constraints": [
+        "18014 read-only, 18015 isolated writes, no runtime security changes"
+      ],
+      "goal": "SocialOne Native Goal, first technical candidate: finance range, admin recovery, quote transitions, CMS publication integrity and targeted contract proof"
+    },
+    "out_of_scope": [
+      "rollout, paid operations, public publication, 8000"
+    ],
+    "privacy_class": "private",
+    "routing": {
+      "agent_role": "reviewer",
+      "capabilities": [
+        "domain-finance"
+      ],
+      "classification": "general",
+      "risk": "high",
+      "workflow": []
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "created_at_utc": "2026-12-13T05:54:37.3012186Z",
+  "task_id": "AFF-14",
+  "agent": "A17",
+  "ownership_addendum": "Authorized exact test-only file after scoped FAQ change exposed two stale selectors: frontend/tests/affiliate-marketplace.test.ts",
+  "required_change": "Scope two href assertions to .affiliate-card a[href] to retain merchant-link assertions; do not loosen/remove safety assertions. The new SSR FAQ suite separately checks FAQ citation links.",
+  "acceptance": "Affected suite 76/76 PASS after selector-only correction; full frontend regression by parent."
+}

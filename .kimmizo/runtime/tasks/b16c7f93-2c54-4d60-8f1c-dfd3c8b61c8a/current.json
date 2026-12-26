@@ -1,0 +1,181 @@
+{
+  "assignments": [
+    {
+      "backend": "socialone_24_acceptance",
+      "focused_verification": [
+        "verify canonical candidate manifest aggregate",
+        "inspect all six MyMarket catches and retry",
+        "confirm focused and full frontend check evidence"
+      ],
+      "functional_role": "review",
+      "owner": "vera",
+      "ownership": {
+        "mode": "bounded",
+        "paths": [
+          "frontend/src/pages/MyMarket.vue",
+          "frontend/tests/customer-portal.test.ts"
+        ]
+      },
+      "runtime_evidence": "unverified",
+      "sandbox_mode": "read-only"
+    }
+  ],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "protected",
+    "review": {
+      "accepted": true,
+      "evidence": [
+        "reports/private/agents/socialone-mymarket-error-privacy-r2-a24-review.json"
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "f37c058d-6bb6-4882-973b-ef2f6d70f4db",
+        "basis": "Fresh reviewer finding exposed ambiguity in the earlier manifest aggregate. r2 names exact manifest bytes as candidate identity and independently binds every source, test and build log hash; parent regenerated and verified all entries and the exact manifest SHA. The earlier FIX-FIRST remains preserved as evidence. No source code changed after full checks.",
+        "basis_sha256": "b6cd592cfa3312789d4189bae4bd8baacc954cfe3ab0c12a19038c284a95e237",
+        "candidate_sha256": "b08582207c339caa004ceeaf244be469f46af3e12c974a4b2496fa7493d110b2",
+        "evidence": [
+          "reports/private/agents/socialone-mymarket-error-privacy-r2-a24-review.json"
+        ],
+        "outcome": "accept",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": null,
+      "target": 1,
+      "used": 1
+    },
+    "review_exhausted": false,
+    "review_policy": "protected-review/1.1.0",
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "software",
+    "assurance_level": "protected",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "solo",
+    "fallback": null,
+    "reason": "parent_implemented_local_privacy_correction",
+    "reason_codes": [
+      "customer_error_privacy",
+      "protected-review/1.1.0"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      "reports/private/agents/socialone-mymarket-error-privacy-r2-candidate.json",
+      "reports/private/agents/socialone-mymarket-error-privacy-r2-parent-verification.json",
+      "reports/private/agents/socialone-mymarket-error-privacy-r2-review-basis.json",
+      "reports/private/agents/socialone-mymarket-error-privacy-r1-a24-review.json",
+      "data/socialone-mymarket-error-privacy-r1-tests.log",
+      "data/socialone-mymarket-error-privacy-r1-lint.log",
+      "data/socialone-mymarket-error-privacy-r1-typecheck.log",
+      "data/socialone-mymarket-error-privacy-r1-client-build.log",
+      "data/socialone-mymarket-error-privacy-r1-ssr-build.log"
+    ],
+    "review": [
+      "reports/private/agents/socialone-mymarket-error-privacy-r2-a24-review.json"
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-11T17:18:29Z",
+    "mode": "solo",
+    "revision": 6,
+    "state": "complete",
+    "updated_at": "2026-12-11T17:21:36Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "b16c7f93-2c54-4d60-8f1c-dfd3c8b61c8a"
+  },
+  "parent_proof": {
+    "evidence": [
+      "reports/private/agents/socialone-mymarket-error-privacy-r2-candidate.json",
+      "reports/private/agents/socialone-mymarket-error-privacy-r2-parent-verification.json",
+      "reports/private/agents/socialone-mymarket-error-privacy-r2-review-basis.json",
+      "reports/private/agents/socialone-mymarket-error-privacy-r1-a24-review.json",
+      "data/socialone-mymarket-error-privacy-r1-tests.log",
+      "data/socialone-mymarket-error-privacy-r1-lint.log",
+      "data/socialone-mymarket-error-privacy-r1-typecheck.log",
+      "data/socialone-mymarket-error-privacy-r1-client-build.log",
+      "data/socialone-mymarket-error-privacy-r1-ssr-build.log"
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "MyMarket errors are localized without exposing server exceptions.",
+      "Retry remains available after initial load failure.",
+      "Focused and full frontend checks pass.",
+      "A24 verdict is bound to exact candidate SHA-256."
+    ],
+    "approval_boundary": "local source only; no external or financial action",
+    "authority_sources": [
+      "AGENTS.md",
+      "SOCIALONE_MASTER_V4.md",
+      "TASK_REGISTER.md",
+      "frontend/src/pages/MyMarket.vue",
+      "frontend/tests/customer-portal.test.ts"
+    ],
+    "constraints": [
+      "Do not expose raw backend exception text.",
+      "Preserve customer retry and private delivery-code behavior.",
+      "Do not use live account/API or financial actions."
+    ],
+    "goal": "Prevent raw backend exception disclosure in MyMarket customer flows",
+    "in_scope": [
+      "frontend/src/pages/MyMarket.vue",
+      "frontend/tests/customer-portal.test.ts",
+      "candidate manifests and local verification evidence"
+    ],
+    "intent": {
+      "constraints": [
+        "Do not expose raw backend exception text.",
+        "Preserve customer retry and private delivery-code behavior.",
+        "Do not use live account/API or financial actions."
+      ],
+      "goal": "Prevent raw backend exception disclosure in MyMarket customer flows"
+    },
+    "out_of_scope": [
+      "backend/database/provider/secrets",
+      "production/18014/8000",
+      "real orders/payments",
+      "Task Register denominator changes"
+    ],
+    "privacy_class": "internal",
+    "routing": {
+      "agent_role": "implementation_coordinator",
+      "capabilities": [
+        "frontend",
+        "customer_privacy",
+        "regression_testing"
+      ],
+      "classification": "software_engineering",
+      "risk": "customer_error_privacy",
+      "workflow": [
+        "reproduce",
+        "implement",
+        "verify",
+        "independent_review"
+      ]
+    }
+  }
+}

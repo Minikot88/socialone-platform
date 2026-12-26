@@ -1,0 +1,167 @@
+{
+  "assignments": [
+    {
+      "backend": "Native Codex Subagent A24 acceptance role",
+      "focused_verification": [
+        "Independent QA implementation review. Review actual owner-scoped demo receipts, local mail recovery evidence and fresh provider observations, separated by revision.",
+        "Separate scope from Full Local Acceptance, production and visuals."
+      ],
+      "functional_role": "review",
+      "owner": "vera",
+      "ownership": {
+        "mode": "bounded",
+        "paths": [
+          "reports\\private\\settlement-1212\\candidate1.json",
+          "reports\\private\\settlement-1212\\proof1.json",
+          "reports\\private\\settlement-1212\\mail2.json",
+          "reports\\private\\settlement-1212\\privacy.json",
+          "reports\\private\\settlement-1212\\a02",
+          "reports/private/settlement-chrome3",
+          "tests/e2e"
+        ]
+      },
+      "runtime_evidence": "configured",
+      "sandbox_mode": "read-only"
+    }
+  ],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "protected",
+    "review": {
+      "accepted": true,
+      "evidence": [
+        "A24 matched 75/75 candidate input and evidence digests plus candidate and proof, reran 7/7 offline guard checks. No review-time live calls. Review binds the sealed source bytes only. The coordinator rechecked server.py against the signed SHA in frozen-source.zip after concurrent changes.",
+        "Chrome 0028 QA 18015 validated 26 assets, 3 synthetic receipts of 100 satang each. Retry 200, conflict 409. Owner wallet and payment JSON and filtered CSV, other customer 0 rows. Ledger differences 0. Failed attempts retained, 3 additional demo rows from Chrome 2. Accounts disabled and sessions cleared.",
+        "Pinned QA 0027 SMTP loopback only, first delivery refused and row removed, retry received once, token consumed once, two sessions revoked and new sign-in. Not verified on QA 0028 or Main.",
+        "Provider read-only snapshots 62 games 661 packages, 351 social and 76 categories. Main difference -1 package, +12 services, +1 category. No external transactions or order status.",
+        "MKT-09 and Full Local remain PARTIAL for order/refund history, saved/follows and support permissions, coupon/loyalty and recovery on target. No endorsement of source-registry candidate."
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "9de0f38e-ba48-4b4c-8e01-588359c472a9",
+        "basis": "New QA 0028 end-to-end buyer receipts through Chrome plus owner CSV and second-buyer isolation. Separate 0027 real SMTP loopback failure/retry. Fresh live provider comparisons.",
+        "basis_sha256": "898826657aa69cb2f22fab753873c665a22c321a74e0fde0ca8790a9cd301ffe",
+        "candidate_sha256": "9d2d24f8e3ae599871d6e7c78b323cc81e3bd4d1219d0e09a176be7515e1492d",
+        "evidence": [
+          "A24 matched 75/75 candidate input and evidence digests plus candidate and proof, reran 7/7 offline guard checks. No review-time live calls. Review binds the sealed source bytes only. The coordinator rechecked server.py against the signed SHA in frozen-source.zip after concurrent changes.",
+          "Chrome 0028 QA 18015 validated 26 assets, 3 synthetic receipts of 100 satang each. Retry 200, conflict 409. Owner wallet and payment JSON and filtered CSV, other customer 0 rows. Ledger differences 0. Failed attempts retained, 3 additional demo rows from Chrome 2. Accounts disabled and sessions cleared.",
+          "Pinned QA 0027 SMTP loopback only, first delivery refused and row removed, retry received once, token consumed once, two sessions revoked and new sign-in. Not verified on QA 0028 or Main.",
+          "Provider read-only snapshots 62 games 661 packages, 351 social and 76 categories. Main difference -1 package, +12 services, +1 category. No external transactions or order status.",
+          "MKT-09 and Full Local remain PARTIAL for order/refund history, saved/follows and support permissions, coupon/loyalty and recovery on target. No endorsement of source-registry candidate."
+        ],
+        "outcome": "accept",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": null,
+      "target": 1,
+      "used": 1
+    },
+    "review_exhausted": false,
+    "review_policy": "protected-review/1.1.0",
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "software",
+    "assurance_level": "protected",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "team",
+    "fallback": null,
+    "reason": "New QA 0028 end-to-end buyer receipts through Chrome plus owner CSV and second-buyer isolation. Separate 0027 real SMTP loopback failure/retry. Fresh live provider comparisons.",
+    "reason_codes": [
+      "owner_authorized_team",
+      "protected-review/1.1.0",
+      "exact-candidate-review"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      "reports\\private\\settlement-1212\\proof1.json SHA256 898826657aa69cb2f22fab753873c665a22c321a74e0fde0ca8790a9cd301ffe"
+    ],
+    "review": [
+      "A24 matched 75/75 candidate input and evidence digests plus candidate and proof, reran 7/7 offline guard checks. No review-time live calls. Review binds the sealed source bytes only. The coordinator rechecked server.py against the signed SHA in frozen-source.zip after concurrent changes.",
+      "Chrome 0028 QA 18015 validated 26 assets, 3 synthetic receipts of 100 satang each. Retry 200, conflict 409. Owner wallet and payment JSON and filtered CSV, other customer 0 rows. Ledger differences 0. Failed attempts retained, 3 additional demo rows from Chrome 2. Accounts disabled and sessions cleared.",
+      "Pinned QA 0027 SMTP loopback only, first delivery refused and row removed, retry received once, token consumed once, two sessions revoked and new sign-in. Not verified on QA 0028 or Main.",
+      "Provider read-only snapshots 62 games 661 packages, 351 social and 76 categories. Main difference -1 package, +12 services, +1 category. No external transactions or order status.",
+      "MKT-09 and Full Local remain PARTIAL for order/refund history, saved/follows and support permissions, coupon/loyalty and recovery on target. No endorsement of source-registry candidate."
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-12T14:42:12Z",
+    "mode": "team",
+    "revision": 6,
+    "state": "complete",
+    "updated_at": "2026-12-12T14:44:45Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "2045e955-dd32-4f3e-a323-bee1fe356b9a"
+  },
+  "parent_proof": {
+    "evidence": [
+      "reports\\private\\settlement-1212\\proof1.json SHA256 898826657aa69cb2f22fab753873c665a22c321a74e0fde0ca8790a9cd301ffe"
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "Independent SHA and evidence verification of buyer journey, exclusions, redaction and receipts"
+    ],
+    "approval_boundary": "Read-only local source and Browser review; no database, provider, payment, production, or deployment action",
+    "authority_sources": [
+      "SOCIALONE_MASTER_V4.md",
+      "TASK_REGISTER.md",
+      "Owner 12 Dec 2026 implementation and closure instruction",
+      ".kimmizo\\runtime\\tasks\\bfebda18-4e81-448f-b921-cd4f7c5d893d\\history.jsonl SHA256 20d2eb02e833d3a191b4a1ca11ad5f6a7f3ee1c040b20d9c27d14952f12993e3"
+    ],
+    "constraints": [
+      "Read-only review by A24. Original source and database must be preserved."
+    ],
+    "goal": "Review MKT-09 QA receipts and recovery with live provider read comparison",
+    "in_scope": [
+      "Read-only QA review of actual Chrome and PostgreSQL simulated credits on 18015, separate SMTP clone, live read-only comparisons"
+    ],
+    "intent": {
+      "constraints": [
+        "Read-only review by A24. Original source and database must be preserved."
+      ],
+      "goal": "Review MKT-09 QA receipts and recovery with live provider read comparison"
+    },
+    "out_of_scope": [
+      "External actions, writes, provider orders, payments, production, full acceptance"
+    ],
+    "privacy_class": "internal",
+    "routing": {
+      "agent_role": "independent_acceptance_reviewer",
+      "capabilities": [
+        "source_review",
+        "browser_visual_acceptance",
+        "local_verification"
+      ],
+      "classification": "software_engineering",
+      "risk": "financial_and_private_data_local",
+      "workflow": [
+        "review",
+        "verify"
+      ]
+    }
+  }
+}

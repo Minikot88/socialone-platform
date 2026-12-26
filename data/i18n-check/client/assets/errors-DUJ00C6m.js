@@ -1,0 +1,1 @@
+var e=`Masuk untuk melanjutkan.`,t=`Akun Anda tidak dapat melakukan tindakan ini.`,n=`Terlalu banyak permintaan. Coba lagi nanti.`,r={unauthorized:e,forbidden:t,rateLimited:n};export{r as default,t as forbidden,n as rateLimited,e as unauthorized};

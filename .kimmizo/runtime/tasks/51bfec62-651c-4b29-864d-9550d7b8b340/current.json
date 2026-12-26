@@ -1,0 +1,167 @@
+{
+  "assignments": [
+    {
+      "backend": "socialone_24_acceptance native custom agent",
+      "focused_verification": [
+        "Recompute all 27 hashes",
+        "Confirm test expectations reflect new schema head 0030 without weakening security/identity assertions",
+        "Confirm observed failures exactly match stale revision mocks",
+        "No runtime/DB operations"
+      ],
+      "functional_role": "review",
+      "owner": "vera",
+      "ownership": {
+        "mode": "bounded",
+        "paths": [
+          "reports/private/a13-notification-preferences-20261213/candidate-r6.json",
+          "reports/private/a13-notification-preferences-20261213/parent-verification-r6.json",
+          "tests/test_qa_regression.py"
+        ]
+      },
+      "runtime_evidence": "configured",
+      "sandbox_mode": "read-only"
+    }
+  ],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "protected",
+    "review": {
+      "accepted": true,
+      "evidence": [
+        "reports/private/a13-notification-preferences-20261213/a24-review-r6.json sha256=f7ddab6062afc2760a52280eeed7b5df69caf021af5e4da96725b3005f2dbfca"
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "4e7f2475-8990-47d8-a787-744fc03d5e53",
+        "basis": "Fresh integrated QA evidence after r5 migration: DB is at 0030_notif_support_pref and full 1,343-test run reached completion with coverage gates passing but five self-tests failed because their mocked revisions remained 0029. Candidate r6 updates only those test expectations and focused 48 revision/runner tests pass; independent review before full guarded QA rerun.",
+        "basis_sha256": "f701a4b4a352c2a0036644f76f7c22486d6fd19aa0736d3a917da84fd4b09da4",
+        "call_number": 1,
+        "candidate_sha256": "07a05335d41d772569270bc79c84828cab858d28ce9fc288a501916803bdf84d",
+        "evidence": [
+          "reports/private/a13-notification-preferences-20261213/a24-review-r6.json sha256=f7ddab6062afc2760a52280eeed7b5df69caf021af5e4da96725b3005f2dbfca"
+        ],
+        "outcome": "accept",
+        "policy_version": "protected-review/1.1.0",
+        "reservation_state": "closed",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": null,
+      "target": 1,
+      "used": 1
+    },
+    "review_exhausted": false,
+    "review_policy": "protected-review/1.1.0",
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "software",
+    "assurance_level": "protected",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "solo-reviewed",
+    "fallback": null,
+    "reason": "Full QA run exposed stale self-test expected revision; changed test baseline requires review before regression rerun.",
+    "reason_codes": [
+      "new_integration_evidence",
+      "test_baseline_change",
+      "protected-review/1.1.0"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      "reports/private/a13-notification-preferences-20261213/candidate-r6.json sha256=07a05335d41d772569270bc79c84828cab858d28ce9fc288a501916803bdf84d",
+      "reports/private/a13-notification-preferences-20261213/parent-verification-r6.json sha256=6acb4508b152acf549b62073f37be3e760b9e57d66639d6f7561ba29717265fa"
+    ],
+    "review": [
+      "reports/private/a13-notification-preferences-20261213/a24-review-r6.json sha256=f7ddab6062afc2760a52280eeed7b5df69caf021af5e4da96725b3005f2dbfca"
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-13T07:03:29Z",
+    "mode": "solo-reviewed",
+    "revision": 6,
+    "state": "complete",
+    "updated_at": "2026-12-13T07:04:23Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "51bfec62-651c-4b29-864d-9550d7b8b340"
+  },
+  "parent_proof": {
+    "evidence": [
+      "reports/private/a13-notification-preferences-20261213/candidate-r6.json sha256=07a05335d41d772569270bc79c84828cab858d28ce9fc288a501916803bdf84d",
+      "reports/private/a13-notification-preferences-20261213/parent-verification-r6.json sha256=6acb4508b152acf549b62073f37be3e760b9e57d66639d6f7561ba29717265fa"
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "Exact hashes match",
+      "Only schema mock values change",
+      "Identity verification remains required",
+      "Failure explanation evidence-backed"
+    ],
+    "approval_boundary": "QA regression rerun authorized only after independent review",
+    "authority_sources": [
+      "AGENTS.md",
+      "SOCIALONE_MASTER_V4.md",
+      "TASK_REGISTER.md",
+      "Owner authorized GOAL MODE instructions",
+      "protected-review/1.1.0"
+    ],
+    "constraints": [
+      "Read-only review",
+      "Do not weaken assertions",
+      "No runtime/database operation"
+    ],
+    "goal": "Independent A24 review of A13 candidate r6 QA regression revision baseline",
+    "in_scope": [
+      "Frozen candidate r6 and prior full QA regression evidence"
+    ],
+    "intent": {
+      "constraints": [
+        "Read-only review",
+        "Do not weaken assertions",
+        "No runtime/database operation"
+      ],
+      "goal": "Independent A24 review of A13 candidate r6 QA regression revision baseline"
+    },
+    "out_of_scope": [
+      "Run tests against QA",
+      "Alter QA/Main/18014",
+      "Provider/payment or external sends"
+    ],
+    "privacy_class": "internal",
+    "routing": {
+      "agent_role": "review",
+      "capabilities": [
+        "source_review",
+        "test_and_build_review"
+      ],
+      "classification": "software_engineering",
+      "risk": "qa_acceptance_gate_alignment",
+      "workflow": [
+        "verify_frozen_candidate",
+        "independent_read_only_review"
+      ]
+    }
+  }
+}

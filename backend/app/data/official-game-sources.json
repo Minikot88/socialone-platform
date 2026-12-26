@@ -1,0 +1,889 @@
+[
+  {
+    "codes": [
+      "ROV-M",
+      "14"
+    ],
+    "official_url": "https://www.rov.in.th/",
+    "news_url": "https://www.rov.in.th/",
+    "owner": "Garena/Tencent",
+    "allowed_hosts": [
+      "www.rov.in.th"
+    ],
+    "source_review": "official_page_observed",
+    "access_status": "manual_only",
+    "asset_rights": "unconfirmed",
+    "review_note": "Public source reference; no scraping/feed/asset licence inferred",
+    "checked_at": "2026-12-10"
+  },
+  {
+    "codes": [
+      "FREEFIRE",
+      "15"
+    ],
+    "official_url": "https://www.freefiremobile.com/en/",
+    "news_url": "https://www.freefiremobile.com/en/news/",
+    "owner": "Garena",
+    "allowed_hosts": [
+      "www.freefiremobile.com"
+    ],
+    "source_review": "official_page_observed",
+    "access_status": "manual_only",
+    "asset_rights": "unconfirmed",
+    "review_note": "Public source reference; no scraping/feed/asset licence inferred",
+    "checked_at": "2026-12-10"
+  },
+  {
+    "codes": [
+      "VALORANT-D",
+      "22"
+    ],
+    "official_url": "https://playvalorant.com/en-us/",
+    "news_url": "https://playvalorant.com/en-us/news/",
+    "owner": "Riot Games",
+    "allowed_hosts": [
+      "playvalorant.com"
+    ],
+    "source_review": "official_page_observed",
+    "access_status": "manual_only",
+    "asset_rights": "commercial_licence_or_qualifying_api_approval_required",
+    "review_note": "Public source reference; no scraping/feed/asset licence inferred",
+    "checked_at": "2026-12-10",
+    "rights_source": "https://www.riotgames.com/en/legal"
+  },
+  {
+    "codes": [
+      "HEARTOPIA"
+    ],
+    "official_url": "https://heartopia.xd.com/",
+    "news_url": "https://heartopia.xd.com/",
+    "owner": "XD",
+    "allowed_hosts": [
+      "heartopia.xd.com"
+    ],
+    "source_review": "official_page_observed",
+    "access_status": "manual_only",
+    "asset_rights": "unconfirmed",
+    "review_note": "Public source reference; no scraping/feed/asset licence inferred",
+    "checked_at": "2026-12-10"
+  },
+  {
+    "codes": [
+      "COD-M"
+    ],
+    "official_url": "https://codm.garena.com/",
+    "news_url": "https://codm.garena.com/",
+    "owner": "Garena/Activision",
+    "allowed_hosts": [
+      "codm.garena.com"
+    ],
+    "source_review": "official_page_observed",
+    "access_status": "manual_only",
+    "asset_rights": "unconfirmed",
+    "review_note": "Public source reference; no scraping/feed/asset licence inferred",
+    "checked_at": "2026-12-10"
+  },
+  {
+    "codes": [
+      "17",
+      "MLBB"
+    ],
+    "official_url": "https://www.mobilelegends.com/",
+    "news_url": "https://www.mobilelegends.com/",
+    "owner": "MOONTON",
+    "allowed_hosts": [
+      "www.mobilelegends.com"
+    ],
+    "source_review": "official_page_observed",
+    "access_status": "manual_only",
+    "asset_rights": "unconfirmed",
+    "review_note": "Public source reference; no scraping/feed/asset licence inferred",
+    "checked_at": "2026-12-10"
+  },
+  {
+    "codes": [
+      "WILDRIFT",
+      "33"
+    ],
+    "official_url": "https://wildrift.leagueoflegends.com/en-us/",
+    "news_url": "https://wildrift.leagueoflegends.com/en-us/",
+    "owner": "Riot Games",
+    "allowed_hosts": [
+      "wildrift.leagueoflegends.com"
+    ],
+    "source_review": "official_page_observed",
+    "access_status": "manual_only",
+    "asset_rights": "commercial_licence_or_qualifying_api_approval_required",
+    "review_note": "Public source reference; no scraping/feed/asset licence inferred",
+    "checked_at": "2026-12-10",
+    "rights_source": "https://www.riotgames.com/en/legal"
+  },
+  {
+    "codes": [
+      "LOL"
+    ],
+    "official_url": "https://www.leagueoflegends.com/en-us/",
+    "news_url": "https://www.leagueoflegends.com/en-us/news/",
+    "owner": "Riot Games",
+    "allowed_hosts": [
+      "www.leagueoflegends.com"
+    ],
+    "source_review": "official_page_observed",
+    "access_status": "manual_only",
+    "asset_rights": "commercial_licence_or_qualifying_api_approval_required",
+    "review_note": "Public source reference; no scraping/feed/asset licence inferred",
+    "checked_at": "2026-12-10",
+    "rights_source": "https://www.riotgames.com/en/legal"
+  },
+  {
+    "codes": [
+      "89",
+      "GENSHIN"
+    ],
+    "official_url": "https://genshin.hoyoverse.com/en/",
+    "news_url": "https://genshin.hoyoverse.com/en/",
+    "owner": "HoYoverse",
+    "allowed_hosts": [
+      "genshin.hoyoverse.com"
+    ],
+    "source_review": "official_page_observed",
+    "access_status": "manual_only",
+    "asset_rights": "unconfirmed",
+    "review_note": "Public source reference; no scraping/feed/asset licence inferred",
+    "checked_at": "2026-12-10"
+  },
+  {
+    "codes": [
+      "PUBGM"
+    ],
+    "official_url": "https://www.pubgmobile.com/en-US/",
+    "news_url": "https://www.pubgmobile.com/en-US/",
+    "owner": "PUBG MOBILE",
+    "allowed_hosts": [
+      "www.pubgmobile.com"
+    ],
+    "source_review": "official_page_observed",
+    "access_status": "manual_only",
+    "asset_rights": "unconfirmed",
+    "review_note": "Public source reference; no scraping/feed/asset licence inferred",
+    "checked_at": "2026-12-10"
+  },
+  {
+    "codes": [
+      "DELTAFORCE",
+      "92"
+    ],
+    "official_url": "https://www.playdeltaforce.com/",
+    "news_url": "https://www.playdeltaforce.com/",
+    "owner": "Team Jade/TiMi",
+    "allowed_hosts": [
+      "www.playdeltaforce.com"
+    ],
+    "source_review": "official_page_observed",
+    "access_status": "manual_only",
+    "asset_rights": "unconfirmed",
+    "review_note": "Public source reference; no scraping/feed/asset licence inferred",
+    "checked_at": "2026-12-10"
+  },
+  {
+    "codes": [
+      "GRN-DTF",
+      "16"
+    ],
+    "official_url": "https://deltaforce.garena.com/",
+    "news_url": "https://deltaforce.garena.com/",
+    "owner": "Garena",
+    "allowed_hosts": [
+      "deltaforce.garena.com"
+    ],
+    "source_review": "official_page_observed",
+    "access_status": "manual_only",
+    "asset_rights": "unconfirmed",
+    "review_note": "Public source reference; no scraping/feed/asset licence inferred",
+    "checked_at": "2026-12-10"
+  },
+  {
+    "codes": [
+      "RAINBOW6"
+    ],
+    "official_url": "https://www.ubisoft.com/en-us/game/rainbow-six/mobile",
+    "news_url": "https://www.ubisoft.com/en-us/game/rainbow-six/mobile",
+    "owner": "Ubisoft",
+    "allowed_hosts": [
+      "www.ubisoft.com"
+    ],
+    "source_review": "official_page_observed",
+    "access_status": "manual_only",
+    "asset_rights": "unconfirmed",
+    "review_note": "Public source reference; no scraping/feed/asset licence inferred",
+    "checked_at": "2026-12-10"
+  },
+  {
+    "codes": [
+      "SWOJTC"
+    ],
+    "official_url": "https://www.swordofjustice.com/",
+    "news_url": "https://www.swordofjustice.com/",
+    "owner": "NetEase",
+    "allowed_hosts": [
+      "www.swordofjustice.com"
+    ],
+    "source_review": "official_page_observed",
+    "access_status": "manual_only",
+    "asset_rights": "unconfirmed",
+    "review_note": "Public source reference; no scraping/feed/asset licence inferred",
+    "checked_at": "2026-12-10"
+  },
+  {
+    "codes": [
+      "MONGIL-SD"
+    ],
+    "official_url": "https://stardive.netmarble.com/",
+    "news_url": "https://stardive.netmarble.com/",
+    "owner": "Netmarble",
+    "allowed_hosts": [
+      "stardive.netmarble.com"
+    ],
+    "source_review": "official_page_observed",
+    "access_status": "manual_only",
+    "asset_rights": "commercial_consent_required",
+    "review_note": "Public source reference; no scraping/feed/asset licence inferred",
+    "checked_at": "2026-12-10",
+    "media_kit": "https://gamemediahub.netmarble.com/en/game/monster2",
+    "rights_source": "https://help.netmarble.com/en/terms/mediahub_tos_en"
+  },
+  {
+    "codes": [
+      "WWM"
+    ],
+    "official_url": "https://www.wherewindsmeetgame.com/",
+    "news_url": "https://www.wherewindsmeetgame.com/",
+    "owner": "Everstone/NetEase",
+    "allowed_hosts": [
+      "www.wherewindsmeetgame.com"
+    ],
+    "source_review": "official_page_observed",
+    "access_status": "manual_only",
+    "asset_rights": "unconfirmed",
+    "review_note": "Public source reference; no scraping/feed/asset licence inferred",
+    "checked_at": "2026-12-10"
+  },
+  {
+    "codes": [
+      "WUWAVEST"
+    ],
+    "official_url": "https://wutheringwaves.kurogames.com/en/",
+    "news_url": "https://wutheringwaves.kurogames.com/en/",
+    "owner": "Kuro Games",
+    "allowed_hosts": [
+      "wutheringwaves.kurogames.com"
+    ],
+    "source_review": "official_page_observed",
+    "access_status": "manual_only",
+    "asset_rights": "unconfirmed",
+    "review_note": "Public source reference; no scraping/feed/asset licence inferred",
+    "checked_at": "2026-12-10"
+  },
+  {
+    "codes": [
+      "WHITEOUTSV"
+    ],
+    "official_url": "https://www.whiteoutsurvival.com/",
+    "news_url": "https://www.whiteoutsurvival.com/",
+    "owner": "Century Games",
+    "allowed_hosts": [
+      "www.whiteoutsurvival.com"
+    ],
+    "source_review": "official_page_observed",
+    "access_status": "manual_only",
+    "asset_rights": "unconfirmed",
+    "review_note": "Public source reference; no scraping/feed/asset licence inferred",
+    "checked_at": "2026-12-10"
+  },
+  {
+    "codes": [
+      "SKRE"
+    ],
+    "official_url": "https://sena.netmarble.com/",
+    "news_url": "https://sena.netmarble.com/",
+    "owner": "Netmarble",
+    "allowed_hosts": [
+      "sena.netmarble.com"
+    ],
+    "source_review": "official_page_observed",
+    "access_status": "manual_only",
+    "asset_rights": "unconfirmed",
+    "review_note": "Public source reference; no scraping/feed/asset licence inferred",
+    "checked_at": "2026-12-10"
+  },
+  {
+    "codes": [
+      "BIGOLIVE"
+    ],
+    "official_url": "https://www.bigo.tv/",
+    "news_url": "https://www.bigo.tv/",
+    "owner": "BIGO",
+    "allowed_hosts": [
+      "www.bigo.tv"
+    ],
+    "source_review": "official_page_observed",
+    "access_status": "manual_only",
+    "asset_rights": "unconfirmed",
+    "review_note": "Public source reference; no scraping/feed/asset licence inferred",
+    "checked_at": "2026-12-10"
+  },
+  {
+    "codes": [
+      "RCMASTER"
+    ],
+    "official_url": "https://www.racingmaster.game/",
+    "news_url": "https://www.racingmaster.game/",
+    "owner": "NetEase/Codemasters",
+    "allowed_hosts": [
+      "www.racingmaster.game"
+    ],
+    "source_review": "official_page_observed",
+    "access_status": "manual_only",
+    "asset_rights": "unconfirmed",
+    "review_note": "Public source reference; no scraping/feed/asset licence inferred",
+    "checked_at": "2026-12-10"
+  },
+  {
+    "codes": [
+      "HOKINGS"
+    ],
+    "official_url": "https://www.honorofkings.com/",
+    "news_url": "https://www.honorofkings.com/",
+    "owner": "TiMi/Level Infinite",
+    "allowed_hosts": [
+      "www.honorofkings.com"
+    ],
+    "source_review": "official_page_observed",
+    "access_status": "manual_only",
+    "asset_rights": "unconfirmed",
+    "review_note": "Public source reference; no scraping/feed/asset licence inferred",
+    "checked_at": "2026-12-10"
+  },
+  {
+    "codes": [
+      "MARVEL-RV"
+    ],
+    "official_url": "https://www.marvelrivals.com/",
+    "news_url": "https://www.marvelrivals.com/",
+    "owner": "NetEase/Marvel",
+    "allowed_hosts": [
+      "www.marvelrivals.com"
+    ],
+    "source_review": "official_page_observed",
+    "access_status": "manual_only",
+    "asset_rights": "unconfirmed",
+    "review_note": "Public source reference; no scraping/feed/asset licence inferred",
+    "checked_at": "2026-12-10"
+  },
+  {
+    "codes": [
+      "BLOODSTRK"
+    ],
+    "official_url": "https://www.blood-strike.com/",
+    "news_url": "https://www.blood-strike.com/",
+    "owner": "NetEase",
+    "allowed_hosts": [
+      "www.blood-strike.com"
+    ],
+    "source_review": "official_page_observed",
+    "access_status": "manual_only",
+    "asset_rights": "unconfirmed",
+    "review_note": "Public source reference; no scraping/feed/asset licence inferred",
+    "checked_at": "2026-12-10"
+  },
+  {
+    "codes": [
+      "IDENTITYV"
+    ],
+    "official_url": "https://www.identityvgame.com/",
+    "news_url": "https://www.identityvgame.com/",
+    "owner": "NetEase",
+    "allowed_hosts": [
+      "www.identityvgame.com"
+    ],
+    "source_review": "official_page_observed",
+    "access_status": "manual_only",
+    "asset_rights": "unconfirmed",
+    "review_note": "Public source reference; no scraping/feed/asset licence inferred",
+    "checked_at": "2026-12-10"
+  },
+  {
+    "codes": [
+      "MAGICCHESS"
+    ],
+    "official_url": "https://magicchessgogo.com/",
+    "news_url": "https://magicchessgogo.com/",
+    "owner": "MOONTON",
+    "allowed_hosts": [
+      "magicchessgogo.com"
+    ],
+    "manual_detail_urls": [
+      "https://en.moonton.com/news/401.html"
+    ],
+    "source_review": "official_page_observed",
+    "access_status": "manual_only",
+    "asset_rights": "unconfirmed",
+    "review_note": "MOONTON confirmed this campaign in the listed publisher article. It is a manual editorial reference only.",
+    "checked_at": "2026-12-11"
+  },
+  {
+    "codes": [
+      "HAIKYUFH"
+    ],
+    "official_url": "https://haikyu-flyhigh.garena.com/th/",
+    "news_url": "https://haikyu-flyhigh.garena.com/th/",
+    "owner": "Garena",
+    "allowed_hosts": [
+      "haikyu-flyhigh.garena.com"
+    ],
+    "source_review": "official_page_observed",
+    "access_status": "manual_only",
+    "asset_rights": "unconfirmed",
+    "review_note": "Public source reference; no scraping/feed/asset licence inferred",
+    "checked_at": "2026-12-10"
+  },
+  {
+    "codes": [
+      "LDSPACE"
+    ],
+    "official_url": "https://loveanddeepspace.infoldgames.com/en-EN/",
+    "news_url": "https://loveanddeepspace.infoldgames.com/en-EN/",
+    "owner": "Infold Games",
+    "allowed_hosts": [
+      "loveanddeepspace.infoldgames.com"
+    ],
+    "source_review": "official_page_observed",
+    "access_status": "manual_only",
+    "asset_rights": "unconfirmed",
+    "review_note": "Public source reference; no scraping/feed/asset licence inferred",
+    "checked_at": "2026-12-10"
+  },
+  {
+    "codes": [
+      "AFKJOURNEY"
+    ],
+    "official_url": "https://afkjourney.farlightgames.com/",
+    "news_url": "https://afkjourney.farlightgames.com/",
+    "owner": "Farlight Games",
+    "allowed_hosts": [
+      "afkjourney.farlightgames.com"
+    ],
+    "source_review": "official_page_observed",
+    "access_status": "manual_only",
+    "asset_rights": "unconfirmed",
+    "review_note": "Public source reference; no scraping/feed/asset licence inferred",
+    "checked_at": "2026-12-10"
+  },
+  {
+    "codes": [
+      "METALSLUG"
+    ],
+    "official_url": "https://metalslug.vnggames.com/sgmy/",
+    "news_url": "https://metalslug.vnggames.com/sgmy/",
+    "owner": "VNG/TiMi/SNK",
+    "allowed_hosts": [
+      "metalslug.vnggames.com"
+    ],
+    "source_review": "publisher_reference_verified",
+    "access_status": "manual_only",
+    "asset_rights": "unconfirmed",
+    "review_note": "Official VNG terms/channel link verified; Thai region/content still requires confirmation",
+    "checked_at": "2026-12-10"
+  },
+  {
+    "codes": [
+      "ARENABO"
+    ],
+    "official_url": "https://www.arenabreakout.com/",
+    "news_url": "https://www.arenabreakout.com/",
+    "owner": "MoreFun Studios",
+    "allowed_hosts": [
+      "www.arenabreakout.com"
+    ],
+    "source_review": "official_page_observed",
+    "access_status": "manual_only",
+    "asset_rights": "unconfirmed",
+    "review_note": "Public source reference; no scraping/feed/asset licence inferred",
+    "checked_at": "2026-12-10"
+  },
+  {
+    "codes": [
+      "ZZZERO"
+    ],
+    "official_url": "https://zenless.hoyoverse.com/en-us/",
+    "news_url": "https://zenless.hoyoverse.com/en-us/",
+    "owner": "HoYoverse",
+    "allowed_hosts": [
+      "zenless.hoyoverse.com"
+    ],
+    "source_review": "official_page_observed",
+    "access_status": "manual_only",
+    "asset_rights": "unconfirmed",
+    "review_note": "Public source reference; no scraping/feed/asset licence inferred",
+    "checked_at": "2026-12-10"
+  },
+  {
+    "codes": [
+      "HONKAISR"
+    ],
+    "official_url": "https://hsr.hoyoverse.com/en-us/",
+    "news_url": "https://hsr.hoyoverse.com/en-us/",
+    "owner": "HoYoverse",
+    "allowed_hosts": [
+      "hsr.hoyoverse.com"
+    ],
+    "source_review": "official_page_observed",
+    "access_status": "manual_only",
+    "asset_rights": "unconfirmed",
+    "review_note": "Public source reference; no scraping/feed/asset licence inferred",
+    "checked_at": "2026-12-10"
+  },
+  {
+    "codes": [
+      "DRAGONN-MC"
+    ],
+    "official_url": "https://www.facebook.com/DNMClassicEng/",
+    "news_url": "https://www.facebook.com/DNMClassicEng/",
+    "owner": "7road/Eyedentity",
+    "allowed_hosts": [
+      "www.facebook.com"
+    ],
+    "source_review": "official_page_observed",
+    "access_status": "manual_only",
+    "asset_rights": "unconfirmed",
+    "review_note": "Public source reference; no scraping/feed/asset licence inferred",
+    "checked_at": "2026-12-10"
+  },
+  {
+    "codes": [
+      "MPS-RE"
+    ],
+    "official_url": "https://gloplay-pc.rastargames.com/news/newsDetail?id=53",
+    "news_url": "https://gloplay-pc.rastargames.com/news/newsDetail?id=53",
+    "owner": "Rastar Games; regional verification required",
+    "allowed_hosts": [
+      "gloplay-pc.rastargames.com"
+    ],
+    "source_review": "publisher_reference_verified",
+    "access_status": "manual_only",
+    "asset_rights": "unconfirmed",
+    "review_note": "Rastar official announcement verifies title; global launch is not confirmation of Thai-region eligibility",
+    "checked_at": "2026-12-10",
+    "evidence_url": "https://gloplay-pc.rastargames.com/news/newsDetail?id=53"
+  },
+  {
+    "codes": [
+      "UNDAWN"
+    ],
+    "official_url": "https://ud.garena.com/",
+    "news_url": "https://ud.garena.com/",
+    "owner": "Garena/LightSpeed",
+    "allowed_hosts": [
+      "ud.garena.com"
+    ],
+    "source_review": "official_page_observed",
+    "access_status": "manual_only",
+    "asset_rights": "unconfirmed",
+    "review_note": "Public source reference; no scraping/feed/asset licence inferred",
+    "checked_at": "2026-12-10"
+  },
+  {
+    "codes": [
+      "FIFA-M"
+    ],
+    "official_url": "https://www.ea.com/th/games/ea-sports-fc/fc-mobile",
+    "news_url": "https://www.ea.com/th/games/ea-sports-fc/fc-mobile/news",
+    "owner": "Electronic Arts",
+    "allowed_hosts": [
+      "www.ea.com"
+    ],
+    "source_review": "publisher_reference_verified",
+    "access_status": "manual_only",
+    "asset_rights": "unconfirmed",
+    "review_note": "EA Thailand editorial reference. 14 denominations match the EA-supported Thai Coda listing; provider label and fulfillment routing are preserved. Feed and image usage permission are unknown.",
+    "checked_at": "2026-12-10"
+  },
+  {
+    "codes": [
+      "ZEPETO"
+    ],
+    "official_url": "https://web.zepeto.me/en",
+    "news_url": "https://web.zepeto.me/en",
+    "owner": "NAVER Z",
+    "allowed_hosts": [
+      "web.zepeto.me"
+    ],
+    "source_review": "official_page_observed",
+    "access_status": "manual_only",
+    "asset_rights": "unconfirmed",
+    "review_note": "Public source reference; no scraping/feed/asset licence inferred",
+    "checked_at": "2026-12-10"
+  },
+  {
+    "codes": [
+      "DIABLO-IV"
+    ],
+    "official_url": "https://diablo4.blizzard.com/en-us",
+    "news_url": "https://diablo4.blizzard.com/en-us",
+    "owner": "Blizzard Entertainment",
+    "allowed_hosts": [
+      "diablo4.blizzard.com",
+      "news.blizzard.com"
+    ],
+    "source_review": "publisher_reference_verified",
+    "access_status": "manual_only",
+    "asset_rights": "unconfirmed",
+    "review_note": "Official Blizzard page indexed; direct web read unavailable, no feed or asset permission inferred",
+    "checked_at": "2026-12-10"
+  },
+  {
+    "codes": [
+      "TFTACTICS"
+    ],
+    "official_url": "https://teamfighttactics.leagueoflegends.com/en-us/",
+    "news_url": "https://teamfighttactics.leagueoflegends.com/en-us/news/",
+    "owner": "Riot Games",
+    "allowed_hosts": [
+      "teamfighttactics.leagueoflegends.com",
+      "support.riotgames.com"
+    ],
+    "source_review": "official_page_observed",
+    "access_status": "manual_only",
+    "asset_rights": "commercial_licence_or_qualifying_api_approval_required",
+    "review_note": "Public source reference; no scraping/feed/asset licence inferred",
+    "checked_at": "2026-12-10",
+    "rights_source": "https://www.riotgames.com/en/legal"
+  },
+  {
+    "codes": [
+      "SEAL-M"
+    ],
+    "official_url": "https://sea.sealm.com/th",
+    "news_url": "https://sea.sealm.com/th",
+    "owner": "PLAYWITH",
+    "allowed_hosts": [
+      "sea.sealm.com"
+    ],
+    "source_review": "official_page_observed",
+    "access_status": "manual_only",
+    "asset_rights": "unconfirmed",
+    "review_note": "Public source reference; no scraping/feed/asset licence inferred",
+    "checked_at": "2026-12-10"
+  },
+  {
+    "codes": [
+      "MU3-M"
+    ],
+    "official_url": "https://sea-mu3.fingerfun.com/",
+    "news_url": "https://sea-mu3.fingerfun.com/",
+    "owner": "FingerFun",
+    "allowed_hosts": [
+      "sea-mu3.fingerfun.com"
+    ],
+    "source_review": "official_page_observed",
+    "access_status": "manual_only",
+    "asset_rights": "unconfirmed",
+    "review_note": "Public source reference; no scraping/feed/asset licence inferred",
+    "checked_at": "2026-12-10"
+  },
+  {
+    "codes": [
+      "DIABLO-IMM"
+    ],
+    "official_url": "https://diabloimmortal.blizzard.com/",
+    "news_url": "https://diabloimmortal.blizzard.com/",
+    "owner": "Blizzard Entertainment",
+    "allowed_hosts": [
+      "diabloimmortal.blizzard.com",
+      "news.blizzard.com"
+    ],
+    "source_review": "publisher_reference_verified",
+    "access_status": "manual_only",
+    "asset_rights": "unconfirmed",
+    "review_note": "Official publisher release confirms website/media-kit references; direct website read unavailable; asset rights still unconfirmed",
+    "checked_at": "2026-12-10",
+    "evidence_url": "https://investor.activision.com/node/35271"
+  },
+  {
+    "codes": [
+      "SAUSAGE"
+    ],
+    "official_url": "https://sausageman.xd.com/",
+    "news_url": "https://sausageman.xd.com/",
+    "owner": "XD",
+    "allowed_hosts": [
+      "sausageman.xd.com"
+    ],
+    "source_review": "official_page_observed",
+    "access_status": "manual_only",
+    "asset_rights": "unconfirmed",
+    "review_note": "Public source reference; no scraping/feed/asset licence inferred",
+    "checked_at": "2026-12-10"
+  },
+  {
+    "codes": [
+      "SUPERSUS"
+    ],
+    "official_url": "https://www.supersus.io/",
+    "news_url": "https://www.supersus.io/",
+    "owner": "PIProductions",
+    "allowed_hosts": [
+      "www.supersus.io"
+    ],
+    "source_review": "official_page_observed",
+    "access_status": "manual_only",
+    "asset_rights": "unconfirmed",
+    "review_note": "Public source reference; no scraping/feed/asset licence inferred",
+    "checked_at": "2026-12-10"
+  },
+  {
+    "codes": [
+      "MARVELSNAP"
+    ],
+    "official_url": "https://marvelsnap.com/",
+    "news_url": "https://marvelsnap.com/",
+    "owner": "Second Dinner/Marvel",
+    "allowed_hosts": [
+      "marvelsnap.com"
+    ],
+    "source_review": "official_page_observed",
+    "access_status": "manual_only",
+    "asset_rights": "unconfirmed",
+    "review_note": "Public source reference; no scraping/feed/asset licence inferred",
+    "checked_at": "2026-12-10"
+  },
+  {
+    "codes": [
+      "XHERO"
+    ],
+    "official_url": "https://x-hero.q1.com/",
+    "news_url": "https://x-hero.q1.com/",
+    "owner": "BINGCHUAN NETWORK (HONG KONG) COMPANY LIMITED",
+    "allowed_hosts": [
+      "x-hero.q1.com"
+    ],
+    "source_review": "publisher_reference_verified",
+    "access_status": "manual_only",
+    "asset_rights": "unconfirmed",
+    "review_note": "Publisher homepage for manual reference. Nine matching base-and-bonus tiers on its linked store and a Bingchuan listing in the Thai App Store support identity; feed and image usage permission are unknown.",
+    "checked_at": "2026-12-10"
+  },
+  {
+    "codes": [
+      "NIKKE"
+    ],
+    "official_url": "https://nikke-en.com/",
+    "news_url": "https://nikke-en.com/",
+    "owner": "SHIFT UP/Level Infinite",
+    "allowed_hosts": [
+      "nikke-en.com"
+    ],
+    "source_review": "official_page_observed",
+    "access_status": "manual_only",
+    "asset_rights": "unconfirmed",
+    "review_note": "Public source reference; no scraping/feed/asset licence inferred",
+    "checked_at": "2026-12-10"
+  },
+  {
+    "codes": [
+      "OVERWATCH2"
+    ],
+    "official_url": "https://overwatch.blizzard.com/en-us/",
+    "news_url": "https://overwatch.blizzard.com/en-us/news/",
+    "owner": "Blizzard Entertainment",
+    "allowed_hosts": [
+      "overwatch.blizzard.com"
+    ],
+    "source_review": "official_page_observed",
+    "access_status": "manual_only",
+    "asset_rights": "unconfirmed",
+    "review_note": "Public source reference; no scraping/feed/asset licence inferred",
+    "checked_at": "2026-12-10"
+  },
+  {
+    "codes": [
+      "MUAA"
+    ],
+    "official_url": "https://muarchangel.webzen.com/",
+    "news_url": "https://muarchangel.webzen.com/",
+    "owner": "WEBZEN",
+    "allowed_hosts": [
+      "muarchangel.webzen.com"
+    ],
+    "source_review": "publisher_reference_verified",
+    "access_status": "manual_only",
+    "asset_rights": "unconfirmed",
+    "review_note": "WEBZEN corporate press reference confirms game site; direct read unavailable; no permission inferred",
+    "checked_at": "2026-12-10"
+  },
+  {
+    "codes": [
+      "G78NAGB"
+    ],
+    "official_url": "https://www.onmyojiarena.us/",
+    "news_url": "https://www.onmyojiarena.us/",
+    "owner": "NetEase",
+    "allowed_hosts": [
+      "www.onmyojiarena.us"
+    ],
+    "source_review": "official_page_observed",
+    "access_status": "manual_only",
+    "asset_rights": "unconfirmed",
+    "review_note": "Public source reference; no scraping/feed/asset licence inferred",
+    "checked_at": "2026-12-10"
+  },
+  {
+    "codes": [
+      "LOR"
+    ],
+    "official_url": "https://playruneterra.com/en-us/",
+    "news_url": "https://playruneterra.com/en-us/news/",
+    "owner": "Riot Games",
+    "allowed_hosts": [
+      "playruneterra.com"
+    ],
+    "source_review": "official_page_observed",
+    "access_status": "manual_only",
+    "asset_rights": "commercial_licence_or_qualifying_api_approval_required",
+    "review_note": "Public source reference; no scraping/feed/asset licence inferred",
+    "checked_at": "2026-12-10",
+    "rights_source": "https://www.riotgames.com/en/legal"
+  },
+  {
+    "codes": [
+      "DRAGONRAJA"
+    ],
+    "official_url": "https://dragonraja.archosaur.com/",
+    "news_url": "https://dragonraja.archosaur.com/",
+    "owner": "Archosaur Games",
+    "allowed_hosts": [
+      "dragonraja.archosaur.com"
+    ],
+    "source_review": "official_page_observed",
+    "access_status": "manual_only",
+    "asset_rights": "unconfirmed",
+    "review_note": "Public source reference; no scraping/feed/asset licence inferred",
+    "checked_at": "2026-12-10"
+  },
+  {
+    "codes": [
+      "EOSRED"
+    ],
+    "official_url": "https://sea.eos-red.com/",
+    "news_url": "https://sea.eos-red.com/",
+    "owner": "BluePotion/Blomics",
+    "allowed_hosts": [
+      "sea.eos-red.com"
+    ],
+    "source_review": "official_page_observed",
+    "access_status": "manual_only",
+    "asset_rights": "unconfirmed",
+    "review_note": "Public source reference; no scraping/feed/asset licence inferred",
+    "checked_at": "2026-12-10"
+  }
+]

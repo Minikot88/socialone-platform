@@ -1,0 +1,127 @@
+{
+  "assignments": [],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "protected",
+    "review": {
+      "accepted": true,
+      "evidence": [
+        "A24 ACCEPT: manifest and all source/evidence hashes verified, listing/detail/balance deny dispatch, scheduled catalog outcome independent, staff count derives from same public eligibility. Scope same-schema loopback backend/worker/scheduler only. Parent verifies local image IDs."
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "cc557e04-2c09-4c3b-b5d2-bf2631fc3b34",
+        "basis": "New selected-game availability check before balance and order hold; separation of catalog and balance schedule outcomes; staff customer-visible counts use exact projection; bounded same-schema local release.",
+        "basis_sha256": "5d5b420dd44139ed14b1922b20dffd4e269e50ecc925e78782b41083a6ac7be1",
+        "call_number": 1,
+        "candidate_sha256": "0d58a0a44a16e405bca6be1b35b1642ae5c455e0224c63bb82414f82dd7d861d",
+        "evidence": [
+          "A24 ACCEPT: manifest and all source/evidence hashes verified, listing/detail/balance deny dispatch, scheduled catalog outcome independent, staff count derives from same public eligibility. Scope same-schema loopback backend/worker/scheduler only. Parent verifies local image IDs."
+        ],
+        "outcome": "accept",
+        "policy_version": "protected-review/1.1.0",
+        "reservation_state": "closed",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": null,
+      "target": 1,
+      "used": 1
+    },
+    "review_exhausted": false,
+    "review_policy": "protected-review/1.1.0",
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "software",
+    "assurance_level": "protected",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "team",
+    "fallback": null,
+    "reason": "Owner requested provider lanes with independent final acceptance",
+    "reason_codes": [],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      "114 focused tests and 16 subtests passed; 1 Social staff projection test; offline OCI build and import checks; live read-only verification and baseline finances."
+    ],
+    "review": [
+      "A24 ACCEPT: manifest and all source/evidence hashes verified, listing/detail/balance deny dispatch, scheduled catalog outcome independent, staff count derives from same public eligibility. Scope same-schema loopback backend/worker/scheduler only. Parent verifies local image IDs."
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-15T01:55:45Z",
+    "mode": "team",
+    "revision": 6,
+    "state": "complete",
+    "updated_at": "2026-12-15T01:58:53Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "2141ab9a-f553-4b85-b778-b43534aed2f6"
+  },
+  "parent_proof": {
+    "evidence": [
+      "114 focused tests and 16 subtests passed; 1 Social staff projection test; offline OCI build and import checks; live read-only verification and baseline finances."
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [],
+    "approval_boundary": "Local development and read-only provider sync authorized. Paid order needs separate per-item approval.",
+    "authority_sources": [
+      "AGENTS.md",
+      "SOCIALONE_MASTER_V4.md",
+      "TASK_REGISTER.md",
+      "provider_api_continuation_20261214_verified checkpoint"
+    ],
+    "constraints": [],
+    "goal": "Ship reviewed Main provider freshness, schedule receipts, and Social read-only visibility summary",
+    "in_scope": [
+      "Existing loopback Main services, targeted QA fixtures, exact provider reads"
+    ],
+    "intent": {
+      "constraints": [],
+      "goal": "Ship reviewed Main provider freshness, schedule receipts, and Social read-only visibility summary"
+    },
+    "out_of_scope": [
+      "Real provider orders, credit spend, publish without service evidence, schema changes, external deployment"
+    ],
+    "privacy_class": "internal",
+    "routing": {
+      "agent_role": "provider, QA, and acceptance",
+      "capabilities": [
+        "docker-local",
+        "postgresql-read",
+        "browser",
+        "provider-read-only"
+      ],
+      "classification": "provider integration and local verification",
+      "risk": "protected",
+      "workflow": [
+        "focused test",
+        "review",
+        "local update",
+        "verify"
+      ]
+    }
+  }
+}

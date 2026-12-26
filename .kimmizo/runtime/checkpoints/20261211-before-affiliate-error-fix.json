@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "checkpointed_at": "2026-12-11T16:22:56.694637+00:00",
+  "status": "in_progress",
+  "goal": "Continue SocialOne Master V4 and Owner-authorized Affiliate expansion through verified local acceptance; preserve 18014/production/8000 holds",
+  "execution_mode": "solo + protected independent review; parent owns implementation",
+  "assurance": "protected",
+  "candidate": "Integrated local candidate r3; A24 technical increment ACCEPT by reviewer, protected ledger fix-first; visual and Full Local PARTIAL",
+  "candidate_sha256": "53a17f38ee01a4da5e9da5c163df6fc80944017b7db4af86270671cf411ea3c3",
+  "completed": [
+    "Fresh Browser evidence confirms Affiliate pages route correctly but display common 404 text inside valid empty-state page",
+    "Read-only A21 confirms routes and SSR registrations; runtime is Vite-only without API/PostgreSQL",
+    "Read-only A22 confirms Docker CLI absent, WSL inaccessible, local database binaries unavailable",
+    "A20 confirms no fresh r3 whole-site accessibility/performance gate; prior receipts are historical only"
+  ],
+  "runtime": "18015 Vite-only; API/PostgreSQL NOT_VERIFIED; 18014 untouched",
+  "blockers": [
+    "No isolated 18015 API/PostgreSQL + secret mount; 10 PostgreSQL tests skipped; provider live parity not verified",
+    "0/62 commercial game-image records rights-cleared; populated visual comparison unavailable",
+    "Catalog routes cannot load API-backed content; Affiliate offers absent",
+    "Full API/DB/ledger E2E, whole-site WCAG/manual ASVS, Lighthouse, backup/restore/rollback/restart gates remain unverified",
+    "Protected review ledger closed current attempt fix-first; same candidate/basis cannot be resubmitted. Fresh material candidate/evidence required for another attempt."
+  ],
+  "progress": {
+    "affiliate_done": "0/17 0%",
+    "v4_done": "4/11 36.4%",
+    "marketplace_done": "2/11 18.2%",
+    "v4_weighted": "63.6%",
+    "marketplace_weighted": "59.1%",
+    "full_local": "PARTIAL",
+    "final_master": "HOLD",
+    "port8000": "HOLD"
+  },
+  "acceptance": "A24 independently reports ACCEPT for the technical increment and PASS for five-market layout; visual and Full Local PARTIAL. Canonical protected-review attempt is closed fix-first; no ledger ACCEPT claim. Production, Final Master, 8000 HOLD.",
+  "agent_status": {
+    "A02": "Provider transport fixes; mocks PASS, live parity NOT_VERIFIED",
+    "A03": "Five-market nav cards implemented; browser layout PASS, visual content PARTIAL",
+    "A12": "0/62 rights cleared; no assets added",
+    "A19": "Scoped security review; no critical blocker found",
+    "A24": "Exact candidate technical increment ACCEPT; five-market navigation PASS; visual and Full Local PARTIAL; ledger fix-first",
+    "A01": "Not dispatched in r3 slice",
+    "A04": "Not dispatched in r3 slice; live top-up open",
+    "A05": "Not dispatched in r3 slice; catalog live data unavailable",
+    "A06": "Not dispatched in r3 slice; database runtime unavailable",
+    "A07": "Not dispatched in r3 slice; checkout acceptance open",
+    "A08": "Not dispatched in r3 slice; payment runtime acceptance open",
+    "A09": "Not dispatched in r3 slice; full ledger acceptance open",
+    "A10": "Not dispatched in r3 slice; signed-in visual recheck open",
+    "A11": "Not dispatched in r3 slice; admin acceptance open",
+    "A13": "Not dispatched in r3 slice; recovery acceptance open",
+    "A14": "Not dispatched in r3 slice",
+    "A15": "Not dispatched in r3 slice; promotion DB acceptance open",
+    "A16": "Not dispatched in r3 slice; existing locale work retained",
+    "A17": "Not dispatched in r3 slice; DB sitemap integration unverified",
+    "A18": "Not dispatched in r3 slice; prior support work retained",
+    "A20": "Existing homepage axe scan only; full accessibility open",
+    "A21": "Vite-only browser; API E2E not run",
+    "A22": "Runtime/recovery acceptance unavailable",
+    "A23": "No current analytics source proof"
+  },
+  "evidence": [
+    "reports/private/agents/socialone-integrated-local-candidate-r3.json",
+    "reports/private/agents/socialone-integrated-local-candidate-r3-parent-verification.json",
+    "reports/private/agents/socialone-integrated-local-candidate-r3-a19-review.json",
+    "reports/private/agents/socialone-integrated-local-candidate-r3-a24-review.json",
+    "data/socialone-r3-frontend-tests.log",
+    "data/socialone-r3-provider-mock-tests.log",
+    "data/socialone-r3-db-guard-and-seo-tests.log",
+    "frontend/src/app-factory.ts",
+    "frontend/src/pages/AffiliateMarketplace.vue",
+    "frontend/src/services/api.ts",
+    "frontend/tests/affiliate-marketplace.test.ts"
+  ],
+  "next_actions": [
+    "Fix Affiliate catalog API 404 presentation via focused TDD without changing real-data empty-state behavior",
+    "Run focused frontend tests, ESLint, typecheck/build for candidate change",
+    "Freeze fresh candidate and reserve A24 after material source+browser evidence",
+    "Continue isolated runtime/content-rights blockers"
+  ]
+}

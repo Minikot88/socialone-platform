@@ -1,0 +1,1 @@
+var e=`Đăng nhập để tiếp tục.`,t=`Tài khoản của bạn không thể thực hiện thao tác này.`,n=`Quá nhiều yêu cầu. Hãy thử lại sau.`,r={unauthorized:e,forbidden:t,rateLimited:n};export{r as default,t as forbidden,n as rateLimited,e as unauthorized};

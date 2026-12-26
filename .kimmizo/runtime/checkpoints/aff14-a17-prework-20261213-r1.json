@@ -1,0 +1,116 @@
+{
+  "checkpointed_at_utc": "2026-12-13T05:48:47.3256516Z",
+  "goal": "SocialOne GOAL MODE — full functional completeness remediation",
+  "phase": "AFF-14 source implementation",
+  "task_id": "AFF-14",
+  "owner_agent": "A17",
+  "agent_name": "socialone_17_seo",
+  "model": "gpt-6.2-sol",
+  "reasoning": "medium",
+  "scope": "Existing Affiliate collection pages only: visible source-backed FAQ, SSR metadata/schema matching visible FAQ, locale coverage; preserve noindex on sample/fixture/query detail.",
+  "owned_files": [
+    "frontend/ssr-server.mjs",
+    "frontend/src/pages/AffiliateMarketplace.vue",
+    "frontend/tests/affiliate-ssr-itemlist.test.ts",
+    "frontend/src/locales\\zh-hant\\affiliateMarketplace.json",
+    "frontend/src/locales\\zh-hans\\affiliateMarketplace.json",
+    "frontend/src/locales\\vi\\affiliateMarketplace.json",
+    "frontend/src/locales\\th\\affiliateMarketplace.json",
+    "frontend/src/locales\\pt\\affiliateMarketplace.json",
+    "frontend/src/locales\\ms\\affiliateMarketplace.json",
+    "frontend/src/locales\\ko\\affiliateMarketplace.json",
+    "frontend/src/locales\\ja\\affiliateMarketplace.json",
+    "frontend/src/locales\\id\\affiliateMarketplace.json",
+    "frontend/src/locales\\de\\affiliateMarketplace.json",
+    "frontend/src/locales\\ar\\affiliateMarketplace.json",
+    "frontend/src/locales\\es\\affiliateMarketplace.json",
+    "frontend/src/locales\\fr\\affiliateMarketplace.json",
+    "frontend/src/locales\\en\\affiliateMarketplace.json"
+  ],
+  "baseline_hashes": [
+    {
+      "path": "frontend/ssr-server.mjs",
+      "sha256": "119CFB74C6848E3A46BFE58480E715FFBA6EC59AC37F4A36B99D8F1C83B9D74E"
+    },
+    {
+      "path": "frontend/src/pages/AffiliateMarketplace.vue",
+      "sha256": "83466CA10E44487BDA33010C2CE4F52BD354CCA3A84B1A83DC0A2AE3B467276C"
+    },
+    {
+      "path": "frontend/tests/affiliate-ssr-itemlist.test.ts",
+      "sha256": "7D652A7D8D6B56E165BC567EC4A544AC39685C392A51A1F3A0FB6C3E7DDE1298"
+    },
+    {
+      "path": "frontend/src/locales\\zh-hant\\affiliateMarketplace.json",
+      "sha256": "14A134AF5302FCDE2BE5010FBE6CBA2F41926511E90A524823B5135247191C00"
+    },
+    {
+      "path": "frontend/src/locales\\zh-hans\\affiliateMarketplace.json",
+      "sha256": "C83DA50A74FE90DCC3E00967426E96FFB12FBF05B58BCB8F3F44F2A4193925DA"
+    },
+    {
+      "path": "frontend/src/locales\\vi\\affiliateMarketplace.json",
+      "sha256": "99D94BA5F7C9D16FD6FA554D7BB21D45A16E58CA2E946733C85A3BCA2EB49C13"
+    },
+    {
+      "path": "frontend/src/locales\\th\\affiliateMarketplace.json",
+      "sha256": "4812236B3AEBBAF300AE1DADD343FB97C4FF6E3BC62A798D88F131192A216274"
+    },
+    {
+      "path": "frontend/src/locales\\pt\\affiliateMarketplace.json",
+      "sha256": "0BB6169C20A588D60C948F5CD08905A388C0AFD70E573C66ECD84B0ADA9E1419"
+    },
+    {
+      "path": "frontend/src/locales\\ms\\affiliateMarketplace.json",
+      "sha256": "31819BACACEB201DABF0C90510CDDB06F2847315B673868AA94AE60DFEB53921"
+    },
+    {
+      "path": "frontend/src/locales\\ko\\affiliateMarketplace.json",
+      "sha256": "7B385D757694ED40201F7414CC56C73D2F0D200C1F66C346E2399654EFB9725D"
+    },
+    {
+      "path": "frontend/src/locales\\ja\\affiliateMarketplace.json",
+      "sha256": "ABC5FE297151326DAB06F954266093F482DE6AAB28CE55BAFEFA63ECF38E1D05"
+    },
+    {
+      "path": "frontend/src/locales\\id\\affiliateMarketplace.json",
+      "sha256": "F350ECC8B518E6B5298DE9B1E3DC41877AB193767B860EB726EDFC6BC193F60D"
+    },
+    {
+      "path": "frontend/src/locales\\de\\affiliateMarketplace.json",
+      "sha256": "9F08441B201615F08C7D16C71B8A4D51B94FEE0CD3BA0DA759E63D2C75A0697A"
+    },
+    {
+      "path": "frontend/src/locales\\ar\\affiliateMarketplace.json",
+      "sha256": "CECBA18DCEB80539A3E6DECFD39D917B5453A963140688CCD46DF918AA87C9FF"
+    },
+    {
+      "path": "frontend/src/locales\\es\\affiliateMarketplace.json",
+      "sha256": "D6B6776E10CB4BE9F31D4B347EF7C2E2B108364D42394D32AB1E826C6C5FD1C5"
+    },
+    {
+      "path": "frontend/src/locales\\fr\\affiliateMarketplace.json",
+      "sha256": "F2C701810950D721B410BBA417DDAE5513555261CC092C52B89CA13406964422"
+    },
+    {
+      "path": "frontend/src/locales\\en\\affiliateMarketplace.json",
+      "sha256": "5A80D02B980594A1D2B149F24E21696DEB407F3F7D94138448D75A1C5B82888F"
+    }
+  ],
+  "prohibited": [
+    "TASK_REGISTER.md",
+    "PROJECT_STATUS.md",
+    "V4_EXECUTION_REPORT.md",
+    "CHANGELOG.md",
+    "compose files",
+    "Main/QA runtime",
+    "database"
+  ],
+  "acceptance": [
+    "FAQ is visibly rendered and matches FAQ structured data",
+    "all 14 locale files have aligned translated FAQ keys",
+    "fixtures/sample/empty/query pages remain noindex and suppress schema as policy requires",
+    "focused SSR tests and frontend typecheck/client+SSR build pass",
+    "no API/database write or unsupported affiliate claim"
+  ]
+}

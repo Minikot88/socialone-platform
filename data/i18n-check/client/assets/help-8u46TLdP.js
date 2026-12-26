@@ -1,0 +1,1 @@
+var e=`知识库`,t=`游戏指南`,n=`付款指南`,r=`搜索问题或指南`,i=`未找到匹配的答案`,a={"002":`帮助中心`,"003":`步骤`,"006":`更多文章`,"007":`联系支持`,knowledge:e,gameGuides:t,paymentGuides:n,search:r,noResults:i};export{a as default,t as gameGuides,e as knowledge,i as noResults,n as paymentGuides,r as search};

@@ -1,0 +1,185 @@
+{
+  "assignments": [
+    {
+      "backend": "Native Codex Subagent A24 acceptance role",
+      "focused_verification": [
+        "Independent application-only refresh 0025 on existing Main volume after full frozen tests pass. Review new application digests and overlay, rollback to prior app without ever reverting data. QA SKU backend dc40d5c8, new frontend review and resource hints.",
+        "Independently confirm exact candidate, fail closed on unverified or unsafe scope."
+      ],
+      "functional_role": "review",
+      "owner": "vera",
+      "ownership": {
+        "mode": "bounded",
+        "paths": [
+          "reports/private/integration-1212/refresh-candidate.json",
+          "scripts/integrated_local.py",
+          "scripts/main-local.ps1",
+          "compose.refresh-local.yaml",
+          "scripts/tests/test_refresh_local.py",
+          "reports/private/integration-1212/changes-web.json"
+        ]
+      },
+      "runtime_evidence": "configured",
+      "sandbox_mode": "read-only"
+    }
+  ],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "protected",
+    "review": {
+      "accepted": true,
+      "evidence": [
+        "A24 FIX-FIRST. Separate storage and app approval, fix hard interruption before the current app marker, obtain full Vitest. Matched all 31 manifest files, 6 basis items, 620 ZIP items and 484 client files, 33 schema inputs. No deployment.",
+        "A24 explicitly accepts application-only refresh on Main 127.0.0.1:8000 keeping existing 0025 storage. Recomputed 35 manifest files, 6 basis items, 620 ZIP members, 484 client assets and protected ledger.",
+        "Verified separate storage gate, pending before shutdown, interrupted recovery, retained original controller, 659/659 Vitest and 13 offline checks plus PowerShell parse. Excludes runtime activation, full rollback and Full Local acceptance."
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "8e163557-062f-4ec2-ae8f-a0319b4fb0fe",
+        "basis": "Independent application-only refresh 0025 on existing Main volume after full frozen tests pass. Review new application digests and overlay, rollback to prior app without ever reverting data. QA SKU backend dc40d5c8, new frontend review and resource hints.",
+        "basis_sha256": "e0e46ac9366a562f496bb9bb5ae7b8caea70c8624b3a916f02706d879ab78f2c",
+        "candidate_sha256": "4799b70ba09885d40de79e22b343ad74729ef23ee41260592cbcab098484347a",
+        "evidence": [
+          "A24 FIX-FIRST. Separate storage and app approval, fix hard interruption before the current app marker, obtain full Vitest. Matched all 31 manifest files, 6 basis items, 620 ZIP items and 484 client files, 33 schema inputs. No deployment."
+        ],
+        "outcome": "fix-first",
+        "state": "closed"
+      },
+      {
+        "attempt_id": "cdde773e-5e3d-482a-828d-75d094ec8809",
+        "basis": "Corrected app-only refresh approval now separate from failed-closed volume gate. Durable pending record before stopping lets interrupted revert use old app on unchanged 0025. Full frozen 659 tests and offline 13 passed.",
+        "basis_sha256": "3ff3f637580e83b3add7807fcc263594e50fe3c3ad596b9b7c7d1b4bb785ca73",
+        "candidate_sha256": "86224a38cb001ad21e434e17393501353eb7a821a4cc76d94f4fc8059d7a9bb8",
+        "evidence": [
+          "A24 explicitly accepts application-only refresh on Main 127.0.0.1:8000 keeping existing 0025 storage. Recomputed 35 manifest files, 6 basis items, 620 ZIP members, 484 client assets and protected ledger.",
+          "Verified separate storage gate, pending before shutdown, interrupted recovery, retained original controller, 659/659 Vitest and 13 offline checks plus PowerShell parse. Excludes runtime activation, full rollback and Full Local acceptance."
+        ],
+        "outcome": "accept",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": null,
+      "target": 1,
+      "used": 2
+    },
+    "review_exhausted": false,
+    "review_policy": "protected-review/1.1.0",
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "software",
+    "assurance_level": "protected",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "team",
+    "fallback": null,
+    "reason": "Independent application-only refresh 0025 on existing Main volume after full frozen tests pass. Review new application digests and overlay, rollback to prior app without ever reverting data. QA SKU backend dc40d5c8, new frontend review and resource hints.",
+    "reason_codes": [
+      "owner_authorized_team",
+      "protected-review/1.1.0",
+      "exact-candidate-review"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      "reports/private/integration-1212/refresh-candidate.json 4799b70ba09885d40de79e22b343ad74729ef23ee41260592cbcab098484347a",
+      "scripts/integrated_local.py d736c90ba244cc91925c43c6039548b5eed96e48724a20f7025daf50aed87698",
+      "scripts/main-local.ps1 46f73bdb8538d67337cb198250c584070b6f3a43f5a351c11dae6bbd8e8c7706",
+      "compose.refresh-local.yaml 5d0946191c80a1e08cb0c15d569082746c1bc74457611e355793c86c393d30d3",
+      "scripts/tests/test_refresh_local.py b911a4e7bc8889bb1808a6baa85d3a02707f427f1a829c3da6340e140c95fe07",
+      "reports/private/integration-1212/changes-web.json 90a49f0cc5dce7c73b4c957d1f5e8d3d27f8b113a4e34df58e9119daf0bcb0f2",
+      "reports/private/integration-1212/refresh2-candidate.json 86224a38cb001ad21e434e17393501353eb7a821a4cc76d94f4fc8059d7a9bb8",
+      "scripts/integrated_local.py 4b0f3de319f75a0456e6767d637ee031af590aa3e9e8ae5f59c7e0f1fdac82fb",
+      "scripts/main-local.ps1 17e8ec4c8b66979df0dc49da16b604520130470939836c02b300140c5534b20f",
+      "compose.refresh-local.yaml 5d0946191c80a1e08cb0c15d569082746c1bc74457611e355793c86c393d30d3",
+      "scripts/tests/test_refresh_local.py f622e51c8566122054d8b0600d54a1a9fc4beb8f83ee076c3db7ca52a4a6a69a",
+      "reports/private/integration-1212/tests-final1b.log 49fecd300bbfdf0badb71854d73d79d364f7bea5056f0dc89fb08ee4628f097c"
+    ],
+    "review": [
+      "A24 FIX-FIRST. Separate storage and app approval, fix hard interruption before the current app marker, obtain full Vitest. Matched all 31 manifest files, 6 basis items, 620 ZIP items and 484 client files, 33 schema inputs. No deployment.",
+      "A24 explicitly accepts application-only refresh on Main 127.0.0.1:8000 keeping existing 0025 storage. Recomputed 35 manifest files, 6 basis items, 620 ZIP members, 484 client assets and protected ledger.",
+      "Verified separate storage gate, pending before shutdown, interrupted recovery, retained original controller, 659/659 Vitest and 13 offline checks plus PowerShell parse. Excludes runtime activation, full rollback and Full Local acceptance."
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-12T11:59:23Z",
+    "mode": "team",
+    "revision": 10,
+    "state": "complete",
+    "updated_at": "2026-12-12T12:02:38Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "e128a11b-5aac-4df0-945e-d8a4e1de2725"
+  },
+  "parent_proof": {
+    "evidence": [
+      "reports/private/integration-1212/refresh2-candidate.json 86224a38cb001ad21e434e17393501353eb7a821a4cc76d94f4fc8059d7a9bb8",
+      "scripts/integrated_local.py 4b0f3de319f75a0456e6767d637ee031af590aa3e9e8ae5f59c7e0f1fdac82fb",
+      "scripts/main-local.ps1 17e8ec4c8b66979df0dc49da16b604520130470939836c02b300140c5534b20f",
+      "compose.refresh-local.yaml 5d0946191c80a1e08cb0c15d569082746c1bc74457611e355793c86c393d30d3",
+      "scripts/tests/test_refresh_local.py f622e51c8566122054d8b0600d54a1a9fc4beb8f83ee076c3db7ca52a4a6a69a",
+      "reports/private/integration-1212/tests-final1b.log 49fecd300bbfdf0badb71854d73d79d364f7bea5056f0dc89fb08ee4628f097c"
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "Verify digests, rollback safety and QA isolation. Record limits."
+    ],
+    "approval_boundary": "Owner authorizes Main local only after gates. Independent reviewer read-only",
+    "authority_sources": [
+      "SOCIALONE_MASTER_V4.md",
+      "Owner 12 Dec 2026 Final Integration",
+      "Existing QA review 014f987a21634cf8b6fa97450dfe66dc6068cd5e2dd5a9df0db842c71d9a5284"
+    ],
+    "constraints": [
+      "A24 read-only, no deployment"
+    ],
+    "goal": "Independent A24 review of local SocialOne refresh",
+    "in_scope": [
+      "Independent application-only refresh 0025 on existing Main volume after full frozen tests pass. Review new application digests and overlay, rollback to prior app without ever reverting data. QA SKU backend dc40d5c8, new frontend review and resource hints."
+    ],
+    "intent": {
+      "constraints": [
+        "A24 read-only, no deployment"
+      ],
+      "goal": "Independent A24 review of local SocialOne refresh"
+    },
+    "out_of_scope": [
+      "Production, payments, Main write E2E"
+    ],
+    "privacy_class": "internal",
+    "routing": {
+      "agent_role": "independent_acceptance_reviewer",
+      "capabilities": [
+        "source_review",
+        "browser_visual_acceptance",
+        "local_verification"
+      ],
+      "classification": "software_engineering",
+      "risk": "financial_and_private_data_local",
+      "workflow": [
+        "review",
+        "verify"
+      ]
+    }
+  }
+}

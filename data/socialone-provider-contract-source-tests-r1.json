@@ -1,0 +1,13 @@
+{
+  "status": "PASS_SOURCE_FIXTURE_SCOPE",
+  "working_directory": "backend",
+  "command": "..\\.local-tools\\v4-uv\\bin\\uv.exe run --offline pytest tests/test_term_contract_edges.py tests/test_social_status.py -q",
+  "environment": "UV_CACHE_DIR=<repo>/.local-tools/v4-uv-cache; PYTHONPATH=<repo root>;<backend>",
+  "exit_code": 0,
+  "result": "33 passed, 2 skipped, 2 warnings in 0.15s",
+  "warnings": [
+    "Starlette deprecation: httpx with starlette.testclient.",
+    "Pytest cache write denied (WinError 5), tests still completed."
+  ],
+  "scope": "Provider contract and social status source/fixture tests; skipped DB-dependent cases; no API network calls, orders or database writes."
+}

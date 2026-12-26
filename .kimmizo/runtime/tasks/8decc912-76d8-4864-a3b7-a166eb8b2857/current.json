@@ -1,0 +1,182 @@
+{
+  "assignments": [
+    {
+      "backend": "Native Codex Subagent A24 acceptance role",
+      "focused_verification": [
+        "Verify manifest and QA evidence independently",
+        "Compare Chrome images with owner references and assess remaining full gates"
+      ],
+      "functional_role": "review",
+      "owner": "vera",
+      "ownership": {
+        "mode": "bounded",
+        "paths": [
+          "reports/private/resume-1212/parent-proof.json",
+          "reports/private/resume-1212/after.json",
+          "reports/private/resume-1212-web4",
+          "reports/private/resume-1212-full6/summary.json",
+          "TASK_REGISTER.md"
+        ]
+      },
+      "runtime_evidence": "configured",
+      "sandbox_mode": "read-only"
+    }
+  ],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "protected",
+    "review": {
+      "accepted": true,
+      "evidence": [
+        "A24 independently verified all 725 sources, before and after ZIP, 38 proof hashes, PG 586 and UI 433, web4 and responsive 384.",
+        "Direct comparison with six approved desktop/mobile originals: pending cover rights, guest UID and payment steps, picture rails, lengthy mobile affiliate filters and untranslated Thai items count.",
+        "Mobile performance 82 LCP 4.8s. Live provider, merchant, full visual, manual security/accessibility and rollback gates outstanding.",
+        "Native A24 verified 728 source hashes, archives and 51 evidence hashes. Acceptance applies only to the inspected second-round corrections. Full Local PARTIAL.",
+        "Direct screenshot inspection confirms mobile collapsible filters move first offer up about 850 to 940px, keyboard focus and Thai item counts corrected, desktop retains filters. Homepage Lighthouse Mobile 82 to 90, Desktop 99, accessibility 100. Follow up on repeated desktop hero image requests.",
+        "PG 590, frontend 449, root unittest 53. Financial branches 405/412, expanded 536/544, zero ledger differences. Browser web6 20 captures, 55 routes, 23+8 admin selections and responsive 384 checks.",
+        "Visual parity, source media permissions, vendors and merchant, complete browser transactions, manual ASVS/WCAG, full rollback and restart acceptance remain outstanding. 8000 and Final Master HOLD."
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "c601edde-9d96-4d1b-b4fb-6ec7d8345e0a",
+        "basis": "Fresh native PG service proof, five populated QA journeys, revised market UI, support, staff, wallet fixtures and real coverage arcs. Assess integrated acceptance gaps. Closed prior UI-only verdict retained.",
+        "basis_sha256": "098d9dbebd31d9239ed55a0df2274515a99761cf755741815d677e40a72a475b",
+        "candidate_sha256": "760ffd7138a3be67ba3cec5a9871e155df2a59f26e626ca09ec798913110f4dc",
+        "evidence": [
+          "A24 independently verified all 725 sources, before and after ZIP, 38 proof hashes, PG 586 and UI 433, web4 and responsive 384.",
+          "Direct comparison with six approved desktop/mobile originals: pending cover rights, guest UID and payment steps, picture rails, lengthy mobile affiliate filters and untranslated Thai items count.",
+          "Mobile performance 82 LCP 4.8s. Live provider, merchant, full visual, manual security/accessibility and rollback gates outstanding."
+        ],
+        "outcome": "fix-first",
+        "state": "closed"
+      },
+      {
+        "attempt_id": "ca9e5c25-de8a-455e-9803-066060cdef81",
+        "basis": "Fixed mobile filter disclosure, Thai and 12 other admin count translations, route matching and admin preview. Added compression, homepage-only preload, new Lighthouse, browser and coverage evidence. Verify fixes and outstanding full gates.",
+        "basis_sha256": "bd4afcd78ecb77fe5f19d20b12a80bb09ec8e1078717be29ed615b2cb65ecd88",
+        "candidate_sha256": "89b57c4d364cdccea95dbdfe11813e10c9bc71eeff8b1c034c85f8c08fc9e7f0",
+        "evidence": [
+          "Native A24 verified 728 source hashes, archives and 51 evidence hashes. Acceptance applies only to the inspected second-round corrections. Full Local PARTIAL.",
+          "Direct screenshot inspection confirms mobile collapsible filters move first offer up about 850 to 940px, keyboard focus and Thai item counts corrected, desktop retains filters. Homepage Lighthouse Mobile 82 to 90, Desktop 99, accessibility 100. Follow up on repeated desktop hero image requests.",
+          "PG 590, frontend 449, root unittest 53. Financial branches 405/412, expanded 536/544, zero ledger differences. Browser web6 20 captures, 55 routes, 23+8 admin selections and responsive 384 checks.",
+          "Visual parity, source media permissions, vendors and merchant, complete browser transactions, manual ASVS/WCAG, full rollback and restart acceptance remain outstanding. 8000 and Final Master HOLD."
+        ],
+        "outcome": "accept",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": null,
+      "target": 1,
+      "used": 2
+    },
+    "review_exhausted": false,
+    "review_policy": "protected-review/1.1.0",
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "software",
+    "assurance_level": "protected",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "team",
+    "fallback": null,
+    "reason": "Fresh native PG service proof, five populated QA journeys, revised market UI, support, staff, wallet fixtures and real coverage arcs. Assess integrated acceptance gaps. Closed prior UI-only verdict retained.",
+    "reason_codes": [
+      "owner_authorized_team",
+      "protected-review/1.1.0",
+      "exact-candidate-review"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      "reports\\private\\resume-1212\\parent-proof.json SHA256 098d9dbebd31d9239ed55a0df2274515a99761cf755741815d677e40a72a475b",
+      "reports\\private\\resume-1212\\integrated-proof.json SHA256 bd4afcd78ecb77fe5f19d20b12a80bb09ec8e1078717be29ed615b2cb65ecd88"
+    ],
+    "review": [
+      "A24 independently verified all 725 sources, before and after ZIP, 38 proof hashes, PG 586 and UI 433, web4 and responsive 384.",
+      "Direct comparison with six approved desktop/mobile originals: pending cover rights, guest UID and payment steps, picture rails, lengthy mobile affiliate filters and untranslated Thai items count.",
+      "Mobile performance 82 LCP 4.8s. Live provider, merchant, full visual, manual security/accessibility and rollback gates outstanding.",
+      "Native A24 verified 728 source hashes, archives and 51 evidence hashes. Acceptance applies only to the inspected second-round corrections. Full Local PARTIAL.",
+      "Direct screenshot inspection confirms mobile collapsible filters move first offer up about 850 to 940px, keyboard focus and Thai item counts corrected, desktop retains filters. Homepage Lighthouse Mobile 82 to 90, Desktop 99, accessibility 100. Follow up on repeated desktop hero image requests.",
+      "PG 590, frontend 449, root unittest 53. Financial branches 405/412, expanded 536/544, zero ledger differences. Browser web6 20 captures, 55 routes, 23+8 admin selections and responsive 384 checks.",
+      "Visual parity, source media permissions, vendors and merchant, complete browser transactions, manual ASVS/WCAG, full rollback and restart acceptance remain outstanding. 8000 and Final Master HOLD."
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-12T05:33:51Z",
+    "mode": "team",
+    "revision": 10,
+    "state": "complete",
+    "updated_at": "2026-12-12T05:52:29Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "8decc912-76d8-4864-a3b7-a166eb8b2857"
+  },
+  "parent_proof": {
+    "evidence": [
+      "reports\\private\\resume-1212\\integrated-proof.json SHA256 bd4afcd78ecb77fe5f19d20b12a80bb09ec8e1078717be29ed615b2cb65ecd88"
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "Independent SHA verification and review of current QA and remaining acceptance gates"
+    ],
+    "approval_boundary": "Read-only local source and Browser review; no database, provider, payment, production, or deployment action",
+    "authority_sources": [
+      "SOCIALONE_MASTER_V4.md",
+      "TASK_REGISTER.md",
+      "Owner resume prompt 12 Dec 2026",
+      ".kimmizo\\runtime\\tasks\\cd6361a7-810d-48e2-b034-c1555f999513\\history.jsonl SHA256 77ed32d9952160417e707ed0e584e371a72854102ef2f2458e5ed96e70734314"
+    ],
+    "constraints": [
+      "Read-only audit by A24 with preserved closed review lineage"
+    ],
+    "goal": "Independent integrated QA acceptance of resume-1212 against existing SocialOne V4 and approved markets",
+    "in_scope": [
+      "Integrated local QA and approved visual comparisons"
+    ],
+    "intent": {
+      "constraints": [
+        "Read-only audit by A24 with preserved closed review lineage"
+      ],
+      "goal": "Independent integrated QA acceptance of resume-1212 against existing SocialOne V4 and approved markets"
+    },
+    "out_of_scope": [
+      "External actions, writes, any changes to 18014, 8000, production"
+    ],
+    "privacy_class": "internal",
+    "routing": {
+      "agent_role": "independent_acceptance_reviewer",
+      "capabilities": [
+        "source_review",
+        "browser_visual_acceptance",
+        "local_verification"
+      ],
+      "classification": "software_engineering",
+      "risk": "financial_and_private_data_local",
+      "workflow": [
+        "review",
+        "verify"
+      ]
+    }
+  }
+}

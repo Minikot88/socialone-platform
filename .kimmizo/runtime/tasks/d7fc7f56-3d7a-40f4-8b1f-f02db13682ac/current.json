@@ -1,0 +1,145 @@
+{
+  "assignments": [
+    {
+      "backend": "A22 socialone_22_recovery custom role",
+      "focused_verification": [
+        "temporary-folder media archive/hash tests",
+        "mocked Compose backup/RestoreCheck argument/behavior tests",
+        "Pester or existing Windows script checks without touching runtime/volumes"
+      ],
+      "functional_role": "produce",
+      "owner": "arin",
+      "ownership": {
+        "mode": "bounded",
+        "paths": [
+          "scripts/compose-v4-local.ps1",
+          "scripts/tests/",
+          "LOCAL_SETUP.md"
+        ]
+      },
+      "runtime_evidence": "unverified",
+      "sandbox_mode": "workspace-write"
+    }
+  ],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "standard",
+    "review": {
+      "accepted": false,
+      "evidence": [],
+      "reviewer_available": false
+    },
+    "review_attempts": [],
+    "review_budget": {
+      "max": 0,
+      "target": 0,
+      "used": 0
+    },
+    "review_exhausted": false,
+    "review_ready": false,
+    "review_required": false,
+    "reviewer_available": false
+  },
+  "decision": {
+    "adapter": "software",
+    "assurance_level": "standard",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "team",
+    "fallback": null,
+    "reason": "Owner requested A22 recovery; A12 media storage contract requires backup/restore coverage.",
+    "reason_codes": [
+      "explicit_user_request",
+      "existing_task_register_items",
+      "disjoint_backup_lane"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [],
+    "review": []
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-13T01:59:28Z",
+    "mode": "team",
+    "revision": 2,
+    "state": "in_progress",
+    "updated_at": "2026-12-13T01:59:29Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "d7fc7f56-3d7a-40f4-8b1f-f02db13682ac"
+  },
+  "parent_proof": {
+    "evidence": [],
+    "status": "unverified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "Backup captures PostgreSQL dump and a consistent media archive/reference",
+      "Archive integrity is verified; restore check validates without replacing existing data",
+      "Tests use temp directories/mocks only",
+      "Runbook states retention and restore limitations clearly"
+    ],
+    "approval_boundary": "Local scripts/tests/docs only. No live runtime, database, volume or backup mutation.",
+    "authority_sources": [
+      "AGENTS.md",
+      "TASK_REGISTER.md V4-08/V4-09",
+      "LOCAL_SETUP.md",
+      "scripts/compose-v4-local.ps1",
+      "A12 MKT-07 media storage contract"
+    ],
+    "constraints": [
+      "No runtime restore/restart; no QA writer-lock bypass",
+      "Preserve existing backup directories and DB backup behavior",
+      "Do not claim full recovery until isolated runtime verification"
+    ],
+    "goal": "Extend existing V4-08/V4-09 backup recovery to preserve uploaded media files",
+    "in_scope": [
+      "backup/restore integrity for native data/media and Compose named media-assets volume",
+      "safe temp-only test coverage and owner runbook update"
+    ],
+    "intent": {
+      "constraints": [
+        "No runtime restore/restart; no QA writer-lock bypass",
+        "Preserve existing backup directories and DB backup behavior",
+        "Do not claim full recovery until isolated runtime verification"
+      ],
+      "goal": "Extend existing V4-08/V4-09 backup recovery to preserve uploaded media files"
+    },
+    "out_of_scope": [
+      "Main/QA/rollback runtime or data mutation",
+      "actual Docker volume backup/restore during this task",
+      "deleting/overwriting any backup",
+      "credentials/secrets or external storage",
+      "source edits owned by A12"
+    ],
+    "privacy_class": "internal",
+    "routing": {
+      "agent_role": "produce",
+      "capabilities": [
+        "windows_runtime",
+        "backup_restore",
+        "integrity_check"
+      ],
+      "classification": "software_engineering",
+      "risk": "backup_restore_integrity",
+      "workflow": [
+        "implement",
+        "focused_tests",
+        "parent_verify"
+      ]
+    }
+  }
+}

@@ -1,0 +1,1 @@
+var e=`兑换码`,t=`游戏密钥`,n=`礼品卡`,r={categoriesRedeem:e,categoriesLicense:t,categoriesGift:n};export{n as categoriesGift,t as categoriesLicense,e as categoriesRedeem,r as default};

@@ -1,0 +1,173 @@
+{
+  "assignments": [
+    {
+      "backend": "existing A24 integrated reviewer",
+      "focused_verification": [
+        "recompute candidate digest and all mapped hashes",
+        "inspect A22 and A06 changed code/tests",
+        "return exact-candidate verdict with attempt ID; no writes"
+      ],
+      "functional_role": "review",
+      "owner": "vera",
+      "ownership": {
+        "mode": "bounded",
+        "paths": [
+          "reports/private/delta19-integrated-source-1213/candidate-r8.json",
+          "reports/private/delta19-integrated-source-1213/review-packet-r8.md",
+          "source/test/build files listed in candidate-r8.json"
+        ]
+      },
+      "runtime_evidence": "unverified",
+      "sandbox_mode": "read-only"
+    }
+  ],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "protected",
+    "review": {
+      "accepted": true,
+      "evidence": [
+        "reports/private/delta19-integrated-source-1213/a24-verdict-r11.json#sha256=8680d34cba1657555c2b21b0cf8a036765f15d25d6379a66f7f529da31d46927"
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "0095577c-8e95-403a-93aa-f414834a4d73",
+        "basis": "Material test improvement after r10: rights-revocation regression now performs an allowed response then a denied request after simulated revocation; backend focused tests 16 passed, Ruff passed; candidate r11 recomputed and all 6,831 mapped entries verified. QA and provider DB integration remain unverified.",
+        "basis_sha256": "4178a2f8d5407dad99f48a10006978f74436e1c34bcd844452e1b02eb009d313",
+        "call_number": 1,
+        "candidate_sha256": "400e3c1857fc7abdbc6e7a221ae1a562b121c75e63eebf2e51bc4c32c3be3c55",
+        "evidence": [
+          "reports/private/delta19-integrated-source-1213/a24-verdict-r11.json#sha256=8680d34cba1657555c2b21b0cf8a036765f15d25d6379a66f7f529da31d46927"
+        ],
+        "outcome": "accept",
+        "policy_version": "protected-review/1.1.0",
+        "reservation_state": "closed",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": null,
+      "target": 1,
+      "used": 1
+    },
+    "review_exhausted": false,
+    "review_policy": "protected-review/1.1.0",
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "software",
+    "assurance_level": "protected",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "solo-reviewed",
+    "fallback": null,
+    "reason": "Owner requested independent A24 review of the latest integrated candidate; protected review is read-only.",
+    "reason_codes": [
+      "explicit_user_request",
+      "material_candidate_change",
+      "protected-review/1.1.0"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      "reports/private/delta19-integrated-source-1213/candidate-r11.json#sha256=400e3c1857fc7abdbc6e7a221ae1a562b121c75e63eebf2e51bc4c32c3be3c55",
+      "reports/private/delta19-integrated-source-1213/parent-verification-r11.json"
+    ],
+    "review": [
+      "reports/private/delta19-integrated-source-1213/a24-verdict-r11.json#sha256=8680d34cba1657555c2b21b0cf8a036765f15d25d6379a66f7f529da31d46927"
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-13T02:20:00Z",
+    "mode": "solo-reviewed",
+    "revision": 6,
+    "state": "complete",
+    "updated_at": "2026-12-13T02:34:45Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "1c3919ca-c021-48bc-9f7f-77b2bad7ca64"
+  },
+  "parent_proof": {
+    "evidence": [
+      "reports/private/delta19-integrated-source-1213/candidate-r11.json#sha256=400e3c1857fc7abdbc6e7a221ae1a562b121c75e63eebf2e51bc4c32c3be3c55",
+      "reports/private/delta19-integrated-source-1213/parent-verification-r11.json"
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "Recompute candidate r11 digest and all mapped entries",
+      "Review the strengthened rights-revocation regression and integrated media/provider source",
+      "Return verdict scoped to exact source/test/build candidate; no runtime acceptance claim"
+    ],
+    "approval_boundary": "Read-only independent local source/test/build review; no runtime, database, provider, payment, Docker or deployment action",
+    "authority_sources": [
+      "AGENTS.md",
+      "TASK_REGISTER.md",
+      "reports/private/delta19-integrated-source-1213/candidate-r11.json",
+      "reports/private/delta19-integrated-source-1213/review-packet-r11.md",
+      ".kimmizo/runtime/tasks/56c140fc-d5d2-4168-81ca-9bc70c8f2fc5/history.jsonl"
+    ],
+    "constraints": [
+      "Main localhost:8000 GET-only",
+      "QA 18015 writer lock remains unavailable; no browser/runtime acceptance",
+      "No provider/payment/database write",
+      "Preserve all prior candidate verdicts and task histories",
+      "Full frontend suite on r8 is not completed and must be reported"
+    ],
+    "goal": "Independent A24 review of SocialOne integrated candidate r11",
+    "in_scope": [
+      "Review exact candidate r11 SHA 400e3c1857fc7abdbc6e7a221ae1a562b121c75e63eebf2e51bc4c32c3be3c55",
+      "Inspect candidate map, focused test evidence and source changes"
+    ],
+    "intent": {
+      "constraints": [
+        "Main localhost:8000 GET-only",
+        "QA 18015 writer lock remains unavailable; no browser/runtime acceptance",
+        "No provider/payment/database write",
+        "Preserve all prior candidate verdicts and task histories",
+        "Full frontend suite on r8 is not completed and must be reported"
+      ],
+      "goal": "Independent A24 review of SocialOne integrated candidate r11"
+    },
+    "out_of_scope": [
+      "QA/Main mutation",
+      "Provider/payment activity",
+      "Credentials",
+      "Task Register closure",
+      "Deployment"
+    ],
+    "privacy_class": "internal",
+    "routing": {
+      "agent_role": "review",
+      "capabilities": [
+        "source_review",
+        "security_review",
+        "test_and_build_review"
+      ],
+      "classification": "software_engineering",
+      "risk": "integrated_local_acceptance",
+      "workflow": [
+        "verify_frozen_candidate",
+        "independent_review"
+      ]
+    }
+  }
+}

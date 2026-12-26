@@ -1,0 +1,218 @@
+{
+  "assignments": [
+    {
+      "backend": "existing A24 integrated reviewer",
+      "focused_verification": [
+        "recompute candidate digest and all mapped hashes",
+        "inspect A22 and A06 changed code/tests",
+        "return exact-candidate verdict with attempt ID; no writes"
+      ],
+      "functional_role": "review",
+      "owner": "vera",
+      "ownership": {
+        "mode": "bounded",
+        "paths": [
+          "reports/private/delta19-integrated-source-1213/candidate-r8.json",
+          "reports/private/delta19-integrated-source-1213/review-packet-r8.md",
+          "source/test/build files listed in candidate-r8.json"
+        ]
+      },
+      "runtime_evidence": "unverified",
+      "sandbox_mode": "read-only"
+    }
+  ],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "protected",
+    "review": {
+      "accepted": true,
+      "evidence": [
+        "A24 candidate r12 integrity gate: candidate digest recomputed but one of 7,956 mapped entries changed after freeze; content review stopped. tests/e2e/five_markets.py expected dc0e6ad9d0b394c361bd386b1070f1f77aa6f038d31067b8e79c2cc0f37b7e85 and observed 5411638dfcddd1f7c48c5a05ebc7060e420f381fe6aea22134082d3f8985d6f. Other 7,955 entries matched. No A24 source/runtime/database/Docker changes. Concurrent reports delta18-allroles-browser-r2/r3/r4 appeared during review; preserve these changes and wait for source to settle before re-freezing.",
+        "reports/private/delta19-integrated-source-1213/candidate-drift-r14.json",
+        "reports/private/delta19-integrated-source-1213/parent-verification-r14.json",
+        "reports/private/delta19-integrated-source-1213/a24-verdict-r16.json"
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "cd4236e4-e86a-4f9f-b57d-50a9e37bfa20",
+        "basis": "Material source correction after r11: both Compose renderer and NGINX Docker build stages now copy frontend/public; tested with actual temporary images and isolated NGINX-to-SSR PWA GET smoke 7/7. Main still GET-only and continues 404 until runtime update; no service action performed.",
+        "basis_sha256": "9a678a6331a782f8358387df3a3cb22be61da90dd4b146d647403be5bf3ef5d8",
+        "call_number": 1,
+        "candidate_sha256": "64d95dd65b987a2b7ccd29e99785b051e5b63c5b1b7444b8756e043cbea66091",
+        "evidence": [
+          "A24 candidate r12 integrity gate: candidate digest recomputed but one of 7,956 mapped entries changed after freeze; content review stopped. tests/e2e/five_markets.py expected dc0e6ad9d0b394c361bd386b1070f1f77aa6f038d31067b8e79c2cc0f37b7e85 and observed 5411638dfcddd1f7c48c5a05ebc7060e420f381fe6aea22134082d3f8985d6f. Other 7,955 entries matched. No A24 source/runtime/database/Docker changes. Concurrent reports delta18-allroles-browser-r2/r3/r4 appeared during review; preserve these changes and wait for source to settle before re-freezing."
+        ],
+        "outcome": "unusable",
+        "policy_version": "protected-review/1.1.0",
+        "reservation_state": "closed",
+        "state": "closed"
+      },
+      {
+        "attempt_id": "2918df6a-3d87-4a74-8208-e47ea89129f0",
+        "basis": "Post-parent-verification drift detected before reviewer dispatch: reports/private/delta19-integrated-source-1213/candidate-drift-r14.json SHA-256 1a46edf03a0b0687f357ab5d1dfde3b96d188619a4b64bd3bea214dddad343d0 invalidates frozen path tests/e2e/five_markets.py for candidate 806abed8f36fae6cb25056cc30b09e72536a70b0d1add3484c83d20533c1736d.",
+        "basis_sha256": "b578983002c9d244c9bfda6fbd46701e974a440a82b3c0ad72466a2064490a05",
+        "call_number": 2,
+        "candidate_sha256": "806abed8f36fae6cb25056cc30b09e72536a70b0d1add3484c83d20533c1736d",
+        "evidence": [
+          "reports/private/delta19-integrated-source-1213/candidate-drift-r14.json",
+          "reports/private/delta19-integrated-source-1213/parent-verification-r14.json"
+        ],
+        "outcome": "unusable",
+        "policy_version": "protected-review/1.1.0",
+        "reservation_state": "closed",
+        "state": "closed"
+      },
+      {
+        "attempt_id": "5170515b-51cb-4092-8c4c-febdec4cd019",
+        "basis": "Material new candidate after repeated post-freeze edits to the QA E2E launcher. The exact volatile source is frozen byte-for-byte and bound to its original path; current live source matched at capture. Candidate also contains the corrected renderer/NGINX PWA asset packaging, focused tests, actual temporary Docker image IDs, isolated 7-route HTTP proof, Main GET-only 404 evidence, and the failed QA browser r4 record. Review is source/build only.",
+        "basis_sha256": "0945b2c555f00ccd94876d1159bbd6a952be3db736617423b8d505ec073e1ab1",
+        "call_number": 3,
+        "candidate_sha256": "1b38c02dd9b8d12ea0de5a18f5d0aef4cef221b582a773b9dc199c31d3df4c6d",
+        "evidence": [
+          "reports/private/delta19-integrated-source-1213/a24-verdict-r16.json"
+        ],
+        "outcome": "accept",
+        "policy_version": "protected-review/1.1.0",
+        "reservation_state": "closed",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": null,
+      "target": 1,
+      "used": 3
+    },
+    "review_exhausted": false,
+    "review_policy": "protected-review/1.1.0",
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "software",
+    "assurance_level": "protected",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "solo-reviewed",
+    "fallback": null,
+    "reason": "Owner requested independent A24 review of the latest PWA build correction; review is local/read-only.",
+    "reason_codes": [
+      "explicit_user_request",
+      "material_candidate_change",
+      "protected-review/1.1.0"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      "reports/private/delta19-integrated-source-1213/candidate-r12.json#sha256=64d95dd65b987a2b7ccd29e99785b051e5b63c5b1b7444b8756e043cbea66091",
+      "reports/private/delta19-integrated-source-1213/parent-verification-r12.json",
+      "reports/private/delta19-integrated-source-1213/candidate-r14.json",
+      "reports/private/delta19-integrated-source-1213/parent-verification-r14.json",
+      "reports/private/delta19-integrated-source-1213/review-packet-r14.md",
+      "reports/private/delta19-integrated-source-1213/candidate-r16.json",
+      "reports/private/delta19-integrated-source-1213/parent-verification-r16.json",
+      "reports/private/delta19-integrated-source-1213/review-packet-r16.md",
+      "reports/private/delta19-integrated-source-1213/frozen-source-r16/tests/e2e/five_markets.py"
+    ],
+    "review": [
+      "A24 candidate r12 integrity gate: candidate digest recomputed but one of 7,956 mapped entries changed after freeze; content review stopped. tests/e2e/five_markets.py expected dc0e6ad9d0b394c361bd386b1070f1f77aa6f038d31067b8e79c2cc0f37b7e85 and observed 5411638dfcddd1f7c48c5a05ebc7060e420f381fe6aea22134082d3f8985d6f. Other 7,955 entries matched. No A24 source/runtime/database/Docker changes. Concurrent reports delta18-allroles-browser-r2/r3/r4 appeared during review; preserve these changes and wait for source to settle before re-freezing.",
+      "reports/private/delta19-integrated-source-1213/candidate-drift-r14.json",
+      "reports/private/delta19-integrated-source-1213/parent-verification-r14.json",
+      "reports/private/delta19-integrated-source-1213/a24-verdict-r16.json"
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-13T02:50:00Z",
+    "mode": "solo-reviewed",
+    "revision": 14,
+    "state": "complete",
+    "updated_at": "2026-12-13T03:15:39Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "7e042fa5-34af-4f94-96be-ecc54c821c4e"
+  },
+  "parent_proof": {
+    "evidence": [
+      "reports/private/delta19-integrated-source-1213/candidate-r16.json",
+      "reports/private/delta19-integrated-source-1213/parent-verification-r16.json",
+      "reports/private/delta19-integrated-source-1213/review-packet-r16.md",
+      "reports/private/delta19-integrated-source-1213/frozen-source-r16/tests/e2e/five_markets.py"
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "Recompute candidate r12 digest and all mapped entries",
+      "Review PWA Dockerfile inclusion and isolated image/HTTP evidence",
+      "Return exact source/build verdict separate from Main runtime acceptance"
+    ],
+    "approval_boundary": "Read-only independent local source/test/build review; no project runtime, DB, provider, payment, Docker, or deployment action",
+    "authority_sources": [
+      "AGENTS.md",
+      "TASK_REGISTER.md",
+      "reports/private/delta19-integrated-source-1213/candidate-r12.json",
+      "reports/private/delta19-integrated-source-1213/review-packet-r12.md",
+      ".kimmizo/runtime/tasks/1c3919ca-c021-48bc-9f7f-77b2bad7ca64/history.jsonl"
+    ],
+    "constraints": [
+      "Main localhost:8000 GET-only",
+      "QA 18015 writer lock remains unavailable; no browser/runtime acceptance",
+      "No provider/payment/database write",
+      "Preserve all prior candidate verdicts and task histories",
+      "Full frontend suite on r8 is not completed and must be reported"
+    ],
+    "goal": "Independent A24 review of SocialOne integrated candidate r12",
+    "in_scope": [
+      "Review candidate r12 SHA 64d95dd65b987a2b7ccd29e99785b051e5b63c5b1b7444b8756e043cbea66091",
+      "Inspect Dockerfile changes, static guard tests, image digest and PWA route evidence"
+    ],
+    "intent": {
+      "constraints": [
+        "Main localhost:8000 GET-only",
+        "QA 18015 writer lock remains unavailable; no browser/runtime acceptance",
+        "No provider/payment/database write",
+        "Preserve all prior candidate verdicts and task histories",
+        "Full frontend suite on r8 is not completed and must be reported"
+      ],
+      "goal": "Independent A24 review of SocialOne integrated candidate r12"
+    },
+    "out_of_scope": [
+      "Main/QA runtime change",
+      "QA database write",
+      "Provider/payment operation",
+      "Credentials",
+      "Task Register closure",
+      "Deployment"
+    ],
+    "privacy_class": "internal",
+    "routing": {
+      "agent_role": "review",
+      "capabilities": [
+        "source_review",
+        "security_review",
+        "test_and_build_review"
+      ],
+      "classification": "software_engineering",
+      "risk": "integrated_local_acceptance",
+      "workflow": [
+        "verify_frozen_candidate",
+        "independent_review"
+      ]
+    }
+  }
+}

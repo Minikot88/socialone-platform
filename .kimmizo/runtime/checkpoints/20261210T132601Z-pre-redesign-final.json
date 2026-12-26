@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "checkpointed_at": "2026-12-10T12:29:38.635402+00:00",
+  "status": "partial",
+  "goal": "Complete SocialOne Phases01-07 under SOCIALONE_MASTER_V4.md; Phase08 HOLD",
+  "execution_mode": "solo",
+  "assurance": "standard",
+  "candidate": "http://127.0.0.1:18014/v4/",
+  "source_sha256": "336a4e1e4e44a69e5fdd16e7123604fc891dbca732c4f28c94ed7ca786552f8b",
+  "images": {
+    "socialone-v4-test-backend:0.4.0": "sha256:38a7c6cbcc026d7bc0eaeaf06effcb39c7fb66e036a5aacbbcff6c277d6c207d",
+    "socialone-v4-test-nginx:0.4.0": "sha256:652bac5557d4aad9e18b682f7384bac9ba746d4e49e0db0df32ed3e0d5569f3b"
+  },
+  "decisions": [
+    "Separate mounted provider keys already authorized; do not request again",
+    "Test Wallet only; no provider purchases or real engagement",
+    "Do not touch legacy port8000, existing original databases or volumes",
+    "No Production, GitHub Actions remote tests, new project or Master",
+    "Current report section supersedes historical results; preserve history"
+  ],
+  "counts": {
+    "games": 62,
+    "packages": 665,
+    "social_services": 329,
+    "social_categories": 75,
+    "reviewed_published_social": 1
+  },
+  "revision": "0006_stock_reservations",
+  "completed": [
+    "Exact per-rate-unit Social price review/custom markup/immutable snapshots with Mock-only publication",
+    "Manual and scheduled read-only receipts for both providers, restored Social interval3600s",
+    "PostgreSQL 5-minute stock reservations with expiry/exclusion/owner checkout",
+    "Vue Account/EventCalendar/reminders/mobile focus and customer/admin regression",
+    "Typed status read uses explicit authorized ID; contract tests only; DB provider switch enforced",
+    "Local tooling/type/contract/SAST/dependency fixes; latest historical repricing/refund regression"
+  ],
+  "tests": {
+    "combined_backend_legacy_postgres": "100 PASS incl legacy42, one TestClient deprecation warning",
+    "backend_full_line_branch": 85.93,
+    "backend_app_subset": 88.88,
+    "financial_branch_percent": 80.17,
+    "financial_branches": "287/358 FAIL target95",
+    "frontend": "TS/ESLint/Vitest3 PASS",
+    "accessibility": "84 automated screens0 failures, full manual WCAG pending",
+    "performance": "Lighthouse91/100; k6 1440requests0errors,p95=9.97ms",
+    "security": "targeted secrets0, Semgrep0, BanditLow1 reviewed false positive, dependencies0known, backend/nginxHighCritical0",
+    "backup_restore": "revision0006 Users55 Social28 Game12 wallet/checkout/refund differences0"
+  },
+  "quality_gaps": [
+    "Financial95 not met; mapping includes whole mixed legacy route handlers",
+    "Full ASVS5 L2 and manual WCAG2.2AA not verified",
+    "shadcn-vue and remaining local tools/governance/complete rollback/allstate E2E pending"
+  ],
+  "blockers": [
+    "No credential blocker",
+    "24term Legacy UPSTREAM_UNAVAILABLE",
+    "Live status needs authorized existing order ID, never guess IDs",
+    "Asset-specific authorization and Owner whole-system UAT remain external inputs; do not stop unrelated work"
+  ],
+  "next_actions": [
+    "Expand meaningful legacy financial refund/cancel/poll/pricing failure-path coverage from disclosed mapping",
+    "Implement stock adjustments and complete cost/profit report with immutable original order amounts",
+    "Finish remaining Vue Admin/RBAC/settings/finance and CMS media/character follows/personalization",
+    "Rebuild and rerun only affected checks when source changes; keep latest backup and final Master HOLD"
+  ],
+  "progress": {
+    "request_bullet_done": "135/200 67.5% unweighted",
+    "fully_accepted_phases": "0/7; all PARTIAL",
+    "v4_done": "4/11 36.4%",
+    "v4_weighted": "63.6%",
+    "marketplace_done": "2/11 18.2%",
+    "marketplace_weighted": "59.1%",
+    "local_acceptance": "PARTIAL",
+    "production": "NOT READY",
+    "final_master": "HOLD",
+    "port8000": "HOLD"
+  },
+  "evidence": [
+    "V4_EXECUTION_REPORT.md latest Phases01-07 round",
+    "reports/private/v4-phases-checklist.json",
+    "reports/private/v4-phases-candidate.json",
+    "data/v4-phases-full-pytest.log",
+    "data/v4-phases-provider-final.log",
+    "data/v4-phases-term-modes.log",
+    "data/v4-phases-scheduled-proof.log",
+    "data/v4-phases-integrity.log",
+    "data/v4-phases-coverage-summary.log",
+    "data/v4-phases-social-account-e2e.log",
+    "data/v4-phases-accessibility.log",
+    "data/v4-phases-restore.log",
+    "data/v4-phases-final-health.log",
+    "data/v4-phases-final-verification.log",
+    "data/v4-phases-rehearsal-stop.log"
+  ],
+  "rehearsal_runtime": "Native PostgreSQL 127.0.0.1:55432 stopped after tests; data preserved. Docker candidate PostgreSQL stays healthy.",
+  "resume_rehearsal": ".local-tools/v4-postgres/pgsql/bin/pg_ctl.exe -D .local-tools/v4-postgres/rehearsal-db -l .local-tools/v4-postgres/rehearsal-db/server.log -o \"-h 127.0.0.1 -p 55432\" start"
+}

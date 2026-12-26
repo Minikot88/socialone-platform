@@ -1,0 +1,124 @@
+{
+  "assignments": [
+    {
+      "backend": "gpt-6-luna",
+      "focused_verification": [],
+      "functional_role": "explore",
+      "owner": "mira",
+      "ownership": {
+        "mode": "bounded",
+        "paths": []
+      },
+      "runtime_evidence": "configured",
+      "sandbox_mode": "read-only"
+    },
+    {
+      "backend": "gpt-6.1-sol",
+      "focused_verification": [],
+      "functional_role": "review",
+      "owner": "vera",
+      "ownership": {
+        "mode": "bounded",
+        "paths": []
+      },
+      "runtime_evidence": "configured",
+      "sandbox_mode": "read-only"
+    }
+  ],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "reviewed",
+    "review": {
+      "accepted": false,
+      "evidence": [],
+      "reviewer_available": true
+    },
+    "review_attempts": [],
+    "review_budget": {
+      "max": 2,
+      "target": 1,
+      "used": 0
+    },
+    "review_exhausted": false,
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "secretary-coordination",
+    "assurance_level": "reviewed",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "team",
+    "fallback": null,
+    "reason": "role_first_assignment",
+    "reason_codes": [
+      "role_first_assignment",
+      "adapter:secretary-coordination"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [],
+    "review": []
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-11T06:51:17Z",
+    "mode": "team",
+    "revision": 2,
+    "state": "in_progress",
+    "updated_at": "2026-12-11T06:51:17Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "063487b2-dc04-4f84-bd3f-8017d49fbb9e"
+  },
+  "parent_proof": {
+    "evidence": [],
+    "status": "unverified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "API ranking, Thai/German Browser and independent scoped QA"
+    ],
+    "approval_boundary": "not_authorized",
+    "authority_sources": [
+      "TASK_REGISTER.md MKT-09 and Native Goal existing authority"
+    ],
+    "constraints": [
+      "18015 and PostgreSQL rehearsal only, preserve sandbox"
+    ],
+    "goal": "MKT-09 curated Shop recommendations and isolated acceptance",
+    "in_scope": [
+      "Public in-stock curated recommendation shelf and 14 headings"
+    ],
+    "intent": {
+      "constraints": [
+        "18015 and PostgreSQL rehearsal only, preserve sandbox"
+      ],
+      "goal": "MKT-09 curated Shop recommendations and isolated acceptance"
+    },
+    "out_of_scope": [
+      "Personalization, user history, real orders, production and port 8000"
+    ],
+    "privacy_class": "internal",
+    "routing": {
+      "agent_role": "explorer",
+      "capabilities": [],
+      "classification": "general",
+      "risk": "low",
+      "workflow": []
+    }
+  }
+}

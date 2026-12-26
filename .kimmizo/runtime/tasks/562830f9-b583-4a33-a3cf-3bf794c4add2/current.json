@@ -1,0 +1,188 @@
+{
+  "assignments": [
+    {
+      "backend": "SocialOne A24 independent acceptance",
+      "focused_verification": [
+        "Check frozen candidate and role/action evidence; distinguish partial from full."
+      ],
+      "functional_role": "review",
+      "owner": "vera",
+      "ownership": {
+        "mode": "bounded",
+        "paths": [
+          "D:\\git\\socialone-platform\\reports\\private\\functional-1212",
+          "scripts/qa",
+          "frontend",
+          "backend"
+        ]
+      },
+      "runtime_evidence": "configured",
+      "sandbox_mode": "read-only"
+    },
+    {
+      "backend": "SocialOne owners A01 through A23 and coordinator",
+      "focused_verification": [
+        "Owner tests and QA 18015; Main GET only"
+      ],
+      "functional_role": "produce",
+      "owner": "arin",
+      "ownership": {
+        "mode": "bounded",
+        "paths": [
+          "frontend",
+          "scripts/qa",
+          "scripts/qa-local.ps1",
+          "D:\\git\\socialone-platform\\reports\\private\\functional-1212"
+        ]
+      },
+      "runtime_evidence": "observed",
+      "sandbox_mode": "workspace-write"
+    }
+  ],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "protected",
+    "review": {
+      "accepted": true,
+      "evidence": [
+        "reports\\private\\functional-1212\\verdict.json",
+        "A24 requested a stable credit hold choice on ambiguous retries",
+        "reports\\private\\functional-1212-r2\\verdict.json",
+        "reports\\private\\functional-1212-r2\\proof.json",
+        "A24 scoped ACCEPT on QA only, full functional and local remain PARTIAL"
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "399ea432-1cd8-4027-9f1c-29f2e2198523",
+        "basis": "New functional acceptance evidence for guarded role, revoked session, provider failure, linked navigation and authenticated writes on QA 0025. Review integrated candidate and remaining gaps.",
+        "basis_sha256": "b6a9fc8367ba32cd199b3024a68580aa6546b3f1c5788dc81b4ffb6de9b05c33",
+        "candidate_sha256": "15b865d436da1a0f0a128b3fafe5c6493674ad0ad7eb250461be2ba21e0902e5",
+        "evidence": [
+          "reports\\private\\functional-1212\\verdict.json",
+          "A24 requested a stable credit hold choice on ambiguous retries"
+        ],
+        "outcome": "fix-first",
+        "state": "closed"
+      },
+      {
+        "attempt_id": "e62d2781-635e-4623-b5b4-60f1c75bf3ef",
+        "basis": "Second review after A24 fix-first. New wallet choice gets a new request ID. Unchanged retry reuses the payload. Updated tests and QA receipts on 0025. Review integrated candidate and remaining gaps.",
+        "basis_sha256": "2fb7f8d95e53576b9f4601f5f6eddf91a3253662279fc0269885aeb37f921f87",
+        "candidate_sha256": "a53018e6f390e6bce11976b7b37372065ae7d6adaa208d58623aa371ca09f87d",
+        "evidence": [
+          "reports\\private\\functional-1212-r2\\verdict.json",
+          "reports\\private\\functional-1212-r2\\proof.json",
+          "A24 scoped ACCEPT on QA only, full functional and local remain PARTIAL"
+        ],
+        "outcome": "accept",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": null,
+      "target": 1,
+      "used": 2
+    },
+    "review_exhausted": false,
+    "review_policy": "protected-review/1.1.0",
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "software",
+    "assurance_level": "protected",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "team",
+    "fallback": null,
+    "reason": "role_first_assignment",
+    "reason_codes": [
+      "role_first_assignment",
+      "adapter:software"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      "D:\\git\\socialone-platform\\reports\\private\\functional-1212\\proof.json",
+      "D:\\git\\socialone-platform\\reports\\private\\functional-1212\\candidate.json",
+      "D:\\git\\socialone-platform\\reports\\private\\functional-1212-r2\\proof.json",
+      "D:\\git\\socialone-platform\\reports\\private\\functional-1212-r2\\candidate.json"
+    ],
+    "review": [
+      "reports\\private\\functional-1212\\verdict.json",
+      "A24 requested a stable credit hold choice on ambiguous retries",
+      "reports\\private\\functional-1212-r2\\verdict.json",
+      "reports\\private\\functional-1212-r2\\proof.json",
+      "A24 scoped ACCEPT on QA only, full functional and local remain PARTIAL"
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-12T11:35:39Z",
+    "mode": "team",
+    "revision": 10,
+    "state": "complete",
+    "updated_at": "2026-12-12T12:24:28Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "562830f9-b583-4a33-a3cf-3bf794c4add2"
+  },
+  "parent_proof": {
+    "evidence": [
+      "D:\\git\\socialone-platform\\reports\\private\\functional-1212-r2\\proof.json",
+      "D:\\git\\socialone-platform\\reports\\private\\functional-1212-r2\\candidate.json"
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "Evidence matrix and A24"
+    ],
+    "approval_boundary": "QA only and Main read only smoke",
+    "authority_sources": [
+      "TASK_REGISTER.md",
+      "AGENTS.md",
+      "Owner functional completeness request 2026-12-12",
+      ".kimmizo\\runtime\\tasks\\9032a7b2-889f-424d-a0a2-ebb4f995abb3\\history.jsonl sha256:fecd64cae0f3bd013f6eb830358bfab481647d70930a7e8337f8a81d9f51e296"
+    ],
+    "constraints": [
+      "Local only"
+    ],
+    "goal": "Team SocialOne functional completeness audit remediation and independent QA acceptance",
+    "in_scope": [
+      "QA 18015"
+    ],
+    "intent": {
+      "constraints": [
+        "Local only"
+      ],
+      "goal": "Team SocialOne functional completeness audit remediation and independent QA acceptance"
+    },
+    "out_of_scope": [
+      "Main writes and external services"
+    ],
+    "privacy_class": "private",
+    "routing": {
+      "agent_role": "explorer",
+      "capabilities": [],
+      "classification": "software",
+      "risk": "high",
+      "workflow": []
+    }
+  }
+}

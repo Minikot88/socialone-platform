@@ -1,0 +1,1 @@
+var e=`Códigos de canje`,t=`Claves de juegos`,n=`Tarjetas de regalo`,r={categoriesRedeem:e,categoriesLicense:t,categoriesGift:n};export{n as categoriesGift,t as categoriesLicense,e as categoriesRedeem,r as default};

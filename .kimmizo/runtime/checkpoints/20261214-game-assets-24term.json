@@ -1,0 +1,20 @@
+{
+  "observed_utc": "2026-12-13T20:22:40Z",
+  "agents": {
+    "A12": "completed read-only rights audit; 0/62 commercial game art grants; no asset change"
+  },
+  "rights_evidence": {
+    "audit": "reports/private/game-images/rights-audit-20261213.md",
+    "records": "reports/private/game-images/a12-publisher-rights.csv (62/62 unconfirmed)",
+    "research": "reports/private/game-images/a12-rights-research.md",
+    "qa_preview": "61/62 identity-matched provider previews are private QA only; no commercial display grants",
+    "next_external_evidence": "written license/sublicense for exact asset/game+edition, commercial marketplace display, resizing/cache/hosting, territory/term/attribution"
+  },
+  "verification": {
+    "media_contract_tests": "backend/tests/test_a12_source_media.py + test_local_media_health.py + tests/test_qa_game_media.py: 14 passed, 1 existing deprecation warning",
+    "term24_mock_regression": "tests/test_game_topup.py: 5 passed, 16 subtests passed; provider transport patched; no live order/payment",
+    "qa": "Health ready at 127.0.0.1:18015, socialone_r2_rehearsal schema 0031, fixtures=true, provider/payment=false"
+  },
+  "acceptance": "MKT-03 PARTIAL; rights gate remains; no task ID closed; no Main/18014 or QA database writes",
+  "next": "continue source-safe work; request exact publisher/provider usage grant before shipping any commercial game imagery"
+}

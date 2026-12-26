@@ -1,0 +1,32 @@
+{
+  "checkpointed_at_utc": "2026-12-13T05:33:46.5932573Z",
+  "goal": "SocialOne GOAL MODE — full functional completeness remediation",
+  "status": "PARTIAL",
+  "a24": {
+    "verdict": "ACCEPT",
+    "scope": "scoped read-only candidate review",
+    "candidate_id": "delta19-integrated-source-1213-r21",
+    "candidate_sha256": "34c7cba5708beb87948f3c322e15245cffd3082bf7a420ae8bc9927af1ec0dfc",
+    "task_id": "32a332dc-172a-46f2-b0ff-48976ed8d168",
+    "attempt_id": "24d25c90-8258-4c2c-9b50-0a0891d8b4d2",
+    "source_entries": 9068,
+    "evidence_entries": 295,
+    "mismatches": 0,
+    "functional_matrix": {
+      "rows": 181,
+      "pass": 172,
+      "partial": 1,
+      "blocked": 1,
+      "fail": 7
+    },
+    "functional_actions_rerun": "BLOCKED before execution by QA writer lock",
+    "main_pwa_404": 7,
+    "full_local": "PARTIAL",
+    "production": "NOT_READY",
+    "final_master": "HOLD",
+    "requirements_closed": 0
+  },
+  "verdict_path": "reports/private/delta19-integrated-source-1213/a24-verdict-r21.json",
+  "outcome_report": "reports\\private\\delta19-integrated-source-1213\\a24-review-outcome-r21.md",
+  "outcome_report_sha256": "DB924CC938D824AF161A73096B2615DA99850525CD5F9F1FA336A0964E636819"
+}

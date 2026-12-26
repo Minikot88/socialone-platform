@@ -1,0 +1,574 @@
+{
+  "accepted_review": "reports/private/agents/parallel-review-r2.json",
+  "assurance": "reviewed",
+  "baseline": "be886daa92032a8c7b448b81c61d44f800ed5346c8ee8458e411bf440b197a98",
+  "blockers": [
+    "Sandboxed Marketplace browser page creation timeout on this host",
+    "Manual ASVS/WCAG and owner UAT",
+    "Missing historical runtime images for 0008 application rollback",
+    "Merchant TEST, authorized order IDs, rights-cleared artwork/stock, second-account approval and legal business facts"
+  ],
+  "evidence": "reports/private/agents/parallel-r2-parent-verification.json",
+  "execution_mode": "team",
+  "frozen_candidate_sha256": "9b21e3090876e83f5aeb13c79a302e2de3c0d062fcda4867e95bb28fcf987208",
+  "initial_queue": [
+    "A01",
+    "A21",
+    "A22",
+    "A02",
+    "A12",
+    "A08",
+    "A11",
+    "A03"
+  ],
+  "native_goal": {
+    "accepted_preimage": "9b21e3090876e83f5aeb13c79a302e2de3c0d062fcda4867e95bb28fcf987208",
+    "active_worker_ceiling": 4,
+    "assurance": "reviewed",
+    "candidate_changed_paths": 32,
+    "candidate_sha256": "19e34ca3a1b1e0d6c8ed7ea03b1e9910737c78f1874304e8c4090d2bf5c68a54",
+    "candidate_source_files": 572,
+    "changed_or_added_since_native_goal_start": 124,
+    "continuation_admin_notifications": {
+      "base": "509079d7c7818cfe653e6246aaa031b954e69a824a1aee4788142df7242de3ec",
+      "baseline_red": "data/socialone-goal-admin-social-review-before.log",
+      "basis_sha256": "e7dd611d2756d021ec54ca076e6cf7e75090ed538f5db160a501f9bb8c7979c2",
+      "candidate": "aa322d4df6f68e98dfed43ec150d8620c8120fcf5a0a90a3f703f6671d34286c",
+      "next_action": "A14 add existing real knowledge guides to search with stable sources and published translations. FAQ needs stable answer anchors; keep real Redis separate.",
+      "ownership": {
+        "A01": "read-only Admin audit, finished",
+        "A11": "AdminMarket and tab tests",
+        "A13": "notification lifecycle test; 55432 exclusive focused lane",
+        "parent": "Browser fixture harness, builds, acceptance and docs"
+      },
+      "parent_evidence": "reports/private/agents/goal-admin-notifications-parent-verification.json",
+      "phase": "scoped_local_qa_accepted",
+      "qa_preview": "data/socialone-goal-admin-notifications-preview-owned.json",
+      "review": "reports/private/agents/goal-admin-notifications-review.json",
+      "review_attempt": "f3a7e1f7-a065-48d4-a8b5-541bd6fda3e7",
+      "scope": "MKT-10 Social review nav and MKT-08 Archive/republish proof",
+      "task": "c56166a9-6b18-455a-bfe0-7a0cb096dde7",
+      "verification": [
+        "152 frontend and lint/type/client/SSR build",
+        "370 backend, 30 subtests, 88.57% aggregate",
+        "5 existing integration suites, separate Social review role Browser, 42 SSR plus 4 queries before JavaScript",
+        "three archived test articles, no outbox left, six review rows retained",
+        "18014 GET only; 18015 fixture preview"
+      ]
+    },
+    "continuation_calendar_events": {
+      "bangkok_date_boundary": {
+        "back_end_owner": "A12",
+        "constraints": "Keep timed events absolute and date-only end inclusive in Bangkok; no shared helpers or migration.",
+        "files": [
+          "backend/app/game_content.py",
+          "backend/tests/test_real_game_content.py"
+        ],
+        "frontend_owner": "parent; content-status.ts and its existing test",
+        "public_availability_sql_owner": "parent, backend/app/api/v1/content.py and private PostgreSQL proof",
+        "red": "data/socialone-goal-bangkok-calendar-date-before.log",
+        "worker_files": [
+          "backend/app/workers/marketplace.py",
+          "backend/tests/test_notification_contract_gap.py"
+        ],
+        "worker_owner": "A13"
+      },
+      "base": "d5f69b2d5fb29512f6be2cacafa319efac8ffa02c20a96b99b753de8cef6c0d7",
+      "next_evidence": "Actual publisher calendar dates staged in isolated CMS. Test exact locale controls at Browser and pre-JS.",
+      "owner_paths": {
+        "A12": [
+          "backend/app/data/official-game-sources.json",
+          "backend/app/api/v1/game_content.py",
+          "existing focused tests and local contract doc only if needed"
+        ],
+        "A13": [
+          "backend/tests/test_notification_contract_gap.py"
+        ],
+        "A16": [
+          "frontend/src/pages/EventCalendar.vue",
+          "frontend/src/locales/*/eventCalendar.json",
+          "tests/e2e/v4_calendar.py",
+          "focused frontend calendar test"
+        ]
+      },
+      "phase": "parallel_assignment",
+      "runtime_owner": "parent only, 18015 fixtures and exact QA DB; source references read-only"
+    },
+    "continuation_cart_hold": {
+      "a24_preflight": "reports/private/agents/goal-cart-hold-r1-preflight.json",
+      "baseline": "reports/private/agents/goal-cart-hold-before-browser.json",
+      "basis_sha256": "aec2aaf24b6a792354e58b7937438087b649e0b11fa0c269ad62573c099e84b7",
+      "candidate": "f516049cde505abea3019c437ad20237c64a05229a50f363efbc875b02ed254a",
+      "guard": "Do not modify checkout/ledger/backend. Hold expiry is passive and must never send a new financial mutation, interrupt checkout or break idempotent retry.",
+      "next_action": "Run guarded QA Redis real queue, complete matched P0 visual evidence and manual checks.",
+      "ownership": {
+        "A07": "ShopCart.vue and cart.test.ts",
+        "A16": "14 shopCart.json dictionaries and single translation test",
+        "parent": "runtime lane and browser regression, source/evidence freeze, documents"
+      },
+      "parent_evidence": "reports/private/agents/goal-cart-hold-r2-parent-verification.json",
+      "phase": "scoped_local_qa_accepted",
+      "preview": "data/socialone-goal-cart-hold-preview-owned.json",
+      "qa_preview": "data/socialone-goal-cart-hold-r2-preview-owned.json",
+      "r1": "reports/private/agents/goal-cart-hold-candidate-manifest.json",
+      "review": "reports/private/agents/goal-cart-hold-r2-review.json",
+      "review_attempt": "298efbb4-8440-44d7-8602-a1a22a1278d7",
+      "review_task": "bbb1bd8b-bbfd-438e-8016-0cb10e4b7699",
+      "scope": "MKT-06, V4-04 stale hold UI and cart locale messages",
+      "verification": [
+        "Byte-identical Backend 377 + 30 accepted package regression; coverage 88.94%, 5 Care skips with prior focused evidence",
+        "177 frontend, lint and client/SSR builds",
+        "five Playwright suites, 42 SSR routes and seven pre-JS query variants",
+        "before/after real TH/EN Browser, zero expiry POST, no QA browser checkout, clean ledger; 18014 GET only"
+      ]
+    },
+    "continuation_editorial_layout": {
+      "attempt_id": "3316bfb3-a08e-4f6f-89ec-91f4ad3a77b4",
+      "basis": "b01f609c860f808935ab42e767dd727ffcfe042377a2cfcf2903ceeef6ccd529",
+      "basis_sha256": "8abf3cb32c4d57490060bf8b62bfafce8fa7f9eb16c7df3798b07feb925e4efc",
+      "before": [
+        "reports/private/agents/goal-editorial-locales-before.json",
+        "reports/private/v4-browser/social-public-locale-after-r2/en-detail-768.png",
+        "reports/private/agents/goal-editorial-social-before.json"
+      ],
+      "candidate": "d5f69b2d5fb29512f6be2cacafa319efac8ffa02c20a96b99b753de8cef6c0d7",
+      "candidate_sha256": "d5f69b2d5fb29512f6be2cacafa319efac8ffa02c20a96b99b753de8cef6c0d7",
+      "candidate_source_count": 644,
+      "guarantees": "No real payment, orders, external writes or 18014 mutations. Use isolated fixture only via parent.",
+      "marketplace_sandbox": "reports/private/agents/goal-marketplace-native-sandbox-preflight.json",
+      "media_rights_parallel": {
+        "access": "public official source read-only; no downloading/publishing or runtime edits",
+        "agent": "A12",
+        "goal": "Look for explicit commercial storefront permission with asset-level scope; catalogue product labels remain source-specific",
+        "write_owner": "reports/private/agents/goal-p0-official-media-rights-followup.json"
+      },
+      "next_action": "Prevent Terminal QA test leakage and verify official Free Fire / Magic Chess draft flow. Evaluate browser-independent month localization.",
+      "owners": {
+        "A05": [
+          "frontend/src/pages/SocialCatalog.vue",
+          "specific offer selectors in frontend/src/social-catalog.css"
+        ],
+        "A16": [
+          "007,008 in locale app packs",
+          "footer focused test"
+        ],
+        "A17": [
+          "frontend/src/pages/Content.vue",
+          "editorial focused test"
+        ],
+        "parent": [
+          "reports",
+          "QA 18015",
+          "SSR 18016",
+          "Browser comparisons"
+        ]
+      },
+      "parent_evidence": "reports/private/agents/goal-editorial-social-parent-verification.json",
+      "phase": "scoped_local_qa_accepted",
+      "qa_preview": "data/socialone-goal-editorial-social-preview-owned.json",
+      "receipt_count": 104,
+      "review": "reports/private/agents/goal-editorial-social-review.json",
+      "review_attempt": "3316bfb3-a08e-4f6f-89ec-91f4ad3a77b4",
+      "review_basis": "reports/private/agents/goal-editorial-social-parent-verification.json",
+      "review_basis_sha256": "8abf3cb32c4d57490060bf8b62bfafce8fa7f9eb16c7df3798b07feb925e4efc",
+      "state": "review_ready",
+      "task_id": "e3222a70-b90d-4a64-b2bd-76f91f9c5cdc",
+      "tasks": [
+        "V4-04",
+        "V4-10",
+        "MKT-04",
+        "MKT-08"
+      ],
+      "verification": [
+        "377 backend + 30 subtests; coverage 88.94%, 5 Care skips in merged suite",
+        "206 frontend, lint and client/SSR builds",
+        "five Playwright suites, 42 SSR routes and seven pre-JS query variants, 14 Social locales and 56 editorial routes",
+        "new Social/editorial test fixtures archived; no QA ledger difference; archive 2200 prior Terminal test rows under independent fingerprint; 18014 GET only"
+      ]
+    },
+    "continuation_faq": {
+      "base": "d141bd060734fcdf34e02f4a0d043e644bd23897efa0828f68845a4e00da389c",
+      "baseline": "reports/private/agents/goal-faq-search-baseline.json",
+      "basis_sha256": "7c93f22916bdf2cbe8f98c0fdb460145a8432b325c9f0b7516ec732caca83873",
+      "candidate": "7a89a70e5b3614bc22f8839ac0dd2d74d877ae31a1988bcd64bf1a3d570dc90d",
+      "next_action": "A14 and A17 package-hit backend and read-only GameDetail focus anchor; keep FAQ preview running until guarded test lane is needed.",
+      "ownership": {
+        "A14": "backend public FAQ projection and search/tests",
+        "A17": "frontend Help anchors, types and focus/tests",
+        "parent": "international render, Browser/SSR, QA and status docs"
+      },
+      "parent_evidence": "reports/private/agents/goal-faq-search-parent-verification.json",
+      "phase": "scoped_local_qa_accepted",
+      "preview": "data/socialone-goal-guide-search-preview-owned.json",
+      "qa_preview": "data/socialone-goal-faq-search-preview-owned.json",
+      "review": "reports/private/agents/goal-faq-search-review.json",
+      "review_attempt": "97851dce-a6ce-4b54-bb01-4133dcc70ae1",
+      "review_task": "f8d1c79c-6fe2-4106-b9cf-f3b55d48dede",
+      "scope": "MKT-09/MKT-10 existing public FAQ search and stable answer fragment",
+      "verification": [
+        "156 frontend and lint/type/client/SSR builds",
+        "375 backend, 30 subtests, 88.75% aggregate",
+        "five E2E incl visible focus and language anchor, 42 SSR and six no-JavaScript query checks",
+        "18014 GET only and 18015 fixture ledger differences zero"
+      ]
+    },
+    "continuation_guides": {
+      "base": "aa322d4df6f68e98dfed43ec150d8620c8120fcf5a0a90a3f703f6671d34286c",
+      "basis_sha256": "3b442c8a9551a963e0bca35a2e5e838a045c4d5f28f423aec19752cd7d46a8f6",
+      "candidate": "d141bd060734fcdf34e02f4a0d043e644bd23897efa0828f68845a4e00da389c",
+      "last_accepted": "reports/private/agents/goal-admin-notifications-review.json",
+      "next_action": "Add public FAQ answer anchors for existing stable IDs and search hits with current reviewed text and safe hashes. Keep packaged top-up, media rights, manual gate work and real Redis separate.",
+      "ownership": {
+        "A14": "storefront_search.py and focused tests; no DB writes yet",
+        "parent": "guide snapshot slug, LanguageSwitcher, Browser, SSR and QA"
+      },
+      "parent_evidence": "reports/private/agents/goal-guide-search-parent-verification.json",
+      "phase": "scoped_local_qa_accepted",
+      "preview": "data/socialone-goal-admin-notifications-preview-owned.json",
+      "qa_preview": "data/socialone-goal-guide-search-preview-owned.json",
+      "review": "reports/private/agents/goal-guide-search-review.json",
+      "review_attempt": "49e1b819-c699-4c33-9303-3a085aa61cdd",
+      "review_task": "81d41e68-1c67-4013-b54f-04176c87beb6",
+      "scope": "MKT-09 first-party public guides search and language roundtrip",
+      "verification": [
+        "152 frontend and lint/type/client/SSR builds",
+        "372 backend, 30 subtests, 88.73%; exact 16 after import line-wrap",
+        "5 integration, 42 SSR and 5 pre-JavaScript q cases",
+        "Unicode alias 404 before and published Thai-char Browser success after",
+        "original recommendation PNGs restored and bound bases 37/33/26 verified intact; unique future filenames",
+        "18014 GET only; 18015 fixture preview"
+      ]
+    },
+    "continuation_packages": {
+      "base": "7a89a70e5b3614bc22f8839ac0dd2d74d877ae31a1988bcd64bf1a3d570dc90d",
+      "baseline": "reports/private/agents/goal-package-search-baseline.json",
+      "basis_sha256": "e08be8d029e10e0273030bc9dadc84b075393155529113bc8318f4979d5bad88",
+      "candidate": "d41dc585e3113683d48429ab65e8d7cd8aa673e0143d71d97586e529523e28d9",
+      "next_action": "A13 test real QA Redis reconnect and worker restart in a unique queue; retain strict Marketplace Browser gate after headed blank also timed out.",
+      "ownership": {
+        "A14": "public eligibility/search and backend tests",
+        "A17": "finished GameDetail anchor/type and 3 focused frontend tests",
+        "parent": "synthetic QA-only package + alias, Browser/SSR, regression, documents"
+      },
+      "parent_evidence": "reports/private/agents/goal-package-search-parent-verification.json",
+      "phase": "scoped_local_qa_accepted",
+      "preview": "data/socialone-goal-faq-search-preview-owned.json",
+      "qa_preview": "data/socialone-goal-package-search-preview-owned.json",
+      "review": "reports/private/agents/goal-package-search-review.json",
+      "review_attempt": "cfe87e15-28e9-4444-8deb-fe349c00a287",
+      "review_task": "e6207fd4-4452-4948-8206-52cc2fe3c245",
+      "scope": "MKT-03/MKT-09 public live package search and read-only anchors",
+      "verification": [
+        "377 backend + 30 subtests; coverage 88.94%, 5 Care skips in merged suite",
+        "159 frontend, lint and client/SSR builds",
+        "five Playwright suites, 42 SSR routes and seven pre-JS query variants",
+        "isolated synthetic package and locale alias removed; zero game orders or ledger differences; 18014 GET only"
+      ]
+    },
+    "continuation_recent_views": {
+      "approach": "Signed-in customer app memory only, fixed bounded product IDs, present through authoritative public Shop projection. Existing source paths remain held pending independent Redis candidate freeze.",
+      "base": "6582ba19f79b2bb5b179098ed212786d7cbef53b37c83c3e1428a316c6bfef0f",
+      "baseline_browser": "reports/private/agents/goal-recent-shop-before.json",
+      "basis_sha256": "7d833b0444f68622806e167930051dbfa3bec69a23b65521d77cd5776163067b",
+      "candidate": "b01f609c860f808935ab42e767dd727ffcfe042377a2cfcf2903ceeef6ccd529",
+      "candidate_sha256": "b01f609c860f808935ab42e767dd727ffcfe042377a2cfcf2903ceeef6ccd529",
+      "focused_browser": "reports/private/agents/goal-recent-shop-after.json",
+      "lane": "parent exclusive DB 55432, full PostgreSQL + SSR wave23 + 5 Integration",
+      "next_action": "Review tablet Social cards and editorial/calendar locale fallbacks using direct Browser evidence.",
+      "ownership": {
+        "A14": "Use app-memory store; normal DocumentDetail and Shop route, identity synchronization and focused tests.",
+        "A16": "14 shop.json locales, shelf caption only.",
+        "parent": "Candidate, actual QA browsing, all integrations, documents."
+      },
+      "parent_evidence": "reports/private/agents/goal-public-polish-r3-parent-verification.json",
+      "phase": "scoped_local_qa_accepted",
+      "qa_preview": "data/socialone-goal-public-polish-r3-preview-owned.json",
+      "review": "reports/private/agents/goal-public-polish-r3-review.json",
+      "review_attempt": "2bfc60f1-2d3c-49f9-8d83-bede0d430d59",
+      "review_task": "9521d167-e91a-4f4c-945c-7f90e5f53fde",
+      "scope": "MKT-09 recently viewed public products using existing recommendation eligibility and private session boundaries",
+      "verification": [
+        "377 backend + 30 subtests; coverage 88.94%, 5 Care skips in merged suite",
+        "204 frontend, lint and client/SSR builds",
+        "five Playwright suites, 42 SSR routes and seven pre-JS query variants, 14 Social SSR locales and two competing SKU routes",
+        "temporary product, promotion and Social catalog fixtures removed or archived; zero ledger differences; 18014 GET only"
+      ]
+    },
+    "continuation_recommendations": {
+      "backend_session": 46213,
+      "base": "dcb99d90fae2ff3ab468dde133c8b6160f9768631151e9d94672aa2ec487bcd2",
+      "basis_sha256": "81cad74cf192f602001ace38ada245c97b68dbecaf9496920085ba0dea192fd8",
+      "candidate": "509079d7c7818cfe653e6246aaa031b954e69a824a1aee4788142df7242de3ec",
+      "further_scope": "A24 preflight found old recommendation-to-Shop action could not buy products beyond the 200-row projection. Add explicit reviewed exact-SKU flow across Browser/SSR and public queries.",
+      "known_gate": "Initial combined E2E failed at a hash-only post-login navigation; separated guest recommendation and authenticated regression browser pages.",
+      "next_action": "Use A01 to identify next evidence-backed Admin menu/role form gap. Keep active Goal and 18015 preview available until next guarded test lane.",
+      "ownership": {
+        "A14": "Shop.vue and focused Vitest",
+        "A16": "14 locale shop.json labels",
+        "A17": "SSR exact SKU request guard only; completed node --check",
+        "parent": "stock query, PG test, Browser, QA, canonical docs"
+      },
+      "parent_evidence": "reports/private/agents/goal-recommendation-r3-parent-verification.json",
+      "phase": "scoped_local_qa_accepted",
+      "preview_prior": "data/socialone-goal-search-preview-owned.json",
+      "prior_manifest": "reports/private/agents/goal-recommendation-candidate-manifest.json",
+      "qa_preview": "data/socialone-goal-recommendation-preview-owned.json",
+      "review": "reports/private/agents/goal-recommendation-r3-review.json",
+      "review_attempt": "3efeac1b-0342-4055-9294-c93cbdeb20e6",
+      "review_task": "063487b2-dc04-4f84-bd3f-8017d49fbb9e",
+      "scope": "MKT-09 curated public in-stock recommendation shelf on 18015",
+      "verification": [
+        "369 backend and 30 subtests, 88.57%",
+        "150 frontend, lint and client/SSR builds",
+        "5 E2E, 42 SSR plus 3 search and exact Shop before JavaScript",
+        "390px and 1440px QA recommendation images manually reviewed",
+        "QA ledger differences 0; 18014 read-only 62 live games and fixtures false"
+      ],
+      "verified": [
+        "R4 search accepted by A24",
+        "shop recommendation list-window red reproduced",
+        "10 scoped PostgreSQL tests passed after query fix",
+        "14 localized heading keys checked",
+        "Exact SKU targeted PostgreSQL and lint pass, including older / out-of-stock / archived / below-cost"
+      ]
+    },
+    "continuation_redis": {
+      "accepted_runtime_evidence_limited": "reports/private/agents/goal-notification-redis-recovery.json",
+      "baseline_candidate": "e868c0c1cdc8a5a1e59d51880ab55afd34cc7c9ec617a06be8cd3513cdbb9087",
+      "baseline_harness": ".local-tools/socialone-agent-team/receipts/notification-redis-recovery-r1-frozen.py",
+      "basis_sha256": "c435893788a8ac4309cd2236f05555b6bdf4285f8181bb9aede287b1f9743cf4",
+      "candidate": "bc52519d10a2d0a762e0ac8794047e0cff6cbe8666dc9f7088f4bdb086eae464",
+      "connectivity": "reports/private/agents/goal-notification-redis-connectivity.json",
+      "marketplace_headed_probe": "reports/private/agents/goal-marketplace-headed-sandbox-probe.json",
+      "next_action": "MKT-08 daemon outage/restart needs independent disposable control; meanwhile P0 service cards and MKT-09 recent-view UI continue.",
+      "ownership": {
+        "A13": "own guarded test entry point and test isolation",
+        "A22": "confirmed configured QA Redis and Docker ACL state",
+        "parent": "owns 55432/18015 and Redis execution lease, verifies and records"
+      },
+      "parent_evidence": "reports/private/agents/goal-notification-redis-r2-parent-verification.json",
+      "phase": "scoped_local_qa_accepted",
+      "preview_restored": "data/socialone-goal-p0-guest-paired-preview-owned.json",
+      "qa_preview": "data/socialone-goal-notification-redis-r2-preview-owned.json",
+      "restriction": "Worker temporarily disconnects only its dedicated route to Redis. Shared Redis remains up and daemon restart stays pending.",
+      "review": "reports/private/agents/goal-notification-redis-r2-review.json",
+      "review_attempt": "11fa72a6-2e03-4428-ac5e-b4429a75bdf1",
+      "review_task": "65480802-4fd8-4728-ac3e-bfa1f7d48722",
+      "scope": "MKT-08 actual isolated Redis/Celery task, transport outage and worker restart",
+      "verification": [
+        "Actual real Redis reused; isolated producer connection refusal and sequential embedded workers",
+        "Per-tick fixture-only scoped statements, 38 unrelated rows unchanged",
+        "Only authorized QA PG rows and Redis keys cleaned; zero ack backlog and zero ledger differences"
+      ]
+    },
+    "continuation_search": {
+      "assurance": "reviewed",
+      "base": "9e89b4546c25f6868f0eee91e50d107ddbcbe874afd2ce41d44f3a453fbd39aa",
+      "basis_sha256": "0ac6977dcc635f789b1d2ffcefc29151f7b585a4729dd5ea9b19f4ffb738e8ac",
+      "candidate": "dcb99d90fae2ff3ab468dde133c8b6160f9768631151e9d94672aa2ec487bcd2",
+      "model": "inherited native host settings not exposed",
+      "next_action": "A14 scope Shop recommendations/recently viewed and A13/A22 locate isolated Redis; run unchanged Marketplace Browser only when sandbox can create pages.",
+      "ownership": {
+        "A13": "read-only pending notification risk",
+        "A14": "public search API and registered projection helpers",
+        "A17": "read-only SSR review",
+        "parent": "Vue search integration and isolated QA, exclusive runtime"
+      },
+      "parent_evidence": "reports/private/agents/goal-search-r4-parent-verification.json",
+      "phase": "scoped_local_qa_accepted",
+      "preview": "data/socialone-goal-search-preview-owned.json",
+      "previous_fix_first": "reports/private/agents/goal-search-r3-review.json",
+      "review": "reports/private/agents/goal-search-r4-review.json",
+      "review_attempt": "ede268d6-01b3-4dc8-8a13-87f04ae60fdf",
+      "review_task": "12f96054-13d6-4f35-b504-0eff54e2ec6a",
+      "scope": "MKT-02/MKT-09 public storefront full-catalog pagination and privacy",
+      "verification": [
+        "144 Vitest; lint, types and both builds",
+        "5 browser suites, 42 SSR and 3 no-JavaScript search cases",
+        "separate live Chromium fault injection suppressed stale English links during a German snapshot failure",
+        "R2 backend byte-identical, 368 passed and 30 subtests; dedicated Care 5",
+        "QA ledger differences 0; 18014 GET only"
+      ]
+    },
+    "enabled": true,
+    "execution_mode": "team",
+    "first_lane_ownership": {
+      "A01": "read-only RTM and dependency delta",
+      "A20": "modal accessibility component and focused tests after parent confirms exact paths",
+      "A21": "read-only browser environment investigation before exact harness ownership",
+      "A23": "Finance custom reporting API, report UI and finance-specific locale packs only"
+    },
+    "follow_on_audit": {
+      "A01": "Read-only inspect remaining user-visible route/action holes on the current app.",
+      "A15": "Read-only identify smallest next promotion or loyalty gap with exact existing requirements and dependency.",
+      "alias_lane": {
+        "condition": "A15 display patch starts only after A17 releases overlap",
+        "owner": "A17 Storefront.vue, Content.vue and scoped test or existing utility",
+        "phase": "implementation",
+        "review_task": "9521d167-e91a-4f4c-945c-7f90e5f53fde"
+      },
+      "promotion_lane": {
+        "owner": "A15 display only after source card fixes",
+        "phase": "queued",
+        "review_task": "9521d167-e91a-4f4c-945c-7f90e5f53fde",
+        "scope": "MKT-09 verify Home active offers and promotion state status; no wallet/checkout policy mutation in this slice."
+      },
+      "social_locale": {
+        "condition": "Public price, units and policy remain authoritative. No source flags or vendor/provider calls.",
+        "disable_fix": {
+          "focused_pg": "data/socialone-goal-public-polish-r3-social-focused.log",
+          "owner": "A05 backend Social change_status and focused test",
+          "phase": "implementation",
+          "reason": "QA HTTP 500 with SQLSTATE 42P08 from nullable reviewer bind.",
+          "red": "reports/private/agents/goal-social-disable-red.json"
+        },
+        "next_editorial_locales": "A16 new non-Thai packs only; separate future Candidate",
+        "owners": {
+          "A05": "SocialCatalog.vue and new scoped tests",
+          "A16": "14 socialCatalog.json namespace",
+          "parent": "QA, exact HTML and Browser"
+        },
+        "phase": "implementation",
+        "review_task": "9521d167-e91a-4f4c-945c-7f90e5f53fde"
+      }
+    },
+    "follow_on_terminal_qa": {
+      "agent": "A13",
+      "archive": "reports/private/agents/goal-terminal-qa-safe-archive.json",
+      "constraints": "Wait for A24 exact source verification before editing; no DB access from A13; parent owns isolated state cleanup.",
+      "evidence": "reports/private/agents/goal-editorial-social-postbrowser-ledger.json",
+      "exact_candidate_verified": true,
+      "file_owned_after_release": "backend/tests/test_notification_contract_gap.py",
+      "observed_count": 2200,
+      "owned_now": [],
+      "phase": "edit_released",
+      "task_ids": [
+        "V4-10",
+        "V4-11",
+        "MKT-07",
+        "MKT-11"
+      ]
+    },
+    "gate": "Full Local Acceptance PASS, V4 and Marketplace 100% plus all applicable gates. Final Master, 8000 and production remain held.",
+    "manifest": "reports/private/agents/goal-wave5-candidate-manifest.json",
+    "next_action": "Continue open acceptance dependencies in V4_EXECUTION_REPORT.md. A21/A22 need a working sandboxed Chromium, Redis and historical OCI rollback artifacts. A02/A06/A08/A12/A18 need authorized provider, merchant, legal and publication inputs. Keep Native Goal active and 18014 read-only.",
+    "overall_local_acceptance": "PARTIAL",
+    "p0_visual": {
+      "admin_metrics": {
+        "baseline": "reports/private/agents/goal-p0-signed-in-review.json",
+        "candidate": "6582ba19f79b2bb5b179098ed212786d7cbef53b37c83c3e1428a316c6bfef0f",
+        "constraints": "Dashboard view label by deterministic existing ID; preserve API, permissions, satang and unknown labels.",
+        "owner": "A11 AdminCenter.vue and existing admin-center-i18n.test.ts; A16 14 adminCenter.json; parent browser evidence and QA",
+        "phase": "scoped_local_qa_accepted",
+        "review": "reports/private/agents/goal-p0-polish-review.json",
+        "review_task": "7ea23416-531e-4b97-8635-e9553b21450b",
+        "supplement": "reports/private/p0-visual/admin-metrics-after/metric-panel-supplement.json"
+      },
+      "candidate_sha256": "9e89b4546c25f6868f0eee91e50d107ddbcbe874afd2ce41d44f3a453fbd39aa",
+      "fresh_guest_evidence": "reports/private/agents/goal-p0-guest-paired-parent-verification.json",
+      "host_probe": "Kimmizo Auto executable access denied; use current native session",
+      "local": "18014 GET only, 18015 QA, 8000 HOLD",
+      "manifest": "reports/private/agents/goal-p0-r3-candidate-manifest.json",
+      "next_action": "A12 and Owner obtain asset-level rights and verified editorial evidence. A03/A21 and A24 verify complete visual coverage and candidate NGINX before closing P0. Keep 18014 GET-only, Final Master and 8000 HOLD.",
+      "ownership": {
+        "A03": "Home and Games UI after baseline",
+        "A10": "Vue Login/Register redirect and Customer Portal",
+        "A12": "official asset rights and content inventory",
+        "A21": "runtime baseline and route repair",
+        "parent": "screenshots, shared shell, build, integration and reports"
+      },
+      "parent_evidence": "reports/private/agents/goal-p0-r3-parent-verification.json",
+      "phase": "technical_qa_accepted_strict_visual_open",
+      "preview_profile": "isolated labeled fixtures on 127.0.0.1:18015",
+      "qa_note": "Preview intentionally retained for the owner with isolated fixtures and provider calls off. Stop the identity-verified owned preview before the next exclusive E2E run.",
+      "qa_ownership_receipt": "data/socialone-p0-r3-preview-owned.json",
+      "qa_preview": "http://127.0.0.1:18015/",
+      "reference": "SOCIALONE_APPROVED_VISUAL_REFERENCE/README.md",
+      "reference_images": 7,
+      "review_attempt": "b86a89da-3af3-43b4-b537-90cb1478b4ab",
+      "review_round": 2,
+      "review_task": "0b9d71ca-85c5-48aa-a6f9-794aca54de3c",
+      "review_verdict": "reports/private/agents/goal-p0-r3-review.json",
+      "rounds": 2,
+      "screenshots_after": 90,
+      "service_banners": {
+        "art": "reports/private/agents/goal-p0-service-banner-art.json",
+        "baseline": "f516049cde505abea3019c437ad20237c64a05229a50f363efbc875b02ed254a",
+        "basis_sha256": "2e6290cbcbf451d6af17d560d7e96dece8e59500e4dfd89c721731389704ea5f",
+        "candidate": "6582ba19f79b2bb5b179098ed212786d7cbef53b37c83c3e1428a316c6bfef0f",
+        "candidate_sha256": "6582ba19f79b2bb5b179098ed212786d7cbef53b37c83c3e1428a316c6bfef0f",
+        "next_action": "A14 integrate ephemeral viewed products and A16 locale heading; genuine Publisher media rights and strict Marketplace open.",
+        "owner": "A03 Storefront.vue only; parent images, merged browser/SSR and reports",
+        "parent_evidence": "reports/private/agents/goal-p0-polish-parent-verification.json",
+        "phase": "scoped_local_qa_accepted",
+        "qa_full_regression": "reports/private/agents/goal-p0-polish-e2e-results.json",
+        "qa_preview": "data/socialone-goal-p0-polish-preview-owned.json",
+        "review": "reports/private/agents/goal-p0-polish-review.json",
+        "review_attempt": "e458d50b-86c9-43a1-a620-07799ee6b15f",
+        "review_task": "7ea23416-531e-4b97-8635-e9553b21450b",
+        "verification": [
+          "377 backend + 30 subtests; coverage 88.94%, 5 Care skips in merged suite",
+          "181 scoped frontend; 185 all including four separate unit cases; lint and client/SSR builds",
+          "five Playwright suites, 42 SSR routes and seven pre-JS query variants",
+          "80 general plus 8 focus screenshots, 2 services link profiles, 14 locale Admin labels verified; QA ledger zero; 18014 GET only"
+        ]
+      },
+      "signed_in_pairs": {
+        "before": "reports/private/p0-visual/before-recovered/index.json",
+        "owner": "A10",
+        "phase": "reviewed_partial",
+        "preview": "data/socialone-goal-p0-guest-paired-preview-owned.json",
+        "review": "reports/private/agents/goal-p0-signed-in-review.json"
+      },
+      "source_preimage": "19e34ca3a1b1e0d6c8ed7ea03b1e9910737c78f1874304e8c4090d2bf5c68a54",
+      "strict_visual_acceptance": "PARTIAL"
+    },
+    "parent_verification": "reports/private/agents/goal-wave5-parent-verification.json",
+    "phase": "local_qa_increment_accepted_full_acceptance_open",
+    "previous_review_verdict": "reports/private/agents/goal-wave4-r2-review.json",
+    "review_attempt": "69de5a7c-766a-4c90-a420-c4e4f4e25ace",
+    "review_basis_sha256": "3994ccb2d0db2fe5c6289193d6eef8a6563878e8440e7224abe6937e68efcd85",
+    "review_reservation": "reports/private/agents/goal-wave5-review-reservation.json",
+    "review_verdict": "reports/private/agents/goal-wave5-review.json",
+    "reviewed_increment": "73397d13-d2d5-428a-baf5-064123755230",
+    "verification": [
+      "361 backend and 30 subtests, Care five separately, app 88.20% and financial 96.84% on byte-identical backend",
+      "133 Vitest plus TypeScript, lint, client/SSR builds; five E2E and 42 SSR pages",
+      "Managed local Admin Menu and Shop Finance headings confirmed English and Arabic with RTL",
+      "QA PostgreSQL 0019, outbox 8774 and ledger differences 0; distinct QA restore succeeded",
+      "18014 GET only, fixtures off, 62 live games and zero published licensed images, Social, products or articles",
+      "Sandboxed Chrome GPU failure blocks strict Marketplace Browser and fresh Lighthouse; separate Marketplace API assertions passed"
+    ]
+  },
+  "native_roles_dispatched": 24,
+  "next_action": "Run the unchanged Marketplace Playwright suite when a sandboxed browser can create a page, then complete manual ASVS/WCAG and Owner UAT with missing inputs. Preserve 18014, 8000 and Final Master holds.",
+  "observed_worker_peak": 4,
+  "overall_local_acceptance": "PARTIAL",
+  "owner_requested_workers": 8,
+  "phase": "technical_qa_increment_complete",
+  "previous_review": "reports/private/agents/parallel-review-r1.json",
+  "review_attempt_id": "c267fc52-0c15-47fb-8c32-aa5600ef98a7",
+  "runtime_boundary": "18014 read-only; 18015 isolated fixture writes serialized by parent; 8000 and Final Master HOLD",
+  "session_worker_ceiling": 4,
+  "single_writers": {
+    "checkout": "A07",
+    "cms_assets": "A12",
+    "design_layout": "A03",
+    "locales": "A16",
+    "migration": "parent",
+    "outbox": "A13",
+    "providers": "A02",
+    "reports": "parent",
+    "runtime": "A22 under parent exclusive operation",
+    "test_infrastructure": "A21",
+    "wallet_ledger": "A09"
+  },
+  "task_id": "ee5ea98a-1c54-4696-9496-1690420c711a",
+  "verified": [
+    "346 backend plus 30 subtests, 5 dedicated Care cases passed separately",
+    "74 frontend tests and lint/type/client/SSR build",
+    "5 E2E suites freshly passed on R2; full Marketplace browser blocked with R1 fixture API verified",
+    "isolated PostgreSQL restore and post-R2 reconciliation differences 0",
+    "read-only live catalog and balance for both providers"
+  ]
+}

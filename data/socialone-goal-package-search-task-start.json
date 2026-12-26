@@ -1,0 +1,127 @@
+{
+  "status": "started",
+  "task": {
+    "assignments": [
+      {
+        "backend": "gpt-6-luna",
+        "focused_verification": [],
+        "functional_role": "explore",
+        "owner": "mira",
+        "ownership": {
+          "mode": "bounded",
+          "paths": []
+        },
+        "runtime_evidence": "configured",
+        "sandbox_mode": "read-only"
+      },
+      {
+        "backend": "gpt-6.1-sol",
+        "focused_verification": [],
+        "functional_role": "review",
+        "owner": "vera",
+        "ownership": {
+          "mode": "bounded",
+          "paths": []
+        },
+        "runtime_evidence": "configured",
+        "sandbox_mode": "read-only"
+      }
+    ],
+    "assurance": {
+      "active_review_attempt": null,
+      "level": "reviewed",
+      "review": {
+        "accepted": false,
+        "evidence": [],
+        "reviewer_available": true
+      },
+      "review_attempts": [],
+      "review_budget": {
+        "max": 2,
+        "target": 1,
+        "used": 0
+      },
+      "review_exhausted": false,
+      "review_ready": false,
+      "review_required": true,
+      "reviewer_available": true
+    },
+    "decision": {
+      "adapter": "secretary-coordination",
+      "assurance_level": "reviewed",
+      "context_budget": {
+        "max_lines": 300,
+        "max_sources": 6,
+        "return_max_bullets": 10
+      },
+      "execution_mode": "team",
+      "fallback": null,
+      "reason": "role_first_assignment",
+      "reason_codes": [
+        "role_first_assignment",
+        "adapter:secretary-coordination"
+      ],
+      "status": "scoped"
+    },
+    "evidence": {
+      "parent": [],
+      "review": []
+    },
+    "evidence_profile": {
+      "configuration": "configured",
+      "runtime": "unverified"
+    },
+    "execution": {
+      "created_at": "2026-12-11T08:11:04Z",
+      "mode": "team",
+      "revision": 1,
+      "state": "scoped",
+      "updated_at": "2026-12-11T08:11:04Z"
+    },
+    "identity": {
+      "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+      "task_id": "e6207fd4-4452-4948-8206-52cc2fe3c245"
+    },
+    "parent_proof": {
+      "evidence": [],
+      "status": "unverified"
+    },
+    "schema": {
+      "name": "kimweaver.task",
+      "version": 2
+    },
+    "task": {
+      "acceptance": [
+        "Public eligibility regression, exact hyperlink and focus, zero quote/order, independent A24"
+      ],
+      "approval_boundary": "not_authorized",
+      "authority_sources": [
+        "SOCIALONE_MASTER_V4.md, TASK_REGISTER.md and existing Native Goal"
+      ],
+      "constraints": [
+        "Only guarded 18015/55432 fixtures; no payment or provider calls"
+      ],
+      "goal": "MKT-03/MKT-09 discover published game packages with read-only detail anchors",
+      "in_scope": [
+        "Published live package discovery, stable hash and local Browser/SSR verification"
+      ],
+      "intent": {
+        "constraints": [
+          "Only guarded 18015/55432 fixtures; no payment or provider calls"
+        ],
+        "goal": "MKT-03/MKT-09 discover published game packages with read-only detail anchors"
+      },
+      "out_of_scope": [
+        "Automatic selection or quoting, UID entry, provider transactions, 18014 writes, production"
+      ],
+      "privacy_class": "internal",
+      "routing": {
+        "agent_role": "explorer",
+        "capabilities": [],
+        "classification": "general",
+        "risk": "low",
+        "workflow": []
+      }
+    }
+  }
+}

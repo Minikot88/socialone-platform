@@ -1,0 +1,46 @@
+Traceback (most recent call last):
+  File "D:\git\socialone-platform\.local-tools\goal-marketplace-sandbox-c490cd04e5854cf3a00dae1a5ba33378\marketplace-local-cdp.py", line 26, in <module>
+    runpy.run_path(sys.argv[0], run_name='__main__')
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "scripts/test-v4-browser-local.py", line 73, in <module>
+    main()
+  File "scripts/test-v4-browser-local.py", line 61, in main
+    runpy.run_path(str(folder / (args.suite + '.py')), run_name='__main__')
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "D:\git\socialone-platform\tests\e2e\v4_marketplace.py", line 220, in <module>
+    main()
+  File "D:\git\socialone-platform\tests\e2e\v4_marketplace.py", line 213, in main
+    browser_check(second_email, password, sku)
+  File "D:\git\socialone-platform\tests\e2e\v4_marketplace.py", line 52, in browser_check
+    browser = pw.chromium.launch(
+              ^^^^^^^^^^^^^^^^^^^
+  File "D:\git\socialone-platform\.local-tools\goal-marketplace-sandbox-c490cd04e5854cf3a00dae1a5ba33378\marketplace-local-cdp.py", line 11, in launch_sandboxed
+    browser = browser_type.connect_over_cdp(os.environ['SOCIALONE_QA_CDP_URL'], timeout=15000)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\git\socialone-platform\backend\.venv\Lib\site-packages\playwright\sync_api\_generated.py", line 3968, in connect_over_cdp
+    self._sync(
+  File "D:\git\socialone-platform\backend\.venv\Lib\site-packages\playwright\_impl\_sync_base.py", line 124, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "D:\git\socialone-platform\backend\.venv\Lib\site-packages\playwright\_impl\browser_type.py", line 408, in connect_over_cdp
+    result = await self._channel.connectOverCDP(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\git\socialone-platform\backend\.venv\Lib\site-packages\playwright\_impl\channel_owner.py", line 398, in _mapped
+    return mapper(await awaitable)
+                  ^^^^^^^^^^^^^^^
+  File "D:\git\socialone-platform\backend\.venv\Lib\site-packages\playwright\_impl\channel_owner.py", line 387, in finish
+    raise e from None
+  File "D:\git\socialone-platform\backend\.venv\Lib\site-packages\playwright\_impl\channel_owner.py", line 352, in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\git\socialone-platform\backend\.venv\Lib\site-packages\playwright\_impl\utils\zones.py", line 58, in run_async
+    return await func()
+           ^^^^^^^^^^^^
+playwright._impl._errors.Error: BrowserType.connect_over_cdp: connect ECONNREFUSED 127.0.0.1:62406
+Call log:
+  - <ws preparing> retrieving websocket url from http://127.0.0.1:62406
+

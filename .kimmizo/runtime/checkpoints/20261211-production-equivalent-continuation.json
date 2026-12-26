@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "checkpointed_at": "2026-12-11T10:47:15.165137Z",
+  "status": "in_progress",
+  "goal": "Continue SocialOne production-equivalent implementation under Master V4; close current UI/demo messaging defects and proceed with runtime candidate acceptance",
+  "execution_mode": "team under parent orchestration",
+  "assurance": "protected",
+  "candidate": "http://127.0.0.1:18014/v4/",
+  "candidate_sha256": "2deb42d992d772ccd4169c77e760196fea4b48b708969ed440d06f317953df97",
+  "completed": [
+    "Customer deposit TEST gate restricted to 18015 + fixtures=true",
+    "14-locale unavailable payment copy added",
+    "Source footer/hero Local Preview and Test Wallet claims removed",
+    "Unlicensed initials/gradient image substitute removed",
+    "Frontend 215/215; ESLint, client/typecheck build, SSR build, locale JSON validation passed",
+    "TASK_REGISTER, PROJECT_STATUS, V4_EXECUTION_REPORT updated without changing task denominators",
+    "Games catalog/mock checkout hidden outside isolated fixture QA",
+    "Customer wallet/deposit/history/services sandbox surfaces gated to isolated QA",
+    "Social public projection blocks synthetic customer text in normal mode",
+    "Integrated Frontend 225/225, lint/client/SSR builds and 14-locale JSON checks passed",
+    "A05 focused social regression 12 passed, Ruff and syntax compile passed",
+    "Existing status docs updated with current candidate and actual blockers"
+  ],
+  "tests": {
+    "ssr_build": "PASS, 1451 modules",
+    "lint": "PASS",
+    "client_build": "PASS, 3204 modules",
+    "browser_e2e_18015": "NOT_RUN, no listener",
+    "backend": "174 PASS / 154 SKIP / 1 warning; 40% coverage under no-rehearsal mode; full Ruff PASS",
+    "frontend": "225/225 PASS across 35 files"
+  },
+  "runtime": {
+    "port18014": "GET only, HTTP 200, mode mock, fixtures false; current source candidate not running; old visible copy remains",
+    "port18015": "no listener",
+    "writes": "none to 18014, no payment/order/deploy",
+    "port8000": "no listener; HOLD"
+  },
+  "blockers": [
+    "A24 must review current exact SHA after candidate runtime can be tested",
+    "No isolated 18015 browser/write environment",
+    "0/62 approved commercial game images",
+    "provider balance UNVERIFIED; provider catalogs not imported",
+    "merchant TEST config, marketplace sandbox, rollback RPO/RTO, manual ASVS/WCAG and Owner UAT remain"
+  ],
+  "progress": {
+    "v4_done": "4/11 36.4%",
+    "marketplace_weighted": "59.1%",
+    "v4_weighted": "63.6%",
+    "marketplace_done": "2/11 18.2%",
+    "final_master": "HOLD",
+    "production": "NOT READY",
+    "local_acceptance": "PARTIAL",
+    "port8000": "HOLD"
+  },
+  "evidence": [
+    "reports/private/agents/goal-production-equivalent-postflight.json",
+    "reports/private/agents/goal-production-equivalent-candidate-manifest.json",
+    "data/goal-production-equivalent-frontend.log",
+    "data/goal-production-equivalent-lint.log",
+    "data/goal-production-equivalent-build.log",
+    "data/goal-production-equivalent-ssr-build.log",
+    "TASK_REGISTER.md",
+    "PROJECT_STATUS.md",
+    "V4_EXECUTION_REPORT.md",
+    "data/goal-final3-tests.log",
+    "data/goal-final3-lint.log",
+    "data/goal-final3-build.log",
+    "data/goal-final3-ssr.log",
+    "data/goal-final3-backend-full-status.log",
+    "reports/private/agents/goal-production-equivalent-postflight.json",
+    "reports/private/agents/goal-production-equivalent-candidate-manifest.json"
+  ],
+  "next_actions": [
+    "Provision isolated QA runtime on loopback 18015 only with separate database and fixtures",
+    "Run browser E2E including customer deposit gating against exact built candidate",
+    "A24 compare actual Browser screenshots with Approved Visual references 01-05 and review exact candidate hash",
+    "Resolve authorized media rights and merchant TEST prerequisites",
+    "Complete A22 rollback/RPO/RTO plus manual security/accessibility and Owner UAT"
+  ],
+  "agent_status": {
+    "A02": "provider read-only receipt reviewed; no import, balance UNVERIFIED",
+    "A16": "14 locale payment and game status keys validated",
+    "A10": "Customer wallet/deposit/history/services QA gating; 25 focused tests passed",
+    "other_agents": "prior checkpoint evidence retained; no new status inferred this turn",
+    "A03": "source UI fixes and focused checks completed",
+    "A05": "Social synthetic projection guard; 12 focused tests passed; Ruff/compile; broad DB integration skipped",
+    "A04": "Games catalog and mock controls hidden outside QA; 11 tests passed",
+    "A01": "read-only current evidence reconciliation complete; denominator and document consistency checked"
+  },
+  "acceptance": "PARTIAL; backend DB integration, Browser E2E, A24 current-candidate review, and 18015 remain open"
+}

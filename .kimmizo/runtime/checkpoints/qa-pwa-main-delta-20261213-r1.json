@@ -1,0 +1,46 @@
+{
+  "checkpointed_at_utc": "2026-12-13T05:37:30.8077523Z",
+  "goal": "SocialOne GOAL MODE — full functional completeness remediation",
+  "status": "PARTIAL",
+  "qa": {
+    "health": "PASS",
+    "database": "socialone_r2_rehearsal",
+    "revision": "0029_security_audit",
+    "fixtures": true,
+    "provider_enabled": false,
+    "payment_enabled": false,
+    "pwa_asset_gets_200": 7,
+    "functional_actions": "BLOCKED before execution by exclusive QA writer lock",
+    "active_sessions": [
+      54249,
+      67380,
+      81018
+    ]
+  },
+  "main": {
+    "pwa_asset_gets_404": 7,
+    "access": "GET only",
+    "runtime_changed": false
+  },
+  "local_pwa_unit": {
+    "files": 7,
+    "passed": 89,
+    "failed": 0
+  },
+  "source_changes": 0,
+  "task_register_ids_closed": 0,
+  "full_local": "PARTIAL",
+  "production": "NOT_READY",
+  "final_master": "HOLD",
+  "report": "reports\\private\\goal-pwa-main-delta-20261213-r1\\REPORT.md",
+  "report_sha256": "60DCA0E755B2C45F7B19CB0B7BA1AB085F577EE76D29E2F667CA54E44A623128",
+  "matrix": "reports\\private\\goal-pwa-main-delta-20261213-r1\\PWA-Functional-Acceptance-Matrix.csv",
+  "matrix_sha256": "71288CED06D43B4C0D2E52E4D8AB942DA5EA2A1C12B0932D4A5FA8A3DE52BE68",
+  "frontend_unit_tests": {
+    "files": 123,
+    "passed": 877,
+    "failed": 0
+  },
+  "frontend_typecheck": "PASS",
+  "windows_browser_inspection": "NOT_RUN; computer-use node_repl init failed twice before app selection"
+}

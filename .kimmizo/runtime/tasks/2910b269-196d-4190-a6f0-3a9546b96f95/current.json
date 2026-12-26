@@ -1,0 +1,151 @@
+{
+  "assignments": [],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "reviewed",
+    "review": {
+      "accepted": true,
+      "evidence": [
+        "reports/private/agents/native-followup-review-r1.json",
+        "reports/private/agents/native-followup-r2-review.json"
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "d412b86c-6f72-4e01-90a6-ae6ed9d7140b",
+        "evidence": [
+          "reports/private/agents/native-followup-review-r1.json"
+        ],
+        "outcome": "fix-first",
+        "state": "closed"
+      },
+      {
+        "attempt_id": "1ad52423-0fdc-41b5-95a0-b64422d3c0e8",
+        "evidence": [
+          "reports/private/agents/native-followup-r2-review.json"
+        ],
+        "outcome": "accept",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": 2,
+      "target": 1,
+      "used": 2
+    },
+    "review_exhausted": false,
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "software",
+    "assurance_level": "reviewed",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "team",
+    "fallback": {
+      "backend": "native_custom_agent",
+      "parallel_active_limit": 3
+    },
+    "reason": "Owner-directed Native team, isolated follow-up QA. R2 deployed candidate remains separate.",
+    "reason_codes": [
+      "owner_authorized_team",
+      "disjoint_ownership",
+      "local_only"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      "reports/private/agents/native-followup-parent-verification.json",
+      "reports/private/agents/native-followup-r2-parent-verification.json"
+    ],
+    "review": [
+      "reports/private/agents/native-followup-review-r1.json",
+      "reports/private/agents/native-followup-r2-review.json"
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-11T01:56:38Z",
+    "mode": "team",
+    "revision": 10,
+    "state": "complete",
+    "updated_at": "2026-12-11T02:29:38Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "2910b269-196d-4190-a6f0-3a9546b96f95"
+  },
+  "parent_proof": {
+    "evidence": [
+      "reports/private/agents/native-followup-r2-parent-verification.json"
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "Fresh local tests and independent review for changed paths",
+      "Previous 24 role handoffs preserved and current worker scope reported",
+      "Source and evidence bound to a reproducible candidate"
+    ],
+    "approval_boundary": "Local reads and isolated fixture writes",
+    "authority_sources": [
+      "Current user request",
+      "AGENTS.md",
+      "docs/agents/SOCIALONE_AGENT_WORKFLOW.md"
+    ],
+    "constraints": [
+      "No more than three active agents",
+      "No denominator or Master changes",
+      "Provider mounts retained"
+    ],
+    "goal": "SocialOne Native follow-up: accounting periods, notification rescheduling, exact search destinations, and localized Finance filters",
+    "in_scope": [
+      "Existing Native roles and disjoint Local source changes",
+      "Isolated fixture-owned integration on 18015"
+    ],
+    "intent": {
+      "constraints": [
+        "No more than three active agents",
+        "No denominator or Master changes",
+        "Provider mounts retained"
+      ],
+      "goal": "SocialOne Native follow-up: accounting periods, notification rescheduling, exact search destinations, and localized Finance filters"
+    },
+    "out_of_scope": [
+      "Normal 18014 mutations",
+      "Production",
+      "Final Master",
+      "Port 8000",
+      "Real payments/provider purchases"
+    ],
+    "privacy_class": "internal",
+    "routing": {
+      "agent_role": "parent orchestrator",
+      "capabilities": [
+        "engineer-server"
+      ],
+      "classification": "software",
+      "risk": "local regression and finance report accuracy",
+      "workflow": [
+        "audit",
+        "implement",
+        "isolated verification",
+        "independent review"
+      ]
+    }
+  }
+}

@@ -1,0 +1,19 @@
+services:
+  backend:
+    environment:
+      SOCIALONE_24TERM_ENABLED: '1'
+      SOCIALONE_24TERM_API_KEY_FILE: /run/secrets/term24_key
+      SOCIALONE_24TERM_LIVE_ORDER_ENABLED: '0'
+    secrets: [term24_key]
+    networks: [private, front]
+  worker:
+    environment:
+      SOCIALONE_24TERM_ENABLED: '1'
+      SOCIALONE_24TERM_API_KEY_FILE: /run/secrets/term24_key
+      SOCIALONE_24TERM_LIVE_ORDER_ENABLED: '0'
+      SOCIALONE_24TERM_SYNC_MINUTES: '60'
+    secrets: [term24_key]
+    networks: [private, front]
+secrets:
+  term24_key:
+    file: 'D:/git/socialone-platform/apikey-24term.md'

@@ -1,0 +1,1 @@
+var e=`請填寫此欄。`,t=`請輸入有效的電子郵件地址。`,n=`請檢查輸入的值。`,r=`兩次輸入的密碼不相符。`,i=`請至少輸入 {count} 個字元。`,a={required:e,email:t,invalid:n,passwordMismatch:r,minimumLength:i};export{a as default,t as email,n as invalid,i as minimumLength,r as passwordMismatch,e as required};

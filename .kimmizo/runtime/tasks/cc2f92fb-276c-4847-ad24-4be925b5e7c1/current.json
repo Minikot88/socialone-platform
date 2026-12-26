@@ -1,0 +1,176 @@
+{
+  "assignments": [
+    {
+      "backend": "socialone_24_acceptance native custom agent",
+      "focused_verification": [
+        "Verify all 26 hashes and revision identifier length <=32",
+        "Confirm new revision identity unique, same graph, offline upgrade/downgrade works",
+        "Verify every QA revision pin references exact new head",
+        "Review two real failed-run backup receipts and failure cause",
+        "No runtime/database operations"
+      ],
+      "functional_role": "review",
+      "owner": "vera",
+      "ownership": {
+        "mode": "bounded",
+        "paths": [
+          "reports/private/a13-notification-preferences-20261213/candidate-r5.json",
+          "reports/private/a13-notification-preferences-20261213/parent-verification-r5.json",
+          "backend/migrations/versions/0030_notification_support_preference.py",
+          "backend/app/database/connection.py",
+          "scripts/native_rehearsal.py",
+          "scripts/qa_runtime.py",
+          "scripts/qa_regression.py",
+          "backend/tests/test_qa_upgrade_guard_25.py"
+        ]
+      },
+      "runtime_evidence": "configured",
+      "sandbox_mode": "read-only"
+    }
+  ],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "protected",
+    "review": {
+      "accepted": true,
+      "evidence": [
+        "reports/private/a13-notification-preferences-20261213/a24-review-r5.json sha256=656550eb8dc5b8efbc828b50d058caecf0915346b1acdf5e6ab9b4df6b007a47"
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "d2b754ba-079d-4aaf-8653-e8bd0b4ef612",
+        "basis": "Fresh actual QA failure: Alembic rejected the 36-character 0030_notification_support_preference because the installed Alembic version table is String(32), after a verified backup and inside the DB transaction. Candidate r5 shortens the revision to 0030_notif_support_pref, confirmed 23 characters; focused 30 QA guard tests, lint, py_compile, alembic head and offline up/down compile pass. Review before retrying isolated QA.",
+        "basis_sha256": "96b9d4955b0b116a51afcc23125ecf734d485e772d33249071c96c2b887c7a9c",
+        "call_number": 1,
+        "candidate_sha256": "1ed18686152148515898cc535cc28adf76fb1f9c0b82dce3f791a437dbfc55f0",
+        "evidence": [
+          "reports/private/a13-notification-preferences-20261213/a24-review-r5.json sha256=656550eb8dc5b8efbc828b50d058caecf0915346b1acdf5e6ab9b4df6b007a47"
+        ],
+        "outcome": "accept",
+        "policy_version": "protected-review/1.1.0",
+        "reservation_state": "closed",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": null,
+      "target": 1,
+      "used": 1
+    },
+    "review_exhausted": false,
+    "review_policy": "protected-review/1.1.0",
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "software",
+    "assurance_level": "protected",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "solo-reviewed",
+    "fallback": null,
+    "reason": "Actual guarded QA DataError exposed Alembic version column width; material migration identity fix requires review before retry.",
+    "reason_codes": [
+      "material_source_change",
+      "new_failure_evidence",
+      "schema_migration",
+      "protected-review/1.1.0"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      "reports/private/a13-notification-preferences-20261213/candidate-r5.json sha256=1ed18686152148515898cc535cc28adf76fb1f9c0b82dce3f791a437dbfc55f0",
+      "reports/private/a13-notification-preferences-20261213/parent-verification-r5.json sha256=aea0bf054d717cd901ece6bf01f0fec588866c5b37b12d2fa278779a8c8956ad"
+    ],
+    "review": [
+      "reports/private/a13-notification-preferences-20261213/a24-review-r5.json sha256=656550eb8dc5b8efbc828b50d058caecf0915346b1acdf5e6ab9b4df6b007a47"
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-13T06:55:01Z",
+    "mode": "solo-reviewed",
+    "revision": 6,
+    "state": "complete",
+    "updated_at": "2026-12-13T06:56:18Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "cc2f92fb-276c-4847-ad24-4be925b5e7c1"
+  },
+  "parent_proof": {
+    "evidence": [
+      "reports/private/a13-notification-preferences-20261213/candidate-r5.json sha256=1ed18686152148515898cc535cc28adf76fb1f9c0b82dce3f791a437dbfc55f0",
+      "reports/private/a13-notification-preferences-20261213/parent-verification-r5.json sha256=aea0bf054d717cd901ece6bf01f0fec588866c5b37b12d2fa278779a8c8956ad"
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "All hashes match",
+      "Revision <=32 characters and consistent in backend/QA guards/tests",
+      "Migration graph is single-head and offline compiles both directions",
+      "QA failure and retry condition documented accurately"
+    ],
+    "approval_boundary": "QA migration authorized only after independent review and guarded rerun",
+    "authority_sources": [
+      "AGENTS.md",
+      "SOCIALONE_MASTER_V4.md",
+      "TASK_REGISTER.md",
+      "Owner authorized GOAL MODE instructions",
+      "protected-review/1.1.0"
+    ],
+    "constraints": [
+      "Read-only independent review",
+      "No credentials or private values",
+      "No DB/runtime action"
+    ],
+    "goal": "Independent A24 review of A13 candidate r5 shortened Alembic revision ID",
+    "in_scope": [
+      "Frozen r5 candidate source/evidence",
+      "Migration revision identifier/schema width compatibility"
+    ],
+    "intent": {
+      "constraints": [
+        "Read-only independent review",
+        "No credentials or private values",
+        "No DB/runtime action"
+      ],
+      "goal": "Independent A24 review of A13 candidate r5 shortened Alembic revision ID"
+    },
+    "out_of_scope": [
+      "Retry or apply migration",
+      "QA/Main/18014 runtime or database mutation",
+      "Provider/payment/external sends"
+    ],
+    "privacy_class": "internal",
+    "routing": {
+      "agent_role": "review",
+      "capabilities": [
+        "source_review",
+        "security_review",
+        "test_and_build_review"
+      ],
+      "classification": "software_engineering",
+      "risk": "database_migration_revision_and_qa_execution",
+      "workflow": [
+        "verify_frozen_candidate",
+        "independent_read_only_review"
+      ]
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "blockers": [
+    "Missing 24term and 24Social Live Read-Only key/opt-in; authenticated reference browser not accessible",
+    "Remaining Vue flows, 83 percent measured backend coverage and incomplete ASVS/WCAG"
+  ],
+  "boss_constraints": [
+    "Local and Test Wallet only, no provider spending and no production"
+  ],
+  "checkpointed_at": "2026-12-09T08:38:09Z",
+  "decisions": [
+    "Retain SQLite original and run V4 Compose test separately at 127.0.0.1:18014"
+  ],
+  "evidence": [
+    "data/v4-compose-browser-final.log",
+    "data/v4-compose-restore.log"
+  ],
+  "files": [
+    "V4_EXECUTION_REPORT.md",
+    "TASK_REGISTER.md"
+  ],
+  "goal": "SocialOne Master V4 Local",
+  "next_actions": [
+    "Port remaining Customer/Admin views, expand finance and ASVS coverage, then rehearse cutover"
+  ],
+  "schema_version": 1,
+  "status": "partial",
+  "tests": [
+    "42 legacy tests, 10 V4 pytest tests, Chrome 16 legacy and 5 Vue pages at 7 viewports",
+    "37-table migration, native and Compose restore, zero wallet reconciliation differences",
+    "Trivy four images: 0 Critical and 0 High"
+  ]
+}

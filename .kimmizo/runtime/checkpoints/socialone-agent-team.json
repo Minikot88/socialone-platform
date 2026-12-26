@@ -1,0 +1,44 @@
+{
+  "execution_mode": "team",
+  "goal": "Use installed24SocialOne roles via native subagents to close remaining MasterV4 work",
+  "installation_evidence": "reports/private/agents/installation.json",
+  "state": "reports/private/agents/team-state.json",
+  "maximum_active_subagents": 3,
+  "current_phase": "Native24local increment complete; R2technicalACCEPT deployed18014 and fresh QA/RO/Beat/security/performance/restore evidence recorded",
+  "next_action": "RemainingMaster implementation and owner inputs listed in original3reports; no re-audit of passed unchanged scope; 8000/FinalMaster/Production remainHOLD",
+  "holds": [
+    "FinalMaster",
+    "port8000",
+    "Production",
+    "PaidProviderOrders",
+    "RealMoney"
+  ],
+  "candidate_sha256": "58248a1bc24f876b3ecc41d0029fb1c674140780358a7567f30371c20c534979",
+  "review_attempt": "9fcd64da-0a87-400f-b2fd-6a6405383247",
+  "round_task_status": "complete",
+  "final_report": "reports/private/agents/final-round-report.json",
+  "source_sha256": "58248a1bc24f876b3ecc41d0029fb1c674140780358a7567f30371c20c534979",
+  "current_followup": {
+    "recorded_at": "2026-12-11T02:29:38.824707+00:00",
+    "task_id": "2910b269-196d-4190-a6f0-3a9546b96f95",
+    "technical_review_state": "complete",
+    "technical_review_attempt": "1ad52423-0fdc-41b5-95a0-b64422d3c0e8",
+    "isolated_candidate_sha256": "be886daa92032a8c7b448b81c61d44f800ed5346c8ee8458e411bf440b197a98",
+    "normal_18014_candidate_kept": "58248a1bc24f876b3ecc41d0029fb1c674140780358a7567f30371c20c534979",
+    "mode": "Native custom team; 24 dispatched across scoped waves, 3 active max",
+    "local_acceptance": "PARTIAL",
+    "port8000": "HOLD",
+    "final_master": "HOLD",
+    "full_e2e": "5 PASS, Marketplace API verified; sandboxed browser completion unavailable",
+    "blockers": [
+      "dedicated Care profile authentication",
+      "full Marketplace web suite needs working sandboxed Chromium page",
+      "licensed real inventory and artwork",
+      "Merchant TEST and authorized provider order status IDs",
+      "manual ASVS/WCAG, owner UAT, whole historical business rollback"
+    ],
+    "report": "V4_EXECUTION_REPORT.md",
+    "agent_roster": "reports/private/agents/native-followup-team.json"
+  },
+  "parallel_acceptance": ".kimmizo/runtime/checkpoints/socialone-parallel-acceptance.json"
+}

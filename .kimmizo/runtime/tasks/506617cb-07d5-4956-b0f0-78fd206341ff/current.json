@@ -1,0 +1,185 @@
+{
+  "assignments": [
+    {
+      "backend": "A12 socialone_12_content custom role",
+      "focused_verification": [
+        "focused backend upload validation/auth/storage tests using isolated temp storage",
+        "focused AssetManager upload/preview tests",
+        "Ruff, py_compile, ESLint, vue-tsc, isolated client/SSR build"
+      ],
+      "functional_role": "produce",
+      "owner": "arin",
+      "ownership": {
+        "mode": "bounded",
+        "paths": [
+          "backend/app/api/v1/assets.py",
+          "backend/app/main.py",
+          "backend/tests/test_assets_upload.py",
+          "frontend/src/components/AssetManager.vue",
+          "frontend/tests/A12-asset-manager.test.ts",
+          "frontend/src/locales/*/assetManager.json",
+          "compose.yaml",
+          "scripts/local media storage config only if required"
+        ]
+      },
+      "runtime_evidence": "unverified",
+      "sandbox_mode": "workspace-write"
+    },
+    {
+      "backend": "A19 security custom role (read-only after parent verification)",
+      "focused_verification": [
+        "path traversal, MIME/magic-byte, size-limit, authorization/CSRF, private pending-preview, orphan/rollback review",
+        "report exact candidate hash; no edits"
+      ],
+      "functional_role": "review",
+      "owner": "vera",
+      "ownership": {
+        "mode": "bounded",
+        "paths": [
+          "backend/app/api/v1/assets.py",
+          "backend/app/main.py",
+          "backend/tests/test_assets_upload.py",
+          "frontend/src/components/AssetManager.vue",
+          "compose.yaml"
+        ]
+      },
+      "runtime_evidence": "unverified",
+      "sandbox_mode": "read-only"
+    }
+  ],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "reviewed",
+    "review": {
+      "accepted": false,
+      "evidence": [],
+      "reviewer_available": true
+    },
+    "review_attempts": [],
+    "review_budget": {
+      "max": 2,
+      "target": 1,
+      "used": 0
+    },
+    "review_exhausted": false,
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "software",
+    "assurance_level": "reviewed",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "solo-reviewed",
+    "fallback": null,
+    "reason": "Owner-requested MKT-07 Admin asset upload completion with security-sensitive binary handling and independent A19 review.",
+    "reason_codes": [
+      "explicit_user_request",
+      "existing_task_register_item",
+      "security_sensitive_upload"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [],
+    "review": []
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-13T01:52:52Z",
+    "mode": "solo-reviewed",
+    "revision": 3,
+    "state": "partial",
+    "updated_at": "2026-12-13T02:25:09Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "506617cb-07d5-4956-b0f0-78fd206341ff"
+  },
+  "parent_proof": {
+    "evidence": [],
+    "status": "unverified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "Admin with catalog permission can upload supported image and receive an asset reference tied to entity/reference/role",
+      "Unauthenticated/unauthorized/CSRF-invalid, oversized, mismatched MIME, malformed and unsupported files fail without persistence",
+      "Uploaded bytes persist through supported local runtime lifecycle and are served only through approved/public or authorized preview contract",
+      "Admin UI provides localized upload, progress/busy, success/error, preview, and retry states",
+      "No path traversal, arbitrary remote fetch, public pending asset, secret/log exposure, or file orphan on DB failure",
+      "Focused tests and static/build checks pass; QA runtime remains a separate acceptance gate"
+    ],
+    "approval_boundary": "Local source and isolated test changes only. No Main/QA runtime mutation, external storage, publication, provider/payment, or production action.",
+    "authority_sources": [
+      "AGENTS.md",
+      "TASK_REGISTER.md MKT-07",
+      "SOCIALONE_MASTER_V4.md",
+      "current AssetManager/API/storage implementation"
+    ],
+    "constraints": [
+      "Supported image MIME/content signature must agree; reject SVG and non-raster formats",
+      "Bound request and file size; use server-generated names and prevent traversal",
+      "Require existing catalog authorization and CSRF for upload",
+      "Uploaded assets start pending; rights evidence and existing review flow remain required",
+      "No test data/real asset can create a financial transaction",
+      "Use temporary isolated storage or existing local test profile; do not write Main/QA DB",
+      "Do not delete, restart, or alter peer command sessions"
+    ],
+    "goal": "Complete MKT-07 secure image upload and preview in the existing Asset Manager",
+    "in_scope": [
+      "catalog-admin binary image upload and protected preview",
+      "durable local storage compatible with native loopback and Docker Compose",
+      "database metadata linkage using existing media_assets contracts",
+      "focused local tests and static/build checks"
+    ],
+    "intent": {
+      "constraints": [
+        "Supported image MIME/content signature must agree; reject SVG and non-raster formats",
+        "Bound request and file size; use server-generated names and prevent traversal",
+        "Require existing catalog authorization and CSRF for upload",
+        "Uploaded assets start pending; rights evidence and existing review flow remain required",
+        "No test data/real asset can create a financial transaction",
+        "Use temporary isolated storage or existing local test profile; do not write Main/QA DB",
+        "Do not delete, restart, or alter peer command sessions"
+      ],
+      "goal": "Complete MKT-07 secure image upload and preview in the existing Asset Manager"
+    },
+    "out_of_scope": [
+      "Main localhost:8000 runtime or database mutation",
+      "QA 18015 browser/write run while lock is held",
+      "production/external deployment",
+      "external object storage account creation",
+      "altering image rights or auto-approving uploaded content",
+      "new Task Register requirement/ID"
+    ],
+    "privacy_class": "internal",
+    "routing": {
+      "agent_role": "produce",
+      "capabilities": [
+        "backend_api",
+        "frontend_admin",
+        "defensive_security",
+        "local_persistence"
+      ],
+      "classification": "software_engineering",
+      "risk": "admin_file_upload_and_persistent_storage",
+      "workflow": [
+        "implement",
+        "focused_tests",
+        "parent_verify",
+        "independent_security_review"
+      ]
+    }
+  }
+}

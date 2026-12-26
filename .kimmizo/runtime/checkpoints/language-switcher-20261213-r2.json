@@ -1,0 +1,20 @@
+{
+  "latest_language_switcher_20261213_r2": {
+    "checkpointed_at_utc": "2026-12-13T06:57:33Z",
+    "goal": "SocialOne GOAL MODE — Language Switcher standard dropdown and safe local Main update",
+    "phase": "r2 accepted scoped; Main cutover blocked by release controller/runtime inverse verification",
+    "candidate_id": "socialone-language-switcher-1213-r2",
+    "candidate_sha256": "a10951e675885e3e279e0b59154c63f36ca195391384585f40b2dc53b37cafbf",
+    "a24": "ACCEPT scoped V4-04 only; task 69234c9c-c800-48d3-86d5-dfa5e45f4f24 revision 10; attempt a24-language-switcher-r2-20261213 call 2; verdict SHA256 bf62088179597f6c045aacfc9d381b5746b027ab89fdd685cd8b857c985c11d5",
+    "integrity": "21 source + 14 evidence + 635 build files independently checked; zero mismatches; 92/92 served assets bound",
+    "browser": "Chrome 158 supplied evidence; 16/16 responsive; keyboard Tab/Shift+Tab/Escape/Arabic selection pass; A20/A21 reviewed",
+    "tests": "124 frontend files / 906 passed; focused 6/6; typecheck/lint/build pass; A22 release validator 35 passed / 1 skipped / 16 subtests, Ruff and PowerShell parse pass",
+    "task_register": "existing V4-04 remains PARTIAL; no requirement IDs added/closed",
+    "main": "localhost:8000 unchanged; no mutation/restart/deployment. A22 offline preflight reports blocked_pending_guarded_selector_and_runtime_verification",
+    "migration": "approved target 3176e009-e50e-401f-b18b-94d50c018b3e already reconciled at rev16; current rev32, 7 attempts, projections 12/12; no duplicate migration",
+    "full_local_acceptance": "PARTIAL",
+    "production": "NOT_READY",
+    "final_master": "HOLD",
+    "report": "reports/private/language-switcher-1213/r2/FINAL-STATUS.md"
+  }
+}

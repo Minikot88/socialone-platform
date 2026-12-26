@@ -1,0 +1,211 @@
+{
+  "assignments": [
+    {
+      "backend": "socialone_24_acceptance",
+      "focused_verification": [
+        "verify exact candidate manifest SHA and every entry",
+        "inspect 5xx/transport sanitization",
+        "confirm 400/422/409 business error preservation",
+        "verify CSV route and full frontend evidence"
+      ],
+      "functional_role": "review",
+      "owner": "vera",
+      "ownership": {
+        "mode": "bounded",
+        "paths": [
+          "frontend/src/services/api.ts",
+          "frontend/src/pages/CustomerHistory.vue",
+          "frontend/tests/api-error-policy.test.ts",
+          "frontend/tests/customer-history-wallet.test.ts"
+        ]
+      },
+      "runtime_evidence": "unverified",
+      "sandbox_mode": "read-only"
+    }
+  ],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "protected",
+    "review": {
+      "accepted": true,
+      "evidence": [
+        "reports/private/agents/socialone-customer-error-policy-r1-review-reservation-unusable.json",
+        "reports/private/agents/socialone-customer-error-policy-r1-a24-review.json"
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "cdc21493-d7d4-4b7d-b72e-1d13e200af19",
+        "basis": "Fresh A10 finding identified two concrete customer-facing raw error paths. Parent added red/green tests; 5xx/transport now use localized generic errors while Thai validation/conflict copy remains covered. Exact manifest hash and all source/test/log hashes are frozen; full frontend gates pass.",
+        "basis_sha256": "b6cd592cfa3312789d4189bae4bd8baacc954cfe3ab0c12a19038c284a95e237",
+        "candidate_sha256": "8830af1e054f5a34f5deec1ce5db5fcbb76650161376f4bfb8328d8988cc25e2",
+        "evidence": [
+          "reports/private/agents/socialone-customer-error-policy-r1-review-reservation-unusable.json"
+        ],
+        "outcome": "unusable",
+        "state": "closed"
+      },
+      {
+        "attempt_id": "2da77121-12bb-4cb7-9776-8df2c0a9c840",
+        "basis": "Fresh A10 audit and parent regressions show shared Thai 5xx/transport details are suppressed while 409 and Thai validation remain; CSV export uses the same policy. The earlier uncalled reservation with incorrect basis SHA is preserved as unusable. This reservation uses the exact verified new basis file SHA and corrected evidence.",
+        "basis_sha256": "8b9c417404547b8ed62698ce718fbf4e89f9c8e1062e088f38d4a76e022a49b5",
+        "candidate_sha256": "8830af1e054f5a34f5deec1ce5db5fcbb76650161376f4bfb8328d8988cc25e2",
+        "evidence": [
+          "reports/private/agents/socialone-customer-error-policy-r1-a24-review.json"
+        ],
+        "outcome": "accept",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": null,
+      "target": 1,
+      "used": 2
+    },
+    "review_exhausted": false,
+    "review_policy": "protected-review/1.1.0",
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "software",
+    "assurance_level": "protected",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "solo",
+    "fallback": null,
+    "reason": "owner_authorized_local_customer_privacy_correction",
+    "reason_codes": [
+      "customer_error_privacy",
+      "protected-review/1.1.0"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      "reports/private/agents/socialone-customer-error-policy-r1-candidate.json",
+      "reports/private/agents/socialone-customer-error-policy-r1-parent-verification.json",
+      "reports/private/agents/socialone-customer-error-policy-r1-review-basis.json",
+      "reports/private/agents/socialone-customer-error-surface-a10-review.json",
+      "data/socialone-customer-error-policy-r1-tests.log",
+      "data/socialone-customer-error-policy-r1-lint.log",
+      "data/socialone-customer-error-policy-r1-typecheck.log",
+      "data/socialone-customer-error-policy-r1-client-build.log",
+      "data/socialone-customer-error-policy-r1-ssr-build.log",
+      "reports/private/agents/socialone-customer-error-policy-r1-candidate.json",
+      "reports/private/agents/socialone-customer-error-policy-r2-parent-verification.json",
+      "reports/private/agents/socialone-customer-error-policy-r2-review-basis.json",
+      "reports/private/agents/socialone-customer-error-surface-a10-review.json",
+      "reports/private/agents/socialone-customer-error-policy-r1-review-reservation-unusable.json",
+      "data/socialone-customer-error-policy-r1-tests.log",
+      "data/socialone-customer-error-policy-r1-lint.log",
+      "data/socialone-customer-error-policy-r1-typecheck.log",
+      "data/socialone-customer-error-policy-r1-client-build.log",
+      "data/socialone-customer-error-policy-r1-ssr-build.log"
+    ],
+    "review": [
+      "reports/private/agents/socialone-customer-error-policy-r1-review-reservation-unusable.json",
+      "reports/private/agents/socialone-customer-error-policy-r1-a24-review.json"
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-11T17:33:01Z",
+    "mode": "solo",
+    "revision": 10,
+    "state": "complete",
+    "updated_at": "2026-12-11T17:35:11Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "ea91431b-6e2a-4b7c-91f2-3b8bc1017dce"
+  },
+  "parent_proof": {
+    "evidence": [
+      "reports/private/agents/socialone-customer-error-policy-r1-candidate.json",
+      "reports/private/agents/socialone-customer-error-policy-r2-parent-verification.json",
+      "reports/private/agents/socialone-customer-error-policy-r2-review-basis.json",
+      "reports/private/agents/socialone-customer-error-surface-a10-review.json",
+      "reports/private/agents/socialone-customer-error-policy-r1-review-reservation-unusable.json",
+      "data/socialone-customer-error-policy-r1-tests.log",
+      "data/socialone-customer-error-policy-r1-lint.log",
+      "data/socialone-customer-error-policy-r1-typecheck.log",
+      "data/socialone-customer-error-policy-r1-client-build.log",
+      "data/socialone-customer-error-policy-r1-ssr-build.log"
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "Transport and server 5xx errors use localized generic messages.",
+      "Thai 400/422 and 409 actionable messages are preserved.",
+      "CSV statement export uses the shared safe mapping.",
+      "Focused and full frontend checks pass.",
+      "A24 verdict bound to exact candidate SHA-256."
+    ],
+    "approval_boundary": "local source only; no external or financial action",
+    "authority_sources": [
+      "AGENTS.md",
+      "SOCIALONE_MASTER_V4.md",
+      "TASK_REGISTER.md",
+      "reports/private/agents/socialone-customer-error-surface-a10-review.json"
+    ],
+    "constraints": [
+      "Do not expose transport or HTTP 5xx exception details to customers.",
+      "Preserve tested actionable Thai 400/422 and HTTP 409 messages.",
+      "Do not use signed-in live data, APIs, payment, providers, production or held ports."
+    ],
+    "goal": "Sanitize customer-facing transport and HTTP 5xx errors while preserving actionable validation/conflict messages",
+    "in_scope": [
+      "frontend/src/services/api.ts",
+      "frontend/src/pages/CustomerHistory.vue",
+      "frontend/tests/api-error-policy.test.ts",
+      "frontend/tests/customer-history-wallet.test.ts"
+    ],
+    "intent": {
+      "constraints": [
+        "Do not expose transport or HTTP 5xx exception details to customers.",
+        "Preserve tested actionable Thai 400/422 and HTTP 409 messages.",
+        "Do not use signed-in live data, APIs, payment, providers, production or held ports."
+      ],
+      "goal": "Sanitize customer-facing transport and HTTP 5xx errors while preserving actionable validation/conflict messages"
+    },
+    "out_of_scope": [
+      "other UI error surfaces not explicitly tested",
+      "API/database/provider/secrets",
+      "production/18014/8000",
+      "real orders/payments",
+      "Task Register denominator changes"
+    ],
+    "privacy_class": "internal",
+    "routing": {
+      "agent_role": "implementation_coordinator",
+      "capabilities": [
+        "frontend",
+        "customer_privacy",
+        "api_error_mapping",
+        "regression_testing"
+      ],
+      "classification": "software_engineering",
+      "risk": "customer_facing_error_privacy",
+      "workflow": [
+        "reproduce",
+        "implement",
+        "verify",
+        "independent_review"
+      ]
+    }
+  }
+}

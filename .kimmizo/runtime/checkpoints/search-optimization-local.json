@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "checkpointed_at": "2026-12-10T22:40:25+07:00",
+  "status": "in_progress",
+  "goal": "Complete SocialOne storefront search optimization and verify Local readiness",
+  "execution_mode": "solo",
+  "assurance": "standard",
+  "phase": "Local implementation and HTTP verification completed; production release prerequisites recorded",
+  "candidate": "http://127.0.0.1:18056",
+  "constraints": [
+    "Loopback only, no search submission or Analytics traffic",
+    "No fixtures in search markup or sitemaps, no fabricated reviews, checkout remains Test Wallet",
+    "Existing priority development runtime and catalog were read only for copying public game facts"
+  ],
+  "evidence": [
+    "reports/private/search-local.md: 407/407 HTTP checks, 80 canonical Thai sitemap URLs",
+    "reports/private/search-local-bilingual-rehearsal.md: 408/408 HTTP checks, 81 URLs during isolated English rehearsal",
+    "reports/private/search-admin-qa.md: ownership, CSRF, sitemap/schema, redirects and translation lifecycle",
+    "Playwright Chromium: four public journeys with JavaScript disabled and authenticated SEO Admin with the client build",
+    "Frontend lint, Vitest 26 tests, client and SSR builds, targeted Ruff, backend read-only transport 7 tests"
+  ],
+  "blockers": [
+    "Public domain and verified ownership, approved production ingress and consent configuration",
+    "Locale and market approval beyond Thai, commercial catalog and approved search images",
+    "Ranking, indexing, Rich Results, AI citation and analytics collection depend on an actual production deployment"
+  ],
+  "next_actions": [
+    "Use docs/search-production.md and docs/search-production.example.json for a separately authorized production handoff"
+  ]
+}

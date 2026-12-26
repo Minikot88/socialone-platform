@@ -1,0 +1,1 @@
+var e=`Inicia sesión para continuar.`,t=`Tu cuenta no puede realizar esta acción.`,n=`Demasiadas solicitudes. Inténtalo más tarde.`,r={unauthorized:e,forbidden:t,rateLimited:n};export{r as default,t as forbidden,n as rateLimited,e as unauthorized};

@@ -1,0 +1,145 @@
+{
+  "assignments": [
+    {
+      "backend": "gpt-6-luna",
+      "focused_verification": [],
+      "functional_role": "explore",
+      "owner": "mira",
+      "ownership": {
+        "mode": "bounded",
+        "paths": []
+      },
+      "runtime_evidence": "configured",
+      "sandbox_mode": "read-only"
+    },
+    {
+      "backend": "gpt-6.1-sol",
+      "focused_verification": [],
+      "functional_role": "review",
+      "owner": "vera",
+      "ownership": {
+        "mode": "bounded",
+        "paths": []
+      },
+      "runtime_evidence": "configured",
+      "sandbox_mode": "read-only"
+    }
+  ],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "protected",
+    "review": {
+      "accepted": true,
+      "evidence": [
+        "reports/private/agents/goal-public-polish-r3-review.json#sha256=9d5c11539b7ace47f15c32598ddcde0d03132de0689c253bc72ec304b52df8f9"
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "2bfc60f1-2d3c-49f9-8d83-bede0d430d59",
+        "basis": "reports/private/agents/goal-public-polish-r3-parent-verification.json",
+        "basis_sha256": "7d833b0444f68622806e167930051dbfa3bec69a23b65521d77cd5776163067b",
+        "candidate_sha256": "b01f609c860f808935ab42e767dd727ffcfe042377a2cfcf2903ceeef6ccd529",
+        "evidence": [
+          "reports/private/agents/goal-public-polish-r3-review.json#sha256=9d5c11539b7ace47f15c32598ddcde0d03132de0689c253bc72ec304b52df8f9"
+        ],
+        "outcome": "accept",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": null,
+      "target": 1,
+      "used": 1
+    },
+    "review_exhausted": false,
+    "review_policy": "protected-review/1.1.0",
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "secretary-coordination",
+    "assurance_level": "protected",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "team",
+    "fallback": null,
+    "reason": "role_first_assignment",
+    "reason_codes": [
+      "role_first_assignment",
+      "adapter:secretary-coordination"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      "reports/private/agents/goal-public-polish-r3-parent-verification.json#sha256=7d833b0444f68622806e167930051dbfa3bec69a23b65521d77cd5776163067b"
+    ],
+    "review": [
+      "reports/private/agents/goal-public-polish-r3-review.json#sha256=9d5c11539b7ace47f15c32598ddcde0d03132de0689c253bc72ec304b52df8f9"
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-11T09:26:00Z",
+    "mode": "team",
+    "revision": 6,
+    "state": "complete",
+    "updated_at": "2026-12-11T09:38:17Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "9521d167-e91a-4f4c-945c-7f90e5f53fde"
+  },
+  "parent_proof": {
+    "evidence": [
+      "reports/private/agents/goal-public-polish-r3-parent-verification.json#sha256=7d833b0444f68622806e167930051dbfa3bec69a23b65521d77cd5776163067b"
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "Integration/local regression, real Browser proofs and independent exact Candidate A24; broader gates remain evidence-dependent"
+    ],
+    "approval_boundary": "not_authorized",
+    "authority_sources": [
+      "Existing Task Register and V4; P0 01–05 references"
+    ],
+    "constraints": [
+      "Runtime writes only isolated fixture database on 18015; no new external capability or release"
+    ],
+    "goal": "MKT-09, MKT-04 public cards, recent views, time status, Social locale and Disable reliability",
+    "in_scope": [
+      "Volatile signed-in recent views, correct source-qualified card routes, verified current offer shelf, public 14-language Social page and fixture disable"
+    ],
+    "intent": {
+      "constraints": [
+        "Runtime writes only isolated fixture database on 18015; no new external capability or release"
+      ],
+      "goal": "MKT-09, MKT-04 public cards, recent views, time status, Social locale and Disable reliability"
+    },
+    "out_of_scope": [
+      "Real money or provider purchases, promotion coupon schedule/ledger changes, 18014 writes, 8000 or production"
+    ],
+    "privacy_class": "internal",
+    "routing": {
+      "agent_role": "explorer",
+      "capabilities": [],
+      "classification": "general",
+      "risk": "low",
+      "workflow": []
+    }
+  }
+}

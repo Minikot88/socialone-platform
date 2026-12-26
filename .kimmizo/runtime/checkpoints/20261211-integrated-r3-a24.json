@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "checkpointed_at": "2026-12-11T16:16:21.651991+00:00",
+  "status": "in_progress",
+  "goal": "Continue SocialOne Master V4 and Owner-authorized Affiliate expansion through verified local acceptance; preserve 18014/production/8000 holds",
+  "execution_mode": "team under parent orchestration",
+  "assurance": "protected",
+  "candidate": "Integrated local candidate r3; technical increment A24 ACCEPT; approved visual comparison and Full Local PARTIAL; 18015 Vite-only",
+  "candidate_sha256": "53a17f38ee01a4da5e9da5c163df6fc80944017b7db4af86270671cf411ea3c3",
+  "completed": [
+    "A03 five-market equal-card navigation verified in browser at 1440x1000 and 390x844; dark mode observed; full-card click route confirmed",
+    "A02 provider non-JSON 429 handling and timeout status fixes; 63 mock tests + 11 subtests passed; no live calls",
+    "A19 fixture/rehearsal guard review and scoped security review completed",
+    "A12 rights audit confirms 0/62 cleared game images; no unlicensed assets introduced",
+    "A24 exact 35-file candidate verification and technical increment ACCEPT; navigation PASS; storefront visual and Full Local PARTIAL",
+    "Frontend 278/278, ESLint, typecheck/client+SSR builds, focused provider/backend checks, Ruff and Python syntax passed",
+    "Existing docs updated with r3 evidence and preserved denominators"
+  ],
+  "runtime": "18015 Vite-only; API/PostgreSQL NOT_VERIFIED; 18014 untouched",
+  "blockers": [
+    "No isolated 18015 API/PostgreSQL + secret mount; 10 PostgreSQL tests skipped; provider live parity not verified",
+    "0/62 commercial game imagery cleared; populated visual references cannot be accepted yet",
+    "Catalog routes fail to load API-backed content; Gear/Membership routes show no verified offers",
+    "Full API/DB/financial-ledger E2E, WCAG/manual ASVS, Lighthouse, backup/restore/rollback/restart gates remain unverified"
+  ],
+  "progress": {
+    "affiliate_done": "0/17 0%",
+    "v4_done": "4/11 36.4%",
+    "marketplace_done": "2/11 18.2%",
+    "v4_weighted": "63.6%",
+    "marketplace_weighted": "59.1%",
+    "full_local": "PARTIAL",
+    "final_master": "HOLD",
+    "port8000": "HOLD"
+  },
+  "acceptance": "A24 ACCEPT for exact r3 technical increment only; five-market layout PASS; approved storefront visual PARTIAL; Full Local PARTIAL; production/8000/Final Master HOLD",
+  "agent_status": {
+    "A02": "Scoped provider transport fixes; mock tests passed; live parity blocked.",
+    "A03": "Five-market nav implemented/verified; current visual reference comparison partial.",
+    "A12": "0/62 game images cleared; no asset imported.",
+    "A19": "Security/rehearsal guard review; no source-critical blocker.",
+    "A24": "Technical increment ACCEPT; navigation PASS; visual and Full Local PARTIAL.",
+    "A01": "Not invoked this r3 increment.",
+    "A04": "Not invoked; full top-up integration open.",
+    "A05": "Not invoked; live social catalog remains unavailable.",
+    "A06": "No new r3 work; DB migration/API runtime unverified.",
+    "A07": "Not invoked; checkout/DB acceptance open.",
+    "A08": "Not invoked; payment test gates open.",
+    "A09": "Not invoked; full ledger acceptance open.",
+    "A10": "Not invoked; authenticated UX not rechecked.",
+    "A11": "Not invoked; admin full acceptance open.",
+    "A13": "Not invoked; recovery gates open.",
+    "A14": "Not invoked this increment.",
+    "A15": "Not invoked; promotion integration open.",
+    "A16": "Not invoked; existing 14-locale work retained.",
+    "A17": "Not invoked; SEO integrations remain partly DB-unverified.",
+    "A18": "Not invoked; prior support work retained.",
+    "A20": "Existing homepage axe scope only; whole-site accessibility open.",
+    "A21": "Vite-only browser review; backend E2E unavailable.",
+    "A22": "Runtime/restore gates unavailable.",
+    "A23": "No current analytics/provider evidence.",
+    "A01-A24 other roles": "No new assignment in this r3 slice; prior scoped work retained."
+  },
+  "evidence": [
+    "reports/private/agents/socialone-integrated-local-candidate-r3.json",
+    "reports/private/agents/socialone-integrated-local-candidate-r3-parent-verification.json",
+    "reports/private/agents/socialone-integrated-local-candidate-r3-a19-review.json",
+    "reports/private/agents/socialone-integrated-local-candidate-r3-a24-review.json",
+    "data/socialone-r3-frontend-tests.log",
+    "data/socialone-r3-provider-mock-tests.log",
+    "data/socialone-r3-db-guard-and-seo-tests.log"
+  ]
+}

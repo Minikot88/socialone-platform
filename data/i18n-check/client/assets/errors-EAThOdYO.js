@@ -1,0 +1,1 @@
+var e=`Sign in to continue.`,t=`Your account cannot perform this action.`,n=`Too many requests. Try again later.`,r={unauthorized:e,forbidden:t,rateLimited:n};export{r as default,t as forbidden,n as rateLimited,e as unauthorized};

@@ -1,0 +1,21 @@
+services:
+  backend:
+    environment:
+      SOCIAL_API_ENABLED: '1'
+      SOCIAL_API_KEY_FILE: /run/secrets/social24_key
+      SOCIALONE_SOCIAL_SYNC_SECONDS: '3600'
+    secrets: [social24_key]
+    networks: [private, front]
+  worker:
+    environment:
+      SOCIAL_API_ENABLED: '1'
+      SOCIAL_API_KEY_FILE: /run/secrets/social24_key
+      SOCIALONE_SOCIAL_SYNC_SECONDS: '3600'
+    secrets: [social24_key]
+    networks: [private, front]
+  scheduler:
+    environment:
+      SOCIALONE_SOCIAL_SYNC_SECONDS: '3600'
+secrets:
+  social24_key:
+    file: 'D:/git/socialone-platform/aptkey-24Social.md'

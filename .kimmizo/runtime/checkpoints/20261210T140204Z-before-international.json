@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "checkpointed_at": "2026-12-10T13:26:01.733453+00:00",
+  "status": "partial",
+  "goal": "Production-grade local SocialOne and complete Electric Cyber redesign per latest owner request; MasterV4 only",
+  "execution_mode": "solo",
+  "assurance": "standard",
+  "candidate": "http://127.0.0.1:18014/v4/",
+  "source_sha256": "73ed1a04f65e0cf73b7013bd6e6524a7d891a1d3ae50a75c3daa9952bf36628a",
+  "images": {
+    "socialone-v4-test-backend:0.4.0": "sha256:f2bc49eea851630940dd863abc9c57de8a30af816b6fadc6648b7ef6695c3bd8",
+    "socialone-v4-test-nginx:0.4.0": "sha256:4d0b76027b5945fb08f7baae5b96563c3a3b4817d25c7d9d8dd4224109cf3bea"
+  },
+  "revision": "0007_publication_assets",
+  "counts": {
+    "games": 62,
+    "packages": 665,
+    "social_services": 329,
+    "social_categories": 75,
+    "published_social_mock_only": 1,
+    "image_urls": 62,
+    "approved_images": 0,
+    "real_products": 0,
+    "real_stock": 0,
+    "verified_news_skin_event": 0,
+    "archived_test_products": 17,
+    "archived_test_articles": 24,
+    "test_inventory_preserved": 28
+  },
+  "completed": [
+    "Publication source/attestation/quarantine gates with22priorpublicrecords archived; mockgames13/services4hidden",
+    "Physical fixture/writeE2Esplit PG55432/API18015 with marker/guard/banner; normalstorefront clean",
+    "Electric Cyber homepage/sharedtheme/Thai selfhostfont/shadcn/lazy routes/packagemodal/Admin6panels and Assetmetadatareview",
+    "Fresh read-only bothprovider imports andbalances;24Social stale disabledDBflag restored withaudit",
+    "TEST-onlyOmise retrieve/verification primitives;14fixturetests;no actualSandbox/walletsettlement",
+    "NGINXdynamicDockerDNSfix/compression/cache/restarthealthchecks;historicalfinancial/inventoryfingerprints preserved"
+  ],
+  "tests": {
+    "backend": "118 PASS,includeslegacy42,oneTestClientdeprecation",
+    "backend_full": 86.16,
+    "backend_app": 89.06,
+    "financial_branch": "298/370=80.54% FAIL95",
+    "frontend": "TS/ESLint/Ruff/Pyright0;Vitest3",
+    "browser": "132routescreens+36Adminpanels0automateda11y/overflow;isolatedCommerce+ChromeCare3viewportsPASS",
+    "performance": "LH99/100 CLS0; k61450requests0errors,p95=9.36ms",
+    "security": "Semgrep151rules27files0;BanditLow1reviewed;known dependency/imageHighCritical0;targetedsecret0",
+    "backup_restore": "0007 Users55 Social28 Game12, wallet/checkout/refund/publicationdifferences0",
+    "history": "139ledger/28social/12game/23shop/6checkout/2refund/28inventory fingerprints UNCHANGED"
+  },
+  "remaining": [
+    "Actuallicensedimages/upload/transcode/gallery/banners and allpage/businessflowpolish",
+    "StockAdjustment/completeCostProfitreports/pricing/promotions/fullAdminVueCRUD/accountsecurity/loyalty/personalization",
+    "Officialcontentfeed/source-management/news/skin/eventdata; no fabricated content",
+    "MerchantTESTconfiguration, durablepaymentintents/eventdedup/webhooksettlement/receipts/reconciliation andseparateLIVEledger notimplemented",
+    "Financial95,fullASVS/manualsecurity/manualWCAG/assistivetech,allflowE2E/fullcode-image-schema rollback andOwnerUAT"
+  ],
+  "blockers": [
+    "No24term/24Socialcredentialblocker;bothkeysalready authorizedandmounted separately",
+    "NeedMerchantTESTkeypath/testwebhooksecret/providereligibility to runactualsandbox;askedonceasync,notreceived",
+    "Imagepermission/actuallicensedSKUstock needed; noassumedpermissions fromURL",
+    "AuthorizedexistingproviderorderID needed forlivestatus; noIDguessing/livepurchaseapproval"
+  ],
+  "next_actions": [
+    "Implementstockadjustmentwithaudit andcompletecost/profitreportonisolatedrehearsal",
+    "FinishremainingVueAdmin/CMS/sourcefeed/media pipeline whilemerchantinputpending",
+    "Expandmeaningfulfinancialnegative/state-transitioncoverageperdisclosedmappingwithoutlowering95",
+    "IntegrateTESTpaymentintents/webhookonlywhenconfigurationavailable;noLIVEfunds"
+  ],
+  "progress": {
+    "v4_done": "4/11 36.4%",
+    "v4_weighted": "63.6%",
+    "marketplace_done": "2/11 18.2%",
+    "prior_request_checklist": "135/200 67.5% HISTORICAL,notnewRedesignscope",
+    "local_acceptance": "PARTIAL",
+    "production": "NOT READY",
+    "final_master": "HOLD",
+    "port8000": "HOLD"
+  },
+  "evidence": [
+    "V4_EXECUTION_REPORT.md latest Production-gradeLocal/ElectricCybersection",
+    "reports/private/redesign-candidate.json",
+    "data/redesign-full-tests.log",
+    "data/redesign-coverage-summary.log",
+    "data/redesign-term-live.log",
+    "data/redesign-social-live.log",
+    "data/redesign-history-preservation.log",
+    "data/redesign-final-integrity.log",
+    "data/redesign-isolated-commerce.log",
+    "data/redesign-isolated-care.log",
+    "data/redesign-browser.log",
+    "data/redesign-admin-panels.log",
+    "reports/private/redesign-browser/index.html",
+    "data/redesign-restart.log",
+    "data/redesign-restore.log",
+    "data/redesign-secrets.log",
+    "data/redesign-final-verification.log"
+  ],
+  "rehearsal_runtime": "Native PG55432 stopped after tests, data preserved; Docker development candidate remains healthy",
+  "resume_rehearsal": ".local-tools/v4-postgres/pgsql/bin/pg_ctl.exe -D .local-tools/v4-postgres/rehearsal-db -l .local-tools/v4-postgres/rehearsal-db/server.log -o \"-h 127.0.0.1 -p 55432\" start"
+}

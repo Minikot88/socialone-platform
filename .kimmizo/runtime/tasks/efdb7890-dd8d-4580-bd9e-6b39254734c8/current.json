@@ -1,0 +1,162 @@
+{
+  "assignments": [],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "protected",
+    "review": {
+      "accepted": true,
+      "evidence": [
+        "Vera FIX-FIRST: bind the canonical accepted attempt and integrate successor into the Main launcher and interruption recovery.",
+        "Vera FIX-FIRST: PowerShell command resolution shadows docker, journal writes must be atomic, bind canonical task latest acceptance, explicitly force restart.",
+        "Vera ACCEPT: exact candidate and attempt; explicit Docker application, immutable atomic journal, validated restore before launcher replacement, canonical latest closed acceptance and basis, forced restart under scoped --no-deps. Candidate, release, launcher and frozen test hashes match. Exact-ID Compose dry run scopes two frontend services."
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "90035c10-92d0-41c7-889b-3043abcdcd2c",
+        "basis": "Review built local Frontend fallback from incumbent frozen PWA source and exact two-service successor controller; Main SQL has 62 pending and Browser has 0 game image requests.",
+        "basis_sha256": "515c93f9f40d08d2427b562889db209d7bf715afd47f471a75b2ce09b18d8211",
+        "call_number": 1,
+        "candidate_sha256": "3eb4a13fa24b9183ed728e9ceb105b9b8323336080c1e47d94d2632d70645260",
+        "evidence": [
+          "Vera FIX-FIRST: bind the canonical accepted attempt and integrate successor into the Main launcher and interruption recovery."
+        ],
+        "outcome": "fix-first",
+        "policy_version": "protected-review/1.1.0",
+        "reservation_state": "closed",
+        "state": "closed"
+      },
+      {
+        "attempt_id": "64b8262b-e7e2-4886-a362-c8999149a29f",
+        "basis": "Resolve independent r2 findings: CAS-like frozen launcher replacement under shared lock and explicit interrupted recovery; authentic canonical review; exact image overlays; focused frozen tests.",
+        "basis_sha256": "eced6dc104d263e6c4d4f195335cab534f3da1c0c8d8edaa3db7f5cee557d4ec",
+        "call_number": 2,
+        "candidate_sha256": "9e62b3b6f8353f33b0c2133a7ebf803c674437e0bb9c30fb4267f2a56651f5db",
+        "evidence": [
+          "Vera FIX-FIRST: PowerShell command resolution shadows docker, journal writes must be atomic, bind canonical task latest acceptance, explicitly force restart."
+        ],
+        "outcome": "fix-first",
+        "policy_version": "protected-review/1.1.0",
+        "reservation_state": "closed",
+        "state": "closed"
+      },
+      {
+        "attempt_id": "1d64a206-7e31-4abf-ada4-51b7b790bf7b",
+        "basis": "Material r3 fixes: explicit application executable; atomic immutable journal; intended canonical task latest closed verdict; force-recreate semantics.",
+        "basis_sha256": "d2026c80a9c9207e6dcf84968c393b6560a00261c3124cfce4d6e42a11902967",
+        "call_number": 3,
+        "candidate_sha256": "6832ba5478cfb3fb27da7a1e42d26d69f85ef781fc203f064b3a02d7f79d46ec",
+        "evidence": [
+          "Vera ACCEPT: exact candidate and attempt; explicit Docker application, immutable atomic journal, validated restore before launcher replacement, canonical latest closed acceptance and basis, forced restart under scoped --no-deps. Candidate, release, launcher and frozen test hashes match. Exact-ID Compose dry run scopes two frontend services."
+        ],
+        "outcome": "accept",
+        "policy_version": "protected-review/1.1.0",
+        "reservation_state": "closed",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": null,
+      "target": 1,
+      "used": 3
+    },
+    "review_exhausted": false,
+    "review_policy": "protected-review/1.1.0",
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "software",
+    "assurance_level": "protected",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "team",
+    "fallback": null,
+    "reason": "Independent frontend work with protected release review",
+    "reason_codes": [],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      "4 targeted local suites passed; frozen offline build and Browser baseline in reports\\private\\game-images\\main-cover-repair",
+      "Closed r2 FIX-FIRST. Corrected canonical ledger gate, durable Main launcher and interrupted recovery, image ID based overlays, and checked frozen cover suites. Prior full frozen run 3 baseline design expectation differences from concurrent header/carousel edits.",
+      "Reviewed issues fixed. Existing 21 frozen focused checks; exact image Compose dry run targeted two frontend services; unchanged build."
+    ],
+    "review": [
+      "Vera FIX-FIRST: bind the canonical accepted attempt and integrate successor into the Main launcher and interruption recovery.",
+      "Vera FIX-FIRST: PowerShell command resolution shadows docker, journal writes must be atomic, bind canonical task latest acceptance, explicitly force restart.",
+      "Vera ACCEPT: exact candidate and attempt; explicit Docker application, immutable atomic journal, validated restore before launcher replacement, canonical latest closed acceptance and basis, forced restart under scoped --no-deps. Candidate, release, launcher and frozen test hashes match. Exact-ID Compose dry run scopes two frontend services."
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-14T04:53:55Z",
+    "mode": "team",
+    "revision": 14,
+    "state": "complete",
+    "updated_at": "2026-12-14T05:00:21Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "efdb7890-dd8d-4580-bd9e-6b39254734c8"
+  },
+  "parent_proof": {
+    "evidence": [
+      "Reviewed issues fixed. Existing 21 frozen focused checks; exact image Compose dry run targeted two frontend services; unchanged build."
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [],
+    "approval_boundary": "Explicit user authorization for localhost:8000 frontend only",
+    "authority_sources": [
+      "AGENTS.md",
+      ".kimmizo\\runtime\\tasks\\ceebc112-9e30-4c93-bfa0-6b311f28f7a7\\current.json sha256 6f32f37581307d255d9b63949c95ab2fc397e8cae59629f79a6f6015827fa38c",
+      "reports/private/game-images/reservation.json"
+    ],
+    "constraints": [
+      "Existing PWA release guard and writer lock"
+    ],
+    "goal": "Compact missing game art on local Main using existing publication policy",
+    "in_scope": [
+      "Loopback nginx and renderer only"
+    ],
+    "intent": {
+      "constraints": [
+        "Existing PWA release guard and writer lock"
+      ],
+      "goal": "Compact missing game art on local Main using existing publication policy"
+    },
+    "out_of_scope": [
+      "Provider API, database and production mutations",
+      "QA media publishing"
+    ],
+    "privacy_class": "internal",
+    "routing": {
+      "agent_role": "design and review",
+      "capabilities": [
+        "browser",
+        "docker-local"
+      ],
+      "classification": "frontend release",
+      "risk": "protected",
+      "workflow": [
+        "review",
+        "local release",
+        "browser verify"
+      ]
+    }
+  }
+}

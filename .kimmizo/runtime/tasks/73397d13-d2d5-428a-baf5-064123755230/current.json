@@ -1,0 +1,134 @@
+{
+  "assignments": [
+    {
+      "backend": "gpt-6.1-sol",
+      "focused_verification": [],
+      "functional_role": "review",
+      "owner": "vera",
+      "ownership": {
+        "mode": "bounded",
+        "paths": []
+      },
+      "runtime_evidence": "configured",
+      "sandbox_mode": "read-only"
+    }
+  ],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "reviewed",
+    "review": {
+      "accepted": true,
+      "evidence": [
+        "reports/private/agents/goal-wave5-review.json#sha256=18f85e91bdaa66b43974b2a389f536a88ac619623868215264dd461c9da24231"
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "69de5a7c-766a-4c90-a420-c4e4f4e25ace",
+        "evidence": [
+          "reports/private/agents/goal-wave5-review.json#sha256=18f85e91bdaa66b43974b2a389f536a88ac619623868215264dd461c9da24231"
+        ],
+        "outcome": "accept",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": 2,
+      "target": 1,
+      "used": 1
+    },
+    "review_exhausted": false,
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "software",
+    "assurance_level": "reviewed",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "team",
+    "fallback": null,
+    "reason": "role_first_assignment",
+    "reason_codes": [
+      "role_first_assignment",
+      "adapter:software"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      "reports/private/agents/goal-wave5-parent-verification.json#sha256=3994ccb2d0db2fe5c6289193d6eef8a6563878e8440e7224abe6937e68efcd85"
+    ],
+    "review": [
+      "reports/private/agents/goal-wave5-review.json#sha256=18f85e91bdaa66b43974b2a389f536a88ac619623868215264dd461c9da24231"
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-11T05:02:10Z",
+    "mode": "team",
+    "revision": 6,
+    "state": "complete",
+    "updated_at": "2026-12-11T05:15:17Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "73397d13-d2d5-428a-baf5-064123755230"
+  },
+  "parent_proof": {
+    "evidence": [
+      "reports/private/agents/goal-wave5-parent-verification.json#sha256=3994ccb2d0db2fe5c6289193d6eef8a6563878e8440e7224abe6937e68efcd85"
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "focused multi-locale tests, E2E and A24 exact independent review"
+    ],
+    "approval_boundary": "local code and tests",
+    "authority_sources": [
+      "AGENTS.md",
+      "TASK_REGISTER.md",
+      "reports/private/agents/goal-wave4-r2-review.json"
+    ],
+    "constraints": [
+      "local QA only and preserve role permissions, codes, currencies and test-only scope"
+    ],
+    "goal": "SocialOne Native Goal: localize Admin Market navigation and Shop Finance labels confirmed in managed browser",
+    "in_scope": [
+      "V4-04/MKT-10 Admin navigation and Shop Finance locale"
+    ],
+    "intent": {
+      "constraints": [
+        "local QA only and preserve role permissions, codes, currencies and test-only scope"
+      ],
+      "goal": "SocialOne Native Goal: localize Admin Market navigation and Shop Finance labels confirmed in managed browser"
+    },
+    "out_of_scope": [
+      "merchant, price/policy changes, schema, production, external"
+    ],
+    "privacy_class": "internal",
+    "routing": {
+      "agent_role": "reviewer",
+      "capabilities": [
+        "browser",
+        "domain-finance"
+      ],
+      "classification": "web",
+      "risk": "high",
+      "workflow": []
+    }
+  }
+}

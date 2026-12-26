@@ -1,0 +1,162 @@
+{
+  "assignments": [
+    {
+      "backend": "Native Codex Subagent A24 acceptance role",
+      "focused_verification": [
+        "Verify exact two-file diff and runtime receipts",
+        "Check load-once performance and homepage visual regression, keep full acceptance separate"
+      ],
+      "functional_role": "review",
+      "owner": "vera",
+      "ownership": {
+        "mode": "bounded",
+        "paths": [
+          "reports/private/resume-1212/delivery-proof.json",
+          "reports/private/resume-1212/delivery.json",
+          "reports/private/resume-1212/responsive-delivery",
+          "reports/private/resume-1212-full8/summary.json",
+          "TASK_REGISTER.md"
+        ]
+      },
+      "runtime_evidence": "configured",
+      "sandbox_mode": "read-only"
+    }
+  ],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "protected",
+    "review": {
+      "accepted": true,
+      "evidence": [
+        "Native A24 verified SHA-256 for all 728 source files, archives and 67 evidence items. Two-file delta from the integrated set. Full Local PARTIAL.",
+        "Desktop and mobile loaded the artwork once each at 179746 bytes. Lighthouse performance 100 and 90, accessibility 100 each, LCP 0.8s and 3.5s.",
+        "Light and dark screenshots at 1440 and 390 showed complete controls with 5 and 3+2 cards. 384 responsive checks, Vitest 450/450 across 60 files.",
+        "Media rights, real content, providers, merchant, manual reviews and full rollback still outstanding. No cutover, release or production acceptance."
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "f9684d5d-f593-4059-a0cb-5f7ab14a21a5",
+        "basis": "A24 observed a second desktop fetch for the same cover. Removed only the duplicate CSS image, preserved high-priority artwork. New Chrome transfer and screenshot proof warrants independent visual and performance review.",
+        "basis_sha256": "7b36109e06d23cbfb340a95f60033e143379a1fc096de3296d3000fcffa9e38b",
+        "candidate_sha256": "dbd1c488890465d7c9eb3c6f4a343812a39c82a13b95bf1e23028b26bb9f2ea9",
+        "evidence": [
+          "Native A24 verified SHA-256 for all 728 source files, archives and 67 evidence items. Two-file delta from the integrated set. Full Local PARTIAL.",
+          "Desktop and mobile loaded the artwork once each at 179746 bytes. Lighthouse performance 100 and 90, accessibility 100 each, LCP 0.8s and 3.5s.",
+          "Light and dark screenshots at 1440 and 390 showed complete controls with 5 and 3+2 cards. 384 responsive checks, Vitest 450/450 across 60 files.",
+          "Media rights, real content, providers, merchant, manual reviews and full rollback still outstanding. No cutover, release or production acceptance."
+        ],
+        "outcome": "accept",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": null,
+      "target": 1,
+      "used": 1
+    },
+    "review_exhausted": false,
+    "review_policy": "protected-review/1.1.0",
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "software",
+    "assurance_level": "protected",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "team",
+    "fallback": null,
+    "reason": "A24 observed a second desktop fetch for the same cover. Removed only the duplicate CSS image, preserved high-priority artwork. New Chrome transfer and screenshot proof warrants independent visual and performance review.",
+    "reason_codes": [
+      "owner_authorized_team",
+      "protected-review/1.1.0",
+      "exact-candidate-review"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      "reports\\private\\resume-1212\\delivery-proof.json SHA256 7b36109e06d23cbfb340a95f60033e143379a1fc096de3296d3000fcffa9e38b"
+    ],
+    "review": [
+      "Native A24 verified SHA-256 for all 728 source files, archives and 67 evidence items. Two-file delta from the integrated set. Full Local PARTIAL.",
+      "Desktop and mobile loaded the artwork once each at 179746 bytes. Lighthouse performance 100 and 90, accessibility 100 each, LCP 0.8s and 3.5s.",
+      "Light and dark screenshots at 1440 and 390 showed complete controls with 5 and 3+2 cards. 384 responsive checks, Vitest 450/450 across 60 files.",
+      "Media rights, real content, providers, merchant, manual reviews and full rollback still outstanding. No cutover, release or production acceptance."
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-12T05:55:00Z",
+    "mode": "team",
+    "revision": 6,
+    "state": "complete",
+    "updated_at": "2026-12-12T05:56:08Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "252491f1-c961-430e-9f68-1e5a38eff865"
+  },
+  "parent_proof": {
+    "evidence": [
+      "reports\\private\\resume-1212\\delivery-proof.json SHA256 7b36109e06d23cbfb340a95f60033e143379a1fc096de3296d3000fcffa9e38b"
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "Independent SHA verification and review of current QA and remaining acceptance gates"
+    ],
+    "approval_boundary": "Read-only local source and Browser review; no database, provider, payment, production, or deployment action",
+    "authority_sources": [
+      "SOCIALONE_MASTER_V4.md",
+      "TASK_REGISTER.md",
+      "Owner resume prompt 12 Dec 2026",
+      ".kimmizo\\runtime\\tasks\\8decc912-76d8-4864-a3b7-a166eb8b2857\\history.jsonl SHA256 e3ceb45024f4b8f137ec499973014c37810d42effbdf148e6f428d6a7358f080"
+    ],
+    "constraints": [
+      "Read-only audit by A24 with preserved closed review lineage"
+    ],
+    "goal": "Bounded homepage transfer correction and visual quality after integrated A24 review",
+    "in_scope": [
+      "Integrated local QA and approved visual comparisons"
+    ],
+    "intent": {
+      "constraints": [
+        "Read-only audit by A24 with preserved closed review lineage"
+      ],
+      "goal": "Bounded homepage transfer correction and visual quality after integrated A24 review"
+    },
+    "out_of_scope": [
+      "External actions, writes, any changes to 18014, 8000, production"
+    ],
+    "privacy_class": "internal",
+    "routing": {
+      "agent_role": "independent_acceptance_reviewer",
+      "capabilities": [
+        "source_review",
+        "browser_visual_acceptance",
+        "local_verification"
+      ],
+      "classification": "software_engineering",
+      "risk": "financial_and_private_data_local",
+      "workflow": [
+        "review",
+        "verify"
+      ]
+    }
+  }
+}

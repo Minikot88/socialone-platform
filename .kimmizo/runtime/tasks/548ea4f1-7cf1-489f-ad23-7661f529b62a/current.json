@@ -1,0 +1,131 @@
+{
+  "assignments": [
+    {
+      "backend": "gpt-6.1-sol",
+      "focused_verification": [],
+      "functional_role": "review",
+      "owner": "vera",
+      "ownership": {
+        "mode": "bounded",
+        "paths": []
+      },
+      "runtime_evidence": "configured",
+      "sandbox_mode": "read-only"
+    }
+  ],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "reviewed",
+    "review": {
+      "accepted": true,
+      "evidence": [
+        "reports/private/agents/goal-wave2-review.json#sha256=ba2b3e1b213dc7bb38d20e7569bc015756790489f1db1f2927018814c5e35213"
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "f5b8de46-a195-499b-9a5d-3f6ef310fd80",
+        "evidence": [
+          "reports/private/agents/goal-wave2-review.json#sha256=ba2b3e1b213dc7bb38d20e7569bc015756790489f1db1f2927018814c5e35213"
+        ],
+        "outcome": "accept",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": 2,
+      "target": 1,
+      "used": 1
+    },
+    "review_exhausted": false,
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "secretary-coordination",
+    "assurance_level": "reviewed",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "team",
+    "fallback": null,
+    "reason": "role_first_assignment",
+    "reason_codes": [
+      "role_first_assignment",
+      "adapter:secretary-coordination"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      "reports/private/agents/goal-wave2-parent-verification.json#sha256=b6525ba7007a52f22af48e3f2333b0ba3ec8c99534cf40191eef9ce548f88dc1"
+    ],
+    "review": [
+      "reports/private/agents/goal-wave2-review.json#sha256=ba2b3e1b213dc7bb38d20e7569bc015756790489f1db1f2927018814c5e35213"
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-11T04:01:28Z",
+    "mode": "team",
+    "revision": 6,
+    "state": "complete",
+    "updated_at": "2026-12-11T04:25:02Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "548ea4f1-7cf1-489f-ad23-7661f529b62a"
+  },
+  "parent_proof": {
+    "evidence": [
+      "reports/private/agents/goal-wave2-parent-verification.json#sha256=b6525ba7007a52f22af48e3f2333b0ba3ec8c99534cf40191eef9ce548f88dc1"
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "focused regression, combined frontend/backend and isolated integration tests plus A24 exact independent review"
+    ],
+    "approval_boundary": "local code and tests only",
+    "authority_sources": [
+      "AGENTS.md",
+      "TASK_REGISTER.md",
+      "reports/private/agents/goal-review-r2.json"
+    ],
+    "constraints": [
+      "18014 read-only; synthetic QA writes parent-only on 18015; no real funds"
+    ],
+    "goal": "SocialOne Native Goal next local candidate: cart aggregate limit UX, catalog withdrawal audit view, VIP coupon snapshot test",
+    "in_scope": [
+      "MKT-05/06/09/10 technical gaps with disjoint ownership"
+    ],
+    "intent": {
+      "constraints": [
+        "18014 read-only; synthetic QA writes parent-only on 18015; no real funds"
+      ],
+      "goal": "SocialOne Native Goal next local candidate: cart aggregate limit UX, catalog withdrawal audit view, VIP coupon snapshot test"
+    },
+    "out_of_scope": [
+      "new promotion policy, migrations, Provider calls, full release"
+    ],
+    "privacy_class": "internal",
+    "routing": {
+      "agent_role": "explorer",
+      "capabilities": [],
+      "classification": "general",
+      "risk": "low",
+      "workflow": []
+    }
+  }
+}

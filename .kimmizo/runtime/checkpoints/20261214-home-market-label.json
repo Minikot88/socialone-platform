@@ -1,0 +1,8 @@
+{
+  "observed_utc": "2026-12-13T19:57:00Z",
+  "agent": "A03 socialone_03_design; completed; gpt-6-luna/low",
+  "change": "Thai storefront.001 fallback text now says สำรวจตลาดไอดีเกม; focused assertion added to p0-storefront-design.test.ts",
+  "verification": {"vitest":"tests/p0-storefront-design.test.ts 7/7 PASS","build":"pnpm --dir frontend run build; vue-tsc PASS; Vite 8.4.1 PASS 4.54s; nonfatal debugName timing warning","browser":"QA 18015 Home after update/reload shows CTA ตลาดไอดีเกม and five equal market cards; desktop only"},
+  "limitation": "Storefront.vue uses common.marketGameAccounts directly; locale key is fallback consistency. Main 8000 is old image and still shows ร้านรหัสเกม; no Main deployment/cutover.",
+  "task_ids_closed":0
+}

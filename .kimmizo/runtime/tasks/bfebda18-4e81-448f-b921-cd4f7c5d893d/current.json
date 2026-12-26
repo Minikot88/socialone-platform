@@ -1,0 +1,163 @@
+{
+  "assignments": [
+    {
+      "backend": "Native Codex Subagent A24 acceptance role",
+      "focused_verification": [
+        "Independent QA implementation review. Verify rollback and recovery from the pinned data, state digests, exclusions and task mapping.",
+        "Separate scope from Full Local Acceptance, production and visuals."
+      ],
+      "functional_role": "review",
+      "owner": "vera",
+      "ownership": {
+        "mode": "bounded",
+        "paths": [
+          "reports\\private\\recovery-1212\\candidate1.json",
+          "reports\\private\\recovery-1212\\proof1.json",
+          "reports\\private\\recovery-1212\\drill2.json",
+          "reports\\private\\recovery-1212\\checks.json",
+          "reports\\private\\recovery-1212\\RUNBOOK.md",
+          "scripts/qa"
+        ]
+      },
+      "runtime_evidence": "configured",
+      "sandbox_mode": "read-only"
+    }
+  ],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "protected",
+    "review": {
+      "accepted": true,
+      "evidence": [
+        "A24 independently matched candidate/proof and 48/48 hashes. Offline cross-version verifier exit 0. QA implementation only. Upgrade while frozen to 0028 before new app launch, restore 0027 from backup with earlier images.",
+        "105 tables, 105 PK, 150 FK, 5563 ledger rows, zero wallet/ledger differences. SSR five markets and two synthetic buyers. Worker replayed one queued reconciliation and processed one new Beat task. One preference recovered with no duplicate.",
+        "14.329s ready, 38.485s through business verification, 44.906s including freeze. The single 1.968s post-cutoff intent is not a general RPO. 26 unit and 18 tamper checks. No leftover tagged Docker resources. 8000/18014 GET stable, QA HTML changed independently of the scope.",
+        "Recommend V4-09 TODO to PARTIAL. Final candidate feature parity, migration, full reconciliation, protected recovery set, whole system RPO/RTO and 18014 availability with 8000 stopped remain open. No release or Full Local endorsement."
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "e4eb6abe-2ce7-4156-b221-eb76d7ab6f6d",
+        "basis": "New isolated recovery code, two Docker drills including 0028 schema to earlier app and 0027 snapshot rollback, freeze/Redis replay, and verification evidence for V4-09.",
+        "basis_sha256": "918875b4517279afa8408b99ed8113c36ce077c737359230a2184f268a32f79c",
+        "candidate_sha256": "b02e0185c3cf05ec123ca7de8320ff6abd0381e299c3459a9524e98287ee27fd",
+        "evidence": [
+          "A24 independently matched candidate/proof and 48/48 hashes. Offline cross-version verifier exit 0. QA implementation only. Upgrade while frozen to 0028 before new app launch, restore 0027 from backup with earlier images.",
+          "105 tables, 105 PK, 150 FK, 5563 ledger rows, zero wallet/ledger differences. SSR five markets and two synthetic buyers. Worker replayed one queued reconciliation and processed one new Beat task. One preference recovered with no duplicate.",
+          "14.329s ready, 38.485s through business verification, 44.906s including freeze. The single 1.968s post-cutoff intent is not a general RPO. 26 unit and 18 tamper checks. No leftover tagged Docker resources. 8000/18014 GET stable, QA HTML changed independently of the scope.",
+          "Recommend V4-09 TODO to PARTIAL. Final candidate feature parity, migration, full reconciliation, protected recovery set, whole system RPO/RTO and 18014 availability with 8000 stopped remain open. No release or Full Local endorsement."
+        ],
+        "outcome": "accept",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": null,
+      "target": 1,
+      "used": 1
+    },
+    "review_exhausted": false,
+    "review_policy": "protected-review/1.1.0",
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "software",
+    "assurance_level": "protected",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "team",
+    "fallback": null,
+    "reason": "New isolated recovery code, two Docker drills including 0028 schema to earlier app and 0027 snapshot rollback, freeze/Redis replay, and verification evidence for V4-09.",
+    "reason_codes": [
+      "owner_authorized_team",
+      "protected-review/1.1.0",
+      "exact-candidate-review"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      "reports\\private\\recovery-1212\\proof1.json SHA256 918875b4517279afa8408b99ed8113c36ce077c737359230a2184f268a32f79c"
+    ],
+    "review": [
+      "A24 independently matched candidate/proof and 48/48 hashes. Offline cross-version verifier exit 0. QA implementation only. Upgrade while frozen to 0028 before new app launch, restore 0027 from backup with earlier images.",
+      "105 tables, 105 PK, 150 FK, 5563 ledger rows, zero wallet/ledger differences. SSR five markets and two synthetic buyers. Worker replayed one queued reconciliation and processed one new Beat task. One preference recovered with no duplicate.",
+      "14.329s ready, 38.485s through business verification, 44.906s including freeze. The single 1.968s post-cutoff intent is not a general RPO. 26 unit and 18 tamper checks. No leftover tagged Docker resources. 8000/18014 GET stable, QA HTML changed independently of the scope.",
+      "Recommend V4-09 TODO to PARTIAL. Final candidate feature parity, migration, full reconciliation, protected recovery set, whole system RPO/RTO and 18014 availability with 8000 stopped remain open. No release or Full Local endorsement."
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-12T14:23:25Z",
+    "mode": "team",
+    "revision": 6,
+    "state": "complete",
+    "updated_at": "2026-12-12T14:25:20Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "bfebda18-4e81-448f-b921-cd4f7c5d893d"
+  },
+  "parent_proof": {
+    "evidence": [
+      "reports\\private\\recovery-1212\\proof1.json SHA256 918875b4517279afa8408b99ed8113c36ce077c737359230a2184f268a32f79c"
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "Independent SHA and evidence verification of isolated QA recovery and outstanding cutover gates"
+    ],
+    "approval_boundary": "Read-only local source and Browser review; no database, provider, payment, production, or deployment action",
+    "authority_sources": [
+      "SOCIALONE_MASTER_V4.md",
+      "TASK_REGISTER.md",
+      "Owner 12 Dec 2026 implementation and closure instruction",
+      ".kimmizo\\runtime\\tasks\\9740aa91-86a8-4039-8193-bca211b78a85\\history.jsonl SHA256 796616ecab797d5418777600b2458b4873f8a33c302ce0f5e87473e2ff5da6da"
+    ],
+    "constraints": [
+      "Read-only review by A24. Original source and database must be preserved."
+    ],
+    "goal": "Review V4-09 isolated QA schema and application rollback",
+    "in_scope": [
+      "Read-only review of isolated copies of QA 18015 with 0028 frozen upgrade and 0027 restore on earlier image IDs"
+    ],
+    "intent": {
+      "constraints": [
+        "Read-only review by A24. Original source and database must be preserved."
+      ],
+      "goal": "Review V4-09 isolated QA schema and application rollback"
+    },
+    "out_of_scope": [
+      "External actions, writes, provider orders, payments, production, full acceptance"
+    ],
+    "privacy_class": "internal",
+    "routing": {
+      "agent_role": "independent_acceptance_reviewer",
+      "capabilities": [
+        "source_review",
+        "browser_visual_acceptance",
+        "local_verification"
+      ],
+      "classification": "software_engineering",
+      "risk": "financial_and_private_data_local",
+      "workflow": [
+        "review",
+        "verify"
+      ]
+    }
+  }
+}

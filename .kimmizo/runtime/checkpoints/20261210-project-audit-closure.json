@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "checkpointed_at": "2026-12-10T15:38:16.907312+00:00",
+  "status": "partial",
+  "execution_mode": "solo",
+  "assurance": "standard",
+  "goal": "Audit Master V4 and existing register, source/DB/API/UI/reports, fix proven local issues and record closure evidence.",
+  "constraints": [
+    "Preserve existing IDs and denominators",
+    "Loopback tests only",
+    "No GitHub Actions, production, live spending or cutover"
+  ],
+  "decisions": [
+    "Use existing register for RTM; keep historical and fresh receipts tied to their candidate",
+    "Test direct entry and game continuation through their normal user entry points"
+  ],
+  "files": [
+    "TASK_REGISTER.md",
+    "V4_EXECUTION_REPORT.md",
+    "PROJECT_STATUS.md",
+    "reports/private/project-audit-inventory.md",
+    "frontend/src/App.vue",
+    "frontend/src/pages/GameDetail.vue",
+    "frontend/src/pages/Games.vue",
+    "frontend/src/pages/PublicCatalog.vue",
+    "frontend/vitest.config.ts",
+    "frontend/tests/game-navigation.test.ts",
+    "backend/app/main.py",
+    "backend/tests/test_frontend_entry.py",
+    "frontend/ssr-server.mjs"
+  ],
+  "verified": [
+    "77 existing IDs mapped once, Master SHA preserved",
+    "Local backend 112 pass, 95 skip; frontend 26 pass/build/SSR",
+    "PG 0014 empty and fixture-db upgrade proved; targeted APIs and permissions tested",
+    "Browser game continuation fixture, direct entry 21 local PG pages and footer click"
+  ],
+  "blockers": [
+    "Concurrent application changes and observed later grant/DDL mismatch financial_wallet_reservations",
+    "Merchant TEST configuration and data licensing/order-ID external constraints"
+  ],
+  "next_actions": [
+    "Align reservation schema and grants, freeze revision, rerun complete PG and all-role UI matrix, recalculate financial branches using existing mapping"
+  ],
+  "evidence": [
+    "data/project-audit-backend.log",
+    "data/project-audit-final-frontend.log",
+    "data/project-audit-build-retry.log",
+    "data/project-audit-migrations.log",
+    "data/project-audit-postgres.log",
+    "data/project-audit-browser-fixture.log",
+    "data/project-audit-browser-entry-recheck.log",
+    "data/project-audit-ssr-entry.log",
+    "data/project-audit-browser-final.log"
+  ]
+}

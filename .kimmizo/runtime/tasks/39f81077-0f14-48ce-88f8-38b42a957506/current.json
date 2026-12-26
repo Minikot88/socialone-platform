@@ -1,0 +1,220 @@
+{
+  "assignments": [
+    {
+      "backend": "gpt-6.2-sol",
+      "focused_verification": [
+        "recompute exact candidate digest and all mapped file hashes",
+        "inspect current changed source and browser evidence",
+        "return verdict bound to exact SHA and attempt"
+      ],
+      "functional_role": "review",
+      "owner": "vera",
+      "ownership": {
+        "mode": "bounded",
+        "paths": [
+          "reports/private/delta19-integrated-source-1213/candidate-r17.json",
+          "reports/private/delta19-integrated-source-1213/parent-verification-r17.json",
+          "reports/private/goal-r19-browser2"
+        ]
+      },
+      "runtime_evidence": "configured",
+      "sandbox_mode": "read-only"
+    }
+  ],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "protected",
+    "review": {
+      "accepted": true,
+      "evidence": [
+        "reports/private/delta19-integrated-source-1213/a24-verdict-r17.json",
+        "reports/private/delta19-integrated-source-1213/a24-verdict-r18.json"
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "ee8881d3-4220-4662-bc02-e24c7afa35c1",
+        "basis": "Material new QA browser acceptance and new source bytes since r16; exact candidate and verification maps were frozen and parent-verified.",
+        "basis_sha256": "bf2ff86c9ae6f494aaee22a49657d5a5d3303e8b442dfc4b930913f2cc5adc86",
+        "call_number": 1,
+        "candidate_sha256": "c3a3b60792de48bc82566fe75c1a71c864188ffe2eb7e9fe3849482d802daf56",
+        "evidence": [
+          "reports/private/delta19-integrated-source-1213/a24-verdict-r17.json"
+        ],
+        "outcome": "fix-first",
+        "policy_version": "protected-review/1.1.0",
+        "reservation_state": "closed",
+        "state": "closed"
+      },
+      {
+        "attempt_id": "651ce32d-36af-4943-9dbf-b4925eb3c406",
+        "basis": "Fresh r18 after r17 FIX-FIRST: current status documents are frozen, full QA Regression receipts added, and the complete source/evidence map has zero drift.",
+        "basis_sha256": "00b673675d006764c5c195199b0a68eb8622b8f3b4ee1b40fbbdaaffe7322bda",
+        "call_number": 2,
+        "candidate_sha256": "6955fc9f353f1ce1b5519e4b8fc59fe74c4d96edc9423ca7ec3d3201aec64a81",
+        "evidence": [
+          "reports/private/delta19-integrated-source-1213/a24-verdict-r18.json"
+        ],
+        "outcome": "accept",
+        "policy_version": "protected-review/1.1.0",
+        "reservation_state": "closed",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": null,
+      "target": 1,
+      "used": 2
+    },
+    "review_exhausted": false,
+    "review_policy": "protected-review/1.1.0",
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "software",
+    "assurance_level": "protected",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "solo-reviewed",
+    "fallback": null,
+    "reason": "User explicitly requested A24 acceptance of the latest integrated candidate.",
+    "reason_codes": [
+      "explicit_user_request",
+      "material_candidate_change",
+      "protected-review/1.1.0"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      "reports/private/delta19-integrated-source-1213/candidate-r17.json",
+      "reports/private/delta19-integrated-source-1213/parent-verification-r17.json",
+      "reports/private/delta19-integrated-source-1213/review-packet-r17.md",
+      "reports/private/delta19-integrated-source-1213/review-basis-r17.json",
+      "reports/private/goal-r19-browser2/REPORT-r20.md",
+      "reports/private/goal-r19-browser2/browser.json",
+      "reports/private/goal-r19-browser2/Functional-Acceptance-Matrix.csv",
+      "reports/private/goal-r19-browser2/qa-post-browser-health.json",
+      "reports/private/goal-r19-browser2/qa-post-browser-verifydb.json",
+      "reports/private/goal-r19-browser2/frontend-vitest-full.json",
+      "reports/private/goal-r19-browser2/frontend-vitest-focused.json",
+      "reports/private/delta19-integrated-source-1213/candidate-r18.json",
+      "reports/private/delta19-integrated-source-1213/parent-verification-r18.json",
+      "reports/private/delta19-integrated-source-1213/review-packet-r18.md",
+      "reports/private/delta19-integrated-source-1213/review-basis-r18.json",
+      "reports/private/delta19-integrated-source-1213/a24-verdict-r17.json",
+      "reports/private/delta19-integrated-source-1213/REPORT-r21.md",
+      "reports/private/continue-regression-20261213-r1/REPORT.md",
+      "reports/private/continue-regression-20261213-r1/summary.json",
+      "reports/private/continue-regression-20261213-r1/test-summary.json",
+      "reports/private/continue-regression-20261213-r1/full-coverage.json",
+      "reports/private/continue-regression-20261213-r1/financial-coverage.json",
+      "reports/private/goal-r19-browser2/REPORT-r20.md",
+      "reports/private/goal-r19-browser2/browser.json",
+      "reports/private/goal-r19-browser2/Functional-Acceptance-Matrix.csv"
+    ],
+    "review": [
+      "reports/private/delta19-integrated-source-1213/a24-verdict-r17.json",
+      "reports/private/delta19-integrated-source-1213/a24-verdict-r18.json"
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-13T03:51:29Z",
+    "mode": "solo-reviewed",
+    "revision": 10,
+    "state": "complete",
+    "updated_at": "2026-12-13T04:03:13Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "39f81077-0f14-48ce-88f8-38b42a957506"
+  },
+  "parent_proof": {
+    "evidence": [
+      "reports/private/delta19-integrated-source-1213/candidate-r18.json",
+      "reports/private/delta19-integrated-source-1213/parent-verification-r18.json",
+      "reports/private/delta19-integrated-source-1213/review-packet-r18.md",
+      "reports/private/delta19-integrated-source-1213/review-basis-r18.json",
+      "reports/private/delta19-integrated-source-1213/a24-verdict-r17.json",
+      "reports/private/delta19-integrated-source-1213/REPORT-r21.md",
+      "reports/private/continue-regression-20261213-r1/REPORT.md",
+      "reports/private/continue-regression-20261213-r1/summary.json",
+      "reports/private/continue-regression-20261213-r1/test-summary.json",
+      "reports/private/continue-regression-20261213-r1/full-coverage.json",
+      "reports/private/continue-regression-20261213-r1/financial-coverage.json",
+      "reports/private/goal-r19-browser2/REPORT-r20.md",
+      "reports/private/goal-r19-browser2/browser.json",
+      "reports/private/goal-r19-browser2/Functional-Acceptance-Matrix.csv"
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "verify candidate SHA and source/evidence maps",
+      "assess QA Browser2 and regression evidence",
+      "state remaining gaps precisely"
+    ],
+    "approval_boundary": "No external action authorized; QA test and read-only review are within the user-approved local scope",
+    "authority_sources": [
+      "AGENTS.md",
+      ".agents/skills/kimweaver/SKILL.md",
+      ".agents/skills/kimweaver/references/contracts.md",
+      "TASK_REGISTER.md"
+    ],
+    "constraints": [
+      "review is read-only",
+      "candidate and attempt identity are immutable",
+      "do not infer production acceptance from QA evidence"
+    ],
+    "goal": "Independent A24 acceptance of SocialOne integrated QA candidate r17",
+    "in_scope": [
+      "independent review of candidate r17 exact source/test/build and QA evidence",
+      "QA browser acceptance evidence and matrix"
+    ],
+    "intent": {
+      "constraints": [
+        "review is read-only",
+        "candidate and attempt identity are immutable",
+        "do not infer production acceptance from QA evidence"
+      ],
+      "goal": "Independent A24 acceptance of SocialOne integrated QA candidate r17"
+    },
+    "out_of_scope": [
+      "product source edits",
+      "Main runtime or database",
+      "QA rerun or DB writes",
+      "provider/payment calls",
+      "deployment",
+      "Task Register requirement closure"
+    ],
+    "privacy_class": "internal",
+    "routing": {
+      "agent_role": "orchestrator",
+      "capabilities": [
+        "source_review",
+        "security_review",
+        "test_and_build_review"
+      ],
+      "classification": "software_engineering",
+      "risk": "integrated_local_acceptance",
+      "workflow": [
+        "verify_frozen_candidate",
+        "independent_review"
+      ]
+    }
+  }
+}

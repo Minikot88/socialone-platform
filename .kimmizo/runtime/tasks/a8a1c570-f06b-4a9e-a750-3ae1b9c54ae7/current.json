@@ -1,0 +1,189 @@
+{
+  "assignments": [
+    {
+      "backend": "Native Codex Subagent A24 acceptance role",
+      "focused_verification": [
+        "Verify SHA-256, publication policy, live read-only isolation, QA sample flags and evidence integrity",
+        "Compare six desktop/mobile originals to actual captures. Separate limited QA verdict and Full Local Acceptance."
+      ],
+      "functional_role": "review",
+      "owner": "vera",
+      "ownership": {
+        "mode": "bounded",
+        "paths": [
+          "reports/private/real-first-1212/candidate-proof.json",
+          "reports/private/real-first-1212/candidate.json",
+          "reports/private/real-first-1212-walk6",
+          "reports/private/real-first-1212-full3/summary.json",
+          "SOCIALONE_APPROVED_VISUAL_REFERENCE/approved-six",
+          "TASK_REGISTER.md"
+        ]
+      },
+      "runtime_evidence": "configured",
+      "sandbox_mode": "read-only"
+    }
+  ],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "protected",
+    "review": {
+      "accepted": true,
+      "evidence": [
+        "A24 independently verified 752 live/zip sources, 839 build assets and 103 receipts. Fix first: preview detail may return 404 for a valid listed offer when the other market fills the mixed 200-row cap. Regress more than 200 mixed offers.",
+        "Approved retail protected. Add proof that staff can inspect all 662 packages, and cost is hidden from customers.",
+        "Opened six approved originals and matching 1440/390 Chrome captures. M01 covers and approved packages, M02 approved offers, and final M03 imagery incomplete. Full Local PARTIAL.",
+        "624 PG plus 39 subtests, 497 UI tests. Lighthouse 90 and 99, accessibility 100 on both. Full release pending media, sandbox, manual checks and rollback.",
+        "A24 independently matched 754 current sources and ZIP members, 839 build files, 287 evidence items. Delta since prior fix-first +2 changed 11 removed 0.",
+        "Affiliate direct eligible ID lookup fixed. SQLite regression with 403 rows verified earlier eligible item, 404 for withdrawn domain, no false substitution.",
+        "All 662 source packages matched staff-only, 401 guest and 403 customer, no published retail. Chrome at 390 and 1440 shows pending counts. Four simulator services, allowed quote 200 vs hidden 409, financial values unchanged.",
+        "PG 633 plus 39 subtests, app 87.26%, financial branches 98.09%. Vitest 498. Wallet and ledger differences 0. Chrome 110 route visits and 90 internal parameterized URLs. QA restart verified. Lighthouse performance 90/100, accessibility 100/100.",
+        "Compared all six original designs with Chrome captures. Full Local PARTIAL. Missing licensed game media, visual completion, 24Social approvals, 18014 proof, merchant sandbox, manual ASVS/WCAG and full rollback. No release authorization."
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "55ffa667-f17a-41b1-8c9b-40903ccb48cc",
+        "basis": "New authorized read-only imports, separate owner-authorized QA samples, native DB isolation, backend publication policy, frontend and browser changes. Independent check of the integrated local scope and outstanding full acceptance gates.",
+        "basis_sha256": "269c6c9fb3eec42a1b8cc59f07f7b47cbffabbd52dc9c75f0ef9e7f1155fec20",
+        "candidate_sha256": "326a6411a0f02298dfcae8aaa9b67f3ddb5c2f64bedf2e0b7f319cabdfa56ab7",
+        "evidence": [
+          "A24 independently verified 752 live/zip sources, 839 build assets and 103 receipts. Fix first: preview detail may return 404 for a valid listed offer when the other market fills the mixed 200-row cap. Regress more than 200 mixed offers.",
+          "Approved retail protected. Add proof that staff can inspect all 662 packages, and cost is hidden from customers.",
+          "Opened six approved originals and matching 1440/390 Chrome captures. M01 covers and approved packages, M02 approved offers, and final M03 imagery incomplete. Full Local PARTIAL.",
+          "624 PG plus 39 subtests, 497 UI tests. Lighthouse 90 and 99, accessibility 100 on both. Full release pending media, sandbox, manual checks and rollback."
+        ],
+        "outcome": "fix-first",
+        "state": "closed"
+      },
+      {
+        "attempt_id": "2aba683f-5e73-4654-b3f3-9dba5665b2d8",
+        "basis": "A20 and parent fixed cross-market affiliate details, filtered eligibility before capping and covered 403 rows including withdrawn domains. A05 and parent isolated simulation names and quotes. A04 and parent added synced counts and verified staff-only inspection for 662 packages. New integrated regression, Chrome and role/link evidence.",
+        "basis_sha256": "de7c284f6d7db01c61a50cd572b44b3e1fb51f90fd1759d94e9fc266952521e4",
+        "candidate_sha256": "a9bc8051c833b1162466c1d847357d8f4f684933d498f7bbbf1202587bfef415",
+        "evidence": [
+          "A24 independently matched 754 current sources and ZIP members, 839 build files, 287 evidence items. Delta since prior fix-first +2 changed 11 removed 0.",
+          "Affiliate direct eligible ID lookup fixed. SQLite regression with 403 rows verified earlier eligible item, 404 for withdrawn domain, no false substitution.",
+          "All 662 source packages matched staff-only, 401 guest and 403 customer, no published retail. Chrome at 390 and 1440 shows pending counts. Four simulator services, allowed quote 200 vs hidden 409, financial values unchanged.",
+          "PG 633 plus 39 subtests, app 87.26%, financial branches 98.09%. Vitest 498. Wallet and ledger differences 0. Chrome 110 route visits and 90 internal parameterized URLs. QA restart verified. Lighthouse performance 90/100, accessibility 100/100.",
+          "Compared all six original designs with Chrome captures. Full Local PARTIAL. Missing licensed game media, visual completion, 24Social approvals, 18014 proof, merchant sandbox, manual ASVS/WCAG and full rollback. No release authorization."
+        ],
+        "outcome": "accept",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": null,
+      "target": 1,
+      "used": 2
+    },
+    "review_exhausted": false,
+    "review_policy": "protected-review/1.1.0",
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "software",
+    "assurance_level": "protected",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "team",
+    "fallback": null,
+    "reason": "New authorized read-only imports, separate owner-authorized QA samples, native DB isolation, backend publication policy, frontend and browser changes. Independent check of the integrated local scope and outstanding full acceptance gates.",
+    "reason_codes": [
+      "owner_authorized_team",
+      "protected-review/1.1.0",
+      "exact-candidate-review"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      "reports\\private\\real-first-1212\\candidate-proof.json SHA256 269c6c9fb3eec42a1b8cc59f07f7b47cbffabbd52dc9c75f0ef9e7f1155fec20",
+      "reports\\private\\real-first-1212\\merge7-proof.json SHA256 de7c284f6d7db01c61a50cd572b44b3e1fb51f90fd1759d94e9fc266952521e4"
+    ],
+    "review": [
+      "A24 independently verified 752 live/zip sources, 839 build assets and 103 receipts. Fix first: preview detail may return 404 for a valid listed offer when the other market fills the mixed 200-row cap. Regress more than 200 mixed offers.",
+      "Approved retail protected. Add proof that staff can inspect all 662 packages, and cost is hidden from customers.",
+      "Opened six approved originals and matching 1440/390 Chrome captures. M01 covers and approved packages, M02 approved offers, and final M03 imagery incomplete. Full Local PARTIAL.",
+      "624 PG plus 39 subtests, 497 UI tests. Lighthouse 90 and 99, accessibility 100 on both. Full release pending media, sandbox, manual checks and rollback.",
+      "A24 independently matched 754 current sources and ZIP members, 839 build files, 287 evidence items. Delta since prior fix-first +2 changed 11 removed 0.",
+      "Affiliate direct eligible ID lookup fixed. SQLite regression with 403 rows verified earlier eligible item, 404 for withdrawn domain, no false substitution.",
+      "All 662 source packages matched staff-only, 401 guest and 403 customer, no published retail. Chrome at 390 and 1440 shows pending counts. Four simulator services, allowed quote 200 vs hidden 409, financial values unchanged.",
+      "PG 633 plus 39 subtests, app 87.26%, financial branches 98.09%. Vitest 498. Wallet and ledger differences 0. Chrome 110 route visits and 90 internal parameterized URLs. QA restart verified. Lighthouse performance 90/100, accessibility 100/100.",
+      "Compared all six original designs with Chrome captures. Full Local PARTIAL. Missing licensed game media, visual completion, 24Social approvals, 18014 proof, merchant sandbox, manual ASVS/WCAG and full rollback. No release authorization."
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-12T06:40:25Z",
+    "mode": "team",
+    "revision": 10,
+    "state": "complete",
+    "updated_at": "2026-12-12T07:02:08Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "a8a1c570-f06b-4a9e-a750-3ae1b9c54ae7"
+  },
+  "parent_proof": {
+    "evidence": [
+      "reports\\private\\real-first-1212\\merge7-proof.json SHA256 de7c284f6d7db01c61a50cd572b44b3e1fb51f90fd1759d94e9fc266952521e4"
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "Independent SHA verification and review of current QA and remaining acceptance gates"
+    ],
+    "approval_boundary": "Read-only local source and Browser review; no database, provider, payment, production, or deployment action",
+    "authority_sources": [
+      "SOCIALONE_MASTER_V4.md",
+      "TASK_REGISTER.md",
+      "Owner real API first and simulated content prompt 12 Dec 2026",
+      ".kimmizo\\runtime\\tasks\\252491f1-c961-430e-9f68-1e5a38eff865\\history.jsonl SHA256 10956d1c5adfc1000db0832064b475f9ed51922d6027280aa92cb0bbd1524518"
+    ],
+    "constraints": [
+      "Read-only audit by A24 with preserved closed review lineage"
+    ],
+    "goal": "Real API first and authorized simulated content for isolated SocialOne QA",
+    "in_scope": [
+      "Integrated local QA and approved visual comparisons"
+    ],
+    "intent": {
+      "constraints": [
+        "Read-only audit by A24 with preserved closed review lineage"
+      ],
+      "goal": "Real API first and authorized simulated content for isolated SocialOne QA"
+    },
+    "out_of_scope": [
+      "External actions, writes, any changes to 18014, 8000, production"
+    ],
+    "privacy_class": "internal",
+    "routing": {
+      "agent_role": "independent_acceptance_reviewer",
+      "capabilities": [
+        "source_review",
+        "browser_visual_acceptance",
+        "local_verification"
+      ],
+      "classification": "software_engineering",
+      "risk": "financial_and_private_data_local",
+      "workflow": [
+        "review",
+        "verify"
+      ]
+    }
+  }
+}

@@ -1,0 +1,1 @@
+var e=`Complete this field.`,t=`Enter a valid email address.`,n=`Check the value entered.`,r=`The passwords do not match.`,i=`Enter at least {count} characters.`,a={required:e,email:t,invalid:n,passwordMismatch:r,minimumLength:i};export{a as default,t as email,n as invalid,i as minimumLength,r as passwordMismatch,e as required};

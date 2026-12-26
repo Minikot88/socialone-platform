@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "checkpointed_at": "2026-12-11T16:33:15.101895+00:00",
+  "status": "in_progress",
+  "goal": "Continue SocialOne Master V4 and Owner-authorized Affiliate expansion through verified local acceptance; preserve 18014/production/8000 holds",
+  "execution_mode": "team under parent orchestration; max session concurrency 5",
+  "assurance": "protected",
+  "candidate": "Affiliate error-state r4 exact candidate A24 ACCEPT; new destination-unavailable localization fix in progress",
+  "candidate_sha256": "366fb3ad8162a3a436e65c975cbf7859cfbfac375b1e653c6ef7c6a617df7d7b",
+  "completed": [
+    "Affiliate error-state r4 ACCEPT by A24 attempt 3b95aeaf-49bf-4e31-b0dd-5eea15ff487f for exact candidate hash; Full Local remains PARTIAL",
+    "Fresh Browser verified both Affiliate routes contextual API failure without generic 404/zero count/empty state",
+    "Frontend 279/279; lint/typecheck/client and SSR builds PASS",
+    "A17 confirms existing Affiliate sitemap/SSR empty-market noindex safeguards; DB publish integration remains skipped",
+    "A16 found destination-unavailable item incorrectly reuses empty-market title; new scoped fix is underway"
+  ],
+  "runtime": "18015 Vite-only; no API/PostgreSQL; 18014/8000 untouched",
+  "blockers": [
+    "No Docker CLI; WSL commands return access denied; local PostgreSQL binaries unavailable; isolated 18015 API/DB cannot be provisioned in this session",
+    "0/62 catalog game-image records rights-cleared; no real Affiliate offers",
+    "Full Local/API/DB/transactional/accessibility/performance/recovery gates remain open",
+    "Prior r3 protected ledger remains fix-first for integrated candidate; r4 ACCEPT is scoped only to Affiliate error state"
+  ],
+  "progress": {
+    "affiliate_done": "0/17 0%",
+    "v4_done": "4/11 36.4%",
+    "marketplace_done": "2/11 18.2%",
+    "v4_weighted": "63.6%",
+    "marketplace_weighted": "59.1%",
+    "full_local": "PARTIAL",
+    "final_master": "HOLD",
+    "port8000": "HOLD"
+  },
+  "acceptance": "Affiliate error-state increment r4 ACCEPT; navigation layout PASS; complete V4/Marketplace/Affiliate and Full Local PARTIAL; production/Final Master/8000 HOLD",
+  "agent_status": {
+    "A10": "Read-only found notification route-role ambiguity and raw customer API errors; full signed-in acceptance open",
+    "A16": "Locale parity verified 14 packs; found invalid affiliate destination reuses empty-market title; assigned 14 locale files for correction",
+    "A17": "Read-only confirmed SEO noindex and allowlist gates; DB sitemap transition skipped",
+    "A20": "Read-only quality audit: whole-site WCAG/Lighthouse gates open",
+    "A21": "Read-only confirmed Affiliate client/SSR routes and API-empty behavior; no API attached",
+    "A22": "Read-only confirmed Docker absent and WSL E_ACCESSDENIED; no runtime changes",
+    "A24": "ACCEPT scoped r4 Affiliate error-state increment; Full Local PARTIAL"
+  },
+  "evidence": [
+    "reports/private/agents/socialone-affiliate-error-state-candidate-r4.json",
+    "reports/private/agents/socialone-affiliate-error-state-parent-verification-r4.json",
+    "reports/private/agents/socialone-affiliate-error-state-a24-review-r4.json",
+    "reports/private/agents/socialone-affiliate-error-state-review-reservation-r4.json",
+    "data/socialone-affiliate-error-r4-tests.log",
+    "data/socialone-affiliate-error-r4-lint.log",
+    "data/socialone-affiliate-error-r4-typecheck.log",
+    "data/socialone-affiliate-error-r4-client-build.log",
+    "data/socialone-affiliate-error-r4-ssr-build.log"
+  ],
+  "next_actions": [
+    "Complete the new destination-unavailable translation/source fix and run frontend regression",
+    "Review A10 customer UX gaps for safe scoped fix",
+    "Keep isolated API/PostgreSQL runtime and image rights as blockers",
+    "Preserve task denominators and release holds"
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "assignments": [
+    {
+      "backend": "gpt-6-luna",
+      "focused_verification": [],
+      "functional_role": "explore",
+      "owner": "mira",
+      "ownership": {
+        "mode": "bounded",
+        "paths": []
+      },
+      "runtime_evidence": "configured",
+      "sandbox_mode": "read-only"
+    },
+    {
+      "backend": "gpt-6.1-sol",
+      "focused_verification": [],
+      "functional_role": "review",
+      "owner": "vera",
+      "ownership": {
+        "mode": "bounded",
+        "paths": []
+      },
+      "runtime_evidence": "configured",
+      "sandbox_mode": "read-only"
+    }
+  ],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "protected",
+    "review": {
+      "accepted": true,
+      "evidence": [
+        "reports/private/agents/goal-p0-polish-review.json#sha256=eb3c089079c654dc179716e69585d03e7a94fab2fe540799bb2f0026af0db4a3"
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "e458d50b-86c9-43a1-a620-07799ee6b15f",
+        "basis": "reports/private/agents/goal-p0-polish-parent-verification.json",
+        "basis_sha256": "2e6290cbcbf451d6af17d560d7e96dece8e59500e4dfd89c721731389704ea5f",
+        "candidate_sha256": "6582ba19f79b2bb5b179098ed212786d7cbef53b37c83c3e1428a316c6bfef0f",
+        "evidence": [
+          "reports/private/agents/goal-p0-polish-review.json#sha256=eb3c089079c654dc179716e69585d03e7a94fab2fe540799bb2f0026af0db4a3"
+        ],
+        "outcome": "accept",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": null,
+      "target": 1,
+      "used": 1
+    },
+    "review_exhausted": false,
+    "review_policy": "protected-review/1.1.0",
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "secretary-coordination",
+    "assurance_level": "protected",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "team",
+    "fallback": null,
+    "reason": "role_first_assignment",
+    "reason_codes": [
+      "role_first_assignment",
+      "adapter:secretary-coordination"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      "reports/private/agents/goal-p0-polish-parent-verification.json#sha256=2e6290cbcbf451d6af17d560d7e96dece8e59500e4dfd89c721731389704ea5f"
+    ],
+    "review": [
+      "reports/private/agents/goal-p0-polish-review.json#sha256=eb3c089079c654dc179716e69585d03e7a94fab2fe540799bb2f0026af0db4a3"
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-11T09:02:59Z",
+    "mode": "team",
+    "revision": 6,
+    "state": "complete",
+    "updated_at": "2026-12-11T09:08:17Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "7ea23416-531e-4b97-8635-e9553b21450b"
+  },
+  "parent_proof": {
+    "evidence": [
+      "reports/private/agents/goal-p0-polish-parent-verification.json#sha256=2e6290cbcbf451d6af17d560d7e96dece8e59500e4dfd89c721731389704ea5f"
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "Before/after visual comparison, 5 runtime regression checks, live data values unchanged, strict P0 metric remains PARTIAL if artwork or wider evidence is missing."
+    ],
+    "approval_boundary": "not_authorized",
+    "authority_sources": [
+      "Existing Master V4, Task Register and approved P0 references 01–05"
+    ],
+    "constraints": [
+      "Approved layout preserved, no external network actions, only local app assets and QA"
+    ],
+    "goal": "P0 service illustration and Admin dashboard captions",
+    "in_scope": [
+      "Reference 04 paired category illustrations, verified local link activation and RTL.",
+      "Translate seven fixed metrics from the same private dashboard GET over 14 locales."
+    ],
+    "intent": {
+      "constraints": [
+        "Approved layout preserved, no external network actions, only local app assets and QA"
+      ],
+      "goal": "P0 service illustration and Admin dashboard captions"
+    },
+    "out_of_scope": [
+      "Publisher/media distribution rights decisions, production, 18014 writes and 8000"
+    ],
+    "privacy_class": "internal",
+    "routing": {
+      "agent_role": "explorer",
+      "capabilities": [],
+      "classification": "general",
+      "risk": "low",
+      "workflow": []
+    }
+  }
+}

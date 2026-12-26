@@ -1,0 +1,157 @@
+{
+  "assignments": [],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "protected",
+    "review": {
+      "accepted": true,
+      "evidence": [
+        "reports/private/provider-gate-1213/a24-verdict-r1.json#sha256=fde28e30f1db256af965fea3cf5628cb1c423ffe1b5493043e00a67c05c1981f",
+        "reports/private/provider-gate-1213/review-evidence-manifest-r1-final.json#sha256=4d312d8f488059653843d83daba1a3a5a94173e39fd60580bf4f1aeaf38e898a"
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "provider-gate-a24-r1-1213",
+        "basis": "Independent review of the exact source-level QA 24Social snapshot completeness candidate after A02 correction; synthetic tests and Ruff pass, candidate and evidence hashes parent-verified. No live provider call, credential access, QA import, or DB write. Review limitations and unresolved credential rotation remain explicit.",
+        "basis_sha256": "542a78bc162654d8a97193fe1a673d27faf3367c6a67cdc246fd488ba17a343e",
+        "call_number": 1,
+        "candidate_sha256": "9e5a138025c20a24637968baefef146eb665ee71d2f611e3eddf6e286e695dfa",
+        "evidence": [
+          "reports/private/provider-gate-1213/a24-verdict-r1.json#sha256=fde28e30f1db256af965fea3cf5628cb1c423ffe1b5493043e00a67c05c1981f",
+          "reports/private/provider-gate-1213/review-evidence-manifest-r1-final.json#sha256=4d312d8f488059653843d83daba1a3a5a94173e39fd60580bf4f1aeaf38e898a"
+        ],
+        "outcome": "accept",
+        "policy_version": "protected-review/1.1.0",
+        "reservation_state": "closed",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": null,
+      "target": 1,
+      "used": 1
+    },
+    "review_exhausted": false,
+    "review_policy": "protected-review/1.1.0",
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "software",
+    "assurance_level": "protected",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "team",
+    "fallback": null,
+    "reason": "Owner explicitly requested provider owner A02 and independent A24 review; one source writer plus parent integration.",
+    "reason_codes": [
+      "owner_authorized_team",
+      "single_writer",
+      "local_only",
+      "protected_review"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      "reports/private/provider-gate-1213/parent-verification-r1.json#sha256=5ce98912cde531f73c4ed9aad24921467c811d126e807a6821d39ef17ab946ef"
+    ],
+    "review": [
+      "reports/private/provider-gate-1213/a24-verdict-r1.json#sha256=fde28e30f1db256af965fea3cf5628cb1c423ffe1b5493043e00a67c05c1981f",
+      "reports/private/provider-gate-1213/review-evidence-manifest-r1-final.json#sha256=4d312d8f488059653843d83daba1a3a5a94173e39fd60580bf4f1aeaf38e898a"
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-12T22:47:23Z",
+    "mode": "team",
+    "revision": 6,
+    "state": "complete",
+    "updated_at": "2026-12-12T23:00:04Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "5e4a57ca-422a-4035-9ff4-bf404ef17af0"
+  },
+  "parent_proof": {
+    "evidence": [
+      "reports/private/provider-gate-1213/parent-verification-r1.json#sha256=5ce98912cde531f73c4ed9aad24921467c811d126e807a6821d39ef17ab946ef"
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "QA importer uses canonical snapshot_completeness contract",
+      "Malformed, truncated, duplicate-ID and invalid-ID snapshots fail before any success receipt or catalog mutation",
+      "Focused fixture tests and Ruff pass",
+      "A24 reviews exact candidate SHA and QA sync remains unrun absent safe credential mount"
+    ],
+    "approval_boundary": "Local QA/source code only; credential access and live provider read are not authorized in this task",
+    "authority_sources": [
+      "User GOAL MODE instruction",
+      "AGENTS.md",
+      "TASK_REGISTER.md V4-06 / MKT-04",
+      "provider_sync.snapshot_completeness",
+      "Existing provider source tests"
+    ],
+    "constraints": [
+      "Never access provider key files until owner-managed rotation/revocation is confirmed",
+      "No Main writes; no real provider order/payment",
+      "One writer owns scripts/qa_catalog_sync.py and backend/tests/test_local_live_import.py",
+      "Preserve all prior review history"
+    ],
+    "goal": "V4-06 24Social QA importer must use the canonical complete-snapshot gate so malformed partial catalogs cannot record a successful import",
+    "in_scope": [
+      "scripts/qa_catalog_sync.py complete_social gate",
+      "backend/tests/test_local_live_import.py synthetic gate regression",
+      "QA-local catalog sync code-path safety review"
+    ],
+    "intent": {
+      "constraints": [
+        "Never access provider key files until owner-managed rotation/revocation is confirmed",
+        "No Main writes; no real provider order/payment",
+        "One writer owns scripts/qa_catalog_sync.py and backend/tests/test_local_live_import.py",
+        "Preserve all prior review history"
+      ],
+      "goal": "V4-06 24Social QA importer must use the canonical complete-snapshot gate so malformed partial catalogs cannot record a successful import"
+    },
+    "out_of_scope": [
+      "Provider credentials or live API calls",
+      "QA catalog import/write",
+      "Main 8000 and rollback 18014",
+      "Changing any Task Register requirement or ID",
+      "Other source files"
+    ],
+    "privacy_class": "private",
+    "routing": {
+      "agent_role": "parent_orchestrator",
+      "capabilities": [
+        "project_code",
+        "local_tests",
+        "provider_contract_review"
+      ],
+      "classification": "software_engineering",
+      "risk": "provider_data_integrity",
+      "workflow": [
+        "audit",
+        "implement",
+        "parentverify",
+        "independentreview",
+        "verify"
+      ]
+    }
+  }
+}

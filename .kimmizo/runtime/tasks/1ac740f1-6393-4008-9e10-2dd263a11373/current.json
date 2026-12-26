@@ -1,0 +1,179 @@
+{
+  "assignments": [
+    {
+      "backend": "socialone_24_acceptance native custom agent",
+      "focused_verification": [
+        "Recompute frozen candidate and path hashes",
+        "Inspect API default/validation, worker mandatory security delivery, migration reversibility, user scoping and notification tests",
+        "Verify exact frontend aggregate gates and report boundaries",
+        "Return ACCEPT/FIX-FIRST/RETHINK for source candidate only; no runtime/database write"
+      ],
+      "functional_role": "review",
+      "owner": "vera",
+      "ownership": {
+        "mode": "bounded",
+        "paths": [
+          "reports/private/a13-notification-preferences-20261213/candidate-r1.json",
+          "reports/private/a13-notification-preferences-20261213/parent-verification-r1.json",
+          "backend/app/api/v1/care.py",
+          "backend/app/workers/marketplace.py",
+          "backend/migrations/versions/0030_notification_support_preference.py",
+          "backend/tests/test_notifications.py",
+          "frontend/src/pages/MyMarket.vue",
+          "frontend/src/locales/*/notifications.json"
+        ]
+      },
+      "runtime_evidence": "configured",
+      "sandbox_mode": "read-only"
+    }
+  ],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "protected",
+    "review": {
+      "accepted": true,
+      "evidence": [
+        "reports/private/a13-notification-preferences-20261213/a24-review-r1.json sha256=68719f202c00a62be87b7b2658ff7b72b28124ff2adea16d6c57334f9c2ef338"
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "a7811d67-f070-4080-b80e-06e262c6bf74",
+        "basis": "Material A13 notification preference API, worker, migration, UI and 14 locale update plus full frontend 905-test/typecheck/lint/client+SSR build evidence. Independent review is needed before applying additive migration and DB-backed persistence behavior to isolated QA 18015; security alerts must remain mandatory.",
+        "basis_sha256": "6cdb2efb08a57a3f1584b59872b6b878d3a6a94db78f9555ab34ca1ceb0147d0",
+        "call_number": 1,
+        "candidate_sha256": "c0ce9d5eb63183205c5915da963347667cfee0acc1a9cfa58a6ccf3ae6955c22",
+        "evidence": [
+          "reports/private/a13-notification-preferences-20261213/a24-review-r1.json sha256=68719f202c00a62be87b7b2658ff7b72b28124ff2adea16d6c57334f9c2ef338"
+        ],
+        "outcome": "accept",
+        "policy_version": "protected-review/1.1.0",
+        "reservation_state": "closed",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": null,
+      "target": 1,
+      "used": 1
+    },
+    "review_exhausted": false,
+    "review_policy": "protected-review/1.1.0",
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "software",
+    "assurance_level": "protected",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "solo-reviewed",
+    "fallback": null,
+    "reason": "Owner authorized local GOAL MODE and protected review gate; new A13 candidate materially changes notification preferences and migration draft.",
+    "reason_codes": [
+      "explicit_user_authorization",
+      "material_source_change",
+      "database_migration",
+      "protected-review/1.1.0"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      "reports/private/a13-notification-preferences-20261213/candidate-r1.json sha256=c0ce9d5eb63183205c5915da963347667cfee0acc1a9cfa58a6ccf3ae6955c22",
+      "reports/private/a13-notification-preferences-20261213/parent-verification-r1.json sha256=7fc880ebc69b23b3cb751d8e45b99612f6de4b6b4d8ffd60aab9de9ea9ea8281"
+    ],
+    "review": [
+      "reports/private/a13-notification-preferences-20261213/a24-review-r1.json sha256=68719f202c00a62be87b7b2658ff7b72b28124ff2adea16d6c57334f9c2ef338"
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-13T06:34:13Z",
+    "mode": "solo-reviewed",
+    "revision": 6,
+    "state": "complete",
+    "updated_at": "2026-12-13T06:38:00Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "1ac740f1-6393-4008-9e10-2dd263a11373"
+  },
+  "parent_proof": {
+    "evidence": [
+      "reports/private/a13-notification-preferences-20261213/candidate-r1.json sha256=c0ce9d5eb63183205c5915da963347667cfee0acc1a9cfa58a6ccf3ae6955c22",
+      "reports/private/a13-notification-preferences-20261213/parent-verification-r1.json sha256=7fc880ebc69b23b3cb751d8e45b99612f6de4b6b4d8ffd60aab9de9ea9ea8281"
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "All 20 source file hashes match candidate manifest",
+      "Security alerts remain mandatory in API and worker",
+      "Migration is additive and reversible",
+      "Frontend checks are accurately recorded",
+      "Remaining DB/runtime gaps disclosed"
+    ],
+    "approval_boundary": "Source review only; QA migration already authorized but conditional on A24 acceptance and isolated QA guard",
+    "authority_sources": [
+      "AGENTS.md",
+      "SOCIALONE_MASTER_V4.md",
+      "TASK_REGISTER.md",
+      "Owner authorized GOAL MODE instructions",
+      "protected-review/1.1.0"
+    ],
+    "constraints": [
+      "Read-only independent review",
+      "Do not reveal credentials",
+      "Preserve mandatory security alerts",
+      "Do not claim DB persistence/runtime acceptance"
+    ],
+    "goal": "Independent A24 review of A13 notification preference candidate before QA migration",
+    "in_scope": [
+      "A13 candidate source/test/locale files and frozen verification evidence",
+      "Migration source review for QA-only guarded execution readiness"
+    ],
+    "intent": {
+      "constraints": [
+        "Read-only independent review",
+        "Do not reveal credentials",
+        "Preserve mandatory security alerts",
+        "Do not claim DB persistence/runtime acceptance"
+      ],
+      "goal": "Independent A24 review of A13 notification preference candidate before QA migration"
+    },
+    "out_of_scope": [
+      "Apply migration or write database",
+      "Main 8000 or rollback 18014",
+      "Provider/payment/external notification delivery",
+      "Full Local Acceptance or task closure"
+    ],
+    "privacy_class": "internal",
+    "routing": {
+      "agent_role": "review",
+      "capabilities": [
+        "source_review",
+        "security_review",
+        "test_and_build_review"
+      ],
+      "classification": "software_engineering",
+      "risk": "database_migration_and_security_notification_policy",
+      "workflow": [
+        "verify_frozen_candidate",
+        "independent_read_only_review"
+      ]
+    }
+  }
+}

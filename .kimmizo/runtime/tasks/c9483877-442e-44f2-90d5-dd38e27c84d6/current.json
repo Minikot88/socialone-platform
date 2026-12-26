@@ -1,0 +1,163 @@
+{
+  "assignments": [
+    {
+      "backend": "Native Codex Subagent A24 acceptance role",
+      "focused_verification": [
+        "Independent QA implementation review. Review six visual comparisons and remaining gates separately.",
+        "Separate scope from Full Local Acceptance, production and visuals."
+      ],
+      "functional_role": "review",
+      "owner": "vera",
+      "ownership": {
+        "mode": "bounded",
+        "paths": [
+          "reports\\private\\market-1212\\candidate.json",
+          "reports\\private\\market-1212\\proof.json",
+          "reports\\private\\market-1212\\visual3",
+          "reports\\private\\market-1212\\live-monitor.log",
+          "reports/private/market-1212-chrome3",
+          "scripts/main-local.ps1"
+        ]
+      },
+      "runtime_evidence": "configured",
+      "sandbox_mode": "read-only"
+    }
+  ],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "protected",
+    "review": {
+      "accepted": true,
+      "evidence": [
+        "A24 ACCEPT for scoped QA market changes on 18015 only. Independently checked 268 candidate file digests, four inputs and 101 evidence files in read-only review.",
+        "QA exercise game, stale or revoked ticket denial and desktop/mobile keyboard rail verified. Chrome3 selects a package and checks detail. Direct 390 viewport and hit testing verified both toolbars above fixed navigation and Escape restores focus.",
+        "Four guest routes on Chrome. 20 to 112 of 112 at 390 px across 14 locales and two themes, maximum CLS 0.02270. Thai widths 24/24. PG 1007 with 39 subtests, Vitest 610, application 90.31%, financial branch 97.91%, zero differences.",
+        "Six visual comparisons reviewed. Remaining banner, card density and UID/payment step divergence. Full Local and Visual remain PARTIAL. Manual WCAG, ASVS, full Lighthouse, rights and full rollback remain outstanding."
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "0684c72e-2c0b-43a8-8826-ef9b988da6af",
+        "basis": "Changes after QA 0025 A24 review. New isolated game exercise scope and native browser evidence for form placement, desktop and mobile game selector and account cards.",
+        "basis_sha256": "bf7fdd2c7225c2102e7a95fa9714ddf8aeeb9cc728828e33655bb3aa850c6e1c",
+        "candidate_sha256": "afa1095fcff68115ee9bf5bfaa97d25507a9cd73d731511991d1c5928c972c54",
+        "evidence": [
+          "A24 ACCEPT for scoped QA market changes on 18015 only. Independently checked 268 candidate file digests, four inputs and 101 evidence files in read-only review.",
+          "QA exercise game, stale or revoked ticket denial and desktop/mobile keyboard rail verified. Chrome3 selects a package and checks detail. Direct 390 viewport and hit testing verified both toolbars above fixed navigation and Escape restores focus.",
+          "Four guest routes on Chrome. 20 to 112 of 112 at 390 px across 14 locales and two themes, maximum CLS 0.02270. Thai widths 24/24. PG 1007 with 39 subtests, Vitest 610, application 90.31%, financial branch 97.91%, zero differences.",
+          "Six visual comparisons reviewed. Remaining banner, card density and UID/payment step divergence. Full Local and Visual remain PARTIAL. Manual WCAG, ASVS, full Lighthouse, rights and full rollback remain outstanding."
+        ],
+        "outcome": "accept",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": null,
+      "target": 1,
+      "used": 1
+    },
+    "review_exhausted": false,
+    "review_policy": "protected-review/1.1.0",
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "software",
+    "assurance_level": "protected",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "team",
+    "fallback": null,
+    "reason": "Changes after QA 0025 A24 review. New isolated game exercise scope and native browser evidence for form placement, desktop and mobile game selector and account cards.",
+    "reason_codes": [
+      "owner_authorized_team",
+      "protected-review/1.1.0",
+      "exact-candidate-review"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      "reports\\private\\market-1212\\proof.json SHA256 bf7fdd2c7225c2102e7a95fa9714ddf8aeeb9cc728828e33655bb3aa850c6e1c"
+    ],
+    "review": [
+      "A24 ACCEPT for scoped QA market changes on 18015 only. Independently checked 268 candidate file digests, four inputs and 101 evidence files in read-only review.",
+      "QA exercise game, stale or revoked ticket denial and desktop/mobile keyboard rail verified. Chrome3 selects a package and checks detail. Direct 390 viewport and hit testing verified both toolbars above fixed navigation and Escape restores focus.",
+      "Four guest routes on Chrome. 20 to 112 of 112 at 390 px across 14 locales and two themes, maximum CLS 0.02270. Thai widths 24/24. PG 1007 with 39 subtests, Vitest 610, application 90.31%, financial branch 97.91%, zero differences.",
+      "Six visual comparisons reviewed. Remaining banner, card density and UID/payment step divergence. Full Local and Visual remain PARTIAL. Manual WCAG, ASVS, full Lighthouse, rights and full rollback remain outstanding."
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-12T10:43:46Z",
+    "mode": "team",
+    "revision": 6,
+    "state": "complete",
+    "updated_at": "2026-12-12T10:46:17Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "c9483877-442e-44f2-90d5-dd38e27c84d6"
+  },
+  "parent_proof": {
+    "evidence": [
+      "reports\\private\\market-1212\\proof.json SHA256 bf7fdd2c7225c2102e7a95fa9714ddf8aeeb9cc728828e33655bb3aa850c6e1c"
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "Independent SHA and evidence verification of QA implementation, visual and outstanding gates"
+    ],
+    "approval_boundary": "Read-only local source and Browser review; no database, provider, payment, production, or deployment action",
+    "authority_sources": [
+      "SOCIALONE_MASTER_V4.md",
+      "TASK_REGISTER.md",
+      "Owner 12 Dec 2026 implementation and closure instruction",
+      ".kimmizo\\runtime\\tasks\\4c369805-b925-46bc-87ec-7f11182ca2ac\\history.jsonl SHA256 7aa0bd99024f62a9fcac2d72a10cf20adb96074d24d29b6126d23beeb96fe0b8"
+    ],
+    "constraints": [
+      "Read-only review by A24. Original source and database must be preserved."
+    ],
+    "goal": "Review SocialOne mobile controls and QA 0025 isolated exercise catalog delta",
+    "in_scope": [
+      "Read-only verification of 18015 delivered QA, staged images, guest visuals, implementation claims vs full/live gaps"
+    ],
+    "intent": {
+      "constraints": [
+        "Read-only review by A24. Original source and database must be preserved."
+      ],
+      "goal": "Review SocialOne mobile controls and QA 0025 isolated exercise catalog delta"
+    },
+    "out_of_scope": [
+      "External actions, writes, provider orders, payments, production, full acceptance"
+    ],
+    "privacy_class": "internal",
+    "routing": {
+      "agent_role": "independent_acceptance_reviewer",
+      "capabilities": [
+        "source_review",
+        "browser_visual_acceptance",
+        "local_verification"
+      ],
+      "classification": "software_engineering",
+      "risk": "financial_and_private_data_local",
+      "workflow": [
+        "review",
+        "verify"
+      ]
+    }
+  }
+}

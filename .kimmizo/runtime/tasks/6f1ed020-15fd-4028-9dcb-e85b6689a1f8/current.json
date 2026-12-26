@@ -1,0 +1,131 @@
+{
+  "assignments": [
+    {
+      "backend": "gpt-6.1-sol",
+      "focused_verification": [],
+      "functional_role": "review",
+      "owner": "vera",
+      "ownership": {
+        "mode": "bounded",
+        "paths": []
+      },
+      "runtime_evidence": "configured",
+      "sandbox_mode": "read-only"
+    }
+  ],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "reviewed",
+    "review": {
+      "accepted": true,
+      "evidence": [
+        "reports/private/agents/goal-wave3-review.json#sha256=507a9e5ffc045f6b7815b38fff507c1dc997e7256f0d6897a00112e9a81936d8"
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "b8236930-af09-497f-872d-eb7c2843481a",
+        "evidence": [
+          "reports/private/agents/goal-wave3-review.json#sha256=507a9e5ffc045f6b7815b38fff507c1dc997e7256f0d6897a00112e9a81936d8"
+        ],
+        "outcome": "accept",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": 2,
+      "target": 1,
+      "used": 1
+    },
+    "review_exhausted": false,
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "secretary-coordination",
+    "assurance_level": "reviewed",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "team",
+    "fallback": null,
+    "reason": "role_first_assignment",
+    "reason_codes": [
+      "role_first_assignment",
+      "adapter:secretary-coordination"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      "reports/private/agents/goal-wave3-parent-verification.json#sha256=be75d8448912c8b6fd137313995dbe6b7bea1ee9fc65ca0015468eeb9e608f59"
+    ],
+    "review": [
+      "reports/private/agents/goal-wave3-review.json#sha256=507a9e5ffc045f6b7815b38fff507c1dc997e7256f0d6897a00112e9a81936d8"
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-11T04:25:36Z",
+    "mode": "team",
+    "revision": 6,
+    "state": "complete",
+    "updated_at": "2026-12-11T04:41:51Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "6f1ed020-15fd-4028-9dcb-e85b6689a1f8"
+  },
+  "parent_proof": {
+    "evidence": [
+      "reports/private/agents/goal-wave3-parent-verification.json#sha256=be75d8448912c8b6fd137313995dbe6b7bea1ee9fc65ca0015468eeb9e608f59"
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "focused order and locale tests, integrated regression, exact A24 technical verdict"
+    ],
+    "approval_boundary": "local development and tests",
+    "authority_sources": [
+      "AGENTS.md",
+      "TASK_REGISTER.md",
+      "reports/private/agents/goal-wave2-review.json"
+    ],
+    "constraints": [
+      "18014 read-only; fixture writes only isolated 18015; parent coordinates DB; no real funds"
+    ],
+    "goal": "SocialOne Native Goal: isolated order detail acceptance and all locale Inventory controls; defensive scanner finding review",
+    "in_scope": [
+      "MKT-03/04/06/10 and V4-04/07 local closure"
+    ],
+    "intent": {
+      "constraints": [
+        "18014 read-only; fixture writes only isolated 18015; parent coordinates DB; no real funds"
+      ],
+      "goal": "SocialOne Native Goal: isolated order detail acceptance and all locale Inventory controls; defensive scanner finding review"
+    },
+    "out_of_scope": [
+      "migrations, provider transactions, production or external approvals"
+    ],
+    "privacy_class": "internal",
+    "routing": {
+      "agent_role": "explorer",
+      "capabilities": [],
+      "classification": "general",
+      "risk": "low",
+      "workflow": []
+    }
+  }
+}

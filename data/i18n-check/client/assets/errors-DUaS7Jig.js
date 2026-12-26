@@ -1,0 +1,1 @@
+var e=`Entre para continuar.`,t=`Sua conta não pode realizar esta ação.`,n=`Muitas solicitações. Tente novamente mais tarde.`,r={unauthorized:e,forbidden:t,rateLimited:n};export{r as default,t as forbidden,n as rateLimited,e as unauthorized};

@@ -1,0 +1,228 @@
+{
+  "assignments": [
+    {
+      "backend": "Parent coordinator with A22 recovery lead and bounded A09/A19/A21 evidence lanes",
+      "focused_verification": [
+        "Guarded Main Status/Health/Restart; anonymous post-restart SSR/asset GETs",
+        "Inspect only known SocialOne containers and redact logs"
+      ],
+      "functional_role": "produce",
+      "owner": "arin",
+      "ownership": {
+        "mode": "bounded",
+        "paths": [
+          "reports\\private\\startup-recovery-1212\\RUNBOOK.md",
+          "reports\\private\\startup-recovery-1212\\REPORT.md",
+          "reports\\private\\startup-recovery-1212\\Functional-Acceptance-Matrix.csv",
+          "TASK_REGISTER.md"
+        ]
+      },
+      "runtime_evidence": "observed",
+      "sandbox_mode": "workspace-write"
+    },
+    {
+      "backend": "A24 independent local runtime and recovery acceptance reviewer",
+      "focused_verification": [
+        "Verify exact candidate and evidence digests",
+        "Assess observed Main restart, environment separation, backup/restore evidence and gaps"
+      ],
+      "functional_role": "review",
+      "owner": "vera",
+      "ownership": {
+        "mode": "bounded",
+        "paths": [
+          "reports\\private\\startup-recovery-1212\\candidate.json",
+          "reports\\private\\startup-recovery-1212\\review-basis.json",
+          "reports\\private\\startup-recovery-1212\\RUNBOOK.md",
+          "reports\\private\\startup-recovery-1212\\runtime-evidence.json",
+          "reports\\private\\startup-recovery-1212\\REPORT.md",
+          "reports\\private\\startup-recovery-1212\\Functional-Acceptance-Matrix.csv",
+          "reports/private/recovery-1212/REPORT.md",
+          "reports/private/recovery-1212/drill2.json",
+          "reports/private/recovery-1212/verdict1.json",
+          "reports/private/closure-1212/final-verified-current.json",
+          "reports/private/local8000-1212/verdict2.json",
+          "compose.yaml",
+          "compose.local8000.yaml",
+          "compose.integrated-local.yaml",
+          "scripts/main-local.ps1",
+          "scripts/compose-v4-local.ps1",
+          "scripts/health-v4-local.ps1",
+          "scripts/verify-recovery-local.ps1",
+          "scripts/qa-local.ps1",
+          "scripts/qa_runtime.py",
+          "scripts/qa/recover_stack.py",
+          "LOCAL_SETUP.md"
+        ]
+      },
+      "runtime_evidence": "observed",
+      "sandbox_mode": "read-only"
+    }
+  ],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "protected",
+    "review": {
+      "accepted": true,
+      "evidence": [
+        "reports/private/startup-recovery-1212/a24-verdict-r1.json#sha256=951ee38d5ebc7af034ba83b9affbb82eedccd7114757913b62b93af8ea2681e3",
+        "reports/private/startup-recovery-1212/a24-verdict-r2.json#sha256=a9f9a8fc7362bd3431a6481effdcd5135d71c6b957cfaf2179da25d770338c49"
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "51fb113e-d0ee-4ffc-8c8e-d3bc9d7f1396",
+        "basis": "Substantive new runtime evidence after the prior V4-09 QA-only review: the actual guarded Main app-tier restart, post-restart SSR asset GETs, container identity/health and dependency isolation. This is a new runtime generation and new evidence, not a repeat of the old QA candidate. Review must preserve partial scope and avoid asserting host reboot, Main restore, full RTO/RPO or backup schedule acceptance.",
+        "basis_sha256": "00c6df17c4494d7af5d320633c35c806e28e569f60ed47639f8224f14832109f",
+        "candidate_sha256": "6ecfa96c97ba45ac0e71b87b6ee2325b7cd8233f803fd1bcf91c655266ecdf45",
+        "evidence": [
+          "reports/private/startup-recovery-1212/a24-verdict-r1.json#sha256=951ee38d5ebc7af034ba83b9affbb82eedccd7114757913b62b93af8ea2681e3"
+        ],
+        "outcome": "fix-first",
+        "state": "closed"
+      },
+      {
+        "attempt_id": "617a4c1c-a6cc-4f76-a5d5-40f027fcc439",
+        "basis": "Materially corrected after A24 fix-first: Stage is documented as a Main mutation with QA/review/backup prerequisites; disabled RestoreCheck path is no longer presented as available; historical backup catalog PASS is stated accurately; service-start span is corrected to 22.197s from the earliest scheduler start; refreshed Compose overlay and active image manifests are bound to the actual runtime candidate. No new restart was required because source/runtime did not change.",
+        "basis_sha256": "232175af5f66aefe177ba32dd117a9cb0e64442f1a86d35bc92250822ea4ddde",
+        "candidate_sha256": "1f88241894809776399667e6d0157bb73a0d9347a78d977b32eabcdd3c5529bc",
+        "evidence": [
+          "reports/private/startup-recovery-1212/a24-verdict-r2.json#sha256=a9f9a8fc7362bd3431a6481effdcd5135d71c6b957cfaf2179da25d770338c49"
+        ],
+        "outcome": "accept",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": null,
+      "target": 1,
+      "used": 2
+    },
+    "review_exhausted": false,
+    "review_policy": "protected-review/1.1.0",
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "software",
+    "assurance_level": "protected",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "team",
+    "fallback": null,
+    "reason": "Owner explicitly authorized A22-led local runtime management and a guarded controlled Main restart; protected A24 review required for new runtime evidence.",
+    "reason_codes": [
+      "owner_authorized_team",
+      "protected-review/1.1.0",
+      "exact-runtime-candidate"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      "reports/private/startup-recovery-1212/candidate.json#sha256=6ecfa96c97ba45ac0e71b87b6ee2325b7cd8233f803fd1bcf91c655266ecdf45",
+      "reports/private/startup-recovery-1212/review-basis.json#sha256=00c6df17c4494d7af5d320633c35c806e28e569f60ed47639f8224f14832109f",
+      "reports/private/startup-recovery-1212/runtime-evidence.json#sha256=5d115e349d722f7d95fc074e86cd0c4a583e89a4aa1d15ebcd2c1d60cd202f49",
+      "reports/private/startup-recovery-1212/candidate.json#sha256=1f88241894809776399667e6d0157bb73a0d9347a78d977b32eabcdd3c5529bc",
+      "reports/private/startup-recovery-1212/review-basis-r2.json#sha256=232175af5f66aefe177ba32dd117a9cb0e64442f1a86d35bc92250822ea4ddde",
+      "reports/private/startup-recovery-1212/runtime-evidence.json#sha256=c5c83d9fc584ee2b65a6f43e8a03ba537b106c7bb33d9106885bb0e1d5c3688e"
+    ],
+    "review": [
+      "reports/private/startup-recovery-1212/a24-verdict-r1.json#sha256=951ee38d5ebc7af034ba83b9affbb82eedccd7114757913b62b93af8ea2681e3",
+      "reports/private/startup-recovery-1212/a24-verdict-r2.json#sha256=a9f9a8fc7362bd3431a6481effdcd5135d71c6b957cfaf2179da25d770338c49"
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-12T16:08:34Z",
+    "mode": "team",
+    "revision": 10,
+    "state": "complete",
+    "updated_at": "2026-12-12T16:15:03Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "e17cf129-fa24-46cf-b42b-08a11fc46cd0"
+  },
+  "parent_proof": {
+    "evidence": [
+      "reports/private/startup-recovery-1212/candidate.json#sha256=1f88241894809776399667e6d0157bb73a0d9347a78d977b32eabcdd3c5529bc",
+      "reports/private/startup-recovery-1212/review-basis-r2.json#sha256=232175af5f66aefe177ba32dd117a9cb0e64442f1a86d35bc92250822ea4ddde",
+      "reports/private/startup-recovery-1212/runtime-evidence.json#sha256=c5c83d9fc584ee2b65a6f43e8a03ba537b106c7bb33d9106885bb0e1d5c3688e"
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "Main 8000 starts/restarts through guarded project lifecycle and passes readiness/SSR",
+      "Post-restart JS/CSS assets respond 200 and rollback 18014 remains healthy",
+      "QA remains isolated and QA identity is verified before guarded Main restart",
+      "A24 reviews exact frozen candidate and states gaps honestly",
+      "No unsupported RPO/RTO, reboot, backup schedule, or full Main restore claims"
+    ],
+    "approval_boundary": "Owner explicitly authorized this local Main app-tier controlled restart. A24 review read-only. No reboot, DB restore, external release, or backup deletion.",
+    "authority_sources": [
+      "AGENTS.md",
+      "TASK_REGISTER.md V4-09 PARTIAL",
+      "D:\\git\\socialone-platform\\reports\\private\\recovery-1212\\verdict1.json sha256:99c4f8d3924a003072571f380368fb08e11153f70d369815ecbe8fd61d360cba",
+      "Owner Automated Startup, Maintenance & Recovery request 2026-12-12"
+    ],
+    "constraints": [
+      "Main app-tier Restart only through the guarded project script; no Main DB writes or restore",
+      "QA write isolation and previous 18014 runtime retained",
+      "No Windows reboot, no other project stop, no old-backup deletion",
+      "Never expose credentials or personal data in artifacts",
+      "Owner-defined backup cadence/retention required before scheduling"
+    ],
+    "goal": "Continue V4-09: Automated Startup, Maintenance and Recovery",
+    "in_scope": [
+      "Windows/Docker Local lifecycle source review",
+      "Guarded Main app-tier Restart and post-restart runtime verification",
+      "Owner runbook and V4-09 evidence update",
+      "Independent A24 review of exact frozen candidate"
+    ],
+    "intent": {
+      "constraints": [
+        "Main app-tier Restart only through the guarded project script; no Main DB writes or restore",
+        "QA write isolation and previous 18014 runtime retained",
+        "No Windows reboot, no other project stop, no old-backup deletion",
+        "Never expose credentials or personal data in artifacts",
+        "Owner-defined backup cadence/retention required before scheduling"
+      ],
+      "goal": "Continue V4-09: Automated Startup, Maintenance and Recovery"
+    },
+    "out_of_scope": [
+      "Windows reboot",
+      "Production or external service changes",
+      "Main database restore or destructive storage changes",
+      "Creating a Windows scheduled task or Admin backup policy without approved retention parameters"
+    ],
+    "privacy_class": "sensitive",
+    "routing": {
+      "agent_role": "independent_acceptance_reviewer",
+      "capabilities": [
+        "source_review",
+        "browser_visual_acceptance",
+        "local_verification"
+      ],
+      "classification": "software_engineering",
+      "risk": "local_runtime_recovery_and_secrets",
+      "workflow": [
+        "review",
+        "verify"
+      ]
+    }
+  }
+}

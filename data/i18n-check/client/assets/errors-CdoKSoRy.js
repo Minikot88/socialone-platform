@@ -1,0 +1,1 @@
+var e=`Log masuk untuk meneruskan.`,t=`Akaun anda tidak boleh melakukan tindakan ini.`,n=`Terlalu banyak permintaan. Cuba lagi kemudian.`,r={unauthorized:e,forbidden:t,rateLimited:n};export{r as default,t as forbidden,n as rateLimited,e as unauthorized};

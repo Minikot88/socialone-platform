@@ -1,0 +1,213 @@
+{
+  "assignments": [
+    {
+      "backend": "socialone_22_recovery Native role for integrated release artifact preparation",
+      "focused_verification": [
+        "Verify all existing source/build/evidence/image hashes and isolated smoke.",
+        "Generate only missing receipts with isolated tests; do not access runtime or Docker.",
+        "Freeze configured integrated candidate exactly once after parent approval."
+      ],
+      "functional_role": "produce",
+      "owner": "arin",
+      "ownership": {
+        "mode": "bounded",
+        "paths": [
+          "reports/private/main-pwa-backport-20261213-r1/integrated-release-r2/"
+        ]
+      },
+      "runtime_evidence": "unverified",
+      "sandbox_mode": "workspace-write"
+    },
+    {
+      "backend": "socialone_24_acceptance independent read-only review of configured integrated release candidate",
+      "focused_verification": [
+        "Recompute exact frozen integrated candidate and every evidence hash.",
+        "Review current runtime preimage, protected service identities, loopback bind, QA separation, selector/inverse and rollback controls.",
+        "Return verdict bound to exact attempt/candidate and explicitly state deployment_accepted true/false.",
+        "No runtime, source or database writes."
+      ],
+      "functional_role": "review",
+      "owner": "vera",
+      "ownership": {
+        "mode": "bounded",
+        "paths": [
+          "reports/private/main-pwa-backport-20261213-r1/integrated-release-r2/",
+          "reports/private/main-pwa-backport-20261213-r1/runtime-preflight-r1.json",
+          "scripts/main-local.ps1"
+        ]
+      },
+      "runtime_evidence": "unverified",
+      "sandbox_mode": "read-only"
+    }
+  ],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "protected",
+    "review": {
+      "accepted": true,
+      "evidence": [
+        "reports/private/main-pwa-backport-20261213-r1/integrated-release-r2/a24-release-verdict.json"
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "579cd027-1802-45fc-994b-754db26be4d9",
+        "basis": "Material new integrated-release-r2 candidate used by scripts/main-local.ps1, distinct from the previously reviewed outer backport candidate. Review exact source/build/image hashes, active and retirement image payloads, 425/426 isolated smoke, 13 guarded release scenarios, and fresh read-only Main preflight confirming the current r8 renderer predecessor, loopback NGINX binding and read-only provider secret mounts. Assess whether this exact candidate is safe for the explicitly owner-authorized localhost:8000 local cutover; deployment acceptance is a separate verdict from full project acceptance.",
+        "basis_sha256": "5cdfc666077b679a996d7877de5b14486c85ec62349fa625ef84f239a8741eec",
+        "call_number": 1,
+        "candidate_sha256": "2e5cbc595eb38ca07fa6d3ffbc3befbe4d2d437cc59697cf697fa722546b821a",
+        "evidence": [
+          "reports/private/main-pwa-backport-20261213-r1/integrated-release-r2/a24-release-verdict.json"
+        ],
+        "outcome": "accept",
+        "policy_version": "protected-review/1.1.0",
+        "reservation_state": "closed",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": null,
+      "target": 1,
+      "used": 1
+    },
+    "review_exhausted": false,
+    "review_policy": "protected-review/1.1.0",
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "software",
+    "assurance_level": "protected",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "team",
+    "fallback": null,
+    "reason": "Owner explicitly authorized localhost:8000 local cutover; exact release script uses integrated-release-r2 and its predecessor candidate task is already complete for a different artifact. Preserve lifecycle history and review the configured artifact on a new task.",
+    "reason_codes": [
+      "explicit_user_request",
+      "existing_requirement_V4-11",
+      "configured_release_target_mismatch",
+      "protected_review/1.1.0"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      "reports/private/main-pwa-backport-20261213-r1/integrated-release-r2/release-candidate.json",
+      "reports/private/main-pwa-backport-20261213-r1/runtime-preflight-r1.json",
+      "reports/private/main-pwa-backport-20261213-r1/integrated-release-r2/release-guard-offline-checks.json",
+      "reports/private/main-pwa-backport-20261213-r1/integrated-release-r2/a20-review.json",
+      "reports/private/main-pwa-backport-20261213-r1/integrated-release-r2/release-artifacts.json",
+      "reports/private/main-pwa-backport-20261213-r1/integrated-release-r2/parent-verification-r2.json",
+      "reports/private/main-pwa-backport-20261213-r1/integrated-release-r2/review-basis-r2.json"
+    ],
+    "review": [
+      "reports/private/main-pwa-backport-20261213-r1/integrated-release-r2/a24-release-verdict.json"
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-13T09:51:10Z",
+    "mode": "team",
+    "revision": 6,
+    "state": "complete",
+    "updated_at": "2026-12-13T09:59:37Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "1616eb85-7ab0-46dd-94bd-5a068dbdc0b9"
+  },
+  "parent_proof": {
+    "evidence": [
+      "reports/private/main-pwa-backport-20261213-r1/integrated-release-r2/release-candidate.json",
+      "reports/private/main-pwa-backport-20261213-r1/runtime-preflight-r1.json",
+      "reports/private/main-pwa-backport-20261213-r1/integrated-release-r2/release-guard-offline-checks.json",
+      "reports/private/main-pwa-backport-20261213-r1/integrated-release-r2/a20-review.json",
+      "reports/private/main-pwa-backport-20261213-r1/integrated-release-r2/release-artifacts.json",
+      "reports/private/main-pwa-backport-20261213-r1/integrated-release-r2/parent-verification-r2.json",
+      "reports/private/main-pwa-backport-20261213-r1/integrated-release-r2/review-basis-r2.json"
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "Configured integrated candidate is frozen and every mapped hash verified",
+      "A24 independently accepts exact candidate and deployment scope",
+      "Guarded release has exact preimage and inverse; protected containers and QA writer separation remain unchanged",
+      "Main Browser/HTTP verifies homepage, PWA assets, direct route/reload, noindex and health",
+      "18014 remains healthy and data/source/backup volumes unchanged"
+    ],
+    "approval_boundary": "Owner authorized local localhost:8000 cutover subject to exact independent A24 deployment acceptance and existing guard. No production, external release, live payment, provider order, database migration, or destructive data action is authorized.",
+    "authority_sources": [
+      "Current owner localhost:8000 Local Cutover instruction",
+      "AGENTS.md",
+      "SOCIALONE_MASTER_V4.md V4-11",
+      "TASK_REGISTER.md existing V4-11",
+      "scripts/main-local.ps1 configured integrated-release-r2 target",
+      "Kimweaver protected-review/1.1.0"
+    ],
+    "constraints": [
+      "Do not reuse completed task 0d4f3c76-1854-4143-8d89-dcc53d68c97c for a different candidate",
+      "No Task Register requirement or criterion/count changes",
+      "Retain Main backend, worker, scheduler, PostgreSQL, Redis identities and secret mounts",
+      "Keep rollback runtime 18014 unchanged",
+      "QA write tests exclusively on isolated 18015",
+      "No cutover before A24 exact candidate deployment acceptance; no bypass/rewrite guard"
+    ],
+    "goal": "V4-11 integrated PWA successor: exact Main cutover review, guarded activation and runtime verification",
+    "in_scope": [
+      "Freeze and review exact candidate used by existing scripts/main-local.ps1 PWA release path",
+      "Local Main application-tier PWA activation only after exact A24 deployment acceptance and guarded preflight",
+      "Validate automatic rollback/retirement behavior and post-release HTTP/Browser PWA assets"
+    ],
+    "intent": {
+      "constraints": [
+        "Do not reuse completed task 0d4f3c76-1854-4143-8d89-dcc53d68c97c for a different candidate",
+        "No Task Register requirement or criterion/count changes",
+        "Retain Main backend, worker, scheduler, PostgreSQL, Redis identities and secret mounts",
+        "Keep rollback runtime 18014 unchanged",
+        "QA write tests exclusively on isolated 18015",
+        "No cutover before A24 exact candidate deployment acceptance; no bypass/rewrite guard"
+      ],
+      "goal": "V4-11 integrated PWA successor: exact Main cutover review, guarded activation and runtime verification"
+    },
+    "out_of_scope": [
+      "Production/external deployment",
+      "PostgreSQL migration/data writes or source-volume changes",
+      "Stopping/restarting unrelated containers",
+      "Provider order, paid purchase or payment",
+      "Full Local Acceptance or Final Master approval"
+    ],
+    "privacy_class": "private",
+    "routing": {
+      "agent_role": "parent_orchestrator",
+      "capabilities": [
+        "native_subagents",
+        "docker_local",
+        "protected_review",
+        "browser_acceptance"
+      ],
+      "classification": "software_engineering",
+      "risk": "local_main_runtime_release_and_service_worker_retirement",
+      "workflow": [
+        "integrated_candidate",
+        "parent_verify",
+        "independent_A24_deployment_review",
+        "guarded_local_cutover",
+        "verify_main_and_rollback"
+      ]
+    }
+  }
+}

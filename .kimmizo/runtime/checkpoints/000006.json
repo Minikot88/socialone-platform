@@ -1,0 +1,34 @@
+{
+  "blockers": [
+    "24term and 24Social read-only keys and opt-in absent in checked runtime. Standard Windows process still fails 0x8007000F; approved command works."
+  ],
+  "boss_constraints": [
+    "Local only, Test Wallet, preserve legacy 8000, keep V4 Master"
+  ],
+  "checkpointed_at": "2026-12-09T09:59:30Z",
+  "decisions": [
+    "Solo standard. Candidate Compose Test on 127.0.0.1:18014; additive revision 0002_marketplace.",
+    "Marketplace DONE 1/11 separately from historical V4 weighted metric."
+  ],
+  "evidence": [
+    "data/v4-marketplace-e2e-final.log",
+    "data/v4-marketplace-integrity.log",
+    "V4_EXECUTION_REPORT.md"
+  ],
+  "files": [
+    "backend/app/api/v1/shop.py",
+    "backend/app/api/v1/content.py",
+    "frontend/src/pages/Storefront.vue",
+    "TASK_REGISTER.md"
+  ],
+  "goal": "SocialOne Master V4 Local Marketplace",
+  "next_actions": [
+    "Owner configures approved read-only keys locally; verify per provider and review drafts. Continue cart, refunds, security/accessibility gates and no cutover before acceptance."
+  ],
+  "schema_version": 1,
+  "status": "partial",
+  "tests": [
+    "PASS 42 legacy + 6 transport, Ruff, Vue build, Chrome legacy/Vue and Marketplace E2E; ledger and delivery differences 0.",
+    "PASS pre-migration restore and targeted Gitleaks and Trivy High/Critical scan."
+  ]
+}

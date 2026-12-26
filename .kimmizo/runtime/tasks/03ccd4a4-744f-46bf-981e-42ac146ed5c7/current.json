@@ -1,0 +1,192 @@
+{
+  "assignments": [
+    {
+      "backend": "Native Custom Agent A16 / gpt-6-luna medium",
+      "focused_verification": [
+        "Add accurate localized destination-unavailable text in all 14 Affiliate locale packs",
+        "Do not edit component or tests; parent owns those files"
+      ],
+      "functional_role": "produce",
+      "owner": "arin",
+      "ownership": {
+        "mode": "bounded",
+        "paths": [
+          "frontend/src/locales/ar/affiliateMarketplace.json",
+          "frontend/src/locales/de/affiliateMarketplace.json",
+          "frontend/src/locales/en/affiliateMarketplace.json",
+          "frontend/src/locales/es/affiliateMarketplace.json",
+          "frontend/src/locales/fr/affiliateMarketplace.json",
+          "frontend/src/locales/id/affiliateMarketplace.json",
+          "frontend/src/locales/ja/affiliateMarketplace.json",
+          "frontend/src/locales/ko/affiliateMarketplace.json",
+          "frontend/src/locales/ms/affiliateMarketplace.json",
+          "frontend/src/locales/pt/affiliateMarketplace.json",
+          "frontend/src/locales/th/affiliateMarketplace.json",
+          "frontend/src/locales/vi/affiliateMarketplace.json",
+          "frontend/src/locales/zh-hans/affiliateMarketplace.json",
+          "frontend/src/locales/zh-hant/affiliateMarketplace.json"
+        ]
+      },
+      "runtime_evidence": "unverified",
+      "sandbox_mode": "workspace-write"
+    }
+  ],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "protected",
+    "review": {
+      "accepted": true,
+      "evidence": [
+        "reports/private/agents/socialone-affiliate-link-status-a24-review-r5.json"
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "79d44b7b-87bf-49e4-b520-c0c894596938",
+        "basis": "New localized destination-unavailable state fixes inaccurate storefront status across 14 locales; new regression plus full local frontend/build evidence. No live offers available; this is source-scoped.",
+        "basis_sha256": "0ebac6fcc900779ca0e7ff585bafd74cbea2019742db071e32fbbc163a697f5f",
+        "candidate_sha256": "870833e656e88fb6f58d64eeca7ca03fd33c56ebbfbe094a111e3f46877a151d",
+        "evidence": [
+          "reports/private/agents/socialone-affiliate-link-status-a24-review-r5.json"
+        ],
+        "outcome": "accept",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": null,
+      "target": 1,
+      "used": 1
+    },
+    "review_exhausted": false,
+    "review_policy": "protected-review/1.1.0",
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "software",
+    "assurance_level": "protected",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "team",
+    "fallback": null,
+    "reason": "Owner-authorized work delegation with disjoint locale/source ownership and independent A24 acceptance",
+    "reason_codes": [
+      "owner_authorized_team",
+      "disjoint_ownership",
+      "protected-review/1.1.0"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      "reports/private/agents/socialone-affiliate-link-status-candidate-r5.json",
+      "reports/private/agents/socialone-affiliate-link-status-parent-verification-r5.json",
+      "reports/private/agents/socialone-affiliate-link-status-review-basis-r5.json",
+      "data/socialone-affiliate-link-status-r5-tests.log",
+      "data/socialone-affiliate-link-status-r5-lint.log",
+      "data/socialone-affiliate-link-status-r5-typecheck.log",
+      "data/socialone-affiliate-link-status-r5-client-build.log",
+      "data/socialone-affiliate-link-status-r5-ssr-build.log"
+    ],
+    "review": [
+      "reports/private/agents/socialone-affiliate-link-status-a24-review-r5.json"
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-11T16:33:15.101895+00:00",
+    "mode": "team",
+    "revision": 6,
+    "state": "complete",
+    "updated_at": "2026-12-11T16:40:28Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "03ccd4a4-744f-46bf-981e-42ac146ed5c7"
+  },
+  "parent_proof": {
+    "evidence": [
+      "reports/private/agents/socialone-affiliate-link-status-candidate-r5.json",
+      "reports/private/agents/socialone-affiliate-link-status-parent-verification-r5.json",
+      "reports/private/agents/socialone-affiliate-link-status-review-basis-r5.json",
+      "data/socialone-affiliate-link-status-r5-tests.log",
+      "data/socialone-affiliate-link-status-r5-lint.log",
+      "data/socialone-affiliate-link-status-r5-typecheck.log",
+      "data/socialone-affiliate-link-status-r5-client-build.log",
+      "data/socialone-affiliate-link-status-r5-ssr-build.log"
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "Individual offer without safe destination uses localized destination-unavailable text, never the market empty-catalog title.",
+      "All 14 locale packs contain a nonempty translation for the referenced key.",
+      "Safe external destination links preserve existing allowlist and rel behavior.",
+      "Focused and full frontend checks pass; candidate receives fresh independent A24 review."
+    ],
+    "approval_boundary": "local UI source only; no external or financial actions",
+    "authority_sources": [
+      "AGENTS.md",
+      "SOCIALONE_MASTER_V4.md",
+      "TASK_REGISTER.md",
+      "frontend/src/pages/AffiliateMarketplace.vue",
+      "frontend/tests/affiliate-marketplace.test.ts"
+    ],
+    "constraints": [
+      "Local source-only locale correction.",
+      "Do not create fake offers or links, and preserve affiliate disclosure and no-checkout model.",
+      "Do not modify Master V4, Task Register IDs/denominators, API/DB/provider/secrets or runtime.",
+      "Candidate r4 is closed and accepted; a new candidate requires fresh A24 evidence."
+    ],
+    "goal": "Show accurate localized status when an Affiliate offer has no approved outbound destination",
+    "in_scope": [
+      "frontend/src/pages/AffiliateMarketplace.vue",
+      "frontend/tests/affiliate-marketplace.test.ts",
+      "frontend/src/locales/*/affiliateMarketplace.json"
+    ],
+    "intent": {
+      "constraints": [
+        "Local source-only locale correction.",
+        "Do not create fake offers or links, and preserve affiliate disclosure and no-checkout model.",
+        "Do not modify Master V4, Task Register IDs/denominators, API/DB/provider/secrets or runtime.",
+        "Candidate r4 is closed and accepted; a new candidate requires fresh A24 evidence."
+      ],
+      "goal": "Show accurate localized status when an Affiliate offer has no approved outbound destination"
+    },
+    "out_of_scope": [
+      "Backend/DB/provider/API/secret work",
+      "Orders/payments/production/18014/8000",
+      "Task Register denominator or Master changes"
+    ],
+    "privacy_class": "internal",
+    "routing": {
+      "agent_role": "implementation_coordinator",
+      "capabilities": [
+        "localization",
+        "component_regression",
+        "frontend_acceptance"
+      ],
+      "classification": "software_engineering",
+      "risk": "storefront_localization",
+      "workflow": [
+        "test",
+        "implement",
+        "verify",
+        "review"
+      ]
+    }
+  }
+}

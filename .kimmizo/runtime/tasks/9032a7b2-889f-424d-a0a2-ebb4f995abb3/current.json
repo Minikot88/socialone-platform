@@ -1,0 +1,166 @@
+{
+  "assignments": [
+    {
+      "backend": "Native Codex Subagent A24 acceptance role",
+      "focused_verification": [
+        "Independent QA implementation review. Review six visual comparisons and remaining gates separately.",
+        "Separate scope from Full Local Acceptance, production and visuals."
+      ],
+      "functional_role": "review",
+      "owner": "vera",
+      "ownership": {
+        "mode": "bounded",
+        "paths": [
+          "reports\\private\\delivery-1212\\candidate.json",
+          "reports\\private\\delivery-1212\\proof.json",
+          "reports\\private\\delivery-1212\\visual1",
+          "reports\\private\\delivery-1212\\live-monitor.log",
+          "reports/private/delivery-1212-chrome1",
+          "scripts/qa/market_interactions.py"
+        ]
+      },
+      "runtime_evidence": "configured",
+      "sandbox_mode": "read-only"
+    }
+  ],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "protected",
+    "review": {
+      "accepted": true,
+      "evidence": [
+        "A24 confirmed 279 bound source/config/test files, 4 build inputs, 109 evidence digests and ZIP content of 99 backend and 519 web files. QA 18015 identity and served HTML/JS/CSS matched staged files.",
+        "AFF-08 accepted as DONE for local QA with authorized simulation. Confirmed fields, filters, sort, comparison across pages and reload, 410 eligible offers in PostgreSQL, search cases in Thai, Japanese and Arabic. Live catalog, broader Thai segmentation and production load remain unverified.",
+        "A24 inspected public projection and eligibility. Five paired GET requests returned matching 401 when signed out. SSR tested by handler/hydration with mocked transport, native QA serves CSR. 1051 + 39 subtests, 623 Vitest, 90.46% app and 97.91% finance. Scoped linters only.",
+        "Visual and Full Local Acceptance PARTIAL. Direct review of all 6 side-by-sides shows game imagery and UID/payment flow, social platform strip/card density, and account listing order, filters and contact CTA still differ. Mobile games LCP 3.29s. Field INP not measured. QA DB 0025 restored offline with zero differences, 0024 independently verified. Full application rollback remains open.",
+        "No changes to the main cutover or production. 8000 retains approved 0021 local scope only. No merchant or paid order acceptance."
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "e01da72f-bfdc-403a-8586-59f5f6b624ce",
+        "basis": "Changes after QA 0025 A24 review. Affiliate browse/search/visibility and restore, 410-offer pagination, 14-locale taxonomy, GET aliases, public session timing, Chrome and Lighthouse on the combined candidate.",
+        "basis_sha256": "b71e9f61a9417144e1f545b1e013249a4bc74cafdcd94ec3ae98e4e01ca17b7c",
+        "candidate_sha256": "68f2c068589ecc3b554205eed0dbb28f01c9f9e6918ab15ddec1f101090d2397",
+        "evidence": [
+          "A24 confirmed 279 bound source/config/test files, 4 build inputs, 109 evidence digests and ZIP content of 99 backend and 519 web files. QA 18015 identity and served HTML/JS/CSS matched staged files.",
+          "AFF-08 accepted as DONE for local QA with authorized simulation. Confirmed fields, filters, sort, comparison across pages and reload, 410 eligible offers in PostgreSQL, search cases in Thai, Japanese and Arabic. Live catalog, broader Thai segmentation and production load remain unverified.",
+          "A24 inspected public projection and eligibility. Five paired GET requests returned matching 401 when signed out. SSR tested by handler/hydration with mocked transport, native QA serves CSR. 1051 + 39 subtests, 623 Vitest, 90.46% app and 97.91% finance. Scoped linters only.",
+          "Visual and Full Local Acceptance PARTIAL. Direct review of all 6 side-by-sides shows game imagery and UID/payment flow, social platform strip/card density, and account listing order, filters and contact CTA still differ. Mobile games LCP 3.29s. Field INP not measured. QA DB 0025 restored offline with zero differences, 0024 independently verified. Full application rollback remains open.",
+          "No changes to the main cutover or production. 8000 retains approved 0021 local scope only. No merchant or paid order acceptance."
+        ],
+        "outcome": "accept",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": null,
+      "target": 1,
+      "used": 1
+    },
+    "review_exhausted": false,
+    "review_policy": "protected-review/1.1.0",
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "software",
+    "assurance_level": "protected",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "team",
+    "fallback": null,
+    "reason": "Changes after QA 0025 A24 review. Affiliate browse/search/visibility and restore, 410-offer pagination, 14-locale taxonomy, GET aliases, public session timing, Chrome and Lighthouse on the combined candidate.",
+    "reason_codes": [
+      "owner_authorized_team",
+      "protected-review/1.1.0",
+      "exact-candidate-review"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      "reports\\private\\delivery-1212\\proof.json SHA256 b71e9f61a9417144e1f545b1e013249a4bc74cafdcd94ec3ae98e4e01ca17b7c"
+    ],
+    "review": [
+      "A24 confirmed 279 bound source/config/test files, 4 build inputs, 109 evidence digests and ZIP content of 99 backend and 519 web files. QA 18015 identity and served HTML/JS/CSS matched staged files.",
+      "AFF-08 accepted as DONE for local QA with authorized simulation. Confirmed fields, filters, sort, comparison across pages and reload, 410 eligible offers in PostgreSQL, search cases in Thai, Japanese and Arabic. Live catalog, broader Thai segmentation and production load remain unverified.",
+      "A24 inspected public projection and eligibility. Five paired GET requests returned matching 401 when signed out. SSR tested by handler/hydration with mocked transport, native QA serves CSR. 1051 + 39 subtests, 623 Vitest, 90.46% app and 97.91% finance. Scoped linters only.",
+      "Visual and Full Local Acceptance PARTIAL. Direct review of all 6 side-by-sides shows game imagery and UID/payment flow, social platform strip/card density, and account listing order, filters and contact CTA still differ. Mobile games LCP 3.29s. Field INP not measured. QA DB 0025 restored offline with zero differences, 0024 independently verified. Full application rollback remains open.",
+      "No changes to the main cutover or production. 8000 retains approved 0021 local scope only. No merchant or paid order acceptance."
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-12T11:20:52Z",
+    "mode": "team",
+    "revision": 6,
+    "state": "complete",
+    "updated_at": "2026-12-12T11:26:13Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "9032a7b2-889f-424d-a0a2-ebb4f995abb3"
+  },
+  "parent_proof": {
+    "evidence": [
+      "reports\\private\\delivery-1212\\proof.json SHA256 b71e9f61a9417144e1f545b1e013249a4bc74cafdcd94ec3ae98e4e01ca17b7c"
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "Independent SHA and evidence verification of QA implementation, visual and outstanding gates"
+    ],
+    "approval_boundary": "Read-only local source and Browser review; no database, provider, payment, production, or deployment action",
+    "authority_sources": [
+      "SOCIALONE_MASTER_V4.md",
+      "TASK_REGISTER.md",
+      "Owner 12 Dec 2026 implementation and closure instruction",
+      ".kimmizo\\runtime\\tasks\\c9483877-442e-44f2-90d5-dd38e27c84d6\\history.jsonl SHA256 6be9d5c69017ddf8df3c8728244a8725503fad68af25e4a9c30febeb4392e801"
+    ],
+    "constraints": [
+      "Read-only review by A24. Original source and database must be preserved."
+    ],
+    "goal": "Review SocialOne affiliate market searches, projections and performance in isolated QA 0025",
+    "in_scope": [
+      "Read-only verification of 18015 delivered QA, staged images, guest visuals, implementation claims vs full/live gaps"
+    ],
+    "intent": {
+      "constraints": [
+        "Read-only review by A24. Original source and database must be preserved."
+      ],
+      "goal": "Review SocialOne affiliate market searches, projections and performance in isolated QA 0025"
+    },
+    "out_of_scope": [
+      "External actions, writes, provider orders, payments, production, full acceptance"
+    ],
+    "privacy_class": "internal",
+    "routing": {
+      "agent_role": "independent_acceptance_reviewer",
+      "capabilities": [
+        "source_review",
+        "browser_visual_acceptance",
+        "local_verification"
+      ],
+      "classification": "software_engineering",
+      "risk": "financial_and_private_data_local",
+      "workflow": [
+        "review",
+        "verify"
+      ]
+    }
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "assignments": [
+    {
+      "backend": "gpt-6-luna",
+      "focused_verification": [],
+      "functional_role": "explore",
+      "owner": "mira",
+      "ownership": {
+        "mode": "bounded",
+        "paths": []
+      },
+      "runtime_evidence": "configured",
+      "sandbox_mode": "read-only"
+    },
+    {
+      "backend": "gpt-6.1-sol",
+      "focused_verification": [],
+      "functional_role": "review",
+      "owner": "vera",
+      "ownership": {
+        "mode": "bounded",
+        "paths": []
+      },
+      "runtime_evidence": "configured",
+      "sandbox_mode": "read-only"
+    }
+  ],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "reviewed",
+    "review": {
+      "accepted": false,
+      "evidence": [],
+      "reviewer_available": true
+    },
+    "review_attempts": [],
+    "review_budget": {
+      "max": 2,
+      "target": 1,
+      "used": 0
+    },
+    "review_exhausted": false,
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "secretary-coordination",
+    "assurance_level": "reviewed",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "team",
+    "fallback": null,
+    "reason": "role_first_assignment",
+    "reason_codes": [
+      "role_first_assignment",
+      "adapter:secretary-coordination"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [],
+    "review": []
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-11T07:32:16Z",
+    "mode": "team",
+    "revision": 2,
+    "state": "in_progress",
+    "updated_at": "2026-12-11T07:32:16Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "81d41e68-1c67-4013-b54f-04176c87beb6"
+  },
+  "parent_proof": {
+    "evidence": [],
+    "status": "unverified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "PostgreSQL reviewed/draft checks, hydrated and no-JS search, independent QA"
+    ],
+    "approval_boundary": "not_authorized",
+    "authority_sources": [
+      "SOCIALONE_MASTER_V4.md and TASK_REGISTER.md"
+    ],
+    "constraints": [
+      "Use only isolated 18015 and existing publication model"
+    ],
+    "goal": "MKT-09 first-party knowledge search and stable guide language navigation",
+    "in_scope": [
+      "Existing public guides, reviewed localized title and exact language switch"
+    ],
+    "intent": {
+      "constraints": [
+        "Use only isolated 18015 and existing publication model"
+      ],
+      "goal": "MKT-09 first-party knowledge search and stable guide language navigation"
+    },
+    "out_of_scope": [
+      "FAQ deep links, packages, personalization, external SEO, production"
+    ],
+    "privacy_class": "internal",
+    "routing": {
+      "agent_role": "explorer",
+      "capabilities": [],
+      "classification": "general",
+      "risk": "low",
+      "workflow": []
+    }
+  }
+}

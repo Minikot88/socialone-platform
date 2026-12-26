@@ -1,0 +1,1 @@
+var e=`Completa este campo.`,t=`Introduce un correo electrónico válido.`,n=`Revisa el valor introducido.`,r=`Las contraseñas no coinciden.`,i=`Introduce al menos {count} caracteres.`,a={required:e,email:t,invalid:n,passwordMismatch:r,minimumLength:i};export{a as default,t as email,n as invalid,i as minimumLength,r as passwordMismatch,e as required};

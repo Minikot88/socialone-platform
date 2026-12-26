@@ -1,0 +1,190 @@
+{
+  "assignments": [
+    {
+      "backend": "A16 locale source correction",
+      "functional_role": "produce",
+      "owner": "arin",
+      "ownership": {
+        "mode": "bounded",
+        "paths": [
+          "frontend/src/locales/es/account.json",
+          "frontend/src/locales/pt/account.json",
+          "frontend/src/locales/de/adminMarket.json",
+          "frontend/src/locales/de/app.json",
+          "frontend/src/locales/de/content.json",
+          "frontend/src/locales/id/realContent.json",
+          "frontend/tests/i18n.test.ts"
+        ]
+      },
+      "runtime_evidence": "unverified",
+      "sandbox_mode": "workspace-write"
+    },
+    {
+      "backend": "A22 c098-predecessor guarded PWA successor",
+      "functional_role": "produce",
+      "owner": "arin",
+      "ownership": {
+        "mode": "bounded",
+        "paths": [
+          "scripts/main-local.ps1",
+          "scripts/tests/test-main-pwa-backport-release.ps1",
+          "reports/private/main-pwa-backport-20261213-r1/current-source-pwa-r2/"
+        ]
+      },
+      "runtime_evidence": "unverified",
+      "sandbox_mode": "workspace-write"
+    },
+    {
+      "backend": "A24 independent read-only Browser and release review",
+      "functional_role": "review",
+      "owner": "vera",
+      "ownership": {
+        "mode": "bounded",
+        "paths": [
+          "reports/private/main-pwa-backport-20261213-r1/current-source-pwa-r2/",
+          "scripts/main-local.ps1",
+          "scripts/tests/test-main-pwa-backport-release.ps1"
+        ]
+      },
+      "runtime_evidence": "unverified",
+      "sandbox_mode": "read-only"
+    }
+  ],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "protected",
+    "review": {
+      "accepted": false,
+      "evidence": [],
+      "reviewer_available": true
+    },
+    "review_attempts": [],
+    "review_budget": {
+      "max": null,
+      "target": 1,
+      "used": 0
+    },
+    "review_exhausted": false,
+    "review_policy": "protected-review/1.1.0",
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "software",
+    "assurance_level": "protected",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "team",
+    "fallback": null,
+    "reason": "Owner explicitly requested A03/A16 source changes, A20/A21 regression, A24 Browser acceptance and safe localhost:8000 update; live evidence shows A03 r4 is already deployed at c098, so successor must preserve that active preimage.",
+    "reason_codes": [
+      "explicit_user_request",
+      "existing_V4-04",
+      "existing_V4-11",
+      "live_active_preimage_c098",
+      "protected-review/1.1.0"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [],
+    "review": []
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-13T11:07:32Z",
+    "mode": "team",
+    "revision": 2,
+    "state": "in_progress",
+    "updated_at": "2026-12-13T11:07:32Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "5263aae0-b6e3-4bb9-af99-d62ad38a38bd"
+  },
+  "parent_proof": {
+    "evidence": [],
+    "status": "unverified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "Six locale strings fixed and focused tests pass",
+      "Successor is based on current c098 and binds exact active selector and live image pair",
+      "A24 accepts exact frozen candidate from Browser with deployment_accepted true",
+      "Guarded deploy changes approved frontend tier only; rollback verifies exact c098 pair",
+      "Main Browser checks root/five markets, PWA assets, locale selection, direct route/reload, noindex, errors zero"
+    ],
+    "approval_boundary": "Owner has authorized local Main updates subject to exact A24 approval and guarded release; no QA or Main writes before that gate.",
+    "authority_sources": [
+      "Owner Language Switcher and local Main instructions",
+      "AGENTS.md",
+      "TASK_REGISTER.md existing V4-04/V4-11",
+      "Current accepted c098 selector and transaction",
+      "A22 read-only Main runtime preflight",
+      "A16 frozen 4,804-pair locale audit"
+    ],
+    "constraints": [
+      "Do not replace or orphan current active selector c098",
+      "Rollback must restore exact c098 renderer/nginx, selector and service-worker behavior",
+      "Preserve backend/postgres/redis/worker/scheduler identities and schema 0025",
+      "No Main mutation until exact A24 deployment_accepted verdict and preflight gate",
+      "Keep 138 native-speaker-review items honestly marked preview"
+    ],
+    "goal": "Existing V4-04/V4-11: correct six current-source locale strings and safely succeed active c098 PWA candidate with exact rollback",
+    "in_scope": [
+      "Fix six current locale values with exact callsite semantics",
+      "Build a release successor from active c098 candidate/image pair",
+      "Protected A24 browser review and guarded local Main application-tier release",
+      "Post-release Browser and HTTP smoke"
+    ],
+    "intent": {
+      "constraints": [
+        "Do not replace or orphan current active selector c098",
+        "Rollback must restore exact c098 renderer/nginx, selector and service-worker behavior",
+        "Preserve backend/postgres/redis/worker/scheduler identities and schema 0025",
+        "No Main mutation until exact A24 deployment_accepted verdict and preflight gate",
+        "Keep 138 native-speaker-review items honestly marked preview"
+      ],
+      "goal": "Existing V4-04/V4-11: correct six current-source locale strings and safely succeed active c098 PWA candidate with exact rollback"
+    },
+    "out_of_scope": [
+      "new Task Register row or duplicate requirement",
+      "r8 backport integrated-release-r4 cutover",
+      "DB/schema/provider/order/payment writes",
+      "QA or other project runtime changes",
+      "production/external release"
+    ],
+    "privacy_class": "private",
+    "routing": {
+      "agent_role": "parent_orchestrator",
+      "capabilities": [
+        "i18n_source_fix",
+        "pwa_local_release",
+        "protected_review",
+        "browser_acceptance"
+      ],
+      "classification": "software_engineering",
+      "risk": "local_main_successor_release_and_service_worker_rollback",
+      "workflow": [
+        "source_fix",
+        "focused_tests",
+        "successor_build_from_active_candidate",
+        "parent_verify",
+        "A24_review",
+        "guarded_local_cutover",
+        "runtime_browser_verify"
+      ]
+    }
+  }
+}

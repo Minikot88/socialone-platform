@@ -1,0 +1,204 @@
+{
+  "assignments": [
+    {
+      "backend": "socialone_24_acceptance independent read-only browser candidate review",
+      "focused_verification": [
+        "Recompute candidate SHA-256 and every mapped source/evidence/build hash.",
+        "Inspect actual Before/After Chrome screenshots and 16 viewport measurements; confirm stated origins/modes.",
+        "Review language-switcher source/tests for 14 native names, RTL, keyboard, persistence, 44px target, compact status and close behavior.",
+        "Report ACCEPT/FIX-FIRST/RETHINK scoped to Language Switcher; no Main/QA write or deployment."
+      ],
+      "functional_role": "review",
+      "owner": "vera",
+      "ownership": {
+        "mode": "bounded",
+        "paths": [
+          "reports/private/language-switcher-1213/candidate.json",
+          "reports/private/language-switcher-1213/parent-verification.json",
+          "reports/private/language-switcher-1213/browser-capture.json",
+          "reports/private/language-switcher-1213/browser-interaction.json",
+          "reports/private/language-switcher-1213/responsive-matrix.json",
+          "reports/private/language-switcher-1213/Functional-Acceptance-Matrix.csv",
+          "frontend/src/components/LanguageSwitcher.vue",
+          "frontend/src/styles.css",
+          "frontend/tests/language-switcher.test.ts"
+        ]
+      },
+      "runtime_evidence": "unverified",
+      "sandbox_mode": "read-only"
+    }
+  ],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "protected",
+    "review": {
+      "accepted": true,
+      "evidence": [
+        "reports/private/language-switcher-1213/a24-verdict-r1.json",
+        "reports/private/language-switcher-1213/r2/a24-verdict.json"
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "32f3c575-1698-4a2a-b908-966154e0fa22",
+        "basis": "Independent A24 review of frozen SocialOne language-switcher candidate r1: compact accessible 14-language native-name dropdown; truthful single translation status; 16 real sandboxed Chrome viewport/theme/locale probes; actual route selection, close, RTL and consented preference evidence; exact isolated production build manifest and source/test hashes.",
+        "basis_sha256": "87c243b80c6773a979c44358f8e230f74326999d0400e994817efb9e1ad0ce81",
+        "call_number": 1,
+        "candidate_sha256": "83389360ddc64d7e404bce4364d3b0a674bae4e1d6cc75ab26793632826d2e36",
+        "evidence": [
+          "reports/private/language-switcher-1213/a24-verdict-r1.json"
+        ],
+        "outcome": "fix-first",
+        "policy_version": "protected-review/1.1.0",
+        "reservation_state": "closed",
+        "state": "closed"
+      },
+      {
+        "attempt_id": "a24-language-switcher-r2-20261213",
+        "basis": "Material candidate change after A24 r1 FIX-FIRST: implement roving tabindex and native Tab/Shift+Tab dismissal, add actual Chrome keyboard paths for Tab, Shift+Tab, Escape and Arabic Enter selection, and bind all 92 served JS/CSS assets to the isolated 635-file build. Fresh full frontend 906 tests plus A03/A21 focused checks and A20 responsive review.",
+        "basis_sha256": "e454c988210b42a1dc697ba21576a97669e5d6cd25a7a6d8e180e3882b6992a3",
+        "call_number": 2,
+        "candidate_sha256": "a10951e675885e3e279e0b59154c63f36ca195391384585f40b2dc53b37cafbf",
+        "evidence": [
+          "reports/private/language-switcher-1213/r2/a24-verdict.json"
+        ],
+        "outcome": "accept",
+        "policy_version": "protected-review/1.1.0",
+        "reservation_state": "closed",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": null,
+      "target": 1,
+      "used": 2
+    },
+    "review_exhausted": false,
+    "review_policy": "protected-review/1.1.0",
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "software",
+    "assurance_level": "protected",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "solo-reviewed",
+    "fallback": null,
+    "reason": "User explicitly requested A24 Browser acceptance for the revised Language Switcher; protect exact frozen UI candidate and do not duplicate Task Register requirements.",
+    "reason_codes": [
+      "explicit_user_request",
+      "protected_review/1.1.0",
+      "isolated_browser_evidence"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      "reports/private/language-switcher-1213/candidate.json",
+      "reports/private/language-switcher-1213/parent-verification.json",
+      "reports/private/language-switcher-1213/REPORT.md",
+      "reports/private/language-switcher-1213/Functional-Acceptance-Matrix.csv",
+      "reports/private/language-switcher-1213/r2/candidate.json",
+      "reports/private/language-switcher-1213/r2/parent-verification.json",
+      "reports/private/language-switcher-1213/r2/REPORT.md",
+      "reports/private/language-switcher-1213/r2/Functional-Acceptance-Matrix.csv"
+    ],
+    "review": [
+      "reports/private/language-switcher-1213/a24-verdict-r1.json",
+      "reports/private/language-switcher-1213/r2/a24-verdict.json"
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-13T06:33:43Z",
+    "mode": "solo-reviewed",
+    "revision": 10,
+    "state": "complete",
+    "updated_at": "2026-12-13T06:55:39Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "69234c9c-c800-48d3-86d5-dfa5e45f4f24"
+  },
+  "parent_proof": {
+    "evidence": [
+      "reports/private/language-switcher-1213/r2/candidate.json",
+      "reports/private/language-switcher-1213/r2/parent-verification.json",
+      "reports/private/language-switcher-1213/r2/REPORT.md",
+      "reports/private/language-switcher-1213/r2/Functional-Acceptance-Matrix.csv"
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "Exact candidate/build/source/evidence hashes match",
+      "A24 inspects actual Browser evidence for desktop/mobile, light/dark, Arabic RTL and list scroll",
+      "Reviewer verdict bound to active attempt and exact candidate SHA",
+      "Existing V4-04 remains PARTIAL and Task Register denominator unchanged"
+    ],
+    "approval_boundary": "User authorized local UI development and Main deployment in principle; this review authorizes no runtime mutation. Any deployment still requires project guarded release checks.",
+    "authority_sources": [
+      "User instruction to change Language Switcher and obtain A24 Browser acceptance",
+      "AGENTS.md local-only and protected-review policy",
+      "Existing Task Register V4-04 (no new requirement ID)"
+    ],
+    "constraints": [
+      "Reviewer read-only",
+      "Preserve candidate and all prior review history",
+      "No Main requests beyond captured GET-only Before evidence",
+      "No non-GET browser calls",
+      "Do not claim whole-site translation complete"
+    ],
+    "goal": "V4-04 Language Switcher isolated candidate review and browser acceptance",
+    "in_scope": [
+      "Frozen language-switcher candidate source/test/build integrity",
+      "A20 browser viewport matrix and screenshots",
+      "A21 i18n and focused regression evidence"
+    ],
+    "intent": {
+      "constraints": [
+        "Reviewer read-only",
+        "Preserve candidate and all prior review history",
+        "No Main requests beyond captured GET-only Before evidence",
+        "No non-GET browser calls",
+        "Do not claim whole-site translation complete"
+      ],
+      "goal": "V4-04 Language Switcher isolated candidate review and browser acceptance"
+    },
+    "out_of_scope": [
+      "QA/Main writes or runtime mutation",
+      "Deployment or restart",
+      "Whole-site translation completeness",
+      "Full SocialOne acceptance or closure of V4-04"
+    ],
+    "privacy_class": "internal",
+    "routing": {
+      "agent_role": "parent_orchestrator",
+      "capabilities": [
+        "source_review",
+        "browser_acceptance",
+        "frontend_regression"
+      ],
+      "classification": "software_engineering",
+      "risk": "accessibility_localization_local_release",
+      "workflow": [
+        "freeze_candidate",
+        "parent_verify",
+        "independent_browser_review"
+      ]
+    }
+  }
+}

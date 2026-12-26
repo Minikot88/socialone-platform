@@ -1,0 +1,1 @@
+var e=`请填写此项。`,t=`请输入有效的电子邮件地址。`,n=`请检查输入的值。`,r=`两次输入的密码不一致。`,i=`请至少输入 {count} 个字符。`,a={required:e,email:t,invalid:n,passwordMismatch:r,minimumLength:i};export{a as default,t as email,n as invalid,i as minimumLength,r as passwordMismatch,e as required};

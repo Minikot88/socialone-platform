@@ -1,0 +1,186 @@
+{
+  "assignments": [
+    {
+      "backend": "Native Codex Subagent A24 acceptance role",
+      "focused_verification": [
+        "Independent local cutover verification for running 8000, safety, browser, previous and QA isolation.",
+        "Separate scope from Full Local Acceptance, production and visuals."
+      ],
+      "functional_role": "review",
+      "owner": "vera",
+      "ownership": {
+        "mode": "bounded",
+        "paths": [
+          "reports\\private\\local8000-1212\\candidate.json",
+          "reports\\private\\local8000-1212\\proof.json",
+          "reports\\private\\local8000-1212\\browser2",
+          "reports\\private\\local8000-1212\\runtime-final.log",
+          "reports/private/local8000-1212-client4",
+          "scripts/main-local.ps1"
+        ]
+      },
+      "runtime_evidence": "configured",
+      "sandbox_mode": "read-only"
+    }
+  ],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "protected",
+    "review": {
+      "accepted": true,
+      "evidence": [
+        "A24 FIX_FIRST. Confirm-Previous couples emergency Rollback to QA. Prove that 18014 remains usable when QA is unavailable and keep QA isolation gates for activation.",
+        "84 evidence digests, 592 unique source inputs, 54 files, 3 image IDs, 480 client files, 108 browser assets verified. Fresh 8000 home and readiness 200. Main and rollback storage distinct, no reconciliation differences.",
+        "No visual parity or full functional acceptance. Dataset divergence possible following the snapshot.",
+        "A24 ACCEPT scoped 8000 local cutover only. Verified all 121 proof files and 55 configuration/test hashes. Only launcher change and test added since first review.",
+        "Independent mocked rerun of 3 PowerShell branch cases. Activation rejects failed QA. Emergency rollback works when QA is unavailable and refuses an unhealthy 18014. QA outage simulated only.",
+        "Parent recorded main backup and real stop, preserved 18014 healthy with 8000 closed, then same-image reactivation. All seven services checked and isolated QA, no financial differences.",
+        "Browser3 25 views, 14 languages offered, 108 assets and no errors. A24 fresh 8000 guest homepage and readiness 200 with noindex and fixtures=false. No authenticated writes on 8000. QA client4 verified both roles.",
+        "Full Local remains PARTIAL. Production, visual parity and media release excluded. Original and main snapshots may diverge. Subsequent workspace edits are outside this acceptance."
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "62cac140-3672-426e-9a7b-7fd47bb3e655",
+        "basis": "Owner separately authorizes safe local 8000 activation. New Main and QA identity, live API, exact client, browser, and rollback evidence on 12 Dec 2026.",
+        "basis_sha256": "2c5235f4bdae860e6cf75e8e6f4271ba9054be8ec80dcfa3fd78666c9f843830",
+        "candidate_sha256": "ef666208f095ad12d7eb5771f1d7d6bacecf46fee2ddc726850f9b8b99ca15a7",
+        "evidence": [
+          "A24 FIX_FIRST. Confirm-Previous couples emergency Rollback to QA. Prove that 18014 remains usable when QA is unavailable and keep QA isolation gates for activation.",
+          "84 evidence digests, 592 unique source inputs, 54 files, 3 image IDs, 480 client files, 108 browser assets verified. Fresh 8000 home and readiness 200. Main and rollback storage distinct, no reconciliation differences.",
+          "No visual parity or full functional acceptance. Dataset divergence possible following the snapshot."
+        ],
+        "outcome": "fix-first",
+        "state": "closed"
+      },
+      {
+        "attempt_id": "942fbe99-a447-49f3-a580-c165a83c9be1",
+        "basis": "A24 fix-first remediation. Split QA from emergency rollback. Simulated unavailable QA and unavailable rollback checks, real backup, rollback, reactivation, seven service checks and Chrome rerun on same image IDs.",
+        "basis_sha256": "fa89c4da735952eea0d14fc87e2ca68bcd59aa58b9cc449d92725c31434adff8",
+        "candidate_sha256": "5ea8248b12b27dac1c8d287e6a22a512fd45b6c6fd81fe55a77c914dbb25b281",
+        "evidence": [
+          "A24 ACCEPT scoped 8000 local cutover only. Verified all 121 proof files and 55 configuration/test hashes. Only launcher change and test added since first review.",
+          "Independent mocked rerun of 3 PowerShell branch cases. Activation rejects failed QA. Emergency rollback works when QA is unavailable and refuses an unhealthy 18014. QA outage simulated only.",
+          "Parent recorded main backup and real stop, preserved 18014 healthy with 8000 closed, then same-image reactivation. All seven services checked and isolated QA, no financial differences.",
+          "Browser3 25 views, 14 languages offered, 108 assets and no errors. A24 fresh 8000 guest homepage and readiness 200 with noindex and fixtures=false. No authenticated writes on 8000. QA client4 verified both roles.",
+          "Full Local remains PARTIAL. Production, visual parity and media release excluded. Original and main snapshots may diverge. Subsequent workspace edits are outside this acceptance."
+        ],
+        "outcome": "accept",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": null,
+      "target": 1,
+      "used": 2
+    },
+    "review_exhausted": false,
+    "review_policy": "protected-review/1.1.0",
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "software",
+    "assurance_level": "protected",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "team",
+    "fallback": null,
+    "reason": "Owner separately authorizes safe local 8000 activation. New Main and QA identity, live API, exact client, browser, and rollback evidence on 12 Dec 2026.",
+    "reason_codes": [
+      "owner_authorized_team",
+      "protected-review/1.1.0",
+      "exact-candidate-review"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      "reports\\private\\local8000-1212\\proof.json SHA256 2c5235f4bdae860e6cf75e8e6f4271ba9054be8ec80dcfa3fd78666c9f843830",
+      "reports\\private\\local8000-1212\\proof2.json SHA256 fa89c4da735952eea0d14fc87e2ca68bcd59aa58b9cc449d92725c31434adff8"
+    ],
+    "review": [
+      "A24 FIX_FIRST. Confirm-Previous couples emergency Rollback to QA. Prove that 18014 remains usable when QA is unavailable and keep QA isolation gates for activation.",
+      "84 evidence digests, 592 unique source inputs, 54 files, 3 image IDs, 480 client files, 108 browser assets verified. Fresh 8000 home and readiness 200. Main and rollback storage distinct, no reconciliation differences.",
+      "No visual parity or full functional acceptance. Dataset divergence possible following the snapshot.",
+      "A24 ACCEPT scoped 8000 local cutover only. Verified all 121 proof files and 55 configuration/test hashes. Only launcher change and test added since first review.",
+      "Independent mocked rerun of 3 PowerShell branch cases. Activation rejects failed QA. Emergency rollback works when QA is unavailable and refuses an unhealthy 18014. QA outage simulated only.",
+      "Parent recorded main backup and real stop, preserved 18014 healthy with 8000 closed, then same-image reactivation. All seven services checked and isolated QA, no financial differences.",
+      "Browser3 25 views, 14 languages offered, 108 assets and no errors. A24 fresh 8000 guest homepage and readiness 200 with noindex and fixtures=false. No authenticated writes on 8000. QA client4 verified both roles.",
+      "Full Local remains PARTIAL. Production, visual parity and media release excluded. Original and main snapshots may diverge. Subsequent workspace edits are outside this acceptance."
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-12T08:25:31Z",
+    "mode": "team",
+    "revision": 10,
+    "state": "complete",
+    "updated_at": "2026-12-12T08:33:33Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "300b543d-e8de-4b29-a669-bfe711b0ce5f"
+  },
+  "parent_proof": {
+    "evidence": [
+      "reports\\private\\local8000-1212\\proof2.json SHA256 fa89c4da735952eea0d14fc87e2ca68bcd59aa58b9cc449d92725c31434adff8"
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "Independent SHA verification and review of local cutover and remaining acceptance gates"
+    ],
+    "approval_boundary": "Read-only local source and Browser review; no database, provider, payment, production, or deployment action",
+    "authority_sources": [
+      "SOCIALONE_MASTER_V4.md",
+      "TASK_REGISTER.md",
+      "Owner P0 localhost 8000 activation superseding previous port hold 12 Dec 2026",
+      ".kimmizo\\runtime\\tasks\\5921e73e-d456-4845-ab4a-cfd79d3026cd\\history.jsonl SHA256 aa6d7b576cd42433d2d68ae60643aa3affe3f5e94a17f7d8cc11e26a4f9c3d79"
+    ],
+    "constraints": [
+      "Read-only review by A24. Original source and database must be preserved."
+    ],
+    "goal": "Review local 8000 runtime cutover independent of Full Local Acceptance",
+    "in_scope": [
+      "Read-only verification of local 8000 candidate, 18014 rollback and 18015 isolation evidence"
+    ],
+    "intent": {
+      "constraints": [
+        "Read-only review by A24. Original source and database must be preserved."
+      ],
+      "goal": "Review local 8000 runtime cutover independent of Full Local Acceptance"
+    },
+    "out_of_scope": [
+      "External actions, writes, provider orders, payments, production, full acceptance"
+    ],
+    "privacy_class": "internal",
+    "routing": {
+      "agent_role": "independent_acceptance_reviewer",
+      "capabilities": [
+        "source_review",
+        "browser_visual_acceptance",
+        "local_verification"
+      ],
+      "classification": "software_engineering",
+      "risk": "financial_and_private_data_local",
+      "workflow": [
+        "review",
+        "verify"
+      ]
+    }
+  }
+}

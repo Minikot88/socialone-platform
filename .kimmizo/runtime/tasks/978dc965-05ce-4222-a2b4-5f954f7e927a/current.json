@@ -1,0 +1,169 @@
+{
+  "assignments": [
+    {
+      "backend": "SocialOne A24 independent acceptance",
+      "focused_verification": [
+        "Inspect new database regression evidence on prior integrated candidate."
+      ],
+      "functional_role": "review",
+      "owner": "vera",
+      "ownership": {
+        "mode": "bounded",
+        "paths": [
+          "D:\\git\\socialone-platform\\reports\\private\\functional-1212-db",
+          "scripts/qa",
+          "frontend",
+          "backend"
+        ]
+      },
+      "runtime_evidence": "configured",
+      "sandbox_mode": "read-only"
+    },
+    {
+      "backend": "SocialOne A07, A09 and coordinator for isolated PostgreSQL evidence",
+      "focused_verification": [
+        "Owner tests and QA 18015; Main GET only"
+      ],
+      "functional_role": "produce",
+      "owner": "arin",
+      "ownership": {
+        "mode": "bounded",
+        "paths": [
+          "backend/tests/test_reservation_choice_retry.py",
+          "backend/tests/test_concurrent_shop_refund.py",
+          "D:\\git\\socialone-platform\\reports\\private\\functional-1212-db"
+        ]
+      },
+      "runtime_evidence": "observed",
+      "sandbox_mode": "workspace-write"
+    }
+  ],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "protected",
+    "review": {
+      "accepted": true,
+      "evidence": [
+        "reports\\private\\functional-1212-db\\verdict.json",
+        "reports\\private\\functional-1212-db\\proof.json",
+        "A24 accepted supplementary evidence only. Full functional and local remain PARTIAL."
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "fa10f384-f02c-4939-ad21-251d6e9cb1cd",
+        "basis": "Follow-up evidence for the same functional goal after scoped acceptance a53018e6. Review new PostgreSQL tests of cart retries and concurrent refunds on local 0025. No application changes from this follow-up.",
+        "basis_sha256": "5863f1682044f3e8ac714e58ea0a25c1e2a5f4e5577c1ae2cc9e85c977f510bb",
+        "candidate_sha256": "79f72572606904bd005ea3e923fe907fb135c79d5e49cec16d7c21e9c9ba9fd1",
+        "evidence": [
+          "reports\\private\\functional-1212-db\\verdict.json",
+          "reports\\private\\functional-1212-db\\proof.json",
+          "A24 accepted supplementary evidence only. Full functional and local remain PARTIAL."
+        ],
+        "outcome": "accept",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": null,
+      "target": 1,
+      "used": 1
+    },
+    "review_exhausted": false,
+    "review_policy": "protected-review/1.1.0",
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "software",
+    "assurance_level": "protected",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "team",
+    "fallback": null,
+    "reason": "role_first_assignment",
+    "reason_codes": [
+      "role_first_assignment",
+      "adapter:software"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      "D:\\git\\socialone-platform\\reports\\private\\functional-1212-db\\proof.json",
+      "D:\\git\\socialone-platform\\reports\\private\\functional-1212-db\\candidate.json"
+    ],
+    "review": [
+      "reports\\private\\functional-1212-db\\verdict.json",
+      "reports\\private\\functional-1212-db\\proof.json",
+      "A24 accepted supplementary evidence only. Full functional and local remain PARTIAL."
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-12T12:26:30Z",
+    "mode": "team",
+    "revision": 6,
+    "state": "complete",
+    "updated_at": "2026-12-12T12:36:49Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "978dc965-05ce-4222-a2b4-5f954f7e927a"
+  },
+  "parent_proof": {
+    "evidence": [
+      "D:\\git\\socialone-platform\\reports\\private\\functional-1212-db\\proof.json",
+      "D:\\git\\socialone-platform\\reports\\private\\functional-1212-db\\candidate.json"
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "Evidence matrix and A24"
+    ],
+    "approval_boundary": "QA only and Main read only smoke",
+    "authority_sources": [
+      "TASK_REGISTER.md",
+      "AGENTS.md",
+      "Owner functional completeness request 2026-12-12",
+      ".kimmizo\\runtime\\tasks\\562830f9-b583-4a33-a3cf-3bf794c4add2\\history.jsonl sha256:2ddd5bc0ace8e9f90ace1ecb14fe01fec1df96489b07a141e36a3e04a24d6836"
+    ],
+    "constraints": [
+      "Local only"
+    ],
+    "goal": "Team SocialOne functional completeness audit remediation and independent QA acceptance",
+    "in_scope": [
+      "QA 18015"
+    ],
+    "intent": {
+      "constraints": [
+        "Local only"
+      ],
+      "goal": "Team SocialOne functional completeness audit remediation and independent QA acceptance"
+    },
+    "out_of_scope": [
+      "Main writes and external services"
+    ],
+    "privacy_class": "private",
+    "routing": {
+      "agent_role": "explorer",
+      "capabilities": [],
+      "classification": "software",
+      "risk": "high",
+      "workflow": []
+    }
+  }
+}

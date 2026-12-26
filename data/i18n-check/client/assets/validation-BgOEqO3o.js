@@ -1,0 +1,1 @@
+var e=`Renseignez ce champ.`,t=`Saisissez une adresse e-mail valide.`,n=`Vérifiez la valeur saisie.`,r=`Les mots de passe ne correspondent pas.`,i=`Saisissez au moins {count} caractères.`,a={required:e,email:t,invalid:n,passwordMismatch:r,minimumLength:i};export{a as default,t as email,n as invalid,i as minimumLength,r as passwordMismatch,e as required};

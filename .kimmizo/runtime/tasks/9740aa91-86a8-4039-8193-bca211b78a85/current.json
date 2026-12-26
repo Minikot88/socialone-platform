@@ -1,0 +1,160 @@
+{
+  "assignments": [
+    {
+      "backend": "Native Codex Subagent A24 acceptance role",
+      "focused_verification": [
+        "Independent QA implementation review. Review new QA buyer evidence and exclusions only.",
+        "Separate scope from Full Local Acceptance, production and visuals."
+      ],
+      "functional_role": "review",
+      "owner": "vera",
+      "ownership": {
+        "mode": "bounded",
+        "paths": [
+          "reports\\private\\statement-1212\\candidate4.json",
+          "reports\\private\\statement-1212\\proof4.json",
+          "reports\\private\\statement-1212\\pages-4",
+          "reports\\private\\statement-1212\\main-8000\\browser\\result.json",
+          "reports/private/statement-1212-chrome4",
+          "reports/private/control-pg9/summary.json"
+        ]
+      },
+      "runtime_evidence": "configured",
+      "sandbox_mode": "read-only"
+    }
+  ],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "protected",
+    "review": {
+      "accepted": true,
+      "evidence": [
+        "A24 ACCEPT limited to buyer statements on QA. Reserved digests verified, 128 receipts, 9 build inputs, 20 changed paths, 1101 frozen files, 628 client files and all 1034 shared hashes including new tests matched.",
+        "QA simulated Chrome order/payment/wallet 25+1 rows and CSV filters. PostgreSQL rollback tests check four categories and two synthetic buyers. SMTP stub reset and revocation of two sessions. 34 empty-listing visits in 14 locales, six screenshots inspected. Vue 689, PG 1130 plus 39 subtests, backend 89.59%, financial branches 97.91%, ledger delta 0.",
+        "Earlier isolated A/B median LCP 3.005 s misses target. Excludes localized published content, actual email delivery, Main, rollback, visual/Control Center as a whole, merchants, full system and deployment."
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "c68b4ef7-b380-43e6-baa5-1b33b9607f9d",
+        "basis": "After buyer 8e1c9804 accepted. New populated transaction histories/CSV, SMTP failure and retry regression, 14-locale published-page headings, controls and redirects, integrated RC4 browser and PostgreSQL evidence.",
+        "basis_sha256": "619621427fe9d630e2179b0c87675fb5ddf24132834910dd1c028821ff02d877",
+        "candidate_sha256": "972fd86d18acf1c74b3c3464217452c47f7c19b7ffd754b6e5e260bfe694b085",
+        "evidence": [
+          "A24 ACCEPT limited to buyer statements on QA. Reserved digests verified, 128 receipts, 9 build inputs, 20 changed paths, 1101 frozen files, 628 client files and all 1034 shared hashes including new tests matched.",
+          "QA simulated Chrome order/payment/wallet 25+1 rows and CSV filters. PostgreSQL rollback tests check four categories and two synthetic buyers. SMTP stub reset and revocation of two sessions. 34 empty-listing visits in 14 locales, six screenshots inspected. Vue 689, PG 1130 plus 39 subtests, backend 89.59%, financial branches 97.91%, ledger delta 0.",
+          "Earlier isolated A/B median LCP 3.005 s misses target. Excludes localized published content, actual email delivery, Main, rollback, visual/Control Center as a whole, merchants, full system and deployment."
+        ],
+        "outcome": "accept",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": null,
+      "target": 1,
+      "used": 1
+    },
+    "review_exhausted": false,
+    "review_policy": "protected-review/1.1.0",
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "software",
+    "assurance_level": "protected",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "team",
+    "fallback": null,
+    "reason": "After buyer 8e1c9804 accepted. New populated transaction histories/CSV, SMTP failure and retry regression, 14-locale published-page headings, controls and redirects, integrated RC4 browser and PostgreSQL evidence.",
+    "reason_codes": [
+      "owner_authorized_team",
+      "protected-review/1.1.0",
+      "exact-candidate-review"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      "reports\\private\\statement-1212\\proof4.json SHA256 619621427fe9d630e2179b0c87675fb5ddf24132834910dd1c028821ff02d877"
+    ],
+    "review": [
+      "A24 ACCEPT limited to buyer statements on QA. Reserved digests verified, 128 receipts, 9 build inputs, 20 changed paths, 1101 frozen files, 628 client files and all 1034 shared hashes including new tests matched.",
+      "QA simulated Chrome order/payment/wallet 25+1 rows and CSV filters. PostgreSQL rollback tests check four categories and two synthetic buyers. SMTP stub reset and revocation of two sessions. 34 empty-listing visits in 14 locales, six screenshots inspected. Vue 689, PG 1130 plus 39 subtests, backend 89.59%, financial branches 97.91%, ledger delta 0.",
+      "Earlier isolated A/B median LCP 3.005 s misses target. Excludes localized published content, actual email delivery, Main, rollback, visual/Control Center as a whole, merchants, full system and deployment."
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-12T13:58:45Z",
+    "mode": "team",
+    "revision": 6,
+    "state": "complete",
+    "updated_at": "2026-12-12T14:00:38Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "9740aa91-86a8-4039-8193-bca211b78a85"
+  },
+  "parent_proof": {
+    "evidence": [
+      "reports\\private\\statement-1212\\proof4.json SHA256 619621427fe9d630e2179b0c87675fb5ddf24132834910dd1c028821ff02d877"
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "Independent SHA and evidence verification of QA implementation, visual and outstanding gates"
+    ],
+    "approval_boundary": "Read-only local source and Browser review; no database, provider, payment, production, or deployment action",
+    "authority_sources": [
+      "SOCIALONE_MASTER_V4.md",
+      "TASK_REGISTER.md",
+      "Owner 12 Dec 2026 implementation and closure instruction",
+      ".kimmizo\\runtime\\tasks\\b66baf4a-3809-4f60-907f-4dda3229ed50\\history.jsonl SHA256 4b5ccf252161242eedd7671a6b8a63d9515ab63c717520bc8932b86d96a80ca6"
+    ],
+    "constraints": [
+      "Read-only review by A24. Original source and database must be preserved."
+    ],
+    "goal": "Review scoped QA 0027 buyer statements, recovery and published pages on RC4",
+    "in_scope": [
+      "Read-only verification of 18015 delivered QA, QA recovery, localized shell, customer statements and implementation claims vs live gaps"
+    ],
+    "intent": {
+      "constraints": [
+        "Read-only review by A24. Original source and database must be preserved."
+      ],
+      "goal": "Review scoped QA 0027 buyer statements, recovery and published pages on RC4"
+    },
+    "out_of_scope": [
+      "External actions, writes, provider orders, payments, production, full acceptance"
+    ],
+    "privacy_class": "internal",
+    "routing": {
+      "agent_role": "independent_acceptance_reviewer",
+      "capabilities": [
+        "source_review",
+        "browser_visual_acceptance",
+        "local_verification"
+      ],
+      "classification": "software_engineering",
+      "risk": "financial_and_private_data_local",
+      "workflow": [
+        "review",
+        "verify"
+      ]
+    }
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "assignments": [
+    {
+      "backend": "Native Codex Subagent A24 acceptance role",
+      "focused_verification": [
+        "Independent QA implementation review. Review six visual comparisons and remaining gates separately.",
+        "Separate scope from Full Local Acceptance, production and visuals."
+      ],
+      "functional_role": "review",
+      "owner": "vera",
+      "ownership": {
+        "mode": "bounded",
+        "paths": [
+          "reports\\private\\sku-1212\\candidate.json",
+          "reports\\private\\sku-1212\\proof.json",
+          "reports\\private\\sku-1212\\visual1",
+          "reports\\private\\sku-1212\\live-monitor.log",
+          "reports/private/sku-1212-chrome1",
+          "tests/e2e/qa_shop_view.py"
+        ]
+      },
+      "runtime_evidence": "configured",
+      "sandbox_mode": "read-only"
+    }
+  ],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "protected",
+    "review": {
+      "accepted": true,
+      "evidence": [
+        "A24 independent ACCEPT isolated 18015 QA only. SHA dc40d5c83d1c5ed3ad64154dac59a1cb83ec3ac05b9894983512b85e0f89f2b1 basis 29ea91a2abe1be164e1820c74bf149b8574677d543eb851186e6c42910187ae4. 7 inputs, 19 in-scope files, 613 frozen files, 91 evidence, 18 visual sources, 855 archive members and 484 client digests verified. Later edits excluded.",
+        "Chrome direct/reload shop ticket isolation in Thai light at 320 390 768 1024 1440, twelve keyboard steps per phase, CLS under 0.001, no ordinary guest disclosure. QA-only mutex, provider/charge off, ledger differences zero.",
+        "1073 PostgreSQL +39 subtests, 646 Vitest and 109 ops. Application 90.52%, backend 90.30%, financial branches 97.91% and expanded 98.40%.",
+        "Visual PARTIAL after six direct comparisons. Hero and UID/package/payment sequence, social selector/filters/density and zero published offers, Game Accounts filters/cards/contact controls differ. Shared 9593 lab LCP mobile games 3.28s diagnostic only. No field INP, 44 CLS unavailable. Manual ASVS/WCAG, merchant, rights, full flows and full rollback not accepted. No main or production verdict."
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "a575be45-243e-44d3-84d2-e09e28adb81c",
+        "basis": "New ticket-scoped draft shop SKU, responsive checks, sanitizer, QA mutex, game preload support, verified QA API and frozen browser client after previous 68f2c068 QA integrity decision.",
+        "basis_sha256": "29ea91a2abe1be164e1820c74bf149b8574677d543eb851186e6c42910187ae4",
+        "candidate_sha256": "dc40d5c83d1c5ed3ad64154dac59a1cb83ec3ac05b9894983512b85e0f89f2b1",
+        "evidence": [
+          "A24 independent ACCEPT isolated 18015 QA only. SHA dc40d5c83d1c5ed3ad64154dac59a1cb83ec3ac05b9894983512b85e0f89f2b1 basis 29ea91a2abe1be164e1820c74bf149b8574677d543eb851186e6c42910187ae4. 7 inputs, 19 in-scope files, 613 frozen files, 91 evidence, 18 visual sources, 855 archive members and 484 client digests verified. Later edits excluded.",
+          "Chrome direct/reload shop ticket isolation in Thai light at 320 390 768 1024 1440, twelve keyboard steps per phase, CLS under 0.001, no ordinary guest disclosure. QA-only mutex, provider/charge off, ledger differences zero.",
+          "1073 PostgreSQL +39 subtests, 646 Vitest and 109 ops. Application 90.52%, backend 90.30%, financial branches 97.91% and expanded 98.40%.",
+          "Visual PARTIAL after six direct comparisons. Hero and UID/package/payment sequence, social selector/filters/density and zero published offers, Game Accounts filters/cards/contact controls differ. Shared 9593 lab LCP mobile games 3.28s diagnostic only. No field INP, 44 CLS unavailable. Manual ASVS/WCAG, merchant, rights, full flows and full rollback not accepted. No main or production verdict."
+        ],
+        "outcome": "accept",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": null,
+      "target": 1,
+      "used": 1
+    },
+    "review_exhausted": false,
+    "review_policy": "protected-review/1.1.0",
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "software",
+    "assurance_level": "protected",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "team",
+    "fallback": null,
+    "reason": "New ticket-scoped draft shop SKU, responsive checks, sanitizer, QA mutex, game preload support, verified QA API and frozen browser client after previous 68f2c068 QA integrity decision.",
+    "reason_codes": [
+      "owner_authorized_team",
+      "protected-review/1.1.0",
+      "exact-candidate-review"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      "reports\\private\\sku-1212\\proof.json SHA256 29ea91a2abe1be164e1820c74bf149b8574677d543eb851186e6c42910187ae4"
+    ],
+    "review": [
+      "A24 independent ACCEPT isolated 18015 QA only. SHA dc40d5c83d1c5ed3ad64154dac59a1cb83ec3ac05b9894983512b85e0f89f2b1 basis 29ea91a2abe1be164e1820c74bf149b8574677d543eb851186e6c42910187ae4. 7 inputs, 19 in-scope files, 613 frozen files, 91 evidence, 18 visual sources, 855 archive members and 484 client digests verified. Later edits excluded.",
+      "Chrome direct/reload shop ticket isolation in Thai light at 320 390 768 1024 1440, twelve keyboard steps per phase, CLS under 0.001, no ordinary guest disclosure. QA-only mutex, provider/charge off, ledger differences zero.",
+      "1073 PostgreSQL +39 subtests, 646 Vitest and 109 ops. Application 90.52%, backend 90.30%, financial branches 97.91% and expanded 98.40%.",
+      "Visual PARTIAL after six direct comparisons. Hero and UID/package/payment sequence, social selector/filters/density and zero published offers, Game Accounts filters/cards/contact controls differ. Shared 9593 lab LCP mobile games 3.28s diagnostic only. No field INP, 44 CLS unavailable. Manual ASVS/WCAG, merchant, rights, full flows and full rollback not accepted. No main or production verdict."
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-12T11:46:35Z",
+    "mode": "team",
+    "revision": 6,
+    "state": "complete",
+    "updated_at": "2026-12-12T11:49:46Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "881af0f0-3c87-4c96-9fe8-833803f5e3c7"
+  },
+  "parent_proof": {
+    "evidence": [
+      "reports\\private\\sku-1212\\proof.json SHA256 29ea91a2abe1be164e1820c74bf149b8574677d543eb851186e6c42910187ae4"
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "Independent SHA and evidence verification of QA implementation, visual and outstanding gates"
+    ],
+    "approval_boundary": "Read-only local source and Browser review; no database, provider, payment, production, or deployment action",
+    "authority_sources": [
+      "SOCIALONE_MASTER_V4.md",
+      "TASK_REGISTER.md",
+      "Owner 12 Dec 2026 implementation and closure instruction",
+      ".kimmizo\\runtime\\tasks\\9032a7b2-889f-424d-a0a2-ebb4f995abb3\\history.jsonl SHA256 fecd64cae0f3bd013f6eb830358bfab481647d70930a7e8337f8a81d9f51e296"
+    ],
+    "constraints": [
+      "Read-only review by A24. Original source and database must be preserved."
+    ],
+    "goal": "Review SocialOne draft SKU QA isolation, responsive and launcher guards in isolated QA 0025",
+    "in_scope": [
+      "Read-only verification of 18015 delivered QA, staged images, guest visuals, implementation claims vs full/live gaps"
+    ],
+    "intent": {
+      "constraints": [
+        "Read-only review by A24. Original source and database must be preserved."
+      ],
+      "goal": "Review SocialOne draft SKU QA isolation, responsive and launcher guards in isolated QA 0025"
+    },
+    "out_of_scope": [
+      "External actions, writes, provider orders, payments, production, full acceptance"
+    ],
+    "privacy_class": "internal",
+    "routing": {
+      "agent_role": "independent_acceptance_reviewer",
+      "capabilities": [
+        "source_review",
+        "browser_visual_acceptance",
+        "local_verification"
+      ],
+      "classification": "software_engineering",
+      "risk": "financial_and_private_data_local",
+      "workflow": [
+        "review",
+        "verify"
+      ]
+    }
+  }
+}

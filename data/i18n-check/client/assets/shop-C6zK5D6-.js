@@ -1,0 +1,1 @@
+var e=`Mã đổi thưởng`,t=`Khóa trò chơi`,n=`Thẻ quà tặng`,r={categoriesRedeem:e,categoriesLicense:t,categoriesGift:n};export{n as categoriesGift,t as categoriesLicense,e as categoriesRedeem,r as default};

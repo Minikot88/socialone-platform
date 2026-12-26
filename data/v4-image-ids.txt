@@ -1,0 +1,4 @@
+socialone-v4-test-backend:0.4.0 sha256:245955409a2363ea03ab47eef9d981bba8629bb292093ab00481135b2be031c8
+socialone-v4-test-nginx:0.4.0 sha256:70d6ecbbb0ad3e1074bccadcaed5e430f87cc61c45d650ad54281e9fbe34e9e6
+socialone-v4-test-postgres:17.12 sha256:b8a6ab14ee909165dd2a34eef3e70d46e5ade6892d054893412bbdfc91a34c6d
+socialone-v4-test-redis:8.8.6 sha256:a786ca7e4e23d74e01a898b52146ae125a2471d6baa9bfadba4e42d7e2bcf713

@@ -1,0 +1,161 @@
+{
+  "assignments": [
+    {
+      "backend": "gpt-6.2-sol",
+      "focused_verification": [],
+      "functional_role": "produce",
+      "owner": "arin",
+      "ownership": {
+        "mode": "bounded",
+        "paths": []
+      },
+      "runtime_evidence": "configured",
+      "sandbox_mode": "workspace-write"
+    },
+    {
+      "backend": "gpt-6.2-sol",
+      "focused_verification": [],
+      "functional_role": "review",
+      "owner": "vera",
+      "ownership": {
+        "mode": "bounded",
+        "paths": []
+      },
+      "runtime_evidence": "configured",
+      "sandbox_mode": "read-only"
+    }
+  ],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "reviewed",
+    "review": {
+      "accepted": true,
+      "evidence": [
+        "reports/private/agents/goal-p0-r2-review.json#sha256=987f44bf37c70e749aebae17c442e03c6016f89e48e21459b6424d11c77c4423",
+        "reports/private/agents/goal-p0-r3-review.json#sha256=a2f1513b078f646d22a2f08649e1c79776f1ccb206343ae4c6321344b0d1969c"
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "672c4509-e6d7-479e-9bb4-a56e2251c86e",
+        "evidence": [
+          "reports/private/agents/goal-p0-r2-review.json#sha256=987f44bf37c70e749aebae17c442e03c6016f89e48e21459b6424d11c77c4423"
+        ],
+        "outcome": "fix-first",
+        "state": "closed"
+      },
+      {
+        "attempt_id": "b86a89da-3af3-43b4-b537-90cb1478b4ab",
+        "evidence": [
+          "reports/private/agents/goal-p0-r3-review.json#sha256=a2f1513b078f646d22a2f08649e1c79776f1ccb206343ae4c6321344b0d1969c"
+        ],
+        "outcome": "accept",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": 2,
+      "target": 1,
+      "used": 2
+    },
+    "review_exhausted": false,
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "software",
+    "assurance_level": "reviewed",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "team",
+    "fallback": null,
+    "reason": "role_first_assignment",
+    "reason_codes": [
+      "role_first_assignment",
+      "adapter:software"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      "reports/private/agents/goal-p0-r2-parent-verification.json#sha256=8fdb58cc6713ebdc404937c63f20bb2d1460a3255f1d8bb0da4d83ad4435a4b7",
+      "reports/private/agents/goal-p0-r3-parent-verification.json#sha256=6af1c96319e05a325e5d4dfa7773f3297e13854b59c669a46930c8da031c64bb"
+    ],
+    "review": [
+      "reports/private/agents/goal-p0-r2-review.json#sha256=987f44bf37c70e749aebae17c442e03c6016f89e48e21459b6424d11c77c4423",
+      "reports/private/agents/goal-p0-r3-review.json#sha256=a2f1513b078f646d22a2f08649e1c79776f1ccb206343ae4c6321344b0d1969c"
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-11T05:34:57Z",
+    "mode": "team",
+    "revision": 10,
+    "state": "complete",
+    "updated_at": "2026-12-11T05:59:18Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "0b9d71ca-85c5-48aa-a6f9-794aca54de3c"
+  },
+  "parent_proof": {
+    "evidence": [
+      "reports/private/agents/goal-p0-r3-parent-verification.json#sha256=6af1c96319e05a325e5d4dfa7773f3297e13854b59c669a46930c8da031c64bb"
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "Exact source candidate and independent A24 review on actual browser render"
+    ],
+    "approval_boundary": "local code and isolated QA",
+    "authority_sources": [
+      "AGENTS.md",
+      "TASK_REGISTER.md",
+      "SOCIALONE_APPROVED_VISUAL_REFERENCE/README.md"
+    ],
+    "constraints": [
+      "Use original approved references 01 to 05 and the explicitly rejected 00 baseline",
+      "No unlicensed game imagery"
+    ],
+    "goal": "SocialOne P0 strict UI realization and independent screenshot comparison on isolated QA",
+    "in_scope": [
+      "V4-04 and MKT-02 visual and navigation candidate",
+      "V4-10 and MKT-11 isolated verification"
+    ],
+    "intent": {
+      "constraints": [
+        "Use original approved references 01 to 05 and the explicitly rejected 00 baseline",
+        "No unlicensed game imagery"
+      ],
+      "goal": "SocialOne P0 strict UI realization and independent screenshot comparison on isolated QA"
+    },
+    "out_of_scope": [
+      "18014 write or runtime replacement",
+      "real merchant/provider transactions",
+      "production, 8000 and Final Master"
+    ],
+    "privacy_class": "internal",
+    "routing": {
+      "agent_role": "implementer",
+      "capabilities": [
+        "browser"
+      ],
+      "classification": "feature",
+      "risk": "high",
+      "workflow": []
+    }
+  }
+}

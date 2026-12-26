@@ -1,0 +1,1 @@
+var e=`Knowledge base`,t=`Game guides`,n=`Payment guides`,r=`Search questions or guides`,i=`No matching answers`,a={"002":`Help center`,"003":`Steps`,"006":`More articles`,"007":`Contact support`,knowledge:e,gameGuides:t,paymentGuides:n,search:r,noResults:i};export{a as default,t as gameGuides,e as knowledge,i as noResults,n as paymentGuides,r as search};

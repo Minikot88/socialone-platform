@@ -1,0 +1,196 @@
+{
+  "assignments": [
+    {
+      "backend": "socialone_22_recovery custom agent",
+      "focused_verification": [
+        "PowerShell parse and static path/selector guards",
+        "isolated deploy, auto-rollback, manual retirement rollback and interrupted pending-lock failure injection in a unique temporary root",
+        "recompute exact candidate/source/image hashes",
+        "no Main or QA calls"
+      ],
+      "functional_role": "produce",
+      "owner": "arin",
+      "ownership": {
+        "mode": "bounded",
+        "paths": [
+          "scripts/main-local.ps1",
+          "scripts/tests/test-main-pwa-backport-release.ps1",
+          "reports/private/main-pwa-backport-20261213-r1/compose and release evidence"
+        ]
+      },
+      "runtime_evidence": "unverified",
+      "sandbox_mode": "workspace-write"
+    }
+  ],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "protected",
+    "review": {
+      "accepted": true,
+      "evidence": [
+        "reports/private/main-pwa-backport-20261213-r1/a24-release-verdict.json"
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "d58b7e36-bf59-48a8-ba1f-d21d542bd574",
+        "basis": "New isolated active/retirement Docker image HTTP smoke and exact frozen image pair after the earlier source-only PWA review. The candidate now binds 21 evidence files and verified hashes; this review evaluates source/image/rollback guard integrity only. It does not authorize Main cutover; all Main PWA HTTP paths remain known 404 until an independently accepted candidate is released.",
+        "basis_sha256": "399402140b9c5cf82a8c34525186e2b1ec69703109aedad93b7d1b9e48e427f3",
+        "call_number": 1,
+        "candidate_sha256": "f368e647569040dd1d0f590f66bba3e69751249cc50b0f4a5f4047a685ef2560",
+        "evidence": [
+          "reports/private/main-pwa-backport-20261213-r1/a24-release-verdict.json"
+        ],
+        "outcome": "accept",
+        "policy_version": "protected-review/1.1.0",
+        "reservation_state": "closed",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": null,
+      "target": 1,
+      "used": 1
+    },
+    "review_exhausted": false,
+    "review_policy": "protected-review/1.1.0",
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "software",
+    "assurance_level": "protected",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "team",
+    "fallback": null,
+    "reason": "Owner explicitly requested A22/A24-led local runtime recovery and PWA acceptance; exact r8 successor requires a protected rollback transaction.",
+    "reason_codes": [
+      "explicit_user_request",
+      "existing_requirement_V4-11",
+      "material_runtime_candidate",
+      "protected-review/1.1.0"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      "reports/private/main-pwa-backport-20261213-r1/release-candidate.json",
+      "reports/private/main-pwa-backport-20261213-r1/parent-verification-r1.json",
+      "reports/private/main-pwa-backport-20261213-r1/A22-ISOLATED-RELEASE-HANDOFF.md",
+      "reports/private/main-pwa-backport-20261213-r1/REPORT.md",
+      "reports/private/main-pwa-backport-20261213-r1/isolated-image-http.json",
+      "reports/private/main-pwa-backport-20261213-r1/review-basis-r1.json"
+    ],
+    "review": [
+      "reports/private/main-pwa-backport-20261213-r1/a24-release-verdict.json"
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-13T08:58:34Z",
+    "mode": "team",
+    "revision": 6,
+    "state": "complete",
+    "updated_at": "2026-12-13T09:38:07Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "0d4f3c76-1854-4143-8d89-dcc53d68c97c"
+  },
+  "parent_proof": {
+    "evidence": [
+      "reports/private/main-pwa-backport-20261213-r1/release-candidate.json",
+      "reports/private/main-pwa-backport-20261213-r1/parent-verification-r1.json",
+      "reports/private/main-pwa-backport-20261213-r1/A22-ISOLATED-RELEASE-HANDOFF.md",
+      "reports/private/main-pwa-backport-20261213-r1/REPORT.md",
+      "reports/private/main-pwa-backport-20261213-r1/isolated-image-http.json",
+      "reports/private/main-pwa-backport-20261213-r1/review-basis-r1.json"
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "Candidate preserves the active r8 backend API/schema contract 0025",
+      "Release guard refuses selector/preimage/image/hash drift and pending transactions",
+      "Successor can restore r8 application with a retirement worker/bootstrap that clears only SocialOne PWA caches/registration",
+      "Recovery failure preserves a pending lock and leaves evidence",
+      "A24 reviews the exact frozen source/image/guard candidate before any Main cutover"
+    ],
+    "approval_boundary": "User authorizes local Main PWA work; runtime cutover still requires exact independent A24 acceptance, the guarded local release script, verified preimage, and no QA writer-lane interference.",
+    "authority_sources": [
+      "AGENTS.md",
+      "TASK_REGISTER.md V4-11",
+      "Owner PWA/GOAL MODE instructions",
+      "A22 read-only migration and release assessment",
+      "A24 r20 scoped verdict",
+      "Kimweaver protected-review/1.1.0"
+    ],
+    "constraints": [
+      "No new Task Register requirement or duplicate V4-11 row",
+      "Candidate and release guard only; no Main or QA runtime, database, Docker service, provider, order, payment, or external writes before separate exact A24 review and the existing user-authorized local cutover gate",
+      "Keep active Language Switcher r8 as the exact predecessor; rollback must retire Service Worker registration and SocialOne caches while preserving unrelated caches",
+      "Preserve Main backend API/schema 0025; do not deploy integrated backend/schema 0030",
+      "Preserve writer sessions 67380 and 81018; do not bypass QA single-writer lock",
+      "Maintain candidate immutability, exact source/image hashes, automatic rollback, and recovery pending lock"
+    ],
+    "goal": "V4-11 existing requirement: r8-compatible PWA backport and guarded Main successor/retirement rollback release candidate",
+    "in_scope": [
+      "purpose-built r8-based PWA client/SSR candidate successor release guard",
+      "exact active r8 predecessor selector/image verification",
+      "retirement bootstrap/worker rollback overlay and cache cleanup",
+      "isolated tests and image construction/review evidence"
+    ],
+    "intent": {
+      "constraints": [
+        "No new Task Register requirement or duplicate V4-11 row",
+        "Candidate and release guard only; no Main or QA runtime, database, Docker service, provider, order, payment, or external writes before separate exact A24 review and the existing user-authorized local cutover gate",
+        "Keep active Language Switcher r8 as the exact predecessor; rollback must retire Service Worker registration and SocialOne caches while preserving unrelated caches",
+        "Preserve Main backend API/schema 0025; do not deploy integrated backend/schema 0030",
+        "Preserve writer sessions 67380 and 81018; do not bypass QA single-writer lock",
+        "Maintain candidate immutability, exact source/image hashes, automatic rollback, and recovery pending lock"
+      ],
+      "goal": "V4-11 existing requirement: r8-compatible PWA backport and guarded Main successor/retirement rollback release candidate"
+    },
+    "out_of_scope": [
+      "new Task Register requirement or ID closure",
+      "Main/QA/18014 runtime changes until separate A24-accepted exact candidate gate",
+      "database migration or writes",
+      "stopping or bypassing QA writer sessions",
+      "provider/payment/orders/production"
+    ],
+    "privacy_class": "internal",
+    "routing": {
+      "agent_role": "implementer",
+      "capabilities": [
+        "vue_pwa",
+        "docker_local",
+        "powershell_release_guard",
+        "protected_review"
+      ],
+      "classification": "software_engineering",
+      "risk": "local_main_runtime_release_and_service_worker_rollback",
+      "workflow": [
+        "implement",
+        "focused_tests",
+        "isolated_build",
+        "parent_verification",
+        "independent_A24_review",
+        "guarded_local_cutover",
+        "runtime_verification"
+      ]
+    }
+  }
+}

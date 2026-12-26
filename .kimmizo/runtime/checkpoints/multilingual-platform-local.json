@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "checkpointed_at": "2026-12-10 15:42:46 UTC",
+  "status": "partial",
+  "goal": "SocialOne Vue I18n with 14 locales, reviewed multilingual publishing and measured coverage",
+  "execution_mode": "solo",
+  "assurance": "standard",
+  "constraints": [
+    "Local source and isolated tests only",
+    "Thai default/fallback and THB pricing",
+    "Administrative review for payment and service terms",
+    "Preserve active project work"
+  ],
+  "decisions": [
+    "Lowercase canonical URL codes with BCP 47 document language",
+    "Use the existing browser display preference for browser storage and account-level locale for authenticated use",
+    "Preserve canonical source fields and gate database translations through existing CMS roles and versions"
+  ],
+  "changed": [
+    "frontend/src/app-factory.ts",
+    "frontend/src/i18n.ts",
+    "frontend/ssr-server.mjs",
+    "frontend/src/locales",
+    "backend/app/api/v1/international.py",
+    "backend/app/api/v1/content.py",
+    "frontend/scripts/translation-coverage.mjs",
+    "TRANSLATION_COVERAGE.md"
+  ],
+  "tests": {
+    "Frontend": "26 Vitest pass, type check and ESLint pass, client and SSR builds pass",
+    "SSR smoke": "84 synthetic route renders pass",
+    "Chrome": "14 locale switches pass through a same-origin fixture API, cart input and authenticated fixture cookie preserved",
+    "Backend": "9 international PostgreSQL rehearsal integration cases passed before final locale normalization; normalization smoke and Ruff passed after change"
+  },
+  "outstanding": [
+    "Full translation and linguistic review of missing Language Pack keys",
+    "Local Chrome flow against isolated PostgreSQL-backed application left unverified for this candidate",
+    "Full API error codes, transactional emails, dynamic source copy, and legacy route translation",
+    "Approved pricing/payment/terms and content translations are managed in CMS"
+  ]
+}

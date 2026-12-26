@@ -1,0 +1,30 @@
+{
+  "blockers": [
+    "chrome",
+    "github",
+    "data-analytics",
+    "codex-security"
+  ],
+  "boss_constraints": [
+    "Preserve project-owned files and authority boundaries."
+  ],
+  "checkpointed_at": "2026-12-09T07:51:30Z",
+  "decisions": [
+    "Use project-local team, routing, checkpoint and memory."
+  ],
+  "evidence": [
+    ".kimmizo/capabilities/available.json"
+  ],
+  "files": [
+    "AGENTS.md",
+    ".codex/config.toml",
+    ".kimmizo/manifest.json"
+  ],
+  "goal": "Kimmizo project bootstrap",
+  "next_actions": [
+    "Route the boss's first project task."
+  ],
+  "schema_version": 1,
+  "status": "bootstrap_prepared",
+  "tests": []
+}

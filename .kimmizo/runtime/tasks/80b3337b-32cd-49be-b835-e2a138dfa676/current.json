@@ -1,0 +1,209 @@
+{
+  "assignments": [
+    {
+      "backend": "existing A24 integrated reviewer",
+      "focused_verification": [
+        "review exact candidate r5",
+        "distinguish source/build acceptance from runtime/QA acceptance"
+      ],
+      "functional_role": "review",
+      "owner": "vera",
+      "ownership": {
+        "focused_verification": [
+          "recompute canonical candidate SHA-256 and all mapped file hashes",
+          "inspect post-r3 QA harness changes and exact current build/test evidence",
+          "return scoped source/build verdict; no source/runtime/ledger writes"
+        ],
+        "mode": "bounded",
+        "paths": [
+          "reports/private/delta19-integrated-source-1213/candidate-r5.json",
+          "exact source/test/build files listed and hashed in candidate manifest"
+        ]
+      },
+      "runtime_evidence": "unverified",
+      "sandbox_mode": "read-only"
+    }
+  ],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "protected",
+    "review": {
+      "accepted": true,
+      "evidence": [
+        "reports/private/delta19-integrated-source-1213/a24-verdict-r3.json#sha256=37adc49c2436873052a756e6c5650e937542fb7bec9b01b4a9f4b39ba10442b6",
+        "reports/private/delta19-integrated-source-1213/a24-verdict-r4.json#sha256=48392f531a1b987057917356ad7b52340a89edd0bdb938226a04ab44d8837f38",
+        "reports/private/delta19-integrated-source-1213/a24-verdict-r5.json#sha256=0dbb8f59b6d8186ea7a5743bc7c005fa3c543cb8681f04094b8d51d3dbb75f78"
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "be8e623d-9fc2-4bb4-b242-997ae8e88e23",
+        "basis": "Material source/test/build changes occurred after the prior exact-candidate ACCEPT: QA control-center and launcher marker preservation/restoration plus refreshed frontend output. This candidate includes full current source and test trees and fresh frontend tests/builds; independent review is required to avoid attributing prior ACCEPT to a changed tree.",
+        "basis_sha256": "3d2495b57892e4c087064e46a9d01559b7d2e1e625e259a8700df30bf8a9ed7c",
+        "call_number": 1,
+        "candidate_sha256": "b1ff6900756469cfe54eeab6ebacd43c021bdf530a84f3bf1f8667d96012c084",
+        "evidence": [
+          "reports/private/delta19-integrated-source-1213/a24-verdict-r3.json#sha256=37adc49c2436873052a756e6c5650e937542fb7bec9b01b4a9f4b39ba10442b6"
+        ],
+        "outcome": "fix-first",
+        "policy_version": "protected-review/1.1.0",
+        "reservation_state": "closed",
+        "state": "closed"
+      },
+      {
+        "attempt_id": "f435e989-a34e-4c06-9c0c-a3d71adf0813",
+        "basis": "The r5 review halted on post-freeze drift in control_center.py. This r6 captures the current full source/test/build state, includes updated hash for that file, and has fresh parent evidence (47 QA runtime/privacy tests, Ruff, py_compile); all 3436 mapped source/evidence files matched at freeze.",
+        "basis_sha256": "2c2b6fbdff304f24997e102aa2104c5aca1c634c115c8bb48e246a5e21b11437",
+        "call_number": 2,
+        "candidate_sha256": "818c418479f46edc847954693f1b5897a62a9c4654e4b93d8f7b906b9c197b7a",
+        "evidence": [
+          "reports/private/delta19-integrated-source-1213/a24-verdict-r4.json#sha256=48392f531a1b987057917356ad7b52340a89edd0bdb938226a04ab44d8837f38"
+        ],
+        "outcome": "fix-first",
+        "policy_version": "protected-review/1.1.0",
+        "reservation_state": "closed",
+        "state": "closed"
+      },
+      {
+        "attempt_id": "6fc00532-b0fe-4c9a-9d1f-d1adb8fd955c",
+        "basis": "Fresh full frontend tests and accessibility navigation fixes plus current source/test/client/SSR build re-freeze; 46 mapped files changed and 5 obsolete build artifacts removed from the map. The preceding A24 attempts were fix-first for integrity drift; this new candidate and evidence merit an independent read-only review under protected-review/1.1.0.",
+        "basis_sha256": "deef3ad20e45b7f70dcc959979415c8a14c2087ac523d27443b6fb7b422902f7",
+        "call_number": 3,
+        "candidate_sha256": "85f48c90b3c46ce598c41fc44f8690344fd841f19a5f84f0658a17bdc641fc18",
+        "evidence": [
+          "reports/private/delta19-integrated-source-1213/a24-verdict-r5.json#sha256=0dbb8f59b6d8186ea7a5743bc7c005fa3c543cb8681f04094b8d51d3dbb75f78"
+        ],
+        "outcome": "accept",
+        "policy_version": "protected-review/1.1.0",
+        "reservation_state": "closed",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": null,
+      "target": 1,
+      "used": 3
+    },
+    "review_exhausted": false,
+    "review_policy": "protected-review/1.1.0",
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "software",
+    "assurance_level": "protected",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "solo-reviewed",
+    "fallback": null,
+    "reason": "Owner-authorized A24 review of latest current complete source/test/build candidate after the workspace changed following previous ACCEPT; review is read-only and QA runtime unavailable.",
+    "reason_codes": [
+      "explicit_user_request",
+      "material_candidate_change",
+      "protected-review/1.1.0"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      "reports/private/delta19-integrated-source-1213/parent-verification-r4.json#sha256=3ca0e32de46929fff747636705db8d110d172e44c1ed258e27d33d952d5f99d8",
+      "reports/private/delta19-integrated-source-1213/review-evidence-manifest-r4.json#sha256=3d2495b57892e4c087064e46a9d01559b7d2e1e625e259a8700df30bf8a9ed7c",
+      "reports/private/delta19-integrated-source-1213/parent-verification-r5.json#sha256=bd11d2e6525da43c2b64b61adce446cd2d9af99a75b3b877fc7f64de3a81845b",
+      "reports/private/delta19-integrated-source-1213/review-evidence-manifest-r5.json#sha256=2c2b6fbdff304f24997e102aa2104c5aca1c634c115c8bb48e246a5e21b11437",
+      "reports/private/delta19-integrated-source-1213/parent-verification-r6.json#sha256=49eddb3d385caaf187314323ca3de65617d91d3e3f800bf400c31f219d8669e0"
+    ],
+    "review": [
+      "reports/private/delta19-integrated-source-1213/a24-verdict-r3.json#sha256=37adc49c2436873052a756e6c5650e937542fb7bec9b01b4a9f4b39ba10442b6",
+      "reports/private/delta19-integrated-source-1213/a24-verdict-r4.json#sha256=48392f531a1b987057917356ad7b52340a89edd0bdb938226a04ab44d8837f38",
+      "reports/private/delta19-integrated-source-1213/a24-verdict-r5.json#sha256=0dbb8f59b6d8186ea7a5743bc7c005fa3c543cb8681f04094b8d51d3dbb75f78"
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-13T00:07:17Z",
+    "mode": "solo-reviewed",
+    "revision": 15,
+    "state": "complete",
+    "updated_at": "2026-12-13T01:30:31Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "80b3337b-32cd-49be-b835-e2a138dfa676"
+  },
+  "parent_proof": {
+    "evidence": [
+      "reports/private/delta19-integrated-source-1213/parent-verification-r6.json#sha256=49eddb3d385caaf187314323ca3de65617d91d3e3f800bf400c31f219d8669e0"
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "A24 recomputes exact candidate and mapped content hashes",
+      "A24 returns accept/fix-first/rethink with exact candidate and attempt ID",
+      "No claim of full local acceptance"
+    ],
+    "approval_boundary": "Local read-only independent review only; no external or financial action",
+    "authority_sources": [
+      "AGENTS.md",
+      "SOCIALONE_MASTER_V4.md",
+      "TASK_REGISTER.md",
+      "reports/private/delta19-integrated-source-1213/candidate-r5.json",
+      "prior A24 canonical task 71dfa369-d437-4fc0-89a7-c76e11adef36"
+    ],
+    "constraints": [
+      "Main localhost:8000 GET-only",
+      "QA 18015 unavailable; no browser or write acceptance",
+      "No provider/payment/secret activity",
+      "Preserve prior A24 candidate verdicts and assurance lineage"
+    ],
+    "goal": "Independent A24 review of latest SocialOne source/test/build candidate r5",
+    "in_scope": [
+      "Independent read-only review of exact candidate SHA-256 b1ff6900756469cfe54eeab6ebacd43c021bdf530a84f3bf1f8667d96012c084",
+      "QA stale-marker safety changes and complete source/test/build manifest"
+    ],
+    "intent": {
+      "constraints": [
+        "Main localhost:8000 GET-only",
+        "QA 18015 unavailable; no browser or write acceptance",
+        "No provider/payment/secret activity",
+        "Preserve prior A24 candidate verdicts and assurance lineage"
+      ],
+      "goal": "Independent A24 review of latest SocialOne source/test/build candidate r5"
+    },
+    "out_of_scope": [
+      "QA/Main/runtime mutation",
+      "Database writes",
+      "Provider/payment calls",
+      "Credential or secret contents",
+      "Full Browser/runtime acceptance",
+      "Task Register status/denominator changes"
+    ],
+    "privacy_class": "internal",
+    "routing": {
+      "agent_role": "review",
+      "capabilities": [
+        "source_review",
+        "security_review",
+        "test_and_build_review"
+      ],
+      "classification": "software_engineering",
+      "risk": "integrated_local_acceptance",
+      "workflow": [
+        "verify_frozen_candidate",
+        "independent_review"
+      ]
+    }
+  }
+}

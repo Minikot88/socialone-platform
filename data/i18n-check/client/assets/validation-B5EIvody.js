@@ -1,0 +1,1 @@
+var e=`Füllen Sie dieses Feld aus.`,t=`Geben Sie eine gültige E-Mail-Adresse ein.`,n=`Prüfen Sie den eingegebenen Wert.`,r=`Die Passwörter stimmen nicht überein.`,i=`Geben Sie mindestens {count} Zeichen ein.`,a={required:e,email:t,invalid:n,passwordMismatch:r,minimumLength:i};export{a as default,t as email,n as invalid,i as minimumLength,r as passwordMismatch,e as required};

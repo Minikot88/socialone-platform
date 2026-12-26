@@ -1,0 +1,24 @@
+{
+  "command": "scripts/test-v4-local.ps1 (default; no PostgreSQL write suite)",
+  "exit_code": 0,
+  "status": "PASS_FOR_DEFAULT_LOCAL_GATES; FULL_LOCAL_ACCEPTANCE_REMAINS_PARTIAL",
+  "evidence": {
+    "root_unittest": "44 passed in 20.237 seconds",
+    "pyright": "0 errors, 0 warnings, 0 informations",
+    "bandit_full_report": "reports/private/v4-local-bandit.json; 21 results: 20 B608 medium severity/low confidence and one B105 low severity/medium confidence; no high-severity findings. A19 independently reviewed all 20 B608 sites as static SQL fragments, typed schema identifiers, fixed branches, or closed registry choices; user-controlled values remain bound. No request-controlled SQL fragment found. B105 is the argon2id password-hash scheme identifier in backend/app/main.py:50, not a credential.",
+    "bandit_release_gate": "reports/private/v4-local-bandit-gate.json; severity medium+ and confidence medium+; 0 results; exit 0",
+    "ruff": "All configured backend/app/tests/migrations/scripts/E2E checks passed",
+    "read_only_transport": "7 passed",
+    "frontend_lint": "ESLint passed with max-warnings 0",
+    "frontend_vitest": "302 passed across 48 files",
+    "frontend_build": "vue-tsc and Vite client build passed; 3269 modules transformed",
+    "runtime_followup": "Docker SDK read-only query later succeeded; isolated QA PostgreSQL on 55433 was confirmed as socialone_r2_rehearsal, with app/migrator roles and migration 0021_game_account_listings in read-only transactions. API DSN-to-55433 linkage remains unverified."
+  },
+  "bandit_environment_fix": "Set LOCALAPPDATA only for the quality-script process to .local-tools/v4-bandit-localappdata because Stevedore entry-point discovery tried to use the restricted user-profile cache on Windows.",
+  "independent_review": "A19 read-only review closed these specific raw Bandit dispositions; this does not constitute complete ASVS/security acceptance.",
+  "scope_notes": [
+    "The default script does not include PostgreSQL write tests, API-backed Browser integration, or whole-candidate A24 acceptance.",
+    "The last recorded broad backend QA remains 406 passed, 24 failed, 5 skipped, 84.60% coverage; not rerun in this default pass.",
+    "Stale API process on 18015 was stopped for the authorized source handoff; DPAPI decryption of QA credential files failed in both PowerShell sessions, so no replacement API started. Port 18015 currently has no listener. QA PostgreSQL/Redis remain running; no writes occurred. 18014 was not contacted."
+  ]
+}

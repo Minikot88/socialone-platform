@@ -1,0 +1,191 @@
+{
+  "assignments": [
+    {
+      "backend": "existing A24 integrated reviewer",
+      "focused_verification": [
+        "review exact frozen candidate and evidence",
+        "check disclosed source/build limitations"
+      ],
+      "functional_role": "review",
+      "owner": "vera",
+      "ownership": {
+        "focused_verification": [
+          "recompute candidate SHA-256",
+          "inspect exact frozen source/build and parent receipts",
+          "report scoped verdict only; do not modify files or runtime"
+        ],
+        "mode": "bounded",
+        "paths": [
+          "reports/private/delta19-integrated-source-1213/candidate-r2.json",
+          "all hashed source/build files in candidate manifest"
+        ]
+      },
+      "runtime_evidence": "unverified",
+      "sandbox_mode": "read-only"
+    }
+  ],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "protected",
+    "review": {
+      "accepted": true,
+      "evidence": [
+        "reports/private/delta19-integrated-source-1213/a24-verdict-r1.json#sha256=a8d33b911c7ae8a88d23ffd774a6d25d0d2adc4d1ff0fac22ed03928e2337720",
+        "reports/private/delta19-integrated-source-1213/a24-verdict-r2.json#sha256=623bca9df54a8aa3cfd7e88fcfc9dd81b5ba9520ac42b307d1a94fca2a2f0618"
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "b23c6761-5196-4253-8e40-c929e7d07a52",
+        "basis": "Material delta and new hash-bound current parent evidence across A02 provider-import completeness, A03 approved-reference storefront, A11 per-feed policy history, and A19 auth rate-limit source wiring. Fresh current source/build hashes and focused regression evidence warrant one independent review; runtime gaps are explicitly out of scope.",
+        "basis_sha256": "acd902ccbf4b542433e6c1fafe854240daf291bdb735539b73d2cff85d17c5eb",
+        "call_number": 1,
+        "candidate_sha256": "9ac85b65d2893a355f2e567a49a2a6d5ca07d4801f4ff8b99e397126b682d7ae",
+        "evidence": [
+          "reports/private/delta19-integrated-source-1213/a24-verdict-r1.json#sha256=a8d33b911c7ae8a88d23ffd774a6d25d0d2adc4d1ff0fac22ed03928e2337720"
+        ],
+        "outcome": "fix-first",
+        "policy_version": "protected-review/1.1.0",
+        "reservation_state": "closed",
+        "state": "closed"
+      },
+      {
+        "attempt_id": "c8a59da6-667c-48d8-bfe0-14a84064ddf5",
+        "basis": "A19 fixed A24 call 1 defect in integrated_local.py by validating the owner key path before activation and mounting the opt-in limiter overlay whenever backend services are recreated in integration/refresh. Parent independently reran tests (20 passed/16 subtests), Ruff and py_compile; complete source/build tree and test/build evidence were rehashed. This is a material correction to a security-sensitive authentication control.",
+        "basis_sha256": "f9d103dbec9ac033cffd475ad4bc3aedfc080cd5a315ff2f205ef853d454f22c",
+        "call_number": 2,
+        "candidate_sha256": "f089f6ded970eac18e2ee84fcb9e7825e8495ed187153e1a1752c5f75801a142",
+        "evidence": [
+          "reports/private/delta19-integrated-source-1213/a24-verdict-r2.json#sha256=623bca9df54a8aa3cfd7e88fcfc9dd81b5ba9520ac42b307d1a94fca2a2f0618"
+        ],
+        "outcome": "accept",
+        "policy_version": "protected-review/1.1.0",
+        "reservation_state": "closed",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": null,
+      "target": 1,
+      "used": 2
+    },
+    "review_exhausted": false,
+    "review_policy": "protected-review/1.1.0",
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "software",
+    "assurance_level": "protected",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "solo-reviewed",
+    "fallback": null,
+    "reason": "Owner-authorized A24 independent review of the exact frozen current source/build candidate; QA is unavailable so verdict scope is limited.",
+    "reason_codes": [
+      "explicit_user_request",
+      "protected-review/1.1.0"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      "reports/private/delta19-integrated-source-1213/parent-verification-r1.json#sha256=e5cae49216c0616b7aabebcae575a7e95857ea9b339787b5e7ec23e4ba2b3f33",
+      "reports/private/delta19-integrated-source-1213/review-evidence-manifest-r1.json#sha256=acd902ccbf4b542433e6c1fafe854240daf291bdb735539b73d2cff85d17c5eb",
+      "reports/private/delta19-integrated-source-1213/parent-verification-r2.json#sha256=bc6d9fb19304100938f837af7e718082bf9248925f7ff38935b635146de4475b",
+      "reports/private/delta19-integrated-source-1213/review-evidence-manifest-r2.json#sha256=f9d103dbec9ac033cffd475ad4bc3aedfc080cd5a315ff2f205ef853d454f22c"
+    ],
+    "review": [
+      "reports/private/delta19-integrated-source-1213/a24-verdict-r1.json#sha256=a8d33b911c7ae8a88d23ffd774a6d25d0d2adc4d1ff0fac22ed03928e2337720",
+      "reports/private/delta19-integrated-source-1213/a24-verdict-r2.json#sha256=623bca9df54a8aa3cfd7e88fcfc9dd81b5ba9520ac42b307d1a94fca2a2f0618"
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-12T23:39:49Z",
+    "mode": "solo-reviewed",
+    "revision": 10,
+    "state": "complete",
+    "updated_at": "2026-12-12T23:53:46Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "71dfa369-d437-4fc0-89a7-c76e11adef36"
+  },
+  "parent_proof": {
+    "evidence": [
+      "reports/private/delta19-integrated-source-1213/parent-verification-r2.json#sha256=bc6d9fb19304100938f837af7e718082bf9248925f7ff38935b635146de4475b",
+      "reports/private/delta19-integrated-source-1213/review-evidence-manifest-r2.json#sha256=f9d103dbec9ac033cffd475ad4bc3aedfc080cd5a315ff2f205ef853d454f22c"
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "A24 inspects exact manifest and recomputes candidate SHA",
+      "A24 returns accept/fix-first/rethink with evidence tied to exact candidate SHA and reservation",
+      "No broad full-local acceptance claim"
+    ],
+    "approval_boundary": "Local read-only independent review only; no external/financial/runtime actions",
+    "authority_sources": [
+      "AGENTS.md",
+      "SOCIALONE_MASTER_V4.md",
+      "TASK_REGISTER.md",
+      "reports/private/delta19-integrated-source-1213/candidate-r2.json"
+    ],
+    "constraints": [
+      "Main localhost:8000 is GET-only",
+      "QA 18015 unavailable; no browser/runtime acceptance",
+      "No provider or payment calls; no secrets",
+      "Preserve existing assurance lineage and closed attempts"
+    ],
+    "goal": "Independent A24 review of SocialOne integrated source/build candidate delta19 r2",
+    "in_scope": [
+      "Independent read-only source/build review of exact candidate SHA-256 9ac85b65d2893a355f2e567a49a2a6d5ca07d4801f4ff8b99e397126b682d7ae",
+      "A24 assessment of source delta and parent evidence"
+    ],
+    "intent": {
+      "constraints": [
+        "Main localhost:8000 is GET-only",
+        "QA 18015 unavailable; no browser/runtime acceptance",
+        "No provider or payment calls; no secrets",
+        "Preserve existing assurance lineage and closed attempts"
+      ],
+      "goal": "Independent A24 review of SocialOne integrated source/build candidate delta19 r2"
+    },
+    "out_of_scope": [
+      "QA or Main runtime mutation",
+      "Database writes",
+      "Provider/payment calls",
+      "Credential or secret contents",
+      "Full local/browser acceptance",
+      "Task Register status/denominator changes"
+    ],
+    "privacy_class": "internal",
+    "routing": {
+      "agent_role": "review",
+      "capabilities": [
+        "source_review",
+        "security_review",
+        "frontend_backend_integration"
+      ],
+      "classification": "software_engineering",
+      "risk": "integrated_local_acceptance",
+      "workflow": [
+        "verify_candidate",
+        "independent_review"
+      ]
+    }
+  }
+}
