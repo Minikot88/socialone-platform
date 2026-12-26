@@ -623,15 +623,20 @@ const screenIds: Record<string, number> = {
 };
 const route = useRoute();
 const section = computed(() => String(route.params.section ?? ""));
+const provider = computed(() => {
+  const value = String(route.query.provider ?? "rexzy");
+  return ["rexzy", "ads4u", "byshop"].includes(value) ? value : "rexzy";
+});
 const screen = computed(() => screens[section.value]);
 const search = ref("");
 const page = ref(1);
 const pageSize = 25;
-const endpoint = computed(() =>
-  screen.value?.endpoint
-    ? `${screen.value.endpoint}${screen.value.endpoint.includes("?") ? "&" : "?"}page=${page.value}&pageSize=${pageSize}${screen.value.searchable && search.value.trim() ? `&q=${encodeURIComponent(search.value.trim())}` : ""}`
-    : "",
-);
+const endpoint = computed(() => {
+  const base = screen.value?.endpoint?.replace("providers/rexzy/", `providers/${provider.value}/`);
+  return base
+    ? `${base}${base.includes("?") ? "&" : "?"}page=${page.value}&pageSize=${pageSize}${screen.value?.searchable && search.value.trim() ? `&q=${encodeURIComponent(search.value.trim())}` : ""}`
+    : "";
+});
 const { $api } = useNuxtApp();
 const { data, status, error, refresh } = await useAsyncData<unknown>(
   () => `admin:${section.value}:${endpoint.value}`,
@@ -718,6 +723,11 @@ function display(value: unknown) {
   if (typeof value === "object") return JSON.stringify(value);
   return String(value);
 }
+function selectProvider(event: Event) {
+  const selected = (event.target as HTMLSelectElement).value;
+  page.value = 1;
+  return navigateTo({ path: route.path, query: { ...route.query, provider: selected } });
+}
 const errorMessage = computed(() =>
   error.value instanceof ApiRequestError && error.value.status === 403
     ? "บัญชีนี้ไม่มีสิทธิ์ดูหน้านี้"
@@ -761,6 +771,10 @@ const errorMessage = computed(() =>
       </div>
       <p v-if="screen.note" class="admin-note">{{ screen.note }}</p>
       <div class="admin-tools">
+        <label v-if="section.startsWith('provider-')" for="provider-select">Provider</label>
+        <select v-if="section.startsWith('provider-')" id="provider-select" :value="provider" @change="selectProvider">
+          <option value="rexzy">Rexzy</option><option value="ads4u">ADS4U</option><option value="byshop">BYShop</option>
+        </select>
         <label v-if="screen.searchable" for="admin-search">ค้นหา</label
         ><input
           v-if="screen.searchable"
@@ -992,8 +1006,9 @@ td {
 }
 .admin-nav {
   display: flex;
+  flex-wrap: wrap;
   gap: 7px;
-  overflow: auto;
+  overflow: visible;
   padding: 3px 0 9px;
   scrollbar-width: thin;
 }

@@ -1,7 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';
 import { Ads4uReadClient } from './ads4u-read-client.js';
-import { ADS4U_OPERATION_CONTRACTS, LEGACY_PROVIDER_POLICY, providerJson, ProviderReadError, PROVIDER_ROUTING, REXZY_ENDPOINT_CONTRACTS } from './provider-contracts.js';
+import { ByshopReadClient } from './byshop-read-client.js';
+import { ADS4U_OPERATION_CONTRACTS, BYSHOP_ENDPOINT_CONTRACTS, LEGACY_PROVIDER_POLICY, providerJson, ProviderReadError, PROVIDER_ROUTING, REXZY_ENDPOINT_CONTRACTS } from './provider-contracts.js';
 import { RexzyReadClient } from './rexzy-read-client.js';
 
 function config(values: Record<string, unknown>) { return { get: (key: string, fallback?: unknown) => values[key] ?? fallback } as never; }
@@ -23,6 +24,7 @@ describe('provider read-only clients', () => {
     expect(REXZY_ENDPOINT_CONTRACTS.filter((item) => item.mode === 'TRANSACTION_DISABLED')).toHaveLength(6);
     expect(ADS4U_OPERATION_CONTRACTS).toHaveLength(10);
     expect(ADS4U_OPERATION_CONTRACTS.filter((item) => item.mode === 'TRANSACTION_DISABLED').map((item) => item.action)).toEqual(['add', 'refill:single', 'refill:multiple', 'cancel']);
+    expect(BYSHOP_ENDPOINT_CONTRACTS.filter((item) => item.mode === 'TRANSACTION_DISABLED')).toHaveLength(3);
   });
 
   it('fails closed without Rexzy credentials and uses only documented GET routes', async () => {
@@ -114,5 +116,23 @@ describe('provider read-only clients', () => {
     const body = request.mock.calls[0]?.[1]?.body as URLSearchParams;
     expect(body.get('action')).toBe('services');
     expect(body.has('key')).toBe(true);
+  });
+
+  it('uses direct HTTPS for BYShop reads, redacts delivery credentials, and exposes no mutation methods', async () => {
+    const request = vi.fn()
+      .mockResolvedValueOnce(response({ status: 'success', money: '10.50' }))
+      .mockResolvedValueOnce(response([{ id: '7', name: 'Membership', price: '5.25', img: '', product_info: 'details', stock: '2', status: '1', category: 'Streaming' }]))
+      .mockResolvedValueOnce(response([{ id: 'order-1', name: 'Membership', price: '5.25', email: 'secret@example.com', password: 'secret', username: 'secret-user', username_customer: 'customer-ref', status_fix: 'none', time: 'now' }]));
+    const client = new ByshopReadClient(config({ BYSHOP_API_ENABLED: true, BYSHOP_HISTORY_READ_ENABLED: true, BYSHOP_APIKEY: 'hidden', BYSHOP_API_BASE_URL: 'https://byshop.me/api' }), request);
+    await expect(client.balance()).resolves.toMatchObject({ money: '10.50' });
+    await expect(client.products()).resolves.toMatchObject([{ id: '7', price: '5.25' }]);
+    const history = await client.history({ orderId: 'order-1' });
+    expect(history[0]).not.toHaveProperty('email');
+    expect(history[0]).not.toHaveProperty('password');
+    expect(history[0]).not.toHaveProperty('username');
+    expect(client).not.toHaveProperty('buy');
+    expect(client).not.toHaveProperty('report');
+    expect(client).not.toHaveProperty('activateLicense');
+    expect(request.mock.calls.every(([url]) => (url as URL).protocol === 'https:' && (url as URL).hostname === 'byshop.me')).toBe(true);
   });
 });

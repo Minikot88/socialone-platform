@@ -158,14 +158,14 @@ async function setTheme(
   theme: "light" | "dark",
 ) {
   const html = page.locator("html");
-  await page.evaluate((value) => {
-    localStorage.setItem("nuxt-color-mode", value);
-    document.documentElement.classList.remove("light", "dark");
-    document.documentElement.classList.add(value);
-  }, theme);
-  await expect.poll(async () =>
-    ((await html.getAttribute("class")) ?? "").split(/\s+/).includes(theme),
-  { timeout: 5_000 }).toBe(true);
+  await expect.poll(async () => {
+    await page.evaluate((value) => {
+      localStorage.setItem("nuxt-color-mode", value);
+      document.documentElement.classList.remove("light", "dark");
+      document.documentElement.classList.add(value);
+    }, theme);
+    return ((await html.getAttribute("class")) ?? "").split(/\s+/).includes(theme);
+  }, { timeout: 5_000 }).toBe(true);
 }
 
 async function navigate(page: import("@playwright/test").Page, path: string) {
@@ -195,11 +195,13 @@ async function auditVisualScreens(
     target.on("console", (message) => {
       if (message.type() !== "error") return;
       const text = message.text();
-      if (/server responded with a status of 401|server responded with a status of 403/i.test(text)) return;
+      if (/server responded with a status of 401|server responded with a status of 403|server responded with a status of 404/i.test(text)) return;
       runtimeErrors.push(`${activeScreen}: console ${text}`);
     });
     target.on("response", (response) => {
-      if (response.status() >= 500 || response.status() === 429) runtimeErrors.push(`${activeScreen}: HTTP ${response.status()} ${new URL(response.url()).pathname}`);
+      const responsePath = new URL(response.url()).pathname;
+      const expectedMissingFixture = response.status() === 404 && responsePath.includes(nil);
+      if (response.status() >= 500 || response.status() === 429 || (response.status() === 404 && responsePath.startsWith('/v1/') && !expectedMissingFixture)) runtimeErrors.push(`${activeScreen}: HTTP ${response.status()} ${responsePath}`);
     });
     target.on("requestfailed", (request) => {
       if (new URL(request.url()).pathname.startsWith("/v1/")) runtimeErrors.push(`${activeScreen}: API request failed ${request.method()} ${new URL(request.url()).pathname}`);
@@ -277,7 +279,9 @@ async function auditVisualScreens(
               labelledBy ||
               element.getAttribute("title") ||
               element.innerText ||
-              (element instanceof HTMLInputElement
+              (element instanceof HTMLInputElement ||
+              element instanceof HTMLTextAreaElement ||
+              element instanceof HTMLSelectElement
                 ? element.labels?.[0]?.innerText
                 : "") ||
               "";

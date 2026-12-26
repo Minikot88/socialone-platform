@@ -1,4 +1,4 @@
-export type CatalogProviderCode = 'rexzy' | 'ads4u';
+export type CatalogProviderCode = 'rexzy' | 'ads4u' | 'byshop';
 export type ReadProviderSystem = 'game-topup' | 'mobile-topup' | 'cash-card';
 export type ProviderReadTransport = (url: URL, init: RequestInit) => Promise<Response>;
 
@@ -8,7 +8,17 @@ export const PROVIDER_ROUTING = {
   cashCards: 'rexzy',
   slipReadiness: 'rexzy',
   socialServices: 'ads4u',
+  digitalMemberships: 'byshop',
 } as const;
+
+export const BYSHOP_ENDPOINT_CONTRACTS = [
+  { method: 'POST', path: '/money', mode: 'LIVE_READ' },
+  { method: 'GET', path: '/product', mode: 'LIVE_READ' },
+  { method: 'POST', path: '/history', mode: 'RESTRICTED_READ' },
+  { method: 'POST', path: '/buy', mode: 'TRANSACTION_DISABLED' },
+  { method: 'POST', path: '/report_fix', mode: 'TRANSACTION_DISABLED' },
+  { method: 'POST', path: 'https://app.byshop.me/?api', mode: 'TRANSACTION_DISABLED' },
+] as const;
 
 export const LEGACY_PROVIDER_POLICY = {
   '24term': { status: 'inactive', fallback: false },
