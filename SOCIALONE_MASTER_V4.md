@@ -35,7 +35,19 @@
 
 A → B → C → D → E → F ใช้ตาม dependency ของแต่ละรายการ เมื่อ live prerequisite ติด ให้ตรวจงาน source, offline และ isolated fixtures ที่เริ่มได้ต่อไป G–I เป็นงานอนาคตและเริ่มเมื่อได้รับคำสั่งของ phase นั้น
 
-**Phase 09 baseline** 24/147 DONE (16.3%) ก่อนรวมผลตรวจรอบนี้ นับเฉพาะ A–F และเฉพาะรายการที่มีหลักฐานครบตาม acceptance gate ของแถวนั้น สถานะที่ใช้คือ DONE, IN_PROGRESS, PARTIAL, BLOCKED, NOT_VERIFIED และ PENDING
+**Phase 09 ปัจจุบัน 25/147 DONE (17.0%)** จาก baseline 24/147 (16.3%) นับเฉพาะ A–F และเฉพาะรายการที่มีหลักฐานครบตาม acceptance gate ของแถวนั้น F-17 ผ่านหลังทดสอบ service worker จริงบน Chromium สถานะที่ใช้คือ DONE, IN_PROGRESS, PARTIAL, BLOCKED, NOT_VERIFIED และ PENDING
+
+| Workstream | DONE / Total | สถานะล่าสุด |
+| --- | --- | --- |
+| A | 4/12 | ยืนยัน Git refs ล่าสุดและ backup tag แล้ว รอ runtime files, CA, keys และ Redis |
+| B | 2/11 | ตรวจ Prisma แบบ offline แล้ว รอ migration history และ schema drift แบบ read-only บน Aiven |
+| C | 11/50 | BYShop preview ผ่าน fixture ที่แยกจากฐานข้อมูล รอ provider reads และ Rexzy tunnel |
+| D | 0/30 | ตรวจเพิ่มด้วย fixtures สำหรับ Loyalty, Referral และ Check-in |
+| E | 0/24 | ตรวจ guest matrix ครบ 110 หน้าตามขอบเขตด้านล่าง และเพิ่มการทดสอบ Admin Loyalty |
+| F | 8/20 | PWA offline/recovery ผ่านบน Chromium รอ authenticated actions, visual parity และ Phase 09 final gate |
+| G | 0/5 | PENDING |
+| H | 0/5 | PENDING |
+| I | 0/7 | PENDING |
 
 Workstream คือหัวข้อย่อยของแต่ละตาราง คอลัมน์ Requirement เชื่อมเอกสารและ ID เดิม รหัสคิวไม่เปลี่ยนความหมายของ canonical screen/action IDs
 
@@ -57,7 +69,10 @@ Workstream คือหัวข้อย่อยของแต่ละตา
 | --- | --- |
 | R | Reconciliation tree ของ `c388601` ที่ `4dad62d` และ tag `backup/windows-e9995dc` |
 | W | หลักฐาน Windows canonical ในหัวข้อ Project status ที่ `24498fe` ครอบคลุม source, offline checks และ browser flows ที่ระบุ |
-| L | Windows preflight ที่ฐาน `24498fe` พบว่า environment/CA/SSH ยังไม่อยู่และ Redis loopback ปฏิเสธการเชื่อมต่อ |
+| L | Windows preflight ที่ฐาน `24498fe` พบว่า environment/CA/SSH ยังไม่อยู่และ Redis loopback ปฏิเสธการเชื่อมต่อ ตรวจซ้ำที่ `b141fdf` แล้วยังขาด `backend/.env`, `backend/.env.migrate` และ Aiven CA |
+| M | `main` และ `origin/main` ตรงกับ remote ref `b141fdf` ตอนตรวจ โดยมี parent `230de07` และยังมี tag `backup/windows-e9995dc` Diff 1,823 ไฟล์เพิ่มหลักฐานและไฟล์สำรองจาก Mac โดย frontend, backend source/scripts, Prisma และ lockfile ตรงกับ parent |
+| Q | Windows ที่ `230de07` ผ่าน backend Vitest 125 และ frontend Vitest 9 tests, typecheck, build และ targeted lint. Playwright ผ่าน 60 checks ใน Chromium, Firefox และ WebKit ครอบคลุม 11,220 guest layout/semantic cases สำหรับ 110 หน้าที่ 17 ความกว้างและ 2 themes พร้อม keyboard, focus, route และ expected guest 401 checks. Chromium บน production build ทดสอบ service worker ควบคุมหน้า, offline fallback และ online recovery. เทียบภาพอ้างอิงเฉพาะ #1 และ #68 ที่ 390 และ 1440 px พบความต่างด้าน navigation, CTA และข้อมูล guest. BYShop preview ตรวจ 4 approved reads ด้วย fetch fixture โดยไม่เชื่อมฐานข้อมูล พร้อม fixtures สำหรับ Loyalty eligibility, Referral replay และ Daily Check-in replay |
+| T | Windows ที่ `25f568f` ผ่าน frontend Vitest 9 tests, Nuxt typecheck/build และ targeted ESLint. Admin Loyalty บน Chromium production build กับ loopback API fixture ผ่านการคงข้อมูลเมื่อ create หรือ update ล้มเหลว, การยกเลิกโดยไม่ write, retry, JSON object validation และ layout ที่ 320 px. Guest regression #91–98 ผ่านทั้งสาม engines รวม 816 กรณี ขอบเขตนี้ยังไม่ครอบคลุม live RBAC หรือ full Admin CRUD |
 
 | Blocker | Entry condition |
 | --- | --- |
@@ -75,8 +90,8 @@ Workstream คือหัวข้อย่อยของแต่ละตา
 
 | Task | Requirement | Description | Depends on | Acceptance gate | Status | Evidence | Commit | Blocker | Next action |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| A-01 | AG | Canonical source recovery | — | main contains the canonical NestJS/Prisma/Nuxt tree | DONE | R | 4dad62d | — | Use canonical runtime |
-| A-02 | AG | Git history and legacy backup | A-01 | Both histories and backup tag resolve | DONE | R | 4dad62d | — | Keep tag |
+| A-01 | AG | Canonical source recovery | — | main contains the canonical NestJS/Prisma/Nuxt tree | DONE | R, M | b141fdf | — | Use canonical runtime |
+| A-02 | AG | Git history and legacy backup | A-01 | Both histories and backup tag resolve | DONE | R, M | b141fdf | — | Keep tag |
 | A-03 | AG | Windows native runtime | A-01 | Pinned pnpm install and native builds pass | DONE | W | 24498fe | — | Use native Windows commands |
 | A-04 | AG | Windows development scripts | A-03 | Build and Playwright launcher run on Windows | DONE | W | 24498fe | — | Use loopback for tests |
 | A-05 | AG | backend/.env recovery | A-01 | Approved runtime environment present | BLOCKED | L | 24498fe | ENV | Restore runtime file |
@@ -135,12 +150,12 @@ Workstream คือหัวข้อย่อยของแต่ละตา
 | Task | Requirement | Description | Depends on | Acceptance gate | Status | Evidence | Commit | Blocker | Next action |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | C3-01 | BY | API contract | A-01 | Repository specifies approved origins, operations and restrictions | DONE | W | 24498fe | — | Enforce documented read routes |
-| C3-02 | BY | Provider adapter completion | C3-01 | Approved read client and safety fixtures pass | DONE | W | 24498fe | — | Run live acceptance separately |
+| C3-02 | BY | Provider adapter completion | C3-01 | Approved read client and safety fixtures pass | DONE | W, Q | 230de07 | — | Verify the four approved reads using the recovered credential |
 | C3-03 | BY | Credential recovery | A-09 | Existing BYShop credential is configured | BLOCKED | L | 24498fe | PROVIDER | Restore key |
-| C3-04 | BY | Balance API | C3-02,C3-03 | Approved balance read succeeds | BLOCKED | L | 24498fe | PROVIDER | Read balance |
-| C3-05 | BY | Product catalog | C3-02,C3-03 | Complete catalog reads with distinct product IDs | BLOCKED | L | 24498fe | PROVIDER | Preview catalog |
-| C3-06 | BY | Product by ID | C3-05 | Details match requested non-test ID | BLOCKED | L | 24498fe | PROVIDER | Compare live detail |
-| C3-07 | BY | Product by category | C3-05 | Returned category matches and includes catalog probe | BLOCKED | L | 24498fe | PROVIDER | Compare live category |
+| C3-04 | BY | Balance API | C3-02,C3-03 | Approved balance read succeeds | BLOCKED | L, Q | 230de07 | PROVIDER | Read balance |
+| C3-05 | BY | Product catalog | C3-02,C3-03 | Complete catalog reads with distinct product IDs | BLOCKED | L, Q | 230de07 | PROVIDER | Preview catalog |
+| C3-06 | BY | Product by ID | C3-05 | Details match requested non-test ID | BLOCKED | L, Q | 230de07 | PROVIDER | Compare live detail |
+| C3-07 | BY | Product by category | C3-05 | Returned category matches and includes catalog probe | BLOCKED | L, Q | 230de07 | PROVIDER | Compare live category |
 | C3-08 | BY | History read-only | C3-02,C3-03 | Approved history returns scrubbed metadata only | BLOCKED | L | 24498fe | PROVIDER | Run restricted read after gate |
 | C3-09 | BY | Stock and availability validation | C3-02 | Unknown and unavailable values fail closed in fixtures | DONE | W | 24498fe | — | Keep stock regression |
 | C3-10 | BY | TEST ID 100 exclusion | C3-02 | Test ID stays unavailable and outside active flow | DONE | W | 24498fe | — | Keep negative test |
@@ -188,9 +203,9 @@ Workstream คือหัวข้อย่อยของแต่ละตา
 | D-14 | FIN | Payment | F-01,F-18 | Verified payment transition and duplicates in isolated fixtures | PARTIAL | W | 24498fe | — | Verify missing service and business scenarios |
 | D-15 | FIN | Order Management | F-01,F-18 | Role-scoped state changes and reconciliation in fixtures | PARTIAL | W | 24498fe | — | Verify missing service and business scenarios |
 | D-16 | FIN | Refund | F-01,F-18 | Authorized idempotent reversal in isolated fixtures | PARTIAL | W | 24498fe | — | Verify missing service and business scenarios |
-| D-17 | API | Loyalty/VIP | F-01 | Inactive and active programs and approved tier rules | PARTIAL | W | 24498fe | — | Verify missing service and business scenarios |
-| D-18 | API | Referral | F-01 | Flag, unique attribution, self-referral rejection and audited state | PARTIAL | W | 24498fe | — | Verify missing service and business scenarios |
-| D-19 | API | Daily Check-in | F-01 | Business timezone, one record per day and reward gate | PARTIAL | W | 24498fe | — | Verify missing service and business scenarios |
+| D-17 | API | Loyalty/VIP | F-01 | Inactive and active programs and approved tier rules | PARTIAL | W, Q, T | 25f568f | — | Verify tier assignment and audited administration with scoped sessions |
+| D-18 | API | Referral | F-01 | Flag, unique attribution, self-referral rejection and audited state | PARTIAL | W, Q | 230de07 | — | Verify the scoped referral lifecycle and audit record |
+| D-19 | API | Daily Check-in | F-01 | Business timezone, one record per day and reward gate | PARTIAL | W, Q | 230de07 | — | Verify timezone rollover and reward eligibility |
 | D-20 | API | Promotion | F-01 | Owner-approved eligibility, limits and stacking behavior | PARTIAL | W | 24498fe | — | Verify missing service and business scenarios |
 | D-21 | API | Activities | F-01 | Effective publication and eligible placements | PARTIAL | W | 24498fe | — | Verify missing service and business scenarios |
 | D-22 | API | Support | F-01 | Owner-scoped tickets, replies and admin resolution | PARTIAL | W | 24498fe | — | Verify missing service and business scenarios |
@@ -198,7 +213,7 @@ Workstream คือหัวข้อย่อยของแต่ละตา
 | D-24 | API | Notifications | F-01 | Scoped feeds and read-state persistence | PARTIAL | W | 24498fe | — | Verify missing service and business scenarios |
 | D-25 | API | SEO/AEO | F-01 | Published metadata and noindex for unavailable or private routes | PARTIAL | W | 24498fe | — | Verify missing service and business scenarios |
 | D-26 | API | Legal Content | F-01 | Effective version only and controlled draft publication | PARTIAL | W | 24498fe | — | Verify missing service and business scenarios |
-| D-27 | ADM | Admin Management | F-01 | Authorized audited CRUD and protected reads | PARTIAL | W | 24498fe | — | Verify missing service and business scenarios |
+| D-27 | ADM | Admin Management | F-01 | Authorized audited CRUD and protected reads | PARTIAL | W, T | 25f568f | — | Verify authorization and audit records for admin actions |
 | D-28 | AUTH | Audit/Security Events | F-01 | Actor tracking, permission boundaries and redaction | PARTIAL | W | 24498fe | — | Verify missing service and business scenarios |
 | D-29 | APP | Scheduled Jobs | A-11 | Authorized jobs execute with bounded retries and recovery | BLOCKED | L | 24498fe | REDIS | Verify authorized Redis then resume worker checks |
 | D-30 | API | API Contract | F-01 | OpenAPI, validation and existing clients agree | PARTIAL | W | 24498fe | — | Verify missing service and business scenarios |
@@ -206,7 +221,7 @@ Workstream คือหัวข้อย่อยของแต่ละตา
 
 | Task | Requirement | Description | Depends on | Acceptance gate | Status | Evidence | Commit | Blocker | Next action |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| E-01 | V49 | Global Layout/Navigation (#1–2, #103–106) | F-06 | Keyboard, navigation and layout | PARTIAL | W | 24498fe | — | Capture remaining action and visual evidence |
+| E-01 | V49 | Global Layout/Navigation (#1–2, #103–106) | F-06 | Keyboard, navigation and layout | PARTIAL | W, Q | 230de07 | — | Check authenticated navigation and reference layout |
 | E-02 | V49 | Homepage/Activities (#1, #3–4, #58–60) | F-06 | Published activity states and detail links | PARTIAL | W | 24498fe | — | Capture remaining action and visual evidence |
 | E-03 | V49 | Authentication/Account (#29–39) | F-06 | Auth forms, privacy and account actions | PARTIAL | W | 24498fe | — | Capture remaining action and visual evidence |
 | E-04 | V49 | Game Top-up (#6–12) | F-06 | Select packages and validate review | PARTIAL | W | 24498fe | — | Capture remaining action and visual evidence |
@@ -224,35 +239,35 @@ Workstream คือหัวข้อย่อยของแต่ละตา
 | E-16 | V49 | Admin User/Permission (#75–76) | F-06,F-09 | User and role CRUD with permission checks | PARTIAL | W | 24498fe | — | Capture remaining action and visual evidence |
 | E-17 | V49 | Admin Catalog/Provider (#77–88, #109–110) | F-06,F-09 | Draft CRUD, sync preview and mapping | PARTIAL | W | 24498fe | — | Capture remaining action and visual evidence |
 | E-18 | V49 | Admin Finance/Order (#73–74, #89–91) | F-06,F-09 | Read scoping and fixture-only financial actions | PARTIAL | W | 24498fe | — | Capture remaining action and visual evidence |
-| E-19 | V49 | Admin Marketing/Content (#92–97) | F-06,F-09 | Editor workflows and published content | PARTIAL | W | 24498fe | — | Capture remaining action and visual evidence |
+| E-19 | V49 | Admin Marketing/Content (#92–97) | F-06,F-09 | Editor workflows and published content | PARTIAL | W, T | 25f568f | — | Verify authenticated editors, publication states and remaining actions |
 | E-20 | V49 | Admin Support/Audit/Settings (#98–102) | F-06,F-09 | Ticket, audit and setting actions | PARTIAL | W | 24498fe | — | Capture remaining action and visual evidence |
-| E-21 | V49 | Shared Components (#1–110) | F-06 | Accessible shared controls and state panels | PARTIAL | W | 24498fe | — | Capture remaining action and visual evidence |
-| E-22 | V49 | Light/Dark Theme (#1–110) | F-06 | Theme persistence and both palettes | PARTIAL | W | 24498fe | — | Capture remaining action and visual evidence |
-| E-23 | V49 | Responsive Layout (#1–110) | F-06 | 17 widths with named controls and no clipping | PARTIAL | W | 24498fe | — | Capture remaining action and visual evidence |
-| E-24 | V49 | Localization/Accessibility (#1–110) | F-06 | Source labels, keyboard and assistive semantics | PARTIAL | W | 24498fe | — | Capture remaining action and visual evidence |
+| E-21 | V49 | Shared Components (#1–110) | F-06 | Accessible shared controls and state panels | PARTIAL | W, Q | 230de07 | — | Exercise populated and authenticated component states |
+| E-22 | V49 | Light/Dark Theme (#1–110) | F-06 | Theme persistence and both palettes | PARTIAL | W, Q | 230de07 | — | Verify both themes on authenticated and populated screens |
+| E-23 | V49 | Responsive Layout (#1–110) | F-06 | 17 widths with named controls and no clipping | PARTIAL | W, Q, T | 25f568f | — | Verify the authenticated and populated matrix |
+| E-24 | V49 | Localization/Accessibility (#1–110) | F-06 | Source labels, keyboard and assistive semantics | PARTIAL | W, Q, T | 25f568f | — | Audit authenticated forms and remaining assistive behaviors |
 ### F — QA & Phase 09 Acceptance
 
 | Task | Requirement | Description | Depends on | Acceptance gate | Status | Evidence | Commit | Blocker | Next action |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| F-01 | QA | Backend unit tests | A-03 | Canonical Vitest suite passes | DONE | W | 24498fe | — | Run on backend changes |
-| F-02 | QA | Frontend unit tests | A-03 | Canonical Nuxt Vitest suite passes | DONE | W | 24498fe | — | Run on frontend changes |
-| F-03 | QA | Typecheck | A-03 | Backend and Nuxt typecheck pass | DONE | W | 24498fe | — | Repeat after code changes |
-| F-04 | QA | Build | F-03 | Native builds pass | DONE | W | 24498fe | — | Repeat after code changes |
+| F-01 | QA | Backend unit tests | A-03 | Canonical Vitest suite passes | DONE | Q | 230de07 | — | Run on backend changes |
+| F-02 | QA | Frontend unit tests | A-03 | Canonical Nuxt Vitest suite passes | DONE | T | 25f568f | — | Run on frontend changes |
+| F-03 | QA | Typecheck | A-03 | Backend and Nuxt typecheck pass | DONE | Q, T | 25f568f | — | Repeat after code changes |
+| F-04 | QA | Build | F-03 | Native builds pass | DONE | Q, T | 25f568f | — | Repeat after code changes |
 | F-05 | QA | Prisma validate and generate | B-01,B-02 | Both offline checks pass | DONE | W | 24498fe | — | Repeat on schema change |
-| F-06 | QA | V49 route coverage | F-04 | 77 user and 33 admin route surfaces resolve | DONE | W | 24498fe | — | Keep route regression |
+| F-06 | QA | V49 route coverage | F-04 | 77 user and 33 admin route surfaces resolve | DONE | W, Q, T | 25f568f | — | Keep route regression |
 | F-07 | QA | API integration | A-12,B-07 | Live-backed contract and read paths pass | BLOCKED | L | 24498fe | ENV | Run approved live API checks |
-| F-08 | QA | Authenticated user actions | F-06,F-07 | All inventory actions pass with scoped user sessions | PARTIAL | W | 24498fe | — | Test authenticated flows and fixture cases |
-| F-09 | QA | Authenticated Admin CRUD | F-06,F-07 | 33 screen contexts and inline CRUD pass with proper authorization | PARTIAL | W | 24498fe | — | Test admin CRUD in approved isolated context |
+| F-08 | QA | Authenticated user actions | F-06,F-07 | All inventory actions pass with scoped user sessions | PARTIAL | W, Q | 230de07 | — | Exercise inventory actions with scoped user sessions |
+| F-09 | QA | Authenticated Admin CRUD | F-06,F-07 | 33 screen contexts and inline CRUD pass with proper authorization | PARTIAL | W, T | 25f568f | — | Verify scoped permission, audit and CRUD across all 33 contexts |
 | F-10 | QA | Full Action Inventory | F-08,F-09 | Every preserved action has a disposition and evidence | NOT_VERIFIED | W | 24498fe | — | Record and verify action coverage |
-| F-11 | QA | Visual parity | F-06,F-12 | Reference captures and canonical screens reviewed by role and state | NOT_VERIFIED | — | — | — | Compare canonical captures |
-| F-12 | QA | Responsive matrix | F-06,F-14 | All 110 x 17 x 2 x 3 cases pass for required states | PARTIAL | W | 24498fe | — | Run matrix and fix defects |
-| F-13 | QA | Light and dark regression | F-12 | Both themes render and persist for required states | PARTIAL | W | 24498fe | — | Verify theme matrix and persistence |
-| F-14 | QA | Cross-browser | F-06 | Chromium, Firefox and WebKit meet acceptance | PARTIAL | W | 24498fe | — | Validate all engine results |
-| F-15 | QA | Accessibility | F-06,F-12 | Names, landmarks, focus, keyboard and required checks pass | PARTIAL | W | 24498fe | — | Audit interactive and authenticated states |
-| F-16 | QA | Browser console and API errors | F-07,F-14 | No unexpected network, console or hydration errors | PARTIAL | W | 24498fe | — | Audit live-backed and fixture scenarios |
-| F-17 | QA | PWA and offline | F-04 | Actual worker offline fallback and recovery pass | PARTIAL | W | 24498fe | — | Verify offline navigation and recovery |
-| F-18 | QA | Business flow acceptance | F-07,F-08,F-09 | Critical workflows pass with isolated financial fixtures | PARTIAL | W | 24498fe | — | Run business fixtures and owner-backed review |
-| F-19 | QA | Provider safety regression | C1-03,C1-04,C3-10,C4-11 | Approved reads only, flags false, draft private | DONE | W | 24498fe | — | Repeat on provider changes |
+| F-11 | QA | Visual parity | F-06,F-12 | Reference captures and canonical screens reviewed by role and state | PARTIAL | Q | 230de07 | — | Resolve differences on #1 and #68 and compare remaining role/state captures |
+| F-12 | QA | Responsive matrix | F-06,F-14 | All 110 x 17 x 2 x 3 cases pass for required states | PARTIAL | W, Q, T | 25f568f | — | Run authenticated and populated states |
+| F-13 | QA | Light and dark regression | F-12 | Both themes render and persist for required states | PARTIAL | W, Q | 230de07 | — | Verify persistence for authenticated and populated states |
+| F-14 | QA | Cross-browser | F-06 | Chromium, Firefox and WebKit meet acceptance | PARTIAL | W, Q, T | 25f568f | — | Verify remaining authenticated and offline flows by engine |
+| F-15 | QA | Accessibility | F-06,F-12 | Names, landmarks, focus, keyboard and required checks pass | PARTIAL | W, Q, T | 25f568f | — | Audit interactive and authenticated states |
+| F-16 | QA | Browser console and API errors | F-07,F-14 | No unexpected network, console or hydration errors | PARTIAL | W, Q | 230de07 | — | Audit live-backed and authenticated fixture scenarios |
+| F-17 | QA | PWA and offline | F-04 | Actual worker offline fallback and recovery pass | DONE | Q | 230de07 | — | Repeat after service worker changes |
+| F-18 | QA | Business flow acceptance | F-07,F-08,F-09 | Critical workflows pass with isolated financial fixtures | PARTIAL | W, Q, T | 25f568f | — | Run remaining business fixtures and owner-backed review |
+| F-19 | QA | Provider safety regression | C1-03,C1-04,C3-10,C4-11 | Approved reads only, flags false, draft private | DONE | W, Q | 230de07 | — | Repeat on provider changes |
 | F-20 | QA | Phase 09 final gate | A-12,B-11,C4-10,D-30,E-24,F-01–F-19 | All applicable Phase 09 tasks evidenced and accepted | BLOCKED | L | 24498fe | GATE | Close open dependencies and review evidence |
 ### G — Phase 10 Full System Integration
 
