@@ -1,0 +1,1 @@
+var e=`Connectez-vous pour continuer.`,t=`Votre compte ne peut pas effectuer cette action.`,n=`Trop de requêtes. Réessayez plus tard.`,r={unauthorized:e,forbidden:t,rateLimited:n};export{r as default,t as forbidden,n as rateLimited,e as unauthorized};

@@ -1,0 +1,129 @@
+{
+  "assignments": [
+    {
+      "backend": "gpt-6.1-sol",
+      "focused_verification": [],
+      "functional_role": "review",
+      "owner": "vera",
+      "ownership": {
+        "mode": "bounded",
+        "paths": []
+      },
+      "runtime_evidence": "configured",
+      "sandbox_mode": "read-only"
+    }
+  ],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "reviewed",
+    "review": {
+      "accepted": true,
+      "evidence": [
+        "reports/private/agents/goal-admin-notifications-review.json#sha256=cf220e243200bb0719e1c23be8686ae36a36baa3490674d1ba4a890d1fc3cf75"
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "f3a7e1f7-a065-48d4-a8b5-541bd6fda3e7",
+        "evidence": [
+          "reports/private/agents/goal-admin-notifications-review.json#sha256=cf220e243200bb0719e1c23be8686ae36a36baa3490674d1ba4a890d1fc3cf75"
+        ],
+        "outcome": "accept",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": 2,
+      "target": 1,
+      "used": 1
+    },
+    "review_exhausted": false,
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "secretary-coordination",
+    "assurance_level": "reviewed",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "team",
+    "fallback": null,
+    "reason": "role_first_assignment",
+    "reason_codes": [
+      "role_first_assignment",
+      "adapter:secretary-coordination"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      "reports/private/agents/goal-admin-notifications-parent-verification.json#sha256=e7dd611d2756d021ec54ca076e6cf7e75090ed538f5db160a501f9bb8c7979c2"
+    ],
+    "review": [
+      "reports/private/agents/goal-admin-notifications-review.json#sha256=cf220e243200bb0719e1c23be8686ae36a36baa3490674d1ba4a890d1fc3cf75"
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-11T07:14:38Z",
+    "mode": "team",
+    "revision": 6,
+    "state": "complete",
+    "updated_at": "2026-12-11T07:29:18Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "c56166a9-6b18-455a-bfe0-7a0cb096dde7"
+  },
+  "parent_proof": {
+    "evidence": [
+      "reports/private/agents/goal-admin-notifications-parent-verification.json#sha256=e7dd611d2756d021ec54ca076e6cf7e75090ed538f5db160a501f9bb8c7979c2"
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "Role-gated Browser proof, worker replay regression, independent exact-byte QA"
+    ],
+    "approval_boundary": "not_authorized",
+    "authority_sources": [
+      "TASK_REGISTER.md and Native Goal existing scope"
+    ],
+    "constraints": [
+      "Isolated QA 18015, no privileges or gates changed"
+    ],
+    "goal": "MKT-10 Social review navigation and MKT-08 archive notification proof",
+    "in_scope": [
+      "Existing permitted Admin Market Social review tab and archive/re-publish worker regression"
+    ],
+    "intent": {
+      "constraints": [
+        "Isolated QA 18015, no privileges or gates changed"
+      ],
+      "goal": "MKT-10 Social review navigation and MKT-08 archive notification proof"
+    },
+    "out_of_scope": [
+      "Provider writes, real money, Redis outage proof and production"
+    ],
+    "privacy_class": "internal",
+    "routing": {
+      "agent_role": "explorer",
+      "capabilities": [],
+      "classification": "general",
+      "risk": "low",
+      "workflow": []
+    }
+  }
+}

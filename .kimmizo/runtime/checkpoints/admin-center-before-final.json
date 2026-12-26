@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "status": "in_progress",
+  "goal": "SocialOne Admin Center with 22 PostgreSQL-backed menus",
+  "execution_mode": "solo",
+  "assurance": "standard",
+  "boss_constraints": ["Loopback and local tests only", "Existing V4 database and permission model", "No personal data in CSV and no credentials or inventory codes in audit"],
+  "decisions": ["Canonical V4 route /v4/th/admin", "Domain-specific mutations and immutable financial/history records", "Distinct publication approver", "Persist provider schedule overrides"],
+  "evidence": ["Initial focused API and four review workflows pass", "Chrome verifies owner menu sweep, catalog editor, reviewer, customer denial and CSV", "Fresh full regression initially 158 passed, 4 skipped and 1 global-ledger assertion failure"],
+  "next_actions": ["Rerun on fresh loopback PostgreSQL", "Deliver menu and action evidence matrix"]
+}

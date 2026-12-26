@@ -1,0 +1,13 @@
+{
+  "goal": "Local TEST Wallet Deposit",
+  "execution_mode": "solo",
+  "assurance": "Local self-verification",
+  "phase": "verified",
+  "mock_backend": "30 passed",
+  "browser": "Edge: create, provider QR URL, verification, receipt, wallet balance",
+  "frontend": "24 passed; lint, build, SSR passed",
+  "sandbox": "NOT_RUN: authorized Merchant TEST ID/key/signing secret/channel list unavailable",
+  "live": "disabled",
+  "runbook": "docs/PAYMENT_DEPOSIT_LOCAL.md",
+  "next": "Verify official Merchant TEST credentials and approved methods when supplied"
+}

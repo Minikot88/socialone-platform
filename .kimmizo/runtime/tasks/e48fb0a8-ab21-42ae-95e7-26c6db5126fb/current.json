@@ -1,0 +1,177 @@
+{
+  "assignments": [
+    {
+      "backend": "socialone_24_acceptance native custom agent",
+      "focused_verification": [
+        "Recompute candidate and evidence hashes",
+        "Confirm exact QA target/revision, backup hash and migration success receipt",
+        "Confirm full suite 1343/0/0 and coverage values match full-coverage/test summary",
+        "Inspect notification DB test account isolation and mandatory security event assertions; full suite had 0 skipped",
+        "Explicitly distinguish scoped QA DB acceptance from external delivery and Full Local acceptance",
+        "No database/runtime operations"
+      ],
+      "functional_role": "review",
+      "owner": "vera",
+      "ownership": {
+        "mode": "bounded",
+        "paths": [
+          "reports/private/a13-notification-preferences-20261213/candidate-r6.json",
+          "reports/private/a13-notification-preferences-20261213/runtime-evidence-r6.json",
+          "reports/private/a13-notification-preferences-20261213/qa-upgrade-accepted-r6.json",
+          "reports/private/a13-notification-preferences-20261213/qa-health-after-regression-r6.json",
+          "reports/private/a13-notif-pref-r6/summary.json",
+          "reports/private/a13-notif-pref-r6/test-summary.json"
+        ]
+      },
+      "runtime_evidence": "observed",
+      "sandbox_mode": "read-only"
+    }
+  ],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "protected",
+    "review": {
+      "accepted": true,
+      "evidence": [
+        "reports/private/a13-notification-preferences-20261213/a24-runtime-review-r6.json sha256=6183ad2b0d6484b7cc30d8e85a44969f817b67a567d0cc2927f191764d65ee3f"
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "6d8ecf08-6225-4891-96df-196fb5ff61b8",
+        "basis": "New actual runtime evidence after A24 source review r6: guarded QA migration 0029 to 0030 succeeded after verified backup/grants/reconciliation, persistent 18015 Health confirms exact loopback identity and provider/payment off, and full DB-bound suite passes 1343 tests with 0 skipped/failures and all backend/finance coverage gates. Independently verify bound report hashes, migration receipt and notification DB integration claim; no full app/browser acceptance claimed.",
+        "basis_sha256": "f606d3070f61e2488cb4b2266302c69b1c4f071c9375b7d5d5cfa84b0232c801",
+        "call_number": 1,
+        "candidate_sha256": "07a05335d41d772569270bc79c84828cab858d28ce9fc288a501916803bdf84d",
+        "evidence": [
+          "reports/private/a13-notification-preferences-20261213/a24-runtime-review-r6.json sha256=6183ad2b0d6484b7cc30d8e85a44969f817b67a567d0cc2927f191764d65ee3f"
+        ],
+        "outcome": "accept",
+        "policy_version": "protected-review/1.1.0",
+        "reservation_state": "closed",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": null,
+      "target": 1,
+      "used": 1
+    },
+    "review_exhausted": false,
+    "review_policy": "protected-review/1.1.0",
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "software",
+    "assurance_level": "protected",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "solo-reviewed",
+    "fallback": null,
+    "reason": "Material new runtime evidence after r6 source ACCEPT warrants independent review of exact QA migration/test result.",
+    "reason_codes": [
+      "new_runtime_evidence",
+      "schema_migration_applied",
+      "database_integration_suite",
+      "protected-review/1.1.0"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      "reports/private/a13-notification-preferences-20261213/candidate-r6.json sha256=07a05335d41d772569270bc79c84828cab858d28ce9fc288a501916803bdf84d",
+      "reports/private/a13-notification-preferences-20261213/runtime-evidence-r6.json sha256=057b85403084029bc65a81274c1d9080db998fc48390e8bdef6fca96bb2833b4"
+    ],
+    "review": [
+      "reports/private/a13-notification-preferences-20261213/a24-runtime-review-r6.json sha256=6183ad2b0d6484b7cc30d8e85a44969f817b67a567d0cc2927f191764d65ee3f"
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-13T07:11:11Z",
+    "mode": "solo-reviewed",
+    "revision": 6,
+    "state": "complete",
+    "updated_at": "2026-12-13T07:12:51Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "e48fb0a8-ab21-42ae-95e7-26c6db5126fb"
+  },
+  "parent_proof": {
+    "evidence": [
+      "reports/private/a13-notification-preferences-20261213/candidate-r6.json sha256=07a05335d41d772569270bc79c84828cab858d28ce9fc288a501916803bdf84d",
+      "reports/private/a13-notification-preferences-20261213/runtime-evidence-r6.json sha256=057b85403084029bc65a81274c1d9080db998fc48390e8bdef6fca96bb2833b4"
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "All hashes match",
+      "Migration success target/revision/backup is verified",
+      "Notification isolation and security invariant tests executed with no skipped suite cases",
+      "Coverage and test results accurate",
+      "Remaining gaps remain explicit"
+    ],
+    "approval_boundary": "Review only; no external or runtime mutation authorized",
+    "authority_sources": [
+      "AGENTS.md",
+      "SOCIALONE_MASTER_V4.md",
+      "TASK_REGISTER.md",
+      "Owner authorized GOAL MODE instructions",
+      "protected-review/1.1.0"
+    ],
+    "constraints": [
+      "Read-only review",
+      "Do not expose credentials or user data",
+      "No writes or runtime operations"
+    ],
+    "goal": "Independent A24 review of A13 QA migration and notification database runtime evidence",
+    "in_scope": [
+      "Frozen A13 candidate r6 source",
+      "Post-migration QA receipts and full DB-bound regression evidence"
+    ],
+    "intent": {
+      "constraints": [
+        "Read-only review",
+        "Do not expose credentials or user data",
+        "No writes or runtime operations"
+      ],
+      "goal": "Independent A24 review of A13 QA migration and notification database runtime evidence"
+    },
+    "out_of_scope": [
+      "Any QA DB/runtime changes",
+      "Main 8000/18014",
+      "Provider/payment/external delivery",
+      "Full Local Acceptance/task closure"
+    ],
+    "privacy_class": "internal",
+    "routing": {
+      "agent_role": "review",
+      "capabilities": [
+        "source_review",
+        "test_and_build_review",
+        "runtime_evidence_review"
+      ],
+      "classification": "software_engineering",
+      "risk": "qa_database_migration_and_runtime_acceptance",
+      "workflow": [
+        "verify_runtime_evidence",
+        "independent_read_only_acceptance"
+      ]
+    }
+  }
+}

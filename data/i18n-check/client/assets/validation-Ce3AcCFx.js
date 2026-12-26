@@ -1,0 +1,1 @@
+var e=`Preencha este campo.`,t=`Digite um endereço de e-mail válido.`,n=`Confira o valor digitado.`,r=`As senhas não correspondem.`,i=`Digite pelo menos {count} caracteres.`,a={required:e,email:t,invalid:n,passwordMismatch:r,minimumLength:i};export{a as default,t as email,n as invalid,i as minimumLength,r as passwordMismatch,e as required};

@@ -1,0 +1,1 @@
+var e=`قاعدة المعرفة`,t=`أدلة الألعاب`,n=`أدلة الدفع`,r=`ابحث عن الأسئلة أو الأدلة`,i=`لا توجد إجابات مطابقة`,a={"002":`مركز المساعدة`,"003":`الخطوات`,"006":`مقالات أخرى`,"007":`تواصل مع الدعم`,knowledge:e,gameGuides:t,paymentGuides:n,search:r,noResults:i};export{a as default,t as gameGuides,e as knowledge,i as noResults,n as paymentGuides,r as search};

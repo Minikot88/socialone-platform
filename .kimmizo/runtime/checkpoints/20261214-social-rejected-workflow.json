@@ -1,0 +1,28 @@
+{
+  "observed_utc": "2026-12-13T20:21:27Z",
+  "workstream": "SocialOne Social catalog publication review",
+  "agents": {
+    "A05": "completed read-only audit: imports stay pending; no safe auto-approval",
+    "A11": "completed read-only Admin audit: no explicit Rejected state",
+    "A14": "completed read-only public projection audit: zero public rows matches current gates"
+  },
+  "source_candidate": {
+    "migration": "backend/migrations/versions/0032_social_catalog_rejected.py",
+    "api": "reason-required Rejected transition and pending/approved/published/rejected counts",
+    "admin": "separate Reject action and localized statuses/counts across 14 locales",
+    "tests": "backend integration case added; frontend rejection action assertion added"
+  },
+  "verification": {
+    "frontend_vitest": "social-catalog-admin-history + social-catalog-i18n: 25/25 passed",
+    "frontend_build": "vue-tsc and Vite 8.4.1 build passed; known non-fatal bundler timing debugName warning",
+    "backend_offline_projection": "test_social_catalog_contract.py: 29 passed, one deprecation warning",
+    "migration_graph": "0031_social_catalog_metadata -> 0032_social_catalog_rejected (head)",
+    "locale_json": "14/14 valid",
+    "diff_check": "focused changes passed; only LF/CRLF warnings",
+    "qa": "recovered/restarted and qa-local Health passed: 18015, socialone_r2_rehearsal, revision 0031, fixtures=true, provider/payment=false",
+    "browser": "QA /v4/th/services online; 0 public, search/category filters, empty-state and catalog-only/no-orders visible"
+  },
+  "blocker": "QA PostgreSQL transition regression/migration not run. Global REVISION 0032 change in backend/app/database/connection.py was rejected by automatic review because Main/Compose remains schema 0031 and readiness would fail. No workaround, migration, or Main/18014 modification was made.",
+  "acceptance": "MKT-04 PARTIAL; Full Local Acceptance PARTIAL; Main/Final Master HOLD; no task ID closed",
+  "next": "Resolve safe candidate versioning/migration gate; apply only to verified QA, then run isolated PostgreSQL transition test and QA Admin Browser verification."
+}

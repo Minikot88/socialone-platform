@@ -1,0 +1,2 @@
+{"at": "2026-12-13T01:59:28Z", "event": "started", "revision": 1, "state": "scoped"}
+{"at": "2026-12-13T01:59:29Z", "event": "transition", "previous_state": "scoped", "revision": 2, "state": "in_progress"}

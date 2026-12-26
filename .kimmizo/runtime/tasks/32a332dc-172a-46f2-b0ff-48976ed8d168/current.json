@@ -1,0 +1,180 @@
+{
+  "assignments": [
+    {
+      "backend": "socialone_24_acceptance independent read-only review",
+      "focused_verification": [
+        "Recompute exact r21 candidate digest and every mapped source/evidence hash.",
+        "Review actual QA Browser acceptance results, matrix statuses, sentinels, and scope limitations.",
+        "Assess changed test helpers and Main PWA GET results; return a verdict without runtime mutation."
+      ],
+      "functional_role": "review",
+      "owner": "vera",
+      "ownership": {
+        "mode": "bounded",
+        "paths": [
+          "reports\\private\\delta19-integrated-source-1213\\candidate-r21.json",
+          "reports\\private\\delta19-integrated-source-1213\\parent-verification-r21.json",
+          "reports\\private\\delta19-integrated-source-1213\\review-packet-r21.md",
+          "reports\\private\\delta19-integrated-source-1213\\review-basis-r21.json",
+          "reports\\private\\goal-r31-functional-browser",
+          "tests/e2e/qa_report_export.py",
+          "scripts/qa/functional_actions.py"
+        ]
+      },
+      "runtime_evidence": "unverified",
+      "sandbox_mode": "read-only"
+    }
+  ],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "protected",
+    "review": {
+      "accepted": true,
+      "evidence": [
+        "reports/private/delta19-integrated-source-1213/a24-verdict-r21.json"
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "24d25c90-8258-4c2c-9b50-0a0891d8b4d2",
+        "basis": "Fresh QA Chrome acceptance evidence across five markets, customer security/history and current Admin Analytics CSV; QA acceptance helpers updated to match current app contracts. This is a new exact source/evidence candidate after r20. Recompute r21 candidate digest and all 9,068 source/295 evidence hashes; inspect QA Browser r31 result and matrix, failures and cleanup sentinels; inspect corrected QA helper deltas and source/UI contracts; assess Main GET-only readiness and the seven PWA 404s; report exact remaining full-goal gaps.",
+        "basis_sha256": "e3dd5f563a7c91cd7a0117c5fb88fe88e87a2ce09054c9c9f47d111c098ae007",
+        "call_number": 1,
+        "candidate_sha256": "34c7cba5708beb87948f3c322e15245cffd3082bf7a420ae8bc9927af1ec0dfc",
+        "evidence": [
+          "reports/private/delta19-integrated-source-1213/a24-verdict-r21.json"
+        ],
+        "outcome": "accept",
+        "policy_version": "protected-review/1.1.0",
+        "reservation_state": "closed",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": null,
+      "target": 1,
+      "used": 1
+    },
+    "review_exhausted": false,
+    "review_policy": "protected-review/1.1.0",
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "software",
+    "assurance_level": "protected",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "solo-reviewed",
+    "fallback": null,
+    "reason": "Owner explicitly requested A24 integrated candidate acceptance; r21 adds new QA runtime evidence and helper corrections after r20.",
+    "reason_codes": [
+      "explicit_user_request",
+      "material_new_evidence",
+      "material_new_runtime_evidence",
+      "protected-review/1.1.0"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      "reports/private/delta19-integrated-source-1213/candidate-r21.json SHA256 4db678d3bbca2b20f51820b8e9d3cdeab276ee539a75a80fd3af8a828b9dee9e",
+      "reports/private/delta19-integrated-source-1213/parent-verification-r21.json SHA256 fe8545c4818d2b73819dd860c35fbdd43503d8cf94acb54e1fae17c45238f560",
+      "reports/private/delta19-integrated-source-1213/review-packet-r21.md SHA256 ce2cc132dc3b9b2bd6059faed48d2ad3f05b2667bc536f444f1a56dd442ff88e"
+    ],
+    "review": [
+      "reports/private/delta19-integrated-source-1213/a24-verdict-r21.json"
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-13T05:27:56Z",
+    "mode": "solo-reviewed",
+    "revision": 6,
+    "state": "complete",
+    "updated_at": "2026-12-13T05:33:06Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "32a332dc-172a-46f2-b0ff-48976ed8d168"
+  },
+  "parent_proof": {
+    "evidence": [
+      "reports/private/delta19-integrated-source-1213/candidate-r21.json SHA256 4db678d3bbca2b20f51820b8e9d3cdeab276ee539a75a80fd3af8a828b9dee9e",
+      "reports/private/delta19-integrated-source-1213/parent-verification-r21.json SHA256 fe8545c4818d2b73819dd860c35fbdd43503d8cf94acb54e1fae17c45238f560",
+      "reports/private/delta19-integrated-source-1213/review-packet-r21.md SHA256 ce2cc132dc3b9b2bd6059faed48d2ad3f05b2667bc536f444f1a56dd442ff88e"
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "Exact candidate and evidence maps recompute with no mismatch",
+      "QA result and matrix claims match captured runtime receipt",
+      "Test harness corrections are accurately scoped",
+      "Main/production gaps remain explicitly disclosed"
+    ],
+    "approval_boundary": "Read-only local candidate/evidence review; no runtime/database write or external action",
+    "authority_sources": [
+      "AGENTS.md",
+      "TASK_REGISTER.md",
+      "Owner SocialOne Functional Completeness request: A24 review",
+      "protected-review/1.1.0"
+    ],
+    "constraints": [
+      "Independent read-only review only",
+      "Preserve all historical attempts and prior verdicts",
+      "Bind verdict to candidate r21 SHA and this reserved attempt",
+      "Do not infer complete acceptance from partial evidence"
+    ],
+    "goal": "Independent A24 acceptance of SocialOne integrated QA candidate r21",
+    "in_scope": [
+      "Exact candidate r21 source/evidence integrity",
+      "QA Browser r31 functional acceptance scope and matrix",
+      "Changed QA helper behavior",
+      "Main GET-only result and declared limitations"
+    ],
+    "intent": {
+      "constraints": [
+        "Independent read-only review only",
+        "Preserve all historical attempts and prior verdicts",
+        "Bind verdict to candidate r21 SHA and this reserved attempt",
+        "Do not infer complete acceptance from partial evidence"
+      ],
+      "goal": "Independent A24 acceptance of SocialOne integrated QA candidate r21"
+    },
+    "out_of_scope": [
+      "QA writes or Browser reruns",
+      "Main or rollback mutation/restart/cutover",
+      "Docker escalation",
+      "provider/payment calls",
+      "SocialOne requirement closure"
+    ],
+    "privacy_class": "internal",
+    "routing": {
+      "agent_role": "orchestrator",
+      "capabilities": [
+        "source_review",
+        "security_review",
+        "test_and_build_review"
+      ],
+      "classification": "software_engineering",
+      "risk": "integrated_local_acceptance",
+      "workflow": [
+        "verify_frozen_candidate",
+        "independent_runtime_review"
+      ]
+    }
+  }
+}

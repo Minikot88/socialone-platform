@@ -1,0 +1,86 @@
+{
+  "observed_utc": "2026-12-13T20:33:13Z",
+  "scope": "read-only Main/rollback/QA runtime and Browser Root; no service or data mutation",
+  "readiness": {
+    "8000": { "http": 200, "mode": "mock", "database": "postgresql marker", "fixtures": false },
+    "18014": { "http": 200, "mode": "mock", "database": "postgresql marker", "fixtures": false },
+    "18015": { "http": 200, "mode": "mock", "database": "postgresql marker", "fixtures": true }
+  },
+  "main_browser": {
+    "url": "http://localhost:8000/",
+    "title": "เติมเกมและช้อป · SocialOne",
+    "observed": ["five market links", "separate /shop digital store link", "payments/top-up unavailable notice", "recommended artwork marked awaiting rights review"],
+    "direct_routes": {
+      "/v4/th/games": "rendered expected title/heading; provider data shown; all game art awaiting rights review",
+      "/v4/th/services": "rendered; sync-only hold state 339 services / 75 categories / 0 published",
+      "/v4/th/game-accounts": "rendered expected title/heading and game selector/search",
+      "/v4/th/offers/gear": "rendered expected title/heading with sample listings and affiliate disclosure",
+      "/v4/th/offers/membership": "rendered expected title/heading with sample listings and affiliate disclosure"
+    }
+  },
+  "artifact_comparison": {
+    "served_url": "/v4/assets/index-cHdDWden.js",
+    "served_http": 200,
+    "served_sha256": "44E255A68214903DA310C1DF55584E572508CBCD7900F729B0B1651FB5D3A666",
+    "workspace_asset": "frontend/dist/assets/index-K-661xD1.js",
+    "workspace_sha256": "35EEFEEB77BA449507272B86D9EA4ED78B99130DBB2C8E7885852A5CD01BB588",
+    "same": false,
+    "limitation": "Docker/image identity and active database identity remain unverified"
+  },
+  "qa_browser": {
+    "url": "http://localhost:18015/v4/th/services",
+    "title": "SocialOne · Gaming & Digital Marketplace",
+    "observed": [
+      "search and category filter visible with zero published services",
+      "import counts/timestamps absent from storefront",
+      "catalog-only / no-orders status visible",
+      "browser update banner present and left untouched"
+    ],
+    "acceptance_scope": "rendered UI only; no API/order/write test"
+  },
+  "agent": {
+    "A21": {
+      "status": "completed read-only",
+      "findings": [
+        "Main /shop link is separate from five market links; SharedHeader market nav targets /game-accounts",
+        "Served client SHA-256 differs from workspace build",
+        "Exact active container/image and source revision remain unidentified"
+      ],
+      "mutations": false,
+      "tests": "not run"
+    },
+    "A14": {
+      "status": "completed frontend-only",
+      "change": "fix empty search messaging/reset visibility; update stale public sync summary tests",
+      "test": "social-sync-summary.test.ts 4/4 passed; combined catalog/i18n/filter tests 30/30 passed; frontend typecheck passed",
+      "mutations": false,
+      "deployment": false
+    },
+    "A02": {
+      "status": "completed read-only provider-contract audit",
+      "no_secret_access_or_external_call": true,
+      "findings": [
+        "24Social historical live read 357 services / 77 categories; 0/357 with both required explicit THB and rate_unit; Main stored snapshot 339/75",
+        "24term historical read 62 games / 662 packages; 36 packages pending publication",
+        "Health mode=mock is a default contract label, not a provider connectivity test",
+        "24term purchase submit/cancel/refill remain disabled; Social sync creates local drafts, not provider orders"
+      ],
+      "current_provider_connectivity": "NOT_RECHECKED"
+    },
+    "A24": {
+      "status": "completed independent evidence review",
+      "local_cutover": "PARTIAL / not accepted",
+      "full_acceptance": "PARTIAL / not accepted",
+      "reason": "route smoke does not establish active image/DB identity, authenticated portals, transaction/API integration, rollback rehearsal, current integrated regression, licensed art, or remaining quality gates",
+      "task_closed": false
+    }
+  },
+  "acceptance": "Local cutover and Full Local Acceptance remain PARTIAL; Final Master HOLD; no Task Register row closed",
+  "host_blocker_recheck_20261213T2045Z": {
+    "shell_start": "failed before process launch: CreateProcessSecurityEnvironment HRESULT 0x80070070",
+    "browser_start": "failed writing CUA kernel assets: insufficient disk space (OS error 112)",
+    "agents": "A04 terminal with same blocker; A05 interrupted while blocked; no file/runtime/data mutation",
+    "impact": "cannot inspect/edit files, build, test, or perform runtime acceptance until host disk space is available"
+  },
+  "next": "resume P0 provider work after host disk space is available; do not change schema/runtime gates"
+}

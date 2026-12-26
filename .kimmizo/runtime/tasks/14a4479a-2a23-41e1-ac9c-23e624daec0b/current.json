@@ -1,0 +1,166 @@
+{
+  "assignments": [
+    {
+      "backend": "Native Codex Subagent A24 acceptance role",
+      "focused_verification": [
+        "A24 independently verify the exact active Main and evidence from actual browser, 5 markets, protected route behavior, QA and restoration. Verdict on scoped runtime evidence only with separate Full Local and live assessment.",
+        "Independently confirm exact candidate, fail closed on unverified or unsafe scope."
+      ],
+      "functional_role": "review",
+      "owner": "vera",
+      "ownership": {
+        "mode": "bounded",
+        "paths": [
+          "reports/private/integration-1212/acceptance-candidate.json",
+          "reports/private/integration-1212/outcome.json",
+          "reports/private/integration-1212/a21/current.json",
+          "reports/private/integration-1212/current/checked/result.json",
+          "reports/private/integration-1212/a12/qa-browser/browser.json",
+          "reports/private/integration-1212/a01-final.md"
+        ]
+      },
+      "runtime_evidence": "configured",
+      "sandbox_mode": "read-only"
+    }
+  ],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "protected",
+    "review": {
+      "accepted": true,
+      "evidence": [
+        "A24 explicit ACCEPT scoped read-only local Main 8000 runtime. Independently matched 69 files + 6 review digests, 10 SSR GETs, 27/27 assets and 20 Chromium guest cases at 390 and 1440. Five markets and sign-in guards render. QA WebP 200 and Main 404. Paid orders and DB writes excluded.",
+        "Full Local remains PARTIAL. Social 0 public, Affiliate samples, Main art 0/62 vs QA 61/62, visual and commercial rights gaps, authenticated roles, live/sandbox gates, translations, manual ASVS/WCAG, native CLS 44 and field INP open. Verified backup evidence and active container IDs, no post-write full recovery or RTO acceptance."
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "3ae87f53-bdc4-4214-b750-e9ca067241cf",
+        "basis": "A24 independently verify the exact active Main and evidence from actual browser, 5 markets, protected route behavior, QA and restoration. Verdict on scoped runtime evidence only with separate Full Local and live assessment.",
+        "basis_sha256": "212338be94197e506096ee65ef51a1c7d148c3c81097891cfc88029f04a9ac64",
+        "candidate_sha256": "9f6e24e8068a5d4fea2a71a13d175fc1f8ddda1e30899c06628638dfe8d3b296",
+        "evidence": [
+          "A24 explicit ACCEPT scoped read-only local Main 8000 runtime. Independently matched 69 files + 6 review digests, 10 SSR GETs, 27/27 assets and 20 Chromium guest cases at 390 and 1440. Five markets and sign-in guards render. QA WebP 200 and Main 404. Paid orders and DB writes excluded.",
+          "Full Local remains PARTIAL. Social 0 public, Affiliate samples, Main art 0/62 vs QA 61/62, visual and commercial rights gaps, authenticated roles, live/sandbox gates, translations, manual ASVS/WCAG, native CLS 44 and field INP open. Verified backup evidence and active container IDs, no post-write full recovery or RTO acceptance."
+        ],
+        "outcome": "accept",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": null,
+      "target": 1,
+      "used": 1
+    },
+    "review_exhausted": false,
+    "review_policy": "protected-review/1.1.0",
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "software",
+    "assurance_level": "protected",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "team",
+    "fallback": null,
+    "reason": "A24 independently verify the exact active Main and evidence from actual browser, 5 markets, protected route behavior, QA and restoration. Verdict on scoped runtime evidence only with separate Full Local and live assessment.",
+    "reason_codes": [
+      "owner_authorized_team",
+      "protected-review/1.1.0",
+      "exact-candidate-review"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      "reports/private/integration-1212/acceptance-candidate.json 9f6e24e8068a5d4fea2a71a13d175fc1f8ddda1e30899c06628638dfe8d3b296",
+      "reports/private/integration-1212/outcome.json c6c16b54659345284c457c99d2d23ce184d0daba32e86f879c25a855e3036218",
+      "reports/private/integration-1212/a21/current.json 13b2490aefaaad6fe374592beb4f271c9c4f86a55ea359c2c15bd84c9b43f002",
+      "reports/private/integration-1212/current/checked/result.json b67afc5d5b771d10f99ed74a97451cbaa0a7d528fe7ba16ec03905d5af266cc3",
+      "reports/private/integration-1212/a12/qa-browser/browser.json dc698d9e0216670f4b64e4bb034af9ebf21d7568f102fcf347d4782b50ad267e",
+      "reports/private/integration-1212/a01-final.md c21a527e27b56133bb18c8a7a2d3ca06b45c8aed4dbaf80b5b517d63bbeecaa5"
+    ],
+    "review": [
+      "A24 explicit ACCEPT scoped read-only local Main 8000 runtime. Independently matched 69 files + 6 review digests, 10 SSR GETs, 27/27 assets and 20 Chromium guest cases at 390 and 1440. Five markets and sign-in guards render. QA WebP 200 and Main 404. Paid orders and DB writes excluded.",
+      "Full Local remains PARTIAL. Social 0 public, Affiliate samples, Main art 0/62 vs QA 61/62, visual and commercial rights gaps, authenticated roles, live/sandbox gates, translations, manual ASVS/WCAG, native CLS 44 and field INP open. Verified backup evidence and active container IDs, no post-write full recovery or RTO acceptance."
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-12T12:07:34Z",
+    "mode": "team",
+    "revision": 6,
+    "state": "complete",
+    "updated_at": "2026-12-12T12:11:32Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "14a4479a-2a23-41e1-ac9c-23e624daec0b"
+  },
+  "parent_proof": {
+    "evidence": [
+      "reports/private/integration-1212/acceptance-candidate.json 9f6e24e8068a5d4fea2a71a13d175fc1f8ddda1e30899c06628638dfe8d3b296",
+      "reports/private/integration-1212/outcome.json c6c16b54659345284c457c99d2d23ce184d0daba32e86f879c25a855e3036218",
+      "reports/private/integration-1212/a21/current.json 13b2490aefaaad6fe374592beb4f271c9c4f86a55ea359c2c15bd84c9b43f002",
+      "reports/private/integration-1212/current/checked/result.json b67afc5d5b771d10f99ed74a97451cbaa0a7d528fe7ba16ec03905d5af266cc3",
+      "reports/private/integration-1212/a12/qa-browser/browser.json dc698d9e0216670f4b64e4bb034af9ebf21d7568f102fcf347d4782b50ad267e",
+      "reports/private/integration-1212/a01-final.md c21a527e27b56133bb18c8a7a2d3ca06b45c8aed4dbaf80b5b517d63bbeecaa5"
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "Verify digests, rollback safety and QA isolation. Record limits."
+    ],
+    "approval_boundary": "Owner authorizes Main local only after gates. Independent reviewer read-only",
+    "authority_sources": [
+      "SOCIALONE_MASTER_V4.md",
+      "Owner 12 Dec 2026 Final Integration",
+      "Existing QA review 014f987a21634cf8b6fa97450dfe66dc6068cd5e2dd5a9df0db842c71d9a5284"
+    ],
+    "constraints": [
+      "A24 read-only, no deployment"
+    ],
+    "goal": "Independent A24 review of local SocialOne acceptance",
+    "in_scope": [
+      "A24 independently verify the exact active Main and evidence from actual browser, 5 markets, protected route behavior, QA and restoration. Verdict on scoped runtime evidence only with separate Full Local and live assessment."
+    ],
+    "intent": {
+      "constraints": [
+        "A24 read-only, no deployment"
+      ],
+      "goal": "Independent A24 review of local SocialOne acceptance"
+    },
+    "out_of_scope": [
+      "Production, payments, Main write E2E"
+    ],
+    "privacy_class": "internal",
+    "routing": {
+      "agent_role": "independent_acceptance_reviewer",
+      "capabilities": [
+        "source_review",
+        "browser_visual_acceptance",
+        "local_verification"
+      ],
+      "classification": "software_engineering",
+      "risk": "financial_and_private_data_local",
+      "workflow": [
+        "review",
+        "verify"
+      ]
+    }
+  }
+}

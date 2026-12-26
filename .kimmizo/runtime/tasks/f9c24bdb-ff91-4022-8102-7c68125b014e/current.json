@@ -1,0 +1,172 @@
+{
+  "assignments": [],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "protected",
+    "review": {
+      "accepted": true,
+      "evidence": [
+        "reports/private/agents/socialone-customer-error-a24-review-r1.json"
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "db06b299-03dc-471d-85b7-007a87ddd0dd",
+        "basis": "Customer account UI was confirmed to expose backend exception text. New 14-locale generic retry state and red/green regression protect customer-facing errors; full local checks are fresh.",
+        "basis_sha256": "0d5b7a049c96d77eab4ab3ffdd872fe91403c3554a9c632893ce80b26e705efb",
+        "candidate_sha256": "4185c33cbac4857b4ba769a2e727ae95a530517255182aea1cfb71f07bdda1ab",
+        "evidence": [
+          "reports/private/agents/socialone-customer-error-a24-review-r1.json"
+        ],
+        "outcome": "accept",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": null,
+      "target": 1,
+      "used": 1
+    },
+    "review_exhausted": false,
+    "review_policy": "protected-review/1.1.0",
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "software",
+    "assurance_level": "protected",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "solo",
+    "fallback": null,
+    "reason": "Bounded customer-facing error privacy/localization correction; protected review required",
+    "reason_codes": [
+      "parent_implementation",
+      "local_only",
+      "protected-review/1.1.0"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      "reports/private/agents/socialone-customer-error-candidate-r1.json",
+      "reports/private/agents/socialone-customer-error-parent-verification-r1.json",
+      "reports/private/agents/socialone-customer-error-review-basis-r1.json",
+      "data/socialone-customer-error-r1-tests.log",
+      "data/socialone-customer-error-r1-lint.log",
+      "data/socialone-customer-error-r1-typecheck.log",
+      "data/socialone-customer-error-r1-client-build.log",
+      "data/socialone-customer-error-r1-ssr-build.log"
+    ],
+    "review": [
+      "reports/private/agents/socialone-customer-error-a24-review-r1.json"
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-11T17:01:47.497162+00:00",
+    "mode": "solo",
+    "revision": 6,
+    "state": "complete",
+    "updated_at": "2026-12-11T17:03:42Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "f9c24bdb-ff91-4022-8102-7c68125b014e"
+  },
+  "parent_proof": {
+    "evidence": [
+      "reports/private/agents/socialone-customer-error-candidate-r1.json",
+      "reports/private/agents/socialone-customer-error-parent-verification-r1.json",
+      "reports/private/agents/socialone-customer-error-review-basis-r1.json",
+      "data/socialone-customer-error-r1-tests.log",
+      "data/socialone-customer-error-r1-lint.log",
+      "data/socialone-customer-error-r1-typecheck.log",
+      "data/socialone-customer-error-r1-client-build.log",
+      "data/socialone-customer-error-r1-ssr-build.log"
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "CustomerAccount displays localized generic failure instead of backend details.",
+      "All locale packs have nonempty translations.",
+      "Tests, lint, typecheck, client and SSR builds pass.",
+      "A24 accepts the exact frozen source candidate; Full Local remains partial."
+    ],
+    "approval_boundary": "local source only; no external or account action",
+    "authority_sources": [
+      "AGENTS.md",
+      "SOCIALONE_MASTER_V4.md",
+      "frontend/src/pages/CustomerAccount.vue",
+      "frontend/tests/customer-account-error.test.ts"
+    ],
+    "constraints": [
+      "Never render raw backend exception text in customer UI.",
+      "Keep customer operation retry and error state behavior.",
+      "No credential/account data access."
+    ],
+    "goal": "Prevent raw backend errors from appearing in customer account operations, with localized retry guidance.",
+    "in_scope": [
+      "frontend/src/locales/ar/customer.json",
+      "frontend/src/locales/de/customer.json",
+      "frontend/src/locales/en/customer.json",
+      "frontend/src/locales/es/customer.json",
+      "frontend/src/locales/fr/customer.json",
+      "frontend/src/locales/id/customer.json",
+      "frontend/src/locales/ja/customer.json",
+      "frontend/src/locales/ko/customer.json",
+      "frontend/src/locales/ms/customer.json",
+      "frontend/src/locales/pt/customer.json",
+      "frontend/src/locales/th/customer.json",
+      "frontend/src/locales/vi/customer.json",
+      "frontend/src/locales/zh-hans/customer.json",
+      "frontend/src/locales/zh-hant/customer.json",
+      "frontend/src/pages/CustomerAccount.vue",
+      "frontend/tests/customer-account-error.test.ts"
+    ],
+    "intent": {
+      "constraints": [
+        "Never render raw backend exception text in customer UI.",
+        "Keep customer operation retry and error state behavior.",
+        "No credential/account data access."
+      ],
+      "goal": "Prevent raw backend errors from appearing in customer account operations, with localized retry guidance."
+    },
+    "out_of_scope": [
+      "API/database/provider/secrets",
+      "production/18014/8000",
+      "payments/orders",
+      "Task Register denominator changes"
+    ],
+    "privacy_class": "internal",
+    "routing": {
+      "agent_role": "implementation_coordinator",
+      "capabilities": [
+        "frontend",
+        "i18n",
+        "error_handling"
+      ],
+      "classification": "software_engineering",
+      "risk": "customer_account_error_privacy",
+      "workflow": [
+        "test",
+        "implement",
+        "verify",
+        "review"
+      ]
+    }
+  }
+}

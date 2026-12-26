@@ -1,0 +1,1 @@
+var e=`ログインして続けてください。`,t=`このアカウントではこの操作を実行できません。`,n=`リクエストが多すぎます。後で再試行してください。`,r={unauthorized:e,forbidden:t,rateLimited:n};export{r as default,t as forbidden,n as rateLimited,e as unauthorized};

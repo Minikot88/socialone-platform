@@ -1,0 +1,160 @@
+{
+  "assignments": [
+    {
+      "backend": "Native Codex Subagent A24 acceptance role",
+      "focused_verification": [
+        "Recheck candidate and evidence SHA256 values, deployment separation and fixture restrictions. Inspect merchandising/visibility, recovery, customer retry and Admin download reconciliation.",
+        "Separate narrow RC7 implementation integrity from full local, business, rollback and visual acceptance."
+      ],
+      "functional_role": "review",
+      "owner": "vera",
+      "ownership": {
+        "mode": "bounded",
+        "paths": [
+          "reports\\private\\buyer-1212\\candidate7.json",
+          "reports\\private\\buyer-1212\\proof7.json",
+          "reports\\private\\buyer-1212\\frozen-qa7.zip",
+          "reports/private/buyer-1212-chrome8",
+          "reports/private/buyer-1212-rc6",
+          "reports/private/buyer-1212-rc7"
+        ]
+      },
+      "runtime_evidence": "configured",
+      "sandbox_mode": "read-only"
+    }
+  ],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "protected",
+    "review": {
+      "accepted": true,
+      "evidence": [
+        "A24 independently accepted buyer QA only on 8e1c98045f586f69e880c3f12a463f53d6a41b60c9592586a9ffe927217c2973, proof 0ef504b60e0c19403d0acfb669f6ebc587ce2ae27f3349ff481e39e70e5d5b8e. Verified 113 evidence, 11 inputs, 50 paths, 1097 frozen entries, 111 backend, 673 web, 628 served client files. Concurrent runner drift outside scope, frozen copy verified.",
+        "Chrome8 QA revoke + 401, notifications, empty histories retry and admin CSV 390/1440 six submitted rows, merchandising visibility. 679 frontend, PG 1124, coverage 89.55%, financial branches 97.91%, ledger delta zero, SSR 53 cases. Fallback 56 TestClient only with stub locale DB.",
+        "Outside this review: direct RC7 /pages and published slug in browser, populated statements, recovery mail/reset, Control Center, Main, rollback, deployment, full local and UI acceptance."
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "936b3d4d-b047-409e-8c70-6a517e0e5f70",
+        "basis": "Buyer RC7 includes new QA 0027 joined public policy, genuine buyer session revocation and inbox retry, scoped recovery simulation and applied Admin filter/export controls. New PostgreSQL, verified Chrome and frozen source proof.",
+        "basis_sha256": "0ef504b60e0c19403d0acfb669f6ebc587ce2ae27f3349ff481e39e70e5d5b8e",
+        "candidate_sha256": "8e1c98045f586f69e880c3f12a463f53d6a41b60c9592586a9ffe927217c2973",
+        "evidence": [
+          "A24 independently accepted buyer QA only on 8e1c98045f586f69e880c3f12a463f53d6a41b60c9592586a9ffe927217c2973, proof 0ef504b60e0c19403d0acfb669f6ebc587ce2ae27f3349ff481e39e70e5d5b8e. Verified 113 evidence, 11 inputs, 50 paths, 1097 frozen entries, 111 backend, 673 web, 628 served client files. Concurrent runner drift outside scope, frozen copy verified.",
+          "Chrome8 QA revoke + 401, notifications, empty histories retry and admin CSV 390/1440 six submitted rows, merchandising visibility. 679 frontend, PG 1124, coverage 89.55%, financial branches 97.91%, ledger delta zero, SSR 53 cases. Fallback 56 TestClient only with stub locale DB.",
+          "Outside this review: direct RC7 /pages and published slug in browser, populated statements, recovery mail/reset, Control Center, Main, rollback, deployment, full local and UI acceptance."
+        ],
+        "outcome": "accept",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": null,
+      "target": 1,
+      "used": 1
+    },
+    "review_exhausted": false,
+    "review_policy": "protected-review/1.1.0",
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "software",
+    "assurance_level": "protected",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "team",
+    "fallback": null,
+    "reason": "Buyer RC7 includes new QA 0027 joined public policy, genuine buyer session revocation and inbox retry, scoped recovery simulation and applied Admin filter/export controls. New PostgreSQL, verified Chrome and frozen source proof.",
+    "reason_codes": [
+      "owner_authorized_team",
+      "protected-review/1.1.0",
+      "exact-candidate-review"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      "reports\\private\\buyer-1212\\proof7.json SHA256 0ef504b60e0c19403d0acfb669f6ebc587ce2ae27f3349ff481e39e70e5d5b8e"
+    ],
+    "review": [
+      "A24 independently accepted buyer QA only on 8e1c98045f586f69e880c3f12a463f53d6a41b60c9592586a9ffe927217c2973, proof 0ef504b60e0c19403d0acfb669f6ebc587ce2ae27f3349ff481e39e70e5d5b8e. Verified 113 evidence, 11 inputs, 50 paths, 1097 frozen entries, 111 backend, 673 web, 628 served client files. Concurrent runner drift outside scope, frozen copy verified.",
+      "Chrome8 QA revoke + 401, notifications, empty histories retry and admin CSV 390/1440 six submitted rows, merchandising visibility. 679 frontend, PG 1124, coverage 89.55%, financial branches 97.91%, ledger delta zero, SSR 53 cases. Fallback 56 TestClient only with stub locale DB.",
+      "Outside this review: direct RC7 /pages and published slug in browser, populated statements, recovery mail/reset, Control Center, Main, rollback, deployment, full local and UI acceptance."
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-12T13:29:24Z",
+    "mode": "team",
+    "revision": 6,
+    "state": "complete",
+    "updated_at": "2026-12-12T13:32:38Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "b66baf4a-3809-4f60-907f-4dda3229ed50"
+  },
+  "parent_proof": {
+    "evidence": [
+      "reports\\private\\buyer-1212\\proof7.json SHA256 0ef504b60e0c19403d0acfb669f6ebc587ce2ae27f3349ff481e39e70e5d5b8e"
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "Independent SHA and evidence verification of QA implementation, masking, limitations and outstanding gates"
+    ],
+    "approval_boundary": "Read-only local source and Browser review; no database, provider, payment, production, or deployment action",
+    "authority_sources": [
+      "SOCIALONE_MASTER_V4.md",
+      "TASK_REGISTER.md",
+      "Owner 12 Dec 2026 implementation and closure instruction",
+      ".kimmizo\\runtime\\tasks\\98a8cfde-a694-4147-90fe-e157100c3abf\\history.jsonl SHA256 5ce8d5b34b5c769d943a9889277e77292262647321be1f8ddd10b48bb41c0ff3"
+    ],
+    "constraints": [
+      "Read-only review by A24. Original source and database must be preserved."
+    ],
+    "goal": "Review SocialOne 0027 Buyer RC7 QA implementation, merchandising, buyer recovery and Admin CSV behavior",
+    "in_scope": [
+      "Read-only verification of 18015 delivered QA, staged images, customer session retry, read-only history, Admin CSV, shared visibility gates, implementation claims vs full/live gaps"
+    ],
+    "intent": {
+      "constraints": [
+        "Read-only review by A24. Original source and database must be preserved."
+      ],
+      "goal": "Review SocialOne 0027 Buyer RC7 QA implementation, merchandising, buyer recovery and Admin CSV behavior"
+    },
+    "out_of_scope": [
+      "External actions, writes, provider orders, payments, production, full acceptance"
+    ],
+    "privacy_class": "internal",
+    "routing": {
+      "agent_role": "independent_acceptance_reviewer",
+      "capabilities": [
+        "source_review",
+        "browser_visual_acceptance",
+        "local_verification"
+      ],
+      "classification": "software_engineering",
+      "risk": "financial_and_private_data_local",
+      "workflow": [
+        "review",
+        "verify"
+      ]
+    }
+  }
+}

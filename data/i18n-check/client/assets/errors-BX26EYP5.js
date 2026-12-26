@@ -1,0 +1,1 @@
+var e=`Melden Sie sich an, um fortzufahren.`,t=`Ihr Konto kann diese Aktion nicht ausführen.`,n=`Zu viele Anfragen. Versuchen Sie es später erneut.`,r={unauthorized:e,forbidden:t,rateLimited:n};export{r as default,t as forbidden,n as rateLimited,e as unauthorized};

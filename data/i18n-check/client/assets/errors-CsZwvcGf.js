@@ -1,0 +1,1 @@
+var e=`سجّل الدخول للمتابعة.`,t=`لا يمكن لحسابك تنفيذ هذا الإجراء.`,n=`طلبات كثيرة جدًا. أعد المحاولة لاحقًا.`,r={unauthorized:e,forbidden:t,rateLimited:n};export{r as default,t as forbidden,n as rateLimited,e as unauthorized};

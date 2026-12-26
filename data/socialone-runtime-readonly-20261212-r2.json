@@ -1,0 +1,127 @@
+{
+  "method": "GET only",
+  "readiness_fixture_header": "1",
+  "observations": [
+    {
+      "counts": {},
+      "name": "ready",
+      "status": 200,
+      "content_type": [
+        "application/json"
+      ],
+      "path": "/api/v1/ready"
+    },
+    {
+      "counts": {},
+      "name": "home",
+      "status": 200,
+      "content_type": [
+        "text/html; charset=utf-8"
+      ],
+      "path": "/v4/th/"
+    },
+    {
+      "counts": {},
+      "name": "games_route",
+      "status": 200,
+      "content_type": [
+        "text/html; charset=utf-8"
+      ],
+      "path": "/v4/th/games"
+    },
+    {
+      "counts": {},
+      "name": "services_route",
+      "status": 200,
+      "content_type": [
+        "text/html; charset=utf-8"
+      ],
+      "path": "/v4/th/services"
+    },
+    {
+      "name": "game_accounts_route",
+      "status": 404,
+      "error_class": "HttpResponseException",
+      "path": "/v4/th/game-accounts"
+    },
+    {
+      "name": "gear_route",
+      "status": 404,
+      "error_class": "HttpResponseException",
+      "path": "/v4/th/offers/gear"
+    },
+    {
+      "name": "membership_route",
+      "status": 404,
+      "error_class": "HttpResponseException",
+      "path": "/v4/th/offers/membership"
+    },
+    {
+      "name": "unknown_route",
+      "status": 404,
+      "error_class": "HttpResponseException",
+      "path": "/v4/th/unrecognized-market"
+    },
+    {
+      "counts": {
+        "services": 0,
+        "games": 0
+      },
+      "name": "market_catalog",
+      "status": 200,
+      "content_type": [
+        "application/json"
+      ],
+      "path": "/api/v1/market/catalog"
+    },
+    {
+      "name": "game_account_listings",
+      "status": 500,
+      "error_class": "HttpResponseException",
+      "path": "/api/v1/market/game-accounts/listings"
+    },
+    {
+      "counts": {
+        "offers": 0
+      },
+      "name": "gear_offers",
+      "status": 200,
+      "content_type": [
+        "application/json"
+      ],
+      "path": "/api/v1/affiliate/offers?type=gear"
+    },
+    {
+      "counts": {
+        "offers": 0
+      },
+      "name": "membership_offers",
+      "status": 200,
+      "content_type": [
+        "application/json"
+      ],
+      "path": "/api/v1/affiliate/offers?type=membership"
+    },
+    {
+      "counts": {
+        "articles": 0
+      },
+      "name": "articles",
+      "status": 200,
+      "content_type": [
+        "application/json"
+      ],
+      "path": "/api/v1/market/articles"
+    }
+  ],
+  "observed_at": "2026-12-11T22:03:10.8355456Z",
+  "limits": "No credentials, cookies, row contents, database writes, provider calls, orders, payments, or mutations.",
+  "origin": "http://127.0.0.1:18015",
+  "readiness": {
+    "application": "SocialOne",
+    "status": "ok",
+    "mode": "mock",
+    "database": "postgresql",
+    "fixtures": true
+  }
+}

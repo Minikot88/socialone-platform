@@ -1,0 +1,176 @@
+{
+  "assignments": [
+    {
+      "backend": "gpt-6-luna",
+      "focused_verification": [
+        "Run exact focused tests for account input validation, review state, publication gates and public projection using mocks if PostgreSQL unavailable",
+        "Compile migration and run Ruff; do not apply migration or access any runtime database"
+      ],
+      "functional_role": "produce",
+      "owner": "arin",
+      "ownership": {
+        "mode": "bounded",
+        "paths": [
+          "backend/migrations/versions/0021_game_account_listings.py",
+          "backend/app/api/v1/game_accounts.py",
+          "backend/tests/test_game_accounts_classifieds.py"
+        ]
+      },
+      "runtime_evidence": "configured",
+      "sandbox_mode": "workspace-write"
+    }
+  ],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "protected",
+    "review": {
+      "accepted": true,
+      "evidence": [
+        "reports/private/agents/socialone-integrated-local-candidate-r2-a24-review.json#sha256=11e7ab815a246220c2135990c3dead2d635268028968483bf4c6053d164bc857"
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "ea488b8c-af0a-45f0-96bf-fb3498d82dae",
+        "state": "closed",
+        "outcome": "accept",
+        "evidence": [
+          "reports/private/agents/socialone-integrated-local-candidate-r2-a24-review.json#sha256=11e7ab815a246220c2135990c3dead2d635268028968483bf4c6053d164bc857"
+        ],
+        "candidate_sha256": "ada1be5f757d3bef2862ea1ec98913bd0cb86ea661776705bc8025032f89d1ae",
+        "basis_sha256": "cdab0968ed3a78a3b96716a694edd637f19c5f08c8db5271a974930f3fa34d05",
+        "basis": "Fresh integrated r2 candidate; parent verified all 22 manifest file hashes and fresh scoped checks. Scope is SEO sitemap eligibility, localized skin search, SupportDesk 14-locale staff UX, and rendered market-nav a11y; reviewer must assess exact source and available direct browser evidence. PostgreSQL/API and overall visual acceptance remain unverified."
+      }
+    ],
+    "review_budget": {
+      "max": null,
+      "target": 1,
+      "used": 1
+    },
+    "review_exhausted": false,
+    "review_policy": "protected-review/1.1.0",
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "software",
+    "assurance_level": "protected",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "team",
+    "fallback": null,
+    "reason": "owner-authorized continuation; database/API candidate needs independent review",
+    "reason_codes": [
+      "user-approved-classifieds-scope",
+      "migration-not-applied",
+      "exact-candidate-review"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      "reports/private/agents/socialone-integrated-local-candidate-r2.json#sha256=2550dcd605a0e99a74e131afeaa49abe57a14a354a89d8684c48e23be4fde238",
+      "data/socialone-continuation-r2-verification.log"
+    ],
+    "review": [
+      "reports/private/agents/socialone-integrated-local-candidate-r2-a24-review.json#sha256=11e7ab815a246220c2135990c3dead2d635268028968483bf4c6053d164bc857"
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-11T13:16:09Z",
+    "mode": "team",
+    "revision": 4,
+    "state": "complete",
+    "updated_at": "2026-12-11T15:19:16.3519798Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "763f638d-d87c-4ddf-ad83-a4c5d05191ab"
+  },
+  "parent_proof": {
+    "evidence": [
+      "reports/private/agents/socialone-integrated-local-candidate-r2.json#sha256=2550dcd605a0e99a74e131afeaa49abe57a14a354a89d8684c48e23be4fde238",
+      "data/socialone-continuation-r2-verification.log"
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "Migration 0021 is additive and has safe forward-only downgrade behavior",
+      "Public API exposes only approved published rows and filters price/rank/level/skin count",
+      "Staff draft/review routes enforce catalog permission and independent reviewer",
+      "No password, credential, order, payment or delivery fields/routes are created",
+      "Focused tests, Ruff and static import/compile pass; DB migration is not claimed applied"
+    ],
+    "approval_boundary": "local source and test-only changes; no DB apply or external action",
+    "authority_sources": [
+      "AGENTS.md",
+      "SOCIALONE_MASTER_V4.md",
+      "TASK_REGISTER.md",
+      "user-approved UI requirements in attached document",
+      "backend/migrations/versions/0020_affiliate_offers.py",
+      "backend/app/api/v1/affiliate.py"
+    ],
+    "constraints": [
+      "No fake listings, seller contacts, prices, game images or market popularity",
+      "Public responses only include published records with valid permission, seller contact consent and image rights where images exist",
+      "Only verified HTTPS LINE/Facebook contact URLs; seller is contacted outside SocialOne",
+      "New records default draft; reviewer must differ from submitter; audit every transition",
+      "Owner/legal/publisher gates stay fail-closed if evidence is missing",
+      "Do not use the existing DB secret mount/runtime unless parent separately verifies isolated test target"
+    ],
+    "goal": "Implement staff-managed contact-only Game Account Classifieds storage, review API and isolated contract tests",
+    "in_scope": [
+      "New PostgreSQL schema for staff-entered account listings with draft/review/published states",
+      "New public list/detail and staff draft/review/archive API",
+      "Consent, ownership/publisher policy and image rights publication gates",
+      "Focused tests with no real listing/seller records"
+    ],
+    "intent": {
+      "constraints": [
+        "No fake listings, seller contacts, prices, game images or market popularity",
+        "Public responses only include published records with valid permission, seller contact consent and image rights where images exist",
+        "Only verified HTTPS LINE/Facebook contact URLs; seller is contacted outside SocialOne",
+        "New records default draft; reviewer must differ from submitter; audit every transition",
+        "Owner/legal/publisher gates stay fail-closed if evidence is missing",
+        "Do not use the existing DB secret mount/runtime unless parent separately verifies isolated test target"
+      ],
+      "goal": "Implement staff-managed contact-only Game Account Classifieds storage, review API and isolated contract tests"
+    },
+    "out_of_scope": [
+      "Self-service seller registration/submission until its product contract is defined",
+      "SocialOne checkout/payment/delivery, account credentials or transfers",
+      "Existing router registration, DB revision, international snapshot, frontend and canonical status docs",
+      "Applying migrations, live data/runtime/provider calls, production, 18014, 8000"
+    ],
+    "privacy_class": "internal",
+    "routing": {
+      "agent_role": "implementer",
+      "capabilities": [
+        "backend",
+        "database",
+        "api",
+        "testing"
+      ],
+      "classification": "feature",
+      "risk": "high",
+      "workflow": [
+        "DEVELOP",
+        "TEST"
+      ]
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "checkpointed_at_utc": "2026-12-13T08:32:00Z",
+  "goal": "SocialOne GOAL MODE — full functional completeness remediation",
+  "phase": "PWA Main deployment blocker diagnosed; scoped A22 safety assessment pending",
+  "facts": {
+    "main_readiness_http": 200,
+    "main_pwa_canonical_assets_http_404": "7/7 verified across GETs; first three icon probes were corrected to manifest paths",
+    "language_switcher_renderer_source_has_pwa_route": false,
+    "language_switcher_renderer_image_has_pwa_assets": false,
+    "current_source_and_dist_have_pwa_route_and_assets": true,
+    "integrated_candidate_r20_sha256": "a7afafc4d8265be83215be3e596847b681bcf4682ba261d5c4668c3b69cef0dc",
+    "integrated_candidate_r20_pwa_isolated_smoke": "7/7 HTTP 200",
+    "a24_r20_scope": "source/evidence acceptance; no Main cutover, full recovery, or Full Local acceptance",
+    "main_schema": "0025_affiliate_interests",
+    "integrated_source_schema": "0030_notif_support_pref",
+    "a22_migration_guidance": "Do not start latest backend on current 0025 volume; isolated 0025-to-0030 migration and rollback rehearsal required",
+    "qa_writer_sessions": [67380, 81018],
+    "qa_writer_sessions_status": "polls returned still-running with no output; not stopped"
+  },
+  "evidence": "reports/private/language-switcher-main-hotfix-20261213-r1/main-pwa-build-diagnosis.json",
+  "task_register": "39 IDs unchanged; no task added or closed",
+  "main_or_qa_mutations": 0,
+  "a22_assessment": "Static/NGINX-only is insufficient. A purpose-built PWA backport on active r8 source can keep API contract 0025; successor needs new guarded release bound to current r8 images/selector, Browser/service-worker rollback rehearsal and A24 review.",
+  "next_action": "Prepare an isolated PWA backport from exact r8 frontend/SSR source, preserve 0025 API contract, verify install/update/offline/logout and exact rollback, then seek A24 acceptance before any Main cutover"
+}

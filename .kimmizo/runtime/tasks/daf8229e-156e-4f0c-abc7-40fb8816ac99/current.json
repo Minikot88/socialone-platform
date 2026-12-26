@@ -1,0 +1,196 @@
+{
+  "assignments": [
+    {
+      "backend": "Kimmizo local implementation role",
+      "focused_verification": [
+        "Rollback-only PostgreSQL tests on verified QA 55433",
+        "Current focused Ruff and frontend tools",
+        "Permission and cross-account checks from QA HTTP 18015"
+      ],
+      "functional_role": "produce",
+      "owner": "arin",
+      "ownership": {
+        "mode": "bounded",
+        "paths": [
+          "backend/app/api/v1/customer_security.py",
+          "backend/app/api/v1/admin_center.py",
+          "backend/app/api/v1/admin_data.py",
+          "backend/migrations/versions/0029_security_audit.py",
+          "backend/tests/test_customer_portal.py",
+          "backend/tests/test_security_center.py",
+          "frontend/src/pages/CustomerAccount.vue",
+          "frontend/src/locales/*/customer.json",
+          "reports/private/security-1212"
+        ]
+      },
+      "runtime_evidence": "observed",
+      "sandbox_mode": "workspace-write"
+    },
+    {
+      "backend": "A24 independent local acceptance reviewer",
+      "focused_verification": [
+        "Review exact frozen candidate SHA-256 346e5af944c678e720c99c7c3a1a779c2575357063ba0e48c8a027a19c4a3e0c",
+        "Inspect QA 0029 Browser evidence, privacy handling, RBAC, test results and explicit gaps; no source edits or runtime writes"
+      ],
+      "functional_role": "review",
+      "owner": "a24",
+      "ownership": {
+        "mode": "bounded",
+        "paths": [
+          "reports/private/security-1212/candidate-manifest.json",
+          "reports/private/security-1212/review-basis.json",
+          "reports/private/security-1212/REPORT.md",
+          "reports/private/security-1212/Functional-Acceptance-Matrix.csv",
+          "reports/private/security-1212/browser-check.json",
+          "backend/app/api/v1/customer_security.py",
+          "backend/app/api/v1/admin_center.py",
+          "backend/app/api/v1/compatibility.py",
+          "backend/migrations/versions/0029_security_audit.py"
+        ]
+      },
+      "runtime_evidence": "observed",
+      "sandbox_mode": "read-only"
+    }
+  ],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "protected",
+    "review": {
+      "accepted": false,
+      "evidence": [
+        "reports/private/security-1212/a24-verdict1.json#sha256=aa25a7392f04ac07ff2d3b750cb0c6db899975411e84e4549f5f50a9d24443cd"
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "a1f4fb76-870a-475e-b109-f0a5db8874d1",
+        "basis": "reports/private/security-1212/review-basis.json#sha256=c45f05dd89cdf1b7ebfe0ba12f9dcc0b86339d68a51fcf9b5c4f3c0b146deb66",
+        "basis_sha256": "c45f05dd89cdf1b7ebfe0ba12f9dcc0b86339d68a51fcf9b5c4f3c0b146deb66",
+        "candidate_sha256": "346e5af944c678e720c99c7c3a1a779c2575357063ba0e48c8a027a19c4a3e0c",
+        "evidence": [
+          "reports/private/security-1212/a24-verdict1.json#sha256=aa25a7392f04ac07ff2d3b750cb0c6db899975411e84e4549f5f50a9d24443cd"
+        ],
+        "outcome": "fix-first",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": null,
+      "target": 1,
+      "used": 0
+    },
+    "review_exhausted": false,
+    "review_policy": "protected-review/1.1.0",
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "software",
+    "assurance_level": "protected",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "solo-reviewed",
+    "fallback": null,
+    "reason": "User authorized local QA security work; preserve exact QA/Main boundary and independently verify sensitive auth audit.",
+    "reason_codes": [
+      "explicit_user_request",
+      "protected-review/1.1.0"
+    ],
+    "status": "in_progress"
+  },
+  "evidence": {
+    "parent": [],
+    "review": []
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-12T14:58:06Z",
+    "mode": "solo-reviewed",
+    "revision": 4,
+    "state": "in_progress",
+    "updated_at": "2026-12-12T15:40:00Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "daf8229e-156e-4f0c-abc7-40fb8816ac99"
+  },
+  "parent_proof": {
+    "evidence": [],
+    "status": "unverified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "Login events record success and failure without account enumeration or credentials",
+      "Signed-in customer can read own history only and receives no-store",
+      "Admin security overview requires dedicated Backend permission and redacts auth details",
+      "QA cross-account, privilege denial, session expiry and sensitive log checks",
+      "14 locale detection and fallback check",
+      "A24 read-only independent QA review against frozen exact SHA-256"
+    ],
+    "approval_boundary": "QA Postgres migration only after verified snapshot, scoped to the isolated rehearsal. Main localhost:8000 anonymous GET only. No real SMTP, external provider or live payment.",
+    "authority_sources": [
+      "AGENTS.md",
+      "TASK_REGISTER.md",
+      "SOCIALONE_MASTER_V4.md",
+      "User Account Security Privacy Audit Center request 2026-12-12",
+      ".kimmizo\\runtime\\tasks\\2045e955-dd32-4f3e-a323-bee1fe356b9a\\history.jsonl SHA256 5e19837bb51f105e5536d5ba316752a49f8f5d091b2de2d8047d1575937f99a6"
+    ],
+    "constraints": [
+      "QA isolated socialone_r2_rehearsal 55433 only, Main localhost:8000 GET only",
+      "No passwords, tokens, session IDs, API keys, contact details or user-agent in login audit",
+      "Verified backup before database migration",
+      "No MFA/2FA or legal retention assertions without approved policy",
+      "Preserve concurrent unrelated changes"
+    ],
+    "goal": "SOCIALONE Account Security Privacy and Audit Center",
+    "in_scope": [
+      "Customer login outcome history, scoped to signed-in account",
+      "Admin security center summary protected by backend permissions",
+      "Authentication history redacts secrets and identifiers",
+      "QA PostgreSQL rollback-only integration tests and browser verification"
+    ],
+    "intent": {
+      "constraints": [
+        "QA isolated socialone_r2_rehearsal 55433 only, Main localhost:8000 GET only",
+        "No passwords, tokens, session IDs, API keys, contact details or user-agent in login audit",
+        "Verified backup before database migration",
+        "No MFA/2FA or legal retention assertions without approved policy",
+        "Preserve concurrent unrelated changes"
+      ],
+      "goal": "SOCIALONE Account Security Privacy and Audit Center"
+    },
+    "out_of_scope": [
+      "Main database or writes",
+      "Production or external actions",
+      "Legal-compliance claims or personal data retention commitments",
+      "Third-party MFA, email or identity provider"
+    ],
+    "privacy_class": "sensitive",
+    "routing": {
+      "agent_role": "software_implementer",
+      "capabilities": [
+        "software_engineering",
+        "local_qa"
+      ],
+      "classification": "software_engineering",
+      "risk": "sensitive_local_authentication_and_audit",
+      "workflow": [
+        "implement",
+        "test",
+        "review"
+      ]
+    }
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "assignments": [
+    {
+      "backend": "A24 independent read-only acceptance",
+      "functional_role": "review",
+      "owner": "vera",
+      "ownership": {
+        "mode": "bounded",
+        "paths": [
+          "reports/private/socialone-resume-1213/integrated-r5-candidate.json",
+          "reports/private/socialone-2230/candidate/oci-images-r5.json",
+          "reports/private/socialone-2230/runtime/socialone-r5-edb1505bcf/storage-rehearsal.json",
+          "reports/private/socialone-2230/runtime/r5-pwa-isolated-845b844f6f/r5-pwa-rehearsal.json",
+          "reports/private/socialone-2230/runtime/main-recovery-2231.json"
+        ]
+      },
+      "runtime_evidence": "unverified",
+      "sandbox_mode": "read-only"
+    }
+  ],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "protected",
+    "review": {
+      "accepted": true,
+      "evidence": [
+        "reports/private/socialone-2230/a24-r5-verdict.json"
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "a579423d-b6a3-483b-a413-fc33a26c22fc",
+        "basis": "New material evidence since historical R5 source-only review: exact OCI image builds, isolated Main backup restore and full migration/reversal, plus exact Chrome PWA transitions. Confirm scoped acceptance and remaining release prerequisites without mutating Main.",
+        "basis_sha256": "6a3264379f5fe961c67f38b544f62ff7ceb1c96e7604c20d1c8990811bee1ed1",
+        "call_number": 1,
+        "candidate_sha256": "fb6c2785fea73df275bd5953419f1d58d99d8e7513e7b6adaf80cdb9b088e6b6",
+        "evidence": [
+          "reports/private/socialone-2230/a24-r5-verdict.json"
+        ],
+        "outcome": "accept",
+        "policy_version": "protected-review/1.1.0",
+        "reservation_state": "closed",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": null,
+      "target": 1,
+      "used": 1
+    },
+    "review_exhausted": false,
+    "review_policy": "protected-review/1.1.0",
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "software",
+    "assurance_level": "protected",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "solo-reviewed",
+    "fallback": null,
+    "reason": "New material evidence since historical R5 source-only review: exact OCI image builds, isolated Main backup restore and full migration/reversal, plus exact Chrome PWA transitions. Confirm scoped acceptance and remaining release prerequisites without mutating Main.",
+    "reason_codes": [
+      "new_runtime_evidence"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      "reports/private/socialone-resume-1213/integrated-r5-candidate.json",
+      "reports/private/socialone-2230/candidate/oci-images-r5.json",
+      "reports/private/socialone-2230/runtime/socialone-r5-edb1505bcf/storage-rehearsal.json",
+      "reports/private/socialone-2230/runtime/r5-pwa-isolated-845b844f6f/r5-pwa-rehearsal.json",
+      "reports/private/socialone-2230/runtime/main-recovery-2231.json"
+    ],
+    "review": [
+      "reports/private/socialone-2230/a24-r5-verdict.json"
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-13T15:49:20Z",
+    "mode": "solo-reviewed",
+    "revision": 6,
+    "state": "complete",
+    "updated_at": "2026-12-13T15:51:56Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "a4af7119-e541-570a-b480-749fd69aeee3"
+  },
+  "parent_proof": {
+    "evidence": [
+      "reports/private/socialone-resume-1213/integrated-r5-candidate.json",
+      "reports/private/socialone-2230/candidate/oci-images-r5.json",
+      "reports/private/socialone-2230/runtime/socialone-r5-edb1505bcf/storage-rehearsal.json",
+      "reports/private/socialone-2230/runtime/r5-pwa-isolated-845b844f6f/r5-pwa-rehearsal.json",
+      "reports/private/socialone-2230/runtime/main-recovery-2231.json"
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "Independent verdict identifies the verified scope and release gaps"
+    ],
+    "approval_boundary": "not_authorized",
+    "authority_sources": [
+      "SOCIALONE_MASTER_V4.md",
+      "TASK_REGISTER.md",
+      "reports/private/socialone-resume-1213/a24/REPORT-r5.md"
+    ],
+    "constraints": [
+      "No Main write tests",
+      "Bind verdict to exact reserved candidate"
+    ],
+    "goal": "Follow-up A24 acceptance for R5 exact OCI, isolated PostgreSQL migration/preimage restore, and real Chrome PWA update and rollback on existing V4/MKT requirements",
+    "in_scope": [
+      "R5 exact OCI, isolated PostgreSQL migration/preimage restore, and real Chrome PWA update and rollback"
+    ],
+    "intent": {
+      "constraints": [
+        "No Main write tests",
+        "Bind verdict to exact reserved candidate"
+      ],
+      "goal": "Follow-up A24 acceptance for R5 exact OCI, isolated PostgreSQL migration/preimage restore, and real Chrome PWA update and rollback on existing V4/MKT requirements"
+    },
+    "out_of_scope": [
+      "Main changes",
+      "provider orders",
+      "Production"
+    ],
+    "privacy_class": "private",
+    "routing": {
+      "agent_role": "parent_orchestrator",
+      "capabilities": [
+        "browser_acceptance",
+        "protected_review"
+      ],
+      "classification": "software_engineering",
+      "risk": "local_migration_and_release",
+      "workflow": [
+        "parent_verify",
+        "independent_review"
+      ]
+    }
+  }
+}

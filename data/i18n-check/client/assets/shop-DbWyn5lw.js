@@ -1,0 +1,1 @@
+var e=`교환 코드`,t=`게임 키`,n=`기프트 카드`,r={categoriesRedeem:e,categoriesLicense:t,categoriesGift:n};export{n as categoriesGift,t as categoriesLicense,e as categoriesRedeem,r as default};

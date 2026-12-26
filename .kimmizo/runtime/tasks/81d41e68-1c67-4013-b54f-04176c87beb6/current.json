@@ -1,0 +1,141 @@
+{
+  "assignments": [
+    {
+      "backend": "gpt-6-luna",
+      "focused_verification": [],
+      "functional_role": "explore",
+      "owner": "mira",
+      "ownership": {
+        "mode": "bounded",
+        "paths": []
+      },
+      "runtime_evidence": "configured",
+      "sandbox_mode": "read-only"
+    },
+    {
+      "backend": "gpt-6.1-sol",
+      "focused_verification": [],
+      "functional_role": "review",
+      "owner": "vera",
+      "ownership": {
+        "mode": "bounded",
+        "paths": []
+      },
+      "runtime_evidence": "configured",
+      "sandbox_mode": "read-only"
+    }
+  ],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "reviewed",
+    "review": {
+      "accepted": true,
+      "evidence": [
+        "reports/private/agents/goal-guide-search-review.json#sha256=b02b68453aa2141fbfbe5a26d03c0a343ea25789b4419760b8ea2ec9a8ad740a"
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "49e1b819-c699-4c33-9303-3a085aa61cdd",
+        "evidence": [
+          "reports/private/agents/goal-guide-search-review.json#sha256=b02b68453aa2141fbfbe5a26d03c0a343ea25789b4419760b8ea2ec9a8ad740a"
+        ],
+        "outcome": "accept",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": 2,
+      "target": 1,
+      "used": 1
+    },
+    "review_exhausted": false,
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "secretary-coordination",
+    "assurance_level": "reviewed",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "team",
+    "fallback": null,
+    "reason": "role_first_assignment",
+    "reason_codes": [
+      "role_first_assignment",
+      "adapter:secretary-coordination"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      "reports/private/agents/goal-guide-search-parent-verification.json#sha256=3b442c8a9551a963e0bca35a2e5e838a045c4d5f28f423aec19752cd7d46a8f6"
+    ],
+    "review": [
+      "reports/private/agents/goal-guide-search-review.json#sha256=b02b68453aa2141fbfbe5a26d03c0a343ea25789b4419760b8ea2ec9a8ad740a"
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-11T07:32:16Z",
+    "mode": "team",
+    "revision": 6,
+    "state": "complete",
+    "updated_at": "2026-12-11T07:50:05Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "81d41e68-1c67-4013-b54f-04176c87beb6"
+  },
+  "parent_proof": {
+    "evidence": [
+      "reports/private/agents/goal-guide-search-parent-verification.json#sha256=3b442c8a9551a963e0bca35a2e5e838a045c4d5f28f423aec19752cd7d46a8f6"
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "PostgreSQL reviewed/draft checks, hydrated and no-JS search, independent QA"
+    ],
+    "approval_boundary": "not_authorized",
+    "authority_sources": [
+      "SOCIALONE_MASTER_V4.md and TASK_REGISTER.md"
+    ],
+    "constraints": [
+      "Use only isolated 18015 and existing publication model"
+    ],
+    "goal": "MKT-09 first-party knowledge search and stable guide language navigation",
+    "in_scope": [
+      "Existing public guides, reviewed localized title and exact language switch"
+    ],
+    "intent": {
+      "constraints": [
+        "Use only isolated 18015 and existing publication model"
+      ],
+      "goal": "MKT-09 first-party knowledge search and stable guide language navigation"
+    },
+    "out_of_scope": [
+      "FAQ deep links, packages, personalization, external SEO, production"
+    ],
+    "privacy_class": "internal",
+    "routing": {
+      "agent_role": "explorer",
+      "capabilities": [],
+      "classification": "general",
+      "risk": "low",
+      "workflow": []
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "observed_utc": "2026-12-13T19:56:10Z",
+  "qa_sync": {"database":"socialone_r2_rehearsal","revision":"0031_social_catalog_metadata","fixtures":true,"provider_enabled":false,"payment_enabled":false,"24social":{"services":350,"categories":76,"changed":3,"unchanged":347,"complete":true,"rejected":0,"duplicates":0,"explicit_thb_units":0},"24term":{"games":62,"packages":673,"image_references":62,"products_with_packages":56},"actions":["24Social services","24term catalog"],"balance_status_orders_called":false,"writes":"QA DB only"},
+  "main_sync": {"preflight":"PASS socialone_db revision 0025 wallet discrepancies 0 ready 200 fixtures=false","result":"BLOCKED_BEFORE_PROVIDER_CALL","reason":"scripts/main-local.ps1:323 active PWA selector c0988832…"},
+  "runtime": {"main_image":"candidate-current-source-pwa-1213-r1","main_backend":"candidate-889592…","backend_provider_secrets":"mounted read-only","worker_provider_flags":false,"worker_secrets":false,"worker_network":"private only","active_compose_omits":"compose.local8000.sync.yaml"},
+  "browser": {"main":"old Home/shop label; Social sync-only 339/75/0","qa":"0 published; approval/no-orders empty state"},
+  "acceptance": {"task_rows":39,"done":6,"partial":30,"blocked":3,"ids_closed":0,"main_cutover":"HOLD","full_acceptance":"PARTIAL"},
+  "side_effects": {"provider_orders":false,"payment":false,"main_db":false,"rollback_18014":false,"container":false}
+}

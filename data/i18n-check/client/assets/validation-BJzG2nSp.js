@@ -1,0 +1,1 @@
+var e=`이 항목을 입력하세요.`,t=`올바른 이메일 주소를 입력하세요.`,n=`입력한 값을 확인하세요.`,r=`입력한 비밀번호가 일치하지 않습니다.`,i=`{count}자 이상 입력하세요.`,a={required:e,email:t,invalid:n,passwordMismatch:r,minimumLength:i};export{a as default,t as email,n as invalid,i as minimumLength,r as passwordMismatch,e as required};

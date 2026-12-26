@@ -1,0 +1,145 @@
+{
+  "assignments": [
+    {
+      "backend": "gpt-6-luna",
+      "focused_verification": [],
+      "functional_role": "explore",
+      "owner": "mira",
+      "ownership": {
+        "mode": "bounded",
+        "paths": []
+      },
+      "runtime_evidence": "configured",
+      "sandbox_mode": "read-only"
+    },
+    {
+      "backend": "gpt-6.1-sol",
+      "focused_verification": [],
+      "functional_role": "review",
+      "owner": "vera",
+      "ownership": {
+        "mode": "bounded",
+        "paths": []
+      },
+      "runtime_evidence": "configured",
+      "sandbox_mode": "read-only"
+    }
+  ],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "protected",
+    "review": {
+      "accepted": true,
+      "evidence": [
+        "reports/private/agents/goal-cart-hold-r2-review.json#sha256=9e976d802c5c815b170c679bea2f6c3cb52c040fdf353c639742469b56762418"
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "298efbb4-8440-44d7-8602-a1a22a1278d7",
+        "basis": "reports/private/agents/goal-cart-hold-r2-parent-verification.json",
+        "basis_sha256": "aec2aaf24b6a792354e58b7937438087b649e0b11fa0c269ad62573c099e84b7",
+        "candidate_sha256": "f516049cde505abea3019c437ad20237c64a05229a50f363efbc875b02ed254a",
+        "evidence": [
+          "reports/private/agents/goal-cart-hold-r2-review.json#sha256=9e976d802c5c815b170c679bea2f6c3cb52c040fdf353c639742469b56762418"
+        ],
+        "outcome": "accept",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": null,
+      "target": 1,
+      "used": 1
+    },
+    "review_exhausted": false,
+    "review_policy": "protected-review/1.1.0",
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "secretary-coordination",
+    "assurance_level": "protected",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "team",
+    "fallback": null,
+    "reason": "role_first_assignment",
+    "reason_codes": [
+      "role_first_assignment",
+      "adapter:secretary-coordination"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      "reports/private/agents/goal-cart-hold-r2-parent-verification.json#sha256=aec2aaf24b6a792354e58b7937438087b649e0b11fa0c269ad62573c099e84b7"
+    ],
+    "review": [
+      "reports/private/agents/goal-cart-hold-r2-review.json#sha256=9e976d802c5c815b170c679bea2f6c3cb52c040fdf353c639742469b56762418"
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-11T08:26:00Z",
+    "mode": "team",
+    "revision": 6,
+    "state": "complete",
+    "updated_at": "2026-12-11T08:42:11Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "bbb1bd8b-bbfd-438e-8016-0cb10e4b7699"
+  },
+  "parent_proof": {
+    "evidence": [
+      "reports/private/agents/goal-cart-hold-r2-parent-verification.json#sha256=aec2aaf24b6a792354e58b7937438087b649e0b11fa0c269ad62573c099e84b7"
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "Existing quote and Test Wallet paths keep authoritative semantics, zero expiry POST, independent Candidate check"
+    ],
+    "approval_boundary": "not_authorized",
+    "authority_sources": [
+      "SOCIALONE_MASTER_V4.md, TASK_REGISTER.md and Native Goal"
+    ],
+    "constraints": [
+      "Existing QA guards and prior evidence immutable. No real financial actions."
+    ],
+    "goal": "MKT-06 cart stock deadline expiry and 14 locale copies",
+    "in_scope": [
+      "Passive expiration in its normal Vue component and deterministic unit and real browser checks on isolated 18015"
+    ],
+    "intent": {
+      "constraints": [
+        "Existing QA guards and prior evidence immutable. No real financial actions."
+      ],
+      "goal": "MKT-06 cart stock deadline expiry and 14 locale copies"
+    },
+    "out_of_scope": [
+      "Production, 18014 writes, 8000, external payment/providers and release approval"
+    ],
+    "privacy_class": "internal",
+    "routing": {
+      "agent_role": "explorer",
+      "capabilities": [],
+      "classification": "general",
+      "risk": "low",
+      "workflow": []
+    }
+  }
+}

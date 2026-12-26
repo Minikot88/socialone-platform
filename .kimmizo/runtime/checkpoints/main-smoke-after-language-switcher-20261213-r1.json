@@ -1,0 +1,27 @@
+{
+  "checkpointed_at_utc": "2026-12-13T08:24:12Z",
+  "goal": "SocialOne GOAL MODE — full functional completeness remediation",
+  "phase": "post-language-switcher Main smoke; QA writer lane remains unavailable",
+  "language_switcher_candidate_sha256": "5bef30332bc88ffdf981305d1a54912dce2dc2d3c33ce5027a4a1378e5c3c127",
+  "main_read_only_smoke": {
+    "path": "reports/private/language-switcher-main-hotfix-20261213-r1/main-smoke-after.json",
+    "browser": "Chrome",
+    "routes": 6,
+    "direct_and_reload_http_200": "6/6",
+    "page_errors": 0,
+    "broken_images_after_scroll_wait": 0,
+    "non_get_or_external_requests": 0
+  },
+  "main_pwa_smoke": {
+    "path": "reports/private/language-switcher-main-hotfix-20261213-r1/main-pwa-smoke-after.json",
+    "readiness_http": 200,
+    "assets_http_404": "7/7"
+  },
+  "task_register": "39 existing IDs; 8 DONE / 28 PARTIAL / 3 BLOCKED; newly closed 0; no IDs added",
+  "qa": "not accessed or mutated; preserve existing writer sessions",
+  "main_mutations": "none beyond previously authorized language-switcher cutover",
+  "database_writes": 0,
+  "full_local_acceptance": "PARTIAL",
+  "production": "NOT_READY",
+  "final_master": "HOLD"
+}

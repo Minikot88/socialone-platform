@@ -1,0 +1,95 @@
+{
+  "checkpointed_at_utc": "2026-12-13T05:20:59.1736992Z",
+  "goal": "SocialOne GOAL MODE — full functional completeness remediation",
+  "status": "PARTIAL",
+  "qa": {
+    "runtime": "localhost:18015",
+    "database": "socialone_r2_rehearsal",
+    "role": "socialone_app",
+    "schema": "0029_security_audit",
+    "fixtures": true,
+    "provider_enabled": false,
+    "payment_enabled": false,
+    "browser_run_id": "goal-r31-functional-browser",
+    "browser": "Chrome 158.0.8127.109",
+    "browser_ok": true,
+    "route_viewports": 24,
+    "native_previews": 16,
+    "locale_role_cases": 28,
+    "analytics_exports": 2,
+    "browser_errors": 0,
+    "financial_sentinels_before_after": [
+      745,
+      823,
+      2072,
+      10035,
+      "49126531",
+      0,
+      0
+    ],
+    "post_run_health": "PASS",
+    "post_run_verify_db": "PASS"
+  },
+  "functional_actions": {
+    "latest_completed_run": "goal-r33-functional-actions",
+    "cases": 83,
+    "passed": 82,
+    "helper_mismatch": 1,
+    "helper_corrected": true,
+    "rerun": "goal-r34-functional-actions",
+    "rerun_result": "BLOCKED before execution: qa-local could not acquire QA writer lock",
+    "lock_bypass": "NOT ATTEMPTED",
+    "py_compile": "PASS"
+  },
+  "main_readonly": {
+    "root": 200,
+    "ready": 200,
+    "ready_mode": "mock",
+    "database": "postgresql",
+    "fixtures": false,
+    "v4_initial": 302,
+    "v4_location": "/v4/th/",
+    "v4_final": 200,
+    "pwa_assets_404": 7,
+    "writes": 0
+  },
+  "acceptance_matrix": {
+    "path": "reports/private/goal-r31-functional-browser/Functional-Acceptance-Matrix.csv",
+    "sha256": "EE0AC611C69247F6E3130A52AF71F54FF4B3F0AF4DF97FE46F618860D07081BF",
+    "rows": 181,
+    "pass": 172,
+    "partial": 1,
+    "blocked": 1,
+    "fail": 7
+  },
+  "report": {
+    "path": "reports/private/goal-r31-functional-browser/REPORT.md",
+    "sha256": "4420F7B9E2279BD2F882093AEEBB09BC767026CB4CAA224B7E9AAC9FB4911A6C"
+  },
+  "source_changes": [
+    "tests/e2e/qa_report_export.py",
+    "scripts/qa/functional_actions.py"
+  ],
+  "product_application_changes": 0,
+  "task_register": {
+    "path": "TASK_REGISTER.md",
+    "requirement_ids": 39,
+    "done": 8,
+    "partial": 28,
+    "blocked": 3,
+    "newly_closed": 0,
+    "sha256": "28878DB1C1772EF469A9A7D616159118F083B40B4E9B3239133529278557C13B"
+  },
+  "a24": {
+    "last_verdict": "ACCEPT",
+    "candidate": "delta19-integrated-source-1213-r20",
+    "sha256": "a7afafc4d8265be83215be3e596847b681bcf4682ba261d5c4668c3b69cef0dc",
+    "fresh_r31_acceptance": "NOT_YET_REVIEWED"
+  },
+  "release": {
+    "full_local": "PARTIAL",
+    "production": "NOT_READY",
+    "final_master": "HOLD",
+    "main_mutation": "NONE"
+  }
+}

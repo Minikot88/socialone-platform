@@ -1,0 +1,232 @@
+{
+  "assignments": [
+    {
+      "backend": "Native Codex Subagent A24 acceptance role",
+      "focused_verification": [
+        "Recompute exact r3 manifest hashes and compare current Browser screenshots to approved images 01–05",
+        "Assess UI slice separately from Full Local API/database acceptance"
+      ],
+      "functional_role": "review",
+      "owner": "vera",
+      "ownership": {
+        "mode": "bounded",
+        "paths": [
+          "reports/private/agents/socialone-integrated-local-candidate-r3.json",
+          "frontend/src/styles.css",
+          "backend/app/providers/http_transport.py",
+          "backend/app/database/connection.py",
+          "reports/private/agents/socialone-integrated-local-candidate-r3-parent-verification.json"
+        ]
+      },
+      "runtime_evidence": "configured",
+      "sandbox_mode": "read-only"
+    }
+  ],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "protected",
+    "review": {
+      "accepted": true,
+      "evidence": [
+        "reports/private/agents/socialone-integrated-local-candidate-r3-a24-review.json",
+        "reports/private/agents/socialone-integrated-local-candidate-r3-parent-verification.json",
+        "reports/private/agents/socialone-approved-market-ui-r1-a24-review.json#sha256=2a95a10021dce32ea52e4355b38cacb97a666ca297ee53c8be68a9d7e0ed7072",
+        "reports/private/agents/socialone-approved-market-ui-r1-candidate.json#sha256=6f8dfcd410eee66330754c860c169bd44b49e7e45f7f9c35bf23025343875b90",
+        "reports/private/agents/socialone-approved-market-ui-r1-browser.json#sha256=b983598a1de454304b24b22adf3f066dcc911e99b49c24b735d4530ea93faf15",
+        "reports/private/agents/socialone-approved-market-ui-r2-a24-review.json#sha256=0825653c6bb98a11e4897f775ab62352f3f5107ad920528dec40b9174aeabe4e",
+        "reports/private/agents/socialone-approved-market-ui-r2-browser-correction.json#sha256=7626b508bdde7ccf0ac3673aa7fc02aaa7b25ec835a779b621e454589814efdb",
+        "reports/private/agents/socialone-approved-market-ui-r2-candidate.json#sha256=b2d35f60ef34e40cf6967c85191805446f32af21794cc5ef206700fdd34afcb1",
+        "reports/private/agents/socialone-approved-market-ui-r2-parent-verification.json#sha256=8cb2ab6e45e2b0f9cd14e633c1e1817c82e658c07e0c676b4b92193b9d07daf8"
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "5735fe1a-f577-43f1-8420-cf93126ab5c0",
+        "basis": "New integrated candidate changes shared five-market navigation geometry and provider 429/timeout classification, tightens isolated test target guards, and includes fresh parent tests plus direct Browser observations at desktop/mobile and dark mode. This basis is materially different from prior A24 UI and r2 reviews.",
+        "basis_sha256": "5e03c8c82132aace9cbff15f0e03911de053c822894077dd0b287403b8096db0",
+        "candidate_sha256": "53a17f38ee01a4da5e9da5c163df6fc80944017b7db4af86270671cf411ea3c3",
+        "evidence": [
+          "reports/private/agents/socialone-integrated-local-candidate-r3-a24-review.json",
+          "reports/private/agents/socialone-integrated-local-candidate-r3-parent-verification.json"
+        ],
+        "outcome": "fix-first",
+        "state": "closed"
+      },
+      {
+        "attempt_id": "229fba62-1a0f-4dd2-b5fa-40d17a140ed1",
+        "basis": "Materially new approved-market UI source plus direct Browser evidence: Social/Game Account desktop sidebars, provenance-aware Top-up MediaCover, accessible mobile filter bottom sheet fixed after real CSS regression; actual geometry and scrolling reverified at 390x844 and 390x667. Prior r3 review was fix-first on a different candidate.",
+        "basis_sha256": "194555164605bfd822f26e9077eb42edbbe9c4b3ac7f6467956bcb964c9ff064",
+        "candidate_sha256": "3fbe30aa1cbbac10254439fbe73e00d61ab17a5117ae52b9bcc37c2f05eec8df",
+        "evidence": [
+          "reports/private/agents/socialone-approved-market-ui-r1-a24-review.json#sha256=2a95a10021dce32ea52e4355b38cacb97a666ca297ee53c8be68a9d7e0ed7072",
+          "reports/private/agents/socialone-approved-market-ui-r1-candidate.json#sha256=6f8dfcd410eee66330754c860c169bd44b49e7e45f7f9c35bf23025343875b90",
+          "reports/private/agents/socialone-approved-market-ui-r1-browser.json#sha256=b983598a1de454304b24b22adf3f066dcc911e99b49c24b735d4530ea93faf15"
+        ],
+        "outcome": "fix-first",
+        "state": "closed"
+      },
+      {
+        "attempt_id": "ac5c93fc-47fd-4fc9-9e15-d8df8965d194",
+        "basis": "Material correction of r1 A24 FIX-FIRST guest PublicCatalog image-credit gap; rendered regression, new built candidate and fresh static Browser evidence.",
+        "basis_sha256": "ff2a2b546ac1cde83e1b3a25e6178079634e077eb186c88aa3bd7a066b80382e",
+        "candidate_sha256": "264a4f625ce30e4e70eecfece196d1d6376535d6cca94ec151749ce57a4405e2",
+        "evidence": [
+          "reports/private/agents/socialone-approved-market-ui-r2-a24-review.json#sha256=0825653c6bb98a11e4897f775ab62352f3f5107ad920528dec40b9174aeabe4e",
+          "reports/private/agents/socialone-approved-market-ui-r2-browser-correction.json#sha256=7626b508bdde7ccf0ac3673aa7fc02aaa7b25ec835a779b621e454589814efdb",
+          "reports/private/agents/socialone-approved-market-ui-r2-candidate.json#sha256=b2d35f60ef34e40cf6967c85191805446f32af21794cc5ef206700fdd34afcb1",
+          "reports/private/agents/socialone-approved-market-ui-r2-parent-verification.json#sha256=8cb2ab6e45e2b0f9cd14e633c1e1817c82e658c07e0c676b4b92193b9d07daf8"
+        ],
+        "outcome": "accept",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": null,
+      "target": 1,
+      "used": 3
+    },
+    "review_exhausted": false,
+    "review_policy": "protected-review/1.1.0",
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "software",
+    "assurance_level": "protected",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "team",
+    "fallback": null,
+    "reason": "Owner-authorized Native A24 independent review for the materially changed integrated r3 candidate",
+    "reason_codes": [
+      "owner_authorized_team",
+      "protected-review/1.1.0",
+      "exact-candidate-review"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      "reports/private/agents/socialone-integrated-local-candidate-r3.json#sha256=78f42850463b89657c7c33051ef2f1c0f02ff8c4bac3f36e1cb28988756418d0#sha256=53a17f38ee01a4da5e9da5c163df6fc80944017b7db4af86270671cf411ea3c3",
+      "reports/private/agents/socialone-integrated-local-candidate-r3-parent-verification.json#sha256=0b786b41b542fb9f9ec9e3ea0524a941eb3fa04965a5eae271e1dda407a4a33c",
+      "reports/private/agents/socialone-integrated-local-candidate-r3-a19-review.json#sha256=26ef2e605b27dd96ac3a2ee16e0d71c0fc79ce481ee5af401951d1fa3554373c",
+      "reports/private/agents/socialone-integrated-local-candidate-r3-a24-review.json",
+      "reports/private/agents/socialone-integrated-local-candidate-r3-parent-verification.json",
+      "reports/private/agents/socialone-approved-market-ui-r2-candidate.json#sha256=b2d35f60ef34e40cf6967c85191805446f32af21794cc5ef206700fdd34afcb1",
+      "reports/private/agents/socialone-approved-market-ui-r2-parent-verification.json#sha256=8cb2ab6e45e2b0f9cd14e633c1e1817c82e658c07e0c676b4b92193b9d07daf8",
+      "reports/private/agents/socialone-approved-market-ui-r2-browser.json#sha256=51a0698df487cf9b7cec9fd39deb58c71c826419d1ba4fb648b328b4c55e8be4",
+      "data/socialone-approved-market-ui-r2-tests.log#sha256=a0482a8d934201d99e1558fcb2c02ea0826b73e282e1f14784cfa8a92bf0125d",
+      "data/socialone-approved-market-ui-r2-lint.log#sha256=769089b8245e3205cc2655afa65c6c3b05498d775cab3ff4361f0ba6e8e53460",
+      "data/socialone-approved-market-ui-r2-typecheck.log#sha256=241be48e89412fbf6fed0e7e10a0217d6a564c74e44cc6906baaac9d4715a40a",
+      "data/socialone-approved-market-ui-r2-client-build.log#sha256=0b93167886e168bf2689a03411c0290c7956e12d860d5381f36cb173ff52f76e",
+      "data/socialone-approved-market-ui-r2-ssr-build.log#sha256=fd7f113ee6f748fc500fd0d9309ebd4a19e045e5259ab3c40ef330baa568b284"
+    ],
+    "review": [
+      "reports/private/agents/socialone-integrated-local-candidate-r3-a24-review.json",
+      "reports/private/agents/socialone-integrated-local-candidate-r3-parent-verification.json",
+      "reports/private/agents/socialone-approved-market-ui-r1-a24-review.json#sha256=2a95a10021dce32ea52e4355b38cacb97a666ca297ee53c8be68a9d7e0ed7072",
+      "reports/private/agents/socialone-approved-market-ui-r1-candidate.json#sha256=6f8dfcd410eee66330754c860c169bd44b49e7e45f7f9c35bf23025343875b90",
+      "reports/private/agents/socialone-approved-market-ui-r1-browser.json#sha256=b983598a1de454304b24b22adf3f066dcc911e99b49c24b735d4530ea93faf15",
+      "reports/private/agents/socialone-approved-market-ui-r2-a24-review.json#sha256=0825653c6bb98a11e4897f775ab62352f3f5107ad920528dec40b9174aeabe4e",
+      "reports/private/agents/socialone-approved-market-ui-r2-browser-correction.json#sha256=7626b508bdde7ccf0ac3673aa7fc02aaa7b25ec835a779b621e454589814efdb",
+      "reports/private/agents/socialone-approved-market-ui-r2-candidate.json#sha256=b2d35f60ef34e40cf6967c85191805446f32af21794cc5ef206700fdd34afcb1",
+      "reports/private/agents/socialone-approved-market-ui-r2-parent-verification.json#sha256=8cb2ab6e45e2b0f9cd14e633c1e1817c82e658c07e0c676b4b92193b9d07daf8"
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-11T16:07:51Z",
+    "mode": "team",
+    "revision": 14,
+    "state": "complete",
+    "updated_at": "2026-12-11T21:52:17Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "cd6361a7-810d-48e2-b034-c1555f999513"
+  },
+  "parent_proof": {
+    "evidence": [
+      "reports/private/agents/socialone-approved-market-ui-r2-candidate.json#sha256=b2d35f60ef34e40cf6967c85191805446f32af21794cc5ef206700fdd34afcb1",
+      "reports/private/agents/socialone-approved-market-ui-r2-parent-verification.json#sha256=8cb2ab6e45e2b0f9cd14e633c1e1817c82e658c07e0c676b4b92193b9d07daf8",
+      "reports/private/agents/socialone-approved-market-ui-r2-browser.json#sha256=51a0698df487cf9b7cec9fd39deb58c71c826419d1ba4fb648b328b4c55e8be4",
+      "data/socialone-approved-market-ui-r2-tests.log#sha256=a0482a8d934201d99e1558fcb2c02ea0826b73e282e1f14784cfa8a92bf0125d",
+      "data/socialone-approved-market-ui-r2-lint.log#sha256=769089b8245e3205cc2655afa65c6c3b05498d775cab3ff4361f0ba6e8e53460",
+      "data/socialone-approved-market-ui-r2-typecheck.log#sha256=241be48e89412fbf6fed0e7e10a0217d6a564c74e44cc6906baaac9d4715a40a",
+      "data/socialone-approved-market-ui-r2-client-build.log#sha256=0b93167886e168bf2689a03411c0290c7956e12d860d5381f36cb173ff52f76e",
+      "data/socialone-approved-market-ui-r2-ssr-build.log#sha256=fd7f113ee6f748fc500fd0d9309ebd4a19e045e5259ab3c40ef330baa568b284"
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "Return exact candidate SHA-256 and attempt ID",
+      "Compare actual 1440x1000, 390x844 and Dark Mode UI to approved references; report specific mismatches",
+      "Verify route click and matched card styling/geometry",
+      "Return separate visual-slice and Full Local verdicts with evidence",
+      "Report 18015 runtime, API/PostgreSQL and asset-rights blockers honestly"
+    ],
+    "approval_boundary": "Read-only local source and Browser review; no database, provider, payment, production, or deployment action",
+    "authority_sources": [
+      "AGENTS.md",
+      "SOCIALONE_MASTER_V4.md",
+      "TASK_REGISTER.md",
+      "SOCIALONE_APPROVED_VISUAL_REFERENCE/README.md",
+      "reports/private/agents/socialone-integrated-local-candidate-r3.json"
+    ],
+    "constraints": [
+      "Review only exact candidate SHA-256 in basis",
+      "Use only loopback 18015; it is Vite-only",
+      "Approved visual reference 00 is rejected baseline only; compare approved 01–05",
+      "Do not claim Full Local PASS without live API/PostgreSQL and applicable gates"
+    ],
+    "goal": "Independent A24 review of SocialOne integrated local candidate r3",
+    "in_scope": [
+      "Exact candidate source manifest and parent proof",
+      "Five-market Homepage/header navigation desktop/mobile and Dark Mode visual review",
+      "Read-only API provider error classification and rehearsal test guards",
+      "A24 Full Local status based on available direct runtime evidence"
+    ],
+    "intent": {
+      "constraints": [
+        "Review only exact candidate SHA-256 in basis",
+        "Use only loopback 18015; it is Vite-only",
+        "Approved visual reference 00 is rejected baseline only; compare approved 01–05",
+        "Do not claim Full Local PASS without live API/PostgreSQL and applicable gates"
+      ],
+      "goal": "Independent A24 review of SocialOne integrated local candidate r3"
+    },
+    "out_of_scope": [
+      "18014, production, 8000, Final Master",
+      "Secrets, external provider/network calls, payment, orders, DB writes, deployments",
+      "Source or report edits by reviewer"
+    ],
+    "privacy_class": "internal",
+    "routing": {
+      "agent_role": "independent_acceptance_reviewer",
+      "capabilities": [
+        "source_review",
+        "browser_visual_acceptance",
+        "local_verification"
+      ],
+      "classification": "software_engineering",
+      "risk": "financial_and_private_data_local",
+      "workflow": [
+        "review",
+        "verify"
+      ]
+    }
+  }
+}

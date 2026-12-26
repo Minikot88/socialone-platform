@@ -1,0 +1,159 @@
+{
+  "assignments": [
+    {
+      "backend": "gpt-6-luna",
+      "focused_verification": [],
+      "functional_role": "explore",
+      "owner": "mira",
+      "ownership": {
+        "mode": "bounded",
+        "paths": []
+      },
+      "runtime_evidence": "configured",
+      "sandbox_mode": "read-only"
+    },
+    {
+      "backend": "gpt-6.1-sol",
+      "focused_verification": [],
+      "functional_role": "review",
+      "owner": "vera",
+      "ownership": {
+        "mode": "bounded",
+        "paths": []
+      },
+      "runtime_evidence": "configured",
+      "sandbox_mode": "read-only"
+    }
+  ],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "protected",
+    "review": {
+      "accepted": true,
+      "evidence": [
+        "reports/private/agents/goal-notification-redis-r1-review.json#sha256=05a055abc9fd3835bfe958b16824bd8e0db202f6af1fbc021d07f9587d0f222a",
+        "reports/private/agents/goal-notification-redis-r2-review.json#sha256=d9d28903cb4e632e51c20b02637be1ca535b08cf7ac8b8ea21b3ff323a4fd444"
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "b8595435-ab51-4f85-8a7d-44cf43691e33",
+        "basis": "reports/private/agents/goal-notification-redis-parent-verification.json",
+        "basis_sha256": "48a55a210eb6070f3f5ae8633d58d151f499bea8e82ac77e22ec3e026fe2477c",
+        "candidate_sha256": "e868c0c1cdc8a5a1e59d51880ab55afd34cc7c9ec617a06be8cd3513cdbb9087",
+        "evidence": [
+          "reports/private/agents/goal-notification-redis-r1-review.json#sha256=05a055abc9fd3835bfe958b16824bd8e0db202f6af1fbc021d07f9587d0f222a"
+        ],
+        "outcome": "fix-first",
+        "state": "closed"
+      },
+      {
+        "attempt_id": "11fa72a6-2e03-4428-ac5e-b4429a75bdf1",
+        "basis": "reports/private/agents/goal-notification-redis-r2-parent-verification.json",
+        "basis_sha256": "c435893788a8ac4309cd2236f05555b6bdf4285f8181bb9aede287b1f9743cf4",
+        "candidate_sha256": "bc52519d10a2d0a762e0ac8794047e0cff6cbe8666dc9f7088f4bdb086eae464",
+        "evidence": [
+          "reports/private/agents/goal-notification-redis-r2-review.json#sha256=d9d28903cb4e632e51c20b02637be1ca535b08cf7ac8b8ea21b3ff323a4fd444"
+        ],
+        "outcome": "accept",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": null,
+      "target": 1,
+      "used": 2
+    },
+    "review_exhausted": false,
+    "review_policy": "protected-review/1.1.0",
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "secretary-coordination",
+    "assurance_level": "protected",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "team",
+    "fallback": null,
+    "reason": "role_first_assignment",
+    "reason_codes": [
+      "role_first_assignment",
+      "adapter:secretary-coordination"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      "reports/private/agents/goal-notification-redis-parent-verification.json#sha256=48a55a210eb6070f3f5ae8633d58d151f499bea8e82ac77e22ec3e026fe2477c",
+      "reports/private/agents/goal-notification-redis-r2-parent-verification.json#sha256=c435893788a8ac4309cd2236f05555b6bdf4285f8181bb9aede287b1f9743cf4"
+    ],
+    "review": [
+      "reports/private/agents/goal-notification-redis-r1-review.json#sha256=05a055abc9fd3835bfe958b16824bd8e0db202f6af1fbc021d07f9587d0f222a",
+      "reports/private/agents/goal-notification-redis-r2-review.json#sha256=d9d28903cb4e632e51c20b02637be1ca535b08cf7ac8b8ea21b3ff323a4fd444"
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-11T08:26:00Z",
+    "mode": "team",
+    "revision": 10,
+    "state": "complete",
+    "updated_at": "2026-12-11T08:56:24Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "65480802-4fd8-4728-ac3e-bfa1f7d48722"
+  },
+  "parent_proof": {
+    "evidence": [
+      "reports/private/agents/goal-notification-redis-r2-parent-verification.json#sha256=c435893788a8ac4309cd2236f05555b6bdf4285f8181bb9aede287b1f9743cf4"
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "Verify isolated exact outbox record delivered once, worker queue/fixture cleanup, no unowned rows touched, independent evidence"
+    ],
+    "approval_boundary": "not_authorized",
+    "authority_sources": [
+      "SOCIALONE_MASTER_V4.md, TASK_REGISTER.md and Native Goal"
+    ],
+    "constraints": [
+      "Existing QA guards and prior evidence immutable. No real financial actions."
+    ],
+    "goal": "MKT-08 real Redis/Celery transport recovery and worker restart",
+    "in_scope": [
+      "Dedicated synthetic QA queue and actual task, temporary client disconnect and restart, separate from daemon restart"
+    ],
+    "intent": {
+      "constraints": [
+        "Existing QA guards and prior evidence immutable. No real financial actions."
+      ],
+      "goal": "MKT-08 real Redis/Celery transport recovery and worker restart"
+    },
+    "out_of_scope": [
+      "Production, 18014 writes, 8000, external payment/providers and release approval"
+    ],
+    "privacy_class": "internal",
+    "routing": {
+      "agent_role": "explorer",
+      "capabilities": [],
+      "classification": "general",
+      "risk": "low",
+      "workflow": []
+    }
+  }
+}

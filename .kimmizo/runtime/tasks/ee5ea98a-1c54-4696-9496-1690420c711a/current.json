@@ -1,0 +1,141 @@
+{
+  "assignments": [
+    {
+      "backend": "gpt-6.1-sol",
+      "focused_verification": [],
+      "functional_role": "review",
+      "owner": "vera",
+      "ownership": {
+        "mode": "bounded",
+        "paths": []
+      },
+      "runtime_evidence": "configured",
+      "sandbox_mode": "read-only"
+    }
+  ],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "reviewed",
+    "review": {
+      "accepted": true,
+      "evidence": [
+        "reports/private/agents/parallel-review-r1.json",
+        "reports/private/agents/parallel-review-r2.json"
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "ce50f836-b080-4d28-9192-d265512d5ddb",
+        "evidence": [
+          "reports/private/agents/parallel-review-r1.json"
+        ],
+        "outcome": "fix-first",
+        "state": "closed"
+      },
+      {
+        "attempt_id": "c267fc52-0c15-47fb-8c32-aa5600ef98a7",
+        "evidence": [
+          "reports/private/agents/parallel-review-r2.json"
+        ],
+        "outcome": "accept",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": 2,
+      "target": 1,
+      "used": 2
+    },
+    "review_exhausted": false,
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "secretary-coordination",
+    "assurance_level": "reviewed",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "team",
+    "fallback": null,
+    "reason": "role_first_assignment",
+    "reason_codes": [
+      "role_first_assignment",
+      "adapter:secretary-coordination"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      "reports/private/agents/parallel-parent-verification.json",
+      "reports/private/agents/parallel-r2-parent-verification.json"
+    ],
+    "review": [
+      "reports/private/agents/parallel-review-r1.json",
+      "reports/private/agents/parallel-review-r2.json"
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-11T02:56:57Z",
+    "mode": "team",
+    "revision": 10,
+    "state": "complete",
+    "updated_at": "2026-12-11T03:20:04Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "ee5ea98a-1c54-4696-9496-1690420c711a"
+  },
+  "parent_proof": {
+    "evidence": [
+      "reports/private/agents/parallel-r2-parent-verification.json"
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "Freeze candidate and verify real integrated regression, independent A24 review on exact SHA"
+    ],
+    "approval_boundary": "isolated local and scoped provider read-only only",
+    "authority_sources": [
+      "AGENTS.md",
+      "TASK_REGISTER.md"
+    ],
+    "constraints": [
+      "18014 read-only, 18015 isolated QA and separate Care database"
+    ],
+    "goal": "Fix SocialOne acceptance gaps with native team, test integrated local software candidate and send to independent reviewer",
+    "in_scope": [
+      "Local software and test gaps, private candidate evidence"
+    ],
+    "intent": {
+      "constraints": [
+        "18014 read-only, 18015 isolated QA and separate Care database"
+      ],
+      "goal": "Fix SocialOne acceptance gaps with native team, test integrated local software candidate and send to independent reviewer"
+    },
+    "out_of_scope": [
+      "real orders and payment, normal rollout, Production and Final Master"
+    ],
+    "privacy_class": "private",
+    "routing": {
+      "agent_role": "explorer",
+      "capabilities": [],
+      "classification": "general",
+      "risk": "low",
+      "workflow": []
+    }
+  }
+}

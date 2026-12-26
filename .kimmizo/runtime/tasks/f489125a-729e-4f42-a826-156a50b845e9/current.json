@@ -1,0 +1,172 @@
+{
+  "assignments": [
+    {
+      "backend": "socialone_24_acceptance native custom agent",
+      "focused_verification": [
+        "Verify all 25 path hashes",
+        "Audit narrow 0029 to 0030 guarded migration path and verified backup/loopback/provider-off/client-idle checks",
+        "Confirm QA Health/Regression revision guards agree with backend runtime",
+        "Review latest unit and offline migration evidence",
+        "No runtime or database writes"
+      ],
+      "functional_role": "review",
+      "owner": "vera",
+      "ownership": {
+        "mode": "bounded",
+        "paths": [
+          "reports/private/a13-notification-preferences-20261213/candidate-r2.json",
+          "reports/private/a13-notification-preferences-20261213/parent-verification-r2.json",
+          "backend/app/database/connection.py",
+          "scripts/native_rehearsal.py",
+          "scripts/qa_runtime.py",
+          "scripts/qa_regression.py",
+          "backend/tests/test_qa_upgrade_guard_25.py"
+        ]
+      },
+      "runtime_evidence": "configured",
+      "sandbox_mode": "read-only"
+    }
+  ],
+  "assurance": {
+    "active_review_attempt": "4277987a-8e49-4568-8cba-379886020cfa",
+    "level": "protected",
+    "review": {
+      "accepted": false,
+      "evidence": [],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "4277987a-8e49-4568-8cba-379886020cfa",
+        "basis": "Material new evidence and source changes after A24 accepted A13 source: QA schema revision, snapshot/runtime/regression guards now support migration 0029 to 0030. Focused guarded-runner tests 25 pass, Ruff clean, Alembic upgrade/downgrade SQL compile; runtime schema and DB persistence remain unverified. Independent review before guarded QA write.",
+        "basis_sha256": "36e5986294061559393cd9215418a89c0f3bcfcfd35f772f1a3cda6e2d1fd838",
+        "call_number": 1,
+        "candidate_sha256": "4f655492496ec584c5e4d4e4aebcb27d4c0f89ecf113a82c5a2c856cec768065",
+        "evidence": [],
+        "outcome": null,
+        "policy_version": "protected-review/1.1.0",
+        "reservation_state": "reserved",
+        "state": "reserved"
+      }
+    ],
+    "review_budget": {
+      "max": null,
+      "target": 1,
+      "used": 1
+    },
+    "review_exhausted": false,
+    "review_policy": "protected-review/1.1.0",
+    "review_ready": true,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "software",
+    "assurance_level": "protected",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "solo-reviewed",
+    "fallback": null,
+    "reason": "Material guard/source change after A24 accepted candidate r1; fresh protected review required before isolated QA migration.",
+    "reason_codes": [
+      "material_source_change",
+      "new_evidence",
+      "database_migration",
+      "protected-review/1.1.0"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      "reports/private/a13-notification-preferences-20261213/candidate-r2.json sha256=4f655492496ec584c5e4d4e4aebcb27d4c0f89ecf113a82c5a2c856cec768065",
+      "reports/private/a13-notification-preferences-20261213/parent-verification-r2.json sha256=0a6a1a49bdaed2cd54080cf1332b35285c231be209b2cb01fe7949851d0884e6"
+    ],
+    "review": []
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-13T06:38:48Z",
+    "mode": "solo-reviewed",
+    "revision": 5,
+    "state": "review_ready",
+    "updated_at": "2026-12-13T06:38:49Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "f489125a-729e-4f42-a826-156a50b845e9"
+  },
+  "parent_proof": {
+    "evidence": [
+      "reports/private/a13-notification-preferences-20261213/candidate-r2.json sha256=4f655492496ec584c5e4d4e4aebcb27d4c0f89ecf113a82c5a2c856cec768065",
+      "reports/private/a13-notification-preferences-20261213/parent-verification-r2.json sha256=0a6a1a49bdaed2cd54080cf1332b35285c231be209b2cb01fe7949851d0884e6"
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "Hash complete candidate",
+      "Migration guard is narrow and rejects misdirected or active writers",
+      "Health/regression revision pins agree",
+      "Test and offline compile results accurately represented"
+    ],
+    "approval_boundary": "QA migration is owner-authorized only after independent review and runtime guard preflight",
+    "authority_sources": [
+      "AGENTS.md",
+      "SOCIALONE_MASTER_V4.md",
+      "TASK_REGISTER.md",
+      "Owner authorized GOAL MODE instructions",
+      "protected-review/1.1.0"
+    ],
+    "constraints": [
+      "Read-only review",
+      "Do not reveal credentials",
+      "No migration/runtime/database action",
+      "Security alerts remain mandatory"
+    ],
+    "goal": "Independent A24 review of A13 candidate r2 including isolated QA migration guard updates",
+    "in_scope": [
+      "Frozen A13 candidate r2 source and verification evidence",
+      "QA-only guarded migration compatibility"
+    ],
+    "intent": {
+      "constraints": [
+        "Read-only review",
+        "Do not reveal credentials",
+        "No migration/runtime/database action",
+        "Security alerts remain mandatory"
+      ],
+      "goal": "Independent A24 review of A13 candidate r2 including isolated QA migration guard updates"
+    },
+    "out_of_scope": [
+      "Execute migration",
+      "Modify QA/Main/18014 runtime",
+      "Provider/payment/external sends",
+      "Task Register closure/full acceptance"
+    ],
+    "privacy_class": "internal",
+    "routing": {
+      "agent_role": "review",
+      "capabilities": [
+        "source_review",
+        "security_review",
+        "test_and_build_review"
+      ],
+      "classification": "software_engineering",
+      "risk": "database_migration_and_runtime_guard",
+      "workflow": [
+        "verify_frozen_candidate",
+        "independent_read_only_review"
+      ]
+    }
+  }
+}

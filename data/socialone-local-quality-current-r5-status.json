@@ -1,0 +1,21 @@
+{
+  "command": "scripts/test-v4-local.ps1 (default, no -IncludePostgres)",
+  "status": "INCOMPLETE_BLOCKED_AT_BANDIT_ENVIRONMENT",
+  "evidence": {
+    "root_unittest": "44 passed",
+    "pyright": "0 errors, 0 warnings, 0 informations",
+    "bandit": "did not complete or emit JSON result; isolated version/import/single-file scan probes timed out in existing environment. A separate .local-tools/v4-security-venv was created from backend/uv.lock using a locked hash export (96 packages installed), but its Bandit CLI also remained CPU-bound without output. This environment/tool execution defect is not a security findings conclusion.",
+    "ruff_after_targeted_import_sort": "All checks passed in separate command",
+    "read_only_transport": "7 passed in separate command",
+    "frontend_lint": "passed in separate command",
+    "frontend_vitest": "302 passed, 48 files in separate command",
+    "frontend_build": "vue-tsc and Vite client build passed; 3269 modules in separate command"
+  },
+  "notes": [
+    "The earlier r4 wrapper did not preserve its child session id and no completion result was available; its log ended after the root tests and Pyright.",
+    "The complete r5 script stopped at the Bandit step; no later step was represented as a pass by the script itself.",
+    "Targeted import sorting changed seven existing Python files: backend/app/api/v1/admin_center.py, backend/app/api/v1/social_catalog.py, backend/app/providers/social_sync.py, backend/tests/test_social_catalog.py, backend/tests/test_social_status.py, backend/tests/test_social_sync_history.py, and tests/e2e/international_flow.py. One explicitly named nonexistent test_social_sync.py was not modified; Ruff still found and fixed test_social_catalog.py on the subsequent full pass.",
+    "No PostgreSQL write tests, database migrations, service restarts, Production operations, port 18014 writes, purchases or payments were performed."
+    ,"Repo-local venv install artifacts: .local-tools/v4-security-requirements.txt and .local-tools/v4-security-venv; the requirements export is derived from backend/uv.lock. Offline sync lacked cached docker==7.2.0; online uv pip sync succeeded using only repo-local cache."
+  ]
+}

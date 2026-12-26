@@ -1,0 +1,13 @@
+{
+  "status": "PASS_SOURCE_ONLY",
+  "command": "..\\.local-tools\\v4-uv\\bin\\uv.exe run --offline pytest tests/test_frontend_fallback.py -q",
+  "working_directory": "backend",
+  "environment": "UV_CACHE_DIR=..\\.local-tools\\v4-uv-cache; PYTHONPATH=<repo root>;<backend>",
+  "exit_code": 0,
+  "result": "2 passed in 0.27s",
+  "warnings": [
+    "Starlette deprecation: httpx with starlette.testclient; install httpx2 instead.",
+    "Pytest cache path denied (WinError 5), not affecting test execution."
+  ],
+  "scope": "TestClient source fallback allowlist for three supported market deep links and unknown-route 404; no live API, DB, browser, or write tests."
+}

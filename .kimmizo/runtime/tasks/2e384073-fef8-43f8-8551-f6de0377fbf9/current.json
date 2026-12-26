@@ -1,0 +1,125 @@
+{
+  "assignments": [],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "protected",
+    "review": {
+      "accepted": true,
+      "evidence": [
+        "Vera ACCEPT: exact candidate and attempt. Single bounded CSS rule; controllers parse and differ from accepted predecessor only in tag, task and path. 668 active assets survive byte-identical in 672 build assets, on disk and both image contexts. 24 frozen and 7 working checks match evidence."
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "a58ecce7-416e-4158-b033-1a4ccbaeac85",
+        "basis": "Material change: bounded fixed basis fixes reproduced zero-width detail. New image IDs, exact previous Main launcher and same protected activation. Preserved byte-exact published assets from r4 and its incumbent.",
+        "basis_sha256": "870e7755a0c7b5fc9f9ea4e939d7424cd8dcfb125fffe452321ebfa6f925a495",
+        "call_number": 1,
+        "candidate_sha256": "f424ccf50b17593fb25a572d8c803e8e7b5d66ff97856a55de8eeb8e81e6b717",
+        "evidence": [
+          "Vera ACCEPT: exact candidate and attempt. Single bounded CSS rule; controllers parse and differ from accepted predecessor only in tag, task and path. 668 active assets survive byte-identical in 672 build assets, on disk and both image contexts. 24 frozen and 7 working checks match evidence."
+        ],
+        "outcome": "accept",
+        "policy_version": "protected-review/1.1.0",
+        "reservation_state": "closed",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": null,
+      "target": 1,
+      "used": 1
+    },
+    "review_exhausted": false,
+    "review_policy": "protected-review/1.1.0",
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "software",
+    "assurance_level": "protected",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "team",
+    "fallback": null,
+    "reason": "Scoped repair for verified CSS sizing defect on Main",
+    "reason_codes": [],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      "24 frozen tests, 7 working design checks; built exact OCI; live r4 browser observation reproduced width 0 and height 239 on detail; isolated CSSOM test showed width 120 and height 32 for mobile/desktop; active health passed."
+    ],
+    "review": [
+      "Vera ACCEPT: exact candidate and attempt. Single bounded CSS rule; controllers parse and differ from accepted predecessor only in tag, task and path. 668 active assets survive byte-identical in 672 build assets, on disk and both image contexts. 24 frozen and 7 working checks match evidence."
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-14T05:02:59Z",
+    "mode": "team",
+    "revision": 6,
+    "state": "complete",
+    "updated_at": "2026-12-14T05:05:04Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "2e384073-fef8-43f8-8551-f6de0377fbf9"
+  },
+  "parent_proof": {
+    "evidence": [
+      "24 frozen tests, 7 working design checks; built exact OCI; live r4 browser observation reproduced width 0 and height 239 on detail; isolated CSSOM test showed width 120 and height 32 for mobile/desktop; active health passed."
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [],
+    "approval_boundary": "User authorized local Main cover repair",
+    "authority_sources": [
+      "AGENTS.md",
+      "prior protected attempt 1d64a206-7e31-4abf-ada4-51b7b790bf7b 6832ba5478cfb3fb27da7a1e42d26d69f85ef781fc203f064b3a02d7f79d46ec",
+      "reports/private/game-images/main-cover-repair/after-browser.json"
+    ],
+    "constraints": [],
+    "goal": "Fix zero-width compact cover on local game detail",
+    "in_scope": [
+      "Local nginx renderer and explicit detail placeholder width"
+    ],
+    "intent": {
+      "constraints": [],
+      "goal": "Fix zero-width compact cover on local game detail"
+    },
+    "out_of_scope": [
+      "Provider calls",
+      "Database writes",
+      "QA image publishing"
+    ],
+    "privacy_class": "internal",
+    "routing": {
+      "agent_role": "design and review",
+      "capabilities": [
+        "browser",
+        "docker-local"
+      ],
+      "classification": "frontend local release",
+      "risk": "protected",
+      "workflow": [
+        "review",
+        "local release",
+        "browser verify"
+      ]
+    }
+  }
+}

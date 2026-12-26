@@ -1,0 +1,1 @@
+var e=`この項目を入力してください。`,t=`有効なメールアドレスを入力してください。`,n=`入力内容を確認してください。`,r=`入力したパスワードが一致しません。`,i=`{count} 文字以上入力してください。`,a={required:e,email:t,invalid:n,passwordMismatch:r,minimumLength:i};export{a as default,t as email,n as invalid,i as minimumLength,r as passwordMismatch,e as required};

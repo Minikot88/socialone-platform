@@ -1,0 +1,34 @@
+{
+  "decisions": [
+    "Reuse existing marketplace functions and fixture runner",
+    "No live provider actions",
+    "Use local SMTP for reset delivery"
+  ],
+  "goal": "Master V4 customer portal",
+  "previous": ".kimmizo/runtime/checkpoints/latest.json",
+  "mode": "solo",
+  "verification": "browser, backend ownership and PostgreSQL",
+  "assurance": "standard-local",
+  "phase": "Verified locally",
+  "authority": "local source and isolated PostgreSQL only",
+  "status": "local implementation and verification complete",
+  "revision": "0014_notifications",
+  "tests": {
+    "backend": "188 passed, 16 subtests; 5 skipped in broad run and passed on dedicated Support DB",
+    "browser": "18 menus x 2 sizes, 8 axe page checks, JA/AR mobile, local SMTP recovery",
+    "isolation": "two-account PostgreSQL API, 10 no-store private shell checks",
+    "frontend": "26 Vitest, ESLint, Vue client/SSR build"
+  },
+  "evidence": [
+    "V4_EXECUTION_REPORT.md",
+    "data/customer-portal-browser.log",
+    "data/customer-portal-regression-fresh.log",
+    "data/customer-portal-care.log",
+    "data/customer-portal-private-ssr.log",
+    "reports/private/customer-portal"
+  ],
+  "limits": [
+    "Merchant TEST provider transport simulated; native Local needs loopback SMTP relay for use outside the test",
+    "14 locales include preview and fallback; manual language review not complete"
+  ]
+}

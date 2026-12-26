@@ -1,0 +1,18 @@
+{
+  "name": "latest_qa_pwa_main_smoke_20261213_r1",
+  "status": "PARTIAL",
+  "qa_health": "PASS: socialone_r2_rehearsal revision 0029_security_audit; fixtures=true; provider/payment=false",
+  "qa_pwa": "8/8 GET routes PASS: /v4 shell, manifest, worker, offline, four icons",
+  "main_smoke": "root, ready, /v4 shell 200; PWA assets 7/7 404; readiness remains mock",
+  "main_health": "BLOCKED: Docker Desktop named-pipe permission denied; no alternate access",
+  "pwa_unit_tests": "PASS: 6 files / 86 tests",
+  "main_guard_test": "PASS: QA unavailable blocks activation before Compose action",
+  "qa_browser": "BLOCKED before execution: exclusive writer lock unavailable; no cleanup or bypass",
+  "requirement_ids_closed": 0,
+  "task_register": "39 IDs unchanged: 8 DONE, 28 PARTIAL, 3 BLOCKED",
+  "report": "reports/private/goal-r22-functional-browser/REPORT.md",
+  "matrix": "reports/private/goal-r22-functional-browser/Functional-Acceptance-Matrix.csv",
+  "next_action": "After existing QA writer releases its lock, run a fresh guarded Browser run ID; Main PWA still needs an authorized local runtime update after release gates pass.",
+  "latest_before_sha256": "a01a0425176e2946a71b60f5c1a3bbc626bcef5b3b2724f64cecbfd6b8ac28e8",
+  "latest_after_sha256": "cabc4aabff8247591d7527b826fea404d427927ba1d858b2f0eff18c81324043"
+}

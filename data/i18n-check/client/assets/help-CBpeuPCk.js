@@ -1,0 +1,1 @@
+var e=`知識庫`,t=`遊戲指南`,n=`付款指南`,r=`搜尋問題或指南`,i=`找不到相符的答案`,a={"002":`說明中心`,"003":`步驟`,"006":`更多文章`,"007":`聯絡支援`,knowledge:e,gameGuides:t,paymentGuides:n,search:r,noResults:i};export{a as default,t as gameGuides,e as knowledge,i as noResults,n as paymentGuides,r as search};

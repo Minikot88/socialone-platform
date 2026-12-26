@@ -1,0 +1,12 @@
+{
+  "observed_utc": "2026-12-13T19:41:25Z",
+  "scope": "SocialOne loopback runtime GET only",
+  "ports": {
+    "8000": {"ready":200,"root":200,"server":"nginx","mode":"mock","fixtures":false,"shell":"V4-style Vue","catalog":{"games":62,"social":0}},
+    "18014": {"ready":200,"root":200,"server":"nginx","mode":"mock","fixtures":false,"shell":"Legacy SocialOne | Local Demo","catalog":{"games":62,"social":0}},
+    "18015": {"ready":200,"root":200,"server":"uvicorn","mode":"mock","fixtures":true,"shell":"V4-style Vue","catalog":{"games":62,"social":0}}
+  },
+  "unknowns": ["Listener PIDs not identified", "Docker pipe permission denied", "Image/container identity, DB identity, workers and secret mounts unverified"],
+  "side_effects": {"process":false,"container":false,"database":false,"provider":false,"payment":false},
+  "acceptance": "HTTP only; not Browser acceptance; Main cutover remains held"
+}

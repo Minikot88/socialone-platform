@@ -1,0 +1,65 @@
+{
+  "execution_mode": "solo",
+  "recorded_at": "2026-12-10T18:19:14.1273321Z",
+  "goal": "Real Game Assets and Live Game Content under existing Master V4",
+  "constraints": [
+    "No AI imagery",
+    "No synthetic public data",
+    "No provider spend",
+    "Keep Secret Mount",
+    "Preserve parallel work"
+  ],
+  "assurance": "standard",
+  "write_scope": [
+    "game_content modules and migration0015",
+    "Asset Library metadata and source UI",
+    "content availability",
+    "existing reports append"
+  ],
+  "phase": "Round delivered: Local18014 schema0018, current browser/security/performance evidence; overall acceptance PARTIAL",
+  "qa": {
+    "postgres": "socialone-v4-content-qa-postgres",
+    "baseline_dump": ".local-tools/real-game-content-qa/before.dump",
+    "database": "socialone_restore_v4",
+    "credentials_files": ".local-tools/real-game-content-qa/*.password",
+    "api_port": 18015,
+    "baseline_sha256": "FFD664C7C1A30FC66CD50AC743C3EB1A4F5BC64036D217CB37F28A41D0D470AE",
+    "port": 55432
+  },
+  "evidence": [
+    "reports/private/real-game-final-report.json",
+    "reports/private/real-game-delivery-health.json",
+    "reports/private/real-game-candidate-manifest.json",
+    "reports/private/real-game-local-browser/result.json",
+    "reports/private/real-game-live-delivery.json",
+    "reports/private/real-game-local-submissions.json",
+    "TASK_REGISTER.md",
+    "PROJECT_STATUS.md",
+    "V4_EXECUTION_REPORT.md"
+  ],
+  "next_action": "Real publisher reviews10pending drafts; obtain corrected imageURLs+usage rights/pixel identity; resolveFIFA-M/XHERO; permittedfeeds ormanualCMS; reviewedCMS14language; completeASVS/manualWCAG/independentreview/fullbusinessrollback/OwnerUAT. MerchantTEST/authorized existingorderIDs/licensedstock stillmissing. Never askproviderkeysagain, spendprovidercredit, change8000, deployProduction orcreateFinalMaster.",
+  "implementation": [
+    "Game source registry60officialreferences/62codes;FIFA-M andXHEROunresolved",
+    "10officialdrafts importedQA; simulated2-accountQApublicationonly",
+    "SourceRSS/Atomreviewqueue+cooldown+ETag/429;manualfallback;no livefeedgrant",
+    "Assetowner/rights/healthgate+5perminutehealth+9roles+packageentity+gallery/banner/logo/credits",
+    "Character/skin/eventfollows; date-onlyschedule; expiredreminderfilter; notificationlink",
+    "Adminfragmentv-showdefectfixedwithwrapper;needsrerunbrowser"
+  ],
+  "verification": [
+    "Backend+legacy240PASS5SKIP30subtests;dedicatedCare5PASS;Ruff/PyrightPASS;backendapp86.98%,combined87.50%,expandedfinancialbranches481/50096.20%",
+    "Frontend33PASS;TypeScriptESLintclientSSRbuildsPASS;6businessE2EsuitesPASS",
+    "CurrentGameContentQA17checksPASS includingpendingAssetSaveToastunderstrictCSP;normalLocalChrome56screensPASS,0axeviolations/overflow/brokenimages/pageerrors",
+    "CurrentHomepageLighthouse13.8.0Mobile96/100/Desktop100/100,BestPractices100,SEO66fromintentionalLocalnoindex;k6final1380requests0errors",
+    "CurrentTrivy3runtimeimagesHIGHCRITICAL0,Gitleaks0,exactAPIKey0;Bandit2staticSQLB608manualreview;defusedxmlDTDentitiesrejected",
+    "Preserved7financialtablesallrowsSHAunchanged;financialdifferences0;quiesced0008backupand0018postDraftbackuprestoredintoNEWvalidationdatabases;notfullbusinessrollback",
+    "All3originalreportsupdated;CanonicalV4DONE4/11=36.4%,Weighted63.6%;MarketplaceDONE2/11=18.2%,Weighted59.1%;FinalMaster/Production/8000HOLD"
+  ],
+  "active_runtime": {
+    "schema": "0018_package_assets candidate",
+    "worker_session": 40175,
+    "real_storefront": "Normal Compose18014,0018,fixturesfalse;62games664packages,24Social300services71categories,10realDrafts10pendingreviews0published0approvedimages;WorkerBeathealthy",
+    "api_session": 49932,
+    "qa_fixture_marker": true
+  }
+}

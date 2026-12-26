@@ -1,0 +1,166 @@
+{
+  "assignments": [
+    {
+      "backend": "socialone_22_recovery",
+      "functional_role": "produce",
+      "owner": "arin",
+      "ownership": {
+        "mode": "bounded",
+        "paths": [
+          "scripts/main-local.ps1",
+          "scripts/tests/test-main-pwa-backport-release.ps1",
+          "reports/private/main-pwa-backport-20261213-r1/integrated-release-r4/"
+        ]
+      },
+      "runtime_evidence": "unverified",
+      "sandbox_mode": "workspace-write"
+    },
+    {
+      "backend": "socialone_24_acceptance independent read-only Browser/release review",
+      "functional_role": "review",
+      "owner": "vera",
+      "ownership": {
+        "mode": "bounded",
+        "paths": [
+          "reports/private/main-pwa-backport-20261213-r1/integrated-release-r4/",
+          "scripts/main-local.ps1",
+          "scripts/tests/test-main-pwa-backport-release.ps1"
+        ]
+      },
+      "runtime_evidence": "unverified",
+      "sandbox_mode": "read-only"
+    }
+  ],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "protected",
+    "review": {
+      "accepted": false,
+      "evidence": [],
+      "reviewer_available": true
+    },
+    "review_attempts": [],
+    "review_budget": {
+      "max": null,
+      "target": 1,
+      "used": 0
+    },
+    "review_exhausted": false,
+    "review_policy": "protected-review/1.1.0",
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "software",
+    "assurance_level": "protected",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "team",
+    "fallback": null,
+    "reason": "Owner explicitly requested A03/A16 implementation, A20/A21 checks, A24 Browser acceptance, and safe local Main update; preserve existing V4 requirements and prior review history.",
+    "reason_codes": [
+      "explicit_user_request",
+      "existing_V4-04",
+      "existing_V4-11",
+      "material_candidate_change",
+      "protected-review/1.1.0"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [],
+    "review": []
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-13T11:01:41Z",
+    "mode": "team",
+    "revision": 3,
+    "state": "blocked",
+    "updated_at": "2026-12-13T11:07:01Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "f1eddfdf-4f58-41e5-ba14-d56ed512c89e"
+  },
+  "parent_proof": {
+    "evidence": [],
+    "status": "unverified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "r4 candidate and all source/build/image/guard hashes match",
+      "A20 and A21 PASS receipts bind exact candidate",
+      "A24 reviews exact frozen candidate and current Main preimage in real Browser",
+      "guarded release updates only approved local application tier",
+      "post-cutover routes, assets, PWA behavior and health verified; rollback evidence ready"
+    ],
+    "approval_boundary": "Owner authorized local Main update subject to exact independent A24 review and the existing guarded release controls; no QA or Main mutation before that gate.",
+    "authority_sources": [
+      "Owner Language Switcher and Main localhost:8000 instructions",
+      "AGENTS.md local-only and protected-review policy",
+      "TASK_REGISTER.md existing V4-04/V4-11",
+      "r4 exact candidate and isolated evidence"
+    ],
+    "constraints": [
+      "Keep Main unchanged until exact A24 deployment_accepted verdict and guarded release pass",
+      "Preserve QA writer lanes 67380 and 81018",
+      "Preserve backend/postgres/redis/worker/scheduler and schema 0025",
+      "Preserve rollback candidate and user data",
+      "No full localization/native-speaker claim while 138 rows remain pending review"
+    ],
+    "goal": "Existing V4-04/V4-11: integrated Language Switcher and PWA r4 A24 review, guarded localhost:8000 cutover and browser verification",
+    "in_scope": [
+      "A20/A21 exact r4 evidence",
+      "A24 independent browser and release review",
+      "r4-only guarded application-tier cutover preparation and verification after exact acceptance"
+    ],
+    "intent": {
+      "constraints": [
+        "Keep Main unchanged until exact A24 deployment_accepted verdict and guarded release pass",
+        "Preserve QA writer lanes 67380 and 81018",
+        "Preserve backend/postgres/redis/worker/scheduler and schema 0025",
+        "Preserve rollback candidate and user data",
+        "No full localization/native-speaker claim while 138 rows remain pending review"
+      ],
+      "goal": "Existing V4-04/V4-11: integrated Language Switcher and PWA r4 A24 review, guarded localhost:8000 cutover and browser verification"
+    },
+    "out_of_scope": [
+      "new Task Register requirement or duplicate row",
+      "QA writes or QA session control",
+      "database migrations or business data writes",
+      "provider/payment/order operations",
+      "production/external deployment",
+      "full SocialOne acceptance"
+    ],
+    "privacy_class": "private",
+    "routing": {
+      "agent_role": "parent_orchestrator",
+      "capabilities": [
+        "vue_pwa",
+        "local_browser_acceptance",
+        "protected_release_guard"
+      ],
+      "classification": "software_engineering",
+      "risk": "local_main_runtime_release_and_service_worker_retirement",
+      "workflow": [
+        "freeze_exact_candidate",
+        "parent_verify",
+        "independent_A24_review",
+        "guarded_local_cutover",
+        "browser_verify"
+      ]
+    }
+  }
+}

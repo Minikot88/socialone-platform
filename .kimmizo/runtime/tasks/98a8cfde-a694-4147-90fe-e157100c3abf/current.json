@@ -1,0 +1,159 @@
+{
+  "assignments": [
+    {
+      "backend": "Native Codex Subagent A24 acceptance role",
+      "focused_verification": [
+        "Independent QA implementation review. Review new image and lock evidence, compare all six screenshots to references, distinguish scope and performance risks.",
+        "Separate scope from Full Local Acceptance, production and visuals."
+      ],
+      "functional_role": "review",
+      "owner": "vera",
+      "ownership": {
+        "mode": "bounded",
+        "paths": [
+          "reports\\private\\visual-1212\\candidate.json",
+          "reports\\private\\visual-1212\\proof.json",
+          "reports\\private\\visual-1212\\test-harness.zip",
+          "reports/private/visual-1212-chrome2",
+          "reports/private/visual-1212/visual2"
+        ]
+      },
+      "runtime_evidence": "configured",
+      "sandbox_mode": "read-only"
+    }
+  ],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "protected",
+    "review": {
+      "accepted": true,
+      "evidence": [
+        "Independent A24 visualreview24 ACCEPT only for QA implementation 26ad9db9bfacc9289ae7013a2a6f76f2c4ed769e0365f573b3fa67b46d4d764d. Matched 127 evidence files, 8 inputs, 22 test/config, 292 harness, RC2 666 web and RC1 99 backend source files, 627 client assets.",
+        "Chrome RC1 rejected concurrent PG count changes. RC2 unchanged before and after with new cross-session file lock, 42 guest and 28 actor language cases. 53 SSR stub and 15 fallback offline checks. 663 Vitest and 1077 PG + 39 subtests, financial 97.91%.",
+        "All six approved originals and comparison panels opened. Visual PARTIAL for mobile navigation, spacing, game flow, account listings and publication. Corrected supplemental fallback Games mobile LCP 2.933s exceeds gate. No deployment, Full Local PARTIAL and Final Master HOLD."
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "e086cf65-45e9-4f97-a825-71a913d06ca4",
+        "basis": "New Visual RC2 and QA lock implementation: decorated market hero and compact selectors, revised native FastAPI image hints, Chrome evidence after competing QA writers, local protected rerun.",
+        "basis_sha256": "653285abc9a1fb7e491f0b30129fa5477f364eaf41a83cd9df1bce24abeb182f",
+        "candidate_sha256": "26ad9db9bfacc9289ae7013a2a6f76f2c4ed769e0365f573b3fa67b46d4d764d",
+        "evidence": [
+          "Independent A24 visualreview24 ACCEPT only for QA implementation 26ad9db9bfacc9289ae7013a2a6f76f2c4ed769e0365f573b3fa67b46d4d764d. Matched 127 evidence files, 8 inputs, 22 test/config, 292 harness, RC2 666 web and RC1 99 backend source files, 627 client assets.",
+          "Chrome RC1 rejected concurrent PG count changes. RC2 unchanged before and after with new cross-session file lock, 42 guest and 28 actor language cases. 53 SSR stub and 15 fallback offline checks. 663 Vitest and 1077 PG + 39 subtests, financial 97.91%.",
+          "All six approved originals and comparison panels opened. Visual PARTIAL for mobile navigation, spacing, game flow, account listings and publication. Corrected supplemental fallback Games mobile LCP 2.933s exceeds gate. No deployment, Full Local PARTIAL and Final Master HOLD."
+        ],
+        "outcome": "accept",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": null,
+      "target": 1,
+      "used": 1
+    },
+    "review_exhausted": false,
+    "review_policy": "protected-review/1.1.0",
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "software",
+    "assurance_level": "protected",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "team",
+    "fallback": null,
+    "reason": "New Visual RC2 and QA lock implementation: decorated market hero and compact selectors, revised native FastAPI image hints, Chrome evidence after competing QA writers, local protected rerun.",
+    "reason_codes": [
+      "owner_authorized_team",
+      "protected-review/1.1.0",
+      "exact-candidate-review"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      "reports\\private\\visual-1212\\proof.json SHA256 653285abc9a1fb7e491f0b30129fa5477f364eaf41a83cd9df1bce24abeb182f"
+    ],
+    "review": [
+      "Independent A24 visualreview24 ACCEPT only for QA implementation 26ad9db9bfacc9289ae7013a2a6f76f2c4ed769e0365f573b3fa67b46d4d764d. Matched 127 evidence files, 8 inputs, 22 test/config, 292 harness, RC2 666 web and RC1 99 backend source files, 627 client assets.",
+      "Chrome RC1 rejected concurrent PG count changes. RC2 unchanged before and after with new cross-session file lock, 42 guest and 28 actor language cases. 53 SSR stub and 15 fallback offline checks. 663 Vitest and 1077 PG + 39 subtests, financial 97.91%.",
+      "All six approved originals and comparison panels opened. Visual PARTIAL for mobile navigation, spacing, game flow, account listings and publication. Corrected supplemental fallback Games mobile LCP 2.933s exceeds gate. No deployment, Full Local PARTIAL and Final Master HOLD."
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-12T12:40:00Z",
+    "mode": "team",
+    "revision": 6,
+    "state": "complete",
+    "updated_at": "2026-12-12T12:43:30Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "98a8cfde-a694-4147-90fe-e157100c3abf"
+  },
+  "parent_proof": {
+    "evidence": [
+      "reports\\private\\visual-1212\\proof.json SHA256 653285abc9a1fb7e491f0b30129fa5477f364eaf41a83cd9df1bce24abeb182f"
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "Independent SHA and evidence verification of QA implementation, visual and outstanding gates"
+    ],
+    "approval_boundary": "Read-only local source and Browser review; no database, provider, payment, production, or deployment action",
+    "authority_sources": [
+      "SOCIALONE_MASTER_V4.md",
+      "TASK_REGISTER.md",
+      "Owner 12 Dec 2026 implementation and closure instruction",
+      ".kimmizo\\runtime\\tasks\\bac38193-fe96-48b3-b299-ba4b1d4226e7\\history.jsonl SHA256 60afe6359e82b62ca5d7da08dcda00d5efc0f6449fe6855cb8f7563d253d5f3c"
+    ],
+    "constraints": [
+      "Read-only review by A24. Original source and database must be preserved."
+    ],
+    "goal": "Review SocialOne QA market artwork, loading, selector and isolated browser/PG guard changes with six reference comparisons",
+    "in_scope": [
+      "Read-only verification of 18015 delivered QA, staged images, guest visuals, implementation claims vs full/live gaps"
+    ],
+    "intent": {
+      "constraints": [
+        "Read-only review by A24. Original source and database must be preserved."
+      ],
+      "goal": "Review SocialOne QA market artwork, loading, selector and isolated browser/PG guard changes with six reference comparisons"
+    },
+    "out_of_scope": [
+      "External actions, writes, provider orders, payments, production, full acceptance"
+    ],
+    "privacy_class": "internal",
+    "routing": {
+      "agent_role": "independent_acceptance_reviewer",
+      "capabilities": [
+        "source_review",
+        "browser_visual_acceptance",
+        "local_verification"
+      ],
+      "classification": "software_engineering",
+      "risk": "financial_and_private_data_local",
+      "workflow": [
+        "review",
+        "verify"
+      ]
+    }
+  }
+}

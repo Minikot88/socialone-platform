@@ -1,0 +1,9 @@
+{
+  "status": "PASS_FOCUSED_REPRODUCTION",
+  "working_directory": "repository root",
+  "command": "backend\\.venv\\Scripts\\python.exe -B -m pytest -p no:cacheprovider tests/test_continuation.py::ProviderContractTests::test_verified_tls_timeout_and_sanitized_error tests/test_continuation.py::DraftUpdateTests::test_draft_upsert_keeps_orderable_catalog_separate tests/test_panel.py::PanelTests::test_10_provider_mock_response tests/test_reference_live.py::ReferenceLiveTests::test_provider_sync_review_balance_and_stale_removal -q",
+  "environment": "SOCIAL_API_ENABLED=0; SOCIALONE_24TERM_ENABLED=0; SOCIALONE_V4_HTTPX unset; PYTHONPATH=backend;repo root",
+  "exit_code": 0,
+  "result": "4 passed in 3.67s",
+  "scope": "temporary SQLite and monkeypatched provider opener; no live provider/API, PostgreSQL, 18014 or 18015 access."
+}

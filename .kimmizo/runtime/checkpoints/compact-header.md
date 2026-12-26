@@ -1,0 +1,3 @@
+EXECUTION MODE: solo. ASSURANCE LEVEL: standard. UI only, preserve existing five markets and QA banner and routes. Local Chromium and focused UI tests. Header baseline on 18015.
+Header implementation in App.vue, LanguageSwitcher.vue and styles.css. Red/green menu test, QA build1 served on loopback 18015. 521 tests pass, typecheck and scoped lint clean. Measured TH games 123/123/74px. Browser width sweep in progress.
+Final QA build2 verified. Wallet available from customer menu at <=424px. 200 Chromium layouts passed incl. fixture customer, 4 locales, 25 widths. 521 frontend tests passed, scoped ESLint and types clean, Vite client and SSR built. Evidence reports/private/compact-header/compare.html verified 10 pairs. No release or 8000 changes.

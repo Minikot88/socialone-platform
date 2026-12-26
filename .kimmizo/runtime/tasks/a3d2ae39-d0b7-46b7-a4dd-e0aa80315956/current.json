@@ -1,0 +1,189 @@
+{
+  "assignments": [],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "protected",
+    "review": {
+      "accepted": true,
+      "evidence": [
+        "reports/private/integrated-qa-1213/a24-verdict-r5.json",
+        "reports/private/integrated-qa-1213/review-evidence-manifest-r5.json",
+        "reports/private/integrated-qa-1213/a24-verdict-r6.json",
+        "reports/private/integrated-qa-1213/review-evidence-manifest-r6.json"
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "4c51bc4b-a6c6-4727-88c0-de03bd5cd2b1",
+        "basis": "Backend source was materially corrected after r4 acceptance: the integrated native SSR runtime returned 404 for PWA shell resources because only /v4/assets was mounted. The exact allowlisted routes now return 200 for GET and HEAD in isolated QA with a verified worker scope header. Focused tests and lint pass. A24 must review this exact new source/build/evidence set; browser-level worker registration/offline/cache remains blocked and disclosed. r5 also records the current Storefront.vue digest drift and latest frontend build rather than treating r4 as current.",
+        "basis_sha256": "df5a275097a9d7ba60dd218c8f6de0072f390ab6853ebf69c822e88ec239e36a",
+        "call_number": 1,
+        "candidate_sha256": "29f4139c8f9125371679ce12ce78a6ebdecfeafe09e9715a51dbc8bf4498b033",
+        "evidence": [
+          "reports/private/integrated-qa-1213/a24-verdict-r5.json",
+          "reports/private/integrated-qa-1213/review-evidence-manifest-r5.json"
+        ],
+        "outcome": "fix-first",
+        "policy_version": "protected-review/1.1.0",
+        "reservation_state": "closed",
+        "state": "closed"
+      },
+      {
+        "attempt_id": "9f52b488-35cc-4bf4-b4b6-ea510dbecb1b",
+        "basis": "New substantive evidence resolves A24 r5 FIX-FIRST: after final client build and guarded QA restart, exact current frontend/dist index, entry JS, sw.js and all seven public PWA resources are read from QA 18015 and SHA-256 compared byte-for-byte; GET/HEAD content type and status verified. Current functional matrix adds PWA shell and static resource actions. This justifies a new protected review of the exact integrated r6 candidate. Browser-level SW lifecycle remains explicitly unverified.",
+        "basis_sha256": "18521dfb1b31cf2a86a4aa57e95c18295818e48e043dd386deccf907f905e57c",
+        "call_number": 2,
+        "candidate_sha256": "96fda8217e234aa6f6d92d54979995a18196ea53e2a4e2a5a166339da18d5c57",
+        "evidence": [
+          "reports/private/integrated-qa-1213/a24-verdict-r6.json",
+          "reports/private/integrated-qa-1213/review-evidence-manifest-r6.json"
+        ],
+        "outcome": "accept",
+        "policy_version": "protected-review/1.1.0",
+        "reservation_state": "closed",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": null,
+      "target": 1,
+      "used": 2
+    },
+    "review_exhausted": false,
+    "review_policy": "protected-review/1.1.0",
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "software",
+    "assurance_level": "protected",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "solo",
+    "fallback": null,
+    "reason": "Serial parent-owned QA correction; protected independent review remains required.",
+    "reason_codes": [
+      "local_only",
+      "existing_requirement_followup",
+      "independent_review"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      "reports/private/integrated-qa-1213/candidate-r5.json",
+      "reports/private/integrated-qa-1213/parent-verification-r5.json",
+      "reports/private/pwa-1213/integrated-qa-runtime.json",
+      "reports/private/pwa-1213/backend-focused-test.log",
+      "reports/private/pwa-1213/backend-ruff.log",
+      "reports/private/integrated-qa-1213/candidate-r6.json",
+      "reports/private/integrated-qa-1213/parent-verification-r6.json",
+      "reports/private/pwa-1213/post-build-qa-runtime-r6.json",
+      "reports/private/pwa-1213/backend-focused-test-r6.log",
+      "reports/private/pwa-1213/backend-ruff-r6.log",
+      "reports/private/resume-1213-staff3/Functional-Acceptance-Matrix.csv"
+    ],
+    "review": [
+      "reports/private/integrated-qa-1213/a24-verdict-r5.json",
+      "reports/private/integrated-qa-1213/review-evidence-manifest-r5.json",
+      "reports/private/integrated-qa-1213/a24-verdict-r6.json",
+      "reports/private/integrated-qa-1213/review-evidence-manifest-r6.json"
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-12T22:23:30Z",
+    "mode": "solo",
+    "revision": 10,
+    "state": "complete",
+    "updated_at": "2026-12-12T22:40:35Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "a3d2ae39-d0b7-46b7-a4dd-e0aa80315956"
+  },
+  "parent_proof": {
+    "evidence": [
+      "reports/private/integrated-qa-1213/candidate-r6.json",
+      "reports/private/integrated-qa-1213/parent-verification-r6.json",
+      "reports/private/pwa-1213/post-build-qa-runtime-r6.json",
+      "reports/private/pwa-1213/backend-focused-test-r6.log",
+      "reports/private/pwa-1213/backend-ruff-r6.log",
+      "reports/private/resume-1213-staff3/Functional-Acceptance-Matrix.csv"
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "Seven PWA public URLs return correct GET/HEAD response and content type",
+      "Service worker scope header is /v4/",
+      "Focused backend tests and lint pass",
+      "A24 verdict binds exact frozen candidate SHA",
+      "Browser-level gap is reported accurately"
+    ],
+    "approval_boundary": "Existing local QA authorization only; no Main or external changes",
+    "authority_sources": [
+      "User GOAL MODE instruction",
+      "AGENTS.md",
+      "TASK_REGISTER.md V4-11",
+      "prior protected task 3176e009-e50e-401f-b18b-94d50c018b3e r4 acceptance"
+    ],
+    "constraints": [
+      "Do not create a duplicate Task Register requirement",
+      "Use QA localhost:18015 only for runtime checks",
+      "Preserve completed r4 history unchanged"
+    ],
+    "goal": "V4-11 follow-up: serve SocialOne PWA static resources in integrated QA and independently review the exact candidate",
+    "in_scope": [
+      "backend PWA static allowlist and tests",
+      "QA 18015 GET/HEAD proof",
+      "read-only A24 review of exact r5 candidate"
+    ],
+    "intent": {
+      "constraints": [
+        "Do not create a duplicate Task Register requirement",
+        "Use QA localhost:18015 only for runtime checks",
+        "Preserve completed r4 history unchanged"
+      ],
+      "goal": "V4-11 follow-up: serve SocialOne PWA static resources in integrated QA and independently review the exact candidate"
+    },
+    "out_of_scope": [
+      "Main runtime/database",
+      "QA database writes",
+      "provider/payment/order calls",
+      "production/deployment",
+      "physical-device certification"
+    ],
+    "privacy_class": "private",
+    "routing": {
+      "agent_role": "parent_orchestrator",
+      "capabilities": [
+        "project_code",
+        "local_tests",
+        "qa_runtime",
+        "independent_review"
+      ],
+      "classification": "software_engineering",
+      "risk": "local_runtime_and_acceptance",
+      "workflow": [
+        "audit",
+        "implement",
+        "parentverify",
+        "independentreview",
+        "verify"
+      ]
+    }
+  }
+}

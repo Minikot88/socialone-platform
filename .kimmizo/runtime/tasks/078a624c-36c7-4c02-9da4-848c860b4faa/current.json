@@ -1,0 +1,166 @@
+{
+  "assignments": [
+    {
+      "backend": "Native Codex Subagent A24 acceptance role",
+      "focused_verification": [
+        "Main 8000 only. Verify local cutover controller, recovery and protected QA candidate, staged restore and worker safeguards before switching. Exclude overall acceptance.",
+        "Independently confirm exact candidate, fail closed on unverified or unsafe scope."
+      ],
+      "functional_role": "review",
+      "owner": "vera",
+      "ownership": {
+        "mode": "bounded",
+        "paths": [
+          "reports/private/integration-1212/cutover-candidate.json",
+          "scripts/integrated_local.py",
+          "scripts/main-local.ps1",
+          "compose.integrated-local.yaml",
+          "reports/private/integration-1212/rehearsal.json",
+          "scripts/tests/test_integrated_local.py"
+        ]
+      },
+      "runtime_evidence": "configured",
+      "sandbox_mode": "read-only"
+    }
+  ],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "protected",
+    "review": {
+      "accepted": true,
+      "evidence": [
+        "A24 explicitly accepted this bounded Main loopback 8000 local cutover controller under existing local authority and live guards. Independently checked protected digests, 17 files, 6 evidence hashes, receipt vs operations log and 6 offline tests.",
+        "Serialized entry, ledger and fingerprint equality, queue recheck, separate volume and old and new internal probes before nginx. Keep both artifact sets. No automatic reversal after any staged change including Beat. No live database or Redis access by reviewer, Full Local, production or post-write rollback acceptance."
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "81977a5f-2b17-4e7e-80e5-2ca007778631",
+        "basis": "Main 8000 only. Verify local cutover controller, recovery and protected QA candidate, staged restore and worker safeguards before switching. Exclude overall acceptance.",
+        "basis_sha256": "1cc05c0a0c0b97438161c791eb489738f011011bf9cbad218835fccbd29e7c23",
+        "candidate_sha256": "0a9b1bd97fffe0acd4f16b11c3792ef3ad8ed7827abaa295d3bc4640a00dec5d",
+        "evidence": [
+          "A24 explicitly accepted this bounded Main loopback 8000 local cutover controller under existing local authority and live guards. Independently checked protected digests, 17 files, 6 evidence hashes, receipt vs operations log and 6 offline tests.",
+          "Serialized entry, ledger and fingerprint equality, queue recheck, separate volume and old and new internal probes before nginx. Keep both artifact sets. No automatic reversal after any staged change including Beat. No live database or Redis access by reviewer, Full Local, production or post-write rollback acceptance."
+        ],
+        "outcome": "accept",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": null,
+      "target": 1,
+      "used": 1
+    },
+    "review_exhausted": false,
+    "review_policy": "protected-review/1.1.0",
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "software",
+    "assurance_level": "protected",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "team",
+    "fallback": null,
+    "reason": "Main 8000 only. Verify local cutover controller, recovery and protected QA candidate, staged restore and worker safeguards before switching. Exclude overall acceptance.",
+    "reason_codes": [
+      "owner_authorized_team",
+      "protected-review/1.1.0",
+      "exact-candidate-review"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      "reports/private/integration-1212/cutover-candidate.json 0a9b1bd97fffe0acd4f16b11c3792ef3ad8ed7827abaa295d3bc4640a00dec5d",
+      "scripts/integrated_local.py 1092cf290cceb14f40a6f596fe846915e2822f3187299cea9897a3c87c375951",
+      "scripts/main-local.ps1 eb956614493af6a40f7b6ab09daab840c56b0e2cdb13d432df75a285389a8198",
+      "compose.integrated-local.yaml 28946f5871b5cd9b4bf6110f9104e07a1d9447f97a133d702489a22abf0895aa",
+      "reports/private/integration-1212/rehearsal.json 37ad9bb06a4ad27a96e7a2776f2730f308d5d6f11891cec9f4b7e6b1206af416",
+      "scripts/tests/test_integrated_local.py c3c2b844b22bc81b5f5d2726671145c3cef2bce4d101a032f5e2ae87f47c94e4"
+    ],
+    "review": [
+      "A24 explicitly accepted this bounded Main loopback 8000 local cutover controller under existing local authority and live guards. Independently checked protected digests, 17 files, 6 evidence hashes, receipt vs operations log and 6 offline tests.",
+      "Serialized entry, ledger and fingerprint equality, queue recheck, separate volume and old and new internal probes before nginx. Keep both artifact sets. No automatic reversal after any staged change including Beat. No live database or Redis access by reviewer, Full Local, production or post-write rollback acceptance."
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-12T11:42:29Z",
+    "mode": "team",
+    "revision": 6,
+    "state": "complete",
+    "updated_at": "2026-12-12T11:44:24Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "078a624c-36c7-4c02-9da4-848c860b4faa"
+  },
+  "parent_proof": {
+    "evidence": [
+      "reports/private/integration-1212/cutover-candidate.json 0a9b1bd97fffe0acd4f16b11c3792ef3ad8ed7827abaa295d3bc4640a00dec5d",
+      "scripts/integrated_local.py 1092cf290cceb14f40a6f596fe846915e2822f3187299cea9897a3c87c375951",
+      "scripts/main-local.ps1 eb956614493af6a40f7b6ab09daab840c56b0e2cdb13d432df75a285389a8198",
+      "compose.integrated-local.yaml 28946f5871b5cd9b4bf6110f9104e07a1d9447f97a133d702489a22abf0895aa",
+      "reports/private/integration-1212/rehearsal.json 37ad9bb06a4ad27a96e7a2776f2730f308d5d6f11891cec9f4b7e6b1206af416",
+      "scripts/tests/test_integrated_local.py c3c2b844b22bc81b5f5d2726671145c3cef2bce4d101a032f5e2ae87f47c94e4"
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "Verify digests, rollback safety and QA isolation. Record limits."
+    ],
+    "approval_boundary": "Owner authorizes Main local only after gates. Independent reviewer read-only",
+    "authority_sources": [
+      "SOCIALONE_MASTER_V4.md",
+      "Owner 12 Dec 2026 Final Integration",
+      "Existing QA review 014f987a21634cf8b6fa97450dfe66dc6068cd5e2dd5a9df0db842c71d9a5284"
+    ],
+    "constraints": [
+      "A24 read-only, no deployment"
+    ],
+    "goal": "Independent A24 review of local SocialOne cutover",
+    "in_scope": [
+      "Main 8000 only. Verify local cutover controller, recovery and protected QA candidate, staged restore and worker safeguards before switching. Exclude overall acceptance."
+    ],
+    "intent": {
+      "constraints": [
+        "A24 read-only, no deployment"
+      ],
+      "goal": "Independent A24 review of local SocialOne cutover"
+    },
+    "out_of_scope": [
+      "Production, payments, Main write E2E"
+    ],
+    "privacy_class": "internal",
+    "routing": {
+      "agent_role": "independent_acceptance_reviewer",
+      "capabilities": [
+        "source_review",
+        "browser_visual_acceptance",
+        "local_verification"
+      ],
+      "classification": "software_engineering",
+      "risk": "financial_and_private_data_local",
+      "workflow": [
+        "review",
+        "verify"
+      ]
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "goal": "SocialOne Master V4 Local",
+  "status": "partial",
+  "checkpointed_at": "2026-12-09T09:15:45Z",
+  "boss_constraints": [
+    "D:\\git\\socialone-platform is canonical project and only source workspace",
+    "Original Prototype preserved; local/test only; no real provider spend or production"
+  ],
+  "decisions": [
+    "Legacy Functional 42/54 (77.8%) is historical and separate",
+    "Overall V4 63.6% weighted from unique V4-01..11; combined 46/65 is not V4 progress",
+    "Keep original SQLite and port 8000; V4 PostgreSQL candidate remains at 127.0.0.1:18014; no cutover"
+  ],
+  "evidence": [
+    "data/v4-full-browser-e2e.log",
+    "data/v4-vue-e2e.log",
+    "data/v4-local-checks.log",
+    "data/v4-pip-audit.log",
+    "V4_EXECUTION_REPORT.md",
+    "TASK_REGISTER.md"
+  ],
+  "files": [
+    "backend/pyproject.toml",
+    "backend/uv.lock",
+    "frontend/src/App.vue",
+    "frontend/src/main.ts",
+    "frontend/src/pages/Portal.vue",
+    "frontend/src/services/api.ts",
+    "tests/browser_e2e.py",
+    "tests/e2e/v4_candidate.py",
+    "scripts/compose-v4-local.ps1",
+    "LOCAL_SETUP.md",
+    "TASK_REGISTER.md",
+    "V4_EXECUTION_REPORT.md",
+    "TEST_REPORT.md",
+    "FEATURE_PARITY_MATRIX.md",
+    "PROJECT_STATUS.md",
+    "CHANGELOG.md"
+  ],
+  "tests": [
+    "42/42 legacy, Ruff, read-only transport 6/6, Vue typecheck/build pass",
+    "Full Chrome Legacy and Vue customer/Admin E2E passes; 16 legacy pages x7 and 5 Vue customer pages x7",
+    "7 axe samples pass; PostgreSQL Test Wallet reconciles with ledger",
+    "uv lock check and pip-audit strict pass, no known Python dependency vulnerabilities",
+    "Ordered Compose rebuild/restart and V4 PostgreSQL/legacy SQLite health pass"
+  ],
+  "blockers": [
+    "Remaining Vue Customer/Admin parity and typed backend business routes",
+    "24term/24Social live read-only keys not configured; purchase disabled",
+    "V4 PostgreSQL pytest suite not rerun in this continuation; 24term V4 adapter contract case counts need separate explicit confirmation",
+    "ASVS L2, full WCAG, code coverage, fresh scan set and cutover gates incomplete; no Git metadata",
+    "Auto Review rejected complete backend/NGINX logs due potential secrets/sessions; inferred stale upstream from config; fixed ordering verified by health/E2E"
+  ],
+  "next_actions": [
+    "Continue V4 typed business routes and Vue Customer/Admin migration",
+    "Add/execute isolated V4 provider contract fixture suite against PostgreSQL without live calls",
+    "Finish ASVS/WCAG/coverage, run fresh complete security scans and cutover acceptance from fresh snapshot"
+  ]
+}

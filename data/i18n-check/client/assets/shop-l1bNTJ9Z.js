@@ -1,0 +1,1 @@
+var e=`兌換碼`,t=`遊戲序號`,n=`禮品卡`,r={categoriesRedeem:e,categoriesLicense:t,categoriesGift:n};export{n as categoriesGift,t as categoriesLicense,e as categoriesRedeem,r as default};

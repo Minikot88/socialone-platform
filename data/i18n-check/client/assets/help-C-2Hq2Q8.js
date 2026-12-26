@@ -1,0 +1,1 @@
+var e=`지식 자료실`,t=`게임 가이드`,n=`결제 가이드`,r=`질문 또는 가이드 검색`,i=`일치하는 답변이 없습니다`,a={"002":`도움말 센터`,"003":`단계`,"006":`다른 문서`,"007":`지원팀 문의`,knowledge:e,gameGuides:t,paymentGuides:n,search:r,noResults:i};export{a as default,t as gameGuides,e as knowledge,i as noResults,n as paymentGuides,r as search};

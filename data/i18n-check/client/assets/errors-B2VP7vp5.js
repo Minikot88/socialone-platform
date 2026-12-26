@@ -1,0 +1,1 @@
+var e=`กรุณาเข้าสู่ระบบ`,t=`บัญชีนี้ไม่มีสิทธิ์ทำรายการ`,n=`มีคำขอมากเกินไป กรุณาลองใหม่ภายหลัง`,r={unauthorized:e,forbidden:t,rateLimited:n};export{r as default,t as forbidden,n as rateLimited,e as unauthorized};

@@ -1,0 +1,144 @@
+{
+  "assignments": [
+    {
+      "backend": "gpt-6.1-sol",
+      "focused_verification": [],
+      "functional_role": "review",
+      "owner": "vera",
+      "ownership": {
+        "mode": "bounded",
+        "paths": []
+      },
+      "runtime_evidence": "configured",
+      "sandbox_mode": "read-only"
+    }
+  ],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "reviewed",
+    "review": {
+      "accepted": true,
+      "evidence": [
+        "reports/private/agents/goal-wave4-review-r1.json#sha256=9b02ad588ea0d36a6e146370d34c4173dfef3e7c6eb2cba00d50a28472109c2d",
+        "reports/private/agents/goal-wave4-r2-review.json#sha256=188413daa6716ad2c9fa8b19f0dd6747739415a4ffd39349a656c9940e5098b5"
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "b608fcbe-80e6-44d0-ac9d-cfab13529272",
+        "evidence": [
+          "reports/private/agents/goal-wave4-review-r1.json#sha256=9b02ad588ea0d36a6e146370d34c4173dfef3e7c6eb2cba00d50a28472109c2d"
+        ],
+        "outcome": "fix-first",
+        "state": "closed"
+      },
+      {
+        "attempt_id": "7b4aa006-1f91-45f7-b78f-3f3da2fd4d5d",
+        "evidence": [
+          "reports/private/agents/goal-wave4-r2-review.json#sha256=188413daa6716ad2c9fa8b19f0dd6747739415a4ffd39349a656c9940e5098b5"
+        ],
+        "outcome": "accept",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": 2,
+      "target": 1,
+      "used": 2
+    },
+    "review_exhausted": false,
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "secretary-coordination",
+    "assurance_level": "reviewed",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "team",
+    "fallback": null,
+    "reason": "role_first_assignment",
+    "reason_codes": [
+      "role_first_assignment",
+      "adapter:secretary-coordination"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      "reports/private/agents/goal-wave4-parent-verification.json#sha256=c8d90e22a2305ecec5a819bed0109f27631c07ff9b422d4b59ae1d005455b63d",
+      "reports/private/agents/goal-wave4-r2-parent-verification.json#sha256=f70f38bef23f6a6963416d5bba421b80288ae06d4f050f3a43d2d2c0a63b9e4a"
+    ],
+    "review": [
+      "reports/private/agents/goal-wave4-review-r1.json#sha256=9b02ad588ea0d36a6e146370d34c4173dfef3e7c6eb2cba00d50a28472109c2d",
+      "reports/private/agents/goal-wave4-r2-review.json#sha256=188413daa6716ad2c9fa8b19f0dd6747739415a4ffd39349a656c9940e5098b5"
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-11T04:41:51Z",
+    "mode": "team",
+    "revision": 10,
+    "state": "complete",
+    "updated_at": "2026-12-11T05:02:09Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "bc938a07-5a4a-4b71-9b0a-303a1cade0c0"
+  },
+  "parent_proof": {
+    "evidence": [
+      "reports/private/agents/goal-wave4-r2-parent-verification.json#sha256=f70f38bef23f6a6963416d5bba421b80288ae06d4f050f3a43d2d2c0a63b9e4a"
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "focused bracketed UI test, backend reuse only if bytes unchanged, current frontend builds/browser and A24 review"
+    ],
+    "approval_boundary": "local code and tests",
+    "authority_sources": [
+      "AGENTS.md",
+      "TASK_REGISTER.md",
+      "reports/private/agents/goal-wave3-review.json"
+    ],
+    "constraints": [
+      "local only and no QA writes except parent 18015"
+    ],
+    "goal": "SocialOne Native Goal: localize full Finance report shell and improve cart interaction feedback",
+    "in_scope": [
+      "V4-04, V4-10, MKT-06, MKT-10 localized and accessible UI"
+    ],
+    "intent": {
+      "constraints": [
+        "local only and no QA writes except parent 18015"
+      ],
+      "goal": "SocialOne Native Goal: localize full Finance report shell and improve cart interaction feedback"
+    },
+    "out_of_scope": [
+      "provider transactions, changes to amounts/ledger/scanners/runtime settings"
+    ],
+    "privacy_class": "internal",
+    "routing": {
+      "agent_role": "reviewer",
+      "capabilities": [
+        "domain-finance"
+      ],
+      "classification": "general",
+      "risk": "high",
+      "workflow": []
+    }
+  }
+}

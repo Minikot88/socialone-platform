@@ -1,0 +1,26 @@
+{
+  "before": {
+    "sidebar": 11.04,
+    "sidebar active": 11.82,
+    "dashboard text": 4.76,
+    "wallet chip": 12.85,
+    "platform active": 6.56,
+    "primary action": 6.01,
+    "price preview": 15.51,
+    "check-in action": 6.01,
+    "admin count": 15.51
+  },
+  "after": {
+    "sidebar": 11.15,
+    "sidebar active": 4.95,
+    "dashboard text": 5.47,
+    "wallet chip": 6.66,
+    "platform active": 4.95,
+    "primary action": 5.29,
+    "price preview": 7.4,
+    "check-in action": 9.01,
+    "dark order input": 11.31,
+    "dark wallet chip": 7.24,
+    "admin count": 7.4
+  }
+}

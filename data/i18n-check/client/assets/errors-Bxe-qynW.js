@@ -1,0 +1,1 @@
+var e=`請登入後繼續。`,t=`此帳戶無權執行此操作。`,n=`請求過多，請稍後再試。`,r={unauthorized:e,forbidden:t,rateLimited:n};export{r as default,t as forbidden,n as rateLimited,e as unauthorized};

@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "goal": "SocialOne Master V4 Local",
+  "status": "partial",
+  "checkpointed_at": "2026-12-09T09:14:05Z",
+  "boss_constraints": [
+    "D:\\git\\socialone-platform is canonical project and only source workspace",
+    "Original Prototype preserved; local/test only; no real provider spend or production"
+  ],
+  "decisions": [
+    "Legacy 42/54 remains separate historical functional baseline",
+    "Overall V4 is 63.6% weighted over V4-01..11: DONE=1, PARTIAL=0.5, TODO=0",
+    "Keep SQLite source and port 8000 intact; V4 candidate on PostgreSQL at 127.0.0.1:18014"
+  ],
+  "evidence": [
+    "data/v4-full-browser-e2e.log",
+    "data/v4-vue-e2e.log",
+    "data/v4-local-checks.log",
+    "data/v4-pip-audit.log",
+    "V4_EXECUTION_REPORT.md",
+    "TASK_REGISTER.md"
+  ],
+  "files": [
+    "backend/pyproject.toml",
+    "backend/uv.lock",
+    "frontend/src/App.vue",
+    "frontend/src/main.ts",
+    "frontend/src/pages/Portal.vue",
+    "frontend/src/services/api.ts",
+    "tests/browser_e2e.py",
+    "tests/e2e/v4_candidate.py",
+    "scripts/compose-v4-local.ps1",
+    "LOCAL_SETUP.md",
+    "TASK_REGISTER.md",
+    "V4_EXECUTION_REPORT.md",
+    "TEST_REPORT.md",
+    "FEATURE_PARITY_MATRIX.md",
+    "PROJECT_STATUS.md",
+    "CHANGELOG.md"
+  ],
+  "tests": [
+    "Legacy regression 42/42; Ruff pass; read-only transport 6/6; Vue typecheck/build pass",
+    "Full Chrome E2E Legacy and Vue customer/Admin pass; 16 pages x7 viewports and Vue 5 pages x7 viewports",
+    "7 axe samples pass; PostgreSQL Test Wallet balance reconciles to ledger",
+    "uv lock --check pass; pip-audit strict: no known vulnerabilities",
+    "Compose build and ordered restart pass; V4 PostgreSQL ready and legacy SQLite health available"
+  ],
+  "blockers": [
+    "Remaining Customer/Admin parity and business typed routers",
+    "V4 PostgreSQL pytest suite not run in this continuation; prior 10/10 is historical evidence",
+    "24term/24Social live read-only access not configured; 24term fixture coverage against new FastAPI still needs explicit verification",
+    "ASVS 5.0 L2, full WCAG and coverage gates incomplete; no Git metadata"
+  ],
+  "next_actions": [
+    "Migrate remaining Vue Admin/Customer flows and typed business endpoints",
+    "Run provider contract fixture suite against PostgreSQL V4 (no live calls)",
+    "Expand ASVS/WCAG/coverage, rerun full scans, then fresh snapshot/cutover acceptance"
+  ]
+}

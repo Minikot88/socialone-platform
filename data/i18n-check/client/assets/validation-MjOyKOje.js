@@ -1,0 +1,1 @@
+var e=`Isi medan ini.`,t=`Masukkan alamat e-mel yang sah.`,n=`Semak nilai yang dimasukkan.`,r=`Kata laluan tidak sepadan.`,i=`Masukkan sekurang-kurangnya {count} aksara.`,a={required:e,email:t,invalid:n,passwordMismatch:r,minimumLength:i};export{a as default,t as email,n as invalid,i as minimumLength,r as passwordMismatch,e as required};

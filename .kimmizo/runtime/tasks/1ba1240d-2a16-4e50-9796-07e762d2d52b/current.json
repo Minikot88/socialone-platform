@@ -1,0 +1,158 @@
+{
+  "assignments": [],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "protected",
+    "review": {
+      "accepted": true,
+      "evidence": [
+        "reports/private/agents/socialone-mymarket-retry-a24-review-r1.json"
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "4936c900-7279-4cad-81c8-3d8dea362168",
+        "basis": "New customer recovery improvement: failed first load now has a safe explicit retry that succeeds on recovered API; source tests and full frontend evidence are fresh.",
+        "basis_sha256": "5489383d14feb8f8e413e19b5eef808f888fe50f36ed27babedd9031970e86ae",
+        "candidate_sha256": "613ec8708dccf3b16717fc5eedef0fdc44693636fb7ba3f0f2592f6d6528b04d",
+        "evidence": [
+          "reports/private/agents/socialone-mymarket-retry-a24-review-r1.json"
+        ],
+        "outcome": "accept",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": null,
+      "target": 1,
+      "used": 1
+    },
+    "review_exhausted": false,
+    "review_policy": "protected-review/1.1.0",
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "software",
+    "assurance_level": "protected",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "solo",
+    "fallback": null,
+    "reason": "Bounded recoverability improvement on customer portal; protected review required",
+    "reason_codes": [
+      "parent_implementation",
+      "local_only",
+      "protected-review/1.1.0"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      "reports/private/agents/socialone-mymarket-retry-candidate-r1.json",
+      "reports/private/agents/socialone-mymarket-retry-parent-verification-r1.json",
+      "reports/private/agents/socialone-mymarket-retry-review-basis-r1.json",
+      "data/socialone-mymarket-retry-r1-tests.log",
+      "data/socialone-mymarket-retry-r1-lint.log",
+      "data/socialone-mymarket-retry-r1-typecheck.log",
+      "data/socialone-mymarket-retry-r1-client-build.log",
+      "data/socialone-mymarket-retry-r1-ssr-build.log"
+    ],
+    "review": [
+      "reports/private/agents/socialone-mymarket-retry-a24-review-r1.json"
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-11T17:06:35.179670+00:00",
+    "mode": "solo",
+    "revision": 6,
+    "state": "complete",
+    "updated_at": "2026-12-11T17:08:23Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "1ba1240d-2a16-4e50-9796-07e762d2d52b"
+  },
+  "parent_proof": {
+    "evidence": [
+      "reports/private/agents/socialone-mymarket-retry-candidate-r1.json",
+      "reports/private/agents/socialone-mymarket-retry-parent-verification-r1.json",
+      "reports/private/agents/socialone-mymarket-retry-review-basis-r1.json",
+      "data/socialone-mymarket-retry-r1-tests.log",
+      "data/socialone-mymarket-retry-r1-lint.log",
+      "data/socialone-mymarket-retry-r1-typecheck.log",
+      "data/socialone-mymarket-retry-r1-client-build.log",
+      "data/socialone-mymarket-retry-r1-ssr-build.log"
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "Initial fetch error retains its message and offers retry.",
+      "Retry reruns load once, clears the error, and renders successful response.",
+      "Existing delivery privacy tests remain passing.",
+      "A24 accepts exact source candidate; Full Local remains partial."
+    ],
+    "approval_boundary": "local source only; no account or financial action",
+    "authority_sources": [
+      "AGENTS.md",
+      "SOCIALONE_MASTER_V4.md",
+      "frontend/src/pages/MyMarket.vue",
+      "frontend/tests/customer-portal.test.ts"
+    ],
+    "constraints": [
+      "Preserve actionable server-provided business errors.",
+      "Retry must not double-submit mutation requests.",
+      "Do not treat failed initial fetch as an empty successful response."
+    ],
+    "goal": "Give MyMarket customers a retry action when initial purchases/history/notification fetch fails.",
+    "in_scope": [
+      "frontend/src/pages/MyMarket.vue",
+      "frontend/tests/customer-portal.test.ts"
+    ],
+    "intent": {
+      "constraints": [
+        "Preserve actionable server-provided business errors.",
+        "Retry must not double-submit mutation requests.",
+        "Do not treat failed initial fetch as an empty successful response."
+      ],
+      "goal": "Give MyMarket customers a retry action when initial purchases/history/notification fetch fails."
+    },
+    "out_of_scope": [
+      "backend/database/provider/secrets",
+      "production/18014/8000",
+      "financial actions",
+      "Task Register denominator changes"
+    ],
+    "privacy_class": "internal",
+    "routing": {
+      "agent_role": "implementation_coordinator",
+      "capabilities": [
+        "frontend",
+        "customer_portal",
+        "regression_testing"
+      ],
+      "classification": "software_engineering",
+      "risk": "customer_portal_recovery",
+      "workflow": [
+        "test",
+        "implement",
+        "verify",
+        "review"
+      ]
+    }
+  }
+}

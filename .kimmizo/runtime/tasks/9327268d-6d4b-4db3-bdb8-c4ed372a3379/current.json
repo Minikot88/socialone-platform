@@ -1,0 +1,167 @@
+{
+  "assignments": [
+    {
+      "backend": "Native Codex Subagent A24 acceptance role",
+      "focused_verification": [
+        "Verify SHA-256, publication policy, live read-only isolation, QA sample flags and evidence integrity",
+        "Compare six desktop/mobile originals to actual captures. Separate limited QA verdict and Full Local Acceptance."
+      ],
+      "functional_role": "review",
+      "owner": "vera",
+      "ownership": {
+        "mode": "bounded",
+        "paths": [
+          "reports/private/game-images/candidate.json",
+          "reports/private/game-images/evidence.json",
+          "reports/private/game-images/browser.json",
+          "SOCIALONE_APPROVED_VISUAL_REFERENCE/approved-six",
+          "reports/private/game-images/preview-db.json"
+        ]
+      },
+      "runtime_evidence": "configured",
+      "sandbox_mode": "read-only"
+    }
+  ],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "protected",
+    "review": {
+      "accepted": true,
+      "evidence": [
+        "A24 independent scoped ACCEPT of QA on loopback 18015 only. Full Local PARTIAL. No release authorization.",
+        "Chromium 159 desktop 1440 and mobile 390 expanded 62 game cards, 61 decoded from 53 distinct local files, 1 held. Home 77/77, Valorant 1/1, search 2/2. No overflow on checked routes.",
+        "All 156 WebP responses matched digests, 62 catalog/detail joins verified. Verified frozen hashes for 502 build, 156 WebP, 78 sources, 38 evidence files and 213 active browser assets.",
+        "Account first page and filters 30/30, news 6/6, skins 12/12, events 12/12, promotions 6/6. Affiliate gear and membership both lacked product photos.",
+        "QA-only pending/unverified join and native preview boundaries verified. No external or non-GET requests in acceptance walk. No public commercial permission inferred.",
+        "FC Online M image withheld for FIFA-M #352. Source credits recorded for Pexels photos, visible credits optional. No other runtime approved."
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "a7227875-1c95-431e-be79-d3599fac800a",
+        "basis": "24term private QA media, pending database records, exact joins, FC Online M image quarantine, licensed sample photography, responsive storefront and actual Chromium checks. Full rights clearance outstanding.",
+        "basis_sha256": "96c064a35ba1b39dcb62e8abccf7522d8ccb8b1ab7c7b80586786deadd8a49a6",
+        "candidate_sha256": "0224d64abccf7f98aaddaef1f12da4f3eef80b8b2f3255e8b2fabf594d526909",
+        "evidence": [
+          "A24 independent scoped ACCEPT of QA on loopback 18015 only. Full Local PARTIAL. No release authorization.",
+          "Chromium 159 desktop 1440 and mobile 390 expanded 62 game cards, 61 decoded from 53 distinct local files, 1 held. Home 77/77, Valorant 1/1, search 2/2. No overflow on checked routes.",
+          "All 156 WebP responses matched digests, 62 catalog/detail joins verified. Verified frozen hashes for 502 build, 156 WebP, 78 sources, 38 evidence files and 213 active browser assets.",
+          "Account first page and filters 30/30, news 6/6, skins 12/12, events 12/12, promotions 6/6. Affiliate gear and membership both lacked product photos.",
+          "QA-only pending/unverified join and native preview boundaries verified. No external or non-GET requests in acceptance walk. No public commercial permission inferred.",
+          "FC Online M image withheld for FIFA-M #352. Source credits recorded for Pexels photos, visible credits optional. No other runtime approved."
+        ],
+        "outcome": "accept",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": null,
+      "target": 1,
+      "used": 1
+    },
+    "review_exhausted": false,
+    "review_policy": "protected-review/1.1.0",
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "software",
+    "assurance_level": "protected",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "team",
+    "fallback": null,
+    "reason": "24term private QA media, pending database records, exact joins, FC Online M image quarantine, licensed sample photography, responsive storefront and actual Chromium checks. Full rights clearance outstanding.",
+    "reason_codes": [
+      "owner_authorized_team",
+      "protected-review/1.1.0",
+      "exact-candidate-review"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      "reports/private/game-images/evidence.json SHA256 96c064a35ba1b39dcb62e8abccf7522d8ccb8b1ab7c7b80586786deadd8a49a6"
+    ],
+    "review": [
+      "A24 independent scoped ACCEPT of QA on loopback 18015 only. Full Local PARTIAL. No release authorization.",
+      "Chromium 159 desktop 1440 and mobile 390 expanded 62 game cards, 61 decoded from 53 distinct local files, 1 held. Home 77/77, Valorant 1/1, search 2/2. No overflow on checked routes.",
+      "All 156 WebP responses matched digests, 62 catalog/detail joins verified. Verified frozen hashes for 502 build, 156 WebP, 78 sources, 38 evidence files and 213 active browser assets.",
+      "Account first page and filters 30/30, news 6/6, skins 12/12, events 12/12, promotions 6/6. Affiliate gear and membership both lacked product photos.",
+      "QA-only pending/unverified join and native preview boundaries verified. No external or non-GET requests in acceptance walk. No public commercial permission inferred.",
+      "FC Online M image withheld for FIFA-M #352. Source credits recorded for Pexels photos, visible credits optional. No other runtime approved."
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-12T07:28:49Z",
+    "mode": "team",
+    "revision": 6,
+    "state": "complete",
+    "updated_at": "2026-12-12T07:33:42Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "9327268d-6d4b-4db3-bdb8-c4ed372a3379"
+  },
+  "parent_proof": {
+    "evidence": [
+      "reports/private/game-images/evidence.json SHA256 96c064a35ba1b39dcb62e8abccf7522d8ccb8b1ab7c7b80586786deadd8a49a6"
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "Verify digest, real browser coverage, gaps and isolation"
+    ],
+    "approval_boundary": "Independent read-only local QA review only",
+    "authority_sources": [
+      ".kimmizo\\runtime\\tasks\\a8a1c570-f06b-4a9e-a750-3ae1b9c54ae7\\current.json SHA256 6fe919be1b40565b5f723099bc43e87126a09cadbf17dd93c06e30ec39143270",
+      "Owner mandatory real game images 2026-12-12",
+      "TASK_REGISTER.md"
+    ],
+    "constraints": [
+      "Read-only independent acceptance, prior completed attempts remain immutable"
+    ],
+    "goal": "A24 independent review of real-first-1212 QA-only game image integration",
+    "in_scope": [
+      "Game image preview 18015, browser, evidence and rights restrictions"
+    ],
+    "intent": {
+      "constraints": [
+        "Read-only independent acceptance, prior completed attempts remain immutable"
+      ],
+      "goal": "A24 independent review of real-first-1212 QA-only game image integration"
+    },
+    "out_of_scope": [
+      "production, 8000 cutover, provider writes, payments"
+    ],
+    "privacy_class": "internal",
+    "routing": {
+      "agent_role": "independent_acceptance_reviewer",
+      "capabilities": [
+        "source_review",
+        "browser_visual_acceptance",
+        "local_verification"
+      ],
+      "classification": "software_engineering",
+      "risk": "financial_and_private_data_local",
+      "workflow": [
+        "review",
+        "verify"
+      ]
+    }
+  }
+}

@@ -1,0 +1,223 @@
+{
+  "assignments": [
+    {
+      "backend": "socialone_22_recovery Native role for integrated release artifact preparation",
+      "focused_verification": [
+        "Verify all existing source/build/evidence/image hashes and isolated smoke.",
+        "Generate only missing receipts with isolated tests; do not access runtime or Docker.",
+        "Freeze configured integrated candidate exactly once after parent approval."
+      ],
+      "functional_role": "produce",
+      "owner": "arin",
+      "ownership": {
+        "mode": "bounded",
+        "paths": [
+          "reports/private/main-pwa-backport-20261213-r1/integrated-guard-repair-r1/",
+          "scripts/main-local.ps1"
+        ]
+      },
+      "runtime_evidence": "unverified",
+      "sandbox_mode": "workspace-write"
+    },
+    {
+      "backend": "socialone_24_acceptance independent read-only review of configured integrated release candidate",
+      "focused_verification": [
+        "Recompute exact frozen integrated candidate and every evidence hash.",
+        "Review current runtime preimage, protected service identities, loopback bind, QA separation, selector/inverse and rollback controls.",
+        "Return verdict bound to exact attempt/candidate and explicitly state deployment_accepted true/false.",
+        "No runtime, source or database writes."
+      ],
+      "functional_role": "review",
+      "owner": "vera",
+      "ownership": {
+        "mode": "bounded",
+        "paths": [
+          "reports/private/main-pwa-backport-20261213-r1/integrated-guard-repair-r1/",
+          "scripts/main-local.ps1"
+        ]
+      },
+      "runtime_evidence": "unverified",
+      "sandbox_mode": "read-only"
+    }
+  ],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "protected",
+    "review": {
+      "accepted": true,
+      "evidence": [
+        "reports/private/main-pwa-backport-20261213-r1/integrated-guard-repair-r1/a24-release-verdict.json",
+        "reports/private/main-pwa-backport-20261213-r1/integrated-guard-repair-r1/a24-release-verdict.json"
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "4b9df79c-2c6b-4eb3-86ce-461383d76a87",
+        "basis": "Material guard-only successor candidate fixes the exact protected-review receipt contract defect in integrated-release-r2 while reusing its independently reviewed renderer/nginx image pair and retirement overlay unchanged. The verifier now requires the accepted latest task attempt to be closed/accept and binds exact task, candidate SHA, attempt UUID, review basis SHA, deployment_accepted=true, and the exact verdict path in task evidence; it does not require a file hash embedded in that path. Review new verifier, launcher/runner path substitutions, preserved image/overlay hashes and HTTP evidence, offline exact-path negative/positive tests, 13 rollback simulations, and fresh read-only Main/rollback/QA preflight. Decide deployment acceptance only for guarded localhost:8000 Main renderer/NGINX cutover; no database, production, payments, provider orders, 18014 or QA mutation.",
+        "basis_sha256": "05e9c776860ad3c1c97cd449239169fa71e93ec6030e1b666b60933965fad895",
+        "call_number": 1,
+        "candidate_sha256": "5f335be9f4bf57715345f56564e97faf1936f691b3ac18aff6ef32d698351ce5",
+        "evidence": [
+          "reports/private/main-pwa-backport-20261213-r1/integrated-guard-repair-r1/a24-release-verdict.json"
+        ],
+        "outcome": "fix-first",
+        "policy_version": "protected-review/1.1.0",
+        "reservation_state": "closed",
+        "state": "closed"
+      },
+      {
+        "attempt_id": "d9981c92-d253-4443-ae2a-b357fc59c7e7",
+        "basis": "New material runtime evidence resolves A24 attempt 4b9df79c-2c6b-4eb3-86ce-461383d76a87 FIX-FIRST: a fresh redacted Docker inspect of exact Main backend container 1848a54b394b83578f95ca6e4ffcb709ebace67c42998b314c7557c23eecc02c proves `/run/secrets/social24_key` and `/run/secrets/term24_key` bind mounts are read-only, without collecting mount sources, environment values, or secret bytes. The prior A24 verdict and candidate are preserved; candidate SHA/code/images are unchanged. Re-evaluate exact guard-repair candidate 5f335be9f4bf57715345f56564e97faf1936f691b3ac18aff6ef32d698351ce5 and deployment acceptance for guarded localhost:8000 app-tier cutover using current preflight r2, Main Verify, rollback/QA identities and exact selector/preimage. No database or runtime write authorized by this review.",
+        "basis_sha256": "abe81b1e69cb30223bfb52d1aeca74746ecd3987d3423a1de5f61abb92a928a0",
+        "call_number": 2,
+        "candidate_sha256": "5f335be9f4bf57715345f56564e97faf1936f691b3ac18aff6ef32d698351ce5",
+        "evidence": [
+          "reports/private/main-pwa-backport-20261213-r1/integrated-guard-repair-r1/a24-release-verdict.json"
+        ],
+        "outcome": "accept",
+        "policy_version": "protected-review/1.1.0",
+        "reservation_state": "closed",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": null,
+      "target": 1,
+      "used": 2
+    },
+    "review_exhausted": false,
+    "review_policy": "protected-review/1.1.0",
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "software",
+    "assurance_level": "protected",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "team",
+    "fallback": null,
+    "reason": "A24 accepted exact r2 deployment scope, but verifier gate fails due a verdict receipt digest/path mismatch. A distinct successor candidate and independent review are required; do not bypass the guard.",
+    "reason_codes": [
+      "explicit_user_request",
+      "existing_requirement_V4-11",
+      "release_verifier_evidence_contract_mismatch",
+      "protected-review/1.1.0"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      "reports/private/main-pwa-backport-20261213-r1/integrated-guard-repair-r1/parent-verification-r1.json",
+      "reports/private/main-pwa-backport-20261213-r1/integrated-guard-repair-r1/parent-verification-r2.json",
+      "reports/private/main-pwa-backport-20261213-r1/integrated-guard-repair-r1/secret-mounts-redacted-r1.json",
+      "reports/private/main-pwa-backport-20261213-r1/integrated-guard-repair-r1/a24-verdict-4b9df79c-2c6b-4eb3-86ce-461383d76a87.json"
+    ],
+    "review": [
+      "reports/private/main-pwa-backport-20261213-r1/integrated-guard-repair-r1/a24-release-verdict.json",
+      "reports/private/main-pwa-backport-20261213-r1/integrated-guard-repair-r1/a24-release-verdict.json"
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-13T10:13:00Z",
+    "mode": "team",
+    "revision": 10,
+    "state": "complete",
+    "updated_at": "2026-12-13T10:37:10Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "92e148a1-3e50-488c-9b34-15fe2864462a"
+  },
+  "parent_proof": {
+    "evidence": [
+      "reports/private/main-pwa-backport-20261213-r1/integrated-guard-repair-r1/parent-verification-r2.json",
+      "reports/private/main-pwa-backport-20261213-r1/integrated-guard-repair-r1/secret-mounts-redacted-r1.json",
+      "reports/private/main-pwa-backport-20261213-r1/integrated-guard-repair-r1/a24-verdict-4b9df79c-2c6b-4eb3-86ce-461383d76a87.json"
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "Preserve integrated-release-r2 and its accepted candidate/review artifacts byte-for-byte",
+      "Freeze a distinct guard-repair candidate that retains exact candidate/task/attempt/basis/deployment-scope checks and validates the exact verdict path recorded in the protected review attempt",
+      "Corrected release gate and isolated regression suite pass against a real-shape protected task ledger; all candidate evidence hashes verify",
+      "A24 independently accepts the exact successor candidate for guarded localhost:8000 cutover",
+      "Immediately before any cutover, revalidate Main/18014/18015 identities, loopback, predecessor selector/images and rollback; mutate only Main renderer/NGINX, then verify Browser/HTTP assets"
+    ],
+    "approval_boundary": "Owner authorized local localhost:8000 cutover subject to exact independent A24 deployment acceptance and existing guard. No production, external release, live payment, provider order, database migration, or destructive data action is authorized.",
+    "authority_sources": [
+      "Owner localhost:8000 local cutover authorization",
+      "AGENTS.md",
+      "SOCIALONE_MASTER_V4.md V4-11",
+      "TASK_REGISTER.md existing V4-11",
+      "Kimweaver protected-review/1.1.0",
+      "A24 accepted integrated-release-r2 verdict and guard failure evidence"
+    ],
+    "constraints": [
+      "Do not reuse a completed task or re-review the same candidate/basis pair",
+      "Keep Task Register IDs/count/criteria unchanged",
+      "Preserve 18014 rollback and QA 18015",
+      "Do not read credential contents",
+      "No runtime changes before exact A24 acceptance and all live guards pass"
+    ],
+    "goal": "V4-11 guarded local PWA release with corrected protected-review receipt verifier",
+    "in_scope": [
+      "Correct PWA release verifier evidence-contract mismatch",
+      "Create a distinct guard-repair candidate and evidence manifest",
+      "Run isolated guard regression only",
+      "Parent verify and reserve a new exact A24 review",
+      "If and only if exact A24 deployment acceptance and live guards pass, perform previously authorized local Main application-tier cutover"
+    ],
+    "intent": {
+      "constraints": [
+        "Do not reuse a completed task or re-review the same candidate/basis pair",
+        "Keep Task Register IDs/count/criteria unchanged",
+        "Preserve 18014 rollback and QA 18015",
+        "Do not read credential contents",
+        "No runtime changes before exact A24 acceptance and all live guards pass"
+      ],
+      "goal": "V4-11 guarded local PWA release with corrected protected-review receipt verifier"
+    },
+    "out_of_scope": [
+      "Modify or replace integrated-release-r2 frozen artifacts",
+      "Production/external deployment",
+      "PostgreSQL migration, DB/schema/data writes or source-volume changes",
+      "Stop/restart unrelated containers",
+      "Provider order, paid purchase/payment, API sync or key changes",
+      "Full Local Acceptance or Final Master approval"
+    ],
+    "privacy_class": "private",
+    "routing": {
+      "agent_role": "parent_orchestrator",
+      "capabilities": [
+        "native_subagents",
+        "docker_local",
+        "protected_review",
+        "browser_acceptance"
+      ],
+      "classification": "software_engineering",
+      "risk": "local_main_runtime_release_and_service_worker_retirement",
+      "workflow": [
+        "integrated_candidate",
+        "parent_verify",
+        "independent_A24_deployment_review",
+        "guarded_local_cutover",
+        "verify_main_and_rollback"
+      ]
+    }
+  }
+}

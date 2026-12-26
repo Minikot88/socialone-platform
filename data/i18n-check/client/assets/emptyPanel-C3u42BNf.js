@@ -1,0 +1,1 @@
+var e={"001":`ดูบริการอื่น`};export{e as default};

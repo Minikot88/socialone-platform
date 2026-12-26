@@ -1,0 +1,1 @@
+var e=`Isi kolom ini.`,t=`Masukkan alamat email yang valid.`,n=`Periksa nilai yang dimasukkan.`,r=`Kata sandi tidak cocok.`,i=`Masukkan minimal {count} karakter.`,a={required:e,email:t,invalid:n,passwordMismatch:r,minimumLength:i};export{a as default,t as email,n as invalid,i as minimumLength,r as passwordMismatch,e as required};

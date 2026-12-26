@@ -1,0 +1,1 @@
+var e=`أكمل هذا الحقل.`,t=`أدخل عنوان بريد إلكتروني صالحًا.`,n=`تحقق من القيمة المدخلة.`,r=`كلمتا المرور غير متطابقتين.`,i=`أدخل {count} أحرف على الأقل.`,a={required:e,email:t,invalid:n,passwordMismatch:r,minimumLength:i};export{a as default,t as email,n as invalid,i as minimumLength,r as passwordMismatch,e as required};

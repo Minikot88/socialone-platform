@@ -1,0 +1,163 @@
+{
+  "assignments": [
+    {
+      "backend": "gpt-6.2-sol",
+      "focused_verification": [],
+      "functional_role": "produce",
+      "owner": "arin",
+      "ownership": {
+        "mode": "bounded",
+        "paths": []
+      },
+      "runtime_evidence": "configured",
+      "sandbox_mode": "workspace-write"
+    },
+    {
+      "backend": "gpt-6.2-sol",
+      "focused_verification": [],
+      "functional_role": "review",
+      "owner": "vera",
+      "ownership": {
+        "mode": "bounded",
+        "paths": []
+      },
+      "runtime_evidence": "configured",
+      "sandbox_mode": "read-only"
+    }
+  ],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "reviewed",
+    "review": {
+      "accepted": true,
+      "evidence": [
+        "reports/private/agents/goal-search-r3-review.json#sha256=0cccb64229cda48bd4afa56c4fae2ada380c1a9bafc37baae24b99d0d52b5354",
+        "reports/private/agents/goal-search-r4-review.json#sha256=9184c3e5a0f2d690d49d6ae9ce66a765fe5dd72b65f8c234a4311ac9b831b2d7"
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "e755c528-1367-4794-bea2-74e60b256866",
+        "evidence": [
+          "reports/private/agents/goal-search-r3-review.json#sha256=0cccb64229cda48bd4afa56c4fae2ada380c1a9bafc37baae24b99d0d52b5354"
+        ],
+        "outcome": "fix-first",
+        "state": "closed"
+      },
+      {
+        "attempt_id": "ede268d6-01b3-4dc8-8a13-87f04ae60fdf",
+        "evidence": [
+          "reports/private/agents/goal-search-r4-review.json#sha256=9184c3e5a0f2d690d49d6ae9ce66a765fe5dd72b65f8c234a4311ac9b831b2d7"
+        ],
+        "outcome": "accept",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": 2,
+      "target": 1,
+      "used": 2
+    },
+    "review_exhausted": false,
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "software",
+    "assurance_level": "reviewed",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "team",
+    "fallback": null,
+    "reason": "role_first_assignment",
+    "reason_codes": [
+      "role_first_assignment",
+      "adapter:software"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      "reports/private/agents/goal-search-r3-parent-verification.json#sha256=8377f44d730bd9898eea2e9cac6c9b9eba86c944d9b8276ee4dd5ad156f5860c",
+      "reports/private/agents/goal-search-r4-parent-verification.json#sha256=0ac6977dcc635f789b1d2ffcefc29151f7b585a4729dd5ea9b19f4ffb738e8ac"
+    ],
+    "review": [
+      "reports/private/agents/goal-search-r3-review.json#sha256=0cccb64229cda48bd4afa56c4fae2ada380c1a9bafc37baae24b99d0d52b5354",
+      "reports/private/agents/goal-search-r4-review.json#sha256=9184c3e5a0f2d690d49d6ae9ce66a765fe5dd72b65f8c234a4311ac9b831b2d7"
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-11T06:08:36Z",
+    "mode": "team",
+    "revision": 10,
+    "state": "complete",
+    "updated_at": "2026-12-11T06:44:27Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "12f96054-13d6-4f35-b504-0eff54e2ec6a"
+  },
+  "parent_proof": {
+    "evidence": [
+      "reports/private/agents/goal-search-r4-parent-verification.json#sha256=0ac6977dcc635f789b1d2ffcefc29151f7b585a4729dd5ea9b19f4ffb738e8ac"
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "Exact candidate sources pass focused PostgreSQL, browser E2E and no-JS SSR checks",
+      "Independent A24 assurance"
+    ],
+    "approval_boundary": "local source and isolated QA",
+    "authority_sources": [
+      "AGENTS.md",
+      "TASK_REGISTER.md",
+      "SOCIALONE_MASTER_V4.md"
+    ],
+    "constraints": [
+      "Keep publication and fixture isolation",
+      "Use existing QA DB only",
+      "Preserve clean canonical and query noindex"
+    ],
+    "goal": "SocialOne MKT-02 and MKT-09 full public catalog server search and SSR pagination",
+    "in_scope": [
+      "Read-only public GET search with paginated deterministic projection",
+      "Vue storefront routing and safe SSR"
+    ],
+    "intent": {
+      "constraints": [
+        "Keep publication and fixture isolation",
+        "Use existing QA DB only",
+        "Preserve clean canonical and query noindex"
+      ],
+      "goal": "SocialOne MKT-02 and MKT-09 full public catalog server search and SSR pagination"
+    },
+    "out_of_scope": [
+      "Recommendations requiring personalization",
+      "Production, paid providers, 18014 writes, 8000 and Final Master"
+    ],
+    "privacy_class": "internal",
+    "routing": {
+      "agent_role": "implementer",
+      "capabilities": [
+        "browser"
+      ],
+      "classification": "feature",
+      "risk": "high",
+      "workflow": []
+    }
+  }
+}

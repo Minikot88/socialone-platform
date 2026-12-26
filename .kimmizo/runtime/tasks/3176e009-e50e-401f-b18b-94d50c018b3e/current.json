@@ -1,0 +1,283 @@
+{
+  "assignments": [],
+  "assurance": {
+    "active_review_attempt": null,
+    "legacy_review_attempts": 2,
+    "level": "protected",
+    "review": {
+      "accepted": true,
+      "evidence": [
+        "reports/private/agents/socialone_24_acceptance.md",
+        "reports/private/agents/r2-socialone_24_acceptance.md",
+        "reports/private/qa0029browser22-client/frozen-candidate.json",
+        "reports/private/qa0029browser22-client/review-evidence-manifest.json",
+        "reports/private/qa0029browser22-client/parent-verification.json",
+        "reports/private/qa0029browser22/review-packet.md",
+        "reports\\private\\qa0029browser22\\a24-verdict.json",
+        "reports/private/integrated-qa-1213/a24-verdict.json",
+        "reports/private/integrated-qa-1213/a24-verdict-r2.json",
+        "reports/private/integrated-qa-1213/a24-verdict-r3.json",
+        "reports/private/integrated-qa-1213/a24-verdict-r4.json",
+        "reports/private/integrated-qa-1213/review-evidence-manifest-r4-final.json"
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "0442a036-df2b-46f7-adff-8ba838b16b4f",
+        "basis": "New financial confirmation/cost floors, provider import validity, payment matching, safe attachments and UI/SSR fixes with fresh isolated integration and bound image/security evidence.",
+        "basis_sha256": "3210d91938acebfbb452dd83785a0afe20d2e13c89f63517ad81524ba425db8c",
+        "candidate_sha256": "3c0e0714daf661a8d6dc825ba8238634ff89787150a6fb3f249d59fb9b9d845b",
+        "evidence": [
+          "reports/private/agents/socialone_24_acceptance.md"
+        ],
+        "outcome": "fix-first",
+        "state": "closed"
+      },
+      {
+        "attempt_id": "9fcd64da-0a87-400f-b2fd-6a6405383247",
+        "basis": "Material replacement candidate fixes both independent P2 findings plus retained legacy hold disclosure; fresh HMAC/replay/hold/actualAdminChrome, whole backend/frontend and six E2Es, bound three rebuilt images and current source scans.",
+        "basis_sha256": "3c541557cdaa68de449ce81b4db62f254beb630b0728ae54fa1855e6cfba4ff4",
+        "candidate_sha256": "58248a1bc24f876b3ecc41d0029fb1c674140780358a7567f30371c20c534979",
+        "evidence": [
+          "reports/private/agents/r2-socialone_24_acceptance.md"
+        ],
+        "outcome": "accept",
+        "state": "closed"
+      },
+      {
+        "attempt_id": "d43510eb-4508-4c32-82be-b0ec9dbbf9ab",
+        "basis": "Material A03 homepage market card style/test change plus new QA Browser22 evidence for exact localized client and approved-reference comparison. Evidence set hash: 05b9041d1198a900759aebf340ca54d65d244c2fe8d509f826f164488082d650",
+        "basis_sha256": "05b9041d1198a900759aebf340ca54d65d244c2fe8d509f826f164488082d650",
+        "call_number": 3,
+        "candidate_sha256": "f215d00cfbfaaa2a0e59ac1a823617eb95b0106bfd28481c5d2408fc7970cee9",
+        "evidence": [
+          "reports/private/qa0029browser22-client/frozen-candidate.json",
+          "reports/private/qa0029browser22-client/review-evidence-manifest.json",
+          "reports/private/qa0029browser22-client/parent-verification.json",
+          "reports/private/qa0029browser22/review-packet.md",
+          "reports\\private\\qa0029browser22\\a24-verdict.json"
+        ],
+        "outcome": "fix-first",
+        "policy_version": "protected-review/1.1.0",
+        "reservation_state": "closed",
+        "state": "closed"
+      },
+      {
+        "attempt_id": "dafbd547-ad6c-4fa4-869a-a4a179719406",
+        "basis": "Fresh 0029 QA runtime recovery and integrated source/client candidate with 1,218 regression passes, 83 functional actions, 42 role/session cases, 281 route visits, browser evidence, and final QA snapshot; unresolved scoped gaps are disclosed.",
+        "basis_sha256": "58e4192ed6a0db3bb7916f03ffb7a5fab2a1abc4849a7d12d140e75853cc08f1",
+        "call_number": 4,
+        "candidate_sha256": "f8e2abae9d1915ec5616b27c2dcd520fd969b67f833e0fcde14bb809529dda9e",
+        "evidence": [
+          "reports/private/integrated-qa-1213/a24-verdict.json"
+        ],
+        "outcome": "fix-first",
+        "policy_version": "protected-review/1.1.0",
+        "reservation_state": "closed",
+        "state": "closed"
+      },
+      {
+        "attempt_id": "2b15a2f1-5373-4916-aaf1-84a3a9d75f8e",
+        "basis": "Material replacement after A24 FIX-FIRST: corrected 130-row census, identity-bound 0029 role evidence, full 16-group Control Center pass, marker recovery, exact frontend 815 and backend 1,218 tests, and complete test/dependency source manifest; Main/PWA and dynamic-route gaps remain disclosed.",
+        "basis_sha256": "13f5eb2e401ebdc44f1e953593b27ce8d27e8bdfe980f777e0d0c93747fe6ed3",
+        "call_number": 5,
+        "candidate_sha256": "69e1292cf8e3d4d1e6da9335a5b0063a4a7bdcc35b71cf34bbbac9f201a52deb",
+        "evidence": [
+          "reports/private/integrated-qa-1213/a24-verdict-r2.json"
+        ],
+        "outcome": "fix-first",
+        "policy_version": "protected-review/1.1.0",
+        "reservation_state": "closed",
+        "state": "closed"
+      },
+      {
+        "attempt_id": "24b36da2-a7e1-4a4b-ab0d-b40cbadbe736",
+        "basis": "Material replacement after two FIX-FIRST reviews: current catalog stale-game handling with 817 frontend passes and 20 focused passes, client/SSR builds, full QA route/action/role evidence and full Control Center, with all test/dependency/build sources hash-bound.",
+        "basis_sha256": "1a6547f31ed9f4545afe53adc46c7bb24c737d62248714c1254824feb4838fa7",
+        "call_number": 6,
+        "candidate_sha256": "26e1f0eee250988685bf140347dae8b6ffd9aa1edffc645e2b788d44c3b16548",
+        "evidence": [
+          "reports/private/integrated-qa-1213/a24-verdict-r3.json"
+        ],
+        "outcome": "fix-first",
+        "policy_version": "protected-review/1.1.0",
+        "reservation_state": "closed",
+        "state": "closed"
+      },
+      {
+        "attempt_id": "0e545a39-bfec-4a17-b547-bb72f81581d5",
+        "basis": "Material evidence and source update after canonical A24 FIX-FIRST: remove an inactive category filter when the QA catalog has no categories and clear stale selections; latest focused 5 tests, full frontend 830 tests, client/SSR builds, QA route census, 83 current-build browser actions, 1,228 backend regression tests, 12/12 locally rendered labeled editorial sample images, and current GET-only Main smoke are hash-bound. Prior generic dynamic route and blank-image findings are explicitly reviewed against new evidence. Official game-art rights, Main PWA 404s, and a fresh QA snapshot remain open and disclosed.",
+        "basis_sha256": "885febd07fa1c4493c24f170bbf6fbffacc193a42d16268a6a0733ebc150edfb",
+        "call_number": 7,
+        "candidate_sha256": "e3e9e6fb756c167bb4a424368551194f0bb56914cb2fb688bc92964db4c8743c",
+        "evidence": [
+          "reports/private/integrated-qa-1213/a24-verdict-r4.json",
+          "reports/private/integrated-qa-1213/review-evidence-manifest-r4-final.json"
+        ],
+        "outcome": "accept",
+        "policy_version": "protected-review/1.1.0",
+        "reservation_state": "closed",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": null,
+      "target": 1,
+      "used": 7
+    },
+    "review_exhausted": false,
+    "review_policy": "protected-review/1.1.0",
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "software",
+    "assurance_level": "protected",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "team",
+    "fallback": {
+      "backend": "native_builtin_worker",
+      "custom_roles": "notadvertisedinSession",
+      "parallel_active_limit": 3
+    },
+    "reason": "Owner explicitly requested24roles usingNativeSubagents in batches<=3; parentsolecoordinator",
+    "reason_codes": [
+      "owner_authorized_team",
+      "native_role_fallback",
+      "disjoint_ownership",
+      "local_only"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      "reports/private/agents/parent-verification.json",
+      "reports/private/agents/r2-parent-verification.json",
+      "reports/private/integrated-qa-1213/parent-verification.json",
+      "reports/private/integrated-qa-1213/parent-verification-r2.json",
+      "reports/private/integrated-qa-1213/parent-verification-r3.json",
+      "reports/private/integrated-qa-1213/candidate-r4.json",
+      "reports/private/integrated-qa-1213/parent-verification-r4.json",
+      "reports/private/resume-1213-controls-readonly/REPORT.md",
+      "reports/private/resume-1213-staff3/Functional-Acceptance-Matrix.csv"
+    ],
+    "review": [
+      "reports/private/agents/socialone_24_acceptance.md",
+      "reports/private/agents/r2-socialone_24_acceptance.md",
+      "reports/private/qa0029browser22-client/frozen-candidate.json",
+      "reports/private/qa0029browser22-client/review-evidence-manifest.json",
+      "reports/private/qa0029browser22-client/parent-verification.json",
+      "reports/private/qa0029browser22/review-packet.md",
+      "reports\\private\\qa0029browser22\\a24-verdict.json",
+      "reports/private/integrated-qa-1213/a24-verdict.json",
+      "reports/private/integrated-qa-1213/a24-verdict-r2.json",
+      "reports/private/integrated-qa-1213/a24-verdict-r3.json",
+      "reports/private/integrated-qa-1213/a24-verdict-r4.json",
+      "reports/private/integrated-qa-1213/review-evidence-manifest-r4-final.json"
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-10T18:50:25Z",
+    "mode": "team",
+    "revision": 32,
+    "state": "complete",
+    "updated_at": "2026-12-12T22:06:17Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "3176e009-e50e-401f-b18b-94d50c018b3e"
+  },
+  "parent_proof": {
+    "evidence": [
+      "reports/private/integrated-qa-1213/candidate-r4.json",
+      "reports/private/integrated-qa-1213/parent-verification-r4.json",
+      "reports/private/resume-1213-controls-readonly/REPORT.md",
+      "reports/private/resume-1213-staff3/Functional-Acceptance-Matrix.csv"
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "All24rolesaccountedwithactualstatus",
+      "Freshproof forchangedcode",
+      "No leakedsecrets",
+      "No financialdifferences",
+      "No inflatedDONE/progress"
+    ],
+    "approval_boundary": "Existing authorization coversLocaldevelopmentandproviderread-only; per-orderpaidpurchase/realpayments/Production/8000/FinalMaster need separateownerapproval",
+    "authority_sources": [
+      "User team instruction",
+      "AGENTS.md",
+      "SOCIALONE_MASTER_V4.md",
+      "docs/agents/SOCIALONE_AGENT_WORKFLOW.md"
+    ],
+    "constraints": [
+      "Maximum3activeNativechildren",
+      "No nestedagents",
+      "One writerperresource",
+      "No secretvaluesinpackets/logs",
+      "Preserveallhistoricaldata",
+      "Native24role assignments are tracked in reports/private/agents/team-state.json; no legacy owner/agent renaming"
+    ],
+    "goal": "Install24SocialOneagentroles and execute remainingMasterV4 work with evidence-backedintegration",
+    "in_scope": [
+      "Project-local role installation",
+      "Audit then boundedimplementation/testing",
+      "Parent-controlledintegration/QA18015/normal18014",
+      "Original3reportsupdates"
+    ],
+    "intent": {
+      "constraints": [
+        "Maximum3activeNativechildren",
+        "No nestedagents",
+        "One writerperresource",
+        "No secretvaluesinpackets/logs",
+        "Preserveallhistoricaldata",
+        "Native24role assignments are tracked in reports/private/agents/team-state.json; no legacy owner/agent renaming"
+      ],
+      "goal": "Install24SocialOneagentroles and execute remainingMasterV4 work with evidence-backedintegration"
+    },
+    "out_of_scope": [
+      "Production",
+      "port8000cutover",
+      "FinalMaster",
+      "ProviderPurchases",
+      "RealFunds",
+      "Globalconfigchanges",
+      "DestructiveDBchanges"
+    ],
+    "privacy_class": "private",
+    "routing": {
+      "agent_role": "parent_orchestrator",
+      "capabilities": [
+        "native_subagents",
+        "project_code",
+        "local_tests"
+      ],
+      "classification": "software_engineering",
+      "risk": "financial_and_private_data_local",
+      "workflow": [
+        "audit",
+        "implement",
+        "parentverify",
+        "independentreview",
+        "localbuild",
+        "verify"
+      ]
+    }
+  }
+}

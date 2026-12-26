@@ -1,0 +1,221 @@
+{
+  "assignments": [
+    {
+      "backend": "gpt-6.2-sol",
+      "focused_verification": [
+        "Compare desktop/mobile live Browser renders with user approved images 01-05; use image 00 only as rejected baseline",
+        "Inspect frozen manifest and postflight; no file modifications or transactions"
+      ],
+      "functional_role": "review",
+      "owner": "vera",
+      "ownership": {
+        "mode": "bounded",
+        "paths": [
+          "reports/private/agents/goal-approved-market-ui-candidate-manifest.json",
+          "reports/private/agents/goal-approved-market-ui-postflight.json",
+          "frontend/src/pages/Storefront.vue",
+          "frontend/src/pages/SocialCatalog.vue",
+          "frontend/src/pages/Games.vue",
+          "frontend/src/pages/GameAccounts.vue",
+          "frontend/src/styles.css"
+        ]
+      },
+      "runtime_evidence": "configured",
+      "sandbox_mode": "read-only"
+    }
+  ],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "protected",
+    "review": {
+      "accepted": true,
+      "evidence": [
+        "reports/private/agents/goal-approved-ui-review-r1.json#sha256=047f6ef6ed01ce127f39c486d6208548c8653f22b8484026596131915091dcb8",
+        "reports/private/agents/goal-approved-ui-review-r2-unusable.json#sha256=a8920ce64d3c51d6d69de56ceae4daa27797fc80e591af66093327a8bf38fa7e",
+        "reports/private/agents/goal-approved-ui-review-r3.json#sha256=d21a574e97d2a0b6b6716ecc31f0b3a18a19311a152738c7f13b20c4a2b5b1ac"
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "0ed0eb49-18b9-4b0a-b3d0-6d59cbd33cff",
+        "basis": "reports/private/agents/goal-approved-market-ui-candidate-manifest.json#sha256=649d4d1adca4517dd7be3f9ed5f2075c7c23415cbeb56ee9dd268ccd170bebe1; reports/private/agents/goal-approved-market-ui-postflight.json#sha256=8d5cec119484068cec15a032856fed496ada19c9e331e9d99f1a80850bbd440a; A24 direct visual acceptance of material approved-reference UI follow-up on exact desktop/mobile browser candidate, including fresh screenshot evidence.",
+        "basis_sha256": "0c1d300635087d444969620445c1482082bf65904805a067194260a85912594e",
+        "candidate_sha256": "55172e51e34bdd67cf096b10ff8882fbeea4985efdf25ef226609d59c3a9888f",
+        "evidence": [
+          "reports/private/agents/goal-approved-ui-review-r1.json#sha256=047f6ef6ed01ce127f39c486d6208548c8653f22b8484026596131915091dcb8"
+        ],
+        "outcome": "fix-first",
+        "state": "closed"
+      },
+      {
+        "attempt_id": "5ab8b553-8738-43bf-8268-cb0dcb9fdb08",
+        "basis": "reports/private/agents/goal-approved-market-ui-candidate-manifest.json#sha256=504a40b463cf5acb75f5219bfc70eb6fdeb9872f3ac7b937f3ade67d92ad2bf0; reports/private/agents/goal-approved-market-ui-postflight.json#sha256=a8fb3e41b9eb92fc2978a34cad7a17c3c4cc6ca4bb5836a8b7a86a5d035b867f; reports/private/agents/goal-approved-ui-review-r1.json#sha256=047f6ef6ed01ce127f39c486d6208548c8653f22b8484026596131915091dcb8; A24 re-review after correcting premature zero-result count and adding a regression test, with 261 tests plus current Browser screenshots at desktop/mobile.",
+        "basis_sha256": "d09607ff87ca64fcb0820bac0fe0ba5357d4fc7440df9f4c28cf5580d366cddc",
+        "candidate_sha256": "11dcefa296a1a122bb43bd463bdc2d16414af211eae2a25e1fe4e8ed153a4d51",
+        "evidence": [
+          "reports/private/agents/goal-approved-ui-review-r2-unusable.json#sha256=a8920ce64d3c51d6d69de56ceae4daa27797fc80e591af66093327a8bf38fa7e"
+        ],
+        "outcome": "unusable",
+        "state": "closed"
+      },
+      {
+        "attempt_id": "227c14bc-6369-4d86-8871-3d585f2f918d",
+        "basis": "reports/private/agents/goal-approved-market-ui-candidate-manifest.json#sha256=abc5690d767be81e0519c2f049ad34f758e4a5e37569b0c6f7b91540f442c678; reports/private/agents/goal-approved-ui-r3-parent-verification.json#sha256=4aebc96d7071fcc40c91bc1c877bcdc90f7f91259ea2daae80f7fa3147dd1e63; reports/private/agents/goal-approved-ui-review-r1.json#sha256=047f6ef6ed01ce127f39c486d6208548c8653f22b8484026596131915091dcb8; A24 independent re-review after both candidate defects were corrected, with current Browser visual, 261 tests, 14-locale A16 review.",
+        "basis_sha256": "6d7e36c9c23f933caf522568103d5cb7f0eb03ac11944d9c7c977dea524b1ba8",
+        "candidate_sha256": "76d69f6578f00fc960c3461ad4d1f336ec79e2e29f66f00a7e0f2a52f0224b38",
+        "evidence": [
+          "reports/private/agents/goal-approved-ui-review-r3.json#sha256=d21a574e97d2a0b6b6716ecc31f0b3a18a19311a152738c7f13b20c4a2b5b1ac"
+        ],
+        "outcome": "accept",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": null,
+      "target": 1,
+      "used": 3
+    },
+    "review_exhausted": false,
+    "review_policy": "protected-review/1.1.0",
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "software",
+    "assurance_level": "protected",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "team",
+    "fallback": null,
+    "reason": "owner-authorized independent acceptance gate",
+    "reason_codes": [
+      "protected-review/1.1.0",
+      "exact-candidate-ui-review"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      "reports/private/agents/goal-approved-market-ui-postflight.json#sha256=8d5cec119484068cec15a032856fed496ada19c9e331e9d99f1a80850bbd440a",
+      "reports/private/agents/goal-approved-market-ui-candidate-manifest.json#sha256=649d4d1adca4517dd7be3f9ed5f2075c7c23415cbeb56ee9dd268ccd170bebe1",
+      "data/goal-approved-ui-frontend-test.log (260/260 PASS)",
+      "data/goal-approved-ui-eslint.log (PASS)",
+      "data/goal-approved-ui-client-build.log (3253 modules PASS)",
+      "data/goal-approved-ui-ssr-build.log (1500 modules PASS)",
+      "Browser observed; screenshot artifacts not retained; API not attached",
+      "reports/private/agents/goal-approved-market-ui-candidate-manifest.json#sha256=504a40b463cf5acb75f5219bfc70eb6fdeb9872f3ac7b937f3ade67d92ad2bf0",
+      "reports/private/agents/goal-approved-market-ui-postflight.json#sha256=a8fb3e41b9eb92fc2978a34cad7a17c3c4cc6ca4bb5836a8b7a86a5d035b867f",
+      "reports/private/agents/goal-approved-ui-review-r1.json#sha256=047f6ef6ed01ce127f39c486d6208548c8653f22b8484026596131915091dcb8",
+      "data/goal-approved-ui-r2-frontend-test.log (261/261 PASS)",
+      "data/goal-approved-ui-r2-eslint.log (PASS)",
+      "data/goal-approved-ui-r2-client-build.log (3253 modules PASS)",
+      "data/goal-approved-ui-r2-ssr-build.log (1500 modules PASS)",
+      "Browser verification: five markets at 1440x900/390x844; fixed result count guarded by added test; API remains disconnected",
+      "reports/private/agents/goal-approved-market-ui-candidate-manifest.json#sha256=abc5690d767be81e0519c2f049ad34f758e4a5e37569b0c6f7b91540f442c678",
+      "reports/private/agents/goal-approved-market-ui-postflight.json#sha256=f74946a751986841b2266dd5ef33626f4eeff00ce229851507648eff74fdf586",
+      "reports/private/agents/goal-approved-ui-r3-parent-verification.json#sha256=4aebc96d7071fcc40c91bc1c877bcdc90f7f91259ea2daae80f7fa3147dd1e63",
+      "data/goal-approved-ui-r3-frontend-test.log (261/261 PASS)",
+      "data/goal-approved-ui-r3-eslint.log (PASS)",
+      "data/goal-approved-ui-r3-client-build.log (3253 modules PASS)",
+      "data/goal-approved-ui-r3-ssr-build.log (1500 modules PASS)",
+      "A16 locale review: all 14 translations natural; exact browser shows localized unavailable message and no premature zero count"
+    ],
+    "review": [
+      "reports/private/agents/goal-approved-ui-review-r1.json#sha256=047f6ef6ed01ce127f39c486d6208548c8653f22b8484026596131915091dcb8",
+      "reports/private/agents/goal-approved-ui-review-r2-unusable.json#sha256=a8920ce64d3c51d6d69de56ceae4daa27797fc80e591af66093327a8bf38fa7e",
+      "reports/private/agents/goal-approved-ui-review-r3.json#sha256=d21a574e97d2a0b6b6716ecc31f0b3a18a19311a152738c7f13b20c4a2b5b1ac"
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-11T12:44:11Z",
+    "mode": "team",
+    "revision": 14,
+    "state": "complete",
+    "updated_at": "2026-12-11T13:02:32Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "1ca080e8-6306-48ad-80a3-963456365fff"
+  },
+  "parent_proof": {
+    "evidence": [
+      "reports/private/agents/goal-approved-market-ui-candidate-manifest.json#sha256=abc5690d767be81e0519c2f049ad34f758e4a5e37569b0c6f7b91540f442c678",
+      "reports/private/agents/goal-approved-market-ui-postflight.json#sha256=f74946a751986841b2266dd5ef33626f4eeff00ce229851507648eff74fdf586",
+      "reports/private/agents/goal-approved-ui-r3-parent-verification.json#sha256=4aebc96d7071fcc40c91bc1c877bcdc90f7f91259ea2daae80f7fa3147dd1e63",
+      "data/goal-approved-ui-r3-frontend-test.log (261/261 PASS)",
+      "data/goal-approved-ui-r3-eslint.log (PASS)",
+      "data/goal-approved-ui-r3-client-build.log (3253 modules PASS)",
+      "data/goal-approved-ui-r3-ssr-build.log (1500 modules PASS)",
+      "A16 locale review: all 14 translations natural; exact browser shows localized unavailable message and no premature zero count"
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "A24 evidence and verdict name exact candidate SHA-256",
+      "Identify visual findings/gaps",
+      "Do not claim project PASS without backend/data and other gates"
+    ],
+    "approval_boundary": "local visual review only",
+    "authority_sources": [
+      "AGENTS.md",
+      "TASK_REGISTER.md",
+      "SOCIALONE_APPROVED_VISUAL_REFERENCE/README.md",
+      "reports/private/agents/goal-approved-market-ui-candidate-manifest.json",
+      "reports/private/agents/goal-approved-market-ui-postflight.json"
+    ],
+    "constraints": [
+      "Read-only review",
+      "Bind verdict to exact candidate SHA-256",
+      "Vite-only 18015 has no API/backend/database; do not infer API failure",
+      "Do not copy reference artwork into product"
+    ],
+    "goal": "Independent A24 visual acceptance of approved UI follow-up for existing five-market navigation candidate",
+    "in_scope": [
+      "Visual fidelity of five-market navigation and Social/Top-up/Game Accounts pages",
+      "Runtime screenshot comparison if current local Browser available",
+      "Separate visual result from functional/API and overall acceptance"
+    ],
+    "intent": {
+      "constraints": [
+        "Read-only review",
+        "Bind verdict to exact candidate SHA-256",
+        "Vite-only 18015 has no API/backend/database; do not infer API failure",
+        "Do not copy reference artwork into product"
+      ],
+      "goal": "Independent A24 visual acceptance of approved UI follow-up for existing five-market navigation candidate"
+    },
+    "out_of_scope": [
+      "Source edits",
+      "18014, production, 8000, Final Master",
+      "Real orders/payments/provider calls",
+      "Changing task IDs or denominators"
+    ],
+    "privacy_class": "internal",
+    "routing": {
+      "agent_role": "reviewer",
+      "capabilities": [
+        "browser",
+        "visual-review"
+      ],
+      "classification": "verification",
+      "risk": "high",
+      "workflow": [
+        "REVIEW"
+      ]
+    }
+  }
+}

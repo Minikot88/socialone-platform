@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "goal": "SocialOne Master V4 Local",
+  "status": "partial",
+  "checkpointed_at": "2026-12-09T08:50:52Z",
+  "boss_constraints": [
+    "Main Project only; original prototype preserved",
+    "Local/Test Wallet only; no provider spending or production"
+  ],
+  "decisions": [
+    "Keep SQLite source and legacy port 8000 intact",
+    "Build/restart only isolated Compose test candidate; no DB migration this round"
+  ],
+  "evidence": [
+    "data/v4-continuation-unit.log",
+    "V4_EXECUTION_REPORT.md",
+    "TASK_REGISTER.md"
+  ],
+  "files": [
+    "frontend/src/App.vue",
+    "frontend/src/main.ts",
+    "frontend/src/pages/Portal.vue",
+    "frontend/src/services/api.ts",
+    "backend/app/main.py",
+    "scripts/compose-v4-local.ps1",
+    "LOCAL_SETUP.md",
+    "FEATURE_PARITY_MATRIX.md",
+    "TEST_REPORT.md",
+    "PROJECT_STATUS.md",
+    "CHANGELOG.md"
+  ],
+  "tests": [
+    "42 legacy regression tests PASS",
+    "Vue typecheck and production build PASS",
+    "Compose build/restart + V4 PostgreSQL and legacy SQLite health PASS; V4 orders/admin route HTTP 200",
+    "Browser E2E new flow NOT_RUN: Playwright missing"
+  ],
+  "blockers": [
+    "Authenticated reference and provider read-only remain unavailable/unauthorized",
+    "New Vue service checkout browser verification; remaining Admin routes; incomplete ASVS/WCAG and coverage"
+  ],
+  "next_actions": [
+    "Set up locked browser test dependency within project test tooling and execute new customer/admin routes",
+    "Continue typed FastAPI and Vue Admin migrations",
+    "Expand ASVS/WCAG and financial branch coverage before cutover"
+  ]
+}

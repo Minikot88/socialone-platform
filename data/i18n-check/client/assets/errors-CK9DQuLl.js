@@ -1,0 +1,1 @@
+var e=`请登录后继续。`,t=`此账户无权执行此操作。`,n=`请求过多，请稍后重试。`,r={unauthorized:e,forbidden:t,rateLimited:n};export{r as default,t as forbidden,n as rateLimited,e as unauthorized};

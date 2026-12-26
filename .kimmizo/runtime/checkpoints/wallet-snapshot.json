@@ -1,0 +1,34 @@
+{
+  "goal": "Master V4: consistent Test Wallet snapshots and retry-safe credit adjustments",
+  "execution_mode": "solo",
+  "assurance": "standard local verification",
+  "status": "partial",
+  "acceptance": "Wallet fixes verified on isolated PostgreSQL; whole-system Local Acceptance PARTIAL",
+  "completed": [
+    "Reproduced both wallet defects, implemented fixes, and passed both regression cases",
+    "Restored FastAPI import by completing the Provider review SQL statement",
+    "Passed 6 focused, 42 legacy and Commerce Write E2E on HTTP18015",
+    "Verified storefront 18014 PostgreSQL readiness, fixtures off, 62 live-catalog games"
+  ],
+  "full_suite": {
+    "backend_coverage_percent": 77.84,
+    "revision": "0014_notifications",
+    "financial_branch_coverage_percent": 94.21,
+    "passed": 167,
+    "failed": 9
+  },
+  "next": [
+    "Triage direct checkout contract, localized product snapshots, notification delivery, Social Catalog reprice, and worker reconciliation",
+    "Rerun on a frozen matching local source/schema revision; verify ASVS/WCAG and prepare Owner UAT separately"
+  ],
+  "runtime": "Owned 127.0.0.2:55432 rehearsal stopped after verification; dedicated data retained; 18015 test harness exited",
+  "evidence": [
+    "TASK_REGISTER.md",
+    "PROJECT_STATUS.md",
+    "data/wallet-snapshot-before.log",
+    "data/wallet-snapshot-focused-final.log",
+    "data/wallet-snapshot-18015-commerce-final.log",
+    "data/wallet-snapshot-final-regression.log",
+    "reports/private/wallet-snapshot-final-financial-coverage.json"
+  ]
+}

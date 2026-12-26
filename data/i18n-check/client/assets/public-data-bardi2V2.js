@@ -1,0 +1,1 @@
+import{S as e,nt as t}from"./runtime-core.esm-bundler-BIFjfFyB.js";var n=Symbol(`public-snapshot`),r=()=>e(n,t());export{r as n,n as t};

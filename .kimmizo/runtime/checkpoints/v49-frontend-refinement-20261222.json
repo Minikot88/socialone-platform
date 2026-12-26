@@ -1,0 +1,17 @@
+{
+  "task": "V49 frontend refinement",
+  "branch": "main",
+  "scope": "frontend and project documentation only",
+  "checks": {
+    "typecheck": "PASS",
+    "lint": "PASS",
+    "client_build": "PASS",
+    "vitest": "1137 passed in 150 files",
+    "chrome_layout": "3740 passed",
+    "chrome_actions": "9 passed",
+    "runtime_errors": 0
+  },
+  "evidence": "frontend/qa-artifacts/v49-frontend-refinement-20261222/v49-browser-qa.json",
+  "remaining": "Full action parity, Firefox and WebKit, and exhaustive accessibility remain unverified.",
+  "deployment": "none"
+}

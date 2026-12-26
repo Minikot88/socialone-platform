@@ -1,0 +1,32 @@
+{
+  "tests": [
+    "23 focused backend PASS",
+    "42 legacy unittest PASS",
+    "26 Vitest PASS",
+    "Vue client and SSR build, ESLint, Ruff, Pyright PASS",
+    "Chrome on real-import Admin and isolated simulated publication at 1440/390 PASS"
+  ],
+  "execution_mode": "solo",
+  "gaps": [
+    "One Draft needs verifiable platform and fulfilment evidence",
+    "Broader Shop checkout publication regression expects 404 and receives fail-closed 403; outside Social catalog",
+    "Local native preview has the imported snapshot; scheduled read-only refresh uses Compose worker"
+  ],
+  "status": "complete",
+  "preview": "http://127.0.0.1:18024/v4/th/services",
+  "checkpointed_at": "2026-12-10T15:37:29.9738550+00:00",
+  "scope": "Local V4 and read-only 24Social services; no dispatch",
+  "assurance": "standard",
+  "evidence": "reports/private/social-catalog/verification.json",
+  "goal": "24Social V4 service catalog, admin pricing and compliance",
+  "counts": {
+    "draft": 1,
+    "published": 0,
+    "screened": 305,
+    "admin_reviewed": 0,
+    "categories": 72,
+    "restricted": 304,
+    "eligible": 0,
+    "api_imported": 305
+  }
+}

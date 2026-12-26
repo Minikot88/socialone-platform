@@ -1,0 +1,1 @@
+var e=`계속하려면 로그인하세요.`,t=`이 계정은 이 작업을 할 수 없습니다.`,n=`요청이 너무 많습니다. 나중에 다시 시도하세요.`,r={unauthorized:e,forbidden:t,rateLimited:n};export{r as default,t as forbidden,n as rateLimited,e as unauthorized};

@@ -1,0 +1,9 @@
+{
+  "observed_utc": "2026-12-13T19:42:00Z",
+  "scope": "Main Browser route smoke",
+  "routes_rendered": ["/v4/th/games","/v4/th/services","/v4/th/game-accounts","/v4/th/offers/gear","/v4/th/offers/membership"],
+  "conclusion": "Five direct routes rendered headings; this is reachability only. Home remains old composition with ร้านรหัสเกม; Social remains old sync panel 339/75/0.",
+  "not_tested": ["Card-level filters/details", "Responsive views", "Authenticated customer/admin", "Wallet/notification flows", "Payments/orders"],
+  "mutations": false,
+  "release": "Main source candidate cutover not accepted"
+}

@@ -1,0 +1,35 @@
+--- tests\e2e\customer_care_policy.py
++++ tests\e2e\customer_care_policy.py
+@@ -5,12 +5,12 @@
+ from pathlib import Path
+ from uuid import uuid4
+ 
+-from app.database.connection import build_engine
+ from PIL import Image, PngImagePlugin
+ from playwright.sync_api import expect, sync_playwright
+ from sqlalchemy import text
+ 
+ import server
++from app.database.connection import build_engine
+ 
+ ORIGIN = os.environ.get('SOCIALONE_E2E_URL', 'http://127.0.0.1:18015')
+ PASSWORD = 'CareBrowserSynthetic123!'
+
+--- backend\app\api\v1\admin_center.py
++++ backend\app\api\v1\admin_center.py
+@@ -4,12 +4,12 @@
+ from hashlib import sha256
+ from typing import Annotated, Literal
+ 
+-import provider_sync
+ from fastapi import APIRouter, HTTPException, Query, Request
+ from fastapi.responses import Response
+ from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
+ from sqlalchemy import text
+ 
++import provider_sync
+ import term24
+ from app.api.v1.admin_data import BUSINESS, REPORT_SOURCE, RESOURCES
+ from app.api.v1.market_access import marketplace
+
+Would fix 2 errors.

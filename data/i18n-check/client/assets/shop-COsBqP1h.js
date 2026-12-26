@@ -1,0 +1,1 @@
+var e=`Redemption codes`,t=`Game keys`,n=`Gift cards`,r={categoriesRedeem:e,categoriesLicense:t,categoriesGift:n};export{n as categoriesGift,t as categoriesLicense,e as categoriesRedeem,r as default};

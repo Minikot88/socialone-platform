@@ -1,0 +1,172 @@
+{
+  "assignments": [
+    {
+      "backend": "socialone_24_acceptance native custom agent",
+      "focused_verification": [
+        "Recompute all 26 hashes",
+        "Verify allow_previous_revision only permits exact 0029 for Stop; normal Health stays 0030",
+        "Inspect live-instance stop proof and safety test cases",
+        "No runtime/process/database operation"
+      ],
+      "functional_role": "review",
+      "owner": "vera",
+      "ownership": {
+        "mode": "bounded",
+        "paths": [
+          "reports/private/a13-notification-preferences-20261213/candidate-r3.json",
+          "reports/private/a13-notification-preferences-20261213/parent-verification-r3.json",
+          "scripts/qa_runtime.py",
+          "backend/tests/test_qa_runtime_revision_stop.py"
+        ]
+      },
+      "runtime_evidence": "configured",
+      "sandbox_mode": "read-only"
+    }
+  ],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "protected",
+    "review": {
+      "accepted": true,
+      "evidence": [
+        "reports/private/a13-notification-preferences-20261213/a24-review-r3.json sha256=a653925115decfa182522523fea317ef923b28895d18a0b3a56dff8b35d00b22"
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "b9b4673b-26a0-4506-bd26-09846d39cad0",
+        "basis": "Material change after A24 ACCEPT r2: preserve safe Stop for the still-running 0029 QA API so the isolated QA upgrade can proceed, while all normal Health checks remain strict at 0030. Added four-case unit policy regression; focused QA guard total 30 passes and Ruff clean. Must review before signaling/stopping the QA process and migration.",
+        "basis_sha256": "7699152f627c0be1b758197f8a0deb829de9b37606d2ee7ee1e51ae0d2009c08",
+        "call_number": 1,
+        "candidate_sha256": "124bc867967b036e0b74fcea0da2a71b8044b3eb8ee61a349a4a6f3600926eac",
+        "evidence": [
+          "reports/private/a13-notification-preferences-20261213/a24-review-r3.json sha256=a653925115decfa182522523fea317ef923b28895d18a0b3a56dff8b35d00b22"
+        ],
+        "outcome": "accept",
+        "policy_version": "protected-review/1.1.0",
+        "reservation_state": "closed",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": null,
+      "target": 1,
+      "used": 1
+    },
+    "review_exhausted": false,
+    "review_policy": "protected-review/1.1.0",
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "software",
+    "assurance_level": "protected",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "solo-reviewed",
+    "fallback": null,
+    "reason": "Material new guard behavior after r2 acceptance; protected review required before QA runtime stop/migration.",
+    "reason_codes": [
+      "material_source_change",
+      "new_evidence",
+      "qa_runtime_shutdown",
+      "protected-review/1.1.0"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      "reports/private/a13-notification-preferences-20261213/candidate-r3.json sha256=124bc867967b036e0b74fcea0da2a71b8044b3eb8ee61a349a4a6f3600926eac",
+      "reports/private/a13-notification-preferences-20261213/parent-verification-r3.json sha256=34debac32b35fb8af5a184e8e37f08a489681245ac5d46792e319b1578756d90"
+    ],
+    "review": [
+      "reports/private/a13-notification-preferences-20261213/a24-review-r3.json sha256=a653925115decfa182522523fea317ef923b28895d18a0b3a56dff8b35d00b22"
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-13T06:42:45Z",
+    "mode": "solo-reviewed",
+    "revision": 6,
+    "state": "complete",
+    "updated_at": "2026-12-13T06:44:44Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "fff9e82b-5517-4d84-bd1d-bf77ff32d5a1"
+  },
+  "parent_proof": {
+    "evidence": [
+      "reports/private/a13-notification-preferences-20261213/candidate-r3.json sha256=124bc867967b036e0b74fcea0da2a71b8044b3eb8ee61a349a4a6f3600926eac",
+      "reports/private/a13-notification-preferences-20261213/parent-verification-r3.json sha256=34debac32b35fb8af5a184e8e37f08a489681245ac5d46792e319b1578756d90"
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "Exact candidate hashes match",
+      "Only verified QA instance at previous/current revision can be stopped",
+      "Health and normal start remain strict at new schema head",
+      "Tests prove accepted/rejected revision cases"
+    ],
+    "approval_boundary": "QA stop/migration owner-authorized only after A24 acceptance and runner safety controls",
+    "authority_sources": [
+      "AGENTS.md",
+      "SOCIALONE_MASTER_V4.md",
+      "TASK_REGISTER.md",
+      "Owner authorized GOAL MODE instructions",
+      "protected-review/1.1.0"
+    ],
+    "constraints": [
+      "Read-only independent review",
+      "Do not expose credentials",
+      "No runtime or database mutation"
+    ],
+    "goal": "Independent A24 review of A13 candidate r3 scoped QA old-revision shutdown policy",
+    "in_scope": [
+      "Frozen candidate r3 source and tests",
+      "QA 0029-to-0030 migration preparation"
+    ],
+    "intent": {
+      "constraints": [
+        "Read-only independent review",
+        "Do not expose credentials",
+        "No runtime or database mutation"
+      ],
+      "goal": "Independent A24 review of A13 candidate r3 scoped QA old-revision shutdown policy"
+    },
+    "out_of_scope": [
+      "Signal Stop or alter runtime",
+      "Apply migration/write database",
+      "Main 8000/18014",
+      "Provider/payment or external sends"
+    ],
+    "privacy_class": "internal",
+    "routing": {
+      "agent_role": "review",
+      "capabilities": [
+        "source_review",
+        "security_review",
+        "test_and_build_review"
+      ],
+      "classification": "software_engineering",
+      "risk": "qa_runtime_shutdown_and_database_migration",
+      "workflow": [
+        "verify_frozen_candidate",
+        "independent_read_only_review"
+      ]
+    }
+  }
+}

@@ -1,0 +1,421 @@
+const portal = (() => {
+  let customer, operations, orderFilter = '', orderPage = 0, openOrder, quoteSequence = 0;
+  const batchRoutes = ['new-order','bulk'];
+  const detailRoutes = ['orders','admin-orders'];
+  const labels = {refunded:'คืนเครดิตแล้ว',pending:'รอดำเนินการ',completed:'สำเร็จ',processing:'กำลังดำเนินการ',cancelled:'ยกเลิก'};
+  const val = v => e(v ?? '—');
+  const options = (items) => items.map(([value,label]) => `<option value="${e(value)}">${e(label)}</option>`).join('');
+  const field = (label,body) => `<label class="field">${e(label)}${body}</label>`;
+  const empty = '<div class="empty">ยังไม่มีรายการ</div>';
+  const rows = (headers, data) => data.length ? table(headers, data.map(row =>
+    `<tr>${row.map(cell => `<td>${cell}</td>`).join('')}</tr>`).join('')) : empty;
+  const textRows = (headers, data) => rows(headers, data.map(row => row.map(val)));
+  const button = (name, action, value='') => `<button class="btn small" data-portal="${e(action)}" data-value="${e(value)}">${e(name)}</button>`;
+  const form = (route,body,label='บันทึก',key='') => `<form data-portal-form="${e(route)}" data-key="${e(key)}">${body}<p class="error" role="alert"></p><button type="submit" class="btn">${e(label)}</button></form>`;
+  const allPlatforms = () => [...new Set(catalog.map(s => s.platform))].sort();
+  const input = (name, props='') => `<input name="${name}" ${props}>`;
+  const details = (title, body) => `<details><summary>${e(title)}</summary>${body}</details>`;
+
+  async function load() {
+    customer = user?.role === 'customer' ? await api('portal') : null;
+    operations = user?.role === 'admin' ? await api('admin/operations') : null;
+  }
+
+  function home() {
+    if (!customer) return '';
+    const cards = [
+      ['ชื่อผู้ใช้งาน',user.name], ['ระดับสมาชิก',customer.membership.label],
+      ['คำสั่งซื้อทั้งหมดของ SocialOne',customer.total_orders], ['ยอดเครดิตคงเหลือ',money(wallet.balance)],
+      ['ยอดเครดิตที่ใช้ไป',money(customer.spent)], ['คำสั่งซื้อของคุณ',orders.length]
+    ];
+    return heading('ภาพรวม',`สวัสดี ${user.name}`) +
+      `<div class="metrics">${cards.map(([k,v]) => metric(k,v)).join('')}</div>` +
+      customer.announcements.map(a => `<aside class="notice"><strong>${val(a.title)}</strong><div>${val(a.message)}</div></aside>`).join('') +
+      panel('คำสั่งซื้อล่าสุด', history(orders.slice(0,5), false, true),
+        '<button class="btn small" data-page="new-order">สั่งซื้อใหม่</button>');
+  }
+
+  function filters() {
+    return `<div class="filters">${field('แพลตฟอร์ม',`<select name="platform">${options([['','ทั้งหมด'],...allPlatforms().map(x=>[x,x])])}</select>`)}
+      ${field('ค้นหาบริการ',input('search','type="search" placeholder="ชื่อบริการหรือ ID"'))}
+      ${field('หมวดหมู่','<select name="category"></select>')}</div>`;
+  }
+
+  function catalogPage() {
+    return heading('รายการบริการ','ค้นหาตามแพลตฟอร์ม หมวดหมู่ หรือชื่อบริการ') +
+      panel('ค้นหา',`<section id="catalog-filters">${filters()}</section><div id="catalog-results"></div>`);
+  }
+
+  function orderPageView() {
+    const bulk = page === 'bulk';
+    return heading(bulk ? 'สั่งซื้อหลายลิงก์' : 'สั่งซื้อใหม่','ระบบสั่งซื้อจำลอง') +
+      `<div class="order-grid">${panel('เลือกบริการ',`<form id="mock-order-form" data-request="${id()}">${filters()}
+      ${field('บริการ','<select name="service" required></select>')}
+      <p id="service-description" class="notice"></p>
+      ${bulk ? field('URL แยกบรรทัดละรายการ','<textarea name="target" rows="5" required></textarea>') :
+        field('URL',input('target','type="url" maxlength="500" required placeholder="https://example.com/demo"'))}
+      <div class="formrow">${field('จำนวนต่อลิงก์',input('quantity','type="number" min="1" value="1" required'))}
+      ${field('คูปอง',input('coupon','maxlength="30"'))}</div>
+      <p class="error" role="alert"></p><button type="submit" class="btn">ตรวจสอบและยืนยัน</button></form>`)}
+      ${panel('ตัวอย่างคำสั่งซื้อ','<dl class="order-preview" id="order-preview" aria-live="polite"></dl>')}</div>`;
+  }
+
+  function filtered(root) {
+    const platform = root.querySelector('[name=platform]').value;
+    const query = root.querySelector('[name=search]').value.trim().toLowerCase();
+    const selector = root.querySelector('[name=category]');
+    const source = catalog.filter(s => !platform || s.platform === platform);
+    const categories = [...new Set(source.map(s => s.category))].sort();
+    const category = categories.includes(selector.value) ? selector.value : '';
+    selector.innerHTML = options([['','ทั้งหมด'],...categories.map(x=>[x,x])]);
+    selector.value = category;
+    return source.filter(s => (!category || s.category === category) &&
+      (!query || `${s.id} ${s.name} ${s.description}`.toLowerCase().includes(query)));
+  }
+
+  function renderFilters(root) {
+    const list = filtered(root);
+    const selector = root.querySelector('[name=service]');
+    if (!selector) {
+      document.querySelector('#catalog-results').innerHTML = rows(
+        ['ID','แพลตฟอร์ม','หมวดหมู่','ชื่อบริการ','ราคา','ขั้นต่ำ–สูงสุด','เติมซ้ำ','ยกเลิก',''],
+        list.map(s => [s.id,val(s.platform),val(s.category),val(s.name),money(s.price)+` / ${val(s.unit)}`,
+          `${s.minimum}–${s.maximum}`,s.refill?'รองรับ':'—',s.cancel?'รองรับ':'—',button('เลือก','pick',s.id)]));
+      return;
+    }
+    const prior = selector.value || openOrder;
+    selector.innerHTML = options(list.map(s => [s.id,`#${s.id} ${s.name}`]));
+    if (list.some(s => String(s.id) === prior)) selector.value = prior;
+    openOrder = null;
+    updatePreview(root);
+  }
+
+  function targets(root) {
+    return root.elements.target.value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  }
+
+  function payload(root) {
+    return {service_id:Number(root.elements.service.value),quantity:Number(root.elements.quantity.value),
+            coupon:root.elements.coupon.value.trim()};
+  }
+
+  async function updatePreview(root) {
+    const sequence = ++quoteSequence;
+    const service = catalog.find(s => s.id === Number(root.elements.service.value));
+    const preview = document.querySelector('#order-preview');
+    const description = document.querySelector('#service-description');
+    const quantity = root.elements.quantity;
+    const send = root.querySelector('button[type=submit]');
+    const links = targets(root);
+    send.disabled = true;
+    if (!service) {
+      description.textContent = 'ไม่มีบริการตรงกับตัวกรอง';
+      preview.innerHTML = '';
+      return;
+    }
+    description.textContent = service.description;
+    quantity.min = service.minimum;
+    quantity.max = service.maximum;
+    const data = payload(root);
+    const unit = val(service.unit);
+    const fields = [['แพลตฟอร์ม',val(service.platform)],['บริการ',val(service.name)],
+      ['URL',links.map(e).join('<br>') || '—'],['จำนวน',val(data.quantity)],
+      ['เงื่อนไข',`${service.minimum}–${service.maximum} ${unit} ต่อลิงก์`]];
+    preview.innerHTML = fields.map(([key,value])=>`<dt>${key}</dt><dd>${value}</dd>`).join('') +
+      '<dt>ยอดรวม</dt><dd data-order-total>กำลังตรวจราคา…</dd>';
+    const total = preview.querySelector('[data-order-total]');
+    if (!quantity.validity.valid || links.length > 25) {
+      total.textContent = 'ตรวจสอบจำนวนและ URL (สูงสุด 25 ลิงก์)';
+      return;
+    }
+    try {
+      const result = await api('quote',data);
+      if (sequence !== quoteSequence || !root.isConnected) return;
+      total.textContent = `${money(result.total * Math.max(1,links.length))} (ส่วนลด ${result.discount}%)`;
+      send.disabled = links.length === 0;
+    } catch (error) {
+      if (sequence === quoteSequence) total.textContent = error.message;
+    }
+  }
+
+  function history(list, isAdmin, compact=false) {
+    const needle = orderFilter.toLowerCase();
+    const matches = compact ? list : list.filter(o =>
+      `${o.id} ${o.service_name} ${o.target || o.email || ''} ${o.status} ${labels[o.status]}`.toLowerCase().includes(needle));
+    const pages = Math.max(1, Math.ceil(matches.length/10));
+    const current = Math.min(orderPage,pages-1);
+    const body = rows(['ID','บริการ',isAdmin?'ลูกค้า':'URL','จำนวน','ยอด','สถานะ',''],
+      matches.slice(compact?0:current*10,compact?5:(current+1)*10).map(o =>
+        [`#${o.id}`,val(o.service_name),val(isAdmin?o.email:o.target),o.quantity,money(o.total),val(labels[o.status]),
+        button('รายละเอียด','detail',o.id)]));
+    return body + (compact || pages < 2 ? '' :
+      `<div class="actions pages">${current ? button('ก่อนหน้า','paginate',current-1) : ''} หน้า ${current+1} / ${pages}
+      ${current+1<pages ? button('ถัดไป','paginate',current+1) : ''}</div>`);
+  }
+
+  function orderHistory() {
+    const isAdmin = user.role === 'admin';
+    return heading(isAdmin?'จัดการคำสั่งซื้อ':'ประวัติการสั่งซื้อ','ดูรายละเอียด สถานะ และประวัติการเปลี่ยนแปลง') +
+      panel('คำสั่งซื้อ',`${field('ค้นหาคำสั่งซื้อ',input('order-filter',`type="search" value="${e(orderFilter)}"`))}
+      <div id="order-results">${history(isAdmin?admin.orders:orders,isAdmin)}</div>`);
+  }
+
+  function credits() {
+    return walletPage() + panel('รายการเติมเครดิต',textRows(['ช่องทาง','ยอด','วันที่ (UTC)'],
+      customer.payments.map(p=>[p.channel,money(p.amount),p.created])));
+  }
+
+  function profile() {
+    return heading('บัญชีผู้ใช้',user.email) + panel('โปรไฟล์',form('profile',field('ชื่อ',input('name',`required value="${e(user.name)}"`)))) +
+      panel('เปลี่ยนรหัสผ่าน',form('password',field('รหัสผ่านปัจจุบัน',input('current','type="password" autocomplete="current-password" required')) +
+        field('รหัสผ่านใหม่',input('password','type="password" autocomplete="new-password" minlength="10" required')),
+        'เปลี่ยนรหัสผ่านและออกจากระบบ'));
+  }
+
+  function membership() {
+    return heading('ระดับสมาชิกและกิจกรรม','สิทธิ์ของบัญชีในระบบจำลอง') +
+      panel('แนะนำเพื่อน',`<p>โค้ด: ${val(customer.referral_code)} · สมัครด้วยโค้ดของคุณ ${customer.referred} คน</p>`) +
+      panel('ระดับสมาชิก',`<p>${val(customer.membership.label)} · ส่วนลด ${customer.membership.discount}%</p>`) +
+      panel('เช็กอินรายวัน',form('checkin','','เช็กอิน') + textRows(['วันที่ (เวลาไทย)'],customer.checkins.map(x=>[x.day]))) +
+      panel('การแจ้งเตือน',textRows(['คำสั่งซื้อ','สถานะ','เวลา (UTC)'],
+        customer.notifications.map(n=>[`#${n.order_id}`,labels[n.status],n.created])));
+  }
+
+  function support() {
+    return heading('ศูนย์ช่วยเหลือ','คำถามที่พบบ่อยและคำร้องของคุณ') +
+      panel('คำถามที่พบบ่อย',customer.faq.map(f=>details(f.question,`<p>${val(f.answer)}</p>`)).join('') || empty) +
+      panel('ส่งคำร้อง',form('ticket',field('หัวข้อ',input('subject','required maxlength="120"')) +
+        field('รายละเอียด','<textarea name="message" minlength="3" maxlength="2000" required></textarea>'),'ส่งคำร้อง')) +
+      panel('คำร้องของคุณ',textRows(['หัวข้อ','ข้อความ','สถานะ','คำตอบ'],
+        customer.tickets.map(t=>[t.subject,t.message,t.status,t.reply])));
+  }
+
+  function adminDashboard() {
+    const s=admin.stats;
+    return adminHome() + panel('ข้อมูลระบบ','<p>ผู้ใช้ทั้งหมด '+s.total_users+' · ใช้งาน '+s.active_users+
+      ' · บริการทั้งหมด '+admin.services.length+'</p><p id="system-health">กำลังตรวจสุขภาพระบบ…</p>') +
+      panel('สรุปสถานะคำสั่งซื้อ',textRows(['สถานะ','จำนวน'],s.status_summary.map(x=>[labels[x.current_status],x.total]))) +
+      panel('กิจกรรมล่าสุด',textRows(['การดำเนินการ','รายการ','เวลา'],operations.audit.slice(0,5).map(x=>[x.action,x.subject,x.created])));
+  }
+  function adminUsers() {
+    return heading('จัดการผู้ใช้','ตรวจข้อมูลลูกค้า สถานะ และระดับสมาชิก') +
+      panel('ผู้ใช้',field('ค้นหาชื่อหรืออีเมล',input('user-search','type="search"')) +
+      `<div id="user-list">${userList('')}</div>`);
+  }
+  function userList(query) {
+    const users = operations.users.filter(u=>`${u.name} ${u.email}`.toLowerCase().includes(query.toLowerCase()));
+    return users.map(u => details(`${u.name} · ${u.email}`,
+      `<p>${e(u.role)} · ${money(u.balance)}</p>` + (u.role === 'admin' ? '' :
+      form('admin/user',field('ระดับสมาชิก',`<select name="membership">${operations.memberships.map(m =>
+        `<option value="${val(m.id)}" ${u.membership===m.id?'selected':''}>${val(m.label)}</option>`).join('')}</select>`) +
+        field('สถานะ',`<select name="suspended"><option value="0">ใช้งาน</option><option value="1" ${u.suspended?'selected':''}>ระงับ</option></select>`),
+        'บันทึกผู้ใช้',u.id) + textRows(['คำสั่งซื้อ','บริการ','สถานะ'],
+          admin.orders.filter(o=>o.email===u.email).map(o=>[o.id,o.service_name,labels[o.status]])) +
+        textRows(['ธุรกรรม','ยอด','เวลา'],operations.ledger.filter(l=>l.email===u.email).map(l=>[l.kind,money(l.amount),l.created]))
+      ))).join('') || empty;
+  }
+
+  function catalogAdmin() {
+    const editor = (s={}) => {
+      const description = '<textarea name="description" required maxlength="1000">'+e(s.description||'')+'</textarea>';
+      const main = [['platform','แพลตฟอร์ม',50],['category','หมวดหมู่',80],['name','ชื่อบริการ',120],['unit','หน่วย',40]];
+      const figures = [['cost','ต้นทุน (บาท)',0],['price','ราคาขาย (บาท)',0.01],['minimum','ขั้นต่ำ',1],['maximum','ขั้นสูง',1]];
+      const flags = [['active','เผยแพร่'],['refill','เติมซ้ำ'],['cancel','ยกเลิก']];
+      const textFields = main.map(([n,label,max]) => field(label,input(n,'required maxlength="'+max+'" value="'+e(s[n]||'')+'"'))).join('');
+      const numeric = figures.map(([n,label,min]) => {
+        const currency = n==='cost'||n==='price';
+        const value = currency ? (s[n]||0)/100 : s[n]||1;
+        return field(label,input(n,'type="number" '+(n==='price'?'':'required')+' min="'+min+'" step="'+(currency?'0.01':'1')+'" value="'+(n==='price'&&!s.price?'':value)+'"'));
+      }).join('');
+      const toggles = flags.map(([n,label]) => field(label,'<select name="'+n+'"><option value="0">ปิด</option><option value="1" '+(s[n]?'selected':'')+'>เปิด</option></select>')).join('');
+      const policy=field('รูปแบบราคา','<select name="pricing_mode"><option value="fixed">กำหนดเอง</option><option value="markup">ต้นทุน + Markup</option></select>') +
+        field('Markup (%)',input('markup','type="number" min="0" max="1000" step="0.01" value="0" required')) +
+        field('สถานะตรวจสอบ','<select name="review">'+['mock','review','approved'].map((value,index)=>
+          '<option '+(s.review===value?'selected':'')+' value="'+value+'">'+['จำลอง','รอตรวจสอบ','ตรวจแล้ว'][index]+'</option>').join('')+'</select>') +
+        field('เชื่อมโยง Provider Draft','<select name="external_id"><option value="">ไม่มี</option>'+operations.drafts.map(d=>
+          '<option '+(s.external_id===d.external_id?'selected':'')+' value="'+e(d.external_id)+'">'+e(d.external_id+' '+d.name)+'</option>').join('')+'</select>');
+      return form('admin/catalog','<div class="formrow">'+textFields+numeric+toggles+policy+'</div>'+field('รายละเอียด',description),'บันทึกบริการ',s.id||'');
+    };
+    return heading('จัดการบริการ','จัดการหมวดหมู่ ข้อมูลบริการ ราคาขาย และการเผยแพร่') +
+      panel('เพิ่มบริการจำลอง',details('เปิดฟอร์มเพิ่มบริการ',editor())) +
+      panel('บริการ Local',admin.services.map(s=>details('#'+s.id+' '+s.name+' · '+(s.active?'เผยแพร่':'ปิด'),editor(s))).join(''));
+  }
+  function finances() {
+    return heading('การเงินจำลอง','ยอดขายนับรายการที่สำเร็จและยังไม่ได้คืนเครดิต') +
+      `<div class="metrics">${metric('รายได้',money(admin.stats.revenue))}
+      ${metric('ต้นทุน',money(admin.stats.revenue-admin.stats.gross_profit))}
+      ${metric('กำไรขั้นต้น',money(admin.stats.gross_profit))}</div>` +
+      panel('ธุรกรรมล่าสุด',textRows(['ผู้ใช้','ประเภท','อ้างอิง','ยอด','วันที่ (UTC)'],
+        operations.ledger.map(l=>[l.email,l.kind,l.reference,money(l.amount),l.created]))) +
+      panel('ประวัติราคา',textRows(['บริการ','ราคาเดิม','ราคาใหม่','วันที่ (UTC)'],
+        operations.prices.map(p=>[p.service_id,money(p.previous),money(p.current),p.created]))) +
+      panel('คูปอง',textRows(['รหัส','ส่วนลด','สถานะ'],operations.coupons.map(c=>[c.code,`${c.discount}%`,c.active?'ใช้ได้':'ปิด'])) +
+        form('admin/coupon',field('รหัส',input('code','required maxlength="30"')) +
+          field('ส่วนลด (%)',input('discount','type="number" min="1" max="50" required')) +
+          field('สถานะ','<select name="active"><option value="1">เปิด</option><option value="0">ปิด</option></select>')));
+  }
+
+  function provider() {
+    return providerPage() +
+      panel('อนุญาตการอ่าน Provider',form('admin/settings',field('สถานะ',
+        '<select name="provider_allowed"><option value="1">อนุญาตเมื่อเปิดผ่าน environment</option><option value="0" '+
+        (operations.provider_allowed?'':'selected')+'>ระงับการอ่านจาก Local</option></select>'))) +
+      panel('Provider จำลอง',`<p>สกุลเงิน ${val(admin.mock_provider.currency)} · ยอด ${val(admin.mock_provider.balance)}</p>`) +
+      panel('รายการนำเข้าและรอรีวิว',
+        (admin.provider_configured ? button('อ่านบริการเข้า Draft','import-provider') : '<p class="muted">ยังไม่ได้เปิด 24Social Read-Only</p>') +
+        textRows(['Provider ID','ชื่อ','หมวดหมู่','เวลานำเข้า'],operations.drafts.map(d=>[d.external_id,d.name,d.category,d.imported]))) +
+      panel('ประวัติการเชื่อมต่อ',textRows(['Action','ผล','เวลา (UTC)'],operations.sync.map(x=>[x.action,x.outcome,x.created])));
+  }
+
+  function system() {
+    const publish = (kind,title) => panel(title,form(`admin/${kind}`,field('หัวข้อ',input('title','required maxlength="120"')) +
+      field('เนื้อหา','<textarea name="message" required maxlength="2000"></textarea>'),'เผยแพร่'));
+    return heading('จัดการระบบ','คำร้อง ประกาศ และบันทึกกิจกรรม') +
+      panel('คำร้อง',operations.tickets.map(t=>details(`#${t.id} ${t.subject}`,
+        `<p>${val(t.message)}</p>` + (t.status==='open' ? form('admin/ticket',
+          field('คำตอบ','<textarea name="reply" required maxlength="2000"></textarea>'),'ตอบและปิดคำร้อง',t.id) : val(t.reply)))).join('') || empty) +
+      publish('announcement','ประกาศ') + publish('faq','คำถามที่พบบ่อย') +
+      panel('บทบาทและสิทธิ์',textRows(['บทบาท','สิทธิ์'],operations.roles.map(item=>[item.name,item.scope]))) +
+      panel('สำรอง SQLite',form('admin/backup','','สำรองฐานข้อมูล')) +
+      panel('Audit log',textRows(['ผู้ดำเนินการ','การดำเนินการ','รายการ','เวลา (UTC)'],
+        operations.audit.map(a=>[a.actor_id,a.action,a.subject,a.created])));
+  }
+
+  async function orderDialogView(orderId) {
+    const {order:o,events,refills} = await api(`order-detail?id=${encodeURIComponent(orderId)}`);
+    const isAdmin = user.role==='admin';
+    const commands = [];
+    if (o.status==='pending' && o.cancel) commands.push(button('ยกเลิกและคืนเครดิต','cancel-order',o.id));
+    if (o.status==='completed' && !o.refunded) {
+      if (o.refill && !refills.length) commands.push(button('ขอเติมซ้ำ','refill',o.id));
+      if (isAdmin && refills[0]?.status==='pending') commands.push(button('จำลองเติมซ้ำสำเร็จ','complete-refill',o.id));
+      if (isAdmin) commands.push(button('คืนเครดิตทดลอง','refund',o.id));
+    }
+    if (isAdmin && ['pending','processing'].includes(o.status))
+      commands.push(`<button class="btn small" data-portal="advance-order" data-value="${o.id}" data-status="${e(o.status)}">อัปเดตสถานะ</button>`);
+    dialog(`<h2>คำสั่งซื้อ #${o.id}</h2><p>${val(o.service_name)}</p><p class="breakable">${val(o.target)}</p>
+      <p>${val(labels[o.refunded?'refunded':o.status])} · ${money(o.total)} · จำนวน ${o.quantity}</p>
+      ${textRows(['สถานะ','เวลา (UTC)'],events.map(x=>[labels[x.status],x.created]))}
+      ${refills.length?`<p>เติมซ้ำ: ${val(labels[refills[0].status])}</p>`:''}
+      <div class="actions">${commands.join('')}<button class="btn secondary small" data-action="close">ปิด</button></div>`);
+  }
+
+  function view() {
+    if (customer) {
+      const views={home,services:catalogPage,'new-order':orderPageView,bulk:orderPageView,orders:orderHistory,
+        wallet:credits,profile,membership,support};
+      return views[page]?.();
+    }
+    if (operations) {
+      const views={home:adminDashboard,'admin-services':catalogAdmin,'admin-orders':orderHistory,users:adminUsers,finances,provider,system,profile};
+      return views[page]?.();
+    }
+  }
+
+  function bind() {
+    const root = document.querySelector('#catalog-filters, #mock-order-form');
+    if (root) renderFilters(root);
+    const health=document.querySelector('#system-health');
+    if (health) api('health').then(result=>health.textContent='สถานะระบบ: '+result.status)
+      .catch(()=>health.textContent='ตรวจสุขภาพระบบไม่ได้');
+  }
+
+  document.addEventListener('input', event => {
+    const el = event.target;
+    if (el.name === 'order-filter') {
+      orderFilter = el.value; orderPage = 0;
+      const isAdmin = user.role==='admin';
+      document.querySelector('#order-results').innerHTML=history(isAdmin?admin.orders:orders,isAdmin);
+    }
+    if (el.name === 'user-search') document.querySelector('#user-list').innerHTML=userList(el.value);
+    const root = el.closest('#catalog-filters,#mock-order-form');
+    if (!root) return;
+    if (['platform','category','search'].includes(el.name)) renderFilters(root);
+    else if (root.id==='mock-order-form') updatePreview(root);
+  });
+  document.addEventListener('click', async event => {
+    const button = event.target.closest('button[data-portal], button[data-action="topup"],button[data-page]');
+    if (!button || busy || !user) return;
+    if (button.dataset.page) {
+      if (detailRoutes.includes(button.dataset.page)) { orderFilter=''; orderPage=0; }
+      if (page !== button.dataset.page) ++quoteSequence;
+      return;
+    }
+    event.stopImmediatePropagation();
+    const {portal:action,value}=button.dataset;
+    if (button.dataset.action==='topup') {
+      dialog(`<h2>เติมเครดิตทดลอง</h2>${form('payment',field('ช่องทางจำลอง',
+        '<select name="channel"><option value="demo-transfer">โอนจำลอง</option><option value="demo-wallet">กระเป๋าจำลอง</option></select>') +
+        field('จำนวนบาท',input('amount','type="number" min="1" max="10000" step="0.01" required value="100"')),
+        'ยืนยันการเติมเครดิต',id())}<button class="textbtn" data-action="close">ปิด</button>`);
+      return;
+    }
+    if (action==='pick') { openOrder=value; page='new-order'; render(); return; }
+    if (action==='paginate') {
+      orderPage=Number(value);
+      const isAdmin=user.role==='admin';
+      document.querySelector('#order-results').innerHTML=history(isAdmin?admin.orders:orders,isAdmin);
+      return;
+    }
+    busy=true; button.disabled=true;
+    try {
+      if (action==='detail') await orderDialogView(Number(value));
+      else if (action==='import-provider') {
+        await api('admin/provider',{action:'services', import_drafts:true}); await refresh(); toast('บันทึก Draft แล้ว');
+      } else {
+        if (['cancel-order','refund'].includes(action) && !confirm('ยืนยันการคืนเครดิตทดลอง?')) return;
+        if (action==='advance-order') await api('admin/advance',{order_id:Number(value),expected_status:button.dataset.status});
+        else await api('order-action',{order_id:Number(value),action:action==='cancel-order'?'cancel':action});
+        await refresh(); toast('อัปเดตคำสั่งซื้อแล้ว');
+      }
+    } catch(error) { toast(error.message); }
+    finally { busy=false; button.disabled=false; }
+  }, true);
+
+  document.addEventListener('submit', async event => {
+    const root=event.target;
+    if (!root.matches('#mock-order-form, form[data-portal-form]')) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    if (busy) return;
+    busy=true;
+    const submit=root.querySelector('button[type=submit]');
+    const errorNode=root.querySelector('.error');
+    submit.disabled=true;
+    errorNode.textContent='';
+    try {
+      if (root.id==='mock-order-form') {
+        const list=targets(root);
+        const data=payload(root);
+        const quote=await api('quote',data);
+        const total=quote.total*list.length;
+        if (!confirm(`ยืนยันคำสั่งซื้อจำลอง ${list.length} รายการ ยอด ${money(total)}?`)) return;
+        const response=await api('mock-orders',{...data,targets:list,request_id:root.dataset.request,expected_total:total});
+        page='orders'; orderFilter=''; orderPage=0;
+        await refresh(); toast(`สร้างคำสั่งซื้อ ${response.orders.map(x=>'#'+x).join(', ')} แล้ว`);
+        return;
+      }
+      const route=root.dataset.portalForm;
+      const data=Object.fromEntries(new FormData(root));
+      for (const key of ['suspended','discount','active','provider_allowed']) if (key in data) data[key]=Number(data[key]);
+      if (route==='admin/catalog') {
+        for (const key of ['minimum','maximum','refill','cancel']) data[key]=Number(data[key]);
+        for (const key of ['cost','price','markup']) data[key]=Math.round(Number(data[key])*100);
+        if (root.dataset.key) data.id=Number(root.dataset.key);
+      }
+      if (route==='payment') {
+        data.amount=Math.round(Number(data.amount)*100); data.request_id=root.dataset.key;
+      }
+      if (['admin/user','admin/ticket'].includes(route)) data.id=Number(root.dataset.key);
+      const saved = await api(route,data);
+      if (route==='password') {
+        user=null; authMode='login'; auth(); toast('เปลี่ยนรหัสผ่านแล้ว กรุณาเข้าสู่ระบบอีกครั้ง'); return;
+      }
+      user=(await api('me')).user;
+      await refresh();
+      toast(saved.backup ? 'สำรองแล้ว: '+saved.backup : 'บันทึกแล้ว');
+    } catch(error) { errorNode.textContent=error.message; }
+    finally { busy=false; if (root.isConnected) submit.disabled=false; }
+  }, true);
+  return {load, view, bind};
+})();

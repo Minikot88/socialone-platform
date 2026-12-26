@@ -1,0 +1,151 @@
+{
+  "assignments": [],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "protected",
+    "review": {
+      "accepted": true,
+      "evidence": [
+        "reports/private/agents/socialone-affiliate-error-state-a24-review-r4.json",
+        "reports/private/agents/socialone-affiliate-error-state-parent-verification-r4.json"
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "3b95aeaf-49bf-4e31-b0dd-5eea15ff487f",
+        "basis": "Material Affiliate error-state change fixes customer-facing common 404 and false zero-inventory display; fresh 279-test regression and live 18015 Browser observation are new evidence.",
+        "basis_sha256": "8eb420d6281526637303ea3ad51d13448deae574189b272d35f8296808031b37",
+        "candidate_sha256": "366fb3ad8162a3a436e65c975cbf7859cfbfac375b1e653c6ef7c6a617df7d7b",
+        "evidence": [
+          "reports/private/agents/socialone-affiliate-error-state-a24-review-r4.json",
+          "reports/private/agents/socialone-affiliate-error-state-parent-verification-r4.json"
+        ],
+        "outcome": "accept",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": null,
+      "target": 1,
+      "used": 1
+    },
+    "review_exhausted": false,
+    "review_policy": "protected-review/1.1.0",
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "software",
+    "assurance_level": "protected",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "solo",
+    "fallback": null,
+    "reason": "Bounded local frontend bug fix; protected review required for material candidate evidence",
+    "reason_codes": [
+      "parent_implementation",
+      "local_only",
+      "protected-review/1.1.0"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      "reports/private/agents/socialone-affiliate-error-state-candidate-r4.json",
+      "reports/private/agents/socialone-affiliate-error-state-parent-verification-r4.json"
+    ],
+    "review": [
+      "reports/private/agents/socialone-affiliate-error-state-a24-review-r4.json",
+      "reports/private/agents/socialone-affiliate-error-state-parent-verification-r4.json"
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-11T16:23:12.862038+00:00",
+    "mode": "solo",
+    "revision": 6,
+    "state": "complete",
+    "updated_at": "2026-12-11T16:31:36Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "c40a3eee-2c5c-4e14-bde7-9460d0ec5d65"
+  },
+  "parent_proof": {
+    "evidence": [
+      "reports/private/agents/socialone-affiliate-error-state-candidate-r4.json",
+      "reports/private/agents/socialone-affiliate-error-state-parent-verification-r4.json"
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "A catalog API 404 shows localized Affiliate catalog error, not generic page-not-found copy.",
+      "A valid empty successful catalog still shows verified-offers empty state.",
+      "Both gear and membership markets behave consistently.",
+      "Focused tests plus frontend lint/typecheck/build pass.",
+      "Fresh candidate manifest and independent review evidence recorded; Full Local remains appropriately partial."
+    ],
+    "approval_boundary": "local source and isolated frontend QA only; no external or financial actions",
+    "authority_sources": [
+      "AGENTS.md",
+      "SOCIALONE_MASTER_V4.md",
+      "TASK_REGISTER.md",
+      "frontend/src/pages/AffiliateMarketplace.vue",
+      "frontend/tests/affiliate-marketplace.test.ts"
+    ],
+    "constraints": [
+      "Local-only frontend correction; preserve API contracts, production boundaries, no fake offers or prices.",
+      "18014 and port 8000 are out of scope; no API/DB/payment/provider access.",
+      "Do not change Master V4, Task Register task IDs or denominator."
+    ],
+    "goal": "Fix misleading Affiliate catalog API error copy while preserving valid empty-market state",
+    "in_scope": [
+      "frontend/src/pages/AffiliateMarketplace.vue",
+      "frontend/tests/affiliate-marketplace.test.ts",
+      "reports/private/agents affiliate error-state evidence"
+    ],
+    "intent": {
+      "constraints": [
+        "Local-only frontend correction; preserve API contracts, production boundaries, no fake offers or prices.",
+        "18014 and port 8000 are out of scope; no API/DB/payment/provider access.",
+        "Do not change Master V4, Task Register task IDs or denominator."
+      ],
+      "goal": "Fix misleading Affiliate catalog API error copy while preserving valid empty-market state"
+    },
+    "out_of_scope": [
+      "Database/backend/provider/secret changes",
+      "Production, 18014, 8000, Final Master",
+      "Task register denominator or Master changes"
+    ],
+    "privacy_class": "internal",
+    "routing": {
+      "agent_role": "parent_implementer",
+      "capabilities": [
+        "frontend_bugfix",
+        "regression_testing",
+        "browser_verification"
+      ],
+      "classification": "software_engineering",
+      "risk": "local_storefront_error_handling",
+      "workflow": [
+        "test",
+        "implement",
+        "verify",
+        "review"
+      ]
+    }
+  }
+}

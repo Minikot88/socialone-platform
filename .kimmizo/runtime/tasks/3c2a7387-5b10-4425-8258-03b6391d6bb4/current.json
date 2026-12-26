@@ -1,0 +1,185 @@
+{
+  "assignments": [
+    {
+      "backend": "socialone_24_acceptance independent read-only candidate review",
+      "focused_verification": [
+        "Recompute exact r22 canonical digest and all source/evidence hashes.",
+        "Review FAQ data/visible HTML/schema parity across 14 locales and publication/noindex/canonical gates.",
+        "Verify test/build claims and confirm remaining QA/Main/full acceptance blockers are not overstated."
+      ],
+      "functional_role": "review",
+      "owner": "vera",
+      "ownership": {
+        "mode": "bounded",
+        "paths": [
+          "reports\\private\\delta19-integrated-source-1213\\candidate-r22.json",
+          "reports\\private\\delta19-integrated-source-1213\\parent-verification-r22.json",
+          "reports\\private\\delta19-integrated-source-1213\\review-basis-r22.json",
+          "reports\\private\\delta19-integrated-source-1213\\review-packet-r22.md",
+          "reports/private/aff14-faq-1213",
+          "frontend/ssr-server.mjs",
+          "frontend/src/pages/AffiliateMarketplace.vue",
+          "frontend/src/locales/*/affiliateMarketplace.json",
+          "frontend/tests/affiliate-ssr-faq.test.ts",
+          "frontend/tests/affiliate-marketplace.test.ts"
+        ]
+      },
+      "runtime_evidence": "unverified",
+      "sandbox_mode": "read-only"
+    }
+  ],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "protected",
+    "review": {
+      "accepted": false,
+      "evidence": [
+        "reports/private/delta19-integrated-source-1213/a24-verdict-r22.json"
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "db90027b-3a4b-4760-b05a-bf2818635b40",
+        "basis": "A17 implemented visible source-backed Affiliate FAQs across 14 locales and SSR structured metadata on existing Gear/Membership collections; full local frontend regressions and canonical status docs were updated. Independently recompute r22 digest and all 9,069 source/1,442 evidence hashes; inspect A17 FAQ content, exact HTML-to-JSON-LD parity, eligibility/noindex/canonical gates, selector adjustment and full frontend/build receipts; verify disclosure that QA lock and Main stale PWA remain unresolved.",
+        "basis_sha256": "cff599b17fbda223dc47965f8310569d201fb8d3db791392ddbb973262fee7d8",
+        "call_number": 1,
+        "candidate_sha256": "fe6e1e2d775a1a57563af3b1fe17f82c31c63557507b572865d03c5cc1c3e4f7",
+        "evidence": [
+          "reports/private/delta19-integrated-source-1213/a24-verdict-r22.json"
+        ],
+        "outcome": "fix-first",
+        "policy_version": "protected-review/1.1.0",
+        "reservation_state": "closed",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": null,
+      "target": 1,
+      "used": 1
+    },
+    "review_exhausted": false,
+    "review_policy": "protected-review/1.1.0",
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "software",
+    "assurance_level": "protected",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "solo-reviewed",
+    "fallback": null,
+    "reason": "Owner explicitly requested integrated A24 acceptance; r22 adds material Affiliate SSR FAQ/source/test changes after r21.",
+    "reason_codes": [
+      "explicit_user_request",
+      "fresh_integrated_candidate",
+      "material_new_evidence",
+      "material_new_runtime_evidence",
+      "material_source_change",
+      "protected-review/1.1.0"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      "reports/private/delta19-integrated-source-1213/candidate-r22.json SHA256 ea926db07d5a297f78c0d9b22c300b40a16c673010430e10aced8664eb7b1720",
+      "reports/private/delta19-integrated-source-1213/parent-verification-r22.json SHA256 6a095eb8915ffaa0bc5dc84607e00c8fbb4a19005134d9e66385cf3b4e6aa528",
+      "reports/private/delta19-integrated-source-1213/review-packet-r22.md SHA256 0bef19600bfae35b429d9f397084ffa8c8ca8104d9c6a589deff9b6f2290e8d7"
+    ],
+    "review": [
+      "reports/private/delta19-integrated-source-1213/a24-verdict-r22.json"
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-13T06:05:46Z",
+    "mode": "solo-reviewed",
+    "revision": 6,
+    "state": "in_progress",
+    "updated_at": "2026-12-13T06:24:25Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "3c2a7387-5b10-4425-8258-03b6391d6bb4"
+  },
+  "parent_proof": {
+    "evidence": [
+      "reports/private/delta19-integrated-source-1213/candidate-r22.json SHA256 ea926db07d5a297f78c0d9b22c300b40a16c673010430e10aced8664eb7b1720",
+      "reports/private/delta19-integrated-source-1213/parent-verification-r22.json SHA256 6a095eb8915ffaa0bc5dc84607e00c8fbb4a19005134d9e66385cf3b4e6aa528",
+      "reports/private/delta19-integrated-source-1213/review-packet-r22.md SHA256 0bef19600bfae35b429d9f397084ffa8c8ca8104d9c6a589deff9b6f2290e8d7"
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "Canonical digest and every mapped source/evidence hash match",
+      "Localized visible FAQ matches eligible SSR JSON-LD",
+      "Publication/noindex/canonical/query/detail gates and regressions are accurate",
+      "QA/Main blockers and AFF-14 partial scope remain explicit"
+    ],
+    "approval_boundary": "Owner authorized read-only A24 review; no runtime/database write or external action",
+    "authority_sources": [
+      "AGENTS.md",
+      "TASK_REGISTER.md",
+      "Owner consolidated SocialOne Master Execution prompt",
+      "protected-review/1.1.0"
+    ],
+    "constraints": [
+      "Independent read-only review only",
+      "Preserve all prior attempts and verdicts",
+      "Bind verdict to exact r22 SHA and reserved attempt",
+      "Do not infer Full Local acceptance from source-only tests"
+    ],
+    "goal": "Independent A24 acceptance of SocialOne integrated candidate r22",
+    "in_scope": [
+      "Exact r22 candidate/evidence integrity",
+      "AFF-14 localized FAQ and SSR metadata update",
+      "Relevant full frontend test/build evidence",
+      "Status snapshots and acceptance scope limits"
+    ],
+    "intent": {
+      "constraints": [
+        "Independent read-only review only",
+        "Preserve all prior attempts and verdicts",
+        "Bind verdict to exact r22 SHA and reserved attempt",
+        "Do not infer Full Local acceptance from source-only tests"
+      ],
+      "goal": "Independent A24 acceptance of SocialOne integrated candidate r22"
+    },
+    "out_of_scope": [
+      "QA Browser/write rerun",
+      "Main/rollback mutation, restart, Docker or cutover",
+      "Provider/payment calls",
+      "Public indexing submission",
+      "SocialOne requirement closure"
+    ],
+    "privacy_class": "internal",
+    "routing": {
+      "agent_role": "orchestrator",
+      "capabilities": [
+        "source_review",
+        "security_review",
+        "test_and_build_review"
+      ],
+      "classification": "software_engineering",
+      "risk": "integrated_local_acceptance",
+      "workflow": [
+        "verify_frozen_candidate",
+        "independent_runtime_review"
+      ]
+    }
+  }
+}

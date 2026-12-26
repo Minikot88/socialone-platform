@@ -1,0 +1,1 @@
+var e=`ナレッジベース`,t=`ゲームガイド`,n=`お支払いガイド`,r=`質問やガイドを検索`,i=`一致する回答がありません`,a={"002":`ヘルプセンター`,"003":`手順`,"006":`その他の記事`,"007":`サポートに問い合わせる`,knowledge:e,gameGuides:t,paymentGuides:n,search:r,noResults:i};export{a as default,t as gameGuides,e as knowledge,i as noResults,n as paymentGuides,r as search};

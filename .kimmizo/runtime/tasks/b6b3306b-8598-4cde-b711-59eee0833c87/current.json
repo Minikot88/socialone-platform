@@ -1,0 +1,265 @@
+{
+  "assignments": [
+    {
+      "backend": "gpt-6.2-sol",
+      "focused_verification": [
+        "Verify candidate SHA-256 against every manifest path.",
+        "Compare current Browser screenshot at desktop and mobile sizes to approved reference 05/02.",
+        "Report API/DB NOT_VERIFIED; do not infer from Vite-only 404."
+      ],
+      "functional_role": "review",
+      "owner": "vera",
+      "ownership": {
+        "mode": "bounded",
+        "paths": [
+          "backend/app/api/v1/game_accounts.py",
+          "backend/migrations/versions/0021_game_account_listings.py",
+          "backend/tests/test_game_accounts_classifieds.py",
+          "backend/app/main.py",
+          "backend/app/database/connection.py",
+          "frontend/src/pages/GameAccounts.vue",
+          "frontend/src/services/game-accounts.ts",
+          "frontend/tests/game-accounts.test.ts",
+          "frontend/src/locales/ar/common.json",
+          "frontend/src/locales/de/common.json",
+          "frontend/src/locales/en/common.json",
+          "frontend/src/locales/es/common.json",
+          "frontend/src/locales/fr/common.json",
+          "frontend/src/locales/id/common.json",
+          "frontend/src/locales/ja/common.json",
+          "frontend/src/locales/ko/common.json",
+          "frontend/src/locales/ms/common.json",
+          "frontend/src/locales/pt/common.json",
+          "frontend/src/locales/th/common.json",
+          "frontend/src/locales/vi/common.json",
+          "frontend/src/locales/zh-hans/common.json",
+          "frontend/src/locales/zh-hant/common.json"
+        ]
+      },
+      "runtime_evidence": "configured",
+      "sandbox_mode": "read-only"
+    }
+  ],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "protected",
+    "review": {
+      "accepted": true,
+      "evidence": [
+        "reports/private/agents/game-accounts-classifieds-a24-review.json#sha256=762408a62505d1c072fe9489fa38aa34e905f4b0bbe5c749062e35b2aff103c8",
+        "A24 independent read-only verdict FIX-FIRST for exact reserved candidate SHA-256 cc016de72f77c68d6c3f36c4aafb66765e45cf781dd68ff98d3cd392d12fa2c1",
+        "reports/private/agents/game-accounts-classifieds-a24-review-r4.json#sha256=a81db7c360466e77082cc5c26f614631093f32fd54412859c7f7e6653a808041",
+        "A24 exact r4 verdict FIX-FIRST; candidate preserved",
+        "reports/private/agents/game-accounts-classifieds-a24-review-r5.json#sha256=b11d2df8f39b78b4d620412251ab84286d19affc05d20a4eedb2704a4d04df38",
+        "A24 R5 exact-candidate verdict FIX-FIRST; candidate preserved",
+        "reports/private/agents/game-accounts-classifieds-a24-review-r6.json#sha256=dbbcb2db77b2f6e9db77cc9e76ac272e9b86e573feb4db7eaaeb9245c0ecf231",
+        "A24 ACCEPT exact source candidate; API/PostgreSQL and strict content visual acceptance remain separately PARTIAL."
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "ab3fd211-e323-43f9-b264-de13667001b3",
+        "basis": "Material new Game Accounts backend/schema/public storefront and 14-locale candidate after prior A24 acceptance covered only the five-market navigation UI; new exact-candidate evidence includes 267 frontend tests, 195 backend tests, 8 focused classified tests, A19 security review, 14-locale parity, and fresh desktop/mobile Browser observation. Independent visual comparison to approved reference 05 and content reference 02 is required; API and PostgreSQL remain unavailable and must be reported NOT_VERIFIED.",
+        "basis_sha256": "25014843bc44b67fe82b3b0c6a9208fb99b93f36204bb4e8748c72db438bf248",
+        "candidate_sha256": "cc016de72f77c68d6c3f36c4aafb66765e45cf781dd68ff98d3cd392d12fa2c1",
+        "evidence": [
+          "reports/private/agents/game-accounts-classifieds-a24-review.json#sha256=762408a62505d1c072fe9489fa38aa34e905f4b0bbe5c749062e35b2aff103c8",
+          "A24 independent read-only verdict FIX-FIRST for exact reserved candidate SHA-256 cc016de72f77c68d6c3f36c4aafb66765e45cf781dd68ff98d3cd392d12fa2c1"
+        ],
+        "outcome": "fix-first",
+        "state": "closed"
+      },
+      {
+        "attempt_id": "7a14e923-0b87-40bf-a8cb-d00d078ba73c",
+        "basis": "Material source candidate changed after the prior A24 FIX-FIRST: corrected listing currency display and explicit currency filters; added server-side keyword search and pagination; aligned image-rights input validation with migration constraints; applied active consent/contact eligibility before both count and page queries; aligned Python/SQL contact URL host/port/path rules. Parent evidence is a full 268-test frontend suite, 198 backend passes/155 environment skips, 11 focused classifieds passes, lint/typecheck/client+SSR builds/Ruff/py_compile and 14-locale parity. A19 final read-only review found no blocker in this source scope; it disclosed that currency remains uppercase three-letter validated without an authoritative ISO code source. Independently verify this exact 22-file candidate aggregate and compare the current Browser desktop/mobile UI directly to approved references 05 and 02. Browser runs on Vite-only port 18015; API/PostgreSQL and actual listings/art remain unavailable and must be reported NOT_VERIFIED/PARTIAL.",
+        "basis_sha256": "a51516fa12c5820bf3aac7d10463223ca6d0dabea40aac983499005b18fd5794",
+        "candidate_sha256": "49c25d04642e53d487fca7cd2522df24ec8aa75bc2aa12cc3fd409992c8634cc",
+        "evidence": [
+          "reports/private/agents/game-accounts-classifieds-a24-review-r4.json#sha256=a81db7c360466e77082cc5c26f614631093f32fd54412859c7f7e6653a808041",
+          "A24 exact r4 verdict FIX-FIRST; candidate preserved"
+        ],
+        "outcome": "fix-first",
+        "state": "closed"
+      },
+      {
+        "attempt_id": "4e33ac9a-cdc3-46a3-8b2e-b3edb371ab24",
+        "basis": "Material source candidate changed after A24 R4 FIX-FIRST: frontend now freezes the submitted filter snapshot for pagination, guards overlapping requests against stale responses, and consumes available_currencies from an unpaginated API projection of all eligible published listings. API metadata includes currency codes only and uses the same public consent/contact/live-game eligibility predicates as list/count. Parent evidence: 271 frontend tests; 199 backend passes/155 skipped; 12 focused classifieds passes; lint/typecheck/client+SSR builds/Ruff/py_compile; 14-locale parity. A19 r5 source review found no new blocker. Independently verify exact 22-file aggregate and compare current Browser desktop/mobile render to approved references 05 and 02. Local 18015 is Vite-only; API/PostgreSQL runtime and actual listings/art remain unavailable and must be reported NOT_VERIFIED/PARTIAL.",
+        "basis_sha256": "25728658b72d3ea742436abf2100024d0dcffc278dd153e5630170f15eeb9c91",
+        "candidate_sha256": "2a31b2692f46fe70d18a3bb667ddc7484701b0e533caed36acdf9bbd6f8fdd42",
+        "evidence": [
+          "reports/private/agents/game-accounts-classifieds-a24-review-r5.json#sha256=b11d2df8f39b78b4d620412251ab84286d19affc05d20a4eedb2704a4d04df38",
+          "A24 R5 exact-candidate verdict FIX-FIRST; candidate preserved"
+        ],
+        "outcome": "fix-first",
+        "state": "closed"
+      },
+      {
+        "attempt_id": "bf4aee52-70e2-485f-98d5-1139388db100",
+        "basis": "Material frontend candidate change after A24 R5 FIX-FIRST: store exact last failed request snapshot and Retry now resends the identical filters and page; regression test simulates page-2 failure and equality of retry query. R5 fixes for submitted-filter snapshot, stale response protection and live eligible currency metadata remain. Full evidence: 272 frontend tests, lint/typecheck/client+SSR; backend unchanged since 199 passed/155 skipped, 12 focused, Ruff/py_compile; 14-locale parity; A19 R5 found no metadata privacy blocker. Independently recompute exact 22-file aggregate and compare current Browser desktop/mobile visuals to approved refs 05 and 02. Port 18015 remains Vite-only, so API/Postgres and real listing assets stay NOT_VERIFIED/PARTIAL.",
+        "basis_sha256": "61bafadf4e28213ab899468a63a8852bde71e517e54caca6b4fa0be79c692a82",
+        "candidate_sha256": "17a61a8a01efa220f02048f3ea6036f694f867aca5c31e1b22d479393e28f783",
+        "evidence": [
+          "reports/private/agents/game-accounts-classifieds-a24-review-r6.json#sha256=dbbcb2db77b2f6e9db77cc9e76ac272e9b86e573feb4db7eaaeb9245c0ecf231",
+          "A24 ACCEPT exact source candidate; API/PostgreSQL and strict content visual acceptance remain separately PARTIAL."
+        ],
+        "outcome": "accept",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": null,
+      "target": 1,
+      "used": 4
+    },
+    "review_exhausted": false,
+    "review_policy": "protected-review/1.1.0",
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "software",
+    "assurance_level": "protected",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "solo-reviewed",
+    "fallback": null,
+    "reason": "Material integrated classified-market candidate requires one independent exact-hash UI/source review.",
+    "reason_codes": [
+      "owner-authorized-native-A24",
+      "material-candidate-change",
+      "protected-review/1.1.0",
+      "A24-approved-reference-visual-comparison"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      "reports/private/agents/game-accounts-classifieds-final-candidate-manifest.json#candidate-sha256=cc016de72f77c68d6c3f36c4aafb66765e45cf781dd68ff98d3cd392d12fa2c1",
+      "reports/private/agents/game-accounts-classifieds-parent-verification.json#sha256=e4bdf93c306b7a61fb73bd3e1bf177be9f4a8c834f5e9598ebb7a441e44457bc",
+      "data/game-accounts-frontend-regression.log (267 passed)",
+      "data/game-accounts-backend-regression-final.log (195 passed, 155 skipped)",
+      "data/game-accounts-focused-tests.log (8 passed)",
+      "data/game-accounts-locale-check.log (13 keys × 14 locales)",
+      "data/game-accounts-ruff.log (PASS)",
+      "data/game-accounts-router-registration.log (10 routes)",
+      "data/game-accounts-alembic-offline-check.log (offline only; not applied)",
+      "Browser: 18015 Vite-only visual check at 1440x900 and configured 390x844; API unavailable, layout evidence only",
+      "reports/private/agents/game-accounts-classifieds-candidate-2026-12-11-r4.json#sha256=4aab5e5ceabf9d2378078fc37e45d044edab2df67b4a89f245f5fd719c1fb222",
+      "reports/private/agents/game-accounts-classifieds-parent-verification-2026-12-11-r4.json#sha256=91794cbbc85d9c52f725e93027cad120da4473a274705f2738db2dff12ddfd06",
+      "reports/private/agents/game-accounts-classifieds-a19-review-2026-12-11-r4.json#sha256=012a98ba304c804e5791b34ea12d13eda67f40a28af09792f5b539becb69b425",
+      "reports/private/agents/game-accounts-classifieds-candidate-2026-12-11-r5.json#sha256=4412f71e7071b6cdb70141e22036985967f02091381e98221868a19fb2e15fab",
+      "reports/private/agents/game-accounts-classifieds-parent-verification-2026-12-11-r5.json#sha256=6cb05b85743b53731343161335f53044634a355c70411d8c6c9005284049db36",
+      "reports/private/agents/game-accounts-classifieds-a19-review-2026-12-11-r5.json#sha256=06ea0469e30a56bfa6a7bd3edd89bedad409709e11efda0bbd84b0dff6533ea8",
+      "reports/private/agents/game-accounts-classifieds-candidate-2026-12-11-r6.json#sha256=676e4d6a29df2a2db69b2ff717cf6ba6b9e129a28611e9246bb0976169ae3135",
+      "reports/private/agents/game-accounts-classifieds-parent-verification-2026-12-11-r6.json#sha256=d8a27e8b424b66b809ee65f6bbbe0f39c7b09c10b21cbf816fea81c73160a9ea",
+      "272 frontend tests + Retry exact snapshot failure regression passed"
+    ],
+    "review": [
+      "reports/private/agents/game-accounts-classifieds-a24-review.json#sha256=762408a62505d1c072fe9489fa38aa34e905f4b0bbe5c749062e35b2aff103c8",
+      "A24 independent read-only verdict FIX-FIRST for exact reserved candidate SHA-256 cc016de72f77c68d6c3f36c4aafb66765e45cf781dd68ff98d3cd392d12fa2c1",
+      "reports/private/agents/game-accounts-classifieds-a24-review-r4.json#sha256=a81db7c360466e77082cc5c26f614631093f32fd54412859c7f7e6653a808041",
+      "A24 exact r4 verdict FIX-FIRST; candidate preserved",
+      "reports/private/agents/game-accounts-classifieds-a24-review-r5.json#sha256=b11d2df8f39b78b4d620412251ab84286d19affc05d20a4eedb2704a4d04df38",
+      "A24 R5 exact-candidate verdict FIX-FIRST; candidate preserved",
+      "reports/private/agents/game-accounts-classifieds-a24-review-r6.json#sha256=dbbcb2db77b2f6e9db77cc9e76ac272e9b86e573feb4db7eaaeb9245c0ecf231",
+      "A24 ACCEPT exact source candidate; API/PostgreSQL and strict content visual acceptance remain separately PARTIAL."
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-11T13:55:09Z",
+    "mode": "solo-reviewed",
+    "revision": 21,
+    "state": "complete",
+    "updated_at": "2026-12-11T14:39:08Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "b6b3306b-8598-4cde-b711-59eee0833c87"
+  },
+  "parent_proof": {
+    "evidence": [
+      "reports/private/agents/game-accounts-classifieds-candidate-2026-12-11-r6.json#sha256=676e4d6a29df2a2db69b2ff717cf6ba6b9e129a28611e9246bb0976169ae3135",
+      "reports/private/agents/game-accounts-classifieds-parent-verification-2026-12-11-r6.json#sha256=d8a27e8b424b66b809ee65f6bbbe0f39c7b09c10b21cbf816fea81c73160a9ea",
+      "272 frontend tests + Retry exact snapshot failure regression passed"
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "A24 reviews the frozen candidate manifest and exact candidate SHA.",
+      "Browser comparison covers desktop and mobile directly against approved reference 05/02; screenshot evidence and deviations are recorded.",
+      "No UI/API security, SEO, rights, or runtime PASS is claimed without matching evidence.",
+      "Verdict uses ACCEPT, FIX-FIRST, or RETHINK; overall Full Local stays PARTIAL while API/DB and other release gates are unverified."
+    ],
+    "approval_boundary": "Local read-only candidate inspection and browser visualization only; no external action is authorized.",
+    "authority_sources": [
+      "AGENTS.md",
+      "SOCIALONE_MASTER_V4.md",
+      "TASK_REGISTER.md",
+      "PROJECT_STATUS.md",
+      "V4_EXECUTION_REPORT.md",
+      "SOCIALONE_APPROVED_VISUAL_REFERENCE/README.md",
+      "reports/private/agents/game-accounts-classifieds-final-candidate-manifest.json"
+    ],
+    "constraints": [
+      "Read only; no code edits or shared file changes.",
+      "Review exact frozen candidate SHA and manifest; preserve all existing task IDs and denominators.",
+      "Compare actual current desktop/mobile Browser render directly to approved references 05 and 02; reference 00 is rejected baseline only.",
+      "Separate Vite-only visual evidence from API/PostgreSQL runtime behavior; API/DB is unavailable and must remain NOT_VERIFIED.",
+      "No fake listings, seller contacts, prices, images, credentials, checkout, payments, delivery, or account transfers.",
+      "Do not access 18014, apply migration, access secrets, call providers, run transactions, touch production, deploy, or release 8000/Final Master."
+    ],
+    "goal": "Independent A24 visual and source acceptance of frozen Game Account classifieds candidate",
+    "in_scope": [
+      "Read-only assessment of all paths and SHA-256 entries in the exact candidate manifest.",
+      "A24 direct desktop/mobile Browser comparison of Game Accounts page against approved reference 05 and actual game/content standard 02.",
+      "Assess source, migration SQL, public API projection, contact/image validators, consent/review controls, locale keys, and test evidence.",
+      "Return verdict bound to exact candidate SHA and separate visual/source/API-runtime/Full Local status."
+    ],
+    "intent": {
+      "constraints": [
+        "Read only; no code edits or shared file changes.",
+        "Review exact frozen candidate SHA and manifest; preserve all existing task IDs and denominators.",
+        "Compare actual current desktop/mobile Browser render directly to approved references 05 and 02; reference 00 is rejected baseline only.",
+        "Separate Vite-only visual evidence from API/PostgreSQL runtime behavior; API/DB is unavailable and must remain NOT_VERIFIED.",
+        "No fake listings, seller contacts, prices, images, credentials, checkout, payments, delivery, or account transfers.",
+        "Do not access 18014, apply migration, access secrets, call providers, run transactions, touch production, deploy, or release 8000/Final Master."
+      ],
+      "goal": "Independent A24 visual and source acceptance of frozen Game Account classifieds candidate"
+    },
+    "out_of_scope": [
+      "Source edits, tests that write to a database, migration apply or service/runtime startup.",
+      "User-authored listing intake, seller contact, or publish action.",
+      "18014 data reads/writes, production, external provider/financial calls, deploy, port 8000 or Final Master release."
+    ],
+    "privacy_class": "internal",
+    "routing": {
+      "agent_role": "reviewer",
+      "capabilities": [
+        "browser",
+        "visual-review",
+        "software-review",
+        "database-schema-read-only",
+        "testing-evidence"
+      ],
+      "classification": "verification",
+      "risk": "high",
+      "workflow": [
+        "REVIEW"
+      ]
+    }
+  }
+}

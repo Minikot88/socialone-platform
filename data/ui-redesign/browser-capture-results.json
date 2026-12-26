@@ -1,0 +1,360 @@
+[
+  {
+    "name": "storefront",
+    "route": "/",
+    "http_status": 200,
+    "heading": "เติมเกมและช้อปทุกโลกที่คุณเล่น",
+    "error_visible": true,
+    "session_gate": false,
+    "screenshot": "after/storefront-1440.png"
+  },
+  {
+    "name": "game-catalog",
+    "route": "/games",
+    "http_status": 200,
+    "heading": "เติมเกม",
+    "error_visible": true,
+    "session_gate": false,
+    "screenshot": "after/game-catalog-1440.png"
+  },
+  {
+    "name": "game-detail",
+    "route": "/games/1",
+    "http_status": 200,
+    "heading": "",
+    "error_visible": true,
+    "session_gate": false,
+    "screenshot": "after/game-detail-1440.png"
+  },
+  {
+    "name": "social-services",
+    "route": "/services",
+    "http_status": 200,
+    "heading": "บริการ Social Media",
+    "error_visible": true,
+    "session_gate": false,
+    "screenshot": "after/social-services-1440.png"
+  },
+  {
+    "name": "service-simulation",
+    "route": "/service-simulation",
+    "http_status": 200,
+    "heading": "เข้าสู่ระบบ",
+    "error_visible": true,
+    "session_gate": true,
+    "screenshot": "after/service-simulation-1440.png"
+  },
+  {
+    "name": "digital-store",
+    "route": "/shop",
+    "http_status": 200,
+    "heading": "ร้านรหัสเกม",
+    "error_visible": true,
+    "session_gate": false,
+    "screenshot": "after/digital-store-1440.png"
+  },
+  {
+    "name": "product-detail",
+    "route": "/shop/demo-sku",
+    "http_status": 200,
+    "heading": "ไม่พบหน้า",
+    "error_visible": false,
+    "session_gate": false,
+    "screenshot": "after/product-detail-1440.png"
+  },
+  {
+    "name": "promotions",
+    "route": "/promotions",
+    "http_status": 200,
+    "heading": "โปรโมชั่น",
+    "error_visible": true,
+    "session_gate": false,
+    "screenshot": "after/promotions-1440.png"
+  },
+  {
+    "name": "news",
+    "route": "/news",
+    "http_status": 200,
+    "heading": "ข่าวสาร",
+    "error_visible": true,
+    "session_gate": false,
+    "screenshot": "after/news-1440.png"
+  },
+  {
+    "name": "news-detail",
+    "route": "/news/demo-article",
+    "http_status": 200,
+    "heading": "ไม่พบหน้า",
+    "error_visible": false,
+    "session_gate": false,
+    "screenshot": "after/news-detail-1440.png"
+  },
+  {
+    "name": "skins-gallery",
+    "route": "/skins",
+    "http_status": 200,
+    "heading": "สกินและกิจกรรม",
+    "error_visible": true,
+    "session_gate": false,
+    "screenshot": "after/skins-gallery-1440.png"
+  },
+  {
+    "name": "events-calendar",
+    "route": "/events",
+    "http_status": 200,
+    "heading": "ปฏิทินกิจกรรม",
+    "error_visible": true,
+    "session_gate": false,
+    "screenshot": "after/events-calendar-1440.png"
+  },
+  {
+    "name": "help-center",
+    "route": "/help",
+    "http_status": 200,
+    "heading": "ช่วยเหลือ",
+    "error_visible": false,
+    "session_gate": false,
+    "screenshot": "after/help-center-1440.png"
+  },
+  {
+    "name": "faq",
+    "route": "/faq",
+    "http_status": 200,
+    "heading": "ช่วยเหลือ",
+    "error_visible": false,
+    "session_gate": false,
+    "screenshot": "after/faq-1440.png"
+  },
+  {
+    "name": "knowledge-base",
+    "route": "/knowledge",
+    "http_status": 200,
+    "heading": "ช่วยเหลือ",
+    "error_visible": false,
+    "session_gate": false,
+    "screenshot": "after/knowledge-base-1440.png"
+  },
+  {
+    "name": "guides",
+    "route": "/guides",
+    "http_status": 200,
+    "heading": "ช่วยเหลือ",
+    "error_visible": false,
+    "session_gate": false,
+    "screenshot": "after/guides-1440.png"
+  },
+  {
+    "name": "game-guides",
+    "route": "/game-guides",
+    "http_status": 200,
+    "heading": "ช่วยเหลือ",
+    "error_visible": false,
+    "session_gate": false,
+    "screenshot": "after/game-guides-1440.png"
+  },
+  {
+    "name": "payment-guides",
+    "route": "/payment-guides",
+    "http_status": 200,
+    "heading": "ช่วยเหลือ",
+    "error_visible": false,
+    "session_gate": false,
+    "screenshot": "after/payment-guides-1440.png"
+  },
+  {
+    "name": "login",
+    "route": "/login",
+    "http_status": 200,
+    "heading": "เข้าสู่ระบบ",
+    "error_visible": true,
+    "session_gate": true,
+    "screenshot": "after/login-1440.png"
+  },
+  {
+    "name": "account",
+    "route": "/account",
+    "http_status": 200,
+    "heading": "เข้าสู่ระบบ",
+    "error_visible": true,
+    "session_gate": true,
+    "screenshot": "after/account-1440.png"
+  },
+  {
+    "name": "customer-wallet",
+    "route": "/wallet",
+    "http_status": 200,
+    "heading": "เข้าสู่ระบบ",
+    "error_visible": true,
+    "session_gate": true,
+    "screenshot": "after/customer-wallet-1440.png"
+  },
+  {
+    "name": "order-history",
+    "route": "/history",
+    "http_status": 200,
+    "heading": "เข้าสู่ระบบ",
+    "error_visible": true,
+    "session_gate": true,
+    "screenshot": "after/order-history-1440.png"
+  },
+  {
+    "name": "purchases",
+    "route": "/purchases",
+    "http_status": 200,
+    "heading": "เข้าสู่ระบบ",
+    "error_visible": true,
+    "session_gate": true,
+    "screenshot": "after/purchases-1440.png"
+  },
+  {
+    "name": "notifications",
+    "route": "/notifications",
+    "http_status": 200,
+    "heading": "เข้าสู่ระบบ",
+    "error_visible": true,
+    "session_gate": true,
+    "screenshot": "after/notifications-1440.png"
+  },
+  {
+    "name": "support",
+    "route": "/support",
+    "http_status": 200,
+    "heading": "เข้าสู่ระบบ",
+    "error_visible": true,
+    "session_gate": true,
+    "screenshot": "after/support-1440.png"
+  },
+  {
+    "name": "social-orders",
+    "route": "/orders",
+    "http_status": 200,
+    "heading": "เข้าสู่ระบบ",
+    "error_visible": true,
+    "session_gate": true,
+    "screenshot": "after/social-orders-1440.png"
+  },
+  {
+    "name": "game-history",
+    "route": "/game-history",
+    "http_status": 200,
+    "heading": "เข้าสู่ระบบ",
+    "error_visible": true,
+    "session_gate": true,
+    "screenshot": "after/game-history-1440.png"
+  },
+  {
+    "name": "admin-dashboard",
+    "route": "/admin",
+    "http_status": 200,
+    "heading": "เข้าสู่ระบบ",
+    "error_visible": true,
+    "session_gate": true,
+    "screenshot": "after/admin-dashboard-1440.png"
+  },
+  {
+    "name": "admin-workspace",
+    "route": "/admin-market",
+    "http_status": 200,
+    "heading": "เข้าสู่ระบบ",
+    "error_visible": true,
+    "session_gate": true,
+    "screenshot": "after/admin-workspace-1440.png"
+  },
+  {
+    "name": "not-found",
+    "route": "/missing-route",
+    "http_status": 200,
+    "heading": "ไม่พบหน้า",
+    "error_visible": false,
+    "session_gate": false,
+    "screenshot": "after/not-found-1440.png"
+  },
+  {
+    "name": "business-about",
+    "route": "/about",
+    "http_status": 200,
+    "heading": "เกี่ยวกับ SocialOne",
+    "error_visible": false,
+    "session_gate": false,
+    "screenshot": "after/business-about-1440.png"
+  },
+  {
+    "name": "business-contact",
+    "route": "/contact",
+    "http_status": 200,
+    "heading": "ติดต่อเรา",
+    "error_visible": false,
+    "session_gate": false,
+    "screenshot": "after/business-contact-1440.png"
+  },
+  {
+    "name": "business-policies-terms",
+    "route": "/policies/terms",
+    "http_status": 200,
+    "heading": "ข้อกำหนดการให้บริการ",
+    "error_visible": false,
+    "session_gate": false,
+    "screenshot": "after/business-policies-terms-1440.png"
+  },
+  {
+    "name": "business-policies-privacy",
+    "route": "/policies/privacy",
+    "http_status": 200,
+    "heading": "นโยบายความเป็นส่วนตัว",
+    "error_visible": false,
+    "session_gate": false,
+    "screenshot": "after/business-policies-privacy-1440.png"
+  },
+  {
+    "name": "business-policies-cookies",
+    "route": "/policies/cookies",
+    "http_status": 200,
+    "heading": "การตั้งค่าคุกกี้และข้อมูลในเบราว์เซอร์",
+    "error_visible": false,
+    "session_gate": false,
+    "screenshot": "after/business-policies-cookies-1440.png"
+  },
+  {
+    "name": "business-policies-refunds",
+    "route": "/policies/refunds",
+    "http_status": 200,
+    "heading": "นโยบายคืนเงิน",
+    "error_visible": false,
+    "session_gate": false,
+    "screenshot": "after/business-policies-refunds-1440.png"
+  },
+  {
+    "name": "business-policies-warranty",
+    "route": "/policies/warranty",
+    "http_status": 200,
+    "heading": "นโยบายการรับประกัน",
+    "error_visible": false,
+    "session_gate": false,
+    "screenshot": "after/business-policies-warranty-1440.png"
+  },
+  {
+    "name": "business-policies-payments",
+    "route": "/policies/payments",
+    "http_status": 200,
+    "heading": "เงื่อนไขการชำระเงิน",
+    "error_visible": false,
+    "session_gate": false,
+    "screenshot": "after/business-policies-payments-1440.png"
+  },
+  {
+    "name": "business-policies-game-code-delivery",
+    "route": "/policies/game-code-delivery",
+    "http_status": 200,
+    "heading": "นโยบายการจัดส่งรหัสเกม",
+    "error_visible": false,
+    "session_gate": false,
+    "screenshot": "after/business-policies-game-code-delivery-1440.png"
+  },
+  {
+    "name": "arabic-rtl",
+    "route": "/ar/",
+    "dir": "rtl",
+    "lang": "ar",
+    "screenshot": "after/storefront-arabic-rtl-1440.png"
+  }
+]

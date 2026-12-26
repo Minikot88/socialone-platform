@@ -31,6 +31,259 @@
 - Phase 06E read-only runtime acceptance passed on 2026-12-24: health, database health, listing/listing categories, price-sorted listing query, gear/gear categories/brands/featured, digital affiliate offers and Swagger returned HTTP 200 using the running API; unauthenticated member/admin reads returned HTTP 401. Aiven returned 0 listings, 0 listing categories, 0 gear products, 0 gear categories/brands and 0 public affiliate offers, so this is route/connectivity acceptance only; business acceptance needs approved catalog data. The affiliate redirect was not invoked because it records a click. The application was stopped after checks.
 - Phase 06F Activities & Promotions implementation adds public activity list/category/detail, homepage/slider, featured, market/game targeting, placements and active promotion list/detail; protected admin list/create/update for activities and promotions; session-protected read-only promotion evaluation; safe target links; approved image references and event poster 16:9 metadata checks; activity scheduling by UTC query windows; and audit records. It reuses eight existing `content` tables (`activities`, `activity_assets`, `activity_targets`, `activity_placements`, `promotions`, `promotion_conditions`, `promotion_products`, and read-only `promotion_redemptions`); no schema or migration changes were made. Promotion evaluation uses integer minor units, enforces product/category/market/first-order, explicit user/role segments and usage limits, never reserves or writes redemptions, and does not stack offers. Read-only runtime acceptance passed on 2026-12-24: health, database health, activities, categories, homepage, slider, featured, market/game activity views, promotions and Swagger JSON returned HTTP 200; unauthenticated admin activity/promotion GETs returned HTTP 401. Aiven returned 0 activities/categories/promotions, so this confirms connectivity and route behavior, not content business acceptance. The NestJS process was stopped after checks; no admin writes or promotion evaluations were called.
 
+## Master Execution Queue
+
+A → B → C → D → E → F ใช้ตาม dependency ของแต่ละรายการ เมื่อ live prerequisite ติด ให้ตรวจงาน source, offline และ isolated fixtures ที่เริ่มได้ต่อไป G–I เป็นงานอนาคตและเริ่มเมื่อได้รับคำสั่งของ phase นั้น
+
+**Phase 09 baseline** 24/147 DONE (16.3%) ก่อนรวมผลตรวจรอบนี้ นับเฉพาะ A–F และเฉพาะรายการที่มีหลักฐานครบตาม acceptance gate ของแถวนั้น สถานะที่ใช้คือ DONE, IN_PROGRESS, PARTIAL, BLOCKED, NOT_VERIFIED และ PENDING
+
+Workstream คือหัวข้อย่อยของแต่ละตาราง คอลัมน์ Requirement เชื่อมเอกสารและ ID เดิม รหัสคิวไม่เปลี่ยนความหมายของ canonical screen/action IDs
+
+| Requirement | Canonical source |
+| --- | --- |
+| AG | [AGENTS.md](AGENTS.md) และ [Operations](docs/operations/OPERATIONS.md) |
+| DB | [Database Design](docs/database/DATABASE_DESIGN.md) และ [Physical Design](docs/database/DATABASE_PHYSICAL_DESIGN.md) |
+| RX, AD, BY | [Provider Integration](docs/integrations/PROVIDER_INTEGRATION.md) และ [API Contracts](docs/api/API_CONTRACTS.md) ตาม provider |
+| API | [API Contracts](docs/api/API_CONTRACTS.md) |
+| APP, FIN | [Application Architecture](docs/architecture/APPLICATION_ARCHITECTURE.md) โดย FIN อ้างหัวข้อ Financial architecture |
+| AUTH, SEC | [Security Architecture](docs/security/SECURITY_ARCHITECTURE.md) |
+| GAME | [Game Top-up Requirements](references/requirements/GAME_TOPUP_REQUIREMENTS.md) |
+| ADM | [Admin Acceptance](references/requirements/ADMIN_ACCEPTANCE.md) และ V49 admin IDs คงเอกสารเดิมเป็น requirements reference |
+| V49 | [Screen Inventory](references/requirements/SCREEN_INVENTORY_V49.md), [Action Inventory](references/requirements/ACTION_INVENTORY_V49.md) และ [Frontend Specification](docs/frontend/FRONTEND_SPECIFICATION.md) |
+| QA | [Acceptance Criteria](docs/testing/ACCEPTANCE_CRITERIA.md) |
+| MASTER, ARCH | Master V4 และ [Target Architecture](docs/architecture/TARGET_ARCHITECTURE.md) |
+
+| Evidence | Scope |
+| --- | --- |
+| R | Reconciliation tree ของ `c388601` ที่ `4dad62d` และ tag `backup/windows-e9995dc` |
+| W | หลักฐาน Windows canonical ในหัวข้อ Project status ที่ `24498fe` ครอบคลุม source, offline checks และ browser flows ที่ระบุ |
+| L | Windows preflight ที่ฐาน `24498fe` พบว่า environment/CA/SSH ยังไม่อยู่และ Redis loopback ปฏิเสธการเชื่อมต่อ |
+
+| Blocker | Entry condition |
+| --- | --- |
+| ENV | คืนค่า `backend/.env`, `backend/.env.migrate`, Aiven CA และ encryption keys เดิมที่งานนั้นต้องใช้ |
+| PROVIDER | คืนค่า credential เดิมของ provider ที่ระบุและใช้ read-only contract |
+| SSH | คืนค่า Rexzy SSH identity และ Linode host pin จากแหล่งที่ยืนยันแล้ว |
+| REDIS | runtime Redis เดิมที่ได้รับอนุญาตตอบ PONG |
+| OWNER | เจ้าของให้ข้อมูลสิทธิ์จำหน่าย ราคา หรือเงื่อนไขธุรกิจที่เกี่ยวข้อง |
+| GATE | หลักฐาน Phase 09 สำหรับรายการที่ยังไม่ผ่านครบ |
+| FUTURE | Phase ก่อนหน้าผ่านและเจ้าของให้เริ่ม phase ถัดไป |
+
+**Phase 09 final gate** ต้องผ่าน API และ business acceptance, 77 customer และ 33 admin screen IDs, authenticated Admin CRUD และ inline actions, Full Action Inventory, visual parity, accessibility, PWA/offline และเมทริกซ์ 110 × 17 × 2 × 3 = 11,220 กรณี พร้อมตรวจ browser console/API errors และ provider safety. Financial flows ใช้ automated fixtures ที่แยกจาก Aiven. รักษา live purchase flags ทั้งสองเป็น false และสถานะ Draft/Internal Staging. Route coverage, fixtures และ legacy results มีขอบเขตตามที่ระบุในหลักฐาน
+
+### A — Environment & Recovery
+
+| Task | Requirement | Description | Depends on | Acceptance gate | Status | Evidence | Commit | Blocker | Next action |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| A-01 | AG | Canonical source recovery | — | main contains the canonical NestJS/Prisma/Nuxt tree | DONE | R | 4dad62d | — | Use canonical runtime |
+| A-02 | AG | Git history and legacy backup | A-01 | Both histories and backup tag resolve | DONE | R | 4dad62d | — | Keep tag |
+| A-03 | AG | Windows native runtime | A-01 | Pinned pnpm install and native builds pass | DONE | W | 24498fe | — | Use native Windows commands |
+| A-04 | AG | Windows development scripts | A-03 | Build and Playwright launcher run on Windows | DONE | W | 24498fe | — | Use loopback for tests |
+| A-05 | AG | backend/.env recovery | A-01 | Approved runtime environment present | BLOCKED | L | 24498fe | ENV | Restore runtime file |
+| A-06 | AG | backend/.env.migrate recovery | A-01 | Approved direct migration URL present | BLOCKED | L | 24498fe | ENV | Restore migration file |
+| A-07 | AG | Aiven CA recovery | A-06 | Original CA present and paths valid | BLOCKED | L | 24498fe | ENV | Restore CA and check paths |
+| A-08 | AG | Original encryption keys recovery | A-05 | Existing keys and versions available | BLOCKED | L | 24498fe | ENV | Restore original keys |
+| A-09 | AG | Provider credentials recovery | A-05 | Approved keys present for all three clients | BLOCKED | L | 24498fe | ENV | Restore keys by provider |
+| A-10 | AG | SSH identity and Linode host pin | A-01 | Authorized key and out-of-band verified pin present | BLOCKED | L | 24498fe | SSH | Restore identity and pin |
+| A-11 | AG | Redis runtime | A-03 | Approved loopback Redis returns PONG | BLOCKED | L | 24498fe | REDIS | Start existing runtime and retry PING |
+| A-12 | AG | Backend and frontend startup | A-03,A-05,A-07 | Both native services run with live readiness checks | PARTIAL | W,L | 24498fe | ENV | Start API when runtime env and CA are restored |
+### B — Database & Data Integrity
+
+| Task | Requirement | Description | Depends on | Acceptance gate | Status | Evidence | Commit | Blocker | Next action |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| B-01 | DB | Prisma schema validation | A-03 | Canonical schema validates offline | DONE | W | 24498fe | — | Repeat on schema change |
+| B-02 | DB | Prisma client generation | B-01 | Native Prisma client generated offline | DONE | W | 24498fe | — | Repeat on schema change |
+| B-03 | DB | Aiven TLS verify-full | A-06,A-07 | Configured endpoint validates the original CA and hostname | BLOCKED | L | 24498fe | ENV | Verify TLS using the approved connection |
+| B-04 | DB | Database connectivity | B-03,A-05 | Aiven read-only health succeeds | BLOCKED | L | 24498fe | ENV | Run database health |
+| B-05 | DB | Migration history | B-03 | Live history matches canonical revisions | BLOCKED | L | 24498fe | ENV | Run Prisma migrate status |
+| B-06 | DB | Schema drift | B-05 | Read-only datasource-to-schema comparison shows no unexpected drift | BLOCKED | L | 24498fe | ENV | Run Prisma migrate diff |
+| B-07 | DB | Engagement, SEO and Legal migration | B-05,B-06 | Live metadata confirms 20261226120000_phase09_engagement_seo_legal | BLOCKED | L | 24498fe | ENV | Verify existing revision |
+| B-08 | DB | Database permissions | B-04 | Expected development roles and access verified | BLOCKED | L | 24498fe | ENV | Inspect grants read-only |
+| B-09 | DB | Connection pool | B-04 | Native client respects approved pool limits | BLOCKED | L | 24498fe | ENV | Check configured limit and runtime |
+| B-10 | DB | Encryption key compatibility | A-08,B-04 | Existing data can be read with original key versions in approved scope | BLOCKED | L | 24498fe | ENV | Verify compatibility without exporting values |
+| B-11 | DB | Backup and recovery readiness | B-04 | Current Aiven backup and recovery point confirmed | BLOCKED | L | 24498fe | ENV | Verify backup metadata without restore |
+### C1 — Rexzy
+
+| Task | Requirement | Description | Depends on | Acceptance gate | Status | Evidence | Commit | Blocker | Next action |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| C1-01 | RX | Provider adapter | A-03 | Documented read transport and routes pass contract tests | DONE | W | 24498fe | — | Keep fixture regression |
+| C1-02 | RX | Windows PowerShell tunnel | A-03 | Launcher parses and fails closed on missing prerequisites | DONE | W | 24498fe | — | Verify live operation separately |
+| C1-03 | RX | Fail-closed | C1-01,C1-02 | Unavailable tunnel stops the read instead of issuing an API request | DONE | W | 24498fe | — | Keep negative test |
+| C1-04 | RX | No direct fallback | C1-01 | Transport contract rejects a direct fallback | DONE | W | 24498fe | — | Keep transport regression |
+| C1-05 | RX | SSH identity | A-10 | Authorized identity is available on Windows | BLOCKED | L | 24498fe | SSH | Validate file and permissions |
+| C1-06 | RX | Linode host pin | A-10 | Existing pin matches approved host identity | BLOCKED | L | 24498fe | SSH | Verify pin before connecting |
+| C1-07 | RX | Tunnel connectivity | C1-05,C1-06 | Existing Linode opens loopback SOCKS listener only | BLOCKED | L | 24498fe | SSH | Start and verify Windows tunnel |
+| C1-08 | RX | Static IPv4 verification | C1-07 | Rexzy trace reports 139.162.26.11 through SOCKS | BLOCKED | L | 24498fe | SSH | Run tunnel Verify |
+| C1-09 | RX | Balance API | C1-08,A-09 | Approved balance read succeeds through SOCKS | BLOCKED | L | 24498fe | SSH+PROVIDER | Read balance |
+| C1-10 | RX | Game catalog | C1-09 | Approved game list and detail reconcile | BLOCKED | L | 24498fe | SSH+PROVIDER | Read game catalog |
+| C1-11 | RX | Mobile catalog | C1-09 | Approved mobile list and detail reconcile | BLOCKED | L | 24498fe | SSH+PROVIDER | Read mobile catalog |
+| C1-12 | RX | Prepaid catalog | C1-09 | Approved prepaid list and detail reconcile | BLOCKED | L | 24498fe | SSH+PROVIDER | Read prepaid catalog |
+| C1-13 | RX | Catalog reconciliation | C1-10,C1-11,C1-12,B-07 | Complete snapshot and replay preserve draft provenance and recorded costs | BLOCKED | L | 24498fe | SSH+PROVIDER+ENV | Compare snapshot with staging |
+### C2 — ADS4U
+
+| Task | Requirement | Description | Depends on | Acceptance gate | Status | Evidence | Commit | Blocker | Next action |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| C2-01 | AD | Provider adapter | A-03 | Approved client contracts pass fixtures | DONE | W | 24498fe | — | Keep fixture regression |
+| C2-02 | AD | Direct HTTPS | C2-01 | Read action uses approved HTTPS origin without Rexzy proxy | DONE | W | 24498fe | — | Keep transport regression |
+| C2-03 | AD | Credential recovery | A-09 | Existing ADS4U credential is configured | BLOCKED | L | 24498fe | PROVIDER | Restore key |
+| C2-04 | AD | Balance API | C2-03 | Authorized balance read succeeds | BLOCKED | L | 24498fe | PROVIDER | Read balance |
+| C2-05 | AD | Service catalog | C2-03 | Approved internal services read succeeds | BLOCKED | L | 24498fe | PROVIDER | Read service catalog |
+| C2-06 | AD | Category mapping | C2-05 | Provider category identity verified against snapshot | BLOCKED | L | 24498fe | PROVIDER | Compare internal categories |
+| C2-07 | AD | Price and service reconciliation | C2-05,C2-06,B-07 | Complete snapshot and missing-service reconciliation preserve staging policy | BLOCKED | L | 24498fe | PROVIDER+ENV | Compare staging snapshot |
+### C3 — BYShop
+
+| Task | Requirement | Description | Depends on | Acceptance gate | Status | Evidence | Commit | Blocker | Next action |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| C3-01 | BY | API contract | A-01 | Repository specifies approved origins, operations and restrictions | DONE | W | 24498fe | — | Enforce documented read routes |
+| C3-02 | BY | Provider adapter completion | C3-01 | Approved read client and safety fixtures pass | DONE | W | 24498fe | — | Run live acceptance separately |
+| C3-03 | BY | Credential recovery | A-09 | Existing BYShop credential is configured | BLOCKED | L | 24498fe | PROVIDER | Restore key |
+| C3-04 | BY | Balance API | C3-02,C3-03 | Approved balance read succeeds | BLOCKED | L | 24498fe | PROVIDER | Read balance |
+| C3-05 | BY | Product catalog | C3-02,C3-03 | Complete catalog reads with distinct product IDs | BLOCKED | L | 24498fe | PROVIDER | Preview catalog |
+| C3-06 | BY | Product by ID | C3-05 | Details match requested non-test ID | BLOCKED | L | 24498fe | PROVIDER | Compare live detail |
+| C3-07 | BY | Product by category | C3-05 | Returned category matches and includes catalog probe | BLOCKED | L | 24498fe | PROVIDER | Compare live category |
+| C3-08 | BY | History read-only | C3-02,C3-03 | Approved history returns scrubbed metadata only | BLOCKED | L | 24498fe | PROVIDER | Run restricted read after gate |
+| C3-09 | BY | Stock and availability validation | C3-02 | Unknown and unavailable values fail closed in fixtures | DONE | W | 24498fe | — | Keep stock regression |
+| C3-10 | BY | TEST ID 100 exclusion | C3-02 | Test ID stays unavailable and outside active flow | DONE | W | 24498fe | — | Keep negative test |
+| C3-11 | BY | Catalog sync into Aiven | C3-06,C3-07,B-07 | Verified snapshot imports to internal staging only | BLOCKED | L | 24498fe | PROVIDER+ENV | Preview then verify staging before sync |
+| C3-12 | BY | Price history | C3-11 | History records observed reseller cost and changes only | BLOCKED | L | 24498fe | ENV | Inspect staged price history |
+| C3-13 | BY | Idempotency | C3-11 | Replay leaves product and variant identities unique | BLOCKED | L | 24498fe | ENV | Verify replay |
+| C3-14 | BY | Product mapping | C3-11 | Authorized mapping keeps inactive and draft records private | BLOCKED | L | 24498fe | ENV | Verify draft mapping |
+| C3-15 | BY | Secure digital delivery | C3-02,B-10 | Existing crypto and eligible delivery workflow verified without issuing real credentials | PARTIAL | W,L | 24498fe | ENV | Verify fixture and original key compatibility |
+| C3-16 | BY | Order reconciliation | C3-08,D-15 | Authorized read history reconciles with stored orders without provider mutation | BLOCKED | L | 24498fe | PROVIDER+ENV | Verify approved history mapping |
+| C3-17 | BY | Admin integration | C3-02,F-09 | Authorized admin can read preview and staged details | PARTIAL | W | 24498fe | — | Run authenticated preview acceptance |
+| C3-18 | BY | User frontend integration | C3-14,F-08 | Public Membership exposes only eligible published canonical records | PARTIAL | W | 24498fe | — | Verify customer flow with approved data |
+| C3-19 | BY | Commercial rights and resale gate | C3-14 | Owner documents resale approval before any publication | BLOCKED | L | 24498fe | OWNER | Obtain approved rights record and keep drafts internal |
+### C4 — Shared Provider Management
+
+| Task | Requirement | Description | Depends on | Acceptance gate | Status | Evidence | Commit | Blocker | Next action |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| C4-01 | API | Provider dashboard | C1-01,C2-01,C3-02,F-09 | Admin reads status and isolation by provider | PARTIAL | W | 24498fe | — | Verify dashboard as authorized admin |
+| C4-02 | API | Balance management | C1-09,C2-04,C3-04 | Provider balances remain distinct from the wallet | BLOCKED | L | 24498fe | SSH+PROVIDER | Compare authorized balance reads |
+| C4-03 | API | Manual sync | C1-13,C2-07,C3-11 | Only guarded internal sync path can update staging | BLOCKED | L | 24498fe | ENV+PROVIDER | Verify authorized manual preview and sync |
+| C4-04 | API | Scheduled sync | A-11,D-29 | Authorized schedule executes only enabled read operation | BLOCKED | L | 24498fe | REDIS | Verify existing worker prerequisites |
+| C4-05 | API | Sync history | C4-03 | Admin sees redacted result and timestamps | NOT_VERIFIED | — | — | — | Test authorized history view |
+| C4-06 | API | Product mapping | C3-14,F-09 | Mapping records preserve provenance and publication gates | NOT_VERIFIED | — | — | — | Test mapping in isolated fixtures |
+| C4-07 | API | Cost, markup and retail price configuration | D-04,F-09 | Owner-supplied price changes are audited and provider cost remains separate | BLOCKED | L | 24498fe | OWNER | Verify with approved owner inputs |
+| C4-08 | API | Stock and availability | C3-09,C4-03 | Provider snapshot preserves availability and source status | PARTIAL | W | 24498fe | — | Verify staging projections |
+| C4-09 | API | Provider health | C1-09,C2-04,C3-04 | Accurate status for each configured provider | BLOCKED | L | 24498fe | PROVIDER+SSH | Collect separate health results |
+| C4-10 | API | Error handling | C1-03,C2-02,C3-02 | Provider failures are bounded and summaries are redacted | PARTIAL | W | 24498fe | — | Regression-test remaining errors |
+| C4-11 | API | Provider isolation | C1-04,C2-02,C3-02 | Each adapter rejects prohibited routes and purchase stays disabled | DONE | W | 24498fe | — | Keep provider safety regression |
+### D — Backend & Business Logic
+
+| Task | Requirement | Description | Depends on | Acceptance gate | Status | Evidence | Commit | Blocker | Next action |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| D-01 | AUTH | Authentication | F-01 | Access, account recovery, verified email and MFA gates | PARTIAL | W | 24498fe | — | Verify missing service and business scenarios |
+| D-02 | AUTH | User Management | F-01 | Owner and member user lifecycle with audit | PARTIAL | W | 24498fe | — | Verify missing service and business scenarios |
+| D-03 | AUTH | Authorization/RBAC | F-01 | Permission isolation and owner protection | PARTIAL | W | 24498fe | — | Verify missing service and business scenarios |
+| D-04 | APP | Catalog | F-01 | Published-only reads and authorized price changes | PARTIAL | W | 24498fe | — | Verify missing service and business scenarios |
+| D-05 | GAME | Game Top-up | F-01 | Valid quote and simulated fulfillment using fixtures | PARTIAL | W | 24498fe | — | Verify missing service and business scenarios |
+| D-06 | APP | Social Services | F-01 | Authorized catalog, quote and input validation | PARTIAL | W | 24498fe | — | Verify missing service and business scenarios |
+| D-07 | APP | Digital Membership | F-01 | Published offers and encrypted fulfillment with fixtures | PARTIAL | W | 24498fe | — | Verify missing service and business scenarios |
+| D-08 | APP | Mobile Top-up | F-01 | Network and phone validation through reviewed checkout | PARTIAL | W | 24498fe | — | Verify missing service and business scenarios |
+| D-09 | APP | Prepaid Cards | F-01 | Published products and secured inventory delivery | PARTIAL | W | 24498fe | — | Verify missing service and business scenarios |
+| D-10 | APP | Game Account Listings | F-01 | Owner edits, moderation and protected contact | PARTIAL | W | 24498fe | — | Verify missing service and business scenarios |
+| D-11 | APP | Gaming Gear Affiliate | F-01 | Eligible offers and audited outbound navigation | NOT_VERIFIED | — | — | — | Verify missing service and business scenarios |
+| D-12 | FIN | Cart/Checkout | F-01,F-18 | Backend pricing, eligibility and duplicate protection in fixtures | PARTIAL | W | 24498fe | — | Verify missing service and business scenarios |
+| D-13 | FIN | Wallet/Ledger | F-01,F-18 | Balanced exactly-once journals and reservations in isolated fixtures | PARTIAL | W | 24498fe | — | Verify missing service and business scenarios |
+| D-14 | FIN | Payment | F-01,F-18 | Verified payment transition and duplicates in isolated fixtures | PARTIAL | W | 24498fe | — | Verify missing service and business scenarios |
+| D-15 | FIN | Order Management | F-01,F-18 | Role-scoped state changes and reconciliation in fixtures | PARTIAL | W | 24498fe | — | Verify missing service and business scenarios |
+| D-16 | FIN | Refund | F-01,F-18 | Authorized idempotent reversal in isolated fixtures | PARTIAL | W | 24498fe | — | Verify missing service and business scenarios |
+| D-17 | API | Loyalty/VIP | F-01 | Inactive and active programs and approved tier rules | PARTIAL | W | 24498fe | — | Verify missing service and business scenarios |
+| D-18 | API | Referral | F-01 | Flag, unique attribution, self-referral rejection and audited state | PARTIAL | W | 24498fe | — | Verify missing service and business scenarios |
+| D-19 | API | Daily Check-in | F-01 | Business timezone, one record per day and reward gate | PARTIAL | W | 24498fe | — | Verify missing service and business scenarios |
+| D-20 | API | Promotion | F-01 | Owner-approved eligibility, limits and stacking behavior | PARTIAL | W | 24498fe | — | Verify missing service and business scenarios |
+| D-21 | API | Activities | F-01 | Effective publication and eligible placements | PARTIAL | W | 24498fe | — | Verify missing service and business scenarios |
+| D-22 | API | Support | F-01 | Owner-scoped tickets, replies and admin resolution | PARTIAL | W | 24498fe | — | Verify missing service and business scenarios |
+| D-23 | API | Reviews | F-01 | Eligibility and audited moderation | PARTIAL | W | 24498fe | — | Verify missing service and business scenarios |
+| D-24 | API | Notifications | F-01 | Scoped feeds and read-state persistence | PARTIAL | W | 24498fe | — | Verify missing service and business scenarios |
+| D-25 | API | SEO/AEO | F-01 | Published metadata and noindex for unavailable or private routes | PARTIAL | W | 24498fe | — | Verify missing service and business scenarios |
+| D-26 | API | Legal Content | F-01 | Effective version only and controlled draft publication | PARTIAL | W | 24498fe | — | Verify missing service and business scenarios |
+| D-27 | ADM | Admin Management | F-01 | Authorized audited CRUD and protected reads | PARTIAL | W | 24498fe | — | Verify missing service and business scenarios |
+| D-28 | AUTH | Audit/Security Events | F-01 | Actor tracking, permission boundaries and redaction | PARTIAL | W | 24498fe | — | Verify missing service and business scenarios |
+| D-29 | APP | Scheduled Jobs | A-11 | Authorized jobs execute with bounded retries and recovery | BLOCKED | L | 24498fe | REDIS | Verify authorized Redis then resume worker checks |
+| D-30 | API | API Contract | F-01 | OpenAPI, validation and existing clients agree | PARTIAL | W | 24498fe | — | Verify missing service and business scenarios |
+### E — Frontend & UI/UX
+
+| Task | Requirement | Description | Depends on | Acceptance gate | Status | Evidence | Commit | Blocker | Next action |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| E-01 | V49 | Global Layout/Navigation (#1–2, #103–106) | F-06 | Keyboard, navigation and layout | PARTIAL | W | 24498fe | — | Capture remaining action and visual evidence |
+| E-02 | V49 | Homepage/Activities (#1, #3–4, #58–60) | F-06 | Published activity states and detail links | PARTIAL | W | 24498fe | — | Capture remaining action and visual evidence |
+| E-03 | V49 | Authentication/Account (#29–39) | F-06 | Auth forms, privacy and account actions | PARTIAL | W | 24498fe | — | Capture remaining action and visual evidence |
+| E-04 | V49 | Game Top-up (#6–12) | F-06 | Select packages and validate review | PARTIAL | W | 24498fe | — | Capture remaining action and visual evidence |
+| E-05 | V49 | Social Services (#13–17) | F-06 | Service filters and order-form validation | PARTIAL | W | 24498fe | — | Capture remaining action and visual evidence |
+| E-06 | V49 | Digital Membership (#26–28) | F-06 | Published offers and comparison | PARTIAL | W | 24498fe | — | Capture remaining action and visual evidence |
+| E-07 | V49 | Mobile Top-up/Prepaid (#107–108) | F-06 | Utility inputs and review | PARTIAL | W | 24498fe | — | Capture remaining action and visual evidence |
+| E-08 | V49 | Game Account Listings (#18–21) | F-06 | Listing ownership and contact states | PARTIAL | W | 24498fe | — | Capture remaining action and visual evidence |
+| E-09 | V49 | Gaming Gear (#22–25) | F-06 | Filters, comparison and approved offers | PARTIAL | W | 24498fe | — | Capture remaining action and visual evidence |
+| E-10 | V49 | Cart/Checkout/Payment (#45–49) | F-06 | Review, validation and fixture-only transaction path | PARTIAL | W | 24498fe | — | Capture remaining action and visual evidence |
+| E-11 | V49 | Orders/Refunds/Wallet (#50–53) | F-06 | Owned history, pagination and refund states | PARTIAL | W | 24498fe | — | Capture remaining action and visual evidence |
+| E-12 | V49 | Loyalty/Referral/Check-in (#41–44) | F-06 | Rewards flags, referral and duplicate protection | PARTIAL | W | 24498fe | — | Capture remaining action and visual evidence |
+| E-13 | V49 | Support/Reviews/Notifications (#5, #40, #61–65) | F-06 | Owner-scoped actions and error recovery | PARTIAL | W | 24498fe | — | Capture remaining action and visual evidence |
+| E-14 | V49 | SEO/Content/Legal (#54–60, #66–71) | F-06 | Public metadata and effective policies | PARTIAL | W | 24498fe | — | Capture remaining action and visual evidence |
+| E-15 | V49 | Admin Dashboard (#72) | F-06,F-09 | Authorized overview and navigation | PARTIAL | W | 24498fe | — | Capture remaining action and visual evidence |
+| E-16 | V49 | Admin User/Permission (#75–76) | F-06,F-09 | User and role CRUD with permission checks | PARTIAL | W | 24498fe | — | Capture remaining action and visual evidence |
+| E-17 | V49 | Admin Catalog/Provider (#77–88, #109–110) | F-06,F-09 | Draft CRUD, sync preview and mapping | PARTIAL | W | 24498fe | — | Capture remaining action and visual evidence |
+| E-18 | V49 | Admin Finance/Order (#73–74, #89–91) | F-06,F-09 | Read scoping and fixture-only financial actions | PARTIAL | W | 24498fe | — | Capture remaining action and visual evidence |
+| E-19 | V49 | Admin Marketing/Content (#92–97) | F-06,F-09 | Editor workflows and published content | PARTIAL | W | 24498fe | — | Capture remaining action and visual evidence |
+| E-20 | V49 | Admin Support/Audit/Settings (#98–102) | F-06,F-09 | Ticket, audit and setting actions | PARTIAL | W | 24498fe | — | Capture remaining action and visual evidence |
+| E-21 | V49 | Shared Components (#1–110) | F-06 | Accessible shared controls and state panels | PARTIAL | W | 24498fe | — | Capture remaining action and visual evidence |
+| E-22 | V49 | Light/Dark Theme (#1–110) | F-06 | Theme persistence and both palettes | PARTIAL | W | 24498fe | — | Capture remaining action and visual evidence |
+| E-23 | V49 | Responsive Layout (#1–110) | F-06 | 17 widths with named controls and no clipping | PARTIAL | W | 24498fe | — | Capture remaining action and visual evidence |
+| E-24 | V49 | Localization/Accessibility (#1–110) | F-06 | Source labels, keyboard and assistive semantics | PARTIAL | W | 24498fe | — | Capture remaining action and visual evidence |
+### F — QA & Phase 09 Acceptance
+
+| Task | Requirement | Description | Depends on | Acceptance gate | Status | Evidence | Commit | Blocker | Next action |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| F-01 | QA | Backend unit tests | A-03 | Canonical Vitest suite passes | DONE | W | 24498fe | — | Run on backend changes |
+| F-02 | QA | Frontend unit tests | A-03 | Canonical Nuxt Vitest suite passes | DONE | W | 24498fe | — | Run on frontend changes |
+| F-03 | QA | Typecheck | A-03 | Backend and Nuxt typecheck pass | DONE | W | 24498fe | — | Repeat after code changes |
+| F-04 | QA | Build | F-03 | Native builds pass | DONE | W | 24498fe | — | Repeat after code changes |
+| F-05 | QA | Prisma validate and generate | B-01,B-02 | Both offline checks pass | DONE | W | 24498fe | — | Repeat on schema change |
+| F-06 | QA | V49 route coverage | F-04 | 77 user and 33 admin route surfaces resolve | DONE | W | 24498fe | — | Keep route regression |
+| F-07 | QA | API integration | A-12,B-07 | Live-backed contract and read paths pass | BLOCKED | L | 24498fe | ENV | Run approved live API checks |
+| F-08 | QA | Authenticated user actions | F-06,F-07 | All inventory actions pass with scoped user sessions | PARTIAL | W | 24498fe | — | Test authenticated flows and fixture cases |
+| F-09 | QA | Authenticated Admin CRUD | F-06,F-07 | 33 screen contexts and inline CRUD pass with proper authorization | PARTIAL | W | 24498fe | — | Test admin CRUD in approved isolated context |
+| F-10 | QA | Full Action Inventory | F-08,F-09 | Every preserved action has a disposition and evidence | NOT_VERIFIED | W | 24498fe | — | Record and verify action coverage |
+| F-11 | QA | Visual parity | F-06,F-12 | Reference captures and canonical screens reviewed by role and state | NOT_VERIFIED | — | — | — | Compare canonical captures |
+| F-12 | QA | Responsive matrix | F-06,F-14 | All 110 x 17 x 2 x 3 cases pass for required states | PARTIAL | W | 24498fe | — | Run matrix and fix defects |
+| F-13 | QA | Light and dark regression | F-12 | Both themes render and persist for required states | PARTIAL | W | 24498fe | — | Verify theme matrix and persistence |
+| F-14 | QA | Cross-browser | F-06 | Chromium, Firefox and WebKit meet acceptance | PARTIAL | W | 24498fe | — | Validate all engine results |
+| F-15 | QA | Accessibility | F-06,F-12 | Names, landmarks, focus, keyboard and required checks pass | PARTIAL | W | 24498fe | — | Audit interactive and authenticated states |
+| F-16 | QA | Browser console and API errors | F-07,F-14 | No unexpected network, console or hydration errors | PARTIAL | W | 24498fe | — | Audit live-backed and fixture scenarios |
+| F-17 | QA | PWA and offline | F-04 | Actual worker offline fallback and recovery pass | PARTIAL | W | 24498fe | — | Verify offline navigation and recovery |
+| F-18 | QA | Business flow acceptance | F-07,F-08,F-09 | Critical workflows pass with isolated financial fixtures | PARTIAL | W | 24498fe | — | Run business fixtures and owner-backed review |
+| F-19 | QA | Provider safety regression | C1-03,C1-04,C3-10,C4-11 | Approved reads only, flags false, draft private | DONE | W | 24498fe | — | Repeat on provider changes |
+| F-20 | QA | Phase 09 final gate | A-12,B-11,C4-10,D-30,E-24,F-01–F-19 | All applicable Phase 09 tasks evidenced and accepted | BLOCKED | L | 24498fe | GATE | Close open dependencies and review evidence |
+### G — Phase 10 Full System Integration
+
+| Task | Requirement | Description | Depends on | Acceptance gate | Status | Evidence | Commit | Blocker | Next action |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| G-01 | MASTER | End-to-End Integration | F-20 | Phase 10 end-to-end integration accepted | PENDING | — | — | FUTURE | Wait for Phase 10 directive |
+| G-02 | MASTER | Transaction Integrity | G-01 | Phase 10 transaction integrity accepted | PENDING | — | — | FUTURE | Wait for Phase 10 directive |
+| G-03 | MASTER | Redis/BullMQ Worker Integration | G-01 | Phase 10 redis/bullmq worker integration accepted | PENDING | — | — | FUTURE | Wait for Phase 10 directive |
+| G-04 | MASTER | Failure Recovery | G-01 | Phase 10 failure recovery accepted | PENDING | — | — | FUTURE | Wait for Phase 10 directive |
+| G-05 | MASTER | Integration Acceptance | G-01 | Phase 10 integration acceptance accepted | PENDING | — | — | FUTURE | Wait for Phase 10 directive |
+### H — Phase 11 Security & Performance
+
+| Task | Requirement | Description | Depends on | Acceptance gate | Status | Evidence | Commit | Blocker | Next action |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| H-01 | SEC | Application Security | G-05 | Phase 11 application security accepted | PENDING | — | — | FUTURE | Wait for Phase 11 directive |
+| H-02 | SEC | Dependency Security | H-01 | Phase 11 dependency security accepted | PENDING | — | — | FUTURE | Wait for Phase 11 directive |
+| H-03 | SEC | Performance | H-01 | Phase 11 performance accepted | PENDING | — | — | FUTURE | Wait for Phase 11 directive |
+| H-04 | SEC | Observability | H-01 | Phase 11 observability accepted | PENDING | — | — | FUTURE | Wait for Phase 11 directive |
+| H-05 | SEC | Security/Performance Acceptance | H-01 | Phase 11 security/performance acceptance accepted | PENDING | — | — | FUTURE | Wait for Phase 11 directive |
+### I — Phase 12 Production Readiness
+
+| Task | Requirement | Description | Depends on | Acceptance gate | Status | Evidence | Commit | Blocker | Next action |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| I-01 | ARCH | Production Kubernetes | H-05 | Phase 12 production kubernetes accepted | PENDING | — | — | FUTURE | Wait for Phase 12 directive |
+| I-02 | ARCH | CI/CD | I-01 | Phase 12 ci/cd accepted | PENDING | — | — | FUTURE | Wait for Phase 12 directive |
+| I-03 | ARCH | Backup/DR | I-01 | Phase 12 backup/dr accepted | PENDING | — | — | FUTURE | Wait for Phase 12 directive |
+| I-04 | ARCH | Production Configuration | I-01 | Phase 12 production configuration accepted | PENDING | — | — | FUTURE | Wait for Phase 12 directive |
+| I-05 | ARCH | UAT/Rollback | I-01 | Phase 12 uat/rollback accepted | PENDING | — | — | FUTURE | Wait for Phase 12 directive |
+| I-06 | ARCH | Production Deployment | I-01 | Phase 12 production deployment accepted | PENDING | — | — | FUTURE | Wait for Phase 12 directive |
+| I-07 | ARCH | Post-production Features | I-01 | Phase 12 post-production features accepted | PENDING | — | — | FUTURE | Wait for Phase 12 directive |
+
 ## Governing documents
 
 `AGENTS.md` defines the active root and authority order. Canonical details are in `docs/architecture/`, `docs/database/`, and the remaining documents indexed in `docs/INDEX.md`. Canonical V49 design reference: https://socialone-marketplace-mockup.cuppedmonk4.chatgpt.site/

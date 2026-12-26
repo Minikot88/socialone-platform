@@ -1,0 +1,24 @@
+{
+  "checkpointed_at_utc": "2026-12-13T05:45:06.7370208Z",
+  "goal": "SocialOne GOAL MODE — 24 Native Agents — 5 markets — Full Local Acceptance",
+  "phase": "wave0-a01-current-requirement-reconciliation",
+  "status": "IN_PROGRESS",
+  "verified_blocker": "QA writer sessions 54249, 67380, 81018 remain live; guarded QA write action cannot proceed",
+  "recent_evidence": {
+    "frontend": "123 Vitest files / 877 tests PASS",
+    "qa_pwa_assets": "7/7 HTTP 200",
+    "main_pwa_assets": "7/7 HTTP 404",
+    "a24": "r21 scoped ACCEPT exact candidate 34c7cba5708beb87948f3c322e15245cffd3082bf7a420ae8bc9927af1ec0dfc",
+    "typecheck": "PASS"
+  },
+  "delegation": {
+    "agent": "A01 audit",
+    "model": "gpt-6-luna",
+    "reasoning": "low",
+    "scope": "Read-only current Task Register and Project Status reconciliation; identify high-priority work that can proceed without QA writer or Main runtime",
+    "owned_files": [],
+    "return_limit": "10 bullets",
+    "context_limit": "3 files / under 300 lines"
+  },
+  "next": "After A01 queue, execute one bounded source-only remediation owned by the matching subsystem agent; preserve QA and Main guards."
+}

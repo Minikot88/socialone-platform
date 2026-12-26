@@ -1,0 +1,11 @@
+{
+  "observed_utc": "2026-12-13T19:37:50Z",
+  "scope": "Social Catalog QA UI delta only",
+  "runtime": "127.0.0.1:18015/v4/th/services; Browser showed QA banner, localized Social title, search/category controls, 0 public-result count, approval explanation, catalog-only/no-orders notice",
+  "browser_action": "Pending PWA update/reload prompt was selected; the page rendered again without the prompt. No server/runtime/database was changed.",
+  "source_evidence": {"vitest":"28/28 passed (prior candidate run)","vue_typecheck":"PASS","scoped_eslint":"PASS","vite_build":"PASS with non-fatal debugName timing warning"},
+  "a24_scoped_verdict": "PARTIAL; served bundle identity is not tied to current source candidate",
+  "task_register": {"rows":39,"ids_closed":0,"status_counts_changed":false},
+  "limitations": ["QA only; no Main 8000 browser/build identity verification", "No provider publication/order proof", "No full acceptance"],
+  "side_effects": {"provider":false,"payment":false,"main_8000":false,"rollback_18014":false,"database":false}
+}

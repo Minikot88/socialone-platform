@@ -1,0 +1,8 @@
+{
+  "status": "PASS_SOURCE_TESTS_ONLY",
+  "working_directory": "frontend",
+  "command": "pnpm exec vitest run tests/ssr-document.test.ts",
+  "exit_code": 0,
+  "result": "1 file passed, 6 tests passed in 1.04s",
+  "scope": "SSR document output, local noindex and metadata/schema test cases in this suite. This does not test live HTTP sitemap endpoints, populated DB listings, external indexing, or public SEO ranking."
+}

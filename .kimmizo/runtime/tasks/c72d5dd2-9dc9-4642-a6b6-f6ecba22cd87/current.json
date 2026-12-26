@@ -1,0 +1,160 @@
+{
+  "assignments": [
+    {
+      "backend": "Native Codex Subagent A24 acceptance role",
+      "focused_verification": [
+        "Independent QA implementation review. Review six visual comparisons and remaining gates separately.",
+        "Separate scope from Full Local Acceptance, production and visuals."
+      ],
+      "functional_role": "review",
+      "owner": "vera",
+      "ownership": {
+        "mode": "bounded",
+        "paths": [
+          "reports\\private\\locale-1212\\candidate.json",
+          "reports\\private\\locale-1212\\proof.json",
+          "reports\\private\\locale-1212\\visual1",
+          "reports\\private\\locale-1212\\language-proof.json",
+          "reports/private/locale-1212-five1",
+          "frontend/tests/locale-pack-integrity.test.ts"
+        ]
+      },
+      "runtime_evidence": "configured",
+      "sandbox_mode": "read-only"
+    }
+  ],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "protected",
+    "review": {
+      "accepted": true,
+      "evidence": [
+        "A24 independent scoped ACCEPT V4-04 language packs and catalog/Admin labels on isolated QA. SHA 0046e8472cbf33caa6e75f7f66e1b01d2b8c565b33688354c62398c2f3f9d981 basis 781caca51ff563026f25c2be14daf652f0c455baa63d6cde707be184753ec0ae. 8 inputs, 269 scoped paths, 761 frozen files, 860 ZIP members, 627 client assets, 99 evidence hashes and 18 visual sources.",
+        "14 × 35 namespaces, 1310 native keys per locale, 6645 added, 945 revised labels. Substitution parity, Arabic labels and isolated Thai fallback retained. Vitest 660 and ESLint zero. 28 guest Chrome direct/reload incl RTL, 24 market views, 16 guest previews, 5 SKU widths, forbidden staff 403 and zero differences.",
+        "Visual PARTIAL, 6 pairs. Games hero, UID/package/payment sequence, Social platform strip, filters and card density, Game Accounts hero, mobile filters, cards and contact controls differ. Social public count zero, no published social search exercise. Native-language review, signed-in Admin across locales, role journeys, media rights, Merchant TEST, ASVS/WCAG and full rollback open. No Main promotion, Production or Final Master acceptance."
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "ef331173-99d7-4495-a6ed-0462ab9ea426",
+        "basis": "New 14-locale QA candidate after dc40d5c8. Native locale gaps, service search labels, admin action/state, all-locale Chrome and 5 market rerun.",
+        "basis_sha256": "781caca51ff563026f25c2be14daf652f0c455baa63d6cde707be184753ec0ae",
+        "candidate_sha256": "0046e8472cbf33caa6e75f7f66e1b01d2b8c565b33688354c62398c2f3f9d981",
+        "evidence": [
+          "A24 independent scoped ACCEPT V4-04 language packs and catalog/Admin labels on isolated QA. SHA 0046e8472cbf33caa6e75f7f66e1b01d2b8c565b33688354c62398c2f3f9d981 basis 781caca51ff563026f25c2be14daf652f0c455baa63d6cde707be184753ec0ae. 8 inputs, 269 scoped paths, 761 frozen files, 860 ZIP members, 627 client assets, 99 evidence hashes and 18 visual sources.",
+          "14 × 35 namespaces, 1310 native keys per locale, 6645 added, 945 revised labels. Substitution parity, Arabic labels and isolated Thai fallback retained. Vitest 660 and ESLint zero. 28 guest Chrome direct/reload incl RTL, 24 market views, 16 guest previews, 5 SKU widths, forbidden staff 403 and zero differences.",
+          "Visual PARTIAL, 6 pairs. Games hero, UID/package/payment sequence, Social platform strip, filters and card density, Game Accounts hero, mobile filters, cards and contact controls differ. Social public count zero, no published social search exercise. Native-language review, signed-in Admin across locales, role journeys, media rights, Merchant TEST, ASVS/WCAG and full rollback open. No Main promotion, Production or Final Master acceptance."
+        ],
+        "outcome": "accept",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": null,
+      "target": 1,
+      "used": 1
+    },
+    "review_exhausted": false,
+    "review_policy": "protected-review/1.1.0",
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "software",
+    "assurance_level": "protected",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "team",
+    "fallback": null,
+    "reason": "New 14-locale QA candidate after dc40d5c8. Native locale gaps, service search labels, admin action/state, all-locale Chrome and 5 market rerun.",
+    "reason_codes": [
+      "owner_authorized_team",
+      "protected-review/1.1.0",
+      "exact-candidate-review"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      "reports\\private\\locale-1212\\proof.json SHA256 781caca51ff563026f25c2be14daf652f0c455baa63d6cde707be184753ec0ae"
+    ],
+    "review": [
+      "A24 independent scoped ACCEPT V4-04 language packs and catalog/Admin labels on isolated QA. SHA 0046e8472cbf33caa6e75f7f66e1b01d2b8c565b33688354c62398c2f3f9d981 basis 781caca51ff563026f25c2be14daf652f0c455baa63d6cde707be184753ec0ae. 8 inputs, 269 scoped paths, 761 frozen files, 860 ZIP members, 627 client assets, 99 evidence hashes and 18 visual sources.",
+      "14 × 35 namespaces, 1310 native keys per locale, 6645 added, 945 revised labels. Substitution parity, Arabic labels and isolated Thai fallback retained. Vitest 660 and ESLint zero. 28 guest Chrome direct/reload incl RTL, 24 market views, 16 guest previews, 5 SKU widths, forbidden staff 403 and zero differences.",
+      "Visual PARTIAL, 6 pairs. Games hero, UID/package/payment sequence, Social platform strip, filters and card density, Game Accounts hero, mobile filters, cards and contact controls differ. Social public count zero, no published social search exercise. Native-language review, signed-in Admin across locales, role journeys, media rights, Merchant TEST, ASVS/WCAG and full rollback open. No Main promotion, Production or Final Master acceptance."
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-12T12:10:32Z",
+    "mode": "team",
+    "revision": 6,
+    "state": "complete",
+    "updated_at": "2026-12-12T12:13:16Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "c72d5dd2-9dc9-4642-a6b6-f6ecba22cd87"
+  },
+  "parent_proof": {
+    "evidence": [
+      "reports\\private\\locale-1212\\proof.json SHA256 781caca51ff563026f25c2be14daf652f0c455baa63d6cde707be184753ec0ae"
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "Independent SHA and evidence verification of QA implementation, visual and outstanding gates"
+    ],
+    "approval_boundary": "Read-only local source and Browser review; no database, provider, payment, production, or deployment action",
+    "authority_sources": [
+      "SOCIALONE_MASTER_V4.md",
+      "TASK_REGISTER.md",
+      "Owner 12 Dec 2026 implementation and closure instruction",
+      ".kimmizo\\runtime\\tasks\\881af0f0-3c87-4c96-9fe8-833803f5e3c7\\history.jsonl SHA256 2a8c9c1bb235a7aefb7da9f40d0312804c187ec1f63551aafea628a55a9e70e4"
+    ],
+    "constraints": [
+      "Read-only review by A24. Original source and database must be preserved."
+    ],
+    "goal": "Review SocialOne 14 languages, admin labels and 5 market regression in isolated QA 0025",
+    "in_scope": [
+      "Read-only verification of 18015 delivered QA, staged images, guest visuals, implementation claims vs full/live gaps"
+    ],
+    "intent": {
+      "constraints": [
+        "Read-only review by A24. Original source and database must be preserved."
+      ],
+      "goal": "Review SocialOne 14 languages, admin labels and 5 market regression in isolated QA 0025"
+    },
+    "out_of_scope": [
+      "External actions, writes, provider orders, payments, production, full acceptance"
+    ],
+    "privacy_class": "internal",
+    "routing": {
+      "agent_role": "independent_acceptance_reviewer",
+      "capabilities": [
+        "source_review",
+        "browser_visual_acceptance",
+        "local_verification"
+      ],
+      "classification": "software_engineering",
+      "risk": "financial_and_private_data_local",
+      "workflow": [
+        "review",
+        "verify"
+      ]
+    }
+  }
+}

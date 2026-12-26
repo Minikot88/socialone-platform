@@ -1,0 +1,10 @@
+{"at": "2026-12-11T04:41:51Z", "event": "started", "revision": 1, "state": "scoped"}
+{"at": "2026-12-11T04:41:52Z", "event": "transition", "previous_state": "scoped", "revision": 2, "state": "in_progress"}
+{"at": "2026-12-11T04:51:44Z", "event": "transition", "previous_state": "in_progress", "revision": 3, "state": "checkpoint_ready"}
+{"at": "2026-12-11T04:51:44Z", "event": "transition", "previous_state": "checkpoint_ready", "revision": 4, "state": "parent_verified"}
+{"at": "2026-12-11T04:51:44Z", "event": "transition", "previous_state": "parent_verified", "revision": 5, "state": "review_ready"}
+{"at": "2026-12-11T04:53:29Z", "event": "transition", "previous_state": "review_ready", "revision": 6, "state": "in_progress"}
+{"at": "2026-12-11T05:00:52Z", "event": "transition", "previous_state": "in_progress", "revision": 7, "state": "checkpoint_ready"}
+{"at": "2026-12-11T05:00:52Z", "event": "transition", "previous_state": "checkpoint_ready", "revision": 8, "state": "parent_verified"}
+{"at": "2026-12-11T05:00:52Z", "event": "transition", "previous_state": "parent_verified", "revision": 9, "state": "review_ready"}
+{"at": "2026-12-11T05:02:09Z", "event": "transition", "previous_state": "review_ready", "revision": 10, "state": "complete"}

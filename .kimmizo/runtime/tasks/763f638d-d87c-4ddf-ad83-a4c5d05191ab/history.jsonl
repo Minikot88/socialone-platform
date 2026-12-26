@@ -1,0 +1,2 @@
+{"at": "2026-12-11T13:16:09Z", "event": "started", "review_policy": "protected-review/1.1.0", "revision": 1, "state": "scoped"}
+{"at": "2026-12-11T13:16:09Z", "event": "transition", "previous_state": "scoped", "review_policy": "protected-review/1.1.0", "revision": 2, "state": "in_progress"}

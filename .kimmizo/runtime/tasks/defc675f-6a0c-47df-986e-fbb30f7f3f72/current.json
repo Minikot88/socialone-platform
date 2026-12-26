@@ -1,0 +1,194 @@
+{
+  "assignments": [],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "protected",
+    "review": {
+      "accepted": true,
+      "evidence": [
+        "reports/private/agents/socialone-storefront-error-a24-review-r6.json",
+        "reports/private/agents/socialone-storefront-error-a24-review-r7.json"
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "84980f6a-dd8b-4bb7-9dd2-2fddbec7eebc",
+        "basis": "Homepage previously exposed raw API 404 text. Source now uses locale-specific catalog unavailable state across 14 packs; new red/green regression, full frontend suite and live local Browser confirmation show the correction.",
+        "basis_sha256": "1e6ce7efac9c626ff8263f6d624d06f1325bdbe1b8a5a110dc5a50cf74bbb2f2",
+        "candidate_sha256": "cd09a64a9ea57c900dc0a96ec463cbcce084754f3f444c0d0a9b7734c45f6b86",
+        "evidence": [
+          "reports/private/agents/socialone-storefront-error-a24-review-r6.json"
+        ],
+        "outcome": "fix-first",
+        "state": "closed"
+      },
+      {
+        "attempt_id": "0d468146-4692-49a6-8ab8-db39046b85db",
+        "basis": "Fresh r7 candidate addresses A24 r6 FIX-FIRST by separating failed fetch from valid empty catalog data; includes new success/error tests and full local regression/build/browser evidence.",
+        "basis_sha256": "459e5d153941c505912af868c298ff1740f74c71768d73eba9c5ba66f9076270",
+        "candidate_sha256": "4071dec07fba3721a1af41723d8e9e0e40618ba7eddff1886bcf5f796a61a5ef",
+        "evidence": [
+          "reports/private/agents/socialone-storefront-error-a24-review-r7.json"
+        ],
+        "outcome": "accept",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": null,
+      "target": 1,
+      "used": 2
+    },
+    "review_exhausted": false,
+    "review_policy": "protected-review/1.1.0",
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "software",
+    "assurance_level": "protected",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "solo",
+    "fallback": null,
+    "reason": "Bounded local customer-facing error correction; protected review required for material UI behavior change",
+    "reason_codes": [
+      "parent_implementation",
+      "local_only",
+      "protected-review/1.1.0"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      "reports/private/agents/socialone-storefront-error-candidate-r6.json",
+      "reports/private/agents/socialone-storefront-error-parent-verification-r6.json",
+      "reports/private/agents/socialone-storefront-error-review-basis-r6.json",
+      "data/socialone-storefront-error-r6-tests.log",
+      "data/socialone-storefront-error-r6-lint.log",
+      "data/socialone-storefront-error-r6-typecheck.log",
+      "data/socialone-storefront-error-r6-client-build.log",
+      "data/socialone-storefront-error-r6-ssr-build.log",
+      "reports/private/agents/socialone-storefront-error-candidate-r7.json",
+      "reports/private/agents/socialone-storefront-error-parent-verification-r7.json",
+      "reports/private/agents/socialone-storefront-error-review-basis-r7.json",
+      "data/socialone-storefront-error-r7-tests.log",
+      "data/socialone-storefront-error-r7-lint.log",
+      "data/socialone-storefront-error-r7-typecheck.log",
+      "data/socialone-storefront-error-r7-client-build.log",
+      "data/socialone-storefront-error-r7-ssr-build.log"
+    ],
+    "review": [
+      "reports/private/agents/socialone-storefront-error-a24-review-r6.json",
+      "reports/private/agents/socialone-storefront-error-a24-review-r7.json"
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-11T16:49:58Z",
+    "mode": "solo",
+    "revision": 10,
+    "state": "complete",
+    "updated_at": "2026-12-11T16:57:17Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "defc675f-6a0c-47df-986e-fbb30f7f3f72"
+  },
+  "parent_proof": {
+    "evidence": [
+      "reports/private/agents/socialone-storefront-error-candidate-r7.json",
+      "reports/private/agents/socialone-storefront-error-parent-verification-r7.json",
+      "reports/private/agents/socialone-storefront-error-review-basis-r7.json",
+      "data/socialone-storefront-error-r7-tests.log",
+      "data/socialone-storefront-error-r7-lint.log",
+      "data/socialone-storefront-error-r7-typecheck.log",
+      "data/socialone-storefront-error-r7-client-build.log",
+      "data/socialone-storefront-error-r7-ssr-build.log"
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "A Storefront catalog 404 renders localized catalog-unavailable copy, not raw 404.",
+      "All 14 locale packs include the message and JSON parses.",
+      "Frontend tests, lint, typecheck, client build and SSR build pass.",
+      "A24 independently accepts exact frozen candidate; Full Local remains accurately partial."
+    ],
+    "approval_boundary": "local source only; no external or financial action",
+    "authority_sources": [
+      "AGENTS.md",
+      "SOCIALONE_MASTER_V4.md",
+      "TASK_REGISTER.md",
+      "frontend/src/pages/Storefront.vue",
+      "frontend/tests/storefront-error-state.test.ts"
+    ],
+    "constraints": [
+      "Do not display raw backend error text to storefront users.",
+      "Do not invent catalog data or treat API failure as a valid empty catalog.",
+      "Keep scope on localized error reporting only."
+    ],
+    "goal": "Replace raw Storefront API errors with a localized catalog-unavailable state without showing fabricated data",
+    "in_scope": [
+      "frontend/src/locales/ar/storefront.json",
+      "frontend/src/locales/de/storefront.json",
+      "frontend/src/locales/en/storefront.json",
+      "frontend/src/locales/es/storefront.json",
+      "frontend/src/locales/fr/storefront.json",
+      "frontend/src/locales/id/storefront.json",
+      "frontend/src/locales/ja/storefront.json",
+      "frontend/src/locales/ko/storefront.json",
+      "frontend/src/locales/ms/storefront.json",
+      "frontend/src/locales/pt/storefront.json",
+      "frontend/src/locales/th/storefront.json",
+      "frontend/src/locales/vi/storefront.json",
+      "frontend/src/locales/zh-hans/storefront.json",
+      "frontend/src/locales/zh-hant/storefront.json",
+      "frontend/src/pages/Storefront.vue",
+      "frontend/tests/storefront-error-state.test.ts"
+    ],
+    "intent": {
+      "constraints": [
+        "Do not display raw backend error text to storefront users.",
+        "Do not invent catalog data or treat API failure as a valid empty catalog.",
+        "Keep scope on localized error reporting only."
+      ],
+      "goal": "Replace raw Storefront API errors with a localized catalog-unavailable state without showing fabricated data"
+    },
+    "out_of_scope": [
+      "API/database/provider/secrets",
+      "production, port 18014, port 8000",
+      "orders/payments",
+      "Task Register denominator changes"
+    ],
+    "privacy_class": "internal",
+    "routing": {
+      "agent_role": "implementation_coordinator",
+      "capabilities": [
+        "frontend",
+        "i18n",
+        "regression_testing"
+      ],
+      "classification": "software_engineering",
+      "risk": "localized_storefront_error_state",
+      "workflow": [
+        "test",
+        "implement",
+        "verify",
+        "review"
+      ]
+    }
+  }
+}

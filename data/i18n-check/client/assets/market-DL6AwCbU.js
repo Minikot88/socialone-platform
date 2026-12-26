@@ -1,0 +1,1 @@
+import{n as e}from"./api-DFkvG6WN.js";var t={redeem:`shop.categoriesRedeem`,license:`shop.categoriesLicense`,gift:`shop.categoriesGift`},n=t=>new Date(t).toLocaleString(e(),{dateStyle:`medium`,timeStyle:`short`,timeZone:`Asia/Bangkok`});export{n,t};

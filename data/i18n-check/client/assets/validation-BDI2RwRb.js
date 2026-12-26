@@ -1,0 +1,1 @@
+var e=`กรุณากรอกข้อมูลในช่องนี้`,t=`กรุณากรอกอีเมลให้ถูกต้อง`,n=`กรุณาตรวจสอบค่าที่กรอก`,r=`รหัสผ่านที่กรอกทั้งสองครั้งไม่ตรงกัน`,i=`กรอกอย่างน้อย {count} อักขระ`,a={required:e,email:t,invalid:n,passwordMismatch:r,minimumLength:i};export{a as default,t as email,n as invalid,i as minimumLength,r as passwordMismatch,e as required};

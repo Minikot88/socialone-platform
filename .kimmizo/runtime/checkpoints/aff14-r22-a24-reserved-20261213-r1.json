@@ -1,0 +1,17 @@
+{
+  "checkpointed_at_utc": "2026-12-13T06:06:02.1951795Z",
+  "goal": "SocialOne GOAL MODE — full functional completeness remediation",
+  "phase": "AFF-14 r22 independent A24 review",
+  "candidate_id": "delta19-integrated-source-1213-r22",
+  "candidate_sha256": "fe6e1e2d775a1a57563af3b1fe17f82c31c63557507b572865d03c5cc1c3e4f7",
+  "candidate_verification": "PASS; 9069 source/1442 evidence; zero mismatch",
+  "review_task_id": "3c2a7387-5b10-4425-8258-03b6391d6bb4",
+  "attempt_id": "db90027b-3a4b-4760-b05a-bf2818635b40",
+  "review_state": "review_ready",
+  "qa_write": "not run; live writer sessions persist",
+  "main": "GET-only; PWA assets still return 404",
+  "aff14": "PARTIAL; no task closed",
+  "full_local": "PARTIAL",
+  "production": "NOT_READY",
+  "final_master": "HOLD"
+}

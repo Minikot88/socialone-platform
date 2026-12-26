@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "status": "parent_verified_local_release_pending",
+  "goal": "SocialOne V4 Help Center, private customer care, and Thai business policy review",
+  "execution_mode": "solo",
+  "assurance": "standard for isolated local implementation; release remains subject to owner and protected review",
+  "constraints": ["Loopback and isolated synthetic tests", "No live providers, production writes, or unconfirmed policy publication"],
+  "decisions": ["Extend V4 routes and existing ticket records", "Merge existing Alembic branches without replacing their migrations", "Thai source with translations exposed only after CMS review and publication", "Wall-clock priority SLA targets are local test values"],
+  "evidence": ["Five isolated Care API tests passed", "Playwright customer and staff lifecycle passed", "Twenty pending business SSR URLs passed", "Baseline-to-head migration preserved a historical ticket", "Frontend 26 tests, lint, type checking and client/SSR builds passed"],
+  "open_regression": "Legacy finance suite: request for 1,000 units returned HTTP 400; separate from care lifecycle",
+  "release_blockers": ["Verified operator and contact information", "Owner and legal approval of real data flows, customer rights and commercial terms", "Reviewed translations and protected release review"],
+  "next": "Use docs/CUSTOMER_CARE_BUSINESS_POLICY.md when the owner provides approved business details"
+}

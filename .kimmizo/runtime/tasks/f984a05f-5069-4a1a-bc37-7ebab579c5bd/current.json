@@ -1,0 +1,203 @@
+{
+  "assignments": [
+    {
+      "backend": "Native Codex Subagent A24 acceptance role",
+      "focused_verification": [
+        "Independent QA implementation review. Review six visual comparisons and remaining gates separately.",
+        "Separate scope from Full Local Acceptance, production and visuals."
+      ],
+      "functional_role": "review",
+      "owner": "vera",
+      "ownership": {
+        "mode": "bounded",
+        "paths": [
+          "reports\\private\\closure-1212\\candidate.json",
+          "reports\\private\\closure-1212\\proof.json",
+          "reports\\private\\closure-1212\\visual5",
+          "reports\\private\\closure-1212\\live-monitor.log",
+          "reports/private/closure-1212-chrome5",
+          "scripts/main-local.ps1"
+        ]
+      },
+      "runtime_evidence": "configured",
+      "sandbox_mode": "read-only"
+    }
+  ],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "protected",
+    "review": {
+      "accepted": true,
+      "evidence": [
+        "A24 verified exact candidate and proof, 4 inputs, 280 test/config files, 77 evidence hashes, 18 visual sources and 601 archived files.",
+        "MKT-06 FIX_FIRST. PostgreSQL direct order with NULL coupon accepts replay adding a coupon. Missing expected_total for a coupon can charge without confirmation. Bind confirmed totals and coupon and add QA regression.",
+        "All six screenshot comparisons partial. 0023 promotion HOLD. Full Local PARTIAL. Main P0 existing 0021 acceptance retained.",
+        "A24 verified all 4 inputs, 280 configuration/test files and 97 evidence hashes. New direct replay and confirmation cases pass.",
+        "Historical MKT-06 conflict. The original 0021 direct order applied coupons but never recorded which code. Mark new receipts separately so legacy retries preserve the original receipt.",
+        "PG2 776+39, Chrome6 36 clean views, visual PARTIAL, promotion HOLD.",
+        "A24 ACCEPT scoped QA implementation. Verified all 4 inputs, 281 configuration and test files, 104 evidence hashes, and 90 archived backend sources against candidate 5e96dfff4f34a747a1305cbd451801d88c42e4df728ebde75477073c87360670.",
+        "MKT-06 replay blocker resolved. Historical receipts preserve original tuple without a second charge. Interim known codes and newly marked direct orders remain strict. Regression covers all three cases.",
+        "PG3 777 tests and 39 subtests, app 87.94%, financial branches 97.89%. Chrome7 36 views with zero ledger or wallet differences after QA restart.",
+        "Visual parity and Full Local PARTIAL. 0024 promotion to main HOLD. 0021 P0 cutover acceptance remains scoped to running local storefront only."
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "6d795297-87e0-4f35-a4b5-215352b61f46",
+        "basis": "New QA revision 0023, new admin and customer features and 5 market UI changes. Both QA candidate client and served build tested with new Chrome and PG evidence.",
+        "basis_sha256": "67e219b5032aea2443afa77c183bcac26fd51863d5b2f2458c854be99e43205b",
+        "candidate_sha256": "2b02a7e793b205612b4a1811603d65e8463c6ca4c6c492b883d4e0cf178e2c2f",
+        "evidence": [
+          "A24 verified exact candidate and proof, 4 inputs, 280 test/config files, 77 evidence hashes, 18 visual sources and 601 archived files.",
+          "MKT-06 FIX_FIRST. PostgreSQL direct order with NULL coupon accepts replay adding a coupon. Missing expected_total for a coupon can charge without confirmation. Bind confirmed totals and coupon and add QA regression.",
+          "All six screenshot comparisons partial. 0023 promotion HOLD. Full Local PARTIAL. Main P0 existing 0021 acceptance retained."
+        ],
+        "outcome": "fix-first",
+        "state": "closed"
+      },
+      {
+        "attempt_id": "6704e533-4e6b-430d-92ef-e7c58f4af629",
+        "basis": "A24 6d795297 identified direct checkout replay mismatch. Bind normalized coupon and confirmed total. New backend build, QA stop/start, fresh Chrome and full PostgreSQL regression. Frontend and visual comparison unchanged.",
+        "basis_sha256": "3be970bae8bb78358df41f611b29cd0a92f0af7f039bfdbd547bcac5daa83d99",
+        "candidate_sha256": "278e14f3f1d4ed27d079da97ac5e85c90ae415a10d8dbf6cdcb8eec4391e81f9",
+        "evidence": [
+          "A24 verified all 4 inputs, 280 configuration/test files and 97 evidence hashes. New direct replay and confirmation cases pass.",
+          "Historical MKT-06 conflict. The original 0021 direct order applied coupons but never recorded which code. Mark new receipts separately so legacy retries preserve the original receipt.",
+          "PG2 776+39, Chrome6 36 clean views, visual PARTIAL, promotion HOLD."
+        ],
+        "outcome": "fix-first",
+        "state": "closed"
+      },
+      {
+        "attempt_id": "52ac8a1d-9978-4c05-a5a6-5e1da4350ae3",
+        "basis": "A24 6704e533 historical replay correction. New 0024 receipt marker, strict intermediate and fresh orders, compatible historical replay, fresh PG and Chrome on 0024.",
+        "basis_sha256": "a5d50190f8f6caf188957e7da34703390017da95d722db757747797a966370bf",
+        "candidate_sha256": "5e96dfff4f34a747a1305cbd451801d88c42e4df728ebde75477073c87360670",
+        "evidence": [
+          "A24 ACCEPT scoped QA implementation. Verified all 4 inputs, 281 configuration and test files, 104 evidence hashes, and 90 archived backend sources against candidate 5e96dfff4f34a747a1305cbd451801d88c42e4df728ebde75477073c87360670.",
+          "MKT-06 replay blocker resolved. Historical receipts preserve original tuple without a second charge. Interim known codes and newly marked direct orders remain strict. Regression covers all three cases.",
+          "PG3 777 tests and 39 subtests, app 87.94%, financial branches 97.89%. Chrome7 36 views with zero ledger or wallet differences after QA restart.",
+          "Visual parity and Full Local PARTIAL. 0024 promotion to main HOLD. 0021 P0 cutover acceptance remains scoped to running local storefront only."
+        ],
+        "outcome": "accept",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": null,
+      "target": 1,
+      "used": 3
+    },
+    "review_exhausted": false,
+    "review_policy": "protected-review/1.1.0",
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "software",
+    "assurance_level": "protected",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "team",
+    "fallback": null,
+    "reason": "New QA revision 0023, new admin and customer features and 5 market UI changes. Both QA candidate client and served build tested with new Chrome and PG evidence.",
+    "reason_codes": [
+      "owner_authorized_team",
+      "protected-review/1.1.0",
+      "exact-candidate-review"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      "reports\\private\\closure-1212\\proof.json SHA256 67e219b5032aea2443afa77c183bcac26fd51863d5b2f2458c854be99e43205b",
+      "reports\\private\\closure-1212\\proof2.json SHA256 3be970bae8bb78358df41f611b29cd0a92f0af7f039bfdbd547bcac5daa83d99",
+      "reports\\private\\closure-1212\\proof3.json SHA256 a5d50190f8f6caf188957e7da34703390017da95d722db757747797a966370bf"
+    ],
+    "review": [
+      "A24 verified exact candidate and proof, 4 inputs, 280 test/config files, 77 evidence hashes, 18 visual sources and 601 archived files.",
+      "MKT-06 FIX_FIRST. PostgreSQL direct order with NULL coupon accepts replay adding a coupon. Missing expected_total for a coupon can charge without confirmation. Bind confirmed totals and coupon and add QA regression.",
+      "All six screenshot comparisons partial. 0023 promotion HOLD. Full Local PARTIAL. Main P0 existing 0021 acceptance retained.",
+      "A24 verified all 4 inputs, 280 configuration/test files and 97 evidence hashes. New direct replay and confirmation cases pass.",
+      "Historical MKT-06 conflict. The original 0021 direct order applied coupons but never recorded which code. Mark new receipts separately so legacy retries preserve the original receipt.",
+      "PG2 776+39, Chrome6 36 clean views, visual PARTIAL, promotion HOLD.",
+      "A24 ACCEPT scoped QA implementation. Verified all 4 inputs, 281 configuration and test files, 104 evidence hashes, and 90 archived backend sources against candidate 5e96dfff4f34a747a1305cbd451801d88c42e4df728ebde75477073c87360670.",
+      "MKT-06 replay blocker resolved. Historical receipts preserve original tuple without a second charge. Interim known codes and newly marked direct orders remain strict. Regression covers all three cases.",
+      "PG3 777 tests and 39 subtests, app 87.94%, financial branches 97.89%. Chrome7 36 views with zero ledger or wallet differences after QA restart.",
+      "Visual parity and Full Local PARTIAL. 0024 promotion to main HOLD. 0021 P0 cutover acceptance remains scoped to running local storefront only."
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-12T09:16:57Z",
+    "mode": "team",
+    "revision": 14,
+    "state": "complete",
+    "updated_at": "2026-12-12T09:31:15Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "f984a05f-5069-4a1a-bc37-7ebab579c5bd"
+  },
+  "parent_proof": {
+    "evidence": [
+      "reports\\private\\closure-1212\\proof3.json SHA256 a5d50190f8f6caf188957e7da34703390017da95d722db757747797a966370bf"
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "Independent SHA and evidence verification of QA implementation, visual and outstanding gates"
+    ],
+    "approval_boundary": "Read-only local source and Browser review; no database, provider, payment, production, or deployment action",
+    "authority_sources": [
+      "SOCIALONE_MASTER_V4.md",
+      "TASK_REGISTER.md",
+      "Owner 12 Dec 2026 implementation and closure instruction",
+      ".kimmizo\\runtime\\tasks\\300b543d-e8de-4b29-a669-bfe711b0ce5f\\history.jsonl SHA256 8a14a91030a89a7804884a09bc84e47d2a34d88fefd34a367b1bc0d9bd73d877"
+    ],
+    "constraints": [
+      "Read-only review by A24. Original source and database must be preserved."
+    ],
+    "goal": "Review integrated SocialOne QA 0023 implementation and visual differences",
+    "in_scope": [
+      "Read-only verification of 18015 delivered QA, staged images, guest visuals, implementation claims vs full/live gaps"
+    ],
+    "intent": {
+      "constraints": [
+        "Read-only review by A24. Original source and database must be preserved."
+      ],
+      "goal": "Review integrated SocialOne QA 0023 implementation and visual differences"
+    },
+    "out_of_scope": [
+      "External actions, writes, provider orders, payments, production, full acceptance"
+    ],
+    "privacy_class": "internal",
+    "routing": {
+      "agent_role": "independent_acceptance_reviewer",
+      "capabilities": [
+        "source_review",
+        "browser_visual_acceptance",
+        "local_verification"
+      ],
+      "classification": "software_engineering",
+      "risk": "financial_and_private_data_local",
+      "workflow": [
+        "review",
+        "verify"
+      ]
+    }
+  }
+}

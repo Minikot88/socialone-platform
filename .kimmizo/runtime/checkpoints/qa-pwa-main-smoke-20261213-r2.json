@@ -1,0 +1,20 @@
+{
+  "name": "latest_qa_pwa_main_smoke_20261213_r2",
+  "status": "PARTIAL",
+  "qa_health": "PASS: socialone_r2_rehearsal revision 0029_security_audit; fixtures=true; provider/payment=false",
+  "qa_pwa_http": "PASS: 8/8 public app/PWA routes HTTP 200",
+  "qa_pwa_browser": "PASS browser emulation: standalone manifest, no manifest errors, worker active/controlling, only anonymous offline shell cached, offline status/fallback/restore confirmed",
+  "qa_pwa_unit": "PASS: 7 files, 89 tests",
+  "qa_pwa_browser_receipt_sha256": "84395be7bbf3965b1e289d11f396d9500596080a4f3a0e2d51f43cdf39c52799",
+  "main_smoke": "GET root/readiness/v4 shell 200; PWA assets 7/7 404; readiness mode mock",
+  "main_health": "BLOCKED: Docker Desktop named-pipe permission denied; no alternate access",
+  "main_guard_test": "PASS: QA unavailable blocks activation before Compose action",
+  "five_market_browser": "BLOCKED before execution: guarded runner could not acquire exclusive QA writer lock; lock preserved",
+  "requirement_ids_closed": 0,
+  "task_register": "39 IDs unchanged: 8 DONE, 28 PARTIAL, 3 BLOCKED",
+  "report": "reports/private/goal-r22-functional-browser/REPORT.md",
+  "matrix": "reports/private/goal-r22-functional-browser/Functional-Acceptance-Matrix.csv",
+  "next_action": "Resume full guarded QA Browser suite with a fresh run ID after the current writer releases its lock. Main PWA remains unavailable pending approved, gated local runtime refresh.",
+  "latest_before_sha256": "cabc4aabff8247591d7527b826fea404d427927ba1d858b2f0eff18c81324043",
+  "latest_after_sha256": "0d05b0fa4b1fe15998512232c92469eadadcb43c56f3d0054b94213b936c9fd6"
+}

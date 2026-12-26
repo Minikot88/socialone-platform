@@ -1,0 +1,172 @@
+{
+  "assignments": [
+    {
+      "backend": "existing A24 integrated reviewer",
+      "focused_verification": [
+        "recompute candidate digest and all mapped hashes",
+        "inspect A22 and A06 changed code/tests",
+        "return exact-candidate verdict with attempt ID; no writes"
+      ],
+      "functional_role": "review",
+      "owner": "vera",
+      "ownership": {
+        "mode": "bounded",
+        "paths": [
+          "reports/private/delta19-integrated-source-1213/candidate-r8.json",
+          "reports/private/delta19-integrated-source-1213/review-packet-r8.md",
+          "source/test/build files listed in candidate-r8.json"
+        ]
+      },
+      "runtime_evidence": "unverified",
+      "sandbox_mode": "read-only"
+    }
+  ],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "protected",
+    "review": {
+      "accepted": true,
+      "evidence": [
+        "reports/private/delta19-integrated-source-1213/a24-verdict-r8.json#sha256=c6337c542c6c815f3045da482d1b2493971c634edd92918eed7cb59debf0109d"
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "7b9b8dce-4c59-4a7f-8982-2b279d5edc04",
+        "basis": "Material integrated candidate change after r7 ACCEPT: A22 server-side system-monitor probes, 14-locale Admin Center UI, updated focused tests, A06 customer visibility source changes, and isolated current client/SSR builds. Full current frontend suite is explicitly not completed; QA runtime/browser unavailable. Review is read-only and limited to source/build integrity and accurately scoped acceptance.",
+        "basis_sha256": "0394521b4443ee134bcb3b5b49849d3863a9a792d46b24304e73c188c39e4ac5",
+        "call_number": 1,
+        "candidate_sha256": "e66761f3f5b205f6e5143556ed117a0327a5a0faaa6b11ba2611af176b70fe55",
+        "evidence": [
+          "reports/private/delta19-integrated-source-1213/a24-verdict-r8.json#sha256=c6337c542c6c815f3045da482d1b2493971c634edd92918eed7cb59debf0109d"
+        ],
+        "outcome": "accept",
+        "policy_version": "protected-review/1.1.0",
+        "reservation_state": "closed",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": null,
+      "target": 1,
+      "used": 1
+    },
+    "review_exhausted": false,
+    "review_policy": "protected-review/1.1.0",
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "software",
+    "assurance_level": "protected",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "solo-reviewed",
+    "fallback": null,
+    "reason": "Owner-requested independent A24 review of the latest integrated r8 source/test/build candidate.",
+    "reason_codes": [
+      "explicit_user_request",
+      "material_candidate_change",
+      "protected-review/1.1.0"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      "reports/private/delta19-integrated-source-1213/parent-verification-r8.json#sha256=b63b0859cb3d0cf1e87bced07121df05fbcd20f5e89da48e7a9192088b7b15bd",
+      "reports/private/delta19-integrated-source-1213/review-evidence-manifest-r8.json#sha256=1fab8f92c96217059eb8ae99e591a6794d9c963ff22ed3692adfba0e2baccb78"
+    ],
+    "review": [
+      "reports/private/delta19-integrated-source-1213/a24-verdict-r8.json#sha256=c6337c542c6c815f3045da482d1b2493971c634edd92918eed7cb59debf0109d"
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-13T01:43:02Z",
+    "mode": "solo-reviewed",
+    "revision": 6,
+    "state": "complete",
+    "updated_at": "2026-12-13T01:48:35Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "561b0bf1-c587-4d5b-9cb3-a7d5927aeeef"
+  },
+  "parent_proof": {
+    "evidence": [
+      "reports/private/delta19-integrated-source-1213/parent-verification-r8.json#sha256=b63b0859cb3d0cf1e87bced07121df05fbcd20f5e89da48e7a9192088b7b15bd",
+      "reports/private/delta19-integrated-source-1213/review-evidence-manifest-r8.json#sha256=1fab8f92c96217059eb8ae99e591a6794d9c963ff22ed3692adfba0e2baccb78"
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "A24 recomputes exact candidate SHA and mapped content hashes",
+      "A24 returns ACCEPT/FIX-FIRST/RETHINK bound to attempt and exact candidate",
+      "No claim of full local acceptance"
+    ],
+    "approval_boundary": "Local read-only independent source/test/build review only; no external or financial action",
+    "authority_sources": [
+      "AGENTS.md",
+      "TASK_REGISTER.md",
+      "reports/private/delta19-integrated-source-1213/candidate-r8.json",
+      "reports/private/delta19-integrated-source-1213/review-packet-r8.md"
+    ],
+    "constraints": [
+      "Main localhost:8000 GET-only",
+      "QA 18015 writer lock remains unavailable; no browser/runtime acceptance",
+      "No provider/payment/database write",
+      "Preserve all prior candidate verdicts and task histories",
+      "Full frontend suite on r8 is not completed and must be reported"
+    ],
+    "goal": "Independent A24 review of SocialOne integrated candidate r8",
+    "in_scope": [
+      "independent read-only review of exact r8 candidate SHA e66761f3f5b205f6e5143556ed117a0327a5a0faaa6b11ba2611af176b70fe55",
+      "review A22/A06 source and current isolated builds"
+    ],
+    "intent": {
+      "constraints": [
+        "Main localhost:8000 GET-only",
+        "QA 18015 writer lock remains unavailable; no browser/runtime acceptance",
+        "No provider/payment/database write",
+        "Preserve all prior candidate verdicts and task histories",
+        "Full frontend suite on r8 is not completed and must be reported"
+      ],
+      "goal": "Independent A24 review of SocialOne integrated candidate r8"
+    },
+    "out_of_scope": [
+      "QA/Main/runtime/database mutation",
+      "provider/payment calls",
+      "credential/secret access",
+      "Task Register completion/denominator changes",
+      "deployment"
+    ],
+    "privacy_class": "internal",
+    "routing": {
+      "agent_role": "review",
+      "capabilities": [
+        "source_review",
+        "security_review",
+        "test_and_build_review"
+      ],
+      "classification": "software_engineering",
+      "risk": "integrated_local_acceptance",
+      "workflow": [
+        "verify_frozen_candidate",
+        "independent_review"
+      ]
+    }
+  }
+}

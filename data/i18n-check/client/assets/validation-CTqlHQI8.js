@@ -1,0 +1,1 @@
+var e=`Vui lòng điền mục này.`,t=`Nhập địa chỉ email hợp lệ.`,n=`Kiểm tra giá trị đã nhập.`,r=`Mật khẩu không khớp.`,i=`Nhập ít nhất {count} ký tự.`,a={required:e,email:t,invalid:n,passwordMismatch:r,minimumLength:i};export{a as default,t as email,n as invalid,i as minimumLength,r as passwordMismatch,e as required};

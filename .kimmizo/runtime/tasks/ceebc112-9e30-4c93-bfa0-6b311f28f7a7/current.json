@@ -1,0 +1,209 @@
+{
+  "assignments": [
+    {
+      "backend": "socialone_22_recovery Native role for integrated release artifact preparation",
+      "focused_verification": [
+        "Verify all existing source/build/evidence/image hashes and isolated smoke.",
+        "Generate only missing receipts with isolated tests; do not access runtime or Docker.",
+        "Freeze configured integrated candidate exactly once after parent approval."
+      ],
+      "functional_role": "produce",
+      "owner": "arin",
+      "ownership": {
+        "mode": "bounded",
+        "paths": [
+          "reports/private/main-pwa-backport-20261213-r1/current-source-pwa-r1/",
+          "scripts/main-local.ps1"
+        ]
+      },
+      "runtime_evidence": "unverified",
+      "sandbox_mode": "workspace-write"
+    },
+    {
+      "backend": "socialone_24_acceptance independent read-only review of configured integrated release candidate",
+      "focused_verification": [
+        "Recompute exact frozen integrated candidate and every evidence hash.",
+        "Review current runtime preimage, protected service identities, loopback bind, QA separation, selector/inverse and rollback controls.",
+        "Return verdict bound to exact attempt/candidate and explicitly state deployment_accepted true/false.",
+        "No runtime, source or database writes."
+      ],
+      "functional_role": "review",
+      "owner": "vera",
+      "ownership": {
+        "mode": "bounded",
+        "paths": [
+          "reports/private/main-pwa-backport-20261213-r1/current-source-pwa-r1/",
+          "scripts/main-local.ps1"
+        ]
+      },
+      "runtime_evidence": "unverified",
+      "sandbox_mode": "read-only"
+    }
+  ],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "protected",
+    "review": {
+      "accepted": true,
+      "evidence": [
+        "reports/private/main-pwa-backport-20261213-r1/current-source-pwa-r1/a24-release-verdict.json"
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "5fd35c43-7b4a-463f-924e-71d4cf178ac8",
+        "basis": "Candidate c0988832c533e1c4b263b2916839111b79c4eb7a7d9b243de8446f876c116fc7 is a new active/retirement PWA renderer+NGINX pair built from the exact current frontend including A03 SharedHeader.vue SHA-256 a1e2cf6d751475548d4959285e0bf1d52b6fddce72e78bebbd9e79dde53b7af2. Parent independently recomputed the canonical candidate, file SHA and all 29 evidence hashes; 915 frontend tests, isolated image HTTP/asset smoke (573 active/426 retired), guard tests (6) and simulations (13) pass. Review exact source/images/retirement, noindex, five market route links, and fresh Main/18014/18015/secret-mount preflight for guarded localhost:8000 cutover only. No unrelated container, database, payment, provider order, QA, rollback, or production mutation.",
+        "basis_sha256": "a0688c1804b9e3627ebc6a10f68150ec0525d2bf1e4aa3b0fff8776643a30d29",
+        "call_number": 1,
+        "candidate_sha256": "c0988832c533e1c4b263b2916839111b79c4eb7a7d9b243de8446f876c116fc7",
+        "evidence": [
+          "reports/private/main-pwa-backport-20261213-r1/current-source-pwa-r1/a24-release-verdict.json"
+        ],
+        "outcome": "accept",
+        "policy_version": "protected-review/1.1.0",
+        "reservation_state": "closed",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": null,
+      "target": 1,
+      "used": 1
+    },
+    "review_exhausted": false,
+    "review_policy": "protected-review/1.1.0",
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "software",
+    "assurance_level": "protected",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "team",
+    "fallback": null,
+    "reason": "The accepted guard-repair r1 renderer source predates the verified A03 Gear/Membership header fix. A fresh current-source image/candidate is required to avoid replacing Main UI with an older header; prior review history remains preserved.",
+    "reason_codes": [
+      "explicit_user_request",
+      "existing_requirement_V4-11",
+      "latest_frontend_source_required",
+      "preserve_review_history",
+      "protected-review/1.1.0"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      "reports/private/main-pwa-backport-20261213-r1/current-source-pwa-r1/release-candidate.json#candidate_sha256=c0988832c533e1c4b263b2916839111b79c4eb7a7d9b243de8446f876c116fc7",
+      "reports/private/main-pwa-backport-20261213-r1/current-source-pwa-r1/release-candidate.json#file_sha256=df882d7df311844a7d0e9c7519f2540dbfbf7241aba6cf3c5a48b319c78ca54b",
+      "reports/private/main-pwa-backport-20261213-r1/current-source-pwa-r1/frontend-test-after-build.log#915/915",
+      "reports/private/main-pwa-backport-20261213-r1/current-source-pwa-r1/isolated-image-http.json#573-active-426-retired",
+      "reports/private/main-pwa-backport-20261213-r1/current-source-pwa-r1/release-guard-offline-checks.json#6-guard-13-simulations"
+    ],
+    "review": [
+      "reports/private/main-pwa-backport-20261213-r1/current-source-pwa-r1/a24-release-verdict.json"
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-13T10:30:00Z",
+    "mode": "team",
+    "revision": 6,
+    "state": "complete",
+    "updated_at": "2026-12-13T10:58:33Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "ceebc112-9e30-4c93-bfa0-6b311f28f7a7"
+  },
+  "parent_proof": {
+    "evidence": [
+      "reports/private/main-pwa-backport-20261213-r1/current-source-pwa-r1/release-candidate.json#candidate_sha256=c0988832c533e1c4b263b2916839111b79c4eb7a7d9b243de8446f876c116fc7",
+      "reports/private/main-pwa-backport-20261213-r1/current-source-pwa-r1/release-candidate.json#file_sha256=df882d7df311844a7d0e9c7519f2540dbfbf7241aba6cf3c5a48b319c78ca54b",
+      "reports/private/main-pwa-backport-20261213-r1/current-source-pwa-r1/frontend-test-after-build.log#915/915",
+      "reports/private/main-pwa-backport-20261213-r1/current-source-pwa-r1/isolated-image-http.json#573-active-426-retired",
+      "reports/private/main-pwa-backport-20261213-r1/current-source-pwa-r1/release-guard-offline-checks.json#6-guard-13-simulations"
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "Build a new active/retirement PWA image pair from current frontend source, including A03 Gear/Membership header fix, preserving immutable prior artifacts",
+      "Use corrected path-bound protected-review verifier and exact predecessor selector/image/rollback hashes",
+      "Run source/client/SSR build, image smoke, PWA assets, guard regression and retirement simulations on isolated artifacts",
+      "Freeze exact candidate and independently review with A24 for guarded localhost:8000 cutover",
+      "Before any cutover refresh Main/18014/18015, secret mounts, volume/preimage, selector and port binding; mutate only Main renderer/NGINX if every guard passes"
+    ],
+    "approval_boundary": "Owner authorized local localhost:8000 cutover subject to exact independent A24 deployment acceptance and existing guard. No production, external release, live payment, provider order, database migration, or destructive data action is authorized.",
+    "authority_sources": [
+      "Owner localhost:8000 cutover authorization",
+      "AGENTS.md, SOCIALONE_MASTER_V4.md V4-11 and existing TASK_REGISTER.md",
+      "A03 header fix and regression evidence",
+      "A24 guard-repair r1 acceptance (not reusable for current-source bytes)",
+      "Kimweaver protected-review/1.1.0"
+    ],
+    "constraints": [
+      "Keep integrated-release-r2, integrated-release-r3, integrated-guard-repair-r1 and their accepted history unchanged",
+      "Keep Task Register IDs/count/criteria unchanged",
+      "Use fresh candidate identity and A24 review; do not reuse earlier approvals for new bytes",
+      "Preserve Main DB/backend/worker/scheduler/Redis, 18014 rollback, QA 18015, loopback and secret mounts",
+      "No runtime changes before current exact A24 deployment acceptance and all live checks"
+    ],
+    "goal": "V4-11 current-source Vue PWA release preserving A03 navigation and corrected receipt guard",
+    "in_scope": [
+      "Build current frontend source into the PWA successor images so latest header contains all five market links",
+      "Produce distinct candidate, evidence manifest and retirement pair in current-source-pwa-r1",
+      "Bind corrected guard and protected-review identity checks",
+      "Run isolated build and release tests; no Main/QA/rollback changes",
+      "Parent verification and independent A24 review; guarded cutover only after exact acceptance and fresh guards"
+    ],
+    "intent": {
+      "constraints": [
+        "Keep integrated-release-r2, integrated-release-r3, integrated-guard-repair-r1 and their accepted history unchanged",
+        "Keep Task Register IDs/count/criteria unchanged",
+        "Use fresh candidate identity and A24 review; do not reuse earlier approvals for new bytes",
+        "Preserve Main DB/backend/worker/scheduler/Redis, 18014 rollback, QA 18015, loopback and secret mounts",
+        "No runtime changes before current exact A24 deployment acceptance and all live checks"
+      ],
+      "goal": "V4-11 current-source Vue PWA release preserving A03 navigation and corrected receipt guard"
+    },
+    "out_of_scope": [
+      "Production/external deploy",
+      "Database migration, data writes or source-volume changes",
+      "Provider orders, payments, wallet transactions or credential rotation",
+      "Changing locale policy/content or publishing data",
+      "Final Master/full V4 acceptance"
+    ],
+    "privacy_class": "private",
+    "routing": {
+      "agent_role": "parent_orchestrator",
+      "capabilities": [
+        "native_subagents",
+        "docker_local",
+        "protected_review",
+        "browser_acceptance"
+      ],
+      "classification": "software_engineering",
+      "risk": "local_main_runtime_release_and_service_worker_retirement",
+      "workflow": [
+        "integrated_candidate",
+        "parent_verify",
+        "independent_A24_deployment_review",
+        "guarded_local_cutover",
+        "verify_main_and_rollback"
+      ]
+    }
+  }
+}

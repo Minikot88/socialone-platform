@@ -1,0 +1,14 @@
+{
+  "created_at_utc": "2026-12-13T05:50:04.6471739Z",
+  "supersedes": "aff14-a17-prework-20261213-r1 acceptance query canonical wording only",
+  "verified_contract": {
+    "published_affiliate_query_detail": "canonical points to base collection; remains noindex; no hreflang; no JSON-LD",
+    "fixture": "noindex, no canonical, no hreflang, no JSON-LD",
+    "empty_or_sample_only": "no indexable canonical/schema as current tests assert"
+  },
+  "source_tests": [
+    "frontend/tests/affiliate-ssr-itemlist.test.ts",
+    "frontend/tests/affiliate-ssr-navigation.test.ts"
+  ],
+  "directive": "Preserve existing canonical-to-collection behavior. Do not alter metadata policy or existing tests; new FAQ schema only on eligible base collection where matching FAQ is rendered."
+}

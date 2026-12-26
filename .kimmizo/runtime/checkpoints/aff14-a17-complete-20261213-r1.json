@@ -1,0 +1,20 @@
+{
+  "checkpointed_at_utc": "2026-12-13T06:01:38.2465181Z",
+  "goal": "SocialOne GOAL MODE — full functional completeness remediation",
+  "phase": "AFF-14 source-only implementation complete; integrated candidate freeze and A24 review pending",
+  "task_id": "AFF-14",
+  "status": "PARTIAL",
+  "agent": "A17",
+  "changed_files": 18,
+  "new_faq_tests": "23/23",
+  "frontend_full_tests": "124 files / 900 passed",
+  "typecheck": "PASS",
+  "lint": "PASS",
+  "db_runtime_writes": 0,
+  "qa_guard": "QA write/browser actions still blocked by live writer sessions",
+  "task_ids_closed": 0,
+  "report": "reports/private/aff14-faq-1213/REPORT.md",
+  "verification": "reports/private/aff14-faq-1213/verification.json",
+  "candidate_review": "Pending r22",
+  "verification_sha256": "3509AFA205BADF7AAFDDAA20DDA44653239B6A33E55FF9F3DF755E7A9237A4F1"
+}

@@ -1,0 +1,31 @@
+{
+  "task": "Windows continuation and Phase 09 local acceptance",
+  "workspace": "D:\\git\\socialone-platform",
+  "branch": "main",
+  "initial_head": "3d0bed7ad75b6162a8dd22829af319f9a5d4b7af",
+  "local_commit": "e9995dce8deaf67f49157651b2cab39b9427254a",
+  "current_stack": "Nuxt 4 frontend with FastAPI and Alembic backend; repository Alembic head 0032_social_catalog_rejected",
+  "changes": [
+    "Nuxt business and policy routes, public SSR, fixture SEO and localized 404",
+    "Canonical candidates for legal pages and verified empty wishlist state",
+    "Loopback workflow coverage and fixes for stale Python test paths"
+  ],
+  "evidence": {
+    "browser_workflows": "45 passed on Chromium, Firefox and WebKit",
+    "existing_regression": "18 application, 9 admin and 3 editorial checks passed",
+    "layout_matrix": "9792 passed and 1428 unmapped in three engines",
+    "pwa": "Chromium offline fallback HTTP 503",
+    "frontend": "lint, typecheck and fixture build passed; 1150 Vitest checks passed",
+    "python": "1010 passed and 238 skipped",
+    "v49_inventory": "220 screen views and 3405 visible control instances without actions",
+    "local_evidence": ".local-tools/windows-continuation"
+  },
+  "blocked": [
+    "BYShop backend edits and Rexzy tunnel tooling were rejected by Codex Auto Review",
+    "Phase 09 Prisma source, provider contracts and backend/.env are absent in this checkout",
+    "Existing Rexzy identity and host verification are unavailable in the examined Windows configuration"
+  ],
+  "next": "Resume provider and database acceptance when the Windows credentials, matching Phase 09 source and required Codex approvals are available",
+  "push": false,
+  "deploy": false
+}

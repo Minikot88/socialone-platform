@@ -1,0 +1,16 @@
+[27004:25240:1211/113016.830:ERROR:components\os_crypt\async\browser\os_crypt_win.cc:63] Failed to encrypt: The system cannot find the file specified. (0x2)
+[27004:26176:1211/113016.866:ERROR:chrome\installer\util\google_update_settings_win.cc:272] Failed opening key Software\Google\Update\ClientStateMedium\{8A69D345-D564-463c-AFF1-A69D9E530F96} to set usagestats; result: 5
+
+[27004:10756:1211/113016.931:ERROR:components\password_manager\core\browser\password_store\login_database_async_helper.cc:100] Encryption is not available.
+[27004:4120:1211/113016.937:ERROR:components\password_manager\core\browser\password_store\login_database_async_helper.cc:100] Encryption is not available.
+[27004:25240:1211/113016.994:ERROR:content\browser\gpu\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790
+[27004:27284:1211/113016.994:ERROR:components\viz\host\persistent_cache_sandboxed_file_factory.cc:157] Failed to open persistent cache files in directory "D:\git\socialone-platform\.local-tools\goal-direct-browser-k2r23na6\GPUPersistentCache\DawnGraphiteCache\IJJICRHIKXILGDQE2YZMDJ6ISY4OJJCG", error: 0: The process cannot access the file because it is being used by another process. (0x20)
+[27004:25240:1211/113017.015:ERROR:content\browser\gpu\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790
+[27004:25240:1211/113017.027:ERROR:content\browser\gpu\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790
+[27004:11676:1211/113017.027:ERROR:components\viz\host\persistent_cache_sandboxed_file_factory.cc:157] Failed to open persistent cache files in directory "D:\git\socialone-platform\.local-tools\goal-direct-browser-k2r23na6\GPUPersistentCache\DawnGraphiteCache\IJJICRHIKXILGDQE2YZMDJ6ISY4OJJCG", error: 0: The process cannot access the file because it is being used by another process. (0x20)
+[27004:26396:1211/113017.034:ERROR:services\device\public\cpp\geolocation\system_geolocation_source_win.cc:124] Failed to create IAppCapability: Access is denied. (0x80070005)
+[27004:25240:1211/113017.037:ERROR:content\browser\gpu\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790
+[27004:25240:1211/113017.051:ERROR:content\browser\gpu\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790
+[27004:11676:1211/113017.051:ERROR:components\viz\host\persistent_cache_sandboxed_file_factory.cc:157] Failed to open persistent cache files in directory "D:\git\socialone-platform\.local-tools\goal-direct-browser-k2r23na6\GPUPersistentCache\DawnGraphiteCache\IJJICRHIKXILGDQE2YZMDJ6ISY4OJJCG", error: 0: The process cannot access the file because it is being used by another process. (0x20)
+[27004:25240:1211/113017.058:ERROR:content\browser\gpu\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790
+[27004:25240:1211/113017.058:FATAL:content\browser\gpu\gpu_data_manager_impl_private.cc:385] GPU process isn't usable. Goodbye.
