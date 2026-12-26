@@ -5,7 +5,7 @@ import { NestFactory } from '@nestjs/core';
 import { ConfigService } from '@nestjs/config';
 import { AppModule } from '../dist/app.module.js';
 import { PrismaService } from '../dist/infrastructure/database/prisma.service.js';
-import { ByshopReadClient } from '../dist/modules/integration/byshop-read-client.js';
+import { ByshopReadClient, hasByshopStock } from '../dist/modules/integration/byshop-read-client.js';
 import { ProviderReadError } from '../dist/modules/integration/provider-contracts.js';
 
 if (process.env.SOCIALONE_BYSHOP_CATALOG_IMPORT_APPROVED !== 'true') throw new Error('BYShop staging sync requires the owner-approved local execution flag');
@@ -29,14 +29,6 @@ const decimal = (value) => {
   return `${whole.replace(/^0+(?=\d)/u, '')}${normalizedFraction ? `.${normalizedFraction}` : ''}`;
 };
 const positive = (value) => /[1-9]/u.test(decimal(value));
-const available = (product) => {
-  if (product.id === '100') return false;
-  const stock = product.stock.trim().toLowerCase();
-  const status = product.status.trim().toLowerCase();
-  const stockAvailable = /^\d+(?:\.\d+)?$/u.test(stock) ? Number(stock) > 0 : /available|active|พร้อม|มีสินค้า|in.?stock/iu.test(stock);
-  const statusAvailable = !['0', 'false', 'disabled', 'inactive', 'out_of_stock', 'soldout'].includes(status);
-  return stockAvailable && statusAvailable;
-};
 const payloadFor = (product) => ({ id: product.id, name: product.name, price: product.price, img: product.img ?? null, product_info: product.product_info ?? null, stock: product.stock, status: product.status, category: product.category, publication_state: 'internal_draft', purchase_enabled: false });
 
 async function accountId() {
@@ -50,8 +42,13 @@ async function readSnapshot() {
   const [balance, products] = await Promise.all([client.balance(), client.products()]);
   if (!products.length) throw new Error('BYShop returned an empty product snapshot');
   if (new Set(products.map((item) => item.id)).size !== products.length) throw new Error('BYShop returned duplicate product IDs');
-  const detail = await client.products({ id: products[0].id });
-  const category = await client.products({ category: products[0].category });
+  const probe = products.find((product) => product.id !== '100');
+  if (!probe) throw new Error('BYShop returned no catalog product eligible for verification');
+  const detail = await client.products({ id: probe.id });
+  const category = await client.products({ category: probe.category });
+  if (detail.length !== 1 || detail[0].id !== probe.id || !category.some((item) => item.id === probe.id) || !category.every((item) => item.category === probe.category)) {
+    throw new Error('BYShop detail or category result failed verification');
+  }
   let history = { status: 'not_requested', records: 0 };
   if (historyCheck) {
     try {
@@ -61,7 +58,7 @@ async function readSnapshot() {
       history = { status: 'failed', code: error instanceof ProviderReadError ? error.code : 'invalid_provider_response', records: 0 };
     }
   }
-  return { balance, products, detailMatches: detail.some((item) => item.id === products[0].id), categoryMatches: category.every((item) => item.category === products[0].category), categoryCount: new Set(products.map((item) => item.category)).size, history, latencyMs: Date.now() - started };
+  return { balance, products, detailMatches: true, categoryMatches: true, categoryCount: new Set(products.map((item) => item.category)).size, history, latencyMs: Date.now() - started };
 }
 
 async function persist(snapshot) {
@@ -100,7 +97,16 @@ async function persist(snapshot) {
       for (const product of snapshot.products) {
         const providerProductId = productIds.get(product.id);
         if (!providerProductId) throw new Error('BYShop product staging is incomplete');
-        await tx.integrationProviderVariants.upsert({ where: { provider_product_id_external_variant_id: { provider_product_id: providerProductId, external_variant_id: product.id } }, create: { provider_product_id: providerProductId, external_variant_id: product.id, name: product.name, availability: available(product) ? 'available' : 'unavailable', input_contract: { state: 'purchase_disabled', delivery: 'provider_digital_secret', secure_delivery_required: true, test_product: product.id === '100' } }, update: { name: product.name, availability: available(product) ? 'available' : 'unavailable', input_contract: { state: 'purchase_disabled', delivery: 'provider_digital_secret', secure_delivery_required: true, test_product: product.id === '100' } } });
+        const variantData = {
+          name: product.name,
+          availability: hasByshopStock(product) ? 'available' : 'unavailable',
+          input_contract: { state: 'purchase_disabled', delivery: 'provider_digital_secret', secure_delivery_required: true, test_product: product.id === '100' },
+        };
+        await tx.integrationProviderVariants.upsert({
+          where: { provider_product_id_external_variant_id: { provider_product_id: providerProductId, external_variant_id: product.id } },
+          create: { provider_product_id: providerProductId, external_variant_id: product.id, ...variantData },
+          update: variantData,
+        });
       }
       const variants = await tx.integrationProviderVariants.findMany({ where: { provider_product_id: { in: products.map((item) => item.id) } }, select: { id: true, external_variant_id: true } });
       const variantIds = new Map(variants.map((item) => [item.external_variant_id, item.id]));

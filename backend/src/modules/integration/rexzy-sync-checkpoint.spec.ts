@@ -33,8 +33,11 @@ describe('Rexzy sync checkpoint', () => {
     const resumed = await loadRexzySyncCheckpoint(path);
     expect(resumed.catalogs['game-topup']?.fingerprint).toBe(fingerprint);
     expect(resumed.catalogs['game-topup']?.products['001']?.choices?.[0]).toEqual({ amount: '100', price: '12.34', description: 'Package' });
-    expect((await stat(directory + '/provider-sync')).mode & 0o777).toBe(0o700);
-    expect((await stat(path)).mode & 0o777).toBe(0o600);
+    // NTFS uses ACLs. Node's Windows mode bits do not describe POSIX permissions.
+    if (process.platform !== 'win32') {
+      expect((await stat(directory + '/provider-sync')).mode & 0o777).toBe(0o700);
+      expect((await stat(path)).mode & 0o777).toBe(0o600);
+    }
 
     await clearRexzySyncCheckpoint(path);
     expect(await loadRexzySyncCheckpoint(path)).toEqual(emptyRexzySyncCheckpoint());

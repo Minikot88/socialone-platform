@@ -9,7 +9,7 @@ export default defineNuxtConfig({
     '@nuxtjs/i18n',
     '@nuxtjs/color-mode',
     'shadcn-nuxt',
-    '@vite-pwa/nuxt',
+    ...(process.env.VITEST ? [] : ['@vite-pwa/nuxt']),
     '@nuxt/eslint',
   ],
   i18n: {

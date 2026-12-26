@@ -2,9 +2,22 @@
 
 Use pnpm workspaces and bind native local services to `127.0.0.1`. Aiven `socialone_db` is the approved development DB with verified TLS. Prisma Migrate is the schema authority. Do not reset, seed or run destructive tests. Migration `20261224120000_support_review_reports` is applied and Prisma reports the database up to date. The database has 17 application schemas and 131 business tables; `public.newtable` remains present and unchanged. Fourteen THB logical ledger accounts exist (7 test and 7 live); no wallet, opening balance or ledger transaction was created. The provisioning scripts require explicit local execution flags.
 
-Provider credentials belong only in ignored `backend/.env` (mode `0600`). Never paste them in chat, database settings, logs or Git. Rexzy, ADS4U and BYShop credentials remain local; only Rexzy and ADS4U clients are currently implemented. BYShop API use is blocked until the approved handover contract is available. Database credential references contain environment-variable names only. Rexzy requests are paced at 30/minute by default (maximum 60), with configurable timeout/retry limits and bounded backoff. Read-only ADS4U `services` access was owner-authorized for internal inspection; its service catalog is staged and not published. `LIVE_PURCHASE_ENABLED` and `BYSHOP_LIVE_PURCHASE_ENABLED` stay false; history/status reads default off. No provider API mutation or chargeable API was called.
+After restoring the ignored Windows `backend/.env.migrate` and original Aiven CA, use the approved development connection in `DIRECT_URL` with `schema=system`, `sslmode=verify-full` and `sslrootcert`. From `backend`, run `pnpm.cmd exec prisma migrate status` for migration history and `pnpm.cmd exec prisma migrate diff --from-config-datasource --to-schema prisma/schema.prisma --exit-code` for the read-only schema comparison. Check the reported Phase 09 revision `20261226120000_phase09_engagement_seo_legal` against the live history. The datasource-to-schema comparison uses no shadow database.
+
+Provider credentials belong in ignored `backend/.env`. On Windows, use a user-restricted NTFS ACL for credentials and private checkpoint files. Keep values out of chat, database settings, logs and Git. Rexzy, ADS4U and BYShop have read-only clients. Database credential references contain environment-variable names only. Rexzy requests default to 30/minute with configurable limits and bounded retry. ADS4U catalog is staged for internal inspection. `LIVE_PURCHASE_ENABLED` and `BYSHOP_LIVE_PURCHASE_ENABLED` stay false. History and order status reads default off.
 
 Rexzy is the only provider routed through the approved local static-egress tunnel. Set `REXZY_PROXY_ENABLED=true` and `REXZY_PROXY_URL=socks5h://127.0.0.1:1080` in ignored `backend/.env`; the backend accepts only this loopback SOCKS5 remote-DNS endpoint for Rexzy. Its HTTPS transport is Rexzy-origin allowlisted, rejects redirects, verifies TLS, and fails closed if the proxy is missing or unavailable. ADS4U and all other services continue to use direct connections.
+
+Use PowerShell on Windows with the existing, authorized SSH identity and verified Linode pin in `~/.ssh/known_hosts`. The default identity is `~/.ssh/socialone_linode`. Set `SOCIALONE_REXZY_SSH_KEY` to its file path when the identity is stored elsewhere.
+
+```powershell
+Set-Location 'D:\git\socialone-platform'
+.\scripts\rexzy-tunnel.ps1 -Action Start
+# Run Verify in a second PowerShell window.
+.\scripts\rexzy-tunnel.ps1 -Action Verify
+```
+
+Stop the foreground tunnel with Ctrl+C in the first window. Restart with `Start` and run `Verify` again before enabling Rexzy reads. Verification makes a TLS request to the Rexzy trace endpoint through the loopback SOCKS5 listener and compares the reported IP with the approved Linode address.
 
 The owner-approved tunnel is managed from **Mac Terminal** with `scripts/rexzy-tunnel.sh start`, `status`, `verify`, `reconnect` and `stop`. `start` is idempotent, binds only to `127.0.0.1:1080`, uses the existing SSH key/control socket, requests macOS Keychain/SSH-agent integration and requires the pre-verified host key. If the key requires a passphrase, SSH prompts in the local terminal; do not put it in `.env`, a script or chat. Run `ssh-add --apple-use-keychain "$HOME/.ssh/socialone_linode"` once from Mac Terminal when the key has not been stored, then rerun `scripts/rexzy-tunnel.sh start`. `status` and `verify` check the control socket, loopback listener, public IP echo and the IP Rexzy's Cloudflare trace reports. `start`/`reconnect` refuse a port conflict; `stop` exits only the matching SSH master. No command is run on Linode LISH for routine tunnel management.
 

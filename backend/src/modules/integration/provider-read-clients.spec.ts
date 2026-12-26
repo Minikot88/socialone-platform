@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';
 import { Ads4uReadClient } from './ads4u-read-client.js';
-import { ByshopReadClient } from './byshop-read-client.js';
+import { ByshopReadClient, hasByshopStock } from './byshop-read-client.js';
 import { ADS4U_OPERATION_CONTRACTS, BYSHOP_ENDPOINT_CONTRACTS, LEGACY_PROVIDER_POLICY, providerJson, ProviderReadError, PROVIDER_ROUTING, REXZY_ENDPOINT_CONTRACTS } from './provider-contracts.js';
 import { RexzyReadClient } from './rexzy-read-client.js';
 
@@ -122,17 +122,30 @@ describe('provider read-only clients', () => {
     const request = vi.fn()
       .mockResolvedValueOnce(response({ status: 'success', money: '10.50' }))
       .mockResolvedValueOnce(response([{ id: '7', name: 'Membership', price: '5.25', img: '', product_info: 'details', stock: '2', status: '1', category: 'Streaming' }]))
-      .mockResolvedValueOnce(response([{ id: 'order-1', name: 'Membership', price: '5.25', email: 'secret@example.com', password: 'secret', username: 'secret-user', username_customer: 'customer-ref', status_fix: 'none', time: 'now' }]));
+      .mockResolvedValueOnce(response([{ id: 'order-1', name: 'Membership', price: '5.25', email: 'secret@example.com', password: 'secret', username: 'secret-user', username_customer: 'customer-ref', report: { password: 'nested-secret' }, status_fix: { email: 'secret@example.com' }, time: 'now' }]));
     const client = new ByshopReadClient(config({ BYSHOP_API_ENABLED: true, BYSHOP_HISTORY_READ_ENABLED: true, BYSHOP_APIKEY: 'hidden', BYSHOP_API_BASE_URL: 'https://byshop.me/api' }), request);
     await expect(client.balance()).resolves.toMatchObject({ money: '10.50' });
     await expect(client.products()).resolves.toMatchObject([{ id: '7', price: '5.25' }]);
     const history = await client.history({ orderId: 'order-1' });
-    expect(history[0]).not.toHaveProperty('email');
-    expect(history[0]).not.toHaveProperty('password');
-    expect(history[0]).not.toHaveProperty('username');
+    expect(history).toEqual([{ id: 'order-1', price: '5.25', time: 'now' }]);
     expect(client).not.toHaveProperty('buy');
     expect(client).not.toHaveProperty('report');
     expect(client).not.toHaveProperty('activateLicense');
     expect(request.mock.calls.every(([url]) => (url as URL).protocol === 'https:' && (url as URL).hostname === 'byshop.me')).toBe(true);
+  });
+
+  it.each(['https://byshop.me:8443/api', 'https://byshop.me/api?override=1'])('rejects an unapproved BYShop base %s', (baseUrl) => {
+    const request = vi.fn();
+    const client = new ByshopReadClient(config({ BYSHOP_API_ENABLED: true, BYSHOP_APIKEY: 'hidden', BYSHOP_API_BASE_URL: baseUrl }), request);
+    expect(() => client.balance()).toThrow(ProviderReadError);
+    expect(request).not.toHaveBeenCalled();
+  });
+
+  it('stages availability only for recognized in-stock products and excludes the test ID', () => {
+    expect(hasByshopStock({ id: '7', stock: '2', status: 'พร้อมจำหน่าย' })).toBe(true);
+    expect(hasByshopStock({ id: '7', stock: 'unavailable', status: '1' })).toBe(false);
+    expect(hasByshopStock({ id: '7', stock: 'ไม่มีสินค้า', status: '1' })).toBe(false);
+    expect(hasByshopStock({ id: '7', stock: '3', status: 'unknown' })).toBe(false);
+    expect(hasByshopStock({ id: '100', stock: '3', status: '1' })).toBe(false);
   });
 });

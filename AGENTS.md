@@ -2,7 +2,7 @@
 
 ## Canonical workspace
 
-The only active project root is `/Users/alongkot/git/socialone-platform` on `main`. Before repository work and before edits, verify `pwd -P`, `git rev-parse --show-toplevel`, `git branch --show-current`, remote, status and worktrees. Stop on a mismatch. Do not create a branch/worktree, push or deploy unless the owner separately authorizes it. Preserve `.git` and Git history.
+The active project root is `D:\git\socialone-platform` on `main`. Before repository work and before edits, check `Get-Location`, `git rev-parse --show-toplevel`, `git branch --show-current`, remote, status and worktrees. Stop on a mismatch. Preserve Git history and `backup/windows-e9995dc`. Do not create a branch/worktree, push or deploy unless the owner separately authorizes it.
 
 ## Authority order
 
@@ -12,7 +12,7 @@ The only active project root is `/Users/alongkot/git/socialone-platform` on `mai
 4. `docs/database/` and remaining canonical docs under `docs/`.
 5. Requirements and design references under `references/`.
 
-Target architecture is Nuxt 4/Vue 3/TypeScript and NestJS/Fastify/TypeScript/Prisma with PostgreSQL, Redis/BullMQ and the approved infrastructure direction across 29 business domains. Run frontend and backend natively on macOS with Node.js and pnpm. Aiven PostgreSQL `socialone_db` is the approved primary development database; Prisma Migrate is the only schema migration authority. Local PostgreSQL and Docker are not development prerequisites. Keep Docker, Kubernetes and container configuration for a future deployment phase inactive during native development. Do not reintroduce FastAPI, SQLAlchemy, Alembic, Celery or Python as application backend.
+Target architecture is Nuxt 4/Vue 3/TypeScript and NestJS/Fastify/TypeScript/Prisma with PostgreSQL, Redis/BullMQ and the approved infrastructure direction across 29 business domains. Run frontend and backend natively on Windows with Node.js and `pnpm.cmd`. Aiven PostgreSQL `socialone_db` is the approved primary development database. Prisma Migrate is the schema migration authority. Keep Docker, Kubernetes and container configuration for a future deployment phase inactive during native development. Do not reintroduce FastAPI, SQLAlchemy, Alembic, Celery or Python as application backend.
 
 ## Project boundary and safety
 
