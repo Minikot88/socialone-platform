@@ -9,6 +9,10 @@ if (process.env.SOCIALONE_PROVIDER_REGISTRY_APPROVED !== 'true') throw new Error
 const definitions = [
   { code: 'rexzy', name: 'Rexzy', adapter_key: 'rexzy-read-only', account_code: 'development-read-only', version_key: 'v1', base_host: 'https://rexzy.app/api/v1', documentation_url: 'https://rexzy.app/manage/api/docs', secret_ref: 'env:REXZY_API_KEY' },
   { code: 'ads4u', name: 'ADS4U', adapter_key: 'ads4u-read-only', account_code: 'development-read-only', version_key: 'v2', base_host: 'https://ads4u.co/api/v2', documentation_url: 'https://ads4u.co/api', secret_ref: 'env:ADS4U_API_KEY' },
+  { code: 'byshop', name: 'BYShop', adapter_key: 'byshop-read-only', account_code: 'development-read-only', version_key: 'v1', base_host: 'https://byshop.me/api', documentation_url: 'https://byshop.me/buy/?page=api_byshop', secret_ref: 'env:BYSHOP_APIKEY', capabilities: [
+    ['balance.read', 'supported'], ['catalog.read', 'supported'], ['history.read', 'supported'],
+    ['purchase', 'unsupported'], ['report', 'unsupported'], ['license.activate', 'unsupported'],
+  ] },
 ];
 
 const app = await NestFactory.createApplicationContext(AppModule, { logger: false });
@@ -36,6 +40,13 @@ try {
         create: { provider_account_id: account.id, secret_ref: definition.secret_ref, status: 'active' },
         update: { status: 'active' },
       });
+      for (const [operation, support_state] of definition.capabilities ?? []) {
+        await tx.integrationProviderCapabilities.upsert({
+          where: { provider_account_id_api_version_id_operation: { provider_account_id: account.id, api_version_id: version.id, operation } },
+          create: { provider_account_id: account.id, api_version_id: version.id, operation, support_state, evidence_ref: 'owner-approved-contract:docs/integrations/PROVIDER_INTEGRATION.md', verified_at: new Date() },
+          update: { support_state, evidence_ref: 'owner-approved-contract:docs/integrations/PROVIDER_INTEGRATION.md', verified_at: new Date() },
+        });
+      }
       if (!version.id) throw new Error('Provider API version provisioning failed');
     }
     const legacy = await tx.integrationProviders.updateMany({ where: { code: { in: ['24term', '24social'] } }, data: { status: 'disabled' } });

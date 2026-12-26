@@ -8,7 +8,7 @@ import { IntegrationAdminService } from './integration-admin.service.js';
 
 const pageSchema = z.object({ page: z.coerce.number().int().min(1).default(1), pageSize: z.coerce.number().int().min(1).max(100).default(25) }).strict();
 const previewSchema = z.object({ system: z.enum(['game-topup', 'mobile-topup', 'cash-card']).default('game-topup'), page: z.coerce.number().int().min(1).default(1), pageSize: z.coerce.number().int().min(1).max(10).default(10) }).strict();
-const catalogProviderSchema = z.enum(['rexzy', 'ads4u']);
+const catalogProviderSchema = z.enum(['rexzy', 'ads4u', 'byshop']);
 
 @Controller({ path: 'admin/providers', version: '1' })
 @UseGuards(SessionAuthGuard, PermissionGuard)
