@@ -23,6 +23,16 @@ export default defineNuxtConfig({
   pwa: {
     registerType: 'prompt',
     devOptions: { enabled: false },
+    includeAssets: ['offline.htm'],
+    generateSW: {
+      navigateFallback: null,
+      clientsClaim: true,
+      runtimeCaching: [{
+        urlPattern: ({ request, sameOrigin }) => sameOrigin && request.mode === 'navigate',
+        handler: 'NetworkOnly',
+        options: { precacheFallback: { fallbackURL: '/offline.htm' } },
+      }],
+    },
     manifest: { name: 'SocialOne', short_name: 'SocialOne', lang: 'th', display: 'standalone', start_url: '/', theme_color: '#10243e', background_color: '#ffffff' },
   },
   runtimeConfig: { public: { apiBaseUrl: '' } },

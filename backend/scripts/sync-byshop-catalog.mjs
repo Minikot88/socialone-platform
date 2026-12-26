@@ -3,21 +3,23 @@ import 'reflect-metadata';
 import { createHash } from 'node:crypto';
 import { NestFactory } from '@nestjs/core';
 import { ConfigService } from '@nestjs/config';
-import { AppModule } from '../dist/app.module.js';
-import { PrismaService } from '../dist/infrastructure/database/prisma.service.js';
+import { config as loadEnvironment } from 'dotenv';
 import { ByshopReadClient, hasByshopStock } from '../dist/modules/integration/byshop-read-client.js';
 import { ProviderReadError } from '../dist/modules/integration/provider-contracts.js';
 
+loadEnvironment({ quiet: true });
 if (process.env.SOCIALONE_BYSHOP_CATALOG_IMPORT_APPROVED !== 'true') throw new Error('BYShop staging sync requires the owner-approved local execution flag');
 if (process.env.LIVE_PURCHASE_ENABLED === 'true' || process.env.BYSHOP_LIVE_PURCHASE_ENABLED === 'true') throw new Error('Live purchase flags must remain false');
 
 const previewOnly = process.argv.includes('--preview');
 const historyCheck = process.argv.includes('--history-check');
 const verifyIdempotency = process.argv.includes('--verify-idempotency');
-const app = await NestFactory.createApplicationContext(AppModule, { logger: false });
-const prisma = app.get(PrismaService);
-const config = app.get(ConfigService);
-const client = new ByshopReadClient(config);
+const client = new ByshopReadClient(new ConfigService({
+  BYSHOP_API_ENABLED: process.env.BYSHOP_API_ENABLED === 'true',
+  BYSHOP_HISTORY_READ_ENABLED: process.env.BYSHOP_HISTORY_READ_ENABLED === 'true',
+  BYSHOP_APIKEY: process.env.BYSHOP_APIKEY,
+  BYSHOP_API_BASE_URL: process.env.BYSHOP_API_BASE_URL,
+}));
 
 const stable = (value) => Array.isArray(value) ? `[${value.map(stable).join(',')}]` : value && typeof value === 'object' ? `{${Object.keys(value).sort().map((key) => `${JSON.stringify(key)}:${stable(value[key])}`).join(',')}}` : JSON.stringify(value);
 const digest = (value) => createHash('sha256').update(stable(value)).digest();
@@ -31,7 +33,7 @@ const decimal = (value) => {
 const positive = (value) => /[1-9]/u.test(decimal(value));
 const payloadFor = (product) => ({ id: product.id, name: product.name, price: product.price, img: product.img ?? null, product_info: product.product_info ?? null, stock: product.stock, status: product.status, category: product.category, publication_state: 'internal_draft', purchase_enabled: false });
 
-async function accountId() {
+async function accountId(prisma) {
   const account = await prisma.integrationProviderAccounts.findFirst({ where: { environment: 'production', account_code: 'development-read-only', read_enabled: true, live_order_enabled: false, relatedProviderId: { code: 'byshop' } }, select: { id: true } });
   if (!account) throw new Error('BYShop read-only provider registry account is missing');
   return account.id;
@@ -61,8 +63,8 @@ async function readSnapshot() {
   return { balance, products, detailMatches: true, categoryMatches: true, categoryCount: new Set(products.map((item) => item.category)).size, history, latencyMs: Date.now() - started };
 }
 
-async function persist(snapshot) {
-  const providerAccountId = await accountId();
+async function persist(prisma, snapshot) {
+  const providerAccountId = await accountId(prisma);
   const run = await prisma.integrationProviderSyncRuns.create({ data: { provider_account_id: providerAccountId, sync_type: 'catalog', status: 'running', complete_snapshot: false } });
   const observedAt = new Date();
   try {
@@ -133,20 +135,28 @@ async function persist(snapshot) {
   }
 }
 
+let app;
 try {
+  let prisma;
+  if (!previewOnly) {
+    const { AppModule } = await import('../dist/app.module.js');
+    const { PrismaService } = await import('../dist/infrastructure/database/prisma.service.js');
+    app = await NestFactory.createApplicationContext(AppModule, { logger: false, abortOnError: false });
+    prisma = app.get(PrismaService);
+  }
   const snapshot = await readSnapshot();
   const publicSummary = { provider: 'byshop', connection: 'direct_https', balance_status: snapshot.balance.status, balance_currency: 'THB', products: snapshot.products.length, categories: snapshot.categoryCount, detail_by_id: snapshot.detailMatches, category_filter: snapshot.categoryMatches, history: snapshot.history, credentials_exposed: false, purchase_enabled: false, publication_state: 'internal_draft' };
   if (previewOnly) console.log(JSON.stringify({ status: 'read_only_preview_complete', ...publicSummary, database_written: false }));
   else {
-    const first = await persist(snapshot);
+    const first = await persist(prisma, snapshot);
     let replay;
-    if (verifyIdempotency) replay = await persist(await readSnapshot());
+    if (verifyIdempotency) replay = await persist(prisma, await readSnapshot());
     console.log(JSON.stringify({ status: 'staging_sync_complete', ...publicSummary, first, ...(replay ? { replay } : {}), database_written: true }));
   }
 } catch (error) {
-  const code = error instanceof ProviderReadError ? error.code : error instanceof Error ? error.message : 'unknown_error';
+  const code = error instanceof ProviderReadError ? error.code : 'byshop_sync_failed';
   console.log(JSON.stringify({ status: 'failed', provider: 'byshop', code, credentials_exposed: false, purchase_enabled: false }));
   process.exitCode = 1;
 } finally {
-  await app.close();
+  await app?.close();
 }
