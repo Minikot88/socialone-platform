@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ApiRequestError } from "@socialone/api-client";
 import { formatMinorUnits } from "~/utils/money";
+import { socialQuantityBounds } from "~/utils/social-quantity";
 const route = useRoute();
 const { $api } = useNuxtApp();
 const id = computed(() => String(route.params.id));
@@ -44,6 +45,17 @@ const { data, status, error, refresh } = await useAsyncData<Service>(
   { watch: [id] },
 );
 const selected = ref("");
+const selectedVariant = computed(() =>
+  data.value?.fromCatalogProductVariantsProductId.find(
+    (variant) => variant.id === selected.value,
+  ),
+);
+const quantityBounds = computed(() =>
+  socialQuantityBounds(
+    selectedVariant.value,
+    data.value?.fromSocialServiceDetailsProductId?.max_quantity,
+  ),
+);
 watch(
   data,
   (value) => {
@@ -143,7 +155,7 @@ async function validateAndPreview() {
             v-for="variant in data.fromCatalogProductVariantsProductId"
             :key="variant.id"
             class="variant-choice"
-            ><input v-model="selected" type="radio" :value="variant.id" /><span
+            ><input v-model="selected" type="radio" :value="variant.id"><span
               ><strong>{{ variant.name }}</strong
               ><small
                 >{{ variant.min_quantity ?? 1 }}–{{
@@ -172,14 +184,15 @@ async function validateAndPreview() {
             >จำนวน<input
               v-model="quantity"
               type="number"
-              min="1"
-              step="1"
+              :min="quantityBounds.min"
+              :max="quantityBounds.max"
+              :step="quantityBounds.step"
               required
-          /></label>
+          ></label>
           <div v-if="reqStatus === 'pending'" class="state-panel">
             กำลังโหลดข้อมูลที่ต้องกรอก…
           </div>
-          <div v-else-if="reqError" class="state-panel error-panel">
+          <div v-else-if="reqError" class="state-panel error-panel" role="alert">
             โหลดข้อกำหนดไม่สำเร็จ
             <button
               type="button"
@@ -199,12 +212,12 @@ async function validateAndPreview() {
               :required="field.required"
               :type="
                 field.value_type === 'integer' ? 'number' : 'text'
-              " /></label
+              " ></label
           ><button class="form-submit" :disabled="busy || !fields.length">
             {{ busy ? "กำลังตรวจสอบ…" : "ตรวจข้อมูลและดูราคา" }}
           </button>
           <p v-if="validation?.valid" class="form-success">ข้อมูลผ่านการตรวจสอบ</p>
-          <ul v-if="validation?.errors" class="form-error">
+          <ul v-if="validation?.errors" class="form-error" role="alert">
             <li v-for="(text, key) in validation.errors" :key="key">
               {{ key }}: {{ text }}
             </li>

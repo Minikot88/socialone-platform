@@ -103,7 +103,7 @@ async function saveDraft(version: LegalVersion) {
 
 async function publish(version: LegalVersion) {
   const value = edits[version.id]
-  if (!isLegalDraftPublishable(value)) return
+  if (!value || !isLegalDraftPublishable(value)) return
   if (!confirm('เผยแพร่เนื้อหากฎหมายฉบับนี้ตามวันเวลาที่กำหนดหรือไม่?')) return
   await run(() => $api.patchJson(`v1/content/admin/legal/versions/${encodeURIComponent(version.id)}`, buildLegalPublishPatch(value)), 'เผยแพร่ Legal version ตามกำหนดแล้ว')
 }
