@@ -1,5 +1,8 @@
 name: SocialOne foundation validation
 on:
+  pull_request:
+    branches:
+      - main
   workflow_dispatch:
 permissions:
   contents: read
