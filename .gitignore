@@ -21,6 +21,8 @@ playwright/.cache/
 .env.*
 !.env.example
 !backend/.env.migrate.example
+/apikey-24term.md
+/aptkey-24Social.md
 *.pem
 *.key
 *.crt
