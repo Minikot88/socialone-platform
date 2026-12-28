@@ -5,6 +5,7 @@ node_modules/
 dist/
 backend/src/generated/prisma/
 coverage/
+.coverage*
 test-results/
 playwright-report/
 playwright/.cache/
@@ -20,6 +21,8 @@ playwright/.cache/
 .env.*
 !.env.example
 !backend/.env.migrate.example
+/apikey-24term.md
+/aptkey-24Social.md
 *.pem
 *.key
 *.crt

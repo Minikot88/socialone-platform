@@ -46,7 +46,7 @@ function closeMobileMenu() {
           <NuxtLink class="icon-action" to="/cart" aria-label="ตะกร้าสินค้า">▱</NuxtLink>
           <NuxtLink class="icon-action" to="/notifications" aria-label="การแจ้งเตือน">♧</NuxtLink>
           <NuxtLink class="icon-action" to="/account" aria-label="บัญชีของฉัน">♙</NuxtLink>
-          <button class="icon-action theme-toggle" type="button" aria-label="สลับธีม" @click="colorMode.preference = colorMode.value === 'dark' ? 'light' : 'dark'">◐</button>
+          <button class="icon-action theme-toggle" type="button" aria-label="สลับธีม" :aria-pressed="colorMode.value === 'dark'" @click="colorMode.preference = colorMode.value === 'dark' ? 'light' : 'dark'">◐</button>
           <NuxtLink class="login-button" to="/auth/login">เข้าสู่ระบบ</NuxtLink>
         </div>
         <button ref="menuButton" class="mobile-menu" type="button" :aria-label="menuOpen ? 'ปิดเมนู' : 'เปิดเมนู'" aria-controls="primary-navigation" :aria-expanded="menuOpen" @click="menuOpen = !menuOpen">☰</button>

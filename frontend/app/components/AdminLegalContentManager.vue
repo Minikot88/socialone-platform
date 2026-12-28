@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ApiRequestError } from '@socialone/api-client'
+import { buildLegalPublishPatch, isLegalDraftPublishable } from '../utils/legal-content'
 
 type LegalVersion = {
   id: string
@@ -102,16 +103,9 @@ async function saveDraft(version: LegalVersion) {
 
 async function publish(version: LegalVersion) {
   const value = edits[version.id]
-  if (!value?.effectiveAt) return
+  if (!value || !isLegalDraftPublishable(value)) return
   if (!confirm('เผยแพร่เนื้อหากฎหมายฉบับนี้ตามวันเวลาที่กำหนดหรือไม่?')) return
-  await run(() => $api.patchJson(`v1/content/admin/legal/versions/${encodeURIComponent(version.id)}`, {
-    locale: value.locale,
-    version: value.version,
-    title: value.title,
-    body: value.body,
-    effective_at: new Date(value.effectiveAt).toISOString(),
-    status: 'published',
-  }), 'เผยแพร่ Legal version ตามกำหนดแล้ว')
+  await run(() => $api.patchJson(`v1/content/admin/legal/versions/${encodeURIComponent(version.id)}`, buildLegalPublishPatch(value)), 'เผยแพร่ Legal version ตามกำหนดแล้ว')
 }
 
 async function retire(version: LegalVersion) {
@@ -170,7 +164,7 @@ async function retire(version: LegalVersion) {
               <label>ชื่อ<input v-model.trim="edits[version.id]!.title" required maxlength="240"></label>
               <label>เนื้อหา<textarea v-model="edits[version.id]!.body" rows="8" required maxlength="200000" /></label>
               <label>มีผลตั้งแต่<input v-model="edits[version.id]!.effectiveAt" type="datetime-local" required></label>
-              <div class="button-row"><button class="button-secondary" type="button" :disabled="busy" @click="saveDraft(version)">บันทึก Draft</button><button class="form-submit" type="button" :disabled="busy || !edits[version.id]!.effectiveAt" @click="publish(version)">เผยแพร่</button></div>
+              <div class="button-row"><button class="button-secondary" type="button" :disabled="busy" @click="saveDraft(version)">บันทึก Draft</button><button class="form-submit" type="button" :disabled="busy || !isLegalDraftPublishable(edits[version.id])" @click="publish(version)">เผยแพร่</button></div>
             </template>
             <button v-else class="button-secondary" @click="edit(version)">แก้ไข Draft</button>
           </div>

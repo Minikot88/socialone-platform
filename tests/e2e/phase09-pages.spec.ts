@@ -62,7 +62,10 @@ test('desktop and mobile header navigation, theme toggle and search remain opera
   }
   await page.setViewportSize({ width: 1440, height: 850 });
   await page.goto('/', { waitUntil: 'domcontentloaded' });
-  await page.getByRole('button', { name: 'สลับธีม' }).click();
+  const themeToggle = page.getByRole('button', { name: 'สลับธีม' });
+  const wasPressed = await themeToggle.getAttribute('aria-pressed');
+  await themeToggle.click();
+  await expect(themeToggle).toHaveAttribute('aria-pressed', wasPressed === 'true' ? 'false' : 'true');
   await expect(page.locator('html')).toHaveClass(/dark|light/);
   await page.getByRole('searchbox', { name: 'ค้นหาเกมและสินค้า' }).fill('valorant');
   await page.getByRole('searchbox', { name: 'ค้นหาเกมและสินค้า' }).press('Enter');
@@ -72,6 +75,7 @@ test('desktop and mobile header navigation, theme toggle and search remain opera
 test('keyboard navigation skips the header and closes the mobile menu with focus restored', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/status/empty');
+  await page.waitForLoadState('networkidle');
   const skipLink = page.getByRole('link', { name: 'ข้ามไปยังเนื้อหาหลัก' });
   await page.keyboard.press('Tab');
   await expect(skipLink).toBeFocused();
@@ -88,4 +92,28 @@ test('keyboard navigation skips the header and closes the mobile menu with focus
   await expect(menu).toBeFocused();
   await expect(menu).toHaveAttribute('aria-expanded', 'false');
   await expect(navigation).toBeHidden();
+});
+
+test('offline recovery becomes keyboard-operable after the browser returns online', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'onLine', { configurable: true, get: () => false });
+  });
+  await page.goto('/status/offline');
+  const retry = page.getByRole('button', { name: 'ลองอีกครั้ง' });
+  await expect(retry).toBeDisabled();
+
+  await page.evaluate(() => {
+    Object.defineProperty(navigator, 'onLine', { configurable: true, get: () => true });
+    window.dispatchEvent(new Event('online'));
+  });
+  await expect(retry).toBeEnabled();
+  await retry.focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('heading', { name: 'ไม่มีการเชื่อมต่ออินเทอร์เน็ต' })).toBeVisible();
+});
+
+test('legal pages stay noindex when published policy content is unavailable', async ({ page }) => {
+  await page.goto('/legal/terms');
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+  await expect(page.getByRole('heading', { name: 'ข้อกำหนดการใช้งาน' })).toBeVisible();
 });
