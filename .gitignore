@@ -5,6 +5,7 @@ node_modules/
 dist/
 backend/src/generated/prisma/
 coverage/
+.coverage*
 test-results/
 playwright-report/
 playwright/.cache/
