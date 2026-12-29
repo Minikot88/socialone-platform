@@ -845,4 +845,8 @@ The latest guarded local regression passed 123 Chromium tests, with 69/87 histor
 ## Local integration verification
 
 - Reconciled remote legal publication and social quantity controls with the current storefront. Focused browser checks passed 18/18, backend tests 612/612, and frontend tests 45/45. Backend build, isolated frontend build and typecheck passed.
-- Removed tracked credential files and the database archive from the current index while retaining local copies. Environment examples now use placeholders. Previously exposed credentials require rotation. Historical commits were preserved. Publication remains pending a safe outgoing-history decision.
+- Removed tracked credential files, the database archive and a legacy security diff from the current index while retaining local copies. Environment examples now use placeholders. Previously exposed credentials require rotation. Historical commits were preserved. The reviewed source was published as a fast-forward snapshot of remote main to avoid transmitting local credential-bearing history. Local main retains its original history; its tree matches the published snapshot.
+
+## Focused comparison follow-up
+
+The #24 comparison retry test now targets the current exact heading. Both comparison cases passed in a guarded local Chromium run. The historical exact-title crosswalk now matches 70/87 cases, with 17 still lacking a matching passing receipt. This does not close F-08 or establish complete authenticated acceptance. Phase 09 remains 100 DONE, 37 PARTIAL and 10 BLOCKED.

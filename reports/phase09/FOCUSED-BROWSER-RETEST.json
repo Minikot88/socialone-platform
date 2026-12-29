@@ -1,8 +1,13 @@
 {
   "scope": "Exact historical file/title matches to passing focused synthetic Chromium tests; modified fixtures do not establish full workflow or canonical acceptance.",
   "historicalFailed": 87,
-  "exactTitlePasses": 69,
+  "exactTitlePasses": 70,
   "receipts": [
+    {
+      "name": "github-closure-r1.log",
+      "sha256": "2bfa61c660346effb55a47180377b4b329f0abd731832e8ef13fd493070de5e0",
+      "passedTests": 2
+    },
     {
       "name": "closure-all-r16.log",
       "sha256": "29e6dd8164775b846bd2580d1249ba1513f4e8a9e2c7970fea792f2505899c9d",
@@ -456,35 +461,35 @@
       "title": "V49 notification inbox recovers failed writes and persists scoped read state",
       "outcome": "PASS_SAME_TITLE_SCOPED",
       "receipt": "closure-all-r16.log",
-      "testSourceSha256": "d728a7ee6f700dd6c739ddc308e25e8d9d80fa29bc024f103922125ea87d3faa"
+      "testSourceSha256": "531f60a4dd4946309d6c27ff3d3abc61ae9191350f7818aa11a986616bce1793"
     },
     {
       "file": "phase09-pages.spec.ts",
       "title": "public activity page returns real published content or an empty state",
       "outcome": "PASS_SAME_TITLE_SCOPED",
       "receipt": "closure-all-r16.log",
-      "testSourceSha256": "d728a7ee6f700dd6c739ddc308e25e8d9d80fa29bc024f103922125ea87d3faa"
+      "testSourceSha256": "531f60a4dd4946309d6c27ff3d3abc61ae9191350f7818aa11a986616bce1793"
     },
     {
       "file": "phase09-pages.spec.ts",
       "title": "protected customer and admin routes state the authentication or permission boundary",
       "outcome": "PASS_SAME_TITLE_SCOPED",
       "receipt": "closure-all-r16.log",
-      "testSourceSha256": "d728a7ee6f700dd6c739ddc308e25e8d9d80fa29bc024f103922125ea87d3faa"
+      "testSourceSha256": "531f60a4dd4946309d6c27ff3d3abc61ae9191350f7818aa11a986616bce1793"
     },
     {
       "file": "phase09-pages.spec.ts",
       "title": "desktop and mobile header navigation, theme toggle and search remain operable without horizontal overflow",
       "outcome": "PASS_SAME_TITLE_SCOPED",
       "receipt": "closure-all-r16.log",
-      "testSourceSha256": "d728a7ee6f700dd6c739ddc308e25e8d9d80fa29bc024f103922125ea87d3faa"
+      "testSourceSha256": "531f60a4dd4946309d6c27ff3d3abc61ae9191350f7818aa11a986616bce1793"
     },
     {
       "file": "phase09-pages.spec.ts",
       "title": "keyboard navigation skips the header and closes the mobile menu with focus restored",
       "outcome": "PASS_SAME_TITLE_SCOPED",
       "receipt": "closure-all-r16.log",
-      "testSourceSha256": "d728a7ee6f700dd6c739ddc308e25e8d9d80fa29bc024f103922125ea87d3faa"
+      "testSourceSha256": "531f60a4dd4946309d6c27ff3d3abc61ae9191350f7818aa11a986616bce1793"
     },
     {
       "file": "phase09-prepaid.spec.ts",
@@ -622,9 +627,9 @@
     {
       "file": "phase09-storefront-actions.spec.ts",
       "title": "#24 comparison retry keeps keyboard access after failure and focuses the recovered heading",
-      "outcome": "NOT_RETESTED_IN_THESE_RUNS",
-      "receipt": null,
-      "testSourceSha256": null
+      "outcome": "PASS_SAME_TITLE_SCOPED",
+      "receipt": "github-closure-r1.log",
+      "testSourceSha256": "b5d22e2df0778ef8648968e4826f5e31535003dc3da7b01874ee61adde33e585"
     },
     {
       "file": "phase09-support-keyboard.spec.ts",

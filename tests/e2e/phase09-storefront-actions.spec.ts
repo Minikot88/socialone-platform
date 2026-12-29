@@ -125,7 +125,7 @@ test('#24 comparison retry keeps keyboard access after failure and focuses the r
   await expect(retry).toBeFocused()
   await page.keyboard.press('Enter')
   await expect(page.getByRole('heading', { name: 'Fixture Headset' })).toBeVisible()
-  await expect(page.getByRole('heading', { name: 'เปรียบเทียบอุปกรณ์เกมมิ่ง' })).toBeFocused()
+  await expect(page.getByRole('heading', { name: 'เปรียบเทียบสินค้า', exact: true })).toBeFocused()
   expect(calls.get(one)).toBe(3)
   expect(calls.get(two)).toBe(3)
 })

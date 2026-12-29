@@ -14,6 +14,7 @@ function csv(text) {
   const header = rows.shift(); return rows.filter(r => r.length === header.length).map(r => Object.fromEntries(header.map((h, i) => [h, r[i]])));
 }
 const files = [
+  'github-closure-r1.log',
   'closure-all-r16.log', 'market-main.log',
   'closure-browser-integrated.log', 'closure-seo-integrated.log',
   'closure-browser-r4.log', 'mobile-focused-r2.log', 'closure-browser-r5.log',
