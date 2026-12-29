@@ -1,13 +1,20 @@
 /* global process, console */
 import 'reflect-metadata';
+import { withCatalogSyncLock } from './catalog-sync-lock.mjs';
+import { catalogMetadata, publicCatalogImage } from './provider-catalog-metadata.mjs';
+import { reconcileRexzySnapshot } from './reconcile-rexzy-snapshot.mjs';
+import { assertScheduledCatalogWrite, withScheduledCatalogLease } from './scheduled-catalog-lease.mjs';
+import { finalizeStagedRexzy, rexzyObservation, shouldRecordRexzyPrice } from './rexzy-observation.mjs';
 import { createHash } from 'node:crypto';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, URL } from 'node:url';
 import { NestFactory } from '@nestjs/core';
 import { ConfigService } from '@nestjs/config';
 import { AppModule } from '../dist/app.module.js';
+import { environmentSchema } from '../dist/config/environment.schema.js';
 import { PrismaService } from '../dist/infrastructure/database/prisma.service.js';
 import { Ads4uReadClient } from '../dist/modules/integration/ads4u-read-client.js';
 import { RexzyReadClient } from '../dist/modules/integration/rexzy-read-client.js';
+import { createRexzyTransport } from '../dist/modules/integration/rexzy-transport.js';
 import { ProviderReadError } from '../dist/modules/integration/provider-contracts.js';
 import { clearRexzySyncCheckpoint, loadRexzySyncCheckpoint, rexzyCatalogFingerprint, saveRexzySyncCheckpoint } from '../dist/modules/integration/rexzy-sync-checkpoint.js';
 
@@ -18,7 +25,18 @@ const reconcilePreview = process.argv.includes('--reconcile-preview');
 const app = await NestFactory.createApplicationContext(AppModule, { logger: false });
 const prisma = app.get(PrismaService);
 const config = app.get(ConfigService);
-const rexzyCheckpointPath = fileURLToPath(new URL('../.local-cache/provider-sync/rexzy.json', import.meta.url));
+const checkpointName = process.env.SOCIALONE_REXZY_CHECKPOINT_NAME ?? 'rexzy';
+if (!/^[a-zA-Z0-9_-]{1,80}$/u.test(checkpointName)) throw new Error('Invalid checkpoint name');
+const rexzyCheckpointPath = fileURLToPath(new URL(`../.local-cache/provider-sync/${checkpointName}.json`, import.meta.url));
+const requestCounts = { rexzy: 0, ads4u: 0 };
+const scheduledLease = process.env.SOCIALONE_CATALOG_SCHEDULER_LEASE_ID;
+let assertCurrentLease;
+
+const countRequests = (provider, transport) => (url, init) => {
+  assertCurrentLease?.();
+  requestCounts[provider]++;
+  return transport(url, init);
+};
 
 function digest(payload) {
   return createHash('sha256').update(JSON.stringify(payload)).digest();
@@ -82,7 +100,7 @@ function rexzyInputContract(system) {
   return { state: 'verified_no_extra_fields', source: 'rexzy-cash-card-order-contract', fields: [] };
 }
 
-async function syncRexzyPackageData(tx, accountId, runId, snapshot, observedAt) {
+async function syncRexzyPackageData(tx, accountId, runId, snapshot, stagedReplay = false) {
   const providerProducts = await tx.integrationProviderProducts.findMany({ where: { provider_account_id: accountId, external_product_id: { in: snapshot.map((item) => item.external_product_id) } }, select: { id: true, external_product_id: true } });
   const productByExternalId = new Map(providerProducts.map((item) => [item.external_product_id, item.id]));
   const desiredVariants = [];
@@ -101,7 +119,8 @@ async function syncRexzyPackageData(tx, accountId, runId, snapshot, observedAt) 
         provider_product_id: providerProductId,
         external_variant_id: amount,
         name: choice.description?.trim() || amount,
-        availability: amountIsPositive && costIsPositive && costIsRepresentable ? 'available' : 'unavailable',
+        // A listed, priced choice does not establish live stock or fulfillment availability.
+        availability: amountIsPositive && costIsPositive && costIsRepresentable ? 'unknown' : 'unavailable',
         input_contract: rexzyInputContract(product.payload.system),
       });
     }
@@ -135,11 +154,12 @@ async function syncRexzyPackageData(tx, accountId, runId, snapshot, observedAt) 
       if (!decimalIsPositive(choice.amount) || !decimalIsPositive(choice.provider_cost) || !isProviderCostRepresentable(choice.provider_cost)) continue;
       const providerVariantId = variantIdByIdentity.get(`${providerProductId}\u0000${decimalKey(choice.amount)}`);
       if (!providerVariantId) throw new Error('Rexzy provider variant persistence is incomplete');
-      desiredPrices.push({ provider_variant_id: providerVariantId, currency_code: 'THB', cost_numeric: String(choice.provider_cost), pricing_basis: 'provider_package_total' });
+      desiredPrices.push({ provider_variant_id: providerVariantId, currency_code: 'THB', cost_numeric: String(choice.provider_cost),
+        pricing_basis: 'provider_package_total', observed_at: product.observedAt });
     }
   }
 
-  const existingPrices = await tx.integrationProviderPrices.findMany({ where: { provider_variant_id: { in: desiredPrices.map((item) => item.provider_variant_id) } }, orderBy: [{ observed_at: 'desc' }, { created_at: 'desc' }], select: { id: true, provider_variant_id: true, currency_code: true, cost_numeric: true, pricing_basis: true } });
+  const existingPrices = await tx.integrationProviderPrices.findMany({ where: { provider_variant_id: { in: desiredPrices.map((item) => item.provider_variant_id) } }, orderBy: [{ observed_at: 'desc' }, { created_at: 'desc' }], select: { id: true, provider_variant_id: true, currency_code: true, cost_numeric: true, pricing_basis: true, observed_at: true } });
   const latestPriceByVariant = new Map();
   for (const item of existingPrices) if (!latestPriceByVariant.has(item.provider_variant_id)) latestPriceByVariant.set(item.provider_variant_id, item);
   const currentCreates = [];
@@ -148,9 +168,10 @@ async function syncRexzyPackageData(tx, accountId, runId, snapshot, observedAt) 
   for (const price of desiredPrices) {
     const current = latestPriceByVariant.get(price.provider_variant_id);
     const changed = !current || current.currency_code !== price.currency_code || current.pricing_basis !== price.pricing_basis || !sameDecimal(current.cost_numeric, price.cost_numeric);
-    if (!current) currentCreates.push({ ...price, observed_at: observedAt });
-    else currentUpdates.push({ id: current.id, cost_numeric: price.cost_numeric, observed_at: observedAt });
-    if (changed) historyCreates.push({ ...price, observed_at: observedAt, sync_run_id: runId });
+    if (!shouldRecordRexzyPrice(current, price.observed_at, changed, stagedReplay)) continue;
+    if (!current) currentCreates.push(price);
+    else currentUpdates.push({ id: current.id, cost_numeric: price.cost_numeric, observed_at: price.observed_at });
+    if (changed) historyCreates.push({ ...price, sync_run_id: runId });
   }
   for (let offset = 0; offset < currentCreates.length; offset += 500) await tx.integrationProviderPrices.createMany({ data: currentCreates.slice(offset, offset + 500), skipDuplicates: true });
   for (let offset = 0; offset < currentUpdates.length; offset += 250) {
@@ -186,6 +207,10 @@ async function persistSnapshot(providerCode, accountId, snapshot, details) {
     const result = await prisma.$transaction(async (tx) => {
       failureStage = 'advisory_lock';
       await tx.$executeRawUnsafe('SELECT pg_advisory_xact_lock(hashtext($1))', `socialone-provider-catalog:${providerCode}:${accountId}`);
+      if (scheduledLease) {
+        assertCurrentLease();
+        await assertScheduledCatalogWrite(tx, providerCode, scheduledLease);
+      }
       const ids = snapshot.map((item) => item.external_product_id);
       failureStage = 'load_existing';
       const prior = await tx.integrationProviderProducts.findMany({ where: { provider_account_id: accountId, ...(providerCode === 'ads4u' ? {} : { external_product_id: { in: ids } }) }, select: { id: true, external_product_id: true, name: true, source_payload_redacted: true, sync_state: true } });
@@ -230,10 +255,11 @@ async function persistSnapshot(providerCode, accountId, snapshot, details) {
       failureStage = 'record_sync_items';
       for (let offset = 0; offset < syncItems.length; offset += 500) await tx.integrationProviderSyncItems.createMany({ data: syncItems.slice(offset, offset + 500), skipDuplicates: true });
       failureStage = 'provider_details';
-      const packageData = providerCode === 'rexzy' ? await syncRexzyPackageData(tx, accountId, run.id, snapshot, new Date()) : { provider_variants_created: 0, provider_variants: 0, provider_prices_created: 0, provider_price_history_created: 0, provider_prices_refreshed: 0, unpriced_choices: 0 };
+      const packageData = providerCode === 'rexzy' ? await syncRexzyPackageData(tx, accountId, run.id, snapshot) : { provider_variants_created: 0, provider_variants: 0, provider_prices_created: 0, provider_price_history_created: 0, provider_prices_refreshed: 0, unpriced_choices: 0 };
+      const lifecycle = providerCode === 'rexzy' ? await reconcileRexzySnapshot(tx, accountId, snapshot) : undefined;
       failureStage = 'finalize_run';
       await tx.integrationProviderSyncRuns.update({ where: { id: run.id }, data: { status: 'succeeded', complete_snapshot: true, items_seen: snapshot.length, finished_at: new Date() } });
-      return { created: creates.length, updated: updates.length, unchanged: unchanged.length, removed: removed.length, newly_unavailable: newlyUnavailable.length, provider_products: snapshot.length, ...packageData };
+      return { created: creates.length, updated: updates.length, unchanged: unchanged.length, removed: removed.length, newly_unavailable: newlyUnavailable.length, provider_products: snapshot.length, ...packageData, ...(lifecycle ? { lifecycle } : {}) };
     }, { isolationLevel: 'Serializable', maxWait: 5000, timeout: 120000 });
     return { provider: providerCode, run_id: run.id, ...details, ...result, mappings_created: 0 };
   } catch (error) {
@@ -244,8 +270,10 @@ async function persistSnapshot(providerCode, accountId, snapshot, details) {
 }
 
 async function fetchRexzy() {
-  const client = new RexzyReadClient(config);
+  const transport = createRexzyTransport(config.get('REXZY_PROXY_ENABLED') ? config.get('REXZY_PROXY_URL') : undefined);
+  const client = new RexzyReadClient(config, countRequests('rexzy', transport));
   const checkpoint = await loadRexzySyncCheckpoint(rexzyCheckpointPath);
+  checkpoint.startedAt ??= Date.now();
   const products = [];
   let packageCount = 0;
   const currencies = new Set();
@@ -260,16 +288,28 @@ async function fetchRexzy() {
       await saveRexzySyncCheckpoint(rexzyCheckpointPath, checkpoint);
     }
     for (const item of catalog.items) {
+      const matchesChoiceCount = (detail) => item.choices_count === undefined || (detail.choices?.length ?? 0) === item.choices_count;
       let detail = systemCheckpoint.products[item.company_id];
-      if (!detail || detail.company_id !== item.company_id || typeof detail.name !== 'string' || (detail.choices !== undefined && !Array.isArray(detail.choices))) {
-        detail = await client.product(system, item.company_id);
+      if (!detail || detail.company_id !== item.company_id || typeof detail.name !== 'string' ||
+          (detail.choices !== undefined && !Array.isArray(detail.choices)) || !matchesChoiceCount(detail)) {
+        const response = await client.product(system, item.company_id);
+        detail = { company_id: response.company_id, name: response.name, image_url: publicCatalogImage(response.image_url),
+          choices: (response.choices ?? []).map(choice => {
+            decimalKey(choice.amount);
+            decimalKey(choice.price);
+            const metadata = catalogMetadata(choice);
+            return { amount: choice.amount, price: choice.price, description: metadata.description, provider_metadata: metadata };
+          }), provider_metadata: catalogMetadata(response), observedAtMs: Date.now() };
+        if (detail.company_id !== item.company_id) throw new Error('Rexzy product ID mismatch');
+        if (!matchesChoiceCount(detail)) throw new ProviderReadError('invalid_response');
         systemCheckpoint.products[item.company_id] = detail;
         await saveRexzySyncCheckpoint(rexzyCheckpointPath, checkpoint);
       }
-      if (detail.company_id !== item.company_id) throw new Error('Rexzy product ID mismatch');
-      const choices = (detail.choices ?? []).map((choice) => ({ amount: String(choice.amount), provider_cost: String(choice.price), description: choice.description ?? null }));
+      const choices = (detail.choices ?? []).map((choice) => ({ amount: String(choice.amount), provider_cost: String(choice.price), description: choice.description ?? null,
+        ...(choice.provider_metadata ? { provider_metadata: choice.provider_metadata } : {}) }));
       packageCount += choices.length;
-      products.push({ external_product_id: item.company_id, name: detail.name, payload: { system, company_id: item.company_id, name: detail.name, image_url: detail.image_url ?? null, currency: catalog.currency ?? null, package_identity_state: 'verified_company_id_amount_composite', availability: 'listed_by_provider_at_sync', required_inputs: system === 'mobile-topup' ? 'verified_phone_string_10_digits_starting_0' : system === 'cash-card' ? 'verified_no_additional_order_input' : 'partially_verified_account_string_server_rules_unverified', canonical_mapping_state: 'not_mapped', packages: choices } });
+      products.push({ external_product_id: item.company_id, name: detail.name, observedAt: rexzyObservation(detail, checkpoint.startedAt), payload: { system, company_id: item.company_id, name: detail.name, image_url: publicCatalogImage(detail.image_url), currency: catalog.currency ?? null, package_identity_state: 'verified_company_id_amount_composite', availability: 'listed_by_provider_at_sync', required_inputs: system === 'mobile-topup' ? 'verified_phone_string_10_digits_starting_0' : system === 'cash-card' ? 'verified_no_additional_order_input' : 'partially_verified_account_string_server_unverified', canonical_mapping_state: 'not_mapped', packages: choices,
+        provider_metadata: detail.provider_metadata ?? catalogMetadata(detail), source_endpoint: `rexzy:${system}:product` } });
     }
   }
   if (!products.length || currencies.size !== 1 || [...currencies][0] !== 'THB') throw new Error('Rexzy catalog completeness or currency validation failed');
@@ -278,11 +318,11 @@ async function fetchRexzy() {
 }
 
 async function fetchAds4u() {
-  const services = await new Ads4uReadClient(config).services();
+  const services = await new Ads4uReadClient(config, countRequests('ads4u', fetch)).services();
   if (!services.length) throw new Error('ADS4U service response is empty; refusing to treat it as a complete snapshot');
   const products = services.map((service) => {
     const externalId = String(service.service);
-    return { external_product_id: externalId, name: service.name, payload: { provider_service_id: externalId, name: service.name, service_type: service.type, category: service.category, rate: String(service.rate), minimum: String(service.min), maximum: String(service.max), rate_currency: null, rate_unit: null, currency_state: 'not_verified', rate_unit_state: 'not_verified', required_inputs: 'not_verified', availability: 'unknown', refill: service.refill ?? null, cancel: service.cancel ?? null, publication_state: 'internal_unpublished' } };
+    return { external_product_id: externalId, name: service.name, payload: { provider_service_id: externalId, name: service.name, service_type: service.type, category: service.category, rate: String(service.rate), minimum: String(service.min), maximum: String(service.max), rate_currency: null, rate_unit: null, currency_state: 'not_verified', rate_unit_state: 'not_verified', required_inputs: 'not_verified', availability: 'unknown', refill: service.refill ?? null, cancel: service.cancel ?? null, publication_state: 'internal_unpublished', provider_metadata: catalogMetadata(service), source_endpoint: 'ads4u:services' } };
   });
   if (new Set(products.map((item) => item.external_product_id)).size !== products.length) throw new Error('ADS4U service IDs are not unique');
   return { products, details: { service_count: products.length, category_count: new Set(services.map((item) => item.category)).size, rate_currency: 'not_verified', rate_unit: 'not_verified', required_inputs: 'not_verified', publication_state: 'internal_unpublished' } };
@@ -307,8 +347,7 @@ async function sync(providerCode, fetchSnapshot) {
   return { ...first, idempotency_replay: { created: second.created, updated: second.updated, unchanged: second.unchanged, provider_products: second.provider_products, provider_variants_created: second.provider_variants_created, provider_prices_created: second.provider_prices_created, provider_price_history_created: second.provider_price_history_created }, duplicate_provider_products_after_replay: second.created !== 0 || second.updated !== 0 || second.provider_variants_created !== 0 || second.provider_prices_created !== 0 };
 }
 
-try {
-  const selectedArg = process.argv.find((arg) => arg.startsWith('--provider='))?.slice('--provider='.length) ?? 'all';
+async function runCatalogCommand(selectedArg) {
   if (reconcilePreview) {
     if (selectedArg !== 'ads4u') throw new Error('Reconciliation preview is available only for ADS4U');
     const accountId = await accountFor('ads4u');
@@ -348,12 +387,8 @@ try {
     }
   } else if (process.argv.includes('--finalize-staged-rexzy')) {
     const accountId = await accountFor('rexzy');
-    const lastRun = await prisma.integrationProviderSyncRuns.findFirst({ where: { provider_account_id: accountId, sync_type: 'catalog', status: 'succeeded', complete_snapshot: true }, orderBy: { finished_at: 'desc' }, select: { id: true, finished_at: true } });
-    if (!lastRun?.finished_at) throw new Error('No successful Rexzy catalog snapshot is available to finalize');
-    const staged = await prisma.integrationProviderProducts.findMany({ where: { provider_account_id: accountId, last_seen_run_id: lastRun.id }, orderBy: { external_product_id: 'asc' }, select: { external_product_id: true, name: true, source_payload_redacted: true } });
-    const snapshot = staged.map((item) => ({ external_product_id: item.external_product_id, name: item.name, payload: item.source_payload_redacted }));
-    const result = await prisma.$transaction((tx) => syncRexzyPackageData(tx, accountId, lastRun.id, snapshot, lastRun.finished_at), { isolationLevel: 'Serializable', maxWait: 5000, timeout: 120000 });
-    console.log(JSON.stringify({ status: 'staged_catalog_finalized', source_sync_run_id: lastRun.id, provider_products: snapshot.length, source_observed_at: lastRun.finished_at, ...result, canonical_products_created: 0, mappings_created: 0, live_purchase_enabled: false }));
+    const result = await finalizeStagedRexzy(prisma, accountId, syncRexzyPackageData);
+    console.log(JSON.stringify({ status: 'staged_catalog_finalized', ...result, canonical_products_created: 0, mappings_created: 0, live_purchase_enabled: false }));
   } else {
   const selected = selectedArg === 'all' ? ['rexzy', 'ads4u'] : [selectedArg];
   if (selected.some((provider) => !['rexzy', 'ads4u'].includes(provider))) throw new Error('Invalid provider selector');
@@ -361,15 +396,33 @@ try {
   for (const providerCode of selected) {
     try {
       const result = providerCode === 'rexzy' ? await sync('rexzy', fetchRexzy) : await sync('ads4u', fetchAds4u);
-      results.push({ provider: providerCode, status: 'succeeded', ...result });
+      results.push({ provider: providerCode, status: 'succeeded', ...result, provider_requests: requestCounts[providerCode] });
     } catch (error) {
       const diagnostic = catalogErrorCode(error);
-      results.push({ provider: providerCode, status: 'failed', code: diagnostic });
+      results.push({ provider: providerCode, status: 'failed', code: diagnostic, provider_requests: requestCounts[providerCode] });
       process.exitCode = 1;
     }
   }
   console.log(JSON.stringify({ status: results.every((result) => result.status === 'succeeded') ? 'completed' : 'partial', live_purchase_enabled: false, catalog_rows_only: true, results }));
   }
+}
+
+try {
+  const selected = process.argv.find(arg => arg.startsWith('--provider='))?.slice('--provider='.length) ?? 'all';
+  const finalize = !previewOnly && !reconcilePreview && process.argv.includes('--finalize-staged-rexzy');
+  const providers = finalize ? ['rexzy'] : selected === 'all' ? ['rexzy', 'ads4u'] : [selected];
+  await withCatalogSyncLock(providers, async () => {
+    if (!scheduledLease) return runCatalogCommand(selected);
+    if (previewOnly || reconcilePreview || finalize || verifyIdempotency || providers.length !== 1) throw new Error('Scheduled catalog scope is invalid');
+    return withScheduledCatalogLease(environmentSchema.parse(process.env), selected, scheduledLease, assertLease => {
+      assertCurrentLease = assertLease;
+      return runCatalogCommand(selected);
+    });
+  });
+} catch (error) {
+  if (error?.code !== 'catalog_sync_locked') throw error;
+  console.log(JSON.stringify({ status: 'skipped', code: error.code, database_written: false }));
+  process.exitCode = 1;
 } finally {
   await app.close();
 }

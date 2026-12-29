@@ -1,0 +1,13 @@
+# F-10 Actual Action Inventory
+
+Status remains PARTIAL. Run `node reports/phase09/F10-GENERATE.cjs` from the repository root to regenerate the CSVs and counts against the current source. The generator parses Vue templates without executing the application or contacting services.
+
+`F10-SCREEN-CROSSWALK.csv` maps the 110 canonical screen IDs to page sources, candidate IDs and retained role/state evidence. `F10-CONTROL-CANDIDATES.csv` deduplicates shared page sources, retaining source hashes, locations and bindings. `F10-RETAINED-ACTIONS.csv` preserves the distinct historical action IDs, role, preconditions, outcomes and receipt references. A screen-level association does not prove that an individual control was exercised.
+
+Run `node reports/phase09/F10-BUSINESS-CROSSWALK.cjs` to regenerate `F10-BUSINESS-CROSSWALK.csv`. Its curated screen/workflow keys group related retained cases by operation, preserving the individual role and state. These are workflow groups, not a complete atomic action count. The five supplemental source-test references for #37/#50/#89/#96/#82 are explicitly unexecuted by the generator. Their source hashes identify tests, not proof of current runtime behavior.
+
+The exact business-action denominator remains **unknown**. Each workflow still needs decomposition into distinct applicable operations and role/state combinations, especially shared components and permission-dependent controls. Historical pass receipts remain limited to their original scope. No source-test reference promotes an action to passed.
+
+The inventory contains **839 static page control candidates across 78 distinct page sources**, with **80 retained action cases across 43 screens**. These are different units and cannot be divided to obtain an acceptance percentage. A shared page may expose controls only on some routes or for some roles. Forms, nested components, dynamic controls, keyboard interactions, permissions, network effects and state transitions still require explicit runtime classification. Static links and inputs can be structural rather than distinct business actions. Retained evidence is scoped to its recorded role, state and test; it does not certify current source identity or all actions on that screen.
+
+Remaining work is to expand shared components and classify candidates by applicable screen, role and state, deduplicate equivalent business actions, and attach current-source runtime evidence for success, denial, validation and recovery where applicable. Admin coverage also requires the separate 33-context F-09 permission and CRUD checks. No untested action is marked passed here.

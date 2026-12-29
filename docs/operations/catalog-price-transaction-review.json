@@ -1,0 +1,19 @@
+{
+  "attempt_id": "4a1bd1eb-978b-439c-810e-e9f0b184440b",
+  "candidate_sha256": "d4b8fe9d3a4a3b136a65395766ff333d5f89e61a33ba802b8acd01d9e2067179",
+  "manifest": {
+    "base": "4a29ca5d2615cbf57b75bb463e1eaecec4e57a31",
+    "files": {
+      "backend/src/modules/catalog/catalog.service.ts": "73910adbab6840bdae9e52969173d54754f5a4008150d26d1514f667afc8acbe",
+      "backend/src/modules/catalog/price-transaction.spec.ts": "54f5105e435407bc4e57f33200893b9218075b2bd2b17b9de9ca9d51e7edc29c"
+    },
+    "scope": "Price, history, parent version and audit in one transaction; no live database writes",
+    "verification": [
+      "vitest price-transaction and publication-readiness 9/9",
+      "backend typecheck PASS",
+      "scoped ESLint PASS"
+    ]
+  },
+  "review": "Independent read-only review verified transaction, parent/variant locks, version and audit rollback. PostgreSQL concurrency and live pricing policy not tested.",
+  "verdict": "accept"
+}

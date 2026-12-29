@@ -1,5 +1,5 @@
 import { Body, Controller, ForbiddenException, Get, NotFoundException, Param, Post, Query, Req, UseGuards } from '@nestjs/common';
-import { ApiOperation, ApiTags } from '@nestjs/swagger';
+import { ApiBody, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { z } from 'zod';
 import { ZodValidationPipe } from '../../common/zod-validation.pipe.js';
 import { RequirePermissions } from '../access-control/permission.decorator.js';
@@ -11,13 +11,23 @@ import { LedgerService } from './ledger.service.js';
 import { WalletOperationsService } from './wallet-operations.service.js';
 
 type FinanceRequest = { user: { id: string; sessionId: string } };
+const entityIdPipe = new ZodValidationPipe(z.string().uuid());
 const pageSchema = z.object({ page: z.coerce.number().int().min(1).default(1), pageSize: z.coerce.number().int().min(1).max(100).default(25), q: z.string().trim().max(120).optional() });
-const refundSchema = z.object({ paymentTransactionId: z.string().uuid().optional(), orderId: z.string().uuid().optional(), amountMinor: z.string().regex(/^[1-9]\d{0,18}$/), reason: z.string().trim().min(3).max(500), idempotencyKey: z.string().regex(/^[A-Za-z0-9_-]{16,128}$/) }).strict().refine((value) => Boolean(value.paymentTransactionId) !== Boolean(value.orderId), { message: 'Provide exactly one paymentTransactionId or orderId' });
+const refundAmountPattern = /^[1-9]\d{0,18}$/;
+const refundIdempotencyPattern = /^[A-Za-z0-9_-]{16,128}$/;
+const refundSchema = z.object({ paymentTransactionId: z.string().uuid().optional(), orderId: z.string().uuid().optional(), amountMinor: z.string().regex(refundAmountPattern), reason: z.string().trim().min(3).max(500), idempotencyKey: z.string().regex(refundIdempotencyPattern) }).strict().refine((value) => Boolean(value.paymentTransactionId) !== Boolean(value.orderId), { message: 'Provide exactly one paymentTransactionId or orderId' });
 const reconciliationSchema = z.object({ scope: z.enum(['wallet', 'ledger', 'payment']) }).strict();
 const walletStatusSchema = z.object({ status: z.enum(['active', 'frozen']), reason: z.string().trim().min(3).max(500) }).strict();
 const reversalSchema = z.object({ reason: z.string().trim().min(3).max(500), idempotencyKey: z.string().regex(/^[A-Za-z0-9_-]{16,128}$/) }).strict();
 const refundDecisionSchema = z.object({ decision: z.enum(['approved', 'rejected']), reason: z.string().trim().min(3).max(500) }).strict();
 const financePermissions = ['finance.wallets.read', 'finance.wallets.manage', 'finance.ledger.read', 'finance.ledger.reverse', 'finance.payments.read', 'finance.refunds.read', 'finance.refunds.manage', 'finance.refunds.approve', 'finance.reconciliation.read', 'finance.reconciliation.manage'] as const;
+
+const refundBodyProperties = {
+  amountMinor: { type: 'string', pattern: refundAmountPattern.source, description: 'Positive minor-unit amount. The service caps it at 9223372036854775807 and at the remaining refundable amount.' },
+  reason: { type: 'string', minLength: 3, maxLength: 500, description: 'Length after trimming whitespace. The service also validates the redacted reason.' },
+  idempotencyKey: { type: 'string', pattern: refundIdempotencyPattern.source },
+};
+const refundRequired = ['amountMinor', 'reason', 'idempotencyKey'];
 
 @ApiTags('Finance')
 @Controller({ path: 'finance', version: '1' })
@@ -39,7 +49,7 @@ export class FinanceController {
 
   @Get('wallets/me/:walletId/entries')
   @ApiOperation({ summary: 'List ledger history for an owned wallet' })
-  async walletEntries(@Req() request: FinanceRequest, @Param('walletId') walletId: string, @Query(new ZodValidationPipe(pageSchema)) query: z.infer<typeof pageSchema>) {
+  async walletEntries(@Req() request: FinanceRequest, @Param('walletId', entityIdPipe) walletId: string, @Query(new ZodValidationPipe(pageSchema)) query: z.infer<typeof pageSchema>) {
     const result = await this.finance.walletHistory(request.user.id, walletId, query);
     if (!result) throw new NotFoundException();
     return result;
@@ -67,7 +77,7 @@ export class FinanceController {
 
   @Get('payments/me/:paymentId')
   @ApiOperation({ summary: 'Read one payment owned by the authenticated customer' })
-  async payment(@Req() request: FinanceRequest, @Param('paymentId') paymentId: string) {
+  async payment(@Req() request: FinanceRequest, @Param('paymentId', entityIdPipe) paymentId: string) {
     const result = await this.finance.paymentForUser(request.user.id, paymentId);
     if (!result) throw new NotFoundException();
     return result;
@@ -79,14 +89,22 @@ export class FinanceController {
 
   @Get('refunds/me/:refundId')
   @ApiOperation({ summary: 'Read one refund owned by the authenticated customer' })
-  async refund(@Req() request: FinanceRequest, @Param('refundId') refundId: string) {
+  async refund(@Req() request: FinanceRequest, @Param('refundId', entityIdPipe) refundId: string) {
     const result = await this.finance.refundForUser(request.user.id, refundId);
     if (!result) throw new NotFoundException();
     return result;
   }
 
   @Post('refunds')
-  @ApiOperation({ summary: 'Request a refund for a verified successful payment' })
+  @ApiOperation({ summary: 'Request a refund for a verified settled payment or a wallet-paid order' })
+  @ApiBody({ required: true, schema: { oneOf: [
+    { type: 'object', additionalProperties: false, required: ['paymentTransactionId', ...refundRequired], properties: {
+      paymentTransactionId: { type: 'string', format: 'uuid' }, ...refundBodyProperties,
+    } },
+    { type: 'object', additionalProperties: false, required: ['orderId', ...refundRequired], properties: {
+      orderId: { type: 'string', format: 'uuid' }, ...refundBodyProperties,
+    } },
+  ] } })
   requestRefund(@Req() request: FinanceRequest, @Body(new ZodValidationPipe(refundSchema)) body: z.infer<typeof refundSchema>) {
     if (body.orderId) return this.walletOperations.requestWalletOrderRefund(request.user.id, { orderId: body.orderId, amountMinor: body.amountMinor, reason: body.reason, idempotencyKey: body.idempotencyKey });
     return this.finance.requestRefund(request.user.id, { paymentTransactionId: body.paymentTransactionId!, amountMinor: body.amountMinor, reason: body.reason, idempotencyKey: body.idempotencyKey });
@@ -100,7 +118,7 @@ export class FinanceController {
   @Get('admin/wallets/:walletId')
   @UseGuards(PermissionGuard)
   @RequirePermissions('finance.wallets.read')
-  async adminWallet(@Param('walletId') walletId: string) {
+  async adminWallet(@Param('walletId', entityIdPipe) walletId: string) {
     const result = await this.finance.adminWallet(walletId);
     if (!result) throw new NotFoundException();
     return result;
@@ -109,7 +127,7 @@ export class FinanceController {
   @Post('admin/wallets/:walletId/status')
   @UseGuards(PermissionGuard)
   @RequirePermissions('finance.wallets.manage')
-  async setWalletStatus(@Req() request: FinanceRequest, @Param('walletId') walletId: string, @Body(new ZodValidationPipe(walletStatusSchema)) body: z.infer<typeof walletStatusSchema>) {
+  async setWalletStatus(@Req() request: FinanceRequest, @Param('walletId', entityIdPipe) walletId: string, @Body(new ZodValidationPipe(walletStatusSchema)) body: z.infer<typeof walletStatusSchema>) {
     if (!(await this.finance.hasMfaSession(request.user.id, request.user.sessionId))) throw new ForbiddenException('MFA reauthentication is required');
     return this.finance.setWalletStatus(request.user.id, walletId, body.status, body.reason);
   }
@@ -127,7 +145,7 @@ export class FinanceController {
   @Post('admin/ledger/:transactionId/reversal')
   @UseGuards(PermissionGuard)
   @RequirePermissions('finance.ledger.reverse')
-  async reverseLedger(@Req() request: FinanceRequest, @Param('transactionId') transactionId: string, @Body(new ZodValidationPipe(reversalSchema)) body: z.infer<typeof reversalSchema>) {
+  async reverseLedger(@Req() request: FinanceRequest, @Param('transactionId', entityIdPipe) transactionId: string, @Body(new ZodValidationPipe(reversalSchema)) body: z.infer<typeof reversalSchema>) {
     if (!(await this.finance.hasMfaSession(request.user.id, request.user.sessionId))) throw new ForbiddenException('MFA reauthentication is required');
     return this.ledger.reverse(request.user.id, transactionId, body.idempotencyKey, body.reason);
   }
@@ -140,7 +158,7 @@ export class FinanceController {
   @Post('admin/refunds/:refundId/decision')
   @UseGuards(PermissionGuard)
   @RequirePermissions('finance.refunds.approve')
-  async decideRefund(@Req() request: FinanceRequest, @Param('refundId') refundId: string, @Body(new ZodValidationPipe(refundDecisionSchema)) body: z.infer<typeof refundDecisionSchema>) {
+  async decideRefund(@Req() request: FinanceRequest, @Param('refundId', entityIdPipe) refundId: string, @Body(new ZodValidationPipe(refundDecisionSchema)) body: z.infer<typeof refundDecisionSchema>) {
     if (!(await this.finance.hasMfaSession(request.user.id, request.user.sessionId))) throw new ForbiddenException('MFA reauthentication is required');
     return this.finance.decideRefund(request.user.id, refundId, body.decision, body.reason);
   }
@@ -148,7 +166,7 @@ export class FinanceController {
   @Post('admin/refunds/:refundId/process-wallet')
   @UseGuards(PermissionGuard)
   @RequirePermissions('finance.refunds.manage')
-  async processWalletRefund(@Req() request: FinanceRequest, @Param('refundId') refundId: string) {
+  async processWalletRefund(@Req() request: FinanceRequest, @Param('refundId', entityIdPipe) refundId: string) {
     if (!(await this.finance.hasMfaSession(request.user.id, request.user.sessionId))) throw new ForbiddenException('MFA reauthentication is required');
     return this.walletOperations.processApprovedWalletRefund(refundId, request.user.id);
   }
@@ -161,7 +179,7 @@ export class FinanceController {
   @Get('admin/reconciliation-runs/:runId/items')
   @UseGuards(PermissionGuard)
   @RequirePermissions('finance.reconciliation.read')
-  reconciliationItems(@Param('runId') runId: string, @Query(new ZodValidationPipe(pageSchema)) query: z.infer<typeof pageSchema>) { return this.finance.reconciliationItems(runId, query); }
+  reconciliationItems(@Param('runId', entityIdPipe) runId: string, @Query(new ZodValidationPipe(pageSchema)) query: z.infer<typeof pageSchema>) { return this.finance.reconciliationItems(runId, query); }
 
   @Post('admin/reconciliation-runs')
   @UseGuards(PermissionGuard)

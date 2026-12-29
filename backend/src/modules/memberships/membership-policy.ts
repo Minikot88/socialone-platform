@@ -34,3 +34,13 @@ export function checkInPoints(input: { rewardEnabled: boolean; configuredPoints:
   if (!input.rewardEnabled || input.configuredPoints <= 0n) return 0n;
   return input.configuredPoints;
 }
+
+export const MANUAL_BALANCE_POINTS_POLICY = 'manual_balance_points_v1';
+
+export function configuredMinimumBalance(rule: unknown): bigint | undefined {
+  if (!rule || typeof rule !== 'object' || Array.isArray(rule) || Object.keys(rule).length !== 2) return undefined;
+  const { policy, minimum_points } = rule as Record<string, unknown>;
+  if (policy !== MANUAL_BALANCE_POINTS_POLICY || typeof minimum_points !== 'string' || !/^(0|[1-9]\d{0,18})$/u.test(minimum_points)) return undefined;
+  const minimum = BigInt(minimum_points);
+  return minimum <= 9_223_372_036_854_775_807n ? minimum : undefined;
+}

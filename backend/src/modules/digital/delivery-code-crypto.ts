@@ -1,4 +1,4 @@
-import { createCipheriv, createHmac, hkdfSync, randomBytes } from 'node:crypto';
+import { createCipheriv, createDecipheriv, createHmac, hkdfSync, randomBytes } from 'node:crypto';
 
 export type EncryptedDeliveryCode = { ciphertext: Buffer; fingerprintRef: string; keyVersion: string };
 
@@ -22,5 +22,12 @@ export class DeliveryCodeCrypto {
     const ciphertext = Buffer.concat([nonce, cipher.getAuthTag(), encrypted]);
     const digest = createHmac('sha256', this.fingerprintKey).update(code, 'utf8').digest('hex');
     return { ciphertext, fingerprintRef: `digital-code:${this.keyVersion}:${digest}`, keyVersion: this.keyVersion };
+  }
+
+  decrypt(ciphertext: Uint8Array, keyVersion: string): string {
+    if (keyVersion !== this.keyVersion || ciphertext.length <= 28) throw new Error('Invalid delivery code envelope');
+    const decipher = createDecipheriv('aes-256-gcm', this.encryptionKey, ciphertext.subarray(0, 12));
+    decipher.setAuthTag(ciphertext.subarray(12, 28));
+    return Buffer.concat([decipher.update(ciphertext.subarray(28)), decipher.final()]).toString('utf8');
   }
 }

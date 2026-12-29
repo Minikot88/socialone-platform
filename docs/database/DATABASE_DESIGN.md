@@ -297,3 +297,41 @@ Phase 06H–06J reuses existing commerce carts/orders/order items/status history
 Phase 07 provider integration reuses the existing `integration` tables; no provider-specific table or migration was added. Shared admin reads cover registry, sync runs, health, imported products/prices, mappings, balances and a read-only catalog preview. Provider reads require an enabled client and local credentials; ADS4U remains internal-only and unpublished under the owner-authorized read scope. Catalog sync is exposed only through the guarded local importer; the admin sync POST remains disabled. Verified staged counts are 73 Rexzy products, 869 package variants, 863 exact THB package-cost/history rows, six unavailable choices, 4,488 staged ADS4U services and six retained unavailable ADS4U records after provider-ID reconciliation against the current 560-category snapshot. Owner-authorized reference provisioning created disabled markets and the package unit; 73 canonical Rexzy products, 863 variants and 863 mappings remain draft/inactive/unpublished. ADS4U rate currency/unit/input semantics are unverified, so it has no canonical mappings or prices. PromptPay and chargeable slip verification remain NOT_VERIFIED/disabled. Live provider purchase paths remain blocked at the server configuration boundary.
 
 Phase 09 owner-authorized data update supersedes the earlier canonical-catalog absence statement: seven disabled market rows and the required Thai locale, Thailand country and package unit now exist. Rexzy has 73 draft products, 863 inactive canonical variants and 863 pending/inactive mappings. Six zero-amount variants remain provider-only and unavailable. Mobile phone input references are draft; game account/server rules remain unverified. Retail prices and category/brand links remain absent; ADS4U remains internal-only. No schema change or purchase transaction occurred.
+
+## Catalog processing boundary
+
+Publication readiness is evaluated from stored records. The protected
+`GET /v1/catalog/admin/products/:id/publication-readiness` returns blocker codes
+without provider calls. Publishing locks the product and rechecks the active
+market and category, effective market-currency retail price, fulfillment
+availability, and any required verified provider mapping. Social services also
+require approved compliance review. ADS4U requires the commercial-use flag and
+BYShop requires its enabled configuration. Unknown stock is not treated as
+available. Publication does not enable live orders or create prices or inventory.
+
+Admin Catalog uses `PATCH /v1/catalog/admin/products/:id/publication` with
+`catalog.manage`, the requested status (`published` or `draft`) and the last read
+`row_version`. The transaction permits draft-to-published or published-to-draft,
+checks the version, records the new version and writes an audit event. Publishing
+also requires owner-approved pricing and matching distribution rights. Withdrawal
+remains available when eligibility has lapsed. Concurrent changes return 409 and
+the operator reloads before retrying.
+
+Admin Catalog can evaluate up to 25 draft rows per requested page in one
+repeatable-read snapshot. It loads the draft relationships together and uses
+the same evaluation as the individual readiness endpoint. The list is advisory.
+The publication transaction locks the selected product and repeats the checks.
+
+The existing unique product/asset pair and partial unique primary-image index
+support changing the primary without deleting the previous image. All image
+changes require a draft. The primary selection checks the product version,
+revalidates the asset, demotes the previous primary and upserts the chosen link.
+The version increment and audit commit with the link changes.
+
+Provider preview includes a review-only category suggestion. Rexzy uses its
+verified system and company identity. ADS4U and BYShop category labels retain
+separate provider namespaces and do not imply a product type or publication
+approval. Missing or invalid labels produce no suggestion. Suggestions do not
+create category rows or change mappings.
+
+Provider snapshots, variants, mappings and provider prices remain in the integration schema. Canonical products, categories, retail prices and inventory belong to the catalog and master schemas. Importing a snapshot does not approve mapping, pricing or publication. Admin catalog preview reads stored records only. Unknown availability and unverified currency or rate units must remain unknown. Aiven migrations require the existing recovery gate.

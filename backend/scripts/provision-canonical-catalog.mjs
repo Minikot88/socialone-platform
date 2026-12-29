@@ -1,7 +1,9 @@
+/* global console */
 import 'reflect-metadata';
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from '../dist/app.module.js';
 import { PrismaService } from '../dist/infrastructure/database/prisma.service.js';
+import { ownedVariantIds } from './guarded-catalog-variant.mjs';
 
 const marketDefinitions = [
   { code: 'GAME_TOPUP', name: 'เติมเกม', active: false },
@@ -64,12 +66,20 @@ try {
       if (!/^(?:0|[1-9]\d*)(?:\.\d{1,8})?$/u.test(amount)) throw new Error('Stored provider package identity is not a supported exact decimal');
       return { row, providerVariant, sku: 'rexzy:' + row.provider.external_product_id + ':' + amount, quantity: amount };
     });
-    await tx.catalogProductVariants.createMany({ data: variantRows.map(({ row, providerVariant, sku, quantity }) => ({
+    const existingVariants = await tx.catalogProductVariants.findMany({ where: { sku: { in: variantRows.map((item) => item.sku) } }, select: { sku: true, product_id: true } });
+    const existingBySku = new Map(existingVariants.map((item) => [item.sku, item.product_id]));
+    if (variantRows.some(({ row, sku }) => existingBySku.has(sku) && existingBySku.get(sku) !== productId.get(row.canonicalId))) throw new Error('Canonical variant belongs to a different product');
+    const newVariants = variantRows.filter(({ sku }) => !existingBySku.has(sku));
+    if (newVariants.length) await tx.catalogProducts.updateMany({
+      where: { id: { in: [...new Set(newVariants.map(({ row }) => productId.get(row.canonicalId)))] } },
+      data: { row_version: { increment: 1 } },
+    });
+    await tx.catalogProductVariants.createMany({ data: newVariants.map(({ row, providerVariant, sku, quantity }) => ({
       product_id: productId.get(row.canonicalId), sku, name: cleanText(providerVariant.name) || quantity, unit_id: packageUnit.id, quantity,
       fulfillment_mode: 'manual', status: 'inactive', sort_order: 0,
     })), skipDuplicates: true });
-    const canonicalVariants = await tx.catalogProductVariants.findMany({ where: { sku: { in: variantRows.map((item) => item.sku) } }, select: { id: true, sku: true } });
-    const canonicalVariantId = new Map(canonicalVariants.map((item) => [item.sku, item.id]));
+    const canonicalVariants = await tx.catalogProductVariants.findMany({ where: { sku: { in: variantRows.map((item) => item.sku) } }, select: { id: true, sku: true, product_id: true } });
+    const canonicalVariantId = ownedVariantIds(canonicalVariants, variantRows.map(({ row, sku }) => ({ sku, productId: productId.get(row.canonicalId) })));
     const mappingRows = variantRows.map(({ providerVariant, sku }) => ({ internal_variant_id: canonicalVariantId.get(sku), provider_variant_id: providerVariant.id, verification_state: 'pending', region_match: 'unknown', input_match: 'unknown', active: false }));
     await tx.integrationProviderMappings.createMany({ data: mappingRows, skipDuplicates: true });
 

@@ -1,0 +1,2087 @@
+{
+  "base": "a752887bd46a56ee65e0586d685cd3306bdc843d",
+  "acceptanceId": "F-08",
+  "disposition": "PARTIAL",
+  "canonicalActionSource": "references/requirements/ACTION_INVENTORY_V49.md",
+  "canonicalSourceSha256": "0e8ef59f0d74976cbfc79cbc42d5af27b2399530f93c803ae953be54c77d0555",
+  "scope": "Scoped actual Nuxt application actions with a fixture API; real Nest verified separately. Reference-runner simulation results are excluded.",
+  "browserActionEvidence": {
+    "continuationBase": "d2b792876dd92abf92505fa5a9e4fb5fa9c6d75a",
+    "historicalRunSha256": "67cf7bc03aa106a297f7478e01ec60e22b6c583e9adc77e702537a93275f5e8e",
+    "historicalCaseCount": 277,
+    "historicalSuccessfulCases": 126,
+    "historicalFailures": 151,
+    "caseIdentity": "Original spec file and full test title. Additional engine observations do not add historical cases.",
+    "retestRegister": "reports/phase09/V49-BROWSER-ACTION-RETEST.csv",
+    "retestRegisterLfSha256": "618eee24b8225e80c792fb01618e37fa77bb520cdf49f2a2e9dbd06541aa652b",
+    "retestReceiptManifest": ".local-tools/phase09-functional-current/retest-summary.json",
+    "retestReceiptManifestSha256": "e4dfc2c4eade426b9aabf9c6823e50ddad1d84e12db7a214fcb15b771a7d2e3e",
+    "retestedHistoricalFailureCount": 151,
+    "passingIsolatedRetests": 61,
+    "failedIsolatedRetests": 90,
+    "verifiedHistoricalCauses": 55,
+    "canonicalScreenCount": 110,
+    "customerContextCount": 77,
+    "adminContextCount": 33,
+    "observedActionKeysInThisLedger": 80,
+    "observedActionScreenCount": 43,
+    "staticPageSources": 78,
+    "staticControlCandidates": 826,
+    "staticReceipt": ".local-tools/phase09-functional-current/action-surface-inventory.json",
+    "coverageBoundary": "The historical run counts test cases. Static controls are triage candidates. The 80 named actions are the observed subset in this ledger; a complete rendered-action denominator across business roles and runtime states remains open under F-10."
+  },
+  "actions": [
+    {
+      "actionId": "F08-10-STATUS-RETRY",
+      "screenId": 10,
+      "role": "Customer fixture",
+      "preconditions": "Owned processing order, read temporarily returns 503",
+      "expectedBehavior": "Keyboard retry retains focus and recovers authorized processing history",
+      "actualBehavior": "Failed retry focuses the alert; successful retry focuses the status heading",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "receipt": ".local-tools/phase09-ui-priority/order-status/RECEIPT.md",
+        "receiptSha256": "5564f52c18cc77904a7dcd4cee6a93b5ffaa5f1755abff9c348e2037044f9d2f",
+        "test": "Repeated status read failure",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "F08-11-STATUS-DETAIL",
+      "screenId": 11,
+      "role": "Customer fixture",
+      "preconditions": "Completed owned order opened by uppercase UUID under /en",
+      "expectedBehavior": "Read the same order and retain the chosen locale in its detail link",
+      "actualBehavior": "Normalized UUID resolved the owned order; history and its /en detail destination were rendered",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "receipt": ".local-tools/phase09-ui-priority/order-status/RECEIPT.md",
+        "receiptSha256": "5564f52c18cc77904a7dcd4cee6a93b5ffaa5f1755abff9c348e2037044f9d2f",
+        "test": "Localized owned order status #11",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "F08-12-STATUS-HELP",
+      "screenId": 12,
+      "role": "Customer fixture",
+      "preconditions": "Failed owned order",
+      "expectedBehavior": "Show status history and the locale-specific help destination",
+      "actualBehavior": "The failed owner saw localized history and Help; another account saw no history",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "receipt": ".local-tools/phase09-ui-priority/order-status/RECEIPT.md",
+        "receiptSha256": "5564f52c18cc77904a7dcd4cee6a93b5ffaa5f1755abff9c348e2037044f9d2f",
+        "test": "Localized owned order status #12",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "F09-88-STATUS-RECONCILE",
+      "screenId": 88,
+      "role": "Pricing manager fixture",
+      "preconditions": "Authorized status PATCH commits but its response is lost",
+      "expectedBehavior": "Resolve status against a fresh authorized read",
+      "actualBehavior": "One status PATCH and one reconciliation list read; no second write",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "receipt": ".local-tools/phase09-ui-priority/admin/PRICING-88-R4-RECEIPT.md",
+        "receiptSha256": "6c6842b12bae4b6fd4bf4461abc0202e9443632d7dca83c36bf7bfa89254dd28",
+        "test": "Pricing status #88 reconciles a lost acknowledgement",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "F08-45-SIGN-IN",
+      "screenId": 45,
+      "role": "Guest",
+      "preconditions": "Wallet read returns 401 in isolated SSR",
+      "expectedBehavior": "Show a sign-in link for the requested locale and Wallet return",
+      "actualBehavior": "Both language routes keep the local return and display no wallet data",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "receipt": ".local-tools/phase09-ui-priority/wallet/RECEIPT.md",
+        "receiptSha256": "a35f68733adadd1991552a29b78fbbffb21512479f17c403eeeefa684ca057fb",
+        "test": "Guest opens #45",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "F08-45-WALLET-RETRY",
+      "screenId": 45,
+      "role": "Customer fixture",
+      "preconditions": "Temporary unavailable wallet read",
+      "expectedBehavior": "Retry restores focus and displays the verified wallet on success",
+      "actualBehavior": "Repeated 503 focuses the alert. Success focuses the heading and shows the isolated balance",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "receipt": ".local-tools/phase09-ui-priority/wallet/RECEIPT.md",
+        "receiptSha256": "a35f68733adadd1991552a29b78fbbffb21512479f17c403eeeefa684ca057fb",
+        "test": "Temporary read problem",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "F08-20-CONTACT-RETRY",
+      "screenId": 20,
+      "role": "Guest",
+      "preconditions": "Published contact details temporarily unavailable",
+      "expectedBehavior": "Keyboard retry recovers named approved contact channels",
+      "actualBehavior": "Retry restores focus to the loaded title and the allowed linked channels appear",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "receipt": ".local-tools/parallel-agent/direct-listing-forms/HANDOFF.md",
+        "receiptSha256": "53e95df6a55a6575e431f510e71ee2b51bdddf4b42df79fe4e57927a81b53ee5",
+        "test": "Contact retry restores keyboard focus to the new content",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "F08-21-REPORT-DRAFT-RETRY",
+      "screenId": 21,
+      "role": "Customer fixture",
+      "preconditions": "Report form with a temporary fixture response failure",
+      "expectedBehavior": "Keep draft through 503 and focus the receipt on success",
+      "actualBehavior": "Both synthetic requests carry the same reason and text, then the app focuses the fixture receipt",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "receipt": ".local-tools/parallel-agent/direct-listing-forms/HANDOFF.md",
+        "receiptSha256": "53e95df6a55a6575e431f510e71ee2b51bdddf4b42df79fe4e57927a81b53ee5",
+        "test": "Report focuses the error then the receipt",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "F08-26-OWNER-HISTORY",
+      "screenId": 26,
+      "role": "Customer fixture",
+      "preconditions": "Membership listing with a scoped owned order fixture",
+      "expectedBehavior": "Order history link opens the applicable owned history route without preloading it",
+      "actualBehavior": "Keyboard activation opens the order history, and the authorized GET occurs after navigation",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "receipt": ".local-tools/parallel-agent/direct-membership-list/browser-native.log",
+        "receiptSha256": "7220aa7c4da5aa8ef6e2817808626456fba4aba6f608fcf39f77c01f8e431acc",
+        "test": "Membership History guest and owner browser fixtures",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "F09-102-SETTING-VERSION",
+      "screenId": 102,
+      "role": "Admin fixture with settings permissions",
+      "preconditions": "Integer setting changed since the form opened",
+      "expectedBehavior": "Reject the stale submitted version and require a fresh load before editing",
+      "actualBehavior": "409 keeps save unavailable until reload, then one PATCH uses the new version and updates the list",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "receipt": ".local-tools/phase09-ui-priority/system/settings-ui-composed-r4.log",
+        "receiptSha256": "688b233f8376318f74c48f9f4f818b845357c4666ff0f893c7b02fc18d24fc57",
+        "test": "Settings editor saves a typed value against the loaded version",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "F09-102-SETTING-DENIED",
+      "screenId": 102,
+      "role": "Admin fixture whose settings read grant is revoked",
+      "preconditions": "An existing editor has a pending save and list reload returns 403",
+      "expectedBehavior": "Purge the cached data and draft, ignore delayed acknowledgement",
+      "actualBehavior": "No old values, editor success message or subsequent settings read survives the denial",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "receipt": ".local-tools/phase09-ui-priority/system/settings-ui-composed-r4.log",
+        "receiptSha256": "688b233f8376318f74c48f9f4f818b845357c4666ff0f893c7b02fc18d24fc57",
+        "test": "Late save acknowledgement after read denial",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "F08-06-SEARCH-SORT",
+      "screenId": 6,
+      "role": "Guest",
+      "preconditions": "Published game catalog fixture with results",
+      "expectedBehavior": "Submit search or choose a sort without duplicate fetches",
+      "actualBehavior": "The rendered results and request mirror the committed query, page and supported sort",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "receipt": ".local-tools/phase09-ui-priority/combined-browser.log",
+        "receiptSha256": "cc7359f9566f58e891cc31b6452ee8e7ff6f77c39deea8512423017ef28555f5",
+        "test": "#6 applies search, sort and mobile reset",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "F08-06-RESET",
+      "screenId": 6,
+      "role": "Guest",
+      "preconditions": "Search result and selected sort on mobile",
+      "expectedBehavior": "Reset restores first page and original sort",
+      "actualBehavior": "Keyboard Reset clears the applied search and reads the same initial catalog once",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "receipt": ".local-tools/phase09-ui-priority/combined-browser.log",
+        "receiptSha256": "cc7359f9566f58e891cc31b6452ee8e7ff6f77c39deea8512423017ef28555f5",
+        "test": "#6 applies search, sort and mobile reset",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "F08-07-SERVER-VALIDATION",
+      "screenId": 7,
+      "role": "Customer fixture",
+      "preconditions": "Published package with a submitted unknown server",
+      "expectedBehavior": "Focus the invalid server and associate the API validation message",
+      "actualBehavior": "Focus and accessible description follow the invalid server while retained input is corrected",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "receipt": ".local-tools/phase09-ui-priority/combined-browser.log",
+        "receiptSha256": "cc7359f9566f58e891cc31b6452ee8e7ff6f77c39deea8512423017ef28555f5",
+        "test": "Game-specific input validation before reviewing a package",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "F08-09-SERVER-REGION",
+      "screenId": 9,
+      "role": "Customer fixture",
+      "preconditions": "Two gameserver regions share one server code in the fixture",
+      "expectedBehavior": "Review shows the validated region for the current package",
+      "actualBehavior": "Both regions remain distinct in their respective summaries; edit navigation retains the chosen region",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "receipt": ".local-tools/phase09-ui-priority/game-review/green.log",
+        "receiptSha256": "ea55159d01e5cc620ba7263e74f7b92ccb966f15d12c205ed3fe7cf8dcbfb956",
+        "test": "Game review distinguishes two validated regions with the same local server code",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "F08-17-SAME-SEARCH-RETRY",
+      "screenId": 17,
+      "role": "Customer fixture",
+      "preconditions": "One page of owned social orders and a 503 for the submitted search",
+      "expectedBehavior": "Enter repeats the same authorized request and preserves the search",
+      "actualBehavior": "The fixture receives one retry with the same criteria and focus returns to the heading",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "receipt": ".local-tools/phase09-ui-priority/social-history/RECEIPT.md",
+        "receiptSha256": "aff475d1104216c2ef2d2ee982d80022b8bf8fb20629509798bbeb547731db32",
+        "test": "#17 same-input search retry and access recovery",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "F08-22-CATEGORY-RECOVERY",
+      "screenId": 22,
+      "role": "Guest",
+      "preconditions": "Catalog succeeds and category request fails",
+      "expectedBehavior": "Retry category data without emptying the product list",
+      "actualBehavior": "The categories recover independently and selecting one sends the expected category filter",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "receipt": ".local-tools/phase09-ui-priority/gear/green-final.log",
+        "receiptSha256": "93bc748b0c1f5b3a19fc35f2caae65736ce67344a038aeba34f590065e3e9c63",
+        "test": "#22 recovers failed category data while retaining the catalog",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "F08-23-OFFER-RETRY",
+      "screenId": 23,
+      "role": "Guest",
+      "preconditions": "Published detailed gear item with a temporary offer read error",
+      "expectedBehavior": "Retry partner offers without losing published product details",
+      "actualBehavior": "Offer recovery and keyboard focus succeed independently of the product read",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "receipt": ".local-tools/phase09-ui-priority/gear/green-final.log",
+        "receiptSha256": "93bc748b0c1f5b3a19fc35f2caae65736ce67344a038aeba34f590065e3e9c63",
+        "test": "#23 presents published specs and retries product and partner-offer reads independently",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "F08-29-EN-MFA-HANDOFF",
+      "screenId": 29,
+      "role": "Customer fixture",
+      "preconditions": "English sign-in receives a valid fixture MFA challenge",
+      "expectedBehavior": "Continue to English MFA and resume the requested page after verification",
+      "actualBehavior": "Exactly one login and one verification return to /en/help and clear the saved challenge",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "receipt": ".local-tools/phase09-ui-priority/combined-browser.log",
+        "receiptSha256": "cc7359f9566f58e891cc31b6452ee8e7ff6f77c39deea8512423017ef28555f5",
+        "test": "English sign-in hands off to English MFA and returns to the requested page",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "F08-34-RETRY-VERIFY",
+      "screenId": 34,
+      "role": "Customer fixture",
+      "preconditions": "Active challenge and isolated 401/503 authentication responses",
+      "expectedBehavior": "Retry supported authenticator or recovery input with one pending submission",
+      "actualBehavior": "The challenged form regains focus after failure, preserves retry input and clears challenge on success",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "receipt": ".local-tools/phase09-ui-priority/combined-browser.log",
+        "receiptSha256": "cc7359f9566f58e891cc31b6452ee8e7ff6f77c39deea8512423017ef28555f5",
+        "test": "#34 localized keyboard authentication and retry",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "F08-34-CONSUMED-CONTINUE",
+      "screenId": 34,
+      "role": "Customer fixture",
+      "preconditions": "Challenge accepted and UI navigation cancelled in the fixture",
+      "expectedBehavior": "Provide a keyboard path after the one-time challenge is consumed",
+      "actualBehavior": "Continue routes the verified session without a second verification request",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "receipt": ".local-tools/phase09-ui-priority/combined-browser.log",
+        "receiptSha256": "cc7359f9566f58e891cc31b6452ee8e7ff6f77c39deea8512423017ef28555f5",
+        "test": "#34 verified challenge keeps a manual path if navigation is cancelled",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "F08-69-LOCALE-RETRY",
+      "screenId": 69,
+      "role": "Guest",
+      "preconditions": "English alias and an isolated temporary error on the English document",
+      "expectedBehavior": "Retain locale and retry the requested publication",
+      "actualBehavior": "Alias stays under /en, a transient failure does not trigger a Thai read and retry restores focus to the published heading",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "receipt": ".local-tools/phase09-ui-priority/combined-browser.log",
+        "receiptSha256": "cc7359f9566f58e891cc31b6452ee8e7ff6f77c39deea8512423017ef28555f5",
+        "test": "English legal aliases preserve locale and retry only the requested translation",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "F08-68-PUBLISHED-FALLBACK",
+      "screenId": 68,
+      "role": "Guest",
+      "preconditions": "No English publication and an effective Thai fixture version",
+      "expectedBehavior": "Show the stored Thai document with its actual language and noindex",
+      "actualBehavior": "The English URL requests en-US then th-TH, labels the fallback and renders the exact Thai body",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "receipt": ".local-tools/phase09-ui-priority/combined-browser.log",
+        "receiptSha256": "cc7359f9566f58e891cc31b6452ee8e7ff6f77c39deea8512423017ef28555f5",
+        "test": "English policy URL identifies unchanged Thai published fallback",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "F08-50-SEARCH",
+      "screenId": 50,
+      "role": "Customer fixture with scoped local session",
+      "preconditions": "Owned history and search field ready",
+      "expectedBehavior": "Enter submits the order-number query at page one",
+      "actualBehavior": "Exact GET contains q=SO-FIND and page=1",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "receipt": "candidate.json",
+        "receiptSha256": "2c8105458a86cd5c08fbd69edff2df0d6c1610823e8a96bfef4ed6bb41a4abec",
+        "test": "F-08 #50 search, pagination, status filter and tracking apply to the owner fixture",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "F08-50-NEXT",
+      "screenId": 50,
+      "role": "Customer fixture with scoped local session",
+      "preconditions": "Query applied and two pages of scoped rows",
+      "expectedBehavior": "Next shows the second page",
+      "actualBehavior": "Page 2 / 2 shows the processing row and hides the page-one completed row",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "receipt": "candidate.json",
+        "receiptSha256": "2c8105458a86cd5c08fbd69edff2df0d6c1610823e8a96bfef4ed6bb41a4abec",
+        "test": "F-08 #50 search, pagination, status filter and tracking apply to the owner fixture",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "F08-50-PREVIOUS",
+      "screenId": 50,
+      "role": "Customer fixture with scoped local session",
+      "preconditions": "Second scoped query page loaded",
+      "expectedBehavior": "Previous returns to the first matching page",
+      "actualBehavior": "Page 1 / 2 shows the completed first-page row",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "receipt": "candidate.json",
+        "receiptSha256": "2c8105458a86cd5c08fbd69edff2df0d6c1610823e8a96bfef4ed6bb41a4abec",
+        "test": "F-08 #50 search, pagination, status filter and tracking apply to the owner fixture",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "F08-50-FILTER",
+      "screenId": 50,
+      "role": "Customer fixture with scoped local session",
+      "preconditions": "Page two with active order-number query",
+      "expectedBehavior": "Status select combines with query, resets page and hides nonmatching rows",
+      "actualBehavior": "One last filtered GET had page=1, q=SO-FIND and status=completed; completed row remained",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "receipt": "candidate.json",
+        "receiptSha256": "2c8105458a86cd5c08fbd69edff2df0d6c1610823e8a96bfef4ed6bb41a4abec",
+        "test": "F-08 #50 search, pagination, status filter and tracking apply to the owner fixture",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "F08-50-CLEAR-FILTER",
+      "screenId": 50,
+      "role": "Customer fixture with scoped local session",
+      "preconditions": "Completed status active",
+      "expectedBehavior": "All status selection retains the query and removes the status constraint",
+      "actualBehavior": "Processing row returned; final request retained q and omitted status",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "receipt": "candidate.json",
+        "receiptSha256": "2c8105458a86cd5c08fbd69edff2df0d6c1610823e8a96bfef4ed6bb41a4abec",
+        "test": "F-08 #50 search, pagination, status filter and tracking apply to the owner fixture",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "F08-50-TRACK",
+      "screenId": 50,
+      "role": "Customer fixture with scoped local session",
+      "preconditions": "Owned completed fixture order is visible",
+      "expectedBehavior": "Enter opens status for that order",
+      "actualBehavior": "Exact order ID URL and matching completed history rendered",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "receipt": "candidate.json",
+        "receiptSha256": "2c8105458a86cd5c08fbd69edff2df0d6c1610823e8a96bfef4ed6bb41a4abec",
+        "test": "F-08 #50 search, pagination, status filter and tracking apply to the owner fixture",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "F08-50-RETRY",
+      "screenId": 50,
+      "role": "Customer fixture with scoped local session",
+      "preconditions": "Filtered owner read receives 503",
+      "expectedBehavior": "Show retry and keep both inputs; retry sends the same criteria",
+      "actualBehavior": "Same query and selected status stayed; two matches of exact GET, then success",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "receipt": "candidate.json",
+        "receiptSha256": "2c8105458a86cd5c08fbd69edff2df0d6c1610823e8a96bfef4ed6bb41a4abec",
+        "test": "F-08 #50 failed filtered reads retry the same search and filter",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "F08-50-EXPIRED-FILTER",
+      "screenId": 50,
+      "role": "Customer fixture with scoped local session",
+      "preconditions": "Existing owner fixture receives 401 after selecting status",
+      "expectedBehavior": "Protected results and controls disappear; sign-in preserves return route",
+      "actualBehavior": "Single expired GET; no rows/filter/pagination; /auth/login with /orders return",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "receipt": "candidate.json",
+        "receiptSha256": "2c8105458a86cd5c08fbd69edff2df0d6c1610823e8a96bfef4ed6bb41a4abec",
+        "test": "F-08 #50 expired owner filter hides rows and gives an internal sign-in return",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "F08-37-RESET-PROFILE",
+      "screenId": 37,
+      "role": "Customer fixture with scoped local session",
+      "preconditions": "Loaded profile with locally edited display name",
+      "expectedBehavior": "Reset discards draft without any write",
+      "actualBehavior": "Display name restored; zero PATCH",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "receipt": "profile-candidate.json",
+        "receiptSha256": "43bf03e44efcab5485c4203d44ea4a183dfe80d63e453720284308790df9e374",
+        "test": "F-08 #37 resets profile and preference drafts and retries the same saved data",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "F08-37-RESET-PREFERENCES",
+      "screenId": 37,
+      "role": "Customer fixture with scoped local session",
+      "preconditions": "Loaded prefs with locally edited timezone/theme",
+      "expectedBehavior": "Reset restores persisted preferences without any write",
+      "actualBehavior": "Theme and timezone restored; zero PATCH",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "receipt": "profile-candidate.json",
+        "receiptSha256": "43bf03e44efcab5485c4203d44ea4a183dfe80d63e453720284308790df9e374",
+        "test": "F-08 #37 resets profile and preference drafts and retries the same saved data",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "F08-37-INVALID-PHONE",
+      "screenId": 37,
+      "role": "Customer fixture with scoped local session",
+      "preconditions": "Profile loaded with invalid telephone input",
+      "expectedBehavior": "Invalid phone prevents submission",
+      "actualBehavior": "Browser validity reported patternMismatch; zero PATCH",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "receipt": "profile-candidate.json",
+        "receiptSha256": "43bf03e44efcab5485c4203d44ea4a183dfe80d63e453720284308790df9e374",
+        "test": "F-08 #37 resets profile and preference drafts and retries the same saved data",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "F08-37-RETRY-PROFILE",
+      "screenId": 37,
+      "role": "Customer fixture with scoped local session",
+      "preconditions": "Valid draft sent and fixture returns 503",
+      "expectedBehavior": "Error announces and retains both draft fields; manual retry sends same data",
+      "actualBehavior": "Focused alert, matching input values and exact identical 2 CSRF PATCH bodies",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "receipt": "profile-candidate.json",
+        "receiptSha256": "43bf03e44efcab5485c4203d44ea4a183dfe80d63e453720284308790df9e374",
+        "test": "F-08 #37 resets profile and preference drafts and retries the same saved data",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "F08-37-SAVE-PROFILE",
+      "screenId": 37,
+      "role": "Customer fixture with scoped local session",
+      "preconditions": "Profile retry returns succeeded fixture response",
+      "expectedBehavior": "Update fields and show success receipt",
+      "actualBehavior": "Success status shown and response values preserved",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "receipt": "profile-candidate.json",
+        "receiptSha256": "43bf03e44efcab5485c4203d44ea4a183dfe80d63e453720284308790df9e374",
+        "test": "F-08 #37 resets profile and preference drafts and retries the same saved data",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "F08-37-SAVE-PREFERENCES",
+      "screenId": 37,
+      "role": "Customer fixture with scoped local session",
+      "preconditions": "Customer chooses dark theme and new timezone",
+      "expectedBehavior": "Save chosen preference values and apply theme",
+      "actualBehavior": "Exact CSRF PATCH with locale/theme/timezone; success and dark class in HTML",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "receipt": "profile-candidate.json",
+        "receiptSha256": "43bf03e44efcab5485c4203d44ea4a183dfe80d63e453720284308790df9e374",
+        "test": "F-08 #37 resets profile and preference drafts and retries the same saved data",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "F08-37-EXPIRED-PROFILE",
+      "screenId": 37,
+      "role": "Customer fixture with scoped local session",
+      "preconditions": "Both drafts edited; profile PATCH returns 401",
+      "expectedBehavior": "Disable writes, preserve drafts and offer scoped reauthentication",
+      "actualBehavior": "One PATCH, focused /auth/login returnTo /account/profile, both forms disabled, account email hidden",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "receipt": "profile-candidate.json",
+        "receiptSha256": "43bf03e44efcab5485c4203d44ea4a183dfe80d63e453720284308790df9e374",
+        "test": "F-08 #37 expired profile write preserves draft and ends both write forms",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "F08-37-EXPIRED-PREFERENCES",
+      "screenId": 37,
+      "role": "Customer fixture with scoped local session",
+      "preconditions": "Both drafts edited; preferences PATCH returns 401",
+      "expectedBehavior": "Disable writes, preserve drafts and offer scoped reauthentication",
+      "actualBehavior": "One PATCH, focused /auth/login returnTo /account/profile, both forms disabled, account email hidden",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "receipt": "profile-candidate.json",
+        "receiptSha256": "43bf03e44efcab5485c4203d44ea4a183dfe80d63e453720284308790df9e374",
+        "test": "F-08 #37 expired preferences write preserves draft and ends both write forms",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "F08-51-OPEN-OWNED-RECEIPT",
+      "screenId": 51,
+      "role": "Customer fixture with scoped local session",
+      "preconditions": "Historical owned order has a valid fixture receipt ID in the order projection",
+      "expectedBehavior": "Open the private receipt document for this order without paging all receipts",
+      "actualBehavior": "Enter opened one new tab containing exact fixture HTML through one guarded same-origin receipt GET",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "receipt": "receipt-candidate.json",
+        "receiptSha256": "c0b257591fc784468bd991da5695842780f07dc0e75db0dd0efed7c88a7a6488",
+        "test": "F-08 #51 an owned historical order opens its exact guarded receipt and keeps history discoverable",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "F08-51-DISCOVER-RECEIPT-HISTORY",
+      "screenId": 51,
+      "role": "Customer fixture with scoped local session",
+      "preconditions": "Owned order has a receipt with a direct document action",
+      "expectedBehavior": "Keep the receipt history destination available",
+      "actualBehavior": "History link kept /receipts while direct action used the receipt ID",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "receipt": "receipt-candidate.json",
+        "receiptSha256": "c0b257591fc784468bd991da5695842780f07dc0e75db0dd0efed7c88a7a6488",
+        "test": "F-08 #51 an owned historical order opens its exact guarded receipt and keeps history discoverable",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "F08-51-NO-RECEIPT-LINK",
+      "screenId": 51,
+      "role": "Customer fixture with scoped local session",
+      "preconditions": "Owned order exists but receipt is absent or has a malformed ID",
+      "expectedBehavior": "Expose no direct document destination for an invalid ID",
+      "actualBehavior": "No direct link for either fixture and history remained discoverable for the malformed relation",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "receipt": "receipt-candidate.json",
+        "receiptSha256": "c0b257591fc784468bd991da5695842780f07dc0e75db0dd0efed7c88a7a6488",
+        "test": "F-08 #51 does not create a document link for missing or untrusted receipt IDs or foreign orders",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "F08-51-FOREIGN-ORDER-RECEIPT",
+      "screenId": 51,
+      "role": "Customer fixture with scoped local session",
+      "preconditions": "Different fixture owner receives 404 for the order",
+      "expectedBehavior": "Hide owned receipt and history actions from the order view",
+      "actualBehavior": "Visible not-found state and both links absent",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "receipt": "receipt-candidate.json",
+        "receiptSha256": "c0b257591fc784468bd991da5695842780f07dc0e75db0dd0efed7c88a7a6488",
+        "test": "F-08 #51 does not create a document link for missing or untrusted receipt IDs or foreign orders",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "STOREFRONT-31-READY",
+      "screenId": 31,
+      "role": "Guest",
+      "preconditions": "Guest opens recovery while Nuxt scripts delayed",
+      "expectedBehavior": "Form protected until hydrated",
+      "actualBehavior": "Both email and submit disabled until mount, then enabled",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "receipt": "STOREFRONT-ACCEPTANCE.json",
+        "receiptSha256": "03a9987b059fb3480b98755ebc80ce3ea7206d303a4849b216cfe6275e5e2c4a",
+        "testArtifact": "follow-through-candidate.json",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "STOREFRONT-31-BUSY",
+      "screenId": 31,
+      "role": "Guest",
+      "preconditions": "Guest valid synthetic email with 503 read-back fixture",
+      "expectedBehavior": "Only one request while busy, draft locked",
+      "actualBehavior": "One fixture POST while waiting, button disabled and email read-only",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "receipt": "STOREFRONT-ACCEPTANCE.json",
+        "receiptSha256": "03a9987b059fb3480b98755ebc80ce3ea7206d303a4849b216cfe6275e5e2c4a",
+        "testArtifact": "follow-through-candidate.json",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "STOREFRONT-31-RETRY",
+      "screenId": 31,
+      "role": "Guest",
+      "preconditions": "Recovery fixture returns 503",
+      "expectedBehavior": "Keep input and focus feedback; retry exact address",
+      "actualBehavior": "Focused alert, draft retained, exact same synthetic email submitted on retry",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "receipt": "STOREFRONT-ACCEPTANCE.json",
+        "receiptSha256": "03a9987b059fb3480b98755ebc80ce3ea7206d303a4849b216cfe6275e5e2c4a",
+        "testArtifact": "follow-through-candidate.json",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "STOREFRONT-31-CONFIRM",
+      "screenId": 31,
+      "role": "Guest",
+      "preconditions": "Recovery fixture accepts the retried request",
+      "expectedBehavior": "Generic success with a focus target and sign-in destination",
+      "actualBehavior": "Focused neutral status, no editable form, local sign-in link",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "receipt": "STOREFRONT-ACCEPTANCE.json",
+        "receiptSha256": "03a9987b059fb3480b98755ebc80ce3ea7206d303a4849b216cfe6275e5e2c4a",
+        "testArtifact": "follow-through-candidate.json",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "STOREFRONT-31-EN-LABELS",
+      "screenId": 31,
+      "role": "Guest",
+      "preconditions": "Guest loads explicit /en/auth/recovery",
+      "expectedBehavior": "English controls and local English return path",
+      "actualBehavior": "English heading, named email and submit, /en/auth/login",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "receipt": "STOREFRONT-ACCEPTANCE.json",
+        "receiptSha256": "03a9987b059fb3480b98755ebc80ce3ea7206d303a4849b216cfe6275e5e2c4a",
+        "testArtifact": "follow-through-candidate.json",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "STOREFRONT-24-RETRY",
+      "screenId": 24,
+      "role": "Guest",
+      "preconditions": "Public published records include repeated transient failure",
+      "expectedBehavior": "Retry is keyboard-accessible across replacement, then move focus to heading",
+      "actualBehavior": "First 503 retained Retry focus, second attempt restored two fixtures and focused heading",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "receipt": "STOREFRONT-ACCEPTANCE.json",
+        "receiptSha256": "03a9987b059fb3480b98755ebc80ce3ea7206d303a4849b216cfe6275e5e2c4a",
+        "testArtifact": "follow-through-candidate.json",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "STOREFRONT-24-DETAIL",
+      "screenId": 24,
+      "role": "Guest",
+      "preconditions": "Reference-equivalent three known names and prices in published fixture",
+      "expectedBehavior": "Each card links to its published item; Enter opens selected detail",
+      "actualBehavior": "All target hrefs exact, selected mouse led to matching configured route and item title",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "receipt": "STOREFRONT-ACCEPTANCE.json",
+        "receiptSha256": "03a9987b059fb3480b98755ebc80ce3ea7206d303a4849b216cfe6275e5e2c4a",
+        "testArtifact": "follow-through-candidate.json",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "STOREFRONT-35-LOCAL-RETURN",
+      "screenId": 35,
+      "role": "Expired-session guest",
+      "preconditions": "Localized expiry route with a requested local order-history target",
+      "expectedBehavior": "Visible localized sign-in remains on the same origin and carries the exact original return path",
+      "actualBehavior": "TH href retains query and fragment; keyboard activation in EN opens /en/auth/login with the exact original local search destination",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "receipt": "STORE-35-SESSION-EXPIRED-EVIDENCE.json",
+        "receiptSha256": "9d284e5f9babb48b60b82377849f378c44309961960c1839dfe8525c4304ad47",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "STOREFRONT-35-ACCOUNT-FALLBACK",
+      "screenId": 35,
+      "role": "Expired-session guest",
+      "preconditions": "No return destination or a normal off-site link is supplied",
+      "expectedBehavior": "Use the localized account route as fallback",
+      "actualBehavior": "Both fixtures produce /en/account on the internal EN sign-in link",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "receipt": "STORE-35-SESSION-EXPIRED-EVIDENCE.json",
+        "receiptSha256": "9d284e5f9babb48b60b82377849f378c44309961960c1839dfe8525c4304ad47",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "STOREFRONT-35-STORE-RETURN",
+      "screenId": 35,
+      "role": "Expired-session guest",
+      "preconditions": "Expiry view with Thai or English locale",
+      "expectedBehavior": "Storefront action stays within the active language",
+      "actualBehavior": "TH root and EN localized storefront hrefs verified",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "receipt": "STORE-35-SESSION-EXPIRED-EVIDENCE.json",
+        "receiptSha256": "9d284e5f9babb48b60b82377849f378c44309961960c1839dfe8525c4304ad47",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "STOREFRONT-22-SERVER-ORDER",
+      "screenId": 22,
+      "role": "Public shopper fixture",
+      "preconditions": "Public gear fixture with the known published subset",
+      "expectedBehavior": "Selectable name and newest sort changes ordered rows through the API",
+      "actualBehavior": "Default name; selecting newest sends one page-1 GET and reverses fixture order",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "receipt": "STORE-22-GEAR-SORT-EVIDENCE.json",
+        "receiptSha256": "eccbf7dddb56213699ae880e6ca7769d9efe00cd10c9a52566dbce1dc0f3838f",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "STOREFRONT-22-CARRY-FILTERS",
+      "screenId": 22,
+      "role": "Public shopper fixture",
+      "preconditions": "Search, brand and category applied at page two",
+      "expectedBehavior": "Changing sort retains filters and returns to page one",
+      "actualBehavior": "Exact request retained q, brand_id and category_id and page reset",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "receipt": "STORE-22-GEAR-SORT-EVIDENCE.json",
+        "receiptSha256": "eccbf7dddb56213699ae880e6ca7769d9efe00cd10c9a52566dbce1dc0f3838f",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "STOREFRONT-22-RESET",
+      "screenId": 22,
+      "role": "Public shopper fixture",
+      "preconditions": "A non-default sort and filters are active",
+      "expectedBehavior": "Clear restores initial sort and removes all filters",
+      "actualBehavior": "Rendered default name order and request omits cleared filters",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "receipt": "STORE-22-GEAR-SORT-EVIDENCE.json",
+        "receiptSha256": "eccbf7dddb56213699ae880e6ca7769d9efe00cd10c9a52566dbce1dc0f3838f",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "STOREFRONT-22-COMPARE-SELECTION",
+      "screenId": 22,
+      "role": "Public shopper fixture",
+      "preconditions": "Two published items are already selected for compare",
+      "expectedBehavior": "Reordering leaves selection and destination unchanged",
+      "actualBehavior": "Both checkbox states and exact compare href unchanged",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "receipt": "STORE-22-GEAR-SORT-EVIDENCE.json",
+        "receiptSha256": "eccbf7dddb56213699ae880e6ca7769d9efe00cd10c9a52566dbce1dc0f3838f",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "SOCIAL-13-PLATFORM",
+      "screenId": 13,
+      "role": "Public shopper",
+      "preconditions": "Published Social fixture with multiple platforms",
+      "expectedBehavior": "Choose one published platform and expose its selected state",
+      "actualBehavior": "Platform button updates exact list and aria-pressed",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "test": "phase09-social.spec.ts",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "SOCIAL-14-CRITERIA",
+      "screenId": 14,
+      "role": "Public shopper",
+      "preconditions": "Published catalog on second page with applied filters",
+      "expectedBehavior": "Clear criteria and issue the page-one read",
+      "actualBehavior": "Exact catalog read resets to page one and clears applied fields",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "test": "phase09-social.spec.ts",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "SOCIAL-15-TERMS",
+      "screenId": 15,
+      "role": "Public shopper",
+      "preconditions": "Published Social package with terms and ETA",
+      "expectedBehavior": "Selected variant shows its source terms and lead time",
+      "actualBehavior": "Visible published fixture terms and ETA appear for the chosen package",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "test": "phase09-social.spec.ts",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "SOCIAL-17-ORDER-SEARCH",
+      "screenId": 17,
+      "role": "Signed-in owner fixture",
+      "preconditions": "Owned history data and a searchable order number",
+      "expectedBehavior": "Scope search to owner Social order numbers at page one",
+      "actualBehavior": "Exact GET retains Social type and sends the scoped query and page one",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "test": "phase09-social-history-recovery.spec.ts",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "ACCOUNT-39-BROWSE",
+      "screenId": 39,
+      "role": "Device owner fixture",
+      "preconditions": "Account device history after clearing",
+      "expectedBehavior": "Tab from the page sentinel and browse published games",
+      "actualBehavior": "Direct keyboard activation opens the published games route once",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "test": "phase09-recently-viewed.spec.ts",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "UTILITY-107-SEARCH",
+      "screenId": 107,
+      "role": "Public shopper",
+      "preconditions": "Published long mobile item and page two",
+      "expectedBehavior": "Search restores page one and preserves product data",
+      "actualBehavior": "One exact fixture GET and matched published row",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "test": "account full-fCJEz1/receipt.json",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "UTILITY-108-SEARCH",
+      "screenId": 108,
+      "role": "Public shopper",
+      "preconditions": "Published long prepaid item and page two",
+      "expectedBehavior": "Search restores page one and preserves product data",
+      "actualBehavior": "One exact fixture GET and matched published row",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "test": "account full-fCJEz1/receipt.json",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "STATUS-105-RETRY",
+      "screenId": 105,
+      "role": "Guest with device offline",
+      "preconditions": "Isolated offline prompt then restored connection",
+      "expectedBehavior": "Disable retry offline and reload exactly once online",
+      "actualBehavior": "Retry gated while offline and single reload on restored connection",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "test": "account full-fCJEz1/receipt.json",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "PUBLIC-03-MARKET-FILTER",
+      "screenId": 3,
+      "role": "Guest with published activities",
+      "preconditions": "Public activity results with active catalog markets and a search on page two",
+      "expectedBehavior": "Selecting a market retains the search, resets to page one and visibly identifies the selected market",
+      "actualBehavior": "The request sends the selected catalog market ID and page one, preserves q, and updates aria-pressed with matching published results",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "receipt": "public/activities/verified.json",
+        "receiptSha256": "6e47294b9d24f6f86d565e34993232d9609ab7dc1475b5f0346cd6e7680628e5",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "SOCIAL-17-LOCALIZED-TRACKING",
+      "screenId": 17,
+      "role": "Signed-in owner fixture, followed by expired session",
+      "preconditions": "English history with a completed owned order",
+      "expectedBehavior": "Show localized order status and tracking link, then preserve the English return path on guest sign-in",
+      "actualBehavior": "The completed order has the English status and tracking href. After the fixture session is cleared, the protected controls disappear and the English sign-in link retains /en/social/history",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "test": "phase09-social-history-recovery.spec.ts",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "PUBLIC-01-LOCALIZED-SEARCH",
+      "screenId": 1,
+      "role": "Guest using the keyboard",
+      "preconditions": "Thai or English populated storefront after returning from a product page",
+      "expectedBehavior": "Enter submits the search with the current locale and preserves the trimmed query",
+      "actualBehavior": "The real storefront navigates to the localized search results and preserves the query including its ampersand",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "receipt": "public/home-locale/r2-verified.json",
+        "receiptSha256": "d2a6dc79d9f5b63f57e242a4699afbd386a96579d936dc84b868a92521f33428",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "PUBLIC-04-DETAIL-RETRY",
+      "screenId": 4,
+      "role": "Guest viewing a published activity",
+      "preconditions": "Temporary detail read failure on the Thai or English published route",
+      "expectedBehavior": "Retry stays keyboard reachable on failure, then focuses the published activity title and preserves the selected locale after success",
+      "actualBehavior": "The real Nuxt page retained retry focus after repeated 503, focused the recovered title and returned to the localized Activities list",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "receipt": "public/activity-detail/MANIFEST.json",
+        "receiptSha256": "0101ee0f38400f00376eb5ea076aa1c4c6b41104397e25bd8c21d85d1ba05667",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "PUBLIC-55-NEWS-DETAIL",
+      "screenId": 55,
+      "role": "Guest with a published news fixture",
+      "preconditions": "Published article read with a transient fetch failure",
+      "expectedBehavior": "Retain typed news route and restore keyboard focus after the read recovers",
+      "actualBehavior": "Published source body renders with localized return link and focus after retry",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "receipt": "public/published-details/MANIFEST.json",
+        "receiptSha256": "c85762443acb53f021732feb8b2778f825312faf0ffe6211e8058714c9ecefaa",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "PUBLIC-57-SKIN-DETAIL",
+      "screenId": 57,
+      "role": "Guest with a published skin fixture",
+      "preconditions": "Published skin read from the locale-specific list",
+      "expectedBehavior": "Open the real skin detail and retain the current locale when returning",
+      "actualBehavior": "The detail uses the skin read contract and the return target stays in the selected locale",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "receipt": "public/published-details/MANIFEST.json",
+        "receiptSha256": "c85762443acb53f021732feb8b2778f825312faf0ffe6211e8058714c9ecefaa",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "PUBLIC-59-EVENT-CALENDAR",
+      "screenId": 59,
+      "role": "Guest with a published event fixture",
+      "preconditions": "Published event includes its source timeframe",
+      "expectedBehavior": "Open event details and the calendar under the current locale",
+      "actualBehavior": "Source event fields render; keyboard activation reaches the localized calendar",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "receipt": "public/published-details/MANIFEST.json",
+        "receiptSha256": "c85762443acb53f021732feb8b2778f825312faf0ffe6211e8058714c9ecefaa",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "REFUND-53-OWNER-ORDER",
+      "screenId": 53,
+      "role": "Signed-in customer fixture",
+      "preconditions": "Own refundable-history row linked to an order and a separate fixture customer exists",
+      "expectedBehavior": "Read own refund and order links while hiding another customer’s data",
+      "actualBehavior": "Owner response renders refund ID, amount, Thai status and order link. Other-owner detail yields 404 and guest access yields 401",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "receipt": "account/candidate/receipt.json",
+        "receiptSha256": "54750a917abf7f71d17ef1ba0999c31607ef5d8a181077a4ef08eeea3177b0f7",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "REFUND-53-RETRY-FOCUS",
+      "screenId": 53,
+      "role": "Signed-in customer fixture",
+      "preconditions": "Owned refund history GET fails twice before recovery",
+      "expectedBehavior": "Retry remains focused after another failure and the title receives focus after success",
+      "actualBehavior": "Keyboard retry returns to the retry control on 503 and focuses the heading when rows return",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "receipt": "account/candidate/receipt.json",
+        "receiptSha256": "54750a917abf7f71d17ef1ba0999c31607ef5d8a181077a4ef08eeea3177b0f7",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "PUBLIC-54-NEWS-FILTER",
+      "screenId": 54,
+      "role": "Guest using the published news listing",
+      "preconditions": "Published articles and categories span multiple pages",
+      "expectedBehavior": "Use the actual news/article filter and retain locale in detail links",
+      "actualBehavior": "Nuxt sends the source filter and opens the localized published item",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "receipt": "public/published-feed/MANIFEST.json",
+        "receiptSha256": "6d89493c4e7380e04f7fe2fe0f35315a0637ce80cbc82ed485f714f8b7cb1cc9",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "PUBLIC-56-SKIN-SEARCH",
+      "screenId": 56,
+      "role": "Guest using the published skin listing",
+      "preconditions": "Search text and multiple source pages are available",
+      "expectedBehavior": "Search for the supplied literal query and navigate across source-backed results",
+      "actualBehavior": "The real request retains the trimmed text and routes to the localized skin detail",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "receipt": "public/published-feed/MANIFEST.json",
+        "receiptSha256": "6d89493c4e7380e04f7fe2fe0f35315a0637ce80cbc82ed485f714f8b7cb1cc9",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "PUBLIC-58-EVENT-CALENDAR",
+      "screenId": 58,
+      "role": "Guest using the published event listing",
+      "preconditions": "Localized feed contains a published calendar event",
+      "expectedBehavior": "Navigate to the matching locale calendar and return to an event detail with the keyboard",
+      "actualBehavior": "The localized calendar and scoped detail link open in all three browser engines, including the WebKit back-navigation fixture",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "receipt": "public/published-feed/MANIFEST.json",
+        "receiptSha256": "6d89493c4e7380e04f7fe2fe0f35315a0637ce80cbc82ed485f714f8b7cb1cc9",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "ADMIN-77-MANUAL-PROVIDER-BALANCE",
+      "screenId": 77,
+      "role": "Admin fixture with both catalog and finance grants",
+      "preconditions": "Authorized history for the current provider is loaded",
+      "expectedBehavior": "Fetch the current provider balance after an explicit action and keep recorded history separate",
+      "actualBehavior": "No automatic balance request occurred. The browser kept exact provider decimals and showed the result independently of Wallet or stored history",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "receipt": "provider-balance/r2/PROVIDER-BALANCE-MANUAL-R2-MANIFEST.json",
+        "receiptSha256": "eaf0206e5183fa636531d55a39ff2605ee1731e2e912e55923677c652a4ae897",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "ADMIN-77-PROVIDER-BALANCE-REGRANT",
+      "screenId": 77,
+      "role": "Admin fixture loses and regains a required grant",
+      "preconditions": "History loaded before a current live request returns 401 or 403",
+      "expectedBehavior": "Clear the displayed balance and current history cache. Retry fetches fresh history after access returns",
+      "actualBehavior": "Fixture verified Nuxt payload eviction, fresh history with no old live value, and a new live read only after explicit activation",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "receipt": "provider-balance/r2/PROVIDER-BALANCE-MANUAL-R2-MANIFEST.json",
+        "receiptSha256": "eaf0206e5183fa636531d55a39ff2605ee1731e2e912e55923677c652a4ae897",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    },
+    {
+      "actionId": "F08-50-BROWSE-EMPTY",
+      "screenId": 50,
+      "role": "Signed-in owner fixture without order history",
+      "preconditions": "Authorized unfiltered order history has no records",
+      "expectedBehavior": "A keyboard user can open the game catalog without creating an order",
+      "actualBehavior": "Enter activates the browse link to the existing game catalog. Filtered no-results keep the filters, and denied users keep the sign-in state",
+      "result": "PASS_ISOLATED_APP",
+      "evidence": {
+        "receipt": "account/order-history/candidate/receipt.json",
+        "receiptSha256": "43f20e2e6e07b5e5262f5813f01ef07370b4a596bb2599035de35468d5db9cbf",
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ]
+      }
+    }
+  ],
+  "userScreens": [
+    {
+      "screenId": 1,
+      "title": "หน้าแรก",
+      "englishTitle": "Homepage",
+      "result": "NOT_EXECUTED_BY_THIS_LANE",
+      "requires": "Bind all required rendered actions and owner/precondition variants to runtime evidence before F-08 closes."
+    },
+    {
+      "screenId": 2,
+      "title": "ผลการค้นหา",
+      "englishTitle": "Global Search",
+      "result": "NOT_EXECUTED_BY_THIS_LANE",
+      "requires": "Bind all required rendered actions and owner/precondition variants to runtime evidence before F-08 closes."
+    },
+    {
+      "screenId": 3,
+      "title": "กิจกรรม",
+      "englishTitle": "Activities",
+      "result": "NOT_EXECUTED_BY_THIS_LANE",
+      "requires": "Bind all required rendered actions and owner/precondition variants to runtime evidence before F-08 closes."
+    },
+    {
+      "screenId": 4,
+      "title": "รายละเอียดกิจกรรม",
+      "englishTitle": "Activity Detail",
+      "result": "NOT_EXECUTED_BY_THIS_LANE",
+      "requires": "Bind all required rendered actions and owner/precondition variants to runtime evidence before F-08 closes."
+    },
+    {
+      "screenId": 5,
+      "title": "รีวิวลูกค้า",
+      "englishTitle": "Customer Reviews",
+      "result": "NOT_EXECUTED_BY_THIS_LANE",
+      "requires": "Bind all required rendered actions and owner/precondition variants to runtime evidence before F-08 closes."
+    },
+    {
+      "screenId": 6,
+      "title": "แค็ตตาล็อกเกมทั้งหมด",
+      "englishTitle": "Game Catalog",
+      "result": "NOT_EXECUTED_BY_THIS_LANE",
+      "requires": "Bind all required rendered actions and owner/precondition variants to runtime evidence before F-08 closes."
+    },
+    {
+      "screenId": 7,
+      "title": "รายละเอียดเกมและเลือกแพ็กเกจ",
+      "englishTitle": "Game Detail",
+      "result": "NOT_EXECUTED_BY_THIS_LANE",
+      "requires": "Bind all required rendered actions and owner/precondition variants to runtime evidence before F-08 closes."
+    },
+    {
+      "screenId": 8,
+      "title": "คู่มือค้นหา UID",
+      "englishTitle": "UID Guide",
+      "result": "NOT_EXECUTED_BY_THIS_LANE",
+      "requires": "Bind all required rendered actions and owner/precondition variants to runtime evidence before F-08 closes."
+    },
+    {
+      "screenId": 9,
+      "title": "ตรวจสอบรายการเติมเกม",
+      "englishTitle": "Top-up Review",
+      "result": "NOT_EXECUTED_BY_THIS_LANE",
+      "requires": "Bind all required rendered actions and owner/precondition variants to runtime evidence before F-08 closes."
+    },
+    {
+      "screenId": 10,
+      "title": "สถานะกำลังดำเนินการ",
+      "englishTitle": "Top-up Processing",
+      "result": "NOT_EXECUTED_BY_THIS_LANE",
+      "requires": "Bind all required rendered actions and owner/precondition variants to runtime evidence before F-08 closes."
+    },
+    {
+      "screenId": 11,
+      "title": "สถานะเติมเกมสำเร็จ",
+      "englishTitle": "Top-up Success",
+      "result": "NOT_EXECUTED_BY_THIS_LANE",
+      "requires": "Bind all required rendered actions and owner/precondition variants to runtime evidence before F-08 closes."
+    },
+    {
+      "screenId": 12,
+      "title": "สถานะเติมเกมไม่สำเร็จ",
+      "englishTitle": "Top-up Failed",
+      "result": "NOT_EXECUTED_BY_THIS_LANE",
+      "requires": "Bind all required rendered actions and owner/precondition variants to runtime evidence before F-08 closes."
+    },
+    {
+      "screenId": 13,
+      "title": "ศูนย์บริการโซเชียลมีเดีย",
+      "englishTitle": "Social Hub",
+      "result": "NOT_EXECUTED_BY_THIS_LANE",
+      "requires": "Bind all required rendered actions and owner/precondition variants to runtime evidence before F-08 closes."
+    },
+    {
+      "screenId": 14,
+      "title": "แค็ตตาล็อกบริการ",
+      "englishTitle": "Social Catalog",
+      "result": "NOT_EXECUTED_BY_THIS_LANE",
+      "requires": "Bind all required rendered actions and owner/precondition variants to runtime evidence before F-08 closes."
+    },
+    {
+      "screenId": 15,
+      "title": "รายละเอียดบริการ",
+      "englishTitle": "Service Detail",
+      "result": "NOT_EXECUTED_BY_THIS_LANE",
+      "requires": "Bind all required rendered actions and owner/precondition variants to runtime evidence before F-08 closes."
+    },
+    {
+      "screenId": 16,
+      "title": "แบบฟอร์มคำขอบริการ",
+      "englishTitle": "Service Request",
+      "result": "NOT_EXECUTED_BY_THIS_LANE",
+      "requires": "Bind all required rendered actions and owner/precondition variants to runtime evidence before F-08 closes."
+    },
+    {
+      "screenId": 17,
+      "title": "ประวัติรายการบริการโซเชียล",
+      "englishTitle": "Service History",
+      "result": "NOT_EXECUTED_BY_THIS_LANE",
+      "requires": "Bind all required rendered actions and owner/precondition variants to runtime evidence before F-08 closes."
+    },
+    {
+      "screenId": 18,
+      "title": "ตลาดประกาศไอดีเกม",
+      "englishTitle": "Account Marketplace",
+      "result": "NOT_EXECUTED_BY_THIS_LANE",
+      "requires": "Bind all required rendered actions and owner/precondition variants to runtime evidence before F-08 closes."
+    },
+    {
+      "screenId": 19,
+      "title": "รายละเอียดประกาศ",
+      "englishTitle": "Listing Detail",
+      "result": "NOT_EXECUTED_BY_THIS_LANE",
+      "requires": "Bind all required rendered actions and owner/precondition variants to runtime evidence before F-08 closes."
+    },
+    {
+      "screenId": 20,
+      "title": "ติดต่อผู้ลงประกาศ",
+      "englishTitle": "Contact Seller",
+      "result": "NOT_EXECUTED_BY_THIS_LANE",
+      "requires": "Bind all required rendered actions and owner/precondition variants to runtime evidence before F-08 closes."
+    },
+    {
+      "screenId": 21,
+      "title": "รายงานประกาศ",
+      "englishTitle": "Report Listing",
+      "result": "NOT_EXECUTED_BY_THIS_LANE",
+      "requires": "Bind all required rendered actions and owner/precondition variants to runtime evidence before F-08 closes."
+    },
+    {
+      "screenId": 22,
+      "title": "แค็ตตาล็อกอุปกรณ์เกมมิ่ง",
+      "englishTitle": "Gear Catalog",
+      "result": "NOT_EXECUTED_BY_THIS_LANE",
+      "requires": "Bind all required rendered actions and owner/precondition variants to runtime evidence before F-08 closes."
+    },
+    {
+      "screenId": 23,
+      "title": "รายละเอียดสินค้า",
+      "englishTitle": "Product Detail",
+      "result": "NOT_EXECUTED_BY_THIS_LANE",
+      "requires": "Bind all required rendered actions and owner/precondition variants to runtime evidence before F-08 closes."
+    },
+    {
+      "screenId": 24,
+      "title": "เปรียบเทียบสินค้า",
+      "englishTitle": "Product Comparison",
+      "result": "NOT_EXECUTED_BY_THIS_LANE",
+      "requires": "Bind all required rendered actions and owner/precondition variants to runtime evidence before F-08 closes."
+    },
+    {
+      "screenId": 25,
+      "title": "เปรียบเทียบข้อเสนอจากร้านค้า",
+      "englishTitle": "Store Offers",
+      "result": "NOT_EXECUTED_BY_THIS_LANE",
+      "requires": "Bind all required rendered actions and owner/precondition variants to runtime evidence before F-08 closes."
+    },
+    {
+      "screenId": 26,
+      "title": "เลือกแพลตฟอร์มและแพ็กเกจ",
+      "englishTitle": "Membership Catalog",
+      "result": "NOT_EXECUTED_BY_THIS_LANE",
+      "requires": "Bind all required rendered actions and owner/precondition variants to runtime evidence before F-08 closes."
+    },
+    {
+      "screenId": 27,
+      "title": "รายละเอียดแพ็กเกจสมาชิก",
+      "englishTitle": "Membership Detail",
+      "result": "NOT_EXECUTED_BY_THIS_LANE",
+      "requires": "Bind all required rendered actions and owner/precondition variants to runtime evidence before F-08 closes."
+    },
+    {
+      "screenId": 28,
+      "title": "เปรียบเทียบแพ็กเกจ",
+      "englishTitle": "Plan Comparison",
+      "result": "NOT_EXECUTED_BY_THIS_LANE",
+      "requires": "Bind all required rendered actions and owner/precondition variants to runtime evidence before F-08 closes."
+    },
+    {
+      "screenId": 29,
+      "title": "เข้าสู่ระบบ",
+      "englishTitle": "Login",
+      "result": "NOT_EXECUTED_BY_THIS_LANE",
+      "requires": "Bind all required rendered actions and owner/precondition variants to runtime evidence before F-08 closes."
+    },
+    {
+      "screenId": 30,
+      "title": "สมัครสมาชิก",
+      "englishTitle": "Register",
+      "result": "NOT_EXECUTED_BY_THIS_LANE",
+      "requires": "Bind all required rendered actions and owner/precondition variants to runtime evidence before F-08 closes."
+    },
+    {
+      "screenId": 31,
+      "title": "กู้คืนรหัสผ่าน",
+      "englishTitle": "Forgot Password",
+      "result": "NOT_EXECUTED_BY_THIS_LANE",
+      "requires": "Bind all required rendered actions and owner/precondition variants to runtime evidence before F-08 closes."
+    },
+    {
+      "screenId": 32,
+      "title": "ตั้งรหัสผ่านใหม่",
+      "englishTitle": "Reset Password",
+      "result": "NOT_EXECUTED_BY_THIS_LANE",
+      "requires": "Bind all required rendered actions and owner/precondition variants to runtime evidence before F-08 closes."
+    },
+    {
+      "screenId": 33,
+      "title": "ยืนยันบัญชี",
+      "englishTitle": "Account Verification",
+      "result": "NOT_EXECUTED_BY_THIS_LANE",
+      "requires": "Bind all required rendered actions and owner/precondition variants to runtime evidence before F-08 closes."
+    },
+    {
+      "screenId": 34,
+      "title": "ยืนยันตัวตนสองขั้นตอน",
+      "englishTitle": "Two-Factor Authentication",
+      "result": "NOT_EXECUTED_BY_THIS_LANE",
+      "requires": "Bind all required rendered actions and owner/precondition variants to runtime evidence before F-08 closes."
+    },
+    {
+      "screenId": 35,
+      "title": "เซสชันหมดอายุ",
+      "englishTitle": "Session Expired",
+      "result": "NOT_EXECUTED_BY_THIS_LANE",
+      "requires": "Bind all required rendered actions and owner/precondition variants to runtime evidence before F-08 closes."
+    },
+    {
+      "screenId": 36,
+      "title": "ภาพรวมบัญชีลูกค้า",
+      "englishTitle": "Customer Dashboard",
+      "result": "NOT_EXECUTED_BY_THIS_LANE",
+      "requires": "Bind all required rendered actions and owner/precondition variants to runtime evidence before F-08 closes."
+    },
+    {
+      "screenId": 37,
+      "title": "บัญชีของฉัน",
+      "englishTitle": "My Account",
+      "result": "SCOPED_ACTIONS_ONLY",
+      "requires": "Bind all required rendered actions and owner/precondition variants to runtime evidence before F-08 closes."
+    },
+    {
+      "screenId": 38,
+      "title": "รายการโปรด",
+      "englishTitle": "Favorites",
+      "result": "NOT_EXECUTED_BY_THIS_LANE",
+      "requires": "Bind all required rendered actions and owner/precondition variants to runtime evidence before F-08 closes."
+    },
+    {
+      "screenId": 39,
+      "title": "รายการที่ดูล่าสุด",
+      "englishTitle": "Recently Viewed",
+      "result": "NOT_EXECUTED_BY_THIS_LANE",
+      "requires": "Bind all required rendered actions and owner/precondition variants to runtime evidence before F-08 closes."
+    },
+    {
+      "screenId": 40,
+      "title": "การแจ้งเตือน",
+      "englishTitle": "Notifications",
+      "result": "NOT_EXECUTED_BY_THIS_LANE",
+      "requires": "Bind all required rendered actions and owner/precondition variants to runtime evidence before F-08 closes."
+    },
+    {
+      "screenId": 41,
+      "title": "คะแนนสะสมและสิทธิพิเศษ",
+      "englishTitle": "Loyalty & Rewards",
+      "result": "NOT_EXECUTED_BY_THIS_LANE",
+      "requires": "Bind all required rendered actions and owner/precondition variants to runtime evidence before F-08 closes."
+    },
+    {
+      "screenId": 42,
+      "title": "คูปองของฉัน",
+      "englishTitle": "My Coupons",
+      "result": "NOT_EXECUTED_BY_THIS_LANE",
+      "requires": "Bind all required rendered actions and owner/precondition variants to runtime evidence before F-08 closes."
+    },
+    {
+      "screenId": 43,
+      "title": "แนะนำเพื่อน",
+      "englishTitle": "Referral",
+      "result": "NOT_EXECUTED_BY_THIS_LANE",
+      "requires": "Bind all required rendered actions and owner/precondition variants to runtime evidence before F-08 closes."
+    },
+    {
+      "screenId": 44,
+      "title": "เช็กอินรายวัน",
+      "englishTitle": "Daily Check-in",
+      "result": "NOT_EXECUTED_BY_THIS_LANE",
+      "requires": "Bind all required rendered actions and owner/precondition variants to runtime evidence before F-08 closes."
+    },
+    {
+      "screenId": 45,
+      "title": "กระเป๋าเงิน",
+      "englishTitle": "Wallet",
+      "result": "NOT_EXECUTED_BY_THIS_LANE",
+      "requires": "Bind all required rendered actions and owner/precondition variants to runtime evidence before F-08 closes."
+    },
+    {
+      "screenId": 46,
+      "title": "เติมเครดิต",
+      "englishTitle": "Deposit",
+      "result": "NOT_EXECUTED_BY_THIS_LANE",
+      "requires": "Bind all required rendered actions and owner/precondition variants to runtime evidence before F-08 closes."
+    },
+    {
+      "screenId": 47,
+      "title": "ชำระเงิน",
+      "englishTitle": "Payment",
+      "result": "NOT_EXECUTED_BY_THIS_LANE",
+      "requires": "Bind all required rendered actions and owner/precondition variants to runtime evidence before F-08 closes."
+    },
+    {
+      "screenId": 48,
+      "title": "ตะกร้าสินค้า",
+      "englishTitle": "Shopping Cart",
+      "result": "NOT_EXECUTED_BY_THIS_LANE",
+      "requires": "Bind all required rendered actions and owner/precondition variants to runtime evidence before F-08 closes."
+    },
+    {
+      "screenId": 49,
+      "title": "ตรวจสอบคำสั่งซื้อ",
+      "englishTitle": "Checkout",
+      "result": "NOT_EXECUTED_BY_THIS_LANE",
+      "requires": "Bind all required rendered actions and owner/precondition variants to runtime evidence before F-08 closes."
+    },
+    {
+      "screenId": 50,
+      "title": "ประวัติคำสั่งซื้อ",
+      "englishTitle": "Order History",
+      "result": "SCOPED_ACTIONS_ONLY",
+      "requires": "Bind all required rendered actions and owner/precondition variants to runtime evidence before F-08 closes."
+    },
+    {
+      "screenId": 51,
+      "title": "รายละเอียดและติดตามคำสั่งซื้อ",
+      "englishTitle": "Order Tracking",
+      "result": "SCOPED_ACTIONS_ONLY",
+      "requires": "Bind all required rendered actions and owner/precondition variants to runtime evidence before F-08 closes."
+    },
+    {
+      "screenId": 52,
+      "title": "ประวัติธุรกรรม",
+      "englishTitle": "Transaction History",
+      "result": "NOT_EXECUTED_BY_THIS_LANE",
+      "requires": "Bind all required rendered actions and owner/precondition variants to runtime evidence before F-08 closes."
+    },
+    {
+      "screenId": 53,
+      "title": "ประวัติการคืนเครดิต",
+      "englishTitle": "Refund History",
+      "result": "NOT_EXECUTED_BY_THIS_LANE",
+      "requires": "Bind all required rendered actions and owner/precondition variants to runtime evidence before F-08 closes."
+    },
+    {
+      "screenId": 54,
+      "title": "ข่าวสารเกม",
+      "englishTitle": "Gaming News",
+      "result": "NOT_EXECUTED_BY_THIS_LANE",
+      "requires": "Bind all required rendered actions and owner/precondition variants to runtime evidence before F-08 closes."
+    },
+    {
+      "screenId": 55,
+      "title": "รายละเอียดข่าวและบทความ",
+      "englishTitle": "Article Detail",
+      "result": "NOT_EXECUTED_BY_THIS_LANE",
+      "requires": "Bind all required rendered actions and owner/precondition variants to runtime evidence before F-08 closes."
+    },
+    {
+      "screenId": 56,
+      "title": "สกินและไอเทมใหม่",
+      "englishTitle": "Skins & Items",
+      "result": "NOT_EXECUTED_BY_THIS_LANE",
+      "requires": "Bind all required rendered actions and owner/precondition variants to runtime evidence before F-08 closes."
+    },
+    {
+      "screenId": 57,
+      "title": "รายละเอียดสกิน",
+      "englishTitle": "Skin Detail",
+      "result": "NOT_EXECUTED_BY_THIS_LANE",
+      "requires": "Bind all required rendered actions and owner/precondition variants to runtime evidence before F-08 closes."
+    },
+    {
+      "screenId": 58,
+      "title": "กิจกรรม",
+      "englishTitle": "Events",
+      "result": "NOT_EXECUTED_BY_THIS_LANE",
+      "requires": "Bind all required rendered actions and owner/precondition variants to runtime evidence before F-08 closes."
+    },
+    {
+      "screenId": 59,
+      "title": "รายละเอียดกิจกรรม",
+      "englishTitle": "Event Detail",
+      "result": "NOT_EXECUTED_BY_THIS_LANE",
+      "requires": "Bind all required rendered actions and owner/precondition variants to runtime evidence before F-08 closes."
+    },
+    {
+      "screenId": 60,
+      "title": "ปฏิทินกิจกรรม",
+      "englishTitle": "Event Calendar",
+      "result": "NOT_EXECUTED_BY_THIS_LANE",
+      "requires": "Bind all required rendered actions and owner/precondition variants to runtime evidence before F-08 closes."
+    },
+    {
+      "screenId": 61,
+      "title": "ศูนย์ช่วยเหลือ",
+      "englishTitle": "Help Center",
+      "result": "NOT_EXECUTED_BY_THIS_LANE",
+      "requires": "Bind all required rendered actions and owner/precondition variants to runtime evidence before F-08 closes."
+    },
+    {
+      "screenId": 62,
+      "title": "คำถามที่พบบ่อย",
+      "englishTitle": "FAQ",
+      "result": "NOT_EXECUTED_BY_THIS_LANE",
+      "requires": "Bind all required rendered actions and owner/precondition variants to runtime evidence before F-08 closes."
+    },
+    {
+      "screenId": 63,
+      "title": "คำร้องของฉัน",
+      "englishTitle": "My Tickets",
+      "result": "NOT_EXECUTED_BY_THIS_LANE",
+      "requires": "Bind all required rendered actions and owner/precondition variants to runtime evidence before F-08 closes."
+    },
+    {
+      "screenId": 64,
+      "title": "สร้างคำร้อง",
+      "englishTitle": "Create Ticket",
+      "result": "NOT_EXECUTED_BY_THIS_LANE",
+      "requires": "Bind all required rendered actions and owner/precondition variants to runtime evidence before F-08 closes."
+    },
+    {
+      "screenId": 65,
+      "title": "รายละเอียดคำร้องและการสนทนา",
+      "englishTitle": "Ticket Conversation",
+      "result": "NOT_EXECUTED_BY_THIS_LANE",
+      "requires": "Bind all required rendered actions and owner/precondition variants to runtime evidence before F-08 closes."
+    },
+    {
+      "screenId": 66,
+      "title": "เกี่ยวกับ SocialOne",
+      "englishTitle": "About Us",
+      "result": "NOT_EXECUTED_BY_THIS_LANE",
+      "requires": "Bind all required rendered actions and owner/precondition variants to runtime evidence before F-08 closes."
+    },
+    {
+      "screenId": 67,
+      "title": "ติดต่อเรา",
+      "englishTitle": "Contact Us",
+      "result": "NOT_EXECUTED_BY_THIS_LANE",
+      "requires": "Bind all required rendered actions and owner/precondition variants to runtime evidence before F-08 closes."
+    },
+    {
+      "screenId": 68,
+      "title": "ข้อกำหนดการใช้งาน",
+      "englishTitle": "Terms of Service",
+      "result": "NOT_EXECUTED_BY_THIS_LANE",
+      "requires": "Bind all required rendered actions and owner/precondition variants to runtime evidence before F-08 closes."
+    },
+    {
+      "screenId": 69,
+      "title": "นโยบายความเป็นส่วนตัว",
+      "englishTitle": "Privacy Policy",
+      "result": "NOT_EXECUTED_BY_THIS_LANE",
+      "requires": "Bind all required rendered actions and owner/precondition variants to runtime evidence before F-08 closes."
+    },
+    {
+      "screenId": 70,
+      "title": "นโยบายคืนเงิน",
+      "englishTitle": "Refund Policy",
+      "result": "NOT_EXECUTED_BY_THIS_LANE",
+      "requires": "Bind all required rendered actions and owner/precondition variants to runtime evidence before F-08 closes."
+    },
+    {
+      "screenId": 71,
+      "title": "การเปิดเผยข้อมูล Affiliate",
+      "englishTitle": "Affiliate Disclosure",
+      "result": "NOT_EXECUTED_BY_THIS_LANE",
+      "requires": "Bind all required rendered actions and owner/precondition variants to runtime evidence before F-08 closes."
+    },
+    {
+      "screenId": 103,
+      "title": "ไม่มีข้อมูล",
+      "englishTitle": "Empty State",
+      "result": "NOT_EXECUTED_BY_THIS_LANE",
+      "requires": "Bind all required rendered actions and owner/precondition variants to runtime evidence before F-08 closes."
+    },
+    {
+      "screenId": 104,
+      "title": "เกิดข้อผิดพลาด",
+      "englishTitle": "Error State",
+      "result": "NOT_EXECUTED_BY_THIS_LANE",
+      "requires": "Bind all required rendered actions and owner/precondition variants to runtime evidence before F-08 closes."
+    },
+    {
+      "screenId": 105,
+      "title": "ไม่มีอินเทอร์เน็ต",
+      "englishTitle": "Offline",
+      "result": "NOT_EXECUTED_BY_THIS_LANE",
+      "requires": "Bind all required rendered actions and owner/precondition variants to runtime evidence before F-08 closes."
+    },
+    {
+      "screenId": 106,
+      "title": "ไม่มีสิทธิ์เข้าถึง",
+      "englishTitle": "Access Denied",
+      "result": "NOT_EXECUTED_BY_THIS_LANE",
+      "requires": "Bind all required rendered actions and owner/precondition variants to runtime evidence before F-08 closes."
+    },
+    {
+      "screenId": 107,
+      "title": "เติมเงินมือถือ",
+      "englishTitle": "Mobile Recharge",
+      "result": "NOT_EXECUTED_BY_THIS_LANE",
+      "requires": "Bind all required rendered actions and owner/precondition variants to runtime evidence before F-08 closes."
+    },
+    {
+      "screenId": 108,
+      "title": "บัตรเติมเงิน",
+      "englishTitle": "Prepaid Cards",
+      "result": "NOT_EXECUTED_BY_THIS_LANE",
+      "requires": "Bind all required rendered actions and owner/precondition variants to runtime evidence before F-08 closes."
+    }
+  ],
+  "referenceWorkflowNames": [
+    "Top-up: UID → แพ็กเกจ → QR → สำเร็จในหน้าเดียว",
+    "Top-up: UID ว่าง → ตรวจสอบ → Test Wallet",
+    "Commerce: Wallet → เติมเครดิต → ตะกร้า → คูปอง → จ่าย → ไม่คืนเครดิตเกม",
+    "V38: ไอคอนลายเส้นทุกแพลตฟอร์มและปลายทาง",
+    "V37: ใบเสร็จเกม → PNG → ประวัติ → ไม่คืนเครดิต",
+    "V37: ตัวอักษรเครดิตชัดเจน และรางสไลด์ไม่แสดง scrollbar",
+    "Commerce: QR → สำเร็จในหน้าเดียว → ประวัติ",
+    "Commerce: สมาชิกดิจิทัล → แพ็กเกจ → เปรียบเทียบ",
+    "Commerce: สมาชิกดิจิทัล → ซื้อทันที → QR → Admin",
+    "Commerce: สมาชิกดิจิทัล → Wallet → กลับแก้ไข",
+    "Commerce: สมาชิกดิจิทัล → ตะกร้ารวม → ชำระเงิน",
+    "Commerce: สมาชิกดิจิทัล → ตรวจราคาและปิดขาย",
+    "Commerce: สมาชิกดิจิทัล → ทุกแพลตฟอร์มและแพ็กเกจ",
+    "Commerce: สมาชิกดิจิทัล → สั่งซื้อซ้ำ",
+    "Commerce: สต็อก → บัญชี → ส่งมอบ → ลองใหม่ → วันหมดอายุ",
+    "Admin: Provider สำรองประเภทเดียวกัน → เส้นทางจำลอง",
+    "คำร้อง → แชท → ประวัติ",
+    "Admin CRUD → รายการใหม่ → แก้ไข → ลบ",
+    "Admin #92: CRUD กิจกรรม → โปสเตอร์หน้าเติมเกม",
+    "บัญชีจำลอง → แก้โปรไฟล์ → ออกจากระบบ",
+    "บริการ Social → คำขอ → ประวัติ",
+    "Social workspace → แพลตฟอร์ม → หลายลิงก์ → คำนวณราคา",
+    "UX-012: แนบไฟล์ → รายละเอียด → เปิดจากประวัติ",
+    "UX-012: ไม่มีไฟล์แนบ → ไม่แสดงสถานะแนบแล้ว",
+    "UX-012: ชื่อไฟล์ยาวและอักขระพิเศษ",
+    "Admin #98: แสดงชื่อไฟล์ในตารางและรายละเอียด → เปิดเนื้อหา → ดาวน์โหลด",
+    "Admin #98: สิทธิ์ Support / Admin และปฏิเสธลูกค้า",
+    "Admin #98: คำร้องไม่มีไฟล์ และไฟล์รุ่นเดิมมีแต่ชื่อ"
+  ]
+}

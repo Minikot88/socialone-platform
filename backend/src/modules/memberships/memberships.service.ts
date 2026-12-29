@@ -1,10 +1,12 @@
 import { BadRequestException, ConflictException, Injectable, NotFoundException, ServiceUnavailableException } from '@nestjs/common';
 import { randomBytes } from 'node:crypto';
+import { isDeepStrictEqual } from 'node:util';
 import { z } from 'zod';
+import { featureFlagEnvironment } from '../../common/feature-flag-environment.js';
 import { Prisma } from '../../generated/prisma/client.js';
 import { PrismaService } from '../../infrastructure/database/prisma.service.js';
 import { AuditService } from '../audit/audit.service.js';
-import { businessDate, checkInPoints, referralAttributionBlocker } from './membership-policy.js';
+import { businessDate, checkInPoints, configuredMinimumBalance, MANUAL_BALANCE_POINTS_POLICY, programIsActive, referralAttributionBlocker } from './membership-policy.js';
 
 const uuid = z.string().uuid();
 const code = z.string().trim().min(2).max(64).regex(/^[A-Za-z0-9_-]+$/u).transform((value) => value.toUpperCase());
@@ -16,7 +18,12 @@ const page = z.object({
 }).strict();
 const safeConfiguration = z.record(
   z.string().regex(/^[a-z][a-z0-9_]{0,63}$/u),
-  z.union([z.string().trim().max(500), z.number().finite(), z.boolean(), z.array(z.string().trim().max(120)).max(30)]),
+  z.union([
+    z.string().trim().max(500),
+    z.number().finite().transform((value) => value === 0 ? 0 : value),
+    z.boolean(),
+    z.array(z.string().trim().max(120)).max(30),
+  ]),
 );
 const loyaltyProgramFields = z.object({
   code,
@@ -33,16 +40,22 @@ const loyaltyProgramInput = loyaltyProgramFields.strict().superRefine((value, co
 const loyaltyProgramUpdate = loyaltyProgramFields.partial().strict().superRefine((value, context) => {
   if (value.starts_at && value.ends_at && value.starts_at >= value.ends_at) context.addIssue({ code: 'custom', path: ['ends_at'], message: 'End must follow start' });
 });
+const qualificationRules = safeConfiguration.superRefine((value, context) => {
+  if (value.policy === MANUAL_BALANCE_POINTS_POLICY && configuredMinimumBalance(value) === undefined) {
+    context.addIssue({ code: 'custom', path: ['minimum_points'], message: 'Manual balance qualification requires a decimal BIGINT threshold and no additional rules' });
+  }
+});
 const tierFields = z.object({
   code,
   name: z.string().trim().min(1).max(160),
   rank: z.number().int().min(1).max(1000),
   status: z.enum(['inactive', 'active', 'retired']).default('inactive'),
-  qualification_rules: safeConfiguration.default({}),
+  qualification_rules: qualificationRules.default({}),
   benefits: safeConfiguration.default({}),
 });
 const tierInput = tierFields.strict();
 const tierUpdate = tierFields.partial().strict();
+const tierQualificationInput = z.object({ expected_current_tier_id: uuid.nullable() }).strict();
 const referralInput = z.object({ code }).strict();
 const checkInProgramFields = z.object({
   code,
@@ -68,6 +81,14 @@ const dates = (value: { starts_at?: string | null; ends_at?: string | null }) =>
   ...(value.starts_at !== undefined ? { starts_at: value.starts_at ? new Date(value.starts_at) : null } : {}),
   ...(value.ends_at !== undefined ? { ends_at: value.ends_at ? new Date(value.ends_at) : null } : {}),
 });
+function validateUpdatedWindow(
+  current: { starts_at: Date | null; ends_at: Date | null },
+  patch: { starts_at?: Date | null; ends_at?: Date | null },
+) {
+  const startsAt = patch.starts_at === undefined ? current.starts_at : patch.starts_at;
+  const endsAt = patch.ends_at === undefined ? current.ends_at : patch.ends_at;
+  if (startsAt && endsAt && startsAt >= endsAt) throw new BadRequestException('End must follow start');
+}
 const pointsString = <T extends { balance_points?: bigint; points_delta?: bigint; points_awarded?: bigint; points_award?: bigint }>(value: T) => ({
   ...value,
   ...(value.balance_points !== undefined ? { balance_points: value.balance_points.toString() } : {}),
@@ -81,7 +102,7 @@ export class MembershipsService {
   constructor(private readonly prisma: PrismaService, private readonly audit: AuditService) {}
 
   private async featureEnabled(key: string): Promise<boolean> {
-    const environment = process.env.NODE_ENV ?? 'development';
+    const environment = featureFlagEnvironment();
     return Boolean(await this.prisma.systemFeatureFlags.findFirst({
       where: { key, environment, enabled: true, rollout_percent: 100 },
       select: { id: true },
@@ -256,16 +277,18 @@ export class MembershipsService {
     const input = loyaltyProgramInput.parse(raw);
     if (input.status === 'active') await this.ensureSingleActive('loyalty');
     const created = await this.prisma.digitalLoyaltyPrograms.create({ data: { ...input, ...dates(input) } });
-    await this.audit.record({ actorUserId: actorId, actorType: 'admin', action: 'loyalty.program.create', entitySchema: 'digital', entityType: 'loyalty_programs', entityId: created.id, outcome: 'success', requestId, correlationId });
+    await this.audit.record({ actorUserId: actorId, actorType: 'user', action: 'loyalty.program.create', entitySchema: 'digital', entityType: 'loyalty_programs', entityId: created.id, outcome: 'success', requestId, correlationId });
     return created;
   }
 
   async updateLoyaltyProgram(id: string, raw: unknown, actorId: string, requestId?: string, correlationId?: string) {
     uuid.parse(id); const input = loyaltyProgramUpdate.parse(raw); if (!Object.keys(input).length) throw new BadRequestException('At least one field is required');
-    if (input.status === 'active') await this.ensureSingleActive('loyalty', id);
     const before = await this.prisma.digitalLoyaltyPrograms.findUnique({ where: { id } }); if (!before) throw new NotFoundException('Loyalty program not found');
-    const updated = await this.prisma.digitalLoyaltyPrograms.update({ where: { id }, data: { ...input, ...dates(input) } });
-    await this.audit.record({ actorUserId: actorId, actorType: 'admin', action: 'loyalty.program.update', entitySchema: 'digital', entityType: 'loyalty_programs', entityId: id, outcome: 'success', requestId, correlationId, changes: [{ fieldName: 'configuration', before: { status: before.status, qualification_enabled: before.qualification_enabled, rewards_enabled: before.rewards_enabled }, after: { status: updated.status, qualification_enabled: updated.qualification_enabled, rewards_enabled: updated.rewards_enabled }, redactionClass: 'public' }] });
+    const window = dates(input);
+    validateUpdatedWindow(before, window);
+    if (input.status === 'active') await this.ensureSingleActive('loyalty', id);
+    const updated = await this.prisma.digitalLoyaltyPrograms.update({ where: { id }, data: { ...input, ...window } });
+    await this.audit.record({ actorUserId: actorId, actorType: 'user', action: 'loyalty.program.update', entitySchema: 'digital', entityType: 'loyalty_programs', entityId: id, outcome: 'success', requestId, correlationId, changes: [{ fieldName: 'configuration', before: { status: before.status, qualification_enabled: before.qualification_enabled, rewards_enabled: before.rewards_enabled }, after: { status: updated.status, qualification_enabled: updated.qualification_enabled, rewards_enabled: updated.rewards_enabled }, redactionClass: 'public' }] });
     return updated;
   }
 
@@ -273,21 +296,122 @@ export class MembershipsService {
     uuid.parse(programId); const input = tierInput.parse(raw);
     if (!await this.prisma.digitalLoyaltyPrograms.findUnique({ where: { id: programId }, select: { id: true } })) throw new NotFoundException('Loyalty program not found');
     const created = await this.prisma.digitalLoyaltyTiers.create({ data: { ...input, program_id: programId, qualification_rules: input.qualification_rules as Prisma.InputJsonObject, benefits: input.benefits as Prisma.InputJsonObject } });
-    await this.audit.record({ actorUserId: actorId, actorType: 'admin', action: 'loyalty.tier.create', entitySchema: 'digital', entityType: 'loyalty_tiers', entityId: created.id, outcome: 'success', requestId, correlationId });
+    await this.audit.record({ actorUserId: actorId, actorType: 'user', action: 'loyalty.tier.create', entitySchema: 'digital', entityType: 'loyalty_tiers', entityId: created.id, outcome: 'success', requestId, correlationId });
     return created;
   }
 
   async updateTier(id: string, raw: unknown, actorId: string, requestId?: string, correlationId?: string) {
-    uuid.parse(id); const input = tierUpdate.parse(raw); if (!Object.keys(input).length) throw new BadRequestException('At least one field is required');
-    const before = await this.prisma.digitalLoyaltyTiers.findUnique({ where: { id } }); if (!before) throw new NotFoundException('Loyalty tier not found');
-    const updated = await this.prisma.digitalLoyaltyTiers.update({ where: { id }, data: { ...input, ...(input.qualification_rules ? { qualification_rules: input.qualification_rules as Prisma.InputJsonObject } : {}), ...(input.benefits ? { benefits: input.benefits as Prisma.InputJsonObject } : {}) } });
-    await this.audit.record({ actorUserId: actorId, actorType: 'admin', action: 'loyalty.tier.update', entitySchema: 'digital', entityType: 'loyalty_tiers', entityId: id, outcome: 'success', requestId, correlationId, changes: [{ fieldName: 'configuration', before: { code: before.code, name: before.name, rank: before.rank, status: before.status }, after: { code: updated.code, name: updated.name, rank: updated.rank, status: updated.status }, redactionClass: 'public' }] });
-    return updated;
+    uuid.parse(id);
+    const input = tierUpdate.parse(raw);
+    const fields = Object.keys(input) as Array<keyof typeof input>;
+    if (!fields.length) throw new BadRequestException('At least one field is required');
+
+    try {
+      return await this.prisma.$transaction(async (tx) => {
+        const before = await tx.digitalLoyaltyTiers.findUnique({ where: { id } });
+        if (!before) throw new NotFoundException('Loyalty tier not found');
+        const changed = fields.filter((field) => !isDeepStrictEqual(input[field], before[field]));
+        if (!changed.length) return before;
+
+        const updated = await tx.digitalLoyaltyTiers.update({ where: { id }, data: input });
+        const changes = changed.map((fieldName) => {
+          const sensitive = fieldName === 'qualification_rules' || fieldName === 'benefits';
+          return {
+            fieldName,
+            before: sensitive ? '[REDACTED]' : before[fieldName],
+            after: sensitive ? '[REDACTED]' : updated[fieldName],
+            redactionClass: sensitive ? 'sensitive' : 'public',
+          };
+        });
+        await this.audit.record({
+          actorUserId: actorId, actorType: 'user', action: 'loyalty.tier.update',
+          entitySchema: 'digital', entityType: 'loyalty_tiers', entityId: id,
+          outcome: 'success', requestId, correlationId, changes,
+        }, tx);
+        return updated;
+      }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable });
+    } catch (error) {
+      if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2034') {
+        throw new ConflictException('Loyalty tier changed concurrently. Retry the update');
+      }
+      throw error;
+    }
   }
 
   async tierHistory(accountId: string) {
     uuid.parse(accountId);
     return this.prisma.digitalLoyaltyTierHistory.findMany({ where: { account_id: accountId }, orderBy: { changed_at: 'desc' }, take: 200, include: { relatedOldTierId: { select: { code: true, name: true } }, relatedNewTierId: { select: { code: true, name: true } } } });
+  }
+
+  async previewTierQualification(accountId: string, tierId: string) {
+    return this.readTierQualification(this.prisma, uuid.parse(accountId), uuid.parse(tierId));
+  }
+
+  async applyTierQualification(accountId: string, tierId: string, raw: unknown, actorId: string, requestId?: string, correlationId?: string) {
+    uuid.parse(accountId);
+    uuid.parse(tierId);
+    const { expected_current_tier_id } = tierQualificationInput.parse(raw);
+    try {
+      return await this.prisma.$transaction(async (tx) => {
+        await tx.$queryRaw`
+          SELECT account.id
+          FROM digital.loyalty_accounts AS account
+          JOIN digital.loyalty_programs AS program ON program.id = account.program_id
+          JOIN digital.loyalty_tiers AS tier ON tier.program_id = program.id AND tier.id = ${tierId}::uuid
+          WHERE account.id = ${accountId}::uuid
+          FOR UPDATE OF account FOR SHARE OF program, tier`;
+        const qualification = await this.readTierQualification(tx, accountId, tierId);
+        if (!qualification.eligible) throw new ConflictException(`Loyalty tier qualification blocked: ${qualification.reason}`);
+        if (qualification.currentTierId === tierId) return { ...qualification, changed: false };
+        if (qualification.currentTierId !== expected_current_tier_id) throw new ConflictException('Loyalty tier changed. Refresh the qualification preview');
+
+        await tx.digitalLoyaltyAccounts.update({ where: { id: accountId }, data: { current_tier_id: tierId } });
+        await tx.digitalLoyaltyTierHistory.create({ data: {
+          account_id: accountId, old_tier_id: qualification.currentTierId, new_tier_id: tierId, actor_user_id: actorId,
+          reason: 'Manual minimum points qualification',
+        } });
+        await this.audit.record({
+          actorUserId: actorId, actorType: 'user', action: 'loyalty.tier.qualify', entitySchema: 'digital', entityType: 'loyalty_accounts',
+          entityId: accountId, outcome: 'success', requestId, correlationId,
+          changes: [{ fieldName: 'current_tier_id', before: qualification.currentTierId, after: tierId }],
+        }, tx);
+        return { ...qualification, currentTierId: tierId, changed: true };
+      }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable });
+    } catch (error) {
+      if (error instanceof Prisma.PrismaClientKnownRequestError) {
+        const driverError = error.meta?.driverAdapterError as { cause?: { kind?: string } } | undefined;
+        if (error.code === 'P2034' || (error.code === 'P2010' && driverError?.cause?.kind === 'TransactionWriteConflict')) {
+          throw new ConflictException('Loyalty qualification changed concurrently. Refresh the qualification preview');
+        }
+      }
+      throw error;
+    }
+  }
+
+  private async readTierQualification(client: Pick<PrismaService, 'digitalLoyaltyAccounts' | 'digitalLoyaltyTiers'>, accountId: string, tierId: string) {
+    const account = await client.digitalLoyaltyAccounts.findUnique({ where: { id: accountId }, select: {
+      program_id: true, status: true, balance_points: true, current_tier_id: true,
+      relatedProgramId: { select: { status: true, starts_at: true, ends_at: true, qualification_enabled: true } },
+      relatedCurrentTierId: { select: { rank: true, program_id: true } },
+    } });
+    if (!account) throw new NotFoundException('Loyalty account not found');
+    const tier = await client.digitalLoyaltyTiers.findFirst({ where: { id: tierId, program_id: account.program_id }, select: { rank: true, status: true, qualification_rules: true } });
+    if (!tier) throw new NotFoundException('Loyalty tier not found in this program');
+
+    const result = { accountId, currentTierId: account.current_tier_id, tierId };
+    const blocked = (reason: string) => ({ ...result, eligible: false as const, reason });
+    const program = account.relatedProgramId;
+    if (!programIsActive({ status: program.status, startsAt: program.starts_at, endsAt: program.ends_at }, new Date())) return blocked('program_inactive');
+    if (!program.qualification_enabled) return blocked('qualification_disabled');
+    if (account.status !== 'active') return blocked('account_inactive');
+    if (tier.status !== 'active') return blocked('tier_inactive');
+    const minimum = configuredMinimumBalance(tier.qualification_rules);
+    if (minimum === undefined) return blocked('unconfigured_policy');
+    if (account.relatedCurrentTierId && account.relatedCurrentTierId.program_id !== account.program_id) return blocked('current_tier_program_mismatch');
+    if (account.current_tier_id === tierId) return { ...result, eligible: true as const, reason: 'already_assigned' };
+    if (account.relatedCurrentTierId && tier.rank <= account.relatedCurrentTierId.rank) return blocked('downgrade_not_allowed');
+    if (account.balance_points < minimum) return blocked('insufficient_points');
+    return { ...result, eligible: true as const, reason: 'qualified' };
   }
 
   async adminReferrals(raw: unknown) {
@@ -310,17 +434,24 @@ export class MembershipsService {
     if (input.status === 'active') await this.ensureSingleActive('check-in');
     const { points_award, starts_at, ends_at, ...fields } = input;
     const created = await this.prisma.identityDailyCheckInPrograms.create({ data: { ...fields, points_award: BigInt(points_award), ...dates({ starts_at, ends_at }) } });
-    await this.audit.record({ actorUserId: actorId, actorType: 'admin', action: 'daily_check_in.program.create', entitySchema: 'identity', entityType: 'daily_checkin_programs', entityId: created.id, outcome: 'success', requestId, correlationId });
+    await this.audit.record({ actorUserId: actorId, actorType: 'user', action: 'daily_check_in.program.create', entitySchema: 'identity', entityType: 'daily_checkin_programs', entityId: created.id, outcome: 'success', requestId, correlationId });
     return pointsString(created);
   }
 
   async updateCheckInProgram(id: string, raw: unknown, actorId: string, requestId?: string, correlationId?: string) {
     uuid.parse(id); const input = checkInProgramUpdate.parse(raw); if (!Object.keys(input).length) throw new BadRequestException('At least one field is required');
-    if (input.status === 'active') await this.ensureSingleActive('check-in', id);
     const before = await this.prisma.identityDailyCheckInPrograms.findUnique({ where: { id } }); if (!before) throw new NotFoundException('Check-in program not found');
     const { points_award, starts_at, ends_at, ...fields } = input;
-    const updated = await this.prisma.identityDailyCheckInPrograms.update({ where: { id }, data: { ...fields, ...(points_award !== undefined ? { points_award: BigInt(points_award) } : {}), ...dates({ starts_at, ends_at }) } });
-    await this.audit.record({ actorUserId: actorId, actorType: 'admin', action: 'daily_check_in.program.update', entitySchema: 'identity', entityType: 'daily_checkin_programs', entityId: id, outcome: 'success', requestId, correlationId, changes: [{ fieldName: 'configuration', before: { status: before.status, reward_enabled: before.reward_enabled, points_award: before.points_award.toString(), timezone: before.timezone }, after: { status: updated.status, reward_enabled: updated.reward_enabled, points_award: updated.points_award.toString(), timezone: updated.timezone }, redactionClass: 'public' }] });
+    const window = dates({ starts_at, ends_at });
+    validateUpdatedWindow(before, window);
+    const points = points_award === undefined ? before.points_award : BigInt(points_award);
+    if ((fields.reward_enabled !== undefined || points_award !== undefined) &&
+      (fields.reward_enabled ?? before.reward_enabled) === false && points > 0n) {
+      throw new BadRequestException('Disabled rewards must use zero points');
+    }
+    if (input.status === 'active') await this.ensureSingleActive('check-in', id);
+    const updated = await this.prisma.identityDailyCheckInPrograms.update({ where: { id }, data: { ...fields, ...(points_award !== undefined ? { points_award: points } : {}), ...window } });
+    await this.audit.record({ actorUserId: actorId, actorType: 'user', action: 'daily_check_in.program.update', entitySchema: 'identity', entityType: 'daily_checkin_programs', entityId: id, outcome: 'success', requestId, correlationId, changes: [{ fieldName: 'configuration', before: { status: before.status, reward_enabled: before.reward_enabled, points_award: before.points_award.toString(), timezone: before.timezone }, after: { status: updated.status, reward_enabled: updated.reward_enabled, points_award: updated.points_award.toString(), timezone: updated.timezone }, redactionClass: 'public' }] });
     return pointsString(updated);
   }
 }

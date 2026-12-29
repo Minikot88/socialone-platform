@@ -32,3 +32,7 @@ playwright/.cache/
 reports/private/
 __pycache__/
 *.py[cod]
+/backend/.secrets/
+
+/backups/
+/data/socialone-team-security-ruff-imports.diff

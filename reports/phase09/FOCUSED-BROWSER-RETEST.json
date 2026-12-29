@@ -1,0 +1,658 @@
+{
+  "scope": "Exact historical file/title matches to passing focused synthetic Chromium tests; modified fixtures do not establish full workflow or canonical acceptance.",
+  "historicalFailed": 87,
+  "exactTitlePasses": 69,
+  "receipts": [
+    {
+      "name": "closure-all-r16.log",
+      "sha256": "29e6dd8164775b846bd2580d1249ba1513f4e8a9e2c7970fea792f2505899c9d",
+      "passedTests": 123
+    },
+    {
+      "name": "market-main.log",
+      "sha256": "8ccae4d3b11317dfe3be533342651f8fb19af57078235595b9a16210ebdf424f",
+      "passedTests": 15
+    },
+    {
+      "name": "closure-browser-integrated.log",
+      "sha256": "844416496ce54478941808edef3b997ccaec397a2e2dfdb47007a505a2059bfd",
+      "passedTests": 24
+    },
+    {
+      "name": "closure-seo-integrated.log",
+      "sha256": "aa6c8f3fc3924f7cdcbdb03582e79370215407cd2c920595cff95228630e25de",
+      "passedTests": 1
+    },
+    {
+      "name": "closure-browser-r4.log",
+      "sha256": "787650cf92efda2b01da855ed67b38b5ebd11f7f75a4180e1dae01d623d61337",
+      "passedTests": 17
+    },
+    {
+      "name": "mobile-focused-r2.log",
+      "sha256": "4cccb0bb2c52754beff1f285582329ce71840c7444980d09ac34330f0ba8cd05",
+      "passedTests": 3
+    },
+    {
+      "name": "closure-browser-r5.log",
+      "sha256": "b58aed0b5c72761b974240b0a0a74ce91c9ec36fc41431fc9368187ee536a28b",
+      "passedTests": 20
+    },
+    {
+      "name": "closure-browser-r10.log",
+      "sha256": "8e27d53211318a30edbcb3af354d8003a6520c428d4a73147c7b6b8b0a5d2af3",
+      "passedTests": 22
+    }
+  ],
+  "cases": [
+    {
+      "file": "phase09-activities.spec.ts",
+      "title": "published events link from search to detail and the selected calendar month",
+      "outcome": "NOT_RETESTED_IN_THESE_RUNS",
+      "receipt": null,
+      "testSourceSha256": null
+    },
+    {
+      "file": "phase09-admin-classifieds.spec.ts",
+      "title": "Admin Classifieds #83 keeps content visible while the mobile menu is closed and restores keyboard focus",
+      "outcome": "PASS_SAME_TITLE_SCOPED",
+      "receipt": "closure-all-r16.log",
+      "testSourceSha256": "5a8aefdc266b8466118e2d830399bb40241efaea0a142ac079675213eb693819"
+    },
+    {
+      "file": "phase09-admin-classifieds.spec.ts",
+      "title": "Admin Classifieds #83 desktop sidebar keeps the active section in view without moving page focus",
+      "outcome": "PASS_SAME_TITLE_SCOPED",
+      "receipt": "closure-all-r16.log",
+      "testSourceSha256": "5a8aefdc266b8466118e2d830399bb40241efaea0a142ac079675213eb693819"
+    },
+    {
+      "file": "phase09-admin-classifieds.spec.ts",
+      "title": "Admin Classifieds #83 shows only the scoped listing, game and seller reference after recovery",
+      "outcome": "PASS_SAME_TITLE_SCOPED",
+      "receipt": "closure-all-r16.log",
+      "testSourceSha256": "5a8aefdc266b8466118e2d830399bb40241efaea0a142ac079675213eb693819"
+    },
+    {
+      "file": "phase09-admin-financial-overview.spec.ts",
+      "title": "financial overview includes the order count and exact totals for each sales currency",
+      "outcome": "PASS_SAME_TITLE_SCOPED",
+      "receipt": "closure-all-r16.log",
+      "testSourceSha256": "f1c4dc89d27e47aaeafb2f6b5337a74be133b8b90160d925fe026b52a38ca2ec"
+    },
+    {
+      "file": "phase09-admin-financial-overview.spec.ts",
+      "title": "financial overview recovers from a temporary read failure by keyboard",
+      "outcome": "PASS_SAME_TITLE_SCOPED",
+      "receipt": "closure-all-r16.log",
+      "testSourceSha256": "f1c4dc89d27e47aaeafb2f6b5337a74be133b8b90160d925fe026b52a38ca2ec"
+    },
+    {
+      "file": "phase09-admin-gear.spec.ts",
+      "title": "Admin Gear #84 keeps linked program names readable across required widths",
+      "outcome": "PASS_SAME_TITLE_SCOPED",
+      "receipt": "closure-all-r16.log",
+      "testSourceSha256": "dd6f7ff1b6aa3892f37d0c9fd940d279a55a65c7d04e502a11b6fc92ad8bb45b"
+    },
+    {
+      "file": "phase09-admin-gear.spec.ts",
+      "title": "Admin Gear #84 shows linked categories and programs and enters only the existing draft editor",
+      "outcome": "PASS_SAME_TITLE_SCOPED",
+      "receipt": "closure-all-r16.log",
+      "testSourceSha256": "dd6f7ff1b6aa3892f37d0c9fd940d279a55a65c7d04e502a11b6fc92ad8bb45b"
+    },
+    {
+      "file": "phase09-admin-gear.spec.ts",
+      "title": "Admin Gear #84 hides the list and draft actions on authorization denial",
+      "outcome": "PASS_SAME_TITLE_SCOPED",
+      "receipt": "closure-all-r16.log",
+      "testSourceSha256": "dd6f7ff1b6aa3892f37d0c9fd940d279a55a65c7d04e502a11b6fc92ad8bb45b"
+    },
+    {
+      "file": "phase09-admin-ledger.spec.ts",
+      "title": "ledger shows the full transaction number for a finance fixture",
+      "outcome": "PASS_SAME_TITLE_SCOPED",
+      "receipt": "closure-all-r16.log",
+      "testSourceSha256": "e9a40c06735d49ddc4d7498fb1325bc04e994e7a99697348c01c772000f5e88d"
+    },
+    {
+      "file": "phase09-admin-ledger.spec.ts",
+      "title": "refund queue preserves finance read criteria and keyboard focus after a failed retry",
+      "outcome": "PASS_SAME_TITLE_SCOPED",
+      "receipt": "closure-all-r16.log",
+      "testSourceSha256": "e9a40c06735d49ddc4d7498fb1325bc04e994e7a99697348c01c772000f5e88d"
+    },
+    {
+      "file": "phase09-admin-ledger.spec.ts",
+      "title": "refund queue leaves no finance data visible to a guest or support fixture",
+      "outcome": "PASS_SAME_TITLE_SCOPED",
+      "receipt": "closure-all-r16.log",
+      "testSourceSha256": "e9a40c06735d49ddc4d7498fb1325bc04e994e7a99697348c01c772000f5e88d"
+    },
+    {
+      "file": "phase09-admin-packages.spec.ts",
+      "title": "Packages #80 hides rows when the API denies access",
+      "outcome": "PASS_SAME_TITLE_SCOPED",
+      "receipt": "closure-all-r16.log",
+      "testSourceSha256": "8129329cac38e8dab7e19c79b727bf882c730e5dd10ee233a402cf7b85855697"
+    },
+    {
+      "file": "phase09-admin-partners.spec.ts",
+      "title": "affiliate partner programs show the API channel and keep the full unpaged list on retry",
+      "outcome": "PASS_SAME_TITLE_SCOPED",
+      "receipt": "closure-all-r16.log",
+      "testSourceSha256": "34a03af1792cf06cda3ca9307106bea69f0d2820ea3551cf4d68b701bed2f32d"
+    },
+    {
+      "file": "phase09-admin-pricing.spec.ts",
+      "title": "Pricing #88 shows the authorized Nest rule fields without writes",
+      "outcome": "PASS_SAME_TITLE_SCOPED",
+      "receipt": "closure-all-r16.log",
+      "testSourceSha256": "2ae95d26d519425570b25a4a5ccb94b21cad92389b1e54d5dfe798e482699a7d"
+    },
+    {
+      "file": "phase09-admin-pricing-status.spec.ts",
+      "title": "Pricing status #88 discards an unsubmitted confirmation on navigation",
+      "outcome": "PASS_SAME_TITLE_SCOPED",
+      "receipt": "closure-all-r16.log",
+      "testSourceSha256": "fcdd29fc43d90571c474ddd7c2e29d3f21af881747b7388d7a17a20041d4e377"
+    },
+    {
+      "file": "phase09-admin-pricing-status.spec.ts",
+      "title": "Pricing status #88 keeps a pending rule locked through a round trip and resumes reconciliation",
+      "outcome": "PASS_SAME_TITLE_SCOPED",
+      "receipt": "closure-all-r16.log",
+      "testSourceSha256": "fcdd29fc43d90571c474ddd7c2e29d3f21af881747b7388d7a17a20041d4e377"
+    },
+    {
+      "file": "phase09-admin-seo-layout.spec.ts",
+      "title": "populated SEO editor keeps long titles and paths readable",
+      "outcome": "PASS_SAME_TITLE_SCOPED",
+      "receipt": "closure-all-r16.log",
+      "testSourceSha256": "d19760cf2bd659584c7253ddee19cb89278c12461df8c9c530e8f36779c783c3"
+    },
+    {
+      "file": "phase09-admin-service-approval.spec.ts",
+      "title": "service approval keeps the reviewed service name readable at all required widths",
+      "outcome": "PASS_SAME_TITLE_SCOPED",
+      "receipt": "closure-all-r16.log",
+      "testSourceSha256": "ff6b6ea643d04df9fa767bfd44405577c61dfae68c3431d38cd13589b70c7db7"
+    },
+    {
+      "file": "phase09-admin-service-approval.spec.ts",
+      "title": "service approval shows stored review results and retries a filtered read",
+      "outcome": "PASS_SAME_TITLE_SCOPED",
+      "receipt": "closure-all-r16.log",
+      "testSourceSha256": "ff6b6ea643d04df9fa767bfd44405577c61dfae68c3431d38cd13589b70c7db7"
+    },
+    {
+      "file": "phase09-admin-settings-editor.spec.ts",
+      "title": "settings editor saves a typed value against the loaded version and requires reload after a stale write",
+      "outcome": "PASS_SAME_TITLE_SCOPED",
+      "receipt": "closure-all-r16.log",
+      "testSourceSha256": "5e30069cadc5a0c833baba178b5dc27bfaaa41ca6a772990a01a5c17a75fc353"
+    },
+    {
+      "file": "phase09-admin-settings-editor.spec.ts",
+      "title": "losing Settings read access evicts the list and discards the draft before authorization returns",
+      "outcome": "PASS_SAME_TITLE_SCOPED",
+      "receipt": "closure-all-r16.log",
+      "testSourceSha256": "5e30069cadc5a0c833baba178b5dc27bfaaa41ca6a772990a01a5c17a75fc353"
+    },
+    {
+      "file": "phase09-admin-settings-editor.spec.ts",
+      "title": "settings remain readable to a read-only operator and revoke the editor on a denied save",
+      "outcome": "PASS_SAME_TITLE_SCOPED",
+      "receipt": "closure-all-r16.log",
+      "testSourceSha256": "5e30069cadc5a0c833baba178b5dc27bfaaa41ca6a772990a01a5c17a75fc353"
+    },
+    {
+      "file": "phase09-admin-social-draft.spec.ts",
+      "title": "Social admin reloads an uncertain draft save before re-entry",
+      "outcome": "PASS_SAME_TITLE_SCOPED",
+      "receipt": "closure-all-r16.log",
+      "testSourceSha256": "65233e71f95b2a016511e671f9dff3d51b6cd805b328e5e1aab06d0ebe468c35"
+    },
+    {
+      "file": "phase09-admin-users.spec.ts",
+      "title": "member status editing respects permission and supports cancel and retries",
+      "outcome": "PASS_SAME_TITLE_SCOPED",
+      "receipt": "closure-all-r16.log",
+      "testSourceSha256": "63ee079514914e3606ea29ff6d3800307d28cf7377b70303debd18df464ce6ec"
+    },
+    {
+      "file": "phase09-auth.spec.ts",
+      "title": "profile clearing and session revocation retain each form and stay owner-scoped",
+      "outcome": "PASS_SAME_TITLE_SCOPED",
+      "receipt": "closure-all-r16.log",
+      "testSourceSha256": "4416df426835342c1fb26736214d9c5c55dfa8eed1ec1bb19190c778cb44b42e"
+    },
+    {
+      "file": "phase09-auth.spec.ts",
+      "title": "favorites and device history use published products and honor cancel and retry",
+      "outcome": "PASS_SAME_TITLE_SCOPED",
+      "receipt": "closure-all-r16.log",
+      "testSourceSha256": "4416df426835342c1fb26736214d9c5c55dfa8eed1ec1bb19190c778cb44b42e"
+    },
+    {
+      "file": "phase09-coupons.spec.ts",
+      "title": "account coupons require sign-in, recover a failed load, and stay separate from public promotions",
+      "outcome": "PASS_SAME_TITLE_SCOPED",
+      "receipt": "closure-all-r16.log",
+      "testSourceSha256": "8013134b8e564d59e1c455659d95c0b50cc51c6779c5698955bb4c41d2163d75"
+    },
+    {
+      "file": "phase09-coupons.spec.ts",
+      "title": "coupon admin creates a draft, cancels editing, retains a rejected edit and retries",
+      "outcome": "PASS_SAME_TITLE_SCOPED",
+      "receipt": "closure-all-r16.log",
+      "testSourceSha256": "8013134b8e564d59e1c455659d95c0b50cc51c6779c5698955bb4c41d2163d75"
+    },
+    {
+      "file": "phase09-favorites-session.spec.ts",
+      "title": "favorites can retry a temporary failure and stop removal when the session expires",
+      "outcome": "NOT_RETESTED_IN_THESE_RUNS",
+      "receipt": null,
+      "testSourceSha256": null
+    },
+    {
+      "file": "phase09-favorites-session.spec.ts",
+      "title": "favorites sign-in after a failed initial load returns to favorites",
+      "outcome": "NOT_RETESTED_IN_THESE_RUNS",
+      "receipt": null,
+      "testSourceSha256": null
+    },
+    {
+      "file": "phase09-game-catalog.spec.ts",
+      "title": "#6 applies search, sort and mobile reset to the same published-game result set",
+      "outcome": "PASS_SAME_TITLE_SCOPED",
+      "receipt": "closure-all-r16.log",
+      "testSourceSha256": "3073bad4185771eabca4bae38cfac1a9981e31b4c338a60bd1ee12d69fc3eb3c"
+    },
+    {
+      "file": "phase09-game.spec.ts",
+      "title": "game review distinguishes an unpublished game from a retryable error",
+      "outcome": "PASS_SAME_TITLE_SCOPED",
+      "receipt": "closure-all-r16.log",
+      "testSourceSha256": "81a35ccea074ab3783da728ab6597375374f7441c78c1d880fd1e407001f8e67"
+    },
+    {
+      "file": "phase09-game.spec.ts",
+      "title": "game review keeps keyboard focus through retry and shows the exact published package",
+      "outcome": "PASS_SAME_TITLE_SCOPED",
+      "receipt": "closure-all-r16.log",
+      "testSourceSha256": "81a35ccea074ab3783da728ab6597375374f7441c78c1d880fd1e407001f8e67"
+    },
+    {
+      "file": "phase09-game.spec.ts",
+      "title": "uses game-specific server validation before reviewing the published package",
+      "outcome": "PASS_SAME_TITLE_SCOPED",
+      "receipt": "closure-all-r16.log",
+      "testSourceSha256": "81a35ccea074ab3783da728ab6597375374f7441c78c1d880fd1e407001f8e67"
+    },
+    {
+      "file": "phase09-game.spec.ts",
+      "title": "opens the published UID guide and shows real order-state fields from fixtures",
+      "outcome": "PASS_SAME_TITLE_SCOPED",
+      "receipt": "closure-all-r16.log",
+      "testSourceSha256": "81a35ccea074ab3783da728ab6597375374f7441c78c1d880fd1e407001f8e67"
+    },
+    {
+      "file": "phase09-gear-overview.spec.ts",
+      "title": "#22 recovers failed category data while retaining the catalog and uses the same server filter",
+      "outcome": "PASS_SAME_TITLE_SCOPED",
+      "receipt": "closure-all-r16.log",
+      "testSourceSha256": "1153f55a4fe74e7a909cb0499a2fa2a02629b9939bec1ec8e8c402dc8c14b26a"
+    },
+    {
+      "file": "phase09-gear-overview.spec.ts",
+      "title": "#23 presents published specs and retries the product and partner-offer reads independently",
+      "outcome": "PASS_SAME_TITLE_SCOPED",
+      "receipt": "closure-all-r16.log",
+      "testSourceSha256": "1153f55a4fe74e7a909cb0499a2fa2a02629b9939bec1ec8e8c402dc8c14b26a"
+    },
+    {
+      "file": "phase09-gear-overview.spec.ts",
+      "title": "#23 identifies an unpublished product without presenting prices or offer actions",
+      "outcome": "PASS_SAME_TITLE_SCOPED",
+      "receipt": "closure-all-r16.log",
+      "testSourceSha256": "1153f55a4fe74e7a909cb0499a2fa2a02629b9939bec1ec8e8c402dc8c14b26a"
+    },
+    {
+      "file": "phase09-gear-sort.spec.ts",
+      "title": "#22 chooses the server sort, retains filters and resets the page and catalog controls",
+      "outcome": "PASS_SAME_TITLE_SCOPED",
+      "receipt": "market-main.log",
+      "testSourceSha256": "7584f324f97c0de28a0469b1105c5ca040199a7bface7816fb670b8fb2435e54"
+    },
+    {
+      "file": "phase09-gear.spec.ts",
+      "title": "gear filters, recoverable comparison and eligible offers work together",
+      "outcome": "PASS_SAME_TITLE_SCOPED",
+      "receipt": "market-main.log",
+      "testSourceSha256": "3d409977b3668e1c89fc751a81a949832b45212b6679008fbe8c389b2d98095d"
+    },
+    {
+      "file": "phase09-legal.spec.ts",
+      "title": "legal pages display effective published policy text and keep unavailable policy out of the index",
+      "outcome": "PASS_SAME_TITLE_SCOPED",
+      "receipt": "closure-all-r16.log",
+      "testSourceSha256": "489a4fc095fef037977f70be0280568f5c791df258c5d1bf8d0449be0653f25c"
+    },
+    {
+      "file": "phase09-legal.spec.ts",
+      "title": "English legal aliases preserve locale and retry only the requested translation after a temporary failure",
+      "outcome": "PASS_SAME_TITLE_SCOPED",
+      "receipt": "closure-all-r16.log",
+      "testSourceSha256": "489a4fc095fef037977f70be0280568f5c791df258c5d1bf8d0449be0653f25c"
+    },
+    {
+      "file": "phase09-legal.spec.ts",
+      "title": "an English policy URL identifies the unchanged Thai published fallback and excludes it from indexing",
+      "outcome": "PASS_SAME_TITLE_SCOPED",
+      "receipt": "closure-all-r16.log",
+      "testSourceSha256": "489a4fc095fef037977f70be0280568f5c791df258c5d1bf8d0449be0653f25c"
+    },
+    {
+      "file": "phase09-listings.spec.ts",
+      "title": "published listing links to safe contact and the cancellable isolated report form",
+      "outcome": "PASS_SAME_TITLE_SCOPED",
+      "receipt": "market-main.log",
+      "testSourceSha256": "07fe5ea638d1fa2a223d198da1d7fa3f488018acfc68532792a3016a715bafac"
+    },
+    {
+      "file": "phase09-memberships.spec.ts",
+      "title": "published membership filters lead to comparison and recoverable plan detail",
+      "outcome": "PASS_SAME_TITLE_SCOPED",
+      "receipt": "market-main.log",
+      "testSourceSha256": "671ad78d978a3fc03d5cd09d95e2ec3e9d9f11400fa82f377c37ce82548c9f84"
+    },
+    {
+      "file": "phase09-mobile-header-focus.spec.ts",
+      "title": "mobile search and navigation close each other and search focuses the results",
+      "outcome": "PASS_SAME_TITLE_SCOPED",
+      "receipt": "closure-all-r16.log",
+      "testSourceSha256": "5939db11034307d2b1b4eb3b592885c1731725e4aa33df55914129ad892ca416"
+    },
+    {
+      "file": "phase09-mobile-header-focus.spec.ts",
+      "title": "the mobile homepage category strip reveals a focused utility link and closes on navigation",
+      "outcome": "PASS_SAME_TITLE_SCOPED",
+      "receipt": "closure-all-r16.log",
+      "testSourceSha256": "5939db11034307d2b1b4eb3b592885c1731725e4aa33df55914129ad892ca416"
+    },
+    {
+      "file": "phase09-mobile-header-focus.spec.ts",
+      "title": "activating a mobile header link moves focus to main even on the current route",
+      "outcome": "PASS_SAME_TITLE_SCOPED",
+      "receipt": "closure-all-r16.log",
+      "testSourceSha256": "5939db11034307d2b1b4eb3b592885c1731725e4aa33df55914129ad892ca416"
+    },
+    {
+      "file": "phase09-mobile-header-focus.spec.ts",
+      "title": "V49 shared mobile shortcuts match the reference and preserve navigation locale at 320 pixels",
+      "outcome": "PASS_SAME_TITLE_SCOPED",
+      "receipt": "closure-all-r16.log",
+      "testSourceSha256": "5939db11034307d2b1b4eb3b592885c1731725e4aa33df55914129ad892ca416"
+    },
+    {
+      "file": "phase09-mobile.spec.ts",
+      "title": "mobile review preserves leading zeroes and input after a failed quote",
+      "outcome": "PASS_SAME_TITLE_SCOPED",
+      "receipt": "closure-all-r16.log",
+      "testSourceSha256": "eef6887ec680d15dd96fd47b845a3b12b61ed39c022196e2477a086d7f67deef"
+    },
+    {
+      "file": "phase09-navigation.spec.ts",
+      "title": "mobile primary navigation works by keyboard and theme persists across layouts",
+      "outcome": "NOT_RETESTED_IN_THESE_RUNS",
+      "receipt": null,
+      "testSourceSha256": null
+    },
+    {
+      "file": "phase09-navigation.spec.ts",
+      "title": "the admin support menu can be expanded vertically without clipping controls at 320 pixels",
+      "outcome": "NOT_RETESTED_IN_THESE_RUNS",
+      "receipt": null,
+      "testSourceSha256": null
+    },
+    {
+      "file": "phase09-notification-session.spec.ts",
+      "title": "notification preference write expiry offers focused sign-in and stops retries",
+      "outcome": "PASS_SAME_TITLE_SCOPED",
+      "receipt": "closure-all-r16.log",
+      "testSourceSha256": "35efc5ccbf539b85e325daca4414a5e87006761d182c18eec7bcc501e1d75b76"
+    },
+    {
+      "file": "phase09-order-history-filter.spec.ts",
+      "title": "F-08 #50 failed filtered reads retry the same search and filter",
+      "outcome": "PASS_SAME_TITLE_SCOPED",
+      "receipt": "closure-all-r16.log",
+      "testSourceSha256": "0c0ab7a262cdfbd549af9162de128686180e23232ee2bba47cdb87b298d609a4"
+    },
+    {
+      "file": "phase09-order-history-filter.spec.ts",
+      "title": "F-08 #50 expired owner filter hides rows and gives an internal sign-in return",
+      "outcome": "PASS_SAME_TITLE_SCOPED",
+      "receipt": "closure-all-r16.log",
+      "testSourceSha256": "0c0ab7a262cdfbd549af9162de128686180e23232ee2bba47cdb87b298d609a4"
+    },
+    {
+      "file": "phase09-order-receipt-action.spec.ts",
+      "title": "F-08 #51 does not create a document link for missing or untrusted receipt IDs or foreign orders",
+      "outcome": "NOT_RETESTED_IN_THESE_RUNS",
+      "receipt": null,
+      "testSourceSha256": null
+    },
+    {
+      "file": "phase09-order-sign-in.spec.ts",
+      "title": "order and Social history links return to the requested protected screen after sign-in",
+      "outcome": "NOT_RETESTED_IN_THESE_RUNS",
+      "receipt": null,
+      "testSourceSha256": null
+    },
+    {
+      "file": "phase09-pages.spec.ts",
+      "title": "V49 notification inbox recovers failed writes and persists scoped read state",
+      "outcome": "PASS_SAME_TITLE_SCOPED",
+      "receipt": "closure-all-r16.log",
+      "testSourceSha256": "d728a7ee6f700dd6c739ddc308e25e8d9d80fa29bc024f103922125ea87d3faa"
+    },
+    {
+      "file": "phase09-pages.spec.ts",
+      "title": "public activity page returns real published content or an empty state",
+      "outcome": "PASS_SAME_TITLE_SCOPED",
+      "receipt": "closure-all-r16.log",
+      "testSourceSha256": "d728a7ee6f700dd6c739ddc308e25e8d9d80fa29bc024f103922125ea87d3faa"
+    },
+    {
+      "file": "phase09-pages.spec.ts",
+      "title": "protected customer and admin routes state the authentication or permission boundary",
+      "outcome": "PASS_SAME_TITLE_SCOPED",
+      "receipt": "closure-all-r16.log",
+      "testSourceSha256": "d728a7ee6f700dd6c739ddc308e25e8d9d80fa29bc024f103922125ea87d3faa"
+    },
+    {
+      "file": "phase09-pages.spec.ts",
+      "title": "desktop and mobile header navigation, theme toggle and search remain operable without horizontal overflow",
+      "outcome": "PASS_SAME_TITLE_SCOPED",
+      "receipt": "closure-all-r16.log",
+      "testSourceSha256": "d728a7ee6f700dd6c739ddc308e25e8d9d80fa29bc024f103922125ea87d3faa"
+    },
+    {
+      "file": "phase09-pages.spec.ts",
+      "title": "keyboard navigation skips the header and closes the mobile menu with focus restored",
+      "outcome": "PASS_SAME_TITLE_SCOPED",
+      "receipt": "closure-all-r16.log",
+      "testSourceSha256": "d728a7ee6f700dd6c739ddc308e25e8d9d80fa29bc024f103922125ea87d3faa"
+    },
+    {
+      "file": "phase09-prepaid.spec.ts",
+      "title": "prepaid quote uses card currency and preserves the email after an interrupted quote",
+      "outcome": "PASS_SAME_TITLE_SCOPED",
+      "receipt": "closure-all-r16.log",
+      "testSourceSha256": "93dc4fd679e8585250fb7d8a9244c42ff6186e33386505dbb81f8847b2abc010"
+    },
+    {
+      "file": "phase09-profile-actions.spec.ts",
+      "title": "F-08 #37 resets profile and preference drafts and retries the same saved data",
+      "outcome": "PASS_SAME_TITLE_SCOPED",
+      "receipt": "closure-all-r16.log",
+      "testSourceSha256": "854a190d53750fac3e2b50aac376fe709573da5c788ab6176deeec4311467fb1"
+    },
+    {
+      "file": "phase09-profile-actions.spec.ts",
+      "title": "F-08 #37 expired profile write preserves draft and ends both write forms",
+      "outcome": "PASS_SAME_TITLE_SCOPED",
+      "receipt": "closure-all-r16.log",
+      "testSourceSha256": "854a190d53750fac3e2b50aac376fe709573da5c788ab6176deeec4311467fb1"
+    },
+    {
+      "file": "phase09-profile-actions.spec.ts",
+      "title": "F-08 #37 expired preferences write preserves draft and ends both write forms",
+      "outcome": "PASS_SAME_TITLE_SCOPED",
+      "receipt": "closure-all-r16.log",
+      "testSourceSha256": "854a190d53750fac3e2b50aac376fe709573da5c788ab6176deeec4311467fb1"
+    },
+    {
+      "file": "phase09-published-content.spec.ts",
+      "title": "article and item feeds render only accepted types with appropriate metadata",
+      "outcome": "NOT_RETESTED_IN_THESE_RUNS",
+      "receipt": null,
+      "testSourceSha256": null
+    },
+    {
+      "file": "phase09-published-content.spec.ts",
+      "title": "help and contact lead to the correct protected support entry point",
+      "outcome": "NOT_RETESTED_IN_THESE_RUNS",
+      "receipt": null,
+      "testSourceSha256": null
+    },
+    {
+      "file": "phase09-qa-admin-context.spec.ts",
+      "title": "Admin #85 links a membership to its authorized catalog detail and returns to memberships",
+      "outcome": "NOT_RETESTED_IN_THESE_RUNS",
+      "receipt": null,
+      "testSourceSha256": null
+    },
+    {
+      "file": "phase09-qa-admin-orders-list.spec.ts",
+      "title": "Admin #73 retries denied reads and resets pagination atomically for search and status",
+      "outcome": "NOT_RETESTED_IN_THESE_RUNS",
+      "receipt": null,
+      "testSourceSha256": null
+    },
+    {
+      "file": "phase09-recently-viewed.spec.ts",
+      "title": "recently viewed history keeps keyboard focus through cancel and clear",
+      "outcome": "NOT_RETESTED_IN_THESE_RUNS",
+      "receipt": null,
+      "testSourceSha256": null
+    },
+    {
+      "file": "phase09-rewards.spec.ts",
+      "title": "rewards reflect feature flags, fixture attribution and daily replay protection",
+      "outcome": "PASS_SAME_TITLE_SCOPED",
+      "receipt": "closure-all-r16.log",
+      "testSourceSha256": "da1d798ca6c13d56ed800b9a49917a9f31066f55873f6f24a0670519fdf18413"
+    },
+    {
+      "file": "phase09-rewards.spec.ts",
+      "title": "rewards check-ins moves focus to sign-in when the session expires during the action",
+      "outcome": "PASS_SAME_TITLE_SCOPED",
+      "receipt": "closure-all-r16.log",
+      "testSourceSha256": "da1d798ca6c13d56ed800b9a49917a9f31066f55873f6f24a0670519fdf18413"
+    },
+    {
+      "file": "phase09-rewards.spec.ts",
+      "title": "rewards referrals/code moves focus to sign-in when the session expires during the action",
+      "outcome": "PASS_SAME_TITLE_SCOPED",
+      "receipt": "closure-all-r16.log",
+      "testSourceSha256": "da1d798ca6c13d56ed800b9a49917a9f31066f55873f6f24a0670519fdf18413"
+    },
+    {
+      "file": "phase09-rewards.spec.ts",
+      "title": "rewards referrals/attribute moves focus to sign-in when the session expires during the action",
+      "outcome": "PASS_SAME_TITLE_SCOPED",
+      "receipt": "closure-all-r16.log",
+      "testSourceSha256": "da1d798ca6c13d56ed800b9a49917a9f31066f55873f6f24a0670519fdf18413"
+    },
+    {
+      "file": "phase09-session-expired.spec.ts",
+      "title": "V49 #35 Thai session expiry keeps the requested local destination at every required layout",
+      "outcome": "PASS_SAME_TITLE_SCOPED",
+      "receipt": "closure-all-r16.log",
+      "testSourceSha256": "3f70b85706f5cdf4899e6e42b1ab7fc4e9f39880a040eaf477a619939ac9dd51"
+    },
+    {
+      "file": "phase09-session-expired.spec.ts",
+      "title": "V49 #35 English session expiry retains keyboard-localized navigation",
+      "outcome": "PASS_SAME_TITLE_SCOPED",
+      "receipt": "closure-all-r16.log",
+      "testSourceSha256": "3f70b85706f5cdf4899e6e42b1ab7fc4e9f39880a040eaf477a619939ac9dd51"
+    },
+    {
+      "file": "phase09-session-expired.spec.ts",
+      "title": "V49 #35 missing and off-site destinations fall back to the localized account",
+      "outcome": "PASS_SAME_TITLE_SCOPED",
+      "receipt": "closure-all-r16.log",
+      "testSourceSha256": "3f70b85706f5cdf4899e6e42b1ab7fc4e9f39880a040eaf477a619939ac9dd51"
+    },
+    {
+      "file": "phase09-social-history-recovery.spec.ts",
+      "title": "V49 Social history searches owned order numbers from page one and can return to published services",
+      "outcome": "PASS_SAME_TITLE_SCOPED",
+      "receipt": "closure-all-r16.log",
+      "testSourceSha256": "795500f80336d52bc5f82d74e3d334736d9e25727dea0f63e2415cef710df341"
+    },
+    {
+      "file": "phase09-social-history-recovery.spec.ts",
+      "title": "Social history can repeat the same order-number search after a failed read and hides rows when access changes",
+      "outcome": "PASS_SAME_TITLE_SCOPED",
+      "receipt": "closure-all-r16.log",
+      "testSourceSha256": "795500f80336d52bc5f82d74e3d334736d9e25727dea0f63e2415cef710df341"
+    },
+    {
+      "file": "phase09-social.spec.ts",
+      "title": "V49 Social platform selection drives actual services and shows the selected package terms",
+      "outcome": "NOT_RETESTED_IN_THESE_RUNS",
+      "receipt": null,
+      "testSourceSha256": null
+    },
+    {
+      "file": "phase09-storefront-actions.spec.ts",
+      "title": "#24 comparison retry keeps keyboard access after failure and focuses the recovered heading",
+      "outcome": "NOT_RETESTED_IN_THESE_RUNS",
+      "receipt": null,
+      "testSourceSha256": null
+    },
+    {
+      "file": "phase09-support-keyboard.spec.ts",
+      "title": "ticket session expiry preserves the draft and stops submission until sign-in",
+      "outcome": "NOT_RETESTED_IN_THESE_RUNS",
+      "receipt": null,
+      "testSourceSha256": null
+    },
+    {
+      "file": "phase09-support-keyboard.spec.ts",
+      "title": "a delayed ticket receipt leaves focus where the user moved it",
+      "outcome": "NOT_RETESTED_IN_THESE_RUNS",
+      "receipt": null,
+      "testSourceSha256": null
+    },
+    {
+      "file": "phase09-support.spec.ts",
+      "title": "customer creates and replies to an owned support ticket with recoverable errors",
+      "outcome": "NOT_RETESTED_IN_THESE_RUNS",
+      "receipt": null,
+      "testSourceSha256": null
+    },
+    {
+      "file": "phase09-wallet.spec.ts",
+      "title": "a customer can open wallet history, recover a failed page and view disabled funding",
+      "outcome": "NOT_RETESTED_IN_THESE_RUNS",
+      "receipt": null,
+      "testSourceSha256": null
+    }
+  ]
+}

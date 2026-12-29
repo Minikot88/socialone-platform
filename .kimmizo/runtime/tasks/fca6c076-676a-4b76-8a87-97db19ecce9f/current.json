@@ -1,0 +1,133 @@
+{
+  "assignments": [],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "protected",
+    "review": {
+      "accepted": true,
+      "evidence": [
+        "docs/operations/catalog-price-transaction-review.json"
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "4a1bd1eb-978b-439c-810e-e9f0b184440b",
+        "basis": "Price writes now lock the parent and commit audit and version together; review transaction ordering, rollback and publication races.",
+        "basis_sha256": "fc4ca77fcc64fcf772f79327bef155da775e33107db895dd809b31b8cf57bf80",
+        "call_number": 1,
+        "candidate_sha256": "d4b8fe9d3a4a3b136a65395766ff333d5f89e61a33ba802b8acd01d9e2067179",
+        "evidence": [
+          "docs/operations/catalog-price-transaction-review.json"
+        ],
+        "outcome": "accept",
+        "policy_version": "protected-review/1.1.0",
+        "reservation_state": "closed",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": null,
+      "target": 1,
+      "used": 1
+    },
+    "review_exhausted": false,
+    "review_policy": "protected-review/1.1.0",
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "software",
+    "assurance_level": "protected",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "solo-reviewed",
+    "fallback": null,
+    "reason": "Parent implementation with independent pricing transaction review",
+    "reason_codes": [
+      "protected-review/1.1.0"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      "D:\\git\\socialone-platform\\.local-tools\\main-catalog-price-review\\manifest.json"
+    ],
+    "review": [
+      "docs/operations/catalog-price-transaction-review.json"
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-28T16:13:03Z",
+    "mode": "solo-reviewed",
+    "revision": 6,
+    "state": "complete",
+    "updated_at": "2026-12-28T16:13:50Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "fca6c076-676a-4b76-8a87-97db19ecce9f"
+  },
+  "parent_proof": {
+    "evidence": [
+      "D:\\git\\socialone-platform\\.local-tools\\main-catalog-price-review\\manifest.json"
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "Price and audit roll back together",
+      "Parent version increments under lock"
+    ],
+    "approval_boundary": "Owner authorized local implementation only",
+    "authority_sources": [
+      "AGENTS.md",
+      "SOCIALONE_MASTER_V4.md"
+    ],
+    "constraints": [
+      "Local tests only"
+    ],
+    "goal": "Make catalog price writes and audit atomic",
+    "in_scope": [
+      "backend/src/modules/catalog/catalog.service.ts",
+      "backend/src/modules/catalog/price-transaction.spec.ts"
+    ],
+    "intent": {
+      "constraints": [
+        "Local tests only"
+      ],
+      "goal": "Make catalog price writes and audit atomic"
+    },
+    "out_of_scope": [
+      "Aiven writes",
+      "provider calls"
+    ],
+    "privacy_class": "internal",
+    "routing": {
+      "agent_role": "main",
+      "capabilities": [
+        "implementation",
+        "review"
+      ],
+      "classification": "software",
+      "risk": "high",
+      "workflow": [
+        "develop",
+        "review",
+        "test"
+      ]
+    }
+  }
+}

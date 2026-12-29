@@ -72,7 +72,7 @@ describe('WalletOperationsService reservation lifecycle', () => {
   it('returns the original capture instead of posting a duplicate capture', async () => {
     const tx = txBase();
     tx.financeLedgerTransactions.findUnique.mockResolvedValue({ id: 'reservation-id', status: 'posted', transaction_type: 'wallet_reserve', reference_type: 'wallet_reservation', reference_id: 'order-id', currency_code: 'THB', ledger_scope: 'live', fromFinanceLedgerEntriesTransactionId: [] });
-    tx.financeLedgerTransactions.findFirst.mockResolvedValueOnce({ id: 'existing-capture', transaction_type: 'wallet_capture' }).mockResolvedValueOnce(null);
+    tx.financeLedgerTransactions.findFirst.mockResolvedValueOnce(null).mockResolvedValueOnce({ id: 'existing-capture', transaction_type: 'wallet_capture' }).mockResolvedValueOnce(null);
     const { service, ledger } = serviceFor(tx);
     await expect(service.captureReservation('reservation-id')).resolves.toEqual({ ledgerTransactionId: 'existing-capture', replayed: true });
     expect(ledger.post).not.toHaveBeenCalled();
@@ -81,7 +81,7 @@ describe('WalletOperationsService reservation lifecycle', () => {
   it('blocks a terminal action that was reversed and requires reconciliation', async () => {
     const tx = txBase();
     tx.financeLedgerTransactions.findUnique.mockResolvedValue({ id: 'reservation-id', status: 'posted', transaction_type: 'wallet_reserve', reference_type: 'wallet_reservation', reference_id: 'order-id', currency_code: 'THB', ledger_scope: 'live', fromFinanceLedgerEntriesTransactionId: [] });
-    tx.financeLedgerTransactions.findFirst.mockResolvedValueOnce({ id: 'reversed-capture', transaction_type: 'wallet_capture' }).mockResolvedValueOnce({ id: 'capture-reversal' });
+    tx.financeLedgerTransactions.findFirst.mockResolvedValueOnce(null).mockResolvedValueOnce({ id: 'reversed-capture', transaction_type: 'wallet_capture' }).mockResolvedValueOnce({ id: 'capture-reversal' });
     const { service, ledger } = serviceFor(tx);
     await expect(service.captureReservation('reservation-id')).rejects.toThrow('reconciliation is required');
     expect(ledger.post).not.toHaveBeenCalled();
@@ -108,9 +108,51 @@ describe('WalletOperationsService reservation lifecycle', () => {
   it('returns the original release instead of applying it twice', async () => {
     const tx = txBase();
     tx.financeLedgerTransactions.findUnique.mockResolvedValue({ id: 'reservation-id', status: 'posted', transaction_type: 'wallet_reserve', reference_type: 'wallet_reservation', reference_id: 'order-id', currency_code: 'THB', ledger_scope: 'live', fromFinanceLedgerEntriesTransactionId: [] });
-    tx.financeLedgerTransactions.findFirst.mockResolvedValueOnce({ id: 'existing-release', transaction_type: 'wallet_release' }).mockResolvedValueOnce(null);
+    tx.financeLedgerTransactions.findFirst.mockResolvedValueOnce(null).mockResolvedValueOnce({ id: 'existing-release', transaction_type: 'wallet_release' }).mockResolvedValueOnce(null);
     const { service, ledger } = serviceFor(tx);
     await expect(service.releaseReservation('reservation-id')).resolves.toEqual({ ledgerTransactionId: 'existing-release', replayed: true });
     expect(ledger.post).not.toHaveBeenCalled();
+  });
+
+  it('does not reuse a reservation that already has a posted reversal', async () => {
+    const tx = txBase();
+    tx.financeLedgerTransactions.findFirst.mockImplementation(async ({ where }) => {
+      if (where.transaction_type === 'wallet_reserve') return { id: 'reservation-id', currency_code: 'THB' };
+      if (where.reversal_of_id === 'reservation-id' && where.status === 'posted') return { id: 'reserve-reversal' };
+      return null;
+    });
+    const { service, ledger } = serviceFor(tx);
+    await expect(service.reserveForOrder('order-id', 'wallet-id', 'order_reserve_key_0001')).rejects.toThrow('Wallet reservation was reversed; reconciliation is required');
+    expect(ledger.post).not.toHaveBeenCalled();
+    expect(tx.systemOutboxEvents.create).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ['captureReservation', 'processing', 'Wallet reservation was reversed; reconciliation is required'],
+    ['releaseReservation', 'cancelled', 'Wallet reservation reversal could not be verified; reconciliation is required'],
+  ] as const)('rejects %s of an unverified reversal even when another hold leaves enough balance', async (action, status, error) => {
+    const tx = txBase();
+    tx.financeWallets.findUnique.mockResolvedValue({ ...wallet, available_minor: 300n });
+    tx.commerceOrders.findUnique.mockResolvedValue({ status });
+    tx.financeLedgerTransactions.findUnique.mockResolvedValue({
+      id: 'reservation-id',
+      status: 'posted',
+      transaction_type: 'wallet_reserve',
+      reference_type: 'wallet_reservation',
+      reference_id: 'order-id',
+      currency_code: 'THB',
+      ledger_scope: 'live',
+      fromFinanceLedgerEntriesTransactionId: [
+        { account_id: 'wallet-account', entry_side: 'debit', amount_minor: 200n, currency_code: 'THB', relatedAccountId: { fromFinanceWalletsLedgerAccountId: { id: 'wallet-id' } } },
+        { account_id: 'reserved-account', entry_side: 'credit', amount_minor: 200n, currency_code: 'THB', relatedAccountId: { fromFinanceWalletsLedgerAccountId: null } },
+      ],
+    });
+    tx.financeLedgerTransactions.findFirst.mockImplementation(async ({ where }) =>
+      where.reversal_of_id === 'reservation-id' && where.status === 'posted' ? { id: 'reserve-reversal' } : null);
+    const { service, ledger } = serviceFor(tx);
+    await expect(service[action]('reservation-id')).rejects.toThrow(error);
+    expect(ledger.post).not.toHaveBeenCalled();
+    expect(tx.systemOutboxEvents.create).not.toHaveBeenCalled();
+    expect(tx.commerceReceipts.create).not.toHaveBeenCalled();
   });
 });

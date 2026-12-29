@@ -1,0 +1,10 @@
+{
+  "task_id": "0b50c2f8-8609-4932-a01c-e4a54cdaebe8",
+  "attempt_id": "064479d9-f86e-4679-aea4-f98ac34bbcfa",
+  "candidate_sha256": "f5613baca2e02eb873be0bd4c865584d2cec9dc6d98117e2fed4315990504d74",
+  "verdict": "ACCEPT",
+  "evidence": [
+    "Independent ACCEPT: 12 hashes match, digest-bound activity and product projections, approval filters and storage stripping verified."
+  ],
+  "verification": "Backend build, lint and 471 tests passed."
+}

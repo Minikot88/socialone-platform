@@ -1,9 +1,18 @@
 import { BadRequestException, ConflictException, Injectable, NotFoundException } from '@nestjs/common';
+import type { Prisma } from '../../generated/prisma/client.js';
 import { PrismaService } from '../../infrastructure/database/prisma.service.js';
 import { parseMinor, requestDigest, assertRefundAllowed, walletReconciliationDifferences } from './finance-domain.js';
 import { redactSensitiveText } from '../audit/audit.service.js';
+import { isTransactionWriteConflict } from './finance-transaction-conflict.js';
 
 export type PageQuery = { page?: number; pageSize?: number; q?: string };
+
+function adminFinanceSearch(query?: string) {
+  const term = query?.trim();
+  if (!term) return undefined;
+  const exactId = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/iu.test(term) ? term.toLowerCase() : undefined;
+  return { text: { contains: term.replace(/[\\%_]/gu, '\\$&'), mode: 'insensitive' as const }, exactId };
+}
 
 @Injectable()
 export class FinanceService {
@@ -65,13 +74,18 @@ export class FinanceService {
     const reason = redactSensitiveText(input.reason.trim());
     if (reason.length < 3 || reason.length > 500 || !/^[A-Za-z0-9_-]{16,128}$/u.test(input.idempotencyKey)) throw new BadRequestException('Invalid refund request');
     const digest = requestDigest({ paymentTransactionId: input.paymentTransactionId, amountMinor: input.amountMinor, reason });
+    const idempotencyWhere = { principal_type_principal_id_operation_key: { principal_type: 'user', principal_id: userId, operation: 'finance.refund.request', key: input.idempotencyKey } };
+    const findReplayRefund = (client: Pick<PrismaService, 'financeRefunds'>, id: string, keyId: string) => client.financeRefunds.findFirst({
+      where: { id, requested_by: userId, payment_transaction_id: input.paymentTransactionId, idempotency_key_id: keyId },
+      select: { id: true, amount_minor: true, currency_code: true, status: true, created_at: true },
+    });
     try {
       return await this.prisma.$transaction(async (tx) => {
-        const existing = await tx.systemIdempotencyKeys.findUnique({ where: { principal_type_principal_id_operation_key: { principal_type: 'user', principal_id: userId, operation: 'finance.refund.request', key: input.idempotencyKey } } });
+        const existing = await tx.systemIdempotencyKeys.findUnique({ where: idempotencyWhere });
         if (existing) {
           if (!Buffer.from(existing.request_digest).equals(Buffer.from(digest))) throw new ConflictException('Idempotency key was used with a different request');
           if (!existing.result_id) throw new ConflictException('Refund request is still processing');
-          const prior = await tx.financeRefunds.findUnique({ where: { id: existing.result_id }, select: { id: true, amount_minor: true, currency_code: true, status: true, created_at: true } });
+          const prior = await findReplayRefund(tx, existing.result_id, existing.id);
           if (!prior) throw new ConflictException('Previous refund result is unavailable');
           return { ...prior, amount_minor: prior.amount_minor.toString(), replayed: true };
         }
@@ -91,12 +105,12 @@ export class FinanceService {
       }, { isolationLevel: 'Serializable', maxWait: 3000, timeout: 8000 });
     } catch (error) {
       if (error instanceof ConflictException || error instanceof BadRequestException || error instanceof NotFoundException) throw error;
-      if ((error as { code?: string })?.code === 'P2002' || (error as { code?: string })?.code === 'P2034') {
-        const prior = await this.prisma.systemIdempotencyKeys.findUnique({ where: { principal_type_principal_id_operation_key: { principal_type: 'user', principal_id: userId, operation: 'finance.refund.request', key: input.idempotencyKey } } });
+      if ((error as { code?: string })?.code === 'P2002' || isTransactionWriteConflict(error)) {
+        const prior = await this.prisma.systemIdempotencyKeys.findUnique({ where: idempotencyWhere });
         if (prior) {
           if (!Buffer.from(prior.request_digest).equals(Buffer.from(digest))) throw new ConflictException('Idempotency key was used with a different request');
           if (prior.result_id) {
-            const refund = await this.prisma.financeRefunds.findUnique({ where: { id: prior.result_id }, select: { id: true, amount_minor: true, currency_code: true, status: true, created_at: true } });
+            const refund = await findReplayRefund(this.prisma, prior.result_id, prior.id);
             if (refund) return { ...refund, amount_minor: refund.amount_minor.toString(), replayed: true };
           }
         }
@@ -109,16 +123,21 @@ export class FinanceService {
   async decideRefund(actorUserId: string, refundId: string, decision: 'approved' | 'rejected', reason: string) {
     const safeReason = redactSensitiveText(reason.trim());
     if (safeReason.length < 3 || safeReason.length > 500) throw new BadRequestException('A decision reason is required');
-    return this.prisma.$transaction(async (tx) => {
-      await tx.$queryRaw`SELECT id FROM finance.refunds WHERE id = ${refundId}::uuid FOR UPDATE`;
-      const current = await tx.financeRefunds.findUnique({ where: { id: refundId }, select: { status: true } });
-      if (!current) throw new NotFoundException();
-      if (current.status !== 'requested') throw new ConflictException('Only requested refunds can be approved or rejected');
-      const updated = await tx.financeRefunds.update({ where: { id: refundId }, data: { status: decision }, select: { id: true, status: true, updated_at: true } });
-      const audit = await tx.auditEvents.create({ data: { actor_user_id: actorUserId, actor_type: 'user', action: `finance.refund.${decision}`, entity_schema: 'finance', entity_type: 'refunds', entity_id: refundId, outcome: 'success', reason: safeReason, role_snapshot: [] } });
-      await tx.auditEventChanges.create({ data: { event_id: audit.id, field_name: 'status', before_redacted: current.status, after_redacted: decision, redaction_class: 'sensitive' } });
-      return updated;
-    }, { isolationLevel: 'Serializable', maxWait: 3000, timeout: 8000 });
+    try {
+      return await this.prisma.$transaction(async (tx) => {
+        await tx.$queryRaw`SELECT id FROM finance.refunds WHERE id = ${refundId}::uuid FOR UPDATE`;
+        const current = await tx.financeRefunds.findUnique({ where: { id: refundId }, select: { status: true } });
+        if (!current) throw new NotFoundException();
+        if (current.status !== 'requested') throw new ConflictException('Only requested refunds can be approved or rejected');
+        const updated = await tx.financeRefunds.update({ where: { id: refundId }, data: { status: decision }, select: { id: true, status: true, updated_at: true } });
+        const audit = await tx.auditEvents.create({ data: { actor_user_id: actorUserId, actor_type: 'user', action: `finance.refund.${decision}`, entity_schema: 'finance', entity_type: 'refunds', entity_id: refundId, outcome: 'success', reason: safeReason, role_snapshot: [] } });
+        await tx.auditEventChanges.create({ data: { event_id: audit.id, field_name: 'status', before_redacted: current.status, after_redacted: decision, redaction_class: 'sensitive' } });
+        return updated;
+      }, { isolationLevel: 'Serializable', maxWait: 3000, timeout: 8000 });
+    } catch (error) {
+      if (isTransactionWriteConflict(error)) throw new ConflictException('Refund decision conflicted with another update; refresh the refund');
+      throw error;
+    }
   }
 
   async adminWallets(query: PageQuery) {
@@ -148,7 +167,10 @@ export class FinanceService {
       const audit = await tx.auditEvents.create({ data: { actor_user_id: actorUserId, actor_type: 'user', action: `finance.wallet.${status === 'frozen' ? 'freeze' : 'unfreeze'}`, entity_schema: 'finance', entity_type: 'wallets', entity_id: wallet.id, outcome: 'success', reason: safeReason, role_snapshot: [] } });
       await tx.auditEventChanges.create({ data: { event_id: audit.id, field_name: 'status', before_redacted: before.status, after_redacted: status, redaction_class: 'sensitive' } });
       return { ...wallet, row_version: wallet.row_version.toString() };
-    }, { isolationLevel: 'Serializable', maxWait: 3000, timeout: 8000 });
+    }, { isolationLevel: 'Serializable', maxWait: 3000, timeout: 8000 }).catch((error: unknown) => {
+      if (isTransactionWriteConflict(error)) throw new ConflictException('Wallet status conflicted with another update; refresh the wallet');
+      throw error;
+    });
   }
 
   async adminPayments(query: PageQuery) {
@@ -189,18 +211,35 @@ export class FinanceService {
 
   async adminLedger(query: PageQuery) {
     const page = query.page ?? 1; const pageSize = query.pageSize ?? 25;
+    const search = adminFinanceSearch(query.q);
+    const where: Prisma.FinanceLedgerTransactionsWhereInput = search ? {
+      OR: [
+        { transaction_number: search.text }, { transaction_type: search.text }, { status: search.text }, { currency_code: search.text },
+        ...(search.exactId ? [{ id: search.exactId }, { reference_id: search.exactId }] : []),
+      ],
+    } : {};
     const [data, total] = await Promise.all([
-      this.prisma.financeLedgerTransactions.findMany({ skip: (page - 1) * pageSize, take: pageSize, orderBy: { created_at: 'desc' }, select: { id: true, transaction_number: true, transaction_type: true, currency_code: true, ledger_scope: true, status: true, reference_type: true, reference_id: true, description: true, reversal_of_id: true, posted_at: true, created_at: true, fromFinanceLedgerEntriesTransactionId: { select: { account_id: true, entry_side: true, amount_minor: true, line_number: true } } } }),
-      this.prisma.financeLedgerTransactions.count(),
+      this.prisma.financeLedgerTransactions.findMany({ where, skip: (page - 1) * pageSize, take: pageSize, orderBy: [{ created_at: 'desc' }, { id: 'asc' }], select: { id: true, transaction_number: true, transaction_type: true, currency_code: true, ledger_scope: true, status: true, reference_type: true, reference_id: true, description: true, reversal_of_id: true, posted_at: true, created_at: true, fromFinanceLedgerEntriesTransactionId: { select: { account_id: true, entry_side: true, amount_minor: true, line_number: true } } } }),
+      this.prisma.financeLedgerTransactions.count({ where }),
     ]);
     return { data: data.map((row) => ({ ...row, fromFinanceLedgerEntriesTransactionId: row.fromFinanceLedgerEntriesTransactionId.map((line) => ({ ...line, amount_minor: line.amount_minor.toString() })) })), total, page, pageSize };
   }
 
   async adminRefunds(query: PageQuery) {
     const page = query.page ?? 1; const pageSize = query.pageSize ?? 25;
+    const search = adminFinanceSearch(query.q);
+    const where: Prisma.FinanceRefundsWhereInput = search ? {
+      OR: [
+        { status: search.text }, { currency_code: search.text },
+        ...(search.exactId ? [
+          { id: search.exactId }, { order_id: search.exactId },
+          { payment_transaction_id: search.exactId }, { requested_by: search.exactId },
+        ] : []),
+      ],
+    } : {};
     const [data, total] = await Promise.all([
-      this.prisma.financeRefunds.findMany({ skip: (page - 1) * pageSize, take: pageSize, orderBy: { created_at: 'desc' }, select: { id: true, payment_transaction_id: true, order_id: true, amount_minor: true, currency_code: true, status: true, reason: true, requested_by: true, created_at: true, completed_at: true } }),
-      this.prisma.financeRefunds.count(),
+      this.prisma.financeRefunds.findMany({ where, skip: (page - 1) * pageSize, take: pageSize, orderBy: [{ created_at: 'desc' }, { id: 'asc' }], select: { id: true, payment_transaction_id: true, order_id: true, amount_minor: true, currency_code: true, status: true, reason: true, requested_by: true, created_at: true, completed_at: true } }),
+      this.prisma.financeRefunds.count({ where }),
     ]);
     return { data: data.map((row) => ({ ...row, amount_minor: row.amount_minor.toString() })), total, page, pageSize };
   }
@@ -215,9 +254,9 @@ export class FinanceService {
   }
 
   async runInternalReconciliation(actorUserId: string, scope: 'wallet' | 'ledger' | 'payment') {
-    return this.prisma.$transaction(async (tx) => {
-      const run = await tx.financeReconciliationRuns.create({ data: { scope, status: 'running', summary: { mode: 'internal_read_only_comparison' } } });
-      try {
+    const run = await this.prisma.financeReconciliationRuns.create({ data: { scope, status: 'running', summary: { mode: 'internal_read_only_comparison' } } });
+    try {
+      return await this.prisma.$transaction(async (tx) => {
         const accounts = scope === 'wallet' || scope === 'ledger' ? await tx.financeLedgerAccounts.findMany({ select: { id: true, currency_code: true, ledger_scope: true, normal_side: true, status: true, fromFinanceWalletsLedgerAccountId: { select: { id: true, user_id: true, balance_minor: true, available_minor: true, currency_code: true, ledger_scope: true, status: true } } } }) : [];
         const grouped = scope === 'wallet' || scope === 'ledger' ? await tx.financeLedgerEntries.groupBy({ by: ['account_id', 'entry_side'], where: { relatedTransactionId: { status: 'posted' } }, _sum: { amount_minor: true } }) : [];
         const reserveRows = scope === 'wallet' ? await tx.$queryRaw<Array<{ wallet_id: string; reserved_minor: bigint }>>`SELECT w.id AS wallet_id, COALESCE(SUM(e.amount_minor), 0)::bigint AS reserved_minor FROM finance.wallets w JOIN finance.ledger_entries e ON e.account_id = w.ledger_account_id JOIN finance.ledger_transactions reserve ON reserve.id = e.transaction_id LEFT JOIN finance.ledger_transactions terminal ON terminal.reference_type = 'wallet_reservation_action' AND terminal.reference_id = reserve.id AND terminal.transaction_type IN ('wallet_capture','wallet_release') AND terminal.status = 'posted' LEFT JOIN finance.ledger_transactions terminal_reversal ON terminal_reversal.reversal_of_id = terminal.id AND terminal_reversal.status = 'posted' LEFT JOIN finance.ledger_transactions reserve_reversal ON reserve_reversal.reversal_of_id = reserve.id AND reserve_reversal.status = 'posted' WHERE reserve.transaction_type = 'wallet_reserve' AND reserve.status = 'posted' AND e.entry_side = 'debit' AND reserve_reversal.id IS NULL AND (terminal.id IS NULL OR terminal_reversal.id IS NOT NULL) GROUP BY w.id` : [];
@@ -264,11 +303,15 @@ export class FinanceService {
         const finished = await tx.financeReconciliationRuns.update({ where: { id: run.id }, data: { status: 'completed', finished_at: new Date(), summary: { mode: 'internal_read_only_comparison', checked_accounts: accounts.length, payments_checked: paymentsChecked, refunds_checked: refundsChecked, discrepancies: discrepancies.length, auto_adjusted: false } }, select: { id: true, scope: true, status: true, started_at: true, finished_at: true, summary: true } });
         await tx.auditEvents.create({ data: { actor_user_id: actorUserId, actor_type: 'user', action: 'finance.reconciliation.run', entity_schema: 'finance', entity_type: 'reconciliation_runs', entity_id: run.id, outcome: 'success', reason: `scope=${scope}; discrepancies=${discrepancies.length}; auto_adjusted=false`, role_snapshot: [] } });
         return finished;
-      } catch (error) {
-        await tx.financeReconciliationRuns.update({ where: { id: run.id }, data: { status: 'failed', finished_at: new Date(), summary: { mode: 'internal_read_only_comparison', error: 'reconciliation_failed' } } });
-        throw error;
-      }
-    }, { isolationLevel: 'RepeatableRead', maxWait: 3000, timeout: 15000 });
+      }, { isolationLevel: 'RepeatableRead', maxWait: 3000, timeout: 15000 });
+    } catch (error) {
+      // The comparison transaction has rolled back or its commit outcome is unknown.
+      await this.prisma.financeReconciliationRuns.updateMany({
+        where: { id: run.id, status: 'running' },
+        data: { status: 'failed', finished_at: new Date(), summary: { mode: 'internal_read_only_comparison', error: 'reconciliation_failed' } },
+      }).catch(() => undefined);
+      throw error;
+    }
   }
 
   async reconciliationItems(runId: string, query: PageQuery) {

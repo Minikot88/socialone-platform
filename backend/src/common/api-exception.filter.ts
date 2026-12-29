@@ -1,4 +1,5 @@
 import { Catch, HttpException, type ArgumentsHost, type ExceptionFilter } from '@nestjs/common';
+import { ZodError } from 'zod';
 
 type RequestContext = { requestId?: string; correlationId?: string; log: { error: (data: object, message: string) => void } };
 type ReplyContext = { status: (code: number) => { send: (body: unknown) => void } };
@@ -9,7 +10,7 @@ export class ApiExceptionFilter implements ExceptionFilter {
     const http = host.switchToHttp();
     const request = http.getRequest<RequestContext>();
     const reply = http.getResponse<ReplyContext>();
-    const status = exception instanceof HttpException ? exception.getStatus() : 500;
+    const status = exception instanceof HttpException ? exception.getStatus() : exception instanceof ZodError ? 400 : 500;
     const safeMessages: Record<number, { code: string; message: string }> = {
       400: { code: 'VALIDATION_FAILED', message: 'Request validation failed' },
       401: { code: 'AUTHENTICATION_REQUIRED', message: 'Authentication required' },

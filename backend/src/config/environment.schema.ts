@@ -25,6 +25,13 @@ export const environmentSchema = z.object({
   DATABASE_POOL_MAX: z.coerce.number().int().min(1).max(5).default(3),
   DATABASE_CONNECTION_TIMEOUT_MS: z.coerce.number().int().min(1000).max(30000).default(5000),
   DATABASE_QUERY_TIMEOUT_MS: z.coerce.number().int().min(1000).max(60000).default(10000),
+  REDIS_URL: optionalString,
+  CATALOG_SYNC_CONTROL_ENABLED: z.enum(['true', 'false']).default('false').transform((value) => value === 'true'),
+  WORKER_SCHEDULED_READS_ENABLED: z.enum(['true', 'false']).default('false').transform((value) => value === 'true'),
+  WORKER_SCHEDULED_READS_PREFIX: z.string().regex(/^socialone-[a-z0-9-]{1,64}$/u).default('socialone-local-worker'),
+  WORKER_LOCAL_HEALTH_INTERVAL_SECONDS: z.coerce.number().int().min(60).max(86_400).default(300),
+  WORKER_REXZY_BALANCE_ENABLED: z.enum(['true', 'false']).default('false').transform((value) => value === 'true'),
+  WORKER_REXZY_BALANCE_INTERVAL_SECONDS: z.coerce.number().int().min(3600).max(86_400).default(21_600),
   API_RATE_LIMIT_MAX: z.coerce.number().int().min(1).max(10000).default(120),
   API_RATE_LIMIT_WINDOW_MS: z.coerce.number().int().min(1000).max(3600000).default(60000),
   SMTP_HOST: optionalString,
@@ -49,6 +56,9 @@ export const environmentSchema = z.object({
   AUTH_GOOGLE_ENABLED: z.enum(['true', 'false']).default('false').transform((value) => value === 'true'),
   AUTH_FACEBOOK_ENABLED: z.enum(['true', 'false']).default('false').transform((value) => value === 'true'),
   LIVE_PURCHASE_ENABLED: z.enum(['true', 'false']).default('false').transform((value) => value === 'true'),
+  CATALOG_PRICING_SCOPE_V2_ENABLED: z.enum(['true', 'false']).default('false').transform((value) => value === 'true'),
+  CATALOG_PRICE_POLICY_APPROVED: z.enum(['true', 'false']).default('false').transform((value) => value === 'true'),
+  CATALOG_DISTRIBUTION_RIGHTS_ENABLED: z.enum(['true', 'false']).default('false').transform((value) => value === 'true'),
   REXZY_API_BASE_URL: optionalHttpsUrl('rexzy.app', '/api/v1').default('https://rexzy.app/api/v1'),
   REXZY_API_KEY: optionalString,
   REXZY_API_ENABLED: z.enum(['true', 'false']).default('false').transform((value) => value === 'true'),
@@ -91,6 +101,11 @@ export const environmentSchema = z.object({
   if (environment.REXZY_API_ENABLED && !environment.REXZY_API_KEY) context.addIssue({ code: 'custom', path: ['REXZY_API_KEY'], message: 'Rexzy read API cannot be enabled without a local API key' });
   if (environment.REXZY_API_ENABLED && !environment.REXZY_PROXY_ENABLED) context.addIssue({ code: 'custom', path: ['REXZY_PROXY_ENABLED'], message: 'Rexzy API requires the approved static-egress proxy; direct fallback is disabled' });
   if (environment.REXZY_PROXY_ENABLED && !environment.REXZY_PROXY_URL) context.addIssue({ code: 'custom', path: ['REXZY_PROXY_URL'], message: 'Rexzy proxy URL is required when proxy transport is enabled' });
+  if (environment.WORKER_REXZY_BALANCE_ENABLED &&
+    (!environment.WORKER_SCHEDULED_READS_ENABLED || environment.NODE_ENV === 'production' ||
+      !environment.REXZY_API_ENABLED || !environment.REXZY_REGISTERED_IP)) {
+    context.addIssue({ code: 'custom', path: ['WORKER_REXZY_BALANCE_ENABLED'], message: 'Scheduled Rexzy balance requires the local worker and Rexzy read configuration with a registered egress IP' });
+  }
   if (environment.ADS4U_API_ENABLED && !environment.ADS4U_API_KEY) context.addIssue({ code: 'custom', path: ['ADS4U_API_KEY'], message: 'ADS4U read API cannot be enabled without a local API key' });
   if (environment.BYSHOP_API_ENABLED && !environment.BYSHOP_APIKEY) context.addIssue({ code: 'custom', path: ['BYSHOP_APIKEY'], message: 'BYShop read API cannot be enabled without a local API key' });
   if (environment.LIVE_PURCHASE_ENABLED) context.addIssue({ code: 'custom', path: ['LIVE_PURCHASE_ENABLED'], message: 'Live provider purchases are disabled in this development phase' });

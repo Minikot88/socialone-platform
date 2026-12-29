@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatMinorUnits } from './money'
+import { formatConfiguredMinorUnits, formatMinorUnits } from './money'
 
 describe('formatMinorUnits', () => {
   it('formats THB minor units without floating-point conversion', () => {
@@ -10,5 +10,17 @@ describe('formatMinorUnits', () => {
   it('preserves negative values and rejects invalid input safely', () => {
     expect(formatMinorUnits('-125', 'THB')).toBe('-฿1.25')
     expect(formatMinorUnits('not-money', 'THB')).toBe('—')
+  })
+
+  it('uses the currency minor-unit precision for zero- and three-decimal currencies', () => {
+    expect(formatMinorUnits('123', 'JPY', 'en-US')).toBe('¥123')
+    expect(formatMinorUnits('1234', 'KWD', 'en-US')).toContain('1.234')
+  })
+
+  it('uses configured precision even when it differs from the currency default', () => {
+    expect(formatConfiguredMinorUnits('1234', 'THB', { THB: 3 }, 'en-US')).toContain('1.234')
+    expect(formatConfiguredMinorUnits('1234', 'THB', {})).toBe('1234 THB (minor units)')
+    expect(formatConfiguredMinorUnits('bad', 'THB', {})).toBe('—')
+    expect(formatConfiguredMinorUnits('1234', 'THB', { THB: 5 })).toBe('—')
   })
 })

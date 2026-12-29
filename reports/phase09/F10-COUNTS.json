@@ -1,0 +1,9 @@
+{
+  "screens": 110,
+  "distinctPageSources": 78,
+  "staticCandidates": 839,
+  "retainedEvidenceCases": 80,
+  "screensWithRetainedEvidence": 43,
+  "screenSpecSha256": "0cc5a6cdeb98f27d8338281ad43320aae9359f56332d5f029549d86202d29be3",
+  "evidenceSha256": "dbccf736a8c3a305556ec458f4477f2fc8fdf0bb7ca8c45de0e91b96ab72845c"
+}

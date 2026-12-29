@@ -1,11 +1,15 @@
-import { ApiTags } from '@nestjs/swagger';
+import { digitalVariantUpdateOpenApi } from '../catalog/domain-variant.openapi.js';
+import { ApiBody, ApiCreatedResponse, ApiParam, ApiTags } from '@nestjs/swagger';
 import { Body, Controller, Delete, Get, Param, Patch, Post, Query, Req, UseGuards } from '@nestjs/common';
 import { z } from 'zod';
+import { utcDateTimeOpenApi } from '../../common/openapi-datetime.js';
 import { SessionAuthGuard } from '../auth/session-auth.guard.js';
 import { PermissionGuard } from '../access-control/permission.guard.js';
 import { RequirePermissions } from '../access-control/permission.decorator.js';
 import { CatalogService } from '../catalog/catalog.service.js';
-import { DigitalService, type DigitalType } from './digital.service.js';
+import { configuredInputOpenApi, inputValidationResultOpenApi } from '../catalog/input-validation.js';
+import { digitalPriceCurrencyPattern, DigitalService, type DigitalType } from './digital.service.js';
+import { affiliateOfferCreateBody, affiliateOfferStatusBody, affiliateOfferUpdateBody, affiliateProgramCreateBody, affiliateProgramUpdateBody } from './affiliate-openapi.js';
 
 type RequestWithUser = { user: { id: string }; requestId?: string; correlationId?: string };
 const digitalType = (value: string) => z.enum(['membership', 'mobile', 'prepaid']).parse(value) as DigitalType;
@@ -34,8 +38,22 @@ export class DigitalController {
   @Get('prepaid/cards/:id/availability') prepaidAvailability(@Param('id') id: string) { return this.service.availability('prepaid', id); }
 
   @Get('variants/:id/input-requirements') inputRequirements(@Param('id') id: string) { return this.service.inputRequirementsForAny(id); }
-  @Post('variants/:id/input-validation') validateInput(@Param('id') id: string, @Body() body: unknown) { return this.service.validateInputForAny(id, body); }
-  @Post('variants/:id/price-preview') pricePreview(@Param('id') id: string, @Body() body: unknown) { return this.service.pricePreviewForAny(id, body); }
+  @Post('variants/:id/input-validation')
+  @ApiParam({ name: 'id', schema: { type: 'string', format: 'uuid' } })
+  @ApiBody({ required: true, schema: configuredInputOpenApi })
+  @ApiCreatedResponse({ schema: inputValidationResultOpenApi })
+  validateInput(@Param('id') id: string, @Body() body: unknown) { return this.service.validateInputForAny(id, body); }
+  @Post('variants/:id/price-preview')
+  @ApiParam({ name: 'id', schema: { type: 'string', format: 'uuid' } })
+  @ApiBody({ required: true, schema: {
+    type: 'object', additionalProperties: false, required: ['currency_code'],
+    properties: { currency_code: { type: 'string', pattern: digitalPriceCurrencyPattern.source } },
+  } })
+  @ApiCreatedResponse({ schema: {
+    type: 'object', required: ['currency_code', 'retail_minor'],
+    properties: { currency_code: { type: 'string' }, retail_minor: { type: 'string' } },
+  } })
+  pricePreview(@Param('id') id: string, @Body() body: unknown) { return this.service.pricePreviewForAny(id, body); }
   @Get('affiliate-offers') affiliateOffers(@Query() query: unknown) { return this.service.affiliateOffers(query); }
 
   @Get('admin/:type/products') @UseGuards(SessionAuthGuard, PermissionGuard) @RequirePermissions('catalog.manage')
@@ -55,6 +73,7 @@ export class DigitalController {
   @Post('admin/:type/products/:id/variants') @UseGuards(SessionAuthGuard, PermissionGuard) @RequirePermissions('catalog.manage')
   createVariant(@Req() req: RequestWithUser, @Param('type') type: string, @Param('id') id: string, @Body() body: unknown) { return this.service.createVariant(digitalType(type), id, body, req.user.id, req.requestId, req.correlationId); }
   @Patch('admin/:type/variants/:id') @UseGuards(SessionAuthGuard, PermissionGuard) @RequirePermissions('catalog.manage')
+  @ApiBody({ required: true, schema: digitalVariantUpdateOpenApi })
   updateVariant(@Req() req: RequestWithUser, @Param('type') type: string, @Param('id') id: string, @Body() body: unknown) { return this.service.updateVariant(digitalType(type), id, body, req.user.id, req.requestId, req.correlationId); }
   @Post('admin/:type/variants/:id/prices') @UseGuards(SessionAuthGuard, PermissionGuard) @RequirePermissions('catalog.pricing.manage')
   setPrice(@Req() req: RequestWithUser, @Param('type') type: string, @Param('id') id: string, @Body() body: unknown) { return this.service.setPrice(digitalType(type), id, body, req.user.id, req.requestId, req.correlationId); }
@@ -74,6 +93,17 @@ export class DigitalController {
   @Get('admin/variants/:id/inventory-movements') @UseGuards(SessionAuthGuard, PermissionGuard) @RequirePermissions('catalog.inventory.manage')
   inventoryMovements(@Param('id') id: string, @Query('page') page?: string, @Query('pageSize') pageSize?: string) { return this.service.inventoryMovements(id, page ? Number(page) : 1, pageSize ? Number(pageSize) : 25); }
   @Post('admin/variants/:id/stock/import') @UseGuards(SessionAuthGuard, PermissionGuard) @RequirePermissions('catalog.inventory.manage')
+  @ApiBody({ required: true, schema: {
+    type: 'object', additionalProperties: false, required: ['codes'],
+    properties: {
+      codes: {
+        type: 'array', minItems: 1, maxItems: 100,
+        items: { type: 'string', minLength: 1, maxLength: 512, writeOnly: true,
+          pattern: '^(?=[\\s\\S]{1,512}(?![\\s\\S]))[^\\u0000-\\u001f\\u007f\\s](?:[^\\u0000-\\u001f\\u007f]*[^\\u0000-\\u001f\\u007f\\s])?(?![\\s\\S])' },
+      },
+      expires_at: utcDateTimeOpenApi,
+    },
+  } })
   importDigitalStock(@Req() req: RequestWithUser, @Param('id') id: string, @Body() body: unknown) { return this.service.importStock(id, body, req.user.id, req.requestId, req.correlationId); }
   @Patch('admin/stock/:inventoryItemId') @UseGuards(SessionAuthGuard, PermissionGuard) @RequirePermissions('catalog.inventory.manage')
   updateDigitalStock(@Req() req: RequestWithUser, @Param('inventoryItemId') id: string, @Body() body: unknown) { return this.service.updateStockState(id, body, req.user.id, req.requestId, req.correlationId); }
@@ -83,13 +113,18 @@ export class DigitalController {
   @Get('admin/affiliate-offers') @UseGuards(SessionAuthGuard, PermissionGuard) @RequirePermissions('catalog.manage')
   adminAffiliateOffers(@Query() query: unknown) { return this.service.adminAffiliateOffers(query); }
   @Post('admin/affiliate-programs') @UseGuards(SessionAuthGuard, PermissionGuard) @RequirePermissions('catalog.manage')
+  @ApiBody({ required: true, schema: affiliateProgramCreateBody })
   createAffiliateProgram(@Req() req: RequestWithUser, @Body() body: unknown) { return this.service.createAffiliateProgram(body, req.user.id, req.requestId, req.correlationId); }
   @Patch('admin/affiliate-programs/:id') @UseGuards(SessionAuthGuard, PermissionGuard) @RequirePermissions('catalog.manage')
+  @ApiBody({ required: true, schema: affiliateProgramUpdateBody })
   updateAffiliateProgram(@Req() req: RequestWithUser, @Param('id') id: string, @Body() body: unknown) { return this.service.updateAffiliateProgram(id, body, req.user.id, req.requestId, req.correlationId); }
   @Post('admin/affiliate-offers') @UseGuards(SessionAuthGuard, PermissionGuard) @RequirePermissions('catalog.manage')
+  @ApiBody({ required: true, schema: affiliateOfferCreateBody })
   createAffiliateOffer(@Req() req: RequestWithUser, @Body() body: unknown) { return this.service.createAffiliateOffer(body, req.user.id, req.requestId, req.correlationId); }
   @Patch('admin/affiliate-offers/:id') @UseGuards(SessionAuthGuard, PermissionGuard) @RequirePermissions('catalog.manage')
+  @ApiBody({ required: true, schema: affiliateOfferUpdateBody })
   updateAffiliateOffer(@Req() req: RequestWithUser, @Param('id') id: string, @Body() body: unknown) { return this.service.updateAffiliateOffer(id, body, req.user.id, req.requestId, req.correlationId); }
   @Patch('admin/affiliate-offers/:id/status') @UseGuards(SessionAuthGuard, PermissionGuard) @RequirePermissions('catalog.manage')
+  @ApiBody({ required: true, schema: affiliateOfferStatusBody })
   affiliateOfferStatus(@Req() req: RequestWithUser, @Param('id') id: string, @Body() body: { status: 'draft' | 'active' | 'inactive' }) { return this.service.setAffiliateOfferStatus(id, z.object({ status: z.enum(['draft', 'active', 'inactive']) }).parse(body).status, req.user.id, req.requestId, req.correlationId); }
 }

@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { v49Viewports } from "./v49-viewports";
 
 test.describe.configure({ timeout: 3_600_000 });
 
@@ -24,7 +25,7 @@ const userScreens: Array<[number, string]> = [
   [18, "/marketplace/accounts"],
   [19, `/marketplace/accounts/${nil}`],
   [20, `/marketplace/accounts/${nil}/contact`],
-  [21, `/marketplace/accounts/${nil}`],
+  [21, `/marketplace/accounts/${nil}/report`],
   [22, "/marketplace/gear"],
   [23, `/marketplace/gear/${nil}`],
   [24, "/marketplace/gear/compare"],
@@ -45,7 +46,7 @@ const userScreens: Array<[number, string]> = [
   [39, "/recently-viewed"],
   [40, "/notifications"],
   [41, "/loyalty"],
-  [42, "/coupons"],
+  [42, "/account/coupons"],
   [43, "/referral"],
   [44, "/check-in"],
   [45, "/wallet"],
@@ -132,26 +133,6 @@ test("all 110 canonical V49 screen IDs resolve to an implemented surface", async
   expect(userScreens).toHaveLength(77);
   expect(adminScreens).toHaveLength(33);
 });
-
-const v49Viewports = [
-  [320, 720],
-  [360, 800],
-  [390, 844],
-  [430, 932],
-  [640, 900],
-  [641, 900],
-  [768, 1024],
-  [820, 1024],
-  [844, 390],
-  [960, 720],
-  [961, 720],
-  [1024, 768],
-  [1180, 820],
-  [1181, 820],
-  [1440, 900],
-  [1920, 1080],
-  [2560, 1440],
-] as const;
 
 async function setTheme(
   page: import("@playwright/test").Page,
@@ -287,15 +268,34 @@ async function auditVisualScreens(
               "";
             return !name.trim();
           }).length;
-          const outOfBounds = actionable.filter((element) => {
+          const measured = actionable.map((element) => {
             const rect = element.getBoundingClientRect();
+            const rail = element.closest<HTMLElement>('.main-nav, .mobile-store-nav, .featured-game-rail');
+            if (!rail || !['auto', 'scroll'].includes(getComputedStyle(rail).overflowX) || rail.scrollWidth <= rail.clientWidth) {
+              return { element, rect, clippedInScrollArea: false };
+            }
+            const left = rail.getBoundingClientRect().left + rail.clientLeft;
+            const right = left + rail.clientWidth;
+            if (rect.left >= left - 1 && rect.right <= right + 1) {
+              return { element, rect, clippedInScrollArea: false };
+            }
+
+            const initialScroll = rail.scrollLeft;
+            // A scrollable rail still has to expose each complete control in its viewport.
+            const shift = rect.left < left ? rect.left - left : rect.right - right;
+            rail.scrollTo({ left: initialScroll + shift, behavior: 'instant' });
+            const revealed = element.getBoundingClientRect();
+            rail.scrollTo({ left: initialScroll, behavior: 'instant' });
+            return { element, rect: revealed, clippedInScrollArea: revealed.left < left - 1 || revealed.right > right + 1 };
+          });
+          const outOfBounds = measured.filter(({ rect }) => {
             return (
               rect.width > 0 &&
               (rect.left < -1 || rect.right > window.innerWidth + 1)
             );
           }).length;
-          const clipped = actionable.filter((element) => {
-            const rect = element.getBoundingClientRect();
+          const clipped = measured.filter(({ element, rect, clippedInScrollArea }) => {
+            if (clippedInScrollArea) return true;
             for (
               let ancestor = element.parentElement;
               ancestor;
@@ -330,7 +330,7 @@ async function auditVisualScreens(
           );
         if (layout.clipped)
           failures.push(
-            `${activeScreen} ${theme} ${width}x${height}: ${layout.clipped} controls clipped by an overflow-hidden ancestor`,
+            `${activeScreen} ${theme} ${width}x${height}: ${layout.clipped} controls clipped by a containing region`,
           );
       }
     }
@@ -353,5 +353,22 @@ for (let start = 0; start < allVisualScreens.length; start += 8) {
   const last = screens.at(-1)?.[0] ?? first;
   test(`visual and semantic matrix screens ${first}–${last}`, async ({ page, context }) => {
     await auditVisualScreens({ page, context }, screens);
+  });
+  test(`theme persistence screens ${first}–${last}`, async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const root = page.locator('html');
+    const toggle = page.getByRole('button', { name: 'สลับธีม' });
+    let savedTheme: 'light' | 'dark' | undefined;
+    for (const [screenId, path] of screens) {
+      await navigate(page, path);
+      await expect(toggle, `screen #${screenId} theme switch`).toBeEnabled();
+      if (savedTheme) await expect(root, `screen #${screenId} saved theme`).toHaveClass(new RegExp(`\\b${savedTheme}\\b`));
+      savedTheme = (await toggle.getAttribute('aria-pressed')) === 'true' ? 'light' : 'dark';
+      await toggle.click();
+      await expect(root, `screen #${screenId} selected theme`).toHaveClass(new RegExp(`\\b${savedTheme}\\b`));
+      await page.reload({ waitUntil: 'domcontentloaded' });
+      await expect(toggle).toHaveAttribute('aria-pressed', String(savedTheme === 'dark'));
+      await expect(root, `screen #${screenId} restored theme`).toHaveClass(new RegExp(`\\b${savedTheme}\\b`));
+    }
   });
 }

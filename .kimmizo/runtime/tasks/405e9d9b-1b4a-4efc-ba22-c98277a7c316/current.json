@@ -1,0 +1,133 @@
+{
+  "assignments": [],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "protected",
+    "review": {
+      "accepted": true,
+      "evidence": [
+        "docs/operations/catalog-product-update-review.json"
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "bcc7a492-7c17-4a7f-845f-36948ec7155c",
+        "basis": "Published product edits previously bypassed readiness revalidation; transaction now locks, rechecks and audits the updated product.",
+        "basis_sha256": "7053781f0d8a33d285ebed67a33980472d16d6f7cf2299831a7ba99ee0e5fd6f",
+        "call_number": 1,
+        "candidate_sha256": "80e310a2694771ee38b9258c2b56bad5f58ca3024817e534962eea943d7e48da",
+        "evidence": [
+          "docs/operations/catalog-product-update-review.json"
+        ],
+        "outcome": "accept",
+        "policy_version": "protected-review/1.1.0",
+        "reservation_state": "closed",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": null,
+      "target": 1,
+      "used": 1
+    },
+    "review_exhausted": false,
+    "review_policy": "protected-review/1.1.0",
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "software",
+    "assurance_level": "protected",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "solo-reviewed",
+    "fallback": null,
+    "reason": "Independent publication gate review",
+    "reason_codes": [
+      "protected-review/1.1.0"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      "D:\\git\\socialone-platform\\.local-tools\\main-product-update-review\\manifest.json"
+    ],
+    "review": [
+      "docs/operations/catalog-product-update-review.json"
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-28T16:21:39Z",
+    "mode": "solo-reviewed",
+    "revision": 6,
+    "state": "complete",
+    "updated_at": "2026-12-28T16:22:10Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "405e9d9b-1b4a-4efc-ba22-c98277a7c316"
+  },
+  "parent_proof": {
+    "evidence": [
+      "D:\\git\\socialone-platform\\.local-tools\\main-product-update-review\\manifest.json"
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "Published edits preserve readiness",
+      "Failed audit or readiness rolls back"
+    ],
+    "approval_boundary": "Owner authorized local implementation only",
+    "authority_sources": [
+      "AGENTS.md",
+      "SOCIALONE_MASTER_V4.md"
+    ],
+    "constraints": [
+      "Local tests only"
+    ],
+    "goal": "Revalidate published product edits",
+    "in_scope": [
+      "backend/src/modules/catalog/catalog.service.ts",
+      "backend/src/modules/catalog/product-update-transaction.spec.ts"
+    ],
+    "intent": {
+      "constraints": [
+        "Local tests only"
+      ],
+      "goal": "Revalidate published product edits"
+    },
+    "out_of_scope": [
+      "Aiven writes",
+      "provider calls"
+    ],
+    "privacy_class": "internal",
+    "routing": {
+      "agent_role": "main",
+      "capabilities": [
+        "implementation",
+        "review"
+      ],
+      "classification": "software",
+      "risk": "high",
+      "workflow": [
+        "develop",
+        "review",
+        "test"
+      ]
+    }
+  }
+}

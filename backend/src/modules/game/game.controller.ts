@@ -1,9 +1,12 @@
-import { ApiTags } from '@nestjs/swagger';
+import { gamePackageUpdateOpenApi } from '../catalog/domain-variant.openapi.js';
+import { ApiBody, ApiCreatedResponse, ApiParam, ApiTags } from '@nestjs/swagger';
 import { Body, Controller, Delete, Get, Param, Patch, Post, Query, Req, UseGuards } from '@nestjs/common';
 import { SessionAuthGuard } from '../auth/session-auth.guard.js';
 import { PermissionGuard } from '../access-control/permission.guard.js';
 import { RequirePermissions } from '../access-control/permission.decorator.js';
+import { configuredInputOpenApi, inputValidationResultOpenApi } from '../catalog/input-validation.js';
 import { GameService } from './game.service.js';
+import { createProviderMappingOpenApi, updateProviderMappingStatusOpenApi } from '../integration/provider-mapping.openapi.js';
 
 type RequestWithUser = { user: { id: string }; requestId?: string; correlationId?: string };
 
@@ -21,7 +24,12 @@ export class GameController {
   @Get(':id/packages/:variantId') packageDetail(@Param('id') id: string, @Param('variantId') variantId: string) { return this.service.packageDetail(id, variantId); }
   @Get(':id/packages/:variantId/input-requirements') inputRequirements(@Param('id') id: string, @Param('variantId') variantId: string) { return this.service.packageInputRequirements(id, variantId); }
   @Get(':id/packages/:variantId/availability') packageAvailability(@Param('id') id: string, @Param('variantId') variantId: string) { return this.service.packageAvailability(id, variantId); }
-  @Post(':id/packages/:variantId/input-validation') validateInput(@Param('id') id: string, @Param('variantId') variantId: string, @Body() body: unknown) { return this.service.validatePackageInput(id, variantId, body); }
+  @Post(':id/packages/:variantId/input-validation')
+  @ApiParam({ name: 'id', schema: { type: 'string', format: 'uuid' } })
+  @ApiParam({ name: 'variantId', schema: { type: 'string', format: 'uuid' } })
+  @ApiBody({ required: true, schema: configuredInputOpenApi })
+  @ApiCreatedResponse({ schema: inputValidationResultOpenApi })
+  validateInput(@Param('id') id: string, @Param('variantId') variantId: string, @Body() body: unknown) { return this.service.validatePackageInput(id, variantId, body); }
   @Post(':id/servers/validate') validateServer(@Param('id') id: string, @Body() body: unknown) { return this.service.validateServerBody(id, body); }
 
   @Post() @UseGuards(SessionAuthGuard, PermissionGuard) @RequirePermissions('catalog.manage')
@@ -49,15 +57,18 @@ export class GameController {
   createPackage(@Req() req: RequestWithUser, @Param('id') id: string, @Body() body: unknown) { return this.service.createPackage(id, body, req.user.id, req.requestId, req.correlationId); }
 
   @Patch('packages/:variantId') @UseGuards(SessionAuthGuard, PermissionGuard) @RequirePermissions('catalog.manage')
+  @ApiBody({ required: true, schema: gamePackageUpdateOpenApi })
   updatePackage(@Req() req: RequestWithUser, @Param('variantId') id: string, @Body() body: unknown) { return this.service.updatePackage(id, body, req.user.id, req.requestId, req.correlationId); }
 
   @Get('admin/packages/:variantId/provider-readiness') @UseGuards(SessionAuthGuard, PermissionGuard) @RequirePermissions('catalog.manage')
   providerReadiness(@Param('variantId') id: string) { return this.service.providerReadiness(id); }
 
   @Post('packages/:variantId/provider-mappings') @UseGuards(SessionAuthGuard, PermissionGuard) @RequirePermissions('catalog.manage')
+  @ApiBody({ required: true, schema: createProviderMappingOpenApi })
   createProviderMapping(@Req() req: RequestWithUser, @Param('variantId') id: string, @Body() body: unknown) { return this.service.createProviderMapping(id, body, req.user.id, req.requestId, req.correlationId); }
 
   @Patch('provider-mappings/:mappingId/status') @UseGuards(SessionAuthGuard, PermissionGuard) @RequirePermissions('catalog.manage')
+  @ApiBody({ required: true, schema: updateProviderMappingStatusOpenApi })
   updateProviderMapping(@Req() req: RequestWithUser, @Param('mappingId') id: string, @Body() body: unknown) { return this.service.updateProviderMapping(id, body, req.user.id, req.requestId, req.correlationId); }
 
   @Post('packages/:variantId/prices') @UseGuards(SessionAuthGuard, PermissionGuard) @RequirePermissions('catalog.pricing.manage')

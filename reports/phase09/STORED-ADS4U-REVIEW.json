@@ -1,0 +1,66 @@
+{
+  "scope": "Local stored ADS4U draft staging and pending social mapping review; no provider calls, price or publication",
+  "base": "b8e9736",
+  "files": [
+    {
+      "path": "backend/src/modules/integration/integration-admin.service.ts",
+      "sha256": "f4fd864aade3f3bc502481def99bee499b09d8e6a1fcee42940b9a92262b4b7a"
+    },
+    {
+      "path": "backend/src/modules/integration/provider-category-normalization.ts",
+      "sha256": "79df2c78add2102aa82245bf17460a0b313241859c4826e14f786d0fe75c6afc"
+    },
+    {
+      "path": "backend/src/modules/social/social.controller.ts",
+      "sha256": "94435fcd1963637e3cf5ae9041627350259036bd8f7ff562b36a0acfe50d3ea5"
+    },
+    {
+      "path": "backend/src/modules/social/social.service.ts",
+      "sha256": "f6a86c855246c70be51994823fbec19e9da0050a535e5acc873c3e32f4679ebd"
+    },
+    {
+      "path": "backend/src/modules/social/stored-ads4u-draft.ts",
+      "sha256": "5fd058a0b7632563334491d5ef54642a7e50460b3166442e5dcdc31e56491e65"
+    },
+    {
+      "path": "backend/src/modules/social/stored-ads4u-draft.spec.ts",
+      "sha256": "f24b13fefc16be44dcbc98bf822f14989d0737c4c6e26b8dec92e18ce04a8267"
+    },
+    {
+      "path": "backend/src/modules/social/stored-mapping-review.ts",
+      "sha256": "604d39cf3c9e8e3fa9c1b4469b904cdc91e1e64dba2c45d3c894d094d1a4c792"
+    },
+    {
+      "path": "backend/src/modules/social/stored-mapping-review.spec.ts",
+      "sha256": "157958b9d503186555a41d6e5e2be4c4ceab53800f7968d01d5683dcfa08e7ec"
+    },
+    {
+      "path": "frontend/app/components/StoredAds4uDraftForm.vue",
+      "sha256": "d6b5b2e3ca7f409a3350b2da3514257be6d45aca18212c5c84280cfedbda44b7"
+    },
+    {
+      "path": "frontend/app/components/StoredAds4uDraftForm.spec.ts",
+      "sha256": "04ace6b1f6958688986d78cf7f626ba8df959930a51f405161be7ded2003986f"
+    },
+    {
+      "path": "frontend/app/components/StoredSocialMappingReview.vue",
+      "sha256": "183c0406d3840e929ac97960ce05925d76876593cd6d88dec3a512a99997e4e5"
+    },
+    {
+      "path": "frontend/app/pages/admin/provider-products.vue",
+      "sha256": "ba64f6052e6ea43467b5fec9fdb31825d0e6c4d574ab666f9e0333b1ec5cb034"
+    },
+    {
+      "path": "docs/api/API_CONTRACTS.md",
+      "sha256": "b3eba0336897290d5affd103f34f86e61ab5f68a4c95fc32a1a4fd043fe5edf2"
+    },
+    {
+      "path": "backend/scripts/check-stored-ads4u-fixture.mjs",
+      "sha256": "9ba94440e0788db850d01d2929d0b8634b1e607879a8abc6b2882bbba9d1c2c8"
+    }
+  ],
+  "evidence": [
+    "Full backend and frontend Vitest, TypeScript and scoped ESLint",
+    "Isolated PostgreSQL 17 migration replay and synthetic staging/review concurrency and audit rollback"
+  ]
+}

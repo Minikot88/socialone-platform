@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';
 import { Ads4uReadClient } from './ads4u-read-client.js';
 import { ByshopReadClient, hasByshopStock } from './byshop-read-client.js';
+import { IntegrationAdminService } from './integration-admin.service.js';
 import { ADS4U_OPERATION_CONTRACTS, BYSHOP_ENDPOINT_CONTRACTS, LEGACY_PROVIDER_POLICY, providerJson, ProviderReadError, PROVIDER_ROUTING, REXZY_ENDPOINT_CONTRACTS } from './provider-contracts.js';
 import { RexzyReadClient } from './rexzy-read-client.js';
 
@@ -66,6 +67,31 @@ describe('provider read-only clients', () => {
     expect(sleep).toHaveBeenCalledWith(2000);
   });
 
+  it('cancels a scheduled balance request without retrying after its caller aborts', async () => {
+    const abort = new AbortController();
+    const request = vi.fn(async (_url: URL, init: RequestInit) => {
+      abort.abort();
+      init.signal?.throwIfAborted();
+      throw new Error('The transport did not receive the caller cancellation');
+    });
+    const client = new RexzyReadClient(config({ REXZY_API_ENABLED: true, REXZY_API_KEY: 'fixture' }), request);
+    await expect(client.balance('game-topup', abort.signal)).rejects.toMatchObject({ name: 'AbortError' });
+    expect(request).toHaveBeenCalledOnce();
+    expect(request.mock.calls[0]?.[1].signal?.aborted).toBe(true);
+  });
+
+  it('skips a cancelled balance waiting behind another read', async () => {
+    const abort = new AbortController();
+    const request = vi.fn(async () => response({ success: true, data: { balance: '0', currency: 'THB' } }));
+    const client = new RexzyReadClient(config({ REXZY_API_ENABLED: true, REXZY_API_KEY: 'fixture' }), request);
+    const first = client.balance('game-topup');
+    const queued = client.balance('game-topup', abort.signal);
+    abort.abort();
+    await expect(queued).rejects.toBe(abort.signal.reason);
+    await expect(first).resolves.toEqual({ balance: '0', currency: 'THB' });
+    expect(request).toHaveBeenCalledOnce();
+  });
+
   it('does not retry invalid client responses or retry-after values outside the configured bound', async () => {
     const clientError = vi.fn().mockResolvedValue(new Response('bad request', { status: 400 }));
     await expect(providerJson(clientError, new URL('https://rexzy.app/api/v1/game-topup/products'), { method: 'GET' }, (body) => body, { maxAttempts: 3 })).rejects.toMatchObject({ code: 'http_error' });
@@ -75,6 +101,56 @@ describe('provider read-only clients', () => {
     await expect(providerJson(limited, new URL('https://rexzy.app/api/v1/game-topup/products'), { method: 'GET' }, (body) => body, { maxAttempts: 3, maxDelayMs: 1000, sleep })).rejects.toMatchObject({ code: 'rate_limited' });
     expect(limited).toHaveBeenCalledTimes(1);
     expect(sleep).not.toHaveBeenCalled();
+  });
+
+  it('stops a persistent upstream outage at the retry limit and omits provider payloads', async () => {
+    const request = vi.fn(async () => new Response(JSON.stringify({ message: 'fixture-private-provider-message' }), { status: 503 }));
+    const sleep = vi.fn().mockResolvedValue(undefined);
+    await expect(providerJson(request, new URL('https://rexzy.app/api/v1/game-topup/products'), { method: 'GET' }, (value) => value, {
+      timeoutMs: 250, maxAttempts: 3, baseDelayMs: 100, maxDelayMs: 120, random: () => 0, sleep,
+    })).rejects.toMatchObject({ code: 'upstream_unavailable', message: 'Provider read request unavailable' });
+    expect(request).toHaveBeenCalledTimes(3);
+    expect(sleep.mock.calls).toEqual([[50], [60]]);
+  });
+
+  it('returns a coded admin error without forwarding provider bodies, headers or transport details', async () => {
+    const request = vi.fn(async (url: URL) => {
+      const privateMarker = 'fixture-private-provider-marker';
+      if (url.hostname === 'ads4u.co') throw new Error(privateMarker);
+      return new Response(JSON.stringify({ error: { code: 'INVALID_API_KEY', message: privateMarker } }), {
+        status: 401, headers: { 'x-request-id': privateMarker },
+      });
+    });
+    vi.stubGlobal('fetch', request);
+    try {
+      const service = new IntegrationAdminService({} as never, config({
+        REXZY_API_ENABLED: true,
+        REXZY_API_KEY: 'fixture',
+        REXZY_API_BASE_URL: 'https://rexzy.app/api/v1',
+        ADS4U_API_ENABLED: true,
+        ADS4U_API_KEY: 'fixture',
+        ADS4U_API_BASE_URL: 'https://ads4u.co/api/v2',
+        BYSHOP_API_ENABLED: true,
+        BYSHOP_APIKEY: 'fixture',
+        BYSHOP_API_BASE_URL: 'https://byshop.me/api',
+      }));
+      await expect(service.liveBalance('rexzy')).rejects.toMatchObject({
+        message: 'Provider read is unavailable (proxy_unavailable)',
+        response: { statusCode: 503, message: 'Provider read is unavailable (proxy_unavailable)' },
+      });
+      expect(request).not.toHaveBeenCalled();
+      await expect(service.liveBalance('ads4u')).rejects.toMatchObject({
+        message: 'Provider read is unavailable (network_failure)',
+        response: { statusCode: 503, message: 'Provider read is unavailable (network_failure)' },
+      });
+      await expect(service.liveBalance('byshop')).rejects.toMatchObject({
+        message: 'Provider read is unavailable (credential_invalid)',
+        response: { statusCode: 503, message: 'Provider read is unavailable (credential_invalid)' },
+      });
+      expect(request).toHaveBeenCalledTimes(2);
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 
   it('does not call ADS4U without explicit commercial API-use approval', async () => {
@@ -132,6 +208,12 @@ describe('provider read-only clients', () => {
     expect(client).not.toHaveProperty('report');
     expect(client).not.toHaveProperty('activateLicense');
     expect(request.mock.calls.every(([url]) => (url as URL).protocol === 'https:' && (url as URL).hostname === 'byshop.me')).toBe(true);
+  });
+
+  it('keeps a numeric BYShop balance exact until it is exposed as a decimal string', async () => {
+    const request = vi.fn().mockResolvedValue(new Response('{"status":"success","money":9007199254740993.25}'));
+    const client = new ByshopReadClient(config({ BYSHOP_API_ENABLED: true, BYSHOP_APIKEY: 'fixture' }), request);
+    await expect(client.balance()).resolves.toMatchObject({ money: '9007199254740993.25' });
   });
 
   it.each(['https://byshop.me:8443/api', 'https://byshop.me/api?override=1'])('rejects an unapproved BYShop base %s', (baseUrl) => {

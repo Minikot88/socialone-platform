@@ -19,4 +19,11 @@ describe('catalog dynamic input validation', () => {
   it('rejects unsafe configured patterns before evaluating customer input', () => {
     expect(validateConfiguredInput([{ field_key: 'x', value_type: 'text', required: true, validation: { pattern: '(a+)+$' } }], { x: 'aaaa' }).errors.x).toBe('Invalid configured validation rule');
   });
+  it.each(['integer', 'decimal'])('enforces stored %s bounds on numeric inputs', value_type => {
+    const field = [{ field_key: 'amount', value_type, required: true, validation: { min: 2, max: 10 } }];
+    expect(validateConfiguredInput(field, { amount: 2 }).valid).toBe(true);
+    expect(validateConfiguredInput(field, { amount: 10 }).valid).toBe(true);
+    expect(validateConfiguredInput(field, { amount: 1 }).errors.amount).toBe('Value is below the minimum');
+    expect(validateConfiguredInput(field, { amount: 11 }).errors.amount).toBe('Value is above the maximum');
+  });
 });

@@ -14,7 +14,9 @@ export function referralCodeFrom(value: unknown): string | undefined {
 
 export function checkInAllowed(value: unknown): boolean {
   const root = record(value)
-  return root?.canCheckIn === true || root?.can_check_in === true || (root?.available === true && !record(root?.today))
+  if (root?.available === false || record(root?.today)) return false
+  const allowed = root?.canCheckIn ?? root?.can_check_in
+  return typeof allowed === 'boolean' ? allowed : root?.available === true
 }
 
 export function legalText(value: unknown): string {

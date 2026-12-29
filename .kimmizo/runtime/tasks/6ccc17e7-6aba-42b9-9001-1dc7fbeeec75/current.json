@@ -1,0 +1,152 @@
+{
+  "assignments": [],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "protected",
+    "review": {
+      "accepted": true,
+      "evidence": [
+        ".local-tools/phase09-category-review/review-r1.json",
+        ".local-tools/phase09-category-review/review-r2.json"
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "2b5ca86b-496a-4e56-a6cc-847f712ac0f0",
+        "basis": "New guarded draft category assignment and legacy link/unlink locking.",
+        "basis_sha256": "ba6b741046c39dfa599aa4aa3de01c43f8dadb2497889e2ad71e87b3a1380ac5",
+        "call_number": 1,
+        "candidate_sha256": "ba6b741046c39dfa599aa4aa3de01c43f8dadb2497889e2ad71e87b3a1380ac5",
+        "evidence": [
+          ".local-tools/phase09-category-review/review-r1.json"
+        ],
+        "outcome": "fix-first",
+        "policy_version": "protected-review/1.1.0",
+        "reservation_state": "closed",
+        "state": "closed"
+      },
+      {
+        "attempt_id": "0cbe655d-101a-40f7-8ff1-bd2b868d253f",
+        "basis": "Audit now records category identity and before/after on both transitions.",
+        "basis_sha256": "8a3595e15490d10b7df02b4a236f69e618feddd0ac222306ebf1da00a462872f",
+        "call_number": 2,
+        "candidate_sha256": "8a3595e15490d10b7df02b4a236f69e618feddd0ac222306ebf1da00a462872f",
+        "evidence": [
+          ".local-tools/phase09-category-review/review-r2.json"
+        ],
+        "outcome": "accept",
+        "policy_version": "protected-review/1.1.0",
+        "reservation_state": "closed",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": null,
+      "target": 1,
+      "used": 2
+    },
+    "review_exhausted": false,
+    "review_policy": "protected-review/1.1.0",
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "software",
+    "assurance_level": "protected",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "solo-reviewed",
+    "fallback": null,
+    "reason": "Protected catalog category mutation review",
+    "reason_codes": [
+      "protected-review/1.1.0"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      ".local-tools/phase09-category-review/manifest.json",
+      "Targeted tests, typecheck and lint passed",
+      ".local-tools/phase09-category-review/manifest-r2.json",
+      "10 targeted tests and scoped lint passed"
+    ],
+    "review": [
+      ".local-tools/phase09-category-review/review-r1.json",
+      ".local-tools/phase09-category-review/review-r2.json"
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-28T08:14:33Z",
+    "mode": "solo-reviewed",
+    "revision": 10,
+    "state": "complete",
+    "updated_at": "2026-12-28T08:17:35Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "6ccc17e7-6aba-42b9-9001-1dc7fbeeec75"
+  },
+  "parent_proof": {
+    "evidence": [
+      ".local-tools/phase09-category-review/manifest-r2.json",
+      "10 targeted tests and scoped lint passed"
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "Draft-only versioned category writes and transactional audit"
+    ],
+    "approval_boundary": "Local source review only",
+    "authority_sources": [
+      "AGENTS.md",
+      "SOCIALONE_MASTER_V4.md"
+    ],
+    "constraints": [
+      "Synthetic tests only"
+    ],
+    "goal": "Review draft category assignment",
+    "in_scope": [
+      "backend/src/modules/catalog/catalog.controller.ts",
+      "backend/src/modules/catalog/catalog.service.ts",
+      "backend/src/modules/catalog/draft-category.spec.ts",
+      "docs/api/API_CONTRACTS.md"
+    ],
+    "intent": {
+      "constraints": [
+        "Synthetic tests only"
+      ],
+      "goal": "Review draft category assignment"
+    },
+    "out_of_scope": [
+      "Live database writes"
+    ],
+    "privacy_class": "internal",
+    "routing": {
+      "agent_role": "implementation_coordinator",
+      "capabilities": [
+        "security",
+        "catalog"
+      ],
+      "classification": "software_engineering",
+      "risk": "data_integrity",
+      "workflow": [
+        "verify",
+        "review"
+      ]
+    }
+  }
+}

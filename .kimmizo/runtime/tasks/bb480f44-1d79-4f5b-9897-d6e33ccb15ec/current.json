@@ -1,0 +1,180 @@
+{
+  "assignments": [],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "protected",
+    "review": {
+      "accepted": true,
+      "evidence": [
+        "Independent review: reject mapped source server-side and propagate authorization denial to parent preview.",
+        "Independent review: legacy mapping creation must share the source lock with staging.",
+        "Independent reviewer ACCEPT: all 17 hashes match; shared ADS4U source lock, transaction audit, PostgreSQL race and denial handling verified."
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "7d5843df-e1ef-4184-9384-0880124d5022",
+        "basis": "New database writes and review controls require independent authorization and transaction verification.",
+        "basis_sha256": "9306523a7a59405e3bd995b85671ea02fd212527885e2816717d803d70c30f7f",
+        "call_number": 1,
+        "candidate_sha256": "9306523a7a59405e3bd995b85671ea02fd212527885e2816717d803d70c30f7f",
+        "evidence": [
+          "Independent review: reject mapped source server-side and propagate authorization denial to parent preview."
+        ],
+        "outcome": "fix-first",
+        "policy_version": "protected-review/1.1.0",
+        "reservation_state": "closed",
+        "state": "closed"
+      },
+      {
+        "attempt_id": "7d7a3d8b-df76-4352-b076-7a8d6d499213",
+        "basis": "R2 adds transactional existing-source mapping guard and clears the entire preview on child authorization denial; new PostgreSQL and UI regressions.",
+        "basis_sha256": "92e8f02d00eb39a775fe3ac6eb63d9eef2bea471423310064049abcb2065342d",
+        "call_number": 2,
+        "candidate_sha256": "92e8f02d00eb39a775fe3ac6eb63d9eef2bea471423310064049abcb2065342d",
+        "evidence": [
+          "Independent review: legacy mapping creation must share the source lock with staging."
+        ],
+        "outcome": "fix-first",
+        "policy_version": "protected-review/1.1.0",
+        "reservation_state": "closed",
+        "state": "closed"
+      },
+      {
+        "attempt_id": "5480ae5f-9453-4c2d-afe9-d68c5c811e79",
+        "basis": "R3 locks the same provider source in all three domain mapping writers and tests concurrent legacy mapping versus staging in PostgreSQL.",
+        "basis_sha256": "2a9f9e92697e2df7c0584b99732cca0d2648ac8c57d5215e79751c593f5ee105",
+        "call_number": 3,
+        "candidate_sha256": "2a9f9e92697e2df7c0584b99732cca0d2648ac8c57d5215e79751c593f5ee105",
+        "evidence": [
+          "Independent reviewer ACCEPT: all 17 hashes match; shared ADS4U source lock, transaction audit, PostgreSQL race and denial handling verified."
+        ],
+        "outcome": "accept",
+        "policy_version": "protected-review/1.1.0",
+        "reservation_state": "closed",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": null,
+      "target": 1,
+      "used": 3
+    },
+    "review_exhausted": false,
+    "review_policy": "protected-review/1.1.0",
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "software",
+    "assurance_level": "protected",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "solo-reviewed",
+    "fallback": null,
+    "reason": "Stored catalog staging and mapping decisions affect publication safety",
+    "reason_codes": [
+      "protected-review/1.1.0"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      "reports/phase09/STORED-ADS4U-REVIEW.json",
+      "reports/phase09/STORED-ADS4U-REVIEW-R2.json",
+      "reports/phase09/STORED-ADS4U-REVIEW-R3.json"
+    ],
+    "review": [
+      "Independent review: reject mapped source server-side and propagate authorization denial to parent preview.",
+      "Independent review: legacy mapping creation must share the source lock with staging.",
+      "Independent reviewer ACCEPT: all 17 hashes match; shared ADS4U source lock, transaction audit, PostgreSQL race and denial handling verified."
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-28T08:51:45Z",
+    "mode": "solo-reviewed",
+    "revision": 14,
+    "state": "complete",
+    "updated_at": "2026-12-28T09:06:33Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "bb480f44-1d79-4f5b-9897-d6e33ccb15ec"
+  },
+  "parent_proof": {
+    "evidence": [
+      "reports/phase09/STORED-ADS4U-REVIEW-R3.json"
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "Verify permissions, source identity, atomic staging and review, inactive defaults, concurrency and audit rollback"
+    ],
+    "approval_boundary": "Local source review only",
+    "authority_sources": [
+      "AGENTS.md",
+      "SOCIALONE_MASTER_V4.md",
+      "reports/phase09/STORED-ADS4U-REVIEW.json"
+    ],
+    "constraints": [
+      "Local synthetic tests only; no external mutations"
+    ],
+    "goal": "Review stored ADS4U draft staging and pending social mapping decisions",
+    "in_scope": [
+      "backend/src/modules/integration/integration-admin.service.ts",
+      "backend/src/modules/integration/provider-category-normalization.ts",
+      "backend/src/modules/social/social.controller.ts",
+      "backend/src/modules/social/social.service.ts",
+      "backend/src/modules/social/stored-ads4u-draft.ts",
+      "backend/src/modules/social/stored-ads4u-draft.spec.ts",
+      "backend/src/modules/social/stored-mapping-review.ts",
+      "backend/src/modules/social/stored-mapping-review.spec.ts",
+      "frontend/app/components/StoredAds4uDraftForm.vue",
+      "frontend/app/components/StoredAds4uDraftForm.spec.ts",
+      "frontend/app/components/StoredSocialMappingReview.vue",
+      "frontend/app/pages/admin/provider-products.vue",
+      "docs/api/API_CONTRACTS.md",
+      "backend/scripts/check-stored-ads4u-fixture.mjs"
+    ],
+    "intent": {
+      "constraints": [
+        "Local synthetic tests only; no external mutations"
+      ],
+      "goal": "Review stored ADS4U draft staging and pending social mapping decisions"
+    },
+    "out_of_scope": [
+      "Aiven writes",
+      "Provider calls",
+      "Publication and price activation"
+    ],
+    "privacy_class": "internal",
+    "routing": {
+      "agent_role": "implementation_coordinator",
+      "capabilities": [
+        "database",
+        "security",
+        "catalog"
+      ],
+      "classification": "software_engineering",
+      "risk": "database_pricing",
+      "workflow": [
+        "verify",
+        "review"
+      ]
+    }
+  }
+}

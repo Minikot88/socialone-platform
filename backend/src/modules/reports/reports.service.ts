@@ -65,8 +65,21 @@ export class ReportsService {
         const [data, total] = await Promise.all([this.prisma.supportTickets.findMany({ where, skip, take: pageSize, orderBy: { created_at: query.sort ?? 'desc' }, select: { id: true, status: true, priority: true, created_at: true, closed_at: true } }), this.prisma.supportTickets.count({ where })]); return { data, total, page, pageSize };
       }
       case 'audit': {
-        const where = { created_at: range, ...(query.q ? { action: { contains: query.q, mode: 'insensitive' as const } } : {}) };
-        const [data, total] = await Promise.all([this.prisma.auditEvents.findMany({ where, skip, take: pageSize, orderBy: { created_at: query.sort ?? 'desc' }, select: { id: true, actor_type: true, action: true, entity_schema: true, entity_type: true, outcome: true, created_at: true } }), this.prisma.auditEvents.count({ where })]); return { data, total, page, pageSize };
+        const action = query.q?.trim().replace(/[\\%_]/gu, '\\$&');
+        const where: Prisma.AuditEventsWhereInput = {
+          created_at: range,
+          ...(query.status ? { outcome: query.status } : {}),
+          ...(action ? { action: { contains: action, mode: 'insensitive' } } : {}),
+        };
+        const [data, total] = await Promise.all([
+          this.prisma.auditEvents.findMany({
+            where, skip, take: pageSize,
+            orderBy: [{ created_at: query.sort ?? 'desc' }, { id: 'asc' }],
+            select: { id: true, actor_type: true, action: true, entity_schema: true, entity_type: true, outcome: true, created_at: true },
+          }),
+          this.prisma.auditEvents.count({ where }),
+        ]);
+        return { data, total, page, pageSize };
       }
     }
   }
@@ -76,9 +89,14 @@ export class ReportsService {
     const rows = 'data' in result && Array.isArray(result.data) ? result.data as Array<Record<string, unknown>> : [];
     const headers = [...new Set(rows.flatMap((row) => Object.keys(row)))];
     const csv = [headers.join(','), ...rows.map((row) => headers.map((header) => this.csvCell(row[header])).join(','))].join('\r\n');
-    await this.prisma.auditExportEvents.create({ data: { actor_user_id: actorId, scope, reason: `report_export:${scope};from=${query.from};to=${query.to}`, row_count: BigInt(rows.length), outcome: 'success' } });
+    await this.prisma.auditExportEvents.create({ data: { actor_user_id: actorId, scope, reason: `report_export:${scope};from=${query.from};to=${query.to}`, row_count: BigInt(rows.length), outcome: 'completed' } });
     return csv;
   }
 
-  private csvCell(value: unknown) { let text = value instanceof Date ? value.toISOString() : value === null || value === undefined ? '' : String(value); if (/^[=+@\t\r]/u.test(text)) text = `'${text}`; return `"${text.replaceAll('"', '""')}"`; }
+  private csvCell(value: unknown) {
+    let text = value instanceof Date ? value.toISOString() : value === null || value === undefined ? '' : String(value);
+    const negativeNumber = /^-\d+(?:\.\d+)?$/u.test(text);
+    if (/^[\t\r\n]/u.test(text) || (!negativeNumber && /^\s*[=+@＝＋－＠-]/u.test(text))) text = "'" + text;
+    return '"' + text.replaceAll('"', '""') + '"';
+  }
 }

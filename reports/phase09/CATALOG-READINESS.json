@@ -1,0 +1,116 @@
+{
+  "checkedUtc": "2026-12-28T03:36:47.856Z",
+  "readOnly": true,
+  "results": [
+    {
+      "provider": "rexzy",
+      "observed_at": "2026-12-28T03:36:43.626Z",
+      "source": "stored_read_only",
+      "provider_products": 73,
+      "provider_product_states": {
+        "staged": 73
+      },
+      "last_complete_snapshot": {
+        "finished_at": "2026-12-25T04:19:21.336Z",
+        "items_seen": 73
+      },
+      "provider_variants": 869,
+      "provider_variant_availability": {
+        "available": 863,
+        "unavailable": 6
+      },
+      "provider_price_records": [
+        {
+          "currency_code": "THB",
+          "pricing_basis": "provider_package_total",
+          "count": 863
+        }
+      ],
+      "mappings": 863,
+      "verified_compatible_mappings": 0,
+      "active_verified_mappings": 0,
+      "mapped_canonical_products": 67,
+      "public_mapped_products": 0,
+      "active_canonical_variants": 0,
+      "priced_canonical_variants": 0,
+      "public_priced_active_variants": 0,
+      "blockers": [
+        "MAPPING_REVIEW_REQUIRED",
+        "PUBLICATION_OR_MARKET_APPROVAL_REQUIRED",
+        "NO_ACTIVE_CANONICAL_VARIANTS",
+        "NO_EFFECTIVE_RETAIL_PRICES"
+      ],
+      "data_written": false
+    },
+    {
+      "provider": "ads4u",
+      "observed_at": "2026-12-28T03:36:45.17Z",
+      "source": "stored_read_only",
+      "provider_products": 4494,
+      "provider_product_states": {
+        "staged": 4488,
+        "unavailable": 6
+      },
+      "last_complete_snapshot": {
+        "finished_at": "2026-12-25T04:43:26.789Z",
+        "items_seen": 4488
+      },
+      "provider_variants": 0,
+      "provider_variant_availability": {},
+      "provider_price_records": [],
+      "mappings": 0,
+      "verified_compatible_mappings": 0,
+      "active_verified_mappings": 0,
+      "mapped_canonical_products": 0,
+      "public_mapped_products": 0,
+      "active_canonical_variants": 0,
+      "priced_canonical_variants": 0,
+      "public_priced_active_variants": 0,
+      "blockers": [
+        "NO_STORED_PROVIDER_VARIANTS",
+        "NO_CANONICAL_MAPPINGS"
+      ],
+      "data_written": false
+    },
+    {
+      "provider": "byshop",
+      "observed_at": "2026-12-28T03:36:46.692Z",
+      "source": "stored_read_only",
+      "provider_products": 42,
+      "provider_product_states": {
+        "staged": 42
+      },
+      "last_complete_snapshot": {
+        "finished_at": "2026-12-26T07:46:29.472Z",
+        "items_seen": 42
+      },
+      "provider_variants": 42,
+      "provider_variant_availability": {
+        "available": 22,
+        "unavailable": 20
+      },
+      "provider_price_records": [
+        {
+          "currency_code": "THB",
+          "pricing_basis": "provider_reseller_total",
+          "count": 41
+        }
+      ],
+      "mappings": 42,
+      "verified_compatible_mappings": 0,
+      "active_verified_mappings": 0,
+      "mapped_canonical_products": 42,
+      "public_mapped_products": 0,
+      "active_canonical_variants": 0,
+      "priced_canonical_variants": 0,
+      "public_priced_active_variants": 0,
+      "blockers": [
+        "MAPPING_REVIEW_REQUIRED",
+        "PUBLICATION_OR_MARKET_APPROVAL_REQUIRED",
+        "NO_ACTIVE_CANONICAL_VARIANTS",
+        "NO_EFFECTIVE_RETAIL_PRICES"
+      ],
+      "data_written": false
+    }
+  ]
+}

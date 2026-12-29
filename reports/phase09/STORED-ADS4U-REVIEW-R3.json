@@ -1,0 +1,80 @@
+{
+  "scope": "Local stored ADS4U draft staging and pending social mapping review; no provider calls, price or publication; R2 blocks existing mappings and clears parent preview on denial; R3 serializes legacy ADS4U mapping creation with staging",
+  "base": "b8e9736",
+  "files": [
+    {
+      "path": "backend/src/modules/integration/integration-admin.service.ts",
+      "sha256": "f4fd864aade3f3bc502481def99bee499b09d8e6a1fcee42940b9a92262b4b7a"
+    },
+    {
+      "path": "backend/src/modules/integration/provider-category-normalization.ts",
+      "sha256": "79df2c78add2102aa82245bf17460a0b313241859c4826e14f786d0fe75c6afc"
+    },
+    {
+      "path": "backend/src/modules/social/social.controller.ts",
+      "sha256": "94435fcd1963637e3cf5ae9041627350259036bd8f7ff562b36a0acfe50d3ea5"
+    },
+    {
+      "path": "backend/src/modules/social/social.service.ts",
+      "sha256": "1fea06a3e952f1c8766cf4b4e82a8b74952e5e57858d113bb072f99dcee26a18"
+    },
+    {
+      "path": "backend/src/modules/social/stored-ads4u-draft.ts",
+      "sha256": "f7ddf9e193c940e328c1d010b6d6bdc4f5b5bdd79aecaad673d8b093097ab2cb"
+    },
+    {
+      "path": "backend/src/modules/social/stored-ads4u-draft.spec.ts",
+      "sha256": "4685ee0fd36b7af9dab419fabc6adc2052f6043cf30b8c5b592036947965bf18"
+    },
+    {
+      "path": "backend/src/modules/social/stored-mapping-review.ts",
+      "sha256": "604d39cf3c9e8e3fa9c1b4469b904cdc91e1e64dba2c45d3c894d094d1a4c792"
+    },
+    {
+      "path": "backend/src/modules/social/stored-mapping-review.spec.ts",
+      "sha256": "157958b9d503186555a41d6e5e2be4c4ceab53800f7968d01d5683dcfa08e7ec"
+    },
+    {
+      "path": "frontend/app/components/StoredAds4uDraftForm.vue",
+      "sha256": "bdb9b3e3495ec74e4766d2a8564ce95ce402c77471830f212f66f0235a35253a"
+    },
+    {
+      "path": "frontend/app/components/StoredAds4uDraftForm.spec.ts",
+      "sha256": "5ee2b0c4228a680b8a664bf850e2b2b6e1fa3623eeb0e532b6236dd8ec75680a"
+    },
+    {
+      "path": "frontend/app/components/StoredSocialMappingReview.vue",
+      "sha256": "a8713154a2b664e97b5e8d24d8d4bfd1738e2010a629fd85ff19e6dc3786d6e6"
+    },
+    {
+      "path": "frontend/app/pages/admin/provider-products.vue",
+      "sha256": "006d4b761c294c2d0b5d575c6febdb38c35c3d3698fa70ee86a1d41557258f4e"
+    },
+    {
+      "path": "docs/api/API_CONTRACTS.md",
+      "sha256": "b3eba0336897290d5affd103f34f86e61ab5f68a4c95fc32a1a4fd043fe5edf2"
+    },
+    {
+      "path": "backend/scripts/check-stored-ads4u-fixture.mjs",
+      "sha256": "497cf1afbab148be0698fb2fb33e370bd511db5140bc5bacfdf9c5713a692025"
+    },
+    {
+      "path": "backend/src/modules/integration/provider-mapping-source-lock.ts",
+      "sha256": "0386525e767fa4781ed3d9d9a756fe63010bef69d77483dc10251828873d4c7c"
+    },
+    {
+      "path": "backend/src/modules/game/game.service.ts",
+      "sha256": "41c645015b4103275e6b16707157fc57bb011b307a720d43e0b26df2d3a0eb7b"
+    },
+    {
+      "path": "backend/src/modules/digital/digital.service.ts",
+      "sha256": "56df6d6bbdd062b9db39b288df8195d03e7a70cb1c11b7d42bdf4e80f836cb07"
+    }
+  ],
+  "evidence": [
+    "Full backend and frontend Vitest, TypeScript and scoped ESLint",
+    "Isolated PostgreSQL 17 migration replay and synthetic staging/review concurrency and audit rollback",
+    "R2: noncanonical mapping rejection in PostgreSQL and multi-row preview denial regression",
+    "R3: PostgreSQL concurrent legacy mapping versus staging uses the same source lock"
+  ]
+}

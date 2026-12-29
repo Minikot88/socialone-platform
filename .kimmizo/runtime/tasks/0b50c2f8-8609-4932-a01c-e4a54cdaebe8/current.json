@@ -1,0 +1,158 @@
+{
+  "assignments": [],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "protected",
+    "review": {
+      "accepted": true,
+      "evidence": [
+        "Activity artwork must use the same digest-bound resolver as product artwork.",
+        "Independent ACCEPT: 12 hashes match, digest-bound activity and product projections, approval filters and storage stripping verified."
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "5bd7305e-4315-4f8b-aa65-7828f738ddbd",
+        "basis": "Public image projection crosses a data disclosure boundary.",
+        "basis_sha256": "4f131a7615202169630bf57fabe0b336bbf2ae240732dcd671bbee40f12de1c4",
+        "call_number": 1,
+        "candidate_sha256": "4f131a7615202169630bf57fabe0b336bbf2ae240732dcd671bbee40f12de1c4",
+        "evidence": [
+          "Activity artwork must use the same digest-bound resolver as product artwork."
+        ],
+        "outcome": "fix-first",
+        "policy_version": "protected-review/1.1.0",
+        "reservation_state": "closed",
+        "state": "closed"
+      },
+      {
+        "attempt_id": "064479d9-f86e-4679-aea4-f98ac34bbcfa",
+        "basis": "Activity selection includes digest and uses the shared resolver; mismatch regression added.",
+        "basis_sha256": "f5613baca2e02eb873be0bd4c865584d2cec9dc6d98117e2fed4315990504d74",
+        "call_number": 2,
+        "candidate_sha256": "f5613baca2e02eb873be0bd4c865584d2cec9dc6d98117e2fed4315990504d74",
+        "evidence": [
+          "Independent ACCEPT: 12 hashes match, digest-bound activity and product projections, approval filters and storage stripping verified."
+        ],
+        "outcome": "accept",
+        "policy_version": "protected-review/1.1.0",
+        "reservation_state": "closed",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": null,
+      "target": 1,
+      "used": 2
+    },
+    "review_exhausted": false,
+    "review_policy": "protected-review/1.1.0",
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "software",
+    "assurance_level": "protected",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "solo-reviewed",
+    "fallback": null,
+    "reason": "Public media projection exposes data across trust boundaries",
+    "reason_codes": [
+      "protected-review/1.1.0"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      "reports/phase09/PUBLIC-ARTWORK-REVIEW.json",
+      "reports/phase09/PUBLIC-ARTWORK-REVIEW-R2.json"
+    ],
+    "review": [
+      "Activity artwork must use the same digest-bound resolver as product artwork.",
+      "Independent ACCEPT: 12 hashes match, digest-bound activity and product projections, approval filters and storage stripping verified."
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-28T09:34:55Z",
+    "mode": "solo-reviewed",
+    "revision": 10,
+    "state": "complete",
+    "updated_at": "2026-12-28T09:37:21Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "0b50c2f8-8609-4932-a01c-e4a54cdaebe8"
+  },
+  "parent_proof": {
+    "evidence": [
+      "reports/phase09/PUBLIC-ARTWORK-REVIEW-R2.json"
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "Verify no storage data disclosure, approval filters and digest binding"
+    ],
+    "approval_boundary": "Local source review only",
+    "authority_sources": [
+      "AGENTS.md",
+      "SOCIALONE_MASTER_V4.md",
+      "reports/phase09/PUBLIC-ARTWORK-REVIEW.json"
+    ],
+    "constraints": [
+      "Only approved public shipped artwork"
+    ],
+    "goal": "Review public catalog artwork projection",
+    "in_scope": [
+      "backend/src/common/public-artwork.ts",
+      "backend/src/common/public-artwork.spec.ts",
+      "backend/src/modules/content/public-activity-assets.ts",
+      "backend/src/modules/catalog/catalog.service.ts",
+      "backend/src/modules/catalog/catalog.controller.spec.ts",
+      "backend/src/modules/game/game.service.ts",
+      "backend/src/modules/social/social.service.ts",
+      "backend/src/modules/digital/digital.service.ts",
+      "backend/src/modules/marketplace/marketplace.service.ts",
+      "docs/api/API_CONTRACTS.md"
+    ],
+    "intent": {
+      "constraints": [
+        "Only approved public shipped artwork"
+      ],
+      "goal": "Review public catalog artwork projection"
+    },
+    "out_of_scope": [
+      "External media delivery",
+      "Provider calls",
+      "Aiven writes"
+    ],
+    "privacy_class": "internal",
+    "routing": {
+      "agent_role": "implementation_coordinator",
+      "capabilities": [
+        "security",
+        "catalog"
+      ],
+      "classification": "software_engineering",
+      "risk": "security",
+      "workflow": [
+        "verify",
+        "review"
+      ]
+    }
+  }
+}

@@ -3,6 +3,7 @@ import 'reflect-metadata';
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from '../dist/app.module.js';
 import { PrismaService } from '../dist/infrastructure/database/prisma.service.js';
+import { upsertOwnedDraftVariant } from './guarded-catalog-variant.mjs';
 
 if (process.env.SOCIALONE_BYSHOP_DRAFT_CATALOG_APPROVED !== 'true') throw new Error('BYShop draft catalog provisioning requires the owner-approved local execution flag');
 if (process.env.LIVE_PURCHASE_ENABLED === 'true' || process.env.BYSHOP_LIVE_PURCHASE_ENABLED === 'true') throw new Error('Live purchase flags must remain false');
@@ -28,7 +29,7 @@ try {
     for (const provider of providerProducts) {
       const payload = provider.source_payload_redacted;
       const canonicalId = `byshop:membership:${provider.external_product_id}`;
-      await tx.catalogProducts.upsert({ where: { canonical_id: canonicalId }, create: { canonical_id: canonicalId, market_id: market.id, product_type: 'membership', slug: `byshop-membership-${provider.external_product_id}`.toLowerCase().replace(/[^a-z0-9-]+/gu, '-'), name: clean(provider.name) || provider.external_product_id, description: clean(payload.product_info, 10_000) || null, status: 'draft' }, update: { name: clean(provider.name) || provider.external_product_id, description: clean(payload.product_info, 10_000) || null } });
+      await tx.catalogProducts.upsert({ where: { canonical_id: canonicalId }, create: { canonical_id: canonicalId, market_id: market.id, product_type: 'membership', slug: `byshop-membership-${provider.external_product_id}`.toLowerCase().replace(/[^a-z0-9-]+/gu, '-'), name: clean(provider.name) || provider.external_product_id, description: clean(payload.product_info, 10_000) || null, status: 'draft' }, update: { name: clean(provider.name) || provider.external_product_id, description: clean(payload.product_info, 10_000) || null, row_version: { increment: 1 } } });
     }
     const products = await tx.catalogProducts.findMany({ where: { canonical_id: { in: canonicalIds } }, select: { id: true, canonical_id: true } });
     const productIds = new Map(products.map((item) => [item.canonical_id, item.id]));
@@ -36,7 +37,9 @@ try {
       const productId = productIds.get(`byshop:membership:${provider.external_product_id}`);
       if (!productId) throw new Error('BYShop canonical draft product is missing');
       const sku = `byshop:${provider.external_product_id}`;
-      const variant = await tx.catalogProductVariants.upsert({ where: { sku }, create: { product_id: productId, sku, name: clean(provider.name) || provider.external_product_id, unit_id: unit.id, quantity: '1', fulfillment_mode: 'manual', status: 'inactive', sort_order: 0 }, update: { name: clean(provider.name) || provider.external_product_id, fulfillment_mode: 'manual', status: 'inactive' }, select: { id: true } });
+      const variant = await upsertOwnedDraftVariant(tx, {
+        productId, sku, name: clean(provider.name) || provider.external_product_id, unitId: unit.id,
+      });
       const providerVariant = provider.fromIntegrationProviderVariantsProviderProductId.find((item) => item.external_variant_id === provider.external_product_id);
       if (!providerVariant) throw new Error('BYShop provider variant is missing');
       await tx.integrationProviderMappings.upsert({ where: { internal_variant_id_provider_variant_id: { internal_variant_id: variant.id, provider_variant_id: providerVariant.id } }, create: { internal_variant_id: variant.id, provider_variant_id: providerVariant.id, verification_state: 'pending', region_match: 'unknown', input_match: 'unknown', active: false }, update: { active: false } });

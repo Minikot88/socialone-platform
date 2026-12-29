@@ -1,0 +1,18 @@
+{
+  "attempt_id": "bcc7a492-7c17-4a7f-845f-36948ec7155c",
+  "candidate_sha256": "80e310a2694771ee38b9258c2b56bad5f58ca3024817e534962eea943d7e48da",
+  "manifest": {
+    "base": "b15e8d0",
+    "files": {
+      "backend/src/modules/catalog/catalog.service.ts": "863ceb6825e3056d77dda98a6848fb717906e2865ed26792fa4da4d3b75a5a68",
+      "backend/src/modules/catalog/product-update-transaction.spec.ts": "35b6440a1d7882ecedbe136d7cc296283b52446a458c410cad6083ba3a13219f"
+    },
+    "scope": "Revalidate published product edits under transaction and audit",
+    "verification": [
+      "backend 477/477 PASS",
+      "backend typecheck and scoped ESLint PASS"
+    ]
+  },
+  "review": "Independent read-only review verified parent lock, publication revalidation and transactional audit. PostgreSQL concurrency and serialization-error mapping not exercised.",
+  "verdict": "accept"
+}

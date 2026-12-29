@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ApiRequestError } from '@socialone/api-client'
+import { asNuxtApiError } from '../utils/nuxt-api-error'
 import { buildLegalPublishPatch, isLegalDraftPublishable } from '../utils/legal-content'
 
 type LegalVersion = {
@@ -21,10 +22,11 @@ type LegalDocument = {
   fromContentLegalDocumentVersionsDocumentId: LegalVersion[]
 }
 
+const route = useRoute()
 const { $api } = useNuxtApp()
 const { data: documents, status, error, refresh } = await useAsyncData<LegalDocument[]>(
   'admin-legal-documents',
-  () => $api.getJson('v1/content/admin/legal'),
+  () => $api.getJson<LegalDocument[]>('v1/content/admin/legal').catch(asNuxtApiError),
 )
 const docForm = reactive({ code: 'terms', required: true })
 const versionForm = reactive({ documentId: '', locale: 'th-TH', version: '', title: '', body: '', effectiveAt: '' })
@@ -123,10 +125,17 @@ async function retire(version: LegalVersion) {
       </div>
     </div>
 
-    <div v-if="status === 'pending'" class="state-panel">กำลังโหลดเอกสาร…</div>
+    <div v-if="status === 'pending'" class="state-panel" role="status">กำลังโหลดเอกสาร…</div>
     <div v-else-if="error" class="state-panel error-panel" role="alert">
-      โหลดเอกสารไม่สำเร็จ
-      <button class="button-secondary" @click="refresh()">ลองอีกครั้ง</button>
+      <template v-if="error.statusCode === 401">
+        <strong>เข้าสู่ระบบเพื่อจัดการเอกสาร</strong>
+        <NuxtLink :to="{ path: '/auth/login', query: { returnTo: route.path } }">เข้าสู่ระบบ</NuxtLink>
+      </template>
+      <strong v-else-if="error.statusCode === 403">บัญชีนี้ไม่มีสิทธิ์จัดการเอกสาร</strong>
+      <template v-else>
+        โหลดเอกสารไม่สำเร็จ
+        <button class="button-secondary" @click="refresh()">ลองอีกครั้ง</button>
+      </template>
     </div>
     <template v-else>
       <form v-if="availableCodes.length" class="admin-card create-document" @submit.prevent="createDocument">

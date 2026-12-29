@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, ForbiddenException, Get, NotFoundException, Param, Patch, Post, Query, Req, ServiceUnavailableException, UseGuards } from '@nestjs/common';
+import { Body, ConflictException, Controller, Delete, ForbiddenException, Get, NotFoundException, Param, Patch, Post, Query, Req, ServiceUnavailableException, UseGuards } from '@nestjs/common';
 import { z } from 'zod';
 import { createHash, randomBytes } from 'node:crypto';
 import { ZodValidationPipe } from '../../common/zod-validation.pipe.js';
@@ -11,9 +11,9 @@ import { EmailDeliveryService } from '../auth/email-delivery.service.js';
 import { redactSensitiveText } from '../audit/audit.service.js';
 
 type AdminRequest = { user: { id: string }; requestId?: string; correlationId?: string };
-const listSchema = z.object({ page: z.coerce.number().int().min(1).default(1), pageSize: z.coerce.number().int().min(1).max(100).default(25), q: z.string().trim().max(120).optional(), status: z.enum(['pending', 'active', 'suspended', 'disabled']).optional() });
+const listSchema = z.object({ page: z.coerce.number().int().min(1).default(1), pageSize: z.coerce.number().int().min(1).max(100).default(25), q: z.string().trim().max(120).optional(), status: z.enum(['pending', 'active', 'suspended', 'deletion_pending', 'deleted']).optional() });
 const mediaListSchema = z.object({ page: z.coerce.number().int().min(1).default(1), pageSize: z.coerce.number().int().min(1).max(100).default(25), q: z.string().trim().max(120).optional(), scanStatus: z.enum(['pending', 'clean', 'rejected']).optional(), rightsStatus: z.enum(['unknown', 'pending', 'approved', 'rejected']).optional() }).strict();
-const statusSchema = z.object({ status: z.enum(['active', 'suspended', 'disabled']), reason: z.string().trim().min(3).max(500) });
+const statusSchema = z.object({ status: z.enum(['active', 'suspended']), reason: z.string().trim().min(3).max(500) }).strict();
 const roleAssignSchema = z.object({ roleId: z.string().uuid(), validUntil: z.string().datetime().optional() });
 const permissionChangeSchema = z.object({ permissionId: z.string().uuid() });
 const invitationSchema = z.object({ email: z.string().email().max(320), roleId: z.string().uuid() });
@@ -49,17 +49,18 @@ export class AdminController {
 
   @Get('users')
   @RequirePermissions('identity.users.read')
-  async listUsers(@Query(new ZodValidationPipe(listSchema)) query: z.infer<typeof listSchema>) {
+  async listUsers(@Req() request: AdminRequest, @Query(new ZodValidationPipe(listSchema)) query: z.infer<typeof listSchema>) {
     const where = {
       ...(query.status ? { status: query.status } : {}),
       ...(query.q ? { OR: [{ email_normalized: { contains: query.q.toLowerCase(), mode: 'insensitive' as const } }, { username_normalized: { contains: query.q.toLowerCase(), mode: 'insensitive' as const } }] } : {}),
     };
     const skip = (query.page - 1) * query.pageSize;
-    const [data, total] = await Promise.all([
+    const [data, total, canUpdateStatus] = await Promise.all([
       this.prisma.identityUsers.findMany({ where, skip, take: query.pageSize, orderBy: { created_at: 'desc' }, select: { id: true, email_normalized: true, username_normalized: true, status: true, email_verified_at: true, created_at: true } }),
       this.prisma.identityUsers.count({ where }),
+      this.authorization.hasPermission(request.user.id, 'identity.users.status.update'),
     ]);
-    return { data, total, page: query.page, pageSize: query.pageSize };
+    return { data, total, page: query.page, pageSize: query.pageSize, canUpdateStatus };
   }
 
   @Get('users/:id')
@@ -73,14 +74,18 @@ export class AdminController {
   async updateStatus(@Req() request: AdminRequest, @Param('id') targetId: string, @Body(new ZodValidationPipe(statusSchema)) body: z.infer<typeof statusSchema>) {
     if (await this.authorization.isOwner(targetId)) throw new ForbiddenException('Owner account is protected');
     return this.prisma.$transaction(async (tx) => {
-      const current = await tx.identityUsers.findUniqueOrThrow({ where: { id: targetId }, select: { status: true } });
-      const user = await tx.identityUsers.update({ where: { id: targetId }, data: { status: body.status, row_version: { increment: 1 } }, select: { id: true, status: true, row_version: true } });
+      const current = await tx.identityUsers.findUnique({ where: { id: targetId }, select: { id: true, status: true, email_verified_at: true, row_version: true } });
+      if (!current) throw new NotFoundException('Account not found');
+      if (!current.email_verified_at || !['active', 'suspended'].includes(current.status)) throw new ConflictException('Only verified active or suspended accounts can change status');
+      if (current.status === body.status) return { id: current.id, status: current.status, row_version: current.row_version };
+      const changed = await tx.identityUsers.updateMany({ where: { id: targetId, row_version: current.row_version }, data: { status: body.status, row_version: { increment: 1 } } });
+      if (changed.count !== 1) throw new ConflictException('Account changed while editing its status');
       const reason = redactSensitiveText(body.reason);
       await tx.identityUserStatusHistory.create({ data: { user_id: targetId, old_status: current.status, new_status: body.status, reason, actor_user_id: request.user.id } });
-      const audit = await tx.auditEvents.create({ data: { actor_user_id: request.user.id, actor_type: 'admin', action: 'identity.user.status.update', entity_schema: 'identity', entity_type: 'users', entity_id: targetId, outcome: 'success', reason, request_id: request.requestId, correlation_id: request.correlationId, role_snapshot: [] } });
-      await tx.auditEventChanges.create({ data: { event_id: audit.id, field_name: 'status', before_redacted: current.status, after_redacted: body.status, redaction_class: 'account_state' } });
+      const audit = await tx.auditEvents.create({ data: { actor_user_id: request.user.id, actor_type: 'user', action: 'identity.user.status.update', entity_schema: 'identity', entity_type: 'users', entity_id: targetId, outcome: 'success', reason, request_id: request.requestId, correlation_id: request.correlationId, role_snapshot: [] } });
+      await tx.auditEventChanges.create({ data: { event_id: audit.id, field_name: 'status', before_redacted: current.status, after_redacted: body.status, redaction_class: 'personal' } });
       if (body.status !== 'active') await tx.identityUserSessions.updateMany({ where: { user_id: targetId, revoked_at: null }, data: { revoked_at: new Date() } });
-      return user;
+      return { id: current.id, status: body.status, row_version: current.row_version + 1 };
     });
   }
 
@@ -92,19 +97,40 @@ export class AdminController {
   @RequirePermissions('access.permissions.read')
   listPermissions() { return this.prisma.accessPermissions.findMany({ orderBy: { key: 'asc' } }); }
 
+  @Get('roles/:roleId/permissions')
+  @RequirePermissions('access.roles.read')
+  async rolePermissions(@Req() request: AdminRequest, @Param('roleId') roleId: string) {
+    const role = await this.prisma.accessRoles.findUnique({
+      where: { id: roleId },
+      select: { id: true, name: true, code: true, fromAccessRolePermissionsRoleId: {
+        orderBy: { relatedPermissionId: { key: 'asc' } },
+        select: { relatedPermissionId: { select: { id: true, key: true } } },
+      } },
+    });
+    if (!role) throw new NotFoundException('Role not found');
+    const assigned = role.fromAccessRolePermissionsRoleId.map(grant => grant.relatedPermissionId);
+    const canManage = role.code !== 'OWNER' && await this.authorization.hasPermission(request.user.id, 'access.roles.permissions.manage');
+    if (!canManage) return { id: role.id, name: role.name, assigned, editable: [] };
+    const owner = await this.authorization.isOwner(request.user.id);
+    const held = owner ? [] : await this.authorization.permissionKeys(request.user.id);
+    const editable = await this.prisma.accessPermissions.findMany({
+      where: { key: { not: '*', ...(owner ? {} : { in: held }) } },
+      orderBy: { key: 'asc' }, select: { id: true, key: true },
+    });
+    return { id: role.id, name: role.name, assigned, editable };
+  }
+
   @Post('users/:id/roles')
   @RequirePermissions('access.roles.assign')
   async assignRole(@Req() request: AdminRequest, @Param('id') targetId: string, @Body(new ZodValidationPipe(roleAssignSchema)) body: z.infer<typeof roleAssignSchema>) {
-    const [role, actorIsOwner] = await Promise.all([this.prisma.accessRoles.findUniqueOrThrow({ where: { id: body.roleId }, include: { fromAccessRolePermissionsRoleId: { include: { relatedPermissionId: true } } } }), this.authorization.isOwner(request.user.id)]);
+    const role = await this.prisma.accessRoles.findUniqueOrThrow({ where: { id: body.roleId }, include: { fromAccessRolePermissionsRoleId: { include: { relatedPermissionId: true } } } });
     if (role.code === 'OWNER') throw new ForbiddenException('Owner can only be provisioned through the protected bootstrap mechanism');
     if (await this.authorization.isOwner(targetId)) throw new ForbiddenException('Owner account is protected');
-    if (!actorIsOwner) {
-      const actorKeys = new Set(await this.authorization.permissionKeys(request.user.id));
-      if (role.fromAccessRolePermissionsRoleId.some((grant) => grant.relatedPermissionId.key !== '*' && !actorKeys.has(grant.relatedPermissionId.key))) throw new ForbiddenException('Cannot grant permissions not held by the actor');
-    }
+    const keys = role.fromAccessRolePermissionsRoleId.map((grant) => grant.relatedPermissionId.key);
+    if (!(await this.authorization.canDelegatePermissions(request.user.id, keys))) throw new ForbiddenException('Role exceeds the actor’s delegation permissions');
     return this.prisma.$transaction(async (tx) => {
       const assignment = await tx.accessUserRoles.create({ data: { user_id: targetId, role_id: body.roleId, granted_by: request.user.id, valid_until: body.validUntil ? new Date(body.validUntil) : undefined } });
-      await tx.auditEvents.create({ data: { actor_user_id: request.user.id, actor_type: 'admin', action: 'access.user_role.assign', entity_schema: 'access', entity_type: 'user_roles', entity_id: assignment.id, outcome: 'success', request_id: request.requestId, correlation_id: request.correlationId, role_snapshot: [] } });
+      await tx.auditEvents.create({ data: { actor_user_id: request.user.id, actor_type: 'user', action: 'access.user_role.assign', entity_schema: 'access', entity_type: 'user_roles', entity_id: assignment.id, outcome: 'success', request_id: request.requestId, correlation_id: request.correlationId, role_snapshot: [] } });
       return assignment;
     });
   }
@@ -115,11 +141,11 @@ export class AdminController {
     const role = await this.prisma.accessRoles.findUniqueOrThrow({ where: { id: roleId } });
     if (role.code === 'OWNER') throw new ForbiddenException('Owner permissions are immutable through the API');
     const permission = await this.prisma.accessPermissions.findUniqueOrThrow({ where: { id: body.permissionId } });
-    if (!(await this.authorization.isOwner(request.user.id)) && !(await this.authorization.hasPermission(request.user.id, permission.key))) throw new ForbiddenException('Cannot grant a permission not held by the actor');
+    if (!(await this.authorization.canDelegatePermissions(request.user.id, [permission.key]))) throw new ForbiddenException('Permission exceeds the actor’s delegation permissions');
     return this.prisma.$transaction(async (tx) => {
-      const assignment = await tx.accessRolePermissions.create({ data: { role_id: roleId, permission_id: body.permissionId, granted_by: request.user.id } });
-      await tx.auditEvents.create({ data: { actor_user_id: request.user.id, actor_type: 'admin', action: 'access.role_permission.grant', entity_schema: 'access', entity_type: 'role_permissions', entity_id: `${roleId}:${body.permissionId}`, outcome: 'success', request_id: request.requestId, correlation_id: request.correlationId, role_snapshot: [] } });
-      return assignment;
+      const added = await tx.accessRolePermissions.createMany({ data: { role_id: roleId, permission_id: body.permissionId, granted_by: request.user.id }, skipDuplicates: true });
+      if (added.count) await tx.auditEvents.create({ data: { actor_user_id: request.user.id, actor_type: 'user', action: 'access.role_permission.grant', entity_schema: 'access', entity_type: 'role_permissions', entity_id: `${roleId}:${body.permissionId}`, outcome: 'success', request_id: request.requestId, correlation_id: request.correlationId, role_snapshot: [] } });
+      return tx.accessRolePermissions.findUniqueOrThrow({ where: { role_id_permission_id: { role_id: roleId, permission_id: body.permissionId } } });
     });
   }
 
@@ -132,7 +158,7 @@ export class AdminController {
     if (assignment.relatedRoleId.code === 'OWNER') throw new ForbiddenException('Owner role is protected');
     return this.prisma.$transaction(async (tx) => {
       const result = await tx.accessUserRoles.update({ where: { id: assignment.id }, data: { revoked_at: new Date() } });
-      await tx.auditEvents.create({ data: { actor_user_id: request.user.id, actor_type: 'admin', action: 'access.user_role.revoke', entity_schema: 'access', entity_type: 'user_roles', entity_id: assignment.id, outcome: 'success', request_id: request.requestId, correlation_id: request.correlationId, role_snapshot: [] } });
+      await tx.auditEvents.create({ data: { actor_user_id: request.user.id, actor_type: 'user', action: 'access.user_role.revoke', entity_schema: 'access', entity_type: 'user_roles', entity_id: assignment.id, outcome: 'success', request_id: request.requestId, correlation_id: request.correlationId, role_snapshot: [] } });
       return result;
     });
   }
@@ -143,9 +169,12 @@ export class AdminController {
     const role = await this.prisma.accessRoles.findUnique({ where: { id: roleId } });
     if (!role) throw new NotFoundException();
     if (role.code === 'OWNER') throw new ForbiddenException('Owner permissions are immutable through the API');
+    const permission = await this.prisma.accessPermissions.findUnique({ where: { id: permissionId }, select: { key: true } });
+    if (!permission) throw new NotFoundException('Permission not found');
+    if (!(await this.authorization.canDelegatePermissions(request.user.id, [permission.key]))) throw new ForbiddenException('Permission exceeds the actor’s delegation permissions');
     return this.prisma.$transaction(async (tx) => {
       const result = await tx.accessRolePermissions.deleteMany({ where: { role_id: roleId, permission_id: permissionId } });
-      await tx.auditEvents.create({ data: { actor_user_id: request.user.id, actor_type: 'admin', action: 'access.role_permission.revoke', entity_schema: 'access', entity_type: 'role_permissions', entity_id: `${roleId}:${permissionId}`, outcome: 'success', request_id: request.requestId, correlation_id: request.correlationId, role_snapshot: [] } });
+      if (result.count) await tx.auditEvents.create({ data: { actor_user_id: request.user.id, actor_type: 'user', action: 'access.role_permission.revoke', entity_schema: 'access', entity_type: 'role_permissions', entity_id: `${roleId}:${permissionId}`, outcome: 'success', request_id: request.requestId, correlation_id: request.correlationId, role_snapshot: [] } });
       return { revoked: result.count === 1 };
     });
   }
@@ -156,7 +185,7 @@ export class AdminController {
     if (await this.authorization.isOwner(targetId)) throw new ForbiddenException('Owner account is protected');
     return this.prisma.$transaction(async (tx) => {
       const result = await tx.identityUserSessions.updateMany({ where: { user_id: targetId, revoked_at: null }, data: { revoked_at: new Date() } });
-      await tx.auditEvents.create({ data: { actor_user_id: request.user.id, actor_type: 'admin', action: 'identity.user.sessions.revoke', entity_schema: 'identity', entity_type: 'users', entity_id: targetId, outcome: 'success', request_id: request.requestId, correlation_id: request.correlationId, role_snapshot: [], reason: `revoked=${result.count}` } });
+      await tx.auditEvents.create({ data: { actor_user_id: request.user.id, actor_type: 'user', action: 'identity.user.sessions.revoke', entity_schema: 'identity', entity_type: 'users', entity_id: targetId, outcome: 'success', request_id: request.requestId, correlation_id: request.correlationId, role_snapshot: [], reason: `revoked=${result.count}` } });
       return { revoked: result.count };
     });
   }
@@ -167,14 +196,12 @@ export class AdminController {
     if (!this.email.configured) throw new ServiceUnavailableException('Email delivery is not configured');
     const role = await this.prisma.accessRoles.findUniqueOrThrow({ where: { id: body.roleId }, include: { fromAccessRolePermissionsRoleId: { include: { relatedPermissionId: true } } } });
     if (role.code === 'OWNER') throw new ForbiddenException('Owner cannot be granted through invitations');
-    if (!(await this.authorization.isOwner(request.user.id))) {
-      const actorKeys = new Set(await this.authorization.permissionKeys(request.user.id));
-      if (role.fromAccessRolePermissionsRoleId.some((grant) => grant.relatedPermissionId.key !== '*' && !actorKeys.has(grant.relatedPermissionId.key))) throw new ForbiddenException('Cannot invite permissions not held by the actor');
-    }
+    const keys = role.fromAccessRolePermissionsRoleId.map((grant) => grant.relatedPermissionId.key);
+    if (!(await this.authorization.canDelegatePermissions(request.user.id, keys))) throw new ForbiddenException('Role exceeds the actor’s delegation permissions');
     const token = randomBytes(32).toString('base64url');
     const invitation = await this.prisma.$transaction(async (tx) => {
       const created = await tx.accessInvitations.create({ data: { email_normalized: body.email.trim().toLowerCase(), role_id: role.id, invited_by: request.user.id, token_hash: createHash('sha256').update(token).digest(), expires_at: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000) } });
-      await tx.auditEvents.create({ data: { actor_user_id: request.user.id, actor_type: 'admin', action: 'access.invitation.create', entity_schema: 'access', entity_type: 'invitations', entity_id: created.id, outcome: 'success', request_id: request.requestId, correlation_id: request.correlationId, role_snapshot: [] } });
+      await tx.auditEvents.create({ data: { actor_user_id: request.user.id, actor_type: 'user', action: 'access.invitation.create', entity_schema: 'access', entity_type: 'invitations', entity_id: created.id, outcome: 'success', request_id: request.requestId, correlation_id: request.correlationId, role_snapshot: [] } });
       return created;
     });
     await this.email.send(invitation.email_normalized, 'SocialOne account invitation', `Accept your invitation: ${process.env.FRONTEND_ORIGIN}/auth/accept-invitation?token=${encodeURIComponent(token)}`);
@@ -186,7 +213,7 @@ export class AdminController {
   async revokeInvitation(@Req() request: AdminRequest, @Param('id') id: string) {
     return this.prisma.$transaction(async (tx) => {
       const result = await tx.accessInvitations.updateMany({ where: { id, accepted_at: null, revoked_at: null }, data: { revoked_at: new Date() } });
-      if (result.count) await tx.auditEvents.create({ data: { actor_user_id: request.user.id, actor_type: 'admin', action: 'access.invitation.revoke', entity_schema: 'access', entity_type: 'invitations', entity_id: id, outcome: 'success', request_id: request.requestId, correlation_id: request.correlationId, role_snapshot: [] } });
+      if (result.count) await tx.auditEvents.create({ data: { actor_user_id: request.user.id, actor_type: 'user', action: 'access.invitation.revoke', entity_schema: 'access', entity_type: 'invitations', entity_id: id, outcome: 'success', request_id: request.requestId, correlation_id: request.correlationId, role_snapshot: [] } });
       return { revoked: result.count === 1 };
     });
   }

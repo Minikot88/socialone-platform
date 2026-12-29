@@ -51,7 +51,7 @@ export class AuthService {
       if (typeof error === 'object' && error && 'code' in error && error.code === 'P2002') return;
       throw error;
     }
-    void this.emailDelivery.send(user.email_normalized, 'Verify your SocialOne account', `Verify your email: ${process.env.FRONTEND_ORIGIN}/auth/verify-email?token=${encodeURIComponent(token)}`).catch(() => undefined);
+    void this.emailDelivery.send(user.email_normalized, 'Verify your SocialOne account', `Verify your email: ${process.env.FRONTEND_ORIGIN}/auth/verify?token=${encodeURIComponent(token)}`).catch(() => undefined);
   }
 
   async resendVerification(email: string, ip?: string): Promise<void> {
@@ -64,7 +64,7 @@ export class AuthService {
       await tx.identityVerificationChallenges.updateMany({ where: { user_id: user.id, challenge_type: 'email_verify', consumed_at: null }, data: { consumed_at: new Date() } });
       await tx.identityVerificationChallenges.create({ data: { user_id: user.id, challenge_type: 'email_verify', token_hash: hashToken(token), expires_at: new Date(Date.now() + 24 * 60 * 60 * 1000) } });
     });
-    void this.emailDelivery.send(user.email_normalized, 'Verify your SocialOne account', `Verify your email: ${process.env.FRONTEND_ORIGIN}/auth/verify-email?token=${encodeURIComponent(token)}`).catch(() => undefined);
+    void this.emailDelivery.send(user.email_normalized, 'Verify your SocialOne account', `Verify your email: ${process.env.FRONTEND_ORIGIN}/auth/verify?token=${encodeURIComponent(token)}`).catch(() => undefined);
   }
 
   async verifyEmail(token: string): Promise<void> {
@@ -101,7 +101,7 @@ export class AuthService {
     if (!user || user.status !== 'active' || !user.email_verified_at) return;
     const token = this.opaqueToken();
     await this.prisma.identityVerificationChallenges.create({ data: { user_id: user.id, challenge_type: 'password_reset', token_hash: hashToken(token), expires_at: new Date(Date.now() + 30 * 60 * 1000) } });
-    void this.emailDelivery.send(user.email_normalized, 'Reset your SocialOne password', `Reset your password: ${process.env.FRONTEND_ORIGIN}/auth/reset-password?token=${encodeURIComponent(token)}`).catch(() => undefined);
+    void this.emailDelivery.send(user.email_normalized, 'Reset your SocialOne password', `Reset your password: ${process.env.FRONTEND_ORIGIN}/auth/reset?token=${encodeURIComponent(token)}`).catch(() => undefined);
   }
 
   async resetPassword(token: string, password: string): Promise<void> {
@@ -141,7 +141,8 @@ export class AuthService {
 
   async completeMfaLogin(challengeToken: string, code: string, context: { ip?: string; userAgent?: string }) {
     const session = await this.prisma.identityUserSessions.findUnique({ where: { token_hash: hashToken(challengeToken) }, include: { relatedUserId: true } });
-    if (!session || !session.revoked_at || !session.context.startsWith('mfa_pending:') || session.expires_at <= new Date()) throw new UnauthorizedException();
+    if (!session || !session.revoked_at || session.expires_at <= new Date()) throw new UnauthorizedException();
+    if (session.context !== 'mfa_pending' && session.context !== 'mfa_pending:remember') throw new UnauthorizedException();
     const count = mfaAttempts.get(session.id) ?? 0;
     if (count >= 5) throw new UnauthorizedException();
     if (session.relatedUserId.status !== 'active' || !session.relatedUserId.email_verified_at) throw new UnauthorizedException();
@@ -151,12 +152,14 @@ export class AuthService {
       throw new UnauthorizedException();
     }
     const rememberMe = session.context === 'mfa_pending:remember';
-    const consumed = await this.prisma.identityUserSessions.updateMany({ where: { id: session.id, revoked_at: session.revoked_at, context: session.context, expires_at: { gt: new Date() } }, data: { revoked_at: null, context: JSON.stringify({ userAgent: context.userAgent?.slice(0, 180) ?? null }), auth_strength: 'mfa', expires_at: new Date(Date.now() + (rememberMe ? 30 * 24 * 60 * 60 * 1000 : sessionLifetimeMs)) } });
+    const token = this.opaqueToken();
+    const expiresAt = new Date(Date.now() + (rememberMe ? 30 * 24 * 60 * 60 * 1000 : sessionLifetimeMs));
+    const consumed = await this.prisma.identityUserSessions.updateMany({ where: { id: session.id, revoked_at: session.revoked_at, context: session.context, expires_at: { gt: new Date() } }, data: { token_hash: hashToken(token), revoked_at: null, context: JSON.stringify({ userAgent: context.userAgent?.slice(0, 180) ?? null }), auth_strength: 'mfa', expires_at: expiresAt } });
     if (consumed.count !== 1) throw new UnauthorizedException();
     mfaAttempts.delete(session.id);
     await this.prisma.auditSecurityEvents.create({ data: { user_id: session.user_id, event_type: 'auth.mfa_login', outcome: 'success', ip_hash: context.ip ? createHash('sha256').update(context.ip).digest() : undefined, details_redacted: { auth_strength: 'mfa' } } });
     const user = session.relatedUserId;
-    return { token: challengeToken, expiresAt: new Date(Date.now() + (rememberMe ? 30 * 24 * 60 * 60 * 1000 : sessionLifetimeMs)), user: { id: user.id, email: user.email_normalized, status: user.status } };
+    return { token, expiresAt, user: { id: user.id, email: user.email_normalized, status: user.status } };
   }
 
   private async createSession(user: { id: string; email_normalized: string; status: string }, authStrength: string, context: { ip?: string; userAgent?: string }, rememberMe = false) {

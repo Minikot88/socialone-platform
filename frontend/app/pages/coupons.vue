@@ -1,10 +1,46 @@
 <script setup lang="ts">
-import { ApiRequestError } from '@socialone/api-client'
-type Promotion={id:string;code:string;name:string;discount_type:string;discount_value:string;currency_code:string;starts_at:string;ends_at:string}
-type Result=Promotion[]|{data?:Promotion[]}
-const { $api }=useNuxtApp();const {data,status,error,refresh}=await useAsyncData<Result>('public-promotions',()=> $api.getJson('v1/content/promotions'))
-const promotions=computed(()=>Array.isArray(data.value)?data.value:data.value?.data??[])
-function discount(item:Promotion){if(item.discount_type==='percentage')return `${item.discount_value}%`;if(item.discount_type==='fixed')return `${item.discount_value} ${item.currency_code}`;return 'ตามเงื่อนไข'}
+import { useCurrencyPrecision } from '~/composables/useCurrencyPrecision'
+const formatMinorUnits = useCurrencyPrecision()
+type Promotion = { id: string; code: string; name: string; discount_type: 'percent' | 'fixed'; discount_value: string; currency_code: string | null; ends_at: string }
+
+const { $api } = useNuxtApp()
+const ready = ref(false)
+onMounted(() => { ready.value = true })
+const { data, status, error, refresh } = await useAsyncData(
+  'public-promotions',
+  () => $api.getJson<Promotion[]>('v1/content/promotions'),
+)
+function discount(item: Promotion) {
+  if (item.discount_type === 'percent') return `${item.discount_value}%`
+  return item.currency_code ? formatMinorUnits(item.discount_value, item.currency_code) : 'ตามเงื่อนไข'
+}
 </script>
-<template><section class="page-wrap" data-v49-screen="42"><p class="breadcrumb"><NuxtLink to="/account">บัญชี</NuxtLink> / โปรโมชัน</p><span class="eyebrow">V49 #42 · Promotions</span><h1 class="page-title">โปรโมชันที่ใช้งานได้</h1><p class="page-intro">รายการจริงที่ระบบเผยแพร่ โปรดตรวจสิทธิ์อีกครั้งในขั้นตอนประเมินคำสั่งซื้อ</p><div v-if="status==='pending'" class="state-panel" aria-live="polite">กำลังโหลดโปรโมชัน…</div><div v-else-if="error" class="state-panel error-panel" role="alert">{{error instanceof ApiRequestError?'โหลดโปรโมชันไม่สำเร็จ':'เชื่อมต่อระบบไม่ได้'}} <button class="button-secondary" @click="refresh()">ลองอีกครั้ง</button></div><div v-else-if="!promotions.length" class="state-panel empty-state"><strong>ยังไม่มีโปรโมชันที่เปิดใช้งาน</strong><p>ระบบไม่สร้างหรือแสดงรหัสคูปองตัวอย่าง</p></div><div v-else class="promotion-grid"><article v-for="item in promotions" :key="item.id" class="promotion-card"><span class="eyebrow">{{ item.code }}</span><h2>{{ item.name }}</h2><strong>{{ discount(item) }}</strong><p>ใช้ได้ถึง {{ new Date(item.ends_at).toLocaleString('th-TH') }}</p><NuxtLink class="text-link" to="/cart">ไปยังตะกร้า</NuxtLink></article></div></section></template>
-<style scoped>.page-wrap{max-width:1080px;margin:auto}.promotion-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:20px}.promotion-card{padding:17px;border:1px solid var(--border);border-radius:10px;background:var(--surface)}.promotion-card h2{font-size:17px}.promotion-card>strong{color:var(--primary)}.promotion-card p{font-size:12px;color:var(--muted)}</style>
+
+<template>
+  <section class="page-wrap" data-v49-screen="42">
+    <p class="breadcrumb"><NuxtLink to="/account">บัญชี</NuxtLink> / โปรโมชัน</p>
+    <h1 class="page-title">โปรโมชันที่เปิดใช้งาน</h1>
+    <p><NuxtLink to="/account/coupons">คูปองของฉัน</NuxtLink></p>
+    <p v-if="status === 'pending'" class="state-panel" role="status">กำลังโหลดโปรโมชัน…</p>
+    <div v-else-if="error" class="state-panel error-panel" role="alert">
+      โหลดโปรโมชันไม่สำเร็จ <button type="button" class="button-secondary" :disabled="!ready" @click="refresh()">ลองอีกครั้ง</button>
+    </div>
+    <p v-else-if="!data?.length" class="state-panel empty-state">ยังไม่มีโปรโมชันที่เปิดใช้งาน</p>
+    <div v-else class="promotion-grid">
+      <article v-for="item in data" :key="item.id" class="promotion-card">
+        <h2>{{ item.name }}</h2>
+        <p>รหัส <strong>{{ item.code }}</strong></p>
+        <p>ส่วนลด {{ discount(item) }}</p>
+        <p>ใช้ได้ถึง <time :datetime="item.ends_at">{{ new Date(item.ends_at).toLocaleString('th-TH') }}</time></p>
+        <NuxtLink class="text-link" to="/cart">ตรวจสิทธิ์ที่ตะกร้า</NuxtLink>
+      </article>
+    </div>
+  </section>
+</template>
+
+<style scoped>
+.page-wrap { max-width: 1080px; margin: auto; }
+.promotion-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr)); gap: 12px; margin-top: 16px; }
+.promotion-card { padding: 16px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); overflow-wrap: anywhere; }
+.promotion-card h2 { font-size: 17px; }
+</style>

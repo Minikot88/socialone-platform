@@ -1,2 +1,5 @@
-<script setup lang="ts">await navigateTo('/legal/affiliate', { redirectCode: 302 })</script>
+<script setup lang="ts">
+const localePath = useLocalePath()
+await navigateTo(localePath('/legal/affiliate'), { redirectCode: 302 })
+</script>
 <template><span class="sr-only">กำลังเปิดการเปิดเผยข้อมูล Affiliate</span></template>

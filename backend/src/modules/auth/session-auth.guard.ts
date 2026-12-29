@@ -6,7 +6,9 @@ type RequestContext = { headers: { cookie?: string | string[] }; user?: { id: st
 function sessionToken(header: string | string[] | undefined): string | undefined {
   if (typeof header !== 'string') return undefined;
   const value = header.split(';').map((part) => part.trim()).find((part) => part.startsWith('session='))?.slice(8);
-  return value ? decodeURIComponent(value) : undefined;
+  if (!value) return undefined;
+  try { return decodeURIComponent(value); }
+  catch { return undefined; }
 }
 
 @Injectable()

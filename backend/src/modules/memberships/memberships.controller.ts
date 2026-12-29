@@ -80,6 +80,20 @@ export class MembershipsController {
   @RequirePermissions('system.settings.read')
   tierHistory(@Param('id') id: string) { return this.service.tierHistory(id); }
 
+  @Get('admin/loyalty/accounts/:accountId/tiers/:tierId/qualification')
+  @UseGuards(SessionAuthGuard, PermissionGuard)
+  @RequirePermissions('system.settings.read')
+  previewTierQualification(@Param('accountId') accountId: string, @Param('tierId') tierId: string) {
+    return this.service.previewTierQualification(accountId, tierId);
+  }
+
+  @Patch('admin/loyalty/accounts/:accountId/tiers/:tierId/qualification')
+  @UseGuards(SessionAuthGuard, PermissionGuard)
+  @RequirePermissions('system.settings.update')
+  applyTierQualification(@Req() request: AuthenticatedRequest, @Param('accountId') accountId: string, @Param('tierId') tierId: string, @Body() body: unknown) {
+    return this.service.applyTierQualification(accountId, tierId, body, request.user.id, request.requestId, request.correlationId);
+  }
+
   @Get('admin/referrals')
   @UseGuards(SessionAuthGuard, PermissionGuard)
   @RequirePermissions('system.settings.read')

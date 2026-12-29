@@ -1,8 +1,9 @@
-import { apiErrorSchema } from '@socialone/contracts';
+import { apiErrorSchema, catalogPublicationReadinessSchema, type CatalogPublicationReadiness } from '@socialone/contracts';
 
 export interface ApiClientOptions {
   baseUrl: string;
   fetcher?: typeof fetch;
+  validateRequest?: (path: string, init: RequestInit) => void;
 }
 
 export class ApiRequestError extends Error {
@@ -12,14 +13,17 @@ export class ApiRequestError extends Error {
   }
 }
 
-export function createApiClient({ baseUrl, fetcher = fetch }: ApiClientOptions) {
+export function createApiClient({ baseUrl, fetcher = fetch, validateRequest }: ApiClientOptions) {
   const base = baseUrl.replace(/\/$/, '');
   const csrfToken = () => typeof document === 'undefined' ? undefined : document.cookie.split(';').map((value) => value.trim()).find((value) => value.startsWith('csrf_token='))?.slice('csrf_token='.length);
   async function requestJson<T>(path: string, init: RequestInit): Promise<T> {
+    validateRequest?.(path, init);
+    const headers = new Headers(init.headers);
+    if (!headers.has('accept')) headers.set('accept', 'application/json');
     const response = await fetcher(new URL(path.replace(/^\//, ''), `${base}/`), {
       ...init,
       credentials: 'include',
-      headers: { accept: 'application/json', ...init.headers },
+      headers,
     });
     if (!response.ok) {
       const payload: unknown = await response.json().catch(() => null);
@@ -36,6 +40,12 @@ export function createApiClient({ baseUrl, fetcher = fetch }: ApiClientOptions) 
     return merged;
   }
   return {
+    async getCatalogPublicationReadiness(productId: string, signal?: AbortSignal): Promise<CatalogPublicationReadiness> {
+      const result = await requestJson<unknown>(`v1/catalog/admin/products/${encodeURIComponent(productId)}/publication-readiness`, { method: 'GET', cache: 'no-store', signal });
+      const parsed = catalogPublicationReadinessSchema.parse(result);
+      if (parsed.product_id !== productId) throw new Error('Publication readiness product mismatch');
+      return parsed;
+    },
     async getJson<T>(path: string, init?: RequestInit): Promise<T> {
       return requestJson<T>(path, { ...init, method: 'GET' });
     },
@@ -47,6 +57,12 @@ export function createApiClient({ baseUrl, fetcher = fetch }: ApiClientOptions) 
     },
     addCommerceCartItem<TInput, TOutput>(cartId: string, body: TInput): Promise<TOutput> {
       return requestJson<TOutput>(`v1/commerce/cart/${encodeURIComponent(cartId)}/items`, { method: 'POST', headers: statefulHeaders({ 'content-type': 'application/json' }), body: JSON.stringify(body) });
+    },
+    updateCommerceCartItem(cartId: string, itemId: string, quantity: string): Promise<unknown> {
+      return requestJson(`v1/commerce/cart/${encodeURIComponent(cartId)}/items/${encodeURIComponent(itemId)}`, { method: 'PATCH', headers: statefulHeaders({ 'content-type': 'application/json' }), body: JSON.stringify({ quantity }) });
+    },
+    removeCommerceCartItem(cartId: string, itemId: string): Promise<{ removed: boolean }> {
+      return requestJson(`v1/commerce/cart/${encodeURIComponent(cartId)}/items/${encodeURIComponent(itemId)}`, { method: 'DELETE', headers: statefulHeaders() });
     },
     previewCommerceCheckout<TOutput>(cartId: string, promotionCode?: string): Promise<TOutput> {
       const query = new URLSearchParams({ cartId }); if (promotionCode) query.set('promotionCode', promotionCode);
@@ -138,19 +154,19 @@ export function createApiClient({ baseUrl, fetcher = fetch }: ApiClientOptions) 
       return requestJson<TOutput>(path, { method: 'DELETE', headers: statefulHeaders() });
     },
     listCatalogProducts<TOutput>(query = ''): Promise<TOutput> {
-      return requestJson<TOutput>(`api/v1/catalog/products${query ? `?${query.replace(/^\?/, '')}` : ''}`, { method: 'GET' });
+      return requestJson<TOutput>(`v1/catalog/products${query ? `?${query.replace(/^\?/, '')}` : ''}`, { method: 'GET' });
     },
     getCatalogAvailability<TOutput>(variantId: string): Promise<TOutput> {
-      return requestJson<TOutput>(`api/v1/catalog/variants/${encodeURIComponent(variantId)}/availability`, { method: 'GET' });
+      return requestJson<TOutput>(`v1/catalog/variants/${encodeURIComponent(variantId)}/availability`, { method: 'GET' });
     },
     getCatalogInputRequirements<TOutput>(variantId: string): Promise<TOutput> {
-      return requestJson<TOutput>(`api/v1/catalog/variants/${encodeURIComponent(variantId)}/input-requirements`, { method: 'GET' });
+      return requestJson<TOutput>(`v1/catalog/variants/${encodeURIComponent(variantId)}/input-requirements`, { method: 'GET' });
     },
     validateCatalogInput<TInput, TOutput>(variantId: string, body: TInput): Promise<TOutput> {
-      return requestJson<TOutput>(`api/v1/catalog/variants/${encodeURIComponent(variantId)}/input-validation`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+      return requestJson<TOutput>(`v1/catalog/variants/${encodeURIComponent(variantId)}/input-validation`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
     },
     listGames<TOutput>(query = ''): Promise<TOutput> {
-      return requestJson<TOutput>(`api/v1/games${query ? `?${query.replace(/^\?/, '')}` : ''}`, { method: 'GET' });
+      return requestJson<TOutput>(`v1/games${query ? `?${query.replace(/^\?/, '')}` : ''}`, { method: 'GET' });
     },
     listSocialServices<TOutput>(query = ''): Promise<TOutput> {
       return requestJson<TOutput>(`v1/social/services${query ? `?${query.replace(/^\?/, '')}` : ''}`, { method: 'GET' });
@@ -192,7 +208,7 @@ export function createApiClient({ baseUrl, fetcher = fetch }: ApiClientOptions) 
       return requestJson<TOutput>(`v1/social/admin/services/${encodeURIComponent(id)}`, { method: 'DELETE', headers: statefulHeaders() });
     },
     setSocialServiceAvailability<TOutput>(id: string, enabled: boolean): Promise<TOutput> {
-      return requestJson<TOutput>(`v1/social/admin/services/${encodeURIComponent(id)}/${enabled ? 'resume' : 'pause'}`, { method: 'POST', headers: statefulHeaders({ 'content-type': 'application/json' }), body: '{}' });
+      return requestJson<TOutput>(`v1/social/admin/services/${encodeURIComponent(id)}/${enabled ? 'resume' : 'pause'}`, { method: 'POST', headers: statefulHeaders() });
     },
     createSocialServiceVariant<TInput, TOutput>(serviceId: string, body: TInput): Promise<TOutput> {
       return requestJson<TOutput>(`v1/social/admin/services/${encodeURIComponent(serviceId)}/variants`, { method: 'POST', headers: statefulHeaders({ 'content-type': 'application/json' }), body: JSON.stringify(body) });
@@ -255,10 +271,10 @@ export function createApiClient({ baseUrl, fetcher = fetch }: ApiClientOptions) 
       return requestJson<TOutput>(`v1/marketplace/listings/${encodeURIComponent(id)}`, { method: 'PATCH', headers: statefulHeaders({ 'content-type': 'application/json' }), body: JSON.stringify(body) });
     },
     submitMarketplaceListing<TOutput>(id: string): Promise<TOutput> {
-      return requestJson<TOutput>(`v1/marketplace/listings/${encodeURIComponent(id)}/submit`, { method: 'POST', headers: statefulHeaders({ 'content-type': 'application/json' }), body: '{}' });
+      return requestJson<TOutput>(`v1/marketplace/listings/${encodeURIComponent(id)}/submit`, { method: 'POST', headers: statefulHeaders() });
     },
     archiveMarketplaceListing<TOutput>(id: string): Promise<TOutput> {
-      return requestJson<TOutput>(`v1/marketplace/listings/${encodeURIComponent(id)}/archive`, { method: 'POST', headers: statefulHeaders({ 'content-type': 'application/json' }), body: '{}' });
+      return requestJson<TOutput>(`v1/marketplace/listings/${encodeURIComponent(id)}/archive`, { method: 'POST', headers: statefulHeaders() });
     },
     reportMarketplaceListing<TInput, TOutput>(id: string, body: TInput): Promise<TOutput> {
       return requestJson<TOutput>(`v1/marketplace/listings/${encodeURIComponent(id)}/reports`, { method: 'POST', headers: statefulHeaders({ 'content-type': 'application/json' }), body: JSON.stringify(body) });
@@ -333,22 +349,22 @@ export function createApiClient({ baseUrl, fetcher = fetch }: ApiClientOptions) 
       return requestJson<TOutput>(`v1/digital/admin/variants/${encodeURIComponent(variantId)}/stock/import`, { method: 'POST', headers: statefulHeaders({ 'content-type': 'application/json' }), body: JSON.stringify(body) });
     },
     getGame<TOutput>(id: string): Promise<TOutput> {
-      return requestJson<TOutput>(`api/v1/games/${encodeURIComponent(id)}`, { method: 'GET' });
+      return requestJson<TOutput>(`v1/games/${encodeURIComponent(id)}`, { method: 'GET' });
     },
     getGameServers<TOutput>(id: string): Promise<TOutput> {
-      return requestJson<TOutput>(`api/v1/games/${encodeURIComponent(id)}/servers`, { method: 'GET' });
+      return requestJson<TOutput>(`v1/games/${encodeURIComponent(id)}/servers`, { method: 'GET' });
     },
     validateGamePackageInput<TInput, TOutput>(gameId: string, variantId: string, body: TInput): Promise<TOutput> {
-      return requestJson<TOutput>(`api/v1/games/${encodeURIComponent(gameId)}/packages/${encodeURIComponent(variantId)}/input-validation`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+      return requestJson<TOutput>(`v1/games/${encodeURIComponent(gameId)}/packages/${encodeURIComponent(variantId)}/input-validation`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
     },
     getGameProviderReadiness<TOutput>(variantId: string): Promise<TOutput> {
-      return requestJson<TOutput>(`api/v1/games/admin/packages/${encodeURIComponent(variantId)}/provider-readiness`, { method: 'GET' });
+      return requestJson<TOutput>(`v1/games/admin/packages/${encodeURIComponent(variantId)}/provider-readiness`, { method: 'GET' });
     },
     createGameProviderMapping<TInput, TOutput>(variantId: string, body: TInput): Promise<TOutput> {
-      return requestJson<TOutput>(`api/v1/games/packages/${encodeURIComponent(variantId)}/provider-mappings`, { method: 'POST', headers: statefulHeaders({ 'content-type': 'application/json' }), body: JSON.stringify(body) });
+      return requestJson<TOutput>(`v1/games/packages/${encodeURIComponent(variantId)}/provider-mappings`, { method: 'POST', headers: statefulHeaders({ 'content-type': 'application/json' }), body: JSON.stringify(body) });
     },
     updateGameProviderMapping<TOutput>(mappingId: string, active: boolean): Promise<TOutput> {
-      return requestJson<TOutput>(`api/v1/games/provider-mappings/${encodeURIComponent(mappingId)}/status`, { method: 'PATCH', headers: statefulHeaders({ 'content-type': 'application/json' }), body: JSON.stringify({ active }) });
+      return requestJson<TOutput>(`v1/games/provider-mappings/${encodeURIComponent(mappingId)}/status`, { method: 'PATCH', headers: statefulHeaders({ 'content-type': 'application/json' }), body: JSON.stringify({ active }) });
     },
   };
 }

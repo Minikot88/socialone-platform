@@ -1,5 +1,26 @@
 # Provider Integration
 
+## Local catalog sync coordination
+
+The native catalog commands acquire an exclusive file for each selected provider
+under the current user's temporary directory in `socialone-catalog-sync/`
+before any upstream read. This includes explicit previews, reconciliation and
+replay. A competing command in any checkout sharing that temporary directory
+returns `catalog_sync_locked` without making another read. Checkpoints remain
+under `backend/.local-cache/provider-sync/` in the originating checkout.
+Commands release their own files on completion or handled failure. Following
+an abrupt process exit, check the recorded PID, start time and active commands
+before clearing a confirmed stale lock. The files do not coordinate separate
+hosts or separate temporary directories. PostgreSQL transaction locks still protect staging writes.
+
+Rexzy checkpoints keep the original per-product observation time. Legacy cached
+details use the checkpoint start as a conservative lower bound. Replaying a
+snapshot does not refresh the price observation time. An older price cannot
+replace a newer observation. Provider cost is independent of retail approval.
+Staged finalization locks the account before reading the last complete run and
+checks its row count. Missing or changed prices abort finalization because
+staged product rows alone cannot establish a price observation time.
+
 ## Provider routing policy
 
 The central routing policy for this phase is Game Top-up, Mobile Top-up, Cash Cards and slip-readiness through Rexzy, and Social Media Services through ADS4U. Legacy 24Term and 24Social remain historical references and must not be selected as automatic fallbacks. Live purchase operations remain disabled. Provider credentials and status never enable a purchase path by themselves.
@@ -39,6 +60,8 @@ Products must remain internal Draft staging. Reseller cost is not a retail price
 
 The guarded BYShop catalog command accepts `--preview` for balance, catalog, detail and category verification without initializing Prisma. From `backend`, with the existing approved credentials in `backend/.env` and both purchase flags false, set `SOCIALONE_BYSHOP_CATALOG_IMPORT_APPROVED=true` and run `node scripts/sync-byshop-catalog.mjs --preview` after the backend build. Staging sync still requires the approved database connection and writes only to internal staging. History remains opt-in and its summary contains order ID, price and time.
 
+For an authorized staging sync, `--verify-idempotency` checks the staged product, variant and price records within the same transaction and reports `replay_verification`. It uses one captured provider snapshot. Repeat submission against the same approved input is a separate acceptance check. Costs must fit the database decimal precision exactly, and a stale observation cannot replace a newer staged observation.
+
 
 Read-only provider balances and catalog responses are not Wallet transactions. Owner-authorized provider registry and account rows for Rexzy and ADS4U are present; both accounts are read-enabled and `live_order_enabled=false`. Environment-variable credential references are stored without API-key values. The latest successful Rexzy sync at `2026-12-25T04:19:21.336Z` is staged as 73 provider products, 869 provider variants, 863 THB `provider_package_total` cost rows and 863 matching price-history rows; six zero-amount/zero-cost choices are `unavailable` and have no price. An immediate idempotency replay created no duplicates. This is source cost data only: no selling price or retail price history exists. Canonical products/variants/mappings remain as previously provisioned, unpublished and inactive; the import did not publish or create retail prices. ADS4U staging now has 4,488 `staged` and six `unavailable` provider products after lifecycle reconciliation. No provider variants, prices, mappings or public products were created. The guarded local importer is available; the admin `catalog-sync` POST remains a no-write disabled response, and scheduled sync remains disabled while Redis is unavailable.
 
@@ -55,3 +78,19 @@ Rexzy's 24 contract entries are 18 GET and 6 POST. The 18 GET entries are implem
 References: [24Term Provider Specification](../../references/providers/24TERM_PROVIDER_SPECIFICATION.md) is retained as legacy history; it is not active routing evidence.
 
 Phase 09 owner-authorized Aiven update: Rexzy provider reads and catalog sync succeeded over the verified static egress. The current provider snapshot remains 73 products/869 choices, including 863 positive THB cost records and six unavailable zero-value choices. The duplicate replay made no duplicate rows. Existing canonical records and disabled markets remain unpublished; no retail price or provider transaction was added. ADS4U remains internal-only: its 4,488-service/560-category snapshot was reconciled by provider service ID. Six missing records were preserved as unavailable and 47 changed records were refreshed. No canonical ADS4U mapping, price, variant or public catalog data was created.
+
+## Full initial catalog sync — 2026-12-29
+
+Rexzy used the approved static-egress read path for the three `/{system}/products` lists and `/{system}/products/{company_id}` details for game top-up, mobile top-up and cash cards. These are catalog reads; order creation and slip verification are prohibited. Balance and history are separate restricted operations and were not needed for this sync. No transaction endpoint was called.
+
+ADS4U used the read-only `services` action, which is a POST in its API. The internal catalog permission does not grant commercial use. The API response did not establish currency or billing units. `add`, refill and cancel remain disabled; status and refill-status reads are restricted. BYShop remains disabled: its `/product` endpoint was not called, and buy, report and activation remain prohibited.
+
+See [the verification report](../../reports/phase09/FULL-PROVIDER-SYNC-VERIFICATION.md) for current counts, missing fields, image rights, schedule proposals and limitations. The contract inventory distinguishes permitted reads, restricted reads and disabled transactions. Where fees or terms are not established, treat the endpoint as unverified and do not call it for catalog refresh.
+
+## Admin catalog sync controls
+
+`GET /v1/admin/providers/:code/catalog-sync` reads schedule state and the last complete run. The matching `PATCH` saves a recurring interval from 60 to 10,080 minutes. `POST` queues a manual catalog snapshot. Both writes require the current revision, `catalog.manage` and `CATALOG_SYNC_CONTROL_ENABLED=true` in Development. Manual requests and recurrence share one claim per provider. The catalog operation combines the fields returned by the provider's catalog endpoint. Rexzy and ADS4U are the only supported provider scopes.
+
+Execution stays disabled until separately authorized for the pinned development Aiven hostname. The standalone runner supports `--once` and `--watch`. It checks `SOCIALONE_CATALOG_SCHEDULER_EXECUTION_APPROVED`, `SOCIALONE_PROVIDER_CATALOG_IMPORT_APPROVED`, and the exact `SOCIALONE_CATALOG_SCHEDULER_APPROVED_HOST`. The runner only reads authorized catalog endpoints and writes provider staging. A manual failure is visible for operator retry. Rexzy can resume from its checkpoint. Recurring runs start after their configured interval, and an interrupted run retains its state until its lease expires. The latest run summary counts provider transport attempts, including retries. Counts may be unknown if the importer ends without a summary.
+
+Admin catalog reads bypass Redis and use PostgreSQL only. Provider snapshot refreshes do not publish catalog products or overwrite retail prices. Before authorizing execution, verify the approved hostname, provider configuration, rate limits, recovery requirements and live readiness. See [Post Full Sync verification](../../reports/phase09/POST-FULL-SYNC-VERIFICATION.md) for isolated checks.

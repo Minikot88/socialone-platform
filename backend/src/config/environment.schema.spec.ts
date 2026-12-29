@@ -25,6 +25,31 @@ describe('environment security validation', () => {
     expect(environmentSchema.safeParse({ ...validEnvironment(), REXZY_REQUEST_TIMEOUT_MS: '70000' }).success).toBe(false);
   });
 
+  it('keeps both worker switches off and bounds the local and provider cadences', () => {
+    const parsed = environmentSchema.parse(validEnvironment());
+    expect(parsed.WORKER_SCHEDULED_READS_ENABLED).toBe(false);
+    expect(parsed.WORKER_REXZY_BALANCE_ENABLED).toBe(false);
+    expect(parsed.WORKER_LOCAL_HEALTH_INTERVAL_SECONDS).toBe(300);
+    expect(parsed.WORKER_REXZY_BALANCE_INTERVAL_SECONDS).toBe(21_600);
+    expect(environmentSchema.safeParse({ ...validEnvironment(), WORKER_LOCAL_HEALTH_INTERVAL_SECONDS: '59' }).success).toBe(false);
+    expect(environmentSchema.safeParse({ ...validEnvironment(), WORKER_REXZY_BALANCE_INTERVAL_SECONDS: '3599' }).success).toBe(false);
+  });
+
+  it('requires the local worker and complete Rexzy egress settings for a scheduled balance read', () => {
+    const base = { ...validEnvironment(), WORKER_REXZY_BALANCE_ENABLED: 'true' };
+    expect(environmentSchema.safeParse(base).success).toBe(false);
+    const enabled = {
+      ...base,
+      WORKER_SCHEDULED_READS_ENABLED: 'true',
+      REXZY_API_ENABLED: 'true',
+      REXZY_API_KEY: 'test-only',
+      REXZY_PROXY_ENABLED: 'true',
+      REXZY_PROXY_URL: 'socks5h://127.0.0.1:1080',
+    };
+    expect(environmentSchema.safeParse(enabled).success).toBe(false);
+    expect(environmentSchema.safeParse({ ...enabled, REXZY_REGISTERED_IP: '192.0.2.1' }).success).toBe(true);
+  });
+
   it('requires the approved loopback SOCKS5 remote-DNS proxy whenever Rexzy reads are enabled', () => {
     const rexzyEnabled = { ...validEnvironment(), REXZY_API_ENABLED: 'true', REXZY_API_KEY: 'present' };
     expect(environmentSchema.safeParse(rexzyEnabled).success).toBe(false);

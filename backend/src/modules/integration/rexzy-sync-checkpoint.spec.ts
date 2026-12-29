@@ -22,6 +22,7 @@ describe('Rexzy sync checkpoint', () => {
     temporaryDirectories.push(directory);
     const path = join(directory, 'provider-sync', 'rexzy.json');
     const checkpoint = emptyRexzySyncCheckpoint();
+    checkpoint.startedAt = Date.now();
     const fingerprint = rexzyCatalogFingerprint('game-topup', 'THB', [{ company_id: '001', name: 'Verified game', choices_count: 1 }]);
     checkpoint.catalogs['game-topup'] = {
       fingerprint,
@@ -52,5 +53,18 @@ describe('Rexzy sync checkpoint', () => {
     expect(await loadRexzySyncCheckpoint(path)).toEqual(emptyRexzySyncCheckpoint());
     await writeFile(path, JSON.stringify({ version: 1, catalogs: { 'game-topup': { fingerprint: 'x', currency: 'THB', products: null } } }));
     expect(await loadRexzySyncCheckpoint(path)).toEqual(emptyRexzySyncCheckpoint());
+  });
+
+  it('does not reuse expired or future checkpoints even when the catalog fingerprint matches', async () => {
+    const directory = await mkdtemp(join(tmpdir(), 'socialone-rexzy-expiry-'));
+    temporaryDirectories.push(directory);
+    const path = join(directory, 'provider-sync', 'rexzy.json');
+    for (const startedAt of [Date.now() - 86_400_001, Date.now() + 60_000]) {
+      const checkpoint = emptyRexzySyncCheckpoint();
+      checkpoint.startedAt = startedAt;
+      checkpoint.catalogs['game-topup'] = { fingerprint: 'old', currency: 'THB', products: {} };
+      await saveRexzySyncCheckpoint(path, checkpoint);
+      expect(await loadRexzySyncCheckpoint(path)).toEqual(emptyRexzySyncCheckpoint());
+    }
   });
 });

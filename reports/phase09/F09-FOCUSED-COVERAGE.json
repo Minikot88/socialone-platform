@@ -1,0 +1,581 @@
+{
+  "scope": "Synthetic Chromium Admin sweep. Tests cover specific operations and states, not full CRUD or all roles.",
+  "logs": [
+    "c1670055de5ce9723933790e2bdaa502cfe2d99281ca03de05073bbbb2b67c30",
+    "f4e9880e70d53c54371b5730bfcabfff0cccbf9abd7600471cb0dddea4b41b72"
+  ],
+  "passedTests": 95,
+  "contexts": [
+    {
+      "id": 72,
+      "name": "dashboard",
+      "status": "FOCUSED_ONLY",
+      "tests": [
+        {
+          "file": "phase09-admin-overview.spec.ts",
+          "title": "admin dashboard displays populated metrics at the required widths",
+          "sourceSha256": "f055f1995d6a091a474a750979711fccead9d4254a0459b02718c2335a32e8fb"
+        },
+        {
+          "file": "phase09-admin-overview.spec.ts",
+          "title": "admin dashboard keyboard link opens the populated /admin/catalog",
+          "sourceSha256": "f055f1995d6a091a474a750979711fccead9d4254a0459b02718c2335a32e8fb"
+        },
+        {
+          "file": "phase09-admin-overview.spec.ts",
+          "title": "admin dashboard keyboard link opens the populated /admin/orders",
+          "sourceSha256": "f055f1995d6a091a474a750979711fccead9d4254a0459b02718c2335a32e8fb"
+        },
+        {
+          "file": "phase09-admin-overview.spec.ts",
+          "title": "admin dashboard keyboard link opens the populated /admin/providers",
+          "sourceSha256": "f055f1995d6a091a474a750979711fccead9d4254a0459b02718c2335a32e8fb"
+        }
+      ]
+    },
+    {
+      "id": 73,
+      "name": "orders",
+      "status": "FOCUSED_ONLY",
+      "tests": [
+        {
+          "file": "phase09-admin-overview.spec.ts",
+          "title": "Admin orders show readable customer IDs and preserve exact amounts in the allowed fixture",
+          "sourceSha256": "f055f1995d6a091a474a750979711fccead9d4254a0459b02718c2335a32e8fb"
+        }
+      ]
+    },
+    {
+      "id": 74,
+      "name": "order detail",
+      "status": "FOCUSED_ONLY",
+      "tests": [
+        {
+          "file": "phase09-admin-overview.spec.ts",
+          "title": "admin order detail keeps long references readable and its item table keyboard-scrollable",
+          "sourceSha256": "f055f1995d6a091a474a750979711fccead9d4254a0459b02718c2335a32e8fb"
+        },
+        {
+          "file": "phase09-admin-overview.spec.ts",
+          "title": "admin order detail restores keyboard focus after transient failures",
+          "sourceSha256": "f055f1995d6a091a474a750979711fccead9d4254a0459b02718c2335a32e8fb"
+        }
+      ]
+    },
+    {
+      "id": 75,
+      "name": "customers",
+      "status": "FOCUSED_ONLY",
+      "tests": [
+        {
+          "file": "phase09-admin-users.spec.ts",
+          "title": "member status editing respects permission and supports cancel and retries",
+          "sourceSha256": "63ee079514914e3606ea29ff6d3800307d28cf7377b70303debd18df464ce6ec"
+        }
+      ]
+    },
+    {
+      "id": 76,
+      "name": "roles",
+      "status": "FOCUSED_ONLY",
+      "tests": [
+        {
+          "file": "phase09-admin-roles.spec.ts",
+          "title": "role permission changes respect scoped choices and recover from a failed save",
+          "sourceSha256": "1f50c6c5861bf27bf8eedcf872c9fafc0c81b1c43400494a9956912511dcc269"
+        }
+      ]
+    },
+    {
+      "id": 77,
+      "name": "provider API",
+      "status": "FOCUSED_ONLY",
+      "tests": [
+        {
+          "file": "phase09-admin-providers.spec.ts",
+          "title": "signed-in provider history and mappings survive a direct load and a provider switch",
+          "sourceSha256": "e200b900c6063a15737e2af2043121b4c446f58431ee0b352c3999adc9638948"
+        }
+      ]
+    },
+    {
+      "id": 78,
+      "name": "sync history",
+      "status": "FOCUSED_ONLY",
+      "tests": [
+        {
+          "file": "phase09-admin-providers.spec.ts",
+          "title": "signed-in provider history and mappings survive a direct load and a provider switch",
+          "sourceSha256": "e200b900c6063a15737e2af2043121b4c446f58431ee0b352c3999adc9638948"
+        }
+      ]
+    },
+    {
+      "id": 79,
+      "name": "games",
+      "status": "FOCUSED_ONLY",
+      "tests": [
+        {
+          "file": "phase09-admin-games.spec.ts",
+          "title": "Games #79 shows stored game metadata and opens the matching catalog product",
+          "sourceSha256": "d3126d81205e55a30a18e0764523cbd4bce1103450719fe6ce40eb5c99358b6e"
+        },
+        {
+          "file": "phase09-admin-games.spec.ts",
+          "title": "Games #79 clears denied rows and retries only the internal list",
+          "sourceSha256": "d3126d81205e55a30a18e0764523cbd4bce1103450719fe6ce40eb5c99358b6e"
+        }
+      ]
+    },
+    {
+      "id": 80,
+      "name": "game packages",
+      "status": "FOCUSED_ONLY",
+      "tests": [
+        {
+          "file": "phase09-admin-packages.spec.ts",
+          "title": "Packages #80 keeps long game names readable at all required widths",
+          "sourceSha256": "8129329cac38e8dab7e19c79b727bf882c730e5dd10ee233a402cf7b85855697"
+        },
+        {
+          "file": "phase09-admin-packages.spec.ts",
+          "title": "Packages #80 renders the game and current retail fields without rounding",
+          "sourceSha256": "8129329cac38e8dab7e19c79b727bf882c730e5dd10ee233a402cf7b85855697"
+        },
+        {
+          "file": "phase09-admin-packages.spec.ts",
+          "title": "Packages #80 filters by server status from page one and preserves the search text",
+          "sourceSha256": "8129329cac38e8dab7e19c79b727bf882c730e5dd10ee233a402cf7b85855697"
+        },
+        {
+          "file": "phase09-admin-packages.spec.ts",
+          "title": "Packages #80 hides rows when the API denies access",
+          "sourceSha256": "8129329cac38e8dab7e19c79b727bf882c730e5dd10ee233a402cf7b85855697"
+        }
+      ]
+    },
+    {
+      "id": 81,
+      "name": "social catalog",
+      "status": "FOCUSED_ONLY",
+      "tests": [
+        {
+          "file": "phase09-admin-social-draft.spec.ts",
+          "title": "Social admin reloads an uncertain draft save before re-entry",
+          "sourceSha256": "65233e71f95b2a016511e671f9dff3d51b6cd805b328e5e1aab06d0ebe468c35"
+        }
+      ]
+    },
+    {
+      "id": 82,
+      "name": "service approval",
+      "status": "FOCUSED_ONLY",
+      "tests": [
+        {
+          "file": "phase09-admin-service-approval.spec.ts",
+          "title": "service approval keeps the reviewed service name readable at all required widths",
+          "sourceSha256": "ff6b6ea643d04df9fa767bfd44405577c61dfae68c3431d38cd13589b70c7db7"
+        },
+        {
+          "file": "phase09-admin-service-approval.spec.ts",
+          "title": "service approval shows stored review results and retries a filtered read",
+          "sourceSha256": "ff6b6ea643d04df9fa767bfd44405577c61dfae68c3431d38cd13589b70c7db7"
+        }
+      ]
+    },
+    {
+      "id": 83,
+      "name": "classifieds",
+      "status": "FOCUSED_ONLY",
+      "tests": [
+        {
+          "file": "phase09-admin-classifieds.spec.ts",
+          "title": "Admin Classifieds #83 keeps content visible while the mobile menu is closed and restores keyboard focus",
+          "sourceSha256": "5a8aefdc266b8466118e2d830399bb40241efaea0a142ac079675213eb693819"
+        },
+        {
+          "file": "phase09-admin-classifieds.spec.ts",
+          "title": "Admin Classifieds #83 desktop sidebar keeps the active section in view without moving page focus",
+          "sourceSha256": "5a8aefdc266b8466118e2d830399bb40241efaea0a142ac079675213eb693819"
+        },
+        {
+          "file": "phase09-admin-classifieds.spec.ts",
+          "title": "Admin Classifieds #83 shows only the scoped listing, game and seller reference after recovery",
+          "sourceSha256": "5a8aefdc266b8466118e2d830399bb40241efaea0a142ac079675213eb693819"
+        },
+        {
+          "file": "phase09-admin-classifieds.spec.ts",
+          "title": "Admin Classifieds #83 filters the first page by status and preserves search through retry",
+          "sourceSha256": "5a8aefdc266b8466118e2d830399bb40241efaea0a142ac079675213eb693819"
+        }
+      ]
+    },
+    {
+      "id": 84,
+      "name": "gear",
+      "status": "FOCUSED_ONLY",
+      "tests": [
+        {
+          "file": "phase09-admin-gear.spec.ts",
+          "title": "Admin Gear #84 keeps linked program names readable across required widths",
+          "sourceSha256": "dd6f7ff1b6aa3892f37d0c9fd940d279a55a65c7d04e502a11b6fc92ad8bb45b"
+        },
+        {
+          "file": "phase09-admin-gear.spec.ts",
+          "title": "Admin Gear #84 shows linked categories and programs and enters only the existing draft editor",
+          "sourceSha256": "dd6f7ff1b6aa3892f37d0c9fd940d279a55a65c7d04e502a11b6fc92ad8bb45b"
+        },
+        {
+          "file": "phase09-admin-gear.spec.ts",
+          "title": "Admin Gear #84 hides the list and draft actions on authorization denial",
+          "sourceSha256": "dd6f7ff1b6aa3892f37d0c9fd940d279a55a65c7d04e502a11b6fc92ad8bb45b"
+        }
+      ]
+    },
+    {
+      "id": 85,
+      "name": "memberships",
+      "status": "FOCUSED_ONLY",
+      "tests": [
+        {
+          "file": "phase09-admin-overview.spec.ts",
+          "title": "digital admin #85 shows creation time and searches the scoped catalog",
+          "sourceSha256": "f055f1995d6a091a474a750979711fccead9d4254a0459b02718c2335a32e8fb"
+        }
+      ]
+    },
+    {
+      "id": 86,
+      "name": "partners",
+      "status": "FOCUSED_ONLY",
+      "tests": [
+        {
+          "file": "phase09-admin-partners.spec.ts",
+          "title": "affiliate partner programs show the API channel and keep the full unpaged list on retry",
+          "sourceSha256": "34a03af1792cf06cda3ca9307106bea69f0d2820ea3551cf4d68b701bed2f32d"
+        }
+      ]
+    },
+    {
+      "id": 87,
+      "name": "product feed",
+      "status": "FOCUSED_ONLY",
+      "tests": [
+        {
+          "file": "phase09-admin-overview.spec.ts",
+          "title": "product feed keeps authorized affiliate destinations readable and keyboard reachable",
+          "sourceSha256": "f055f1995d6a091a474a750979711fccead9d4254a0459b02718c2335a32e8fb"
+        }
+      ]
+    },
+    {
+      "id": 88,
+      "name": "pricing",
+      "status": "FOCUSED_ONLY",
+      "tests": [
+        {
+          "file": "phase09-admin-pricing-status.spec.ts",
+          "title": "Pricing status #88 confirms one change, cancels by keyboard and supports enable and disable",
+          "sourceSha256": "fcdd29fc43d90571c474ddd7c2e29d3f21af881747b7388d7a17a20041d4e377"
+        },
+        {
+          "file": "phase09-admin-pricing-status.spec.ts",
+          "title": "Pricing status #88 reconciles a lost acknowledgement using one fresh list and never resends",
+          "sourceSha256": "fcdd29fc43d90571c474ddd7c2e29d3f21af881747b7388d7a17a20041d4e377"
+        },
+        {
+          "file": "phase09-admin-pricing-status.spec.ts",
+          "title": "Pricing status #88 keeps failed reconciliation safe and requires a new confirmation if no change is observed",
+          "sourceSha256": "fcdd29fc43d90571c474ddd7c2e29d3f21af881747b7388d7a17a20041d4e377"
+        },
+        {
+          "file": "phase09-admin-pricing-status.spec.ts",
+          "title": "Pricing status #88 removes a missing rule only after the authorized list is read again",
+          "sourceSha256": "fcdd29fc43d90571c474ddd7c2e29d3f21af881747b7388d7a17a20041d4e377"
+        },
+        {
+          "file": "phase09-admin-pricing-status.spec.ts",
+          "title": "Pricing status #88 clears protected rules on PATCH 401 and reloads without another write",
+          "sourceSha256": "fcdd29fc43d90571c474ddd7c2e29d3f21af881747b7388d7a17a20041d4e377"
+        },
+        {
+          "file": "phase09-admin-pricing-status.spec.ts",
+          "title": "Pricing status #88 clears protected rules on PATCH 403 and reloads without another write",
+          "sourceSha256": "fcdd29fc43d90571c474ddd7c2e29d3f21af881747b7388d7a17a20041d4e377"
+        },
+        {
+          "file": "phase09-admin-pricing-status.spec.ts",
+          "title": "Pricing status #88 discards an unsubmitted confirmation on navigation",
+          "sourceSha256": "fcdd29fc43d90571c474ddd7c2e29d3f21af881747b7388d7a17a20041d4e377"
+        },
+        {
+          "file": "phase09-admin-pricing-status.spec.ts",
+          "title": "Pricing status #88 keeps the same page during confirmation, pending write and reconciliation",
+          "sourceSha256": "fcdd29fc43d90571c474ddd7c2e29d3f21af881747b7388d7a17a20041d4e377"
+        },
+        {
+          "file": "phase09-admin-pricing-status.spec.ts",
+          "title": "Pricing status #88 keeps a pending rule locked through a round trip and resumes reconciliation",
+          "sourceSha256": "fcdd29fc43d90571c474ddd7c2e29d3f21af881747b7388d7a17a20041d4e377"
+        }
+      ]
+    },
+    {
+      "id": 89,
+      "name": "finance overview",
+      "status": "FOCUSED_ONLY",
+      "tests": [
+        {
+          "file": "phase09-admin-financial-overview.spec.ts",
+          "title": "financial overview includes the order count and exact totals for each sales currency",
+          "sourceSha256": "f1c4dc89d27e47aaeafb2f6b5337a74be133b8b90160d925fe026b52a38ca2ec"
+        },
+        {
+          "file": "phase09-admin-financial-overview.spec.ts",
+          "title": "financial overview hides totals after HTTP 401",
+          "sourceSha256": "f1c4dc89d27e47aaeafb2f6b5337a74be133b8b90160d925fe026b52a38ca2ec"
+        },
+        {
+          "file": "phase09-admin-financial-overview.spec.ts",
+          "title": "financial overview hides totals after HTTP 403",
+          "sourceSha256": "f1c4dc89d27e47aaeafb2f6b5337a74be133b8b90160d925fe026b52a38ca2ec"
+        },
+        {
+          "file": "phase09-admin-financial-overview.spec.ts",
+          "title": "financial overview recovers from a temporary read failure by keyboard",
+          "sourceSha256": "f1c4dc89d27e47aaeafb2f6b5337a74be133b8b90160d925fe026b52a38ca2ec"
+        }
+      ]
+    },
+    {
+      "id": 90,
+      "name": "ledger",
+      "status": "FOCUSED_ONLY",
+      "tests": [
+        {
+          "file": "phase09-admin-ledger.spec.ts",
+          "title": "ledger shows the full transaction number for a finance fixture",
+          "sourceSha256": "e9a40c06735d49ddc4d7498fb1325bc04e994e7a99697348c01c772000f5e88d"
+        }
+      ]
+    },
+    {
+      "id": 91,
+      "name": "refunds",
+      "status": "FOCUSED_ONLY",
+      "tests": [
+        {
+          "file": "phase09-admin-ledger.spec.ts",
+          "title": "refund queue preserves finance read criteria and keyboard focus after a failed retry",
+          "sourceSha256": "e9a40c06735d49ddc4d7498fb1325bc04e994e7a99697348c01c772000f5e88d"
+        },
+        {
+          "file": "phase09-admin-ledger.spec.ts",
+          "title": "refund queue leaves no finance data visible to a guest or support fixture",
+          "sourceSha256": "e9a40c06735d49ddc4d7498fb1325bc04e994e7a99697348c01c772000f5e88d"
+        }
+      ]
+    },
+    {
+      "id": 92,
+      "name": "promotions",
+      "status": "FOCUSED_ONLY",
+      "tests": [
+        {
+          "file": "phase09-admin-promotions-recovery.spec.ts",
+          "title": "Promotions denial clears private controls and retries only the read",
+          "sourceSha256": "349d534fb50ffa7f7dcd1286d6649cbce5ceece295ce430b4699e663bd0c52dc"
+        },
+        {
+          "file": "phase09-admin-promotions-recovery.spec.ts",
+          "title": "Promotions guest is offered sign-in without private controls",
+          "sourceSha256": "349d534fb50ffa7f7dcd1286d6649cbce5ceece295ce430b4699e663bd0c52dc"
+        }
+      ]
+    },
+    {
+      "id": 93,
+      "name": "loyalty",
+      "status": "FOCUSED_ONLY",
+      "tests": [
+        {
+          "file": "phase09-admin-loyalty.spec.ts",
+          "title": "admin edits a tier and refreshes qualification after a conflicting assignment",
+          "sourceSha256": "55fb2fbc52e9f2f5a46c1a483d478375e28372ba13c0f685482106b05e6984e2"
+        }
+      ]
+    },
+    {
+      "id": 94,
+      "name": "CMS activities",
+      "status": "FOCUSED_ONLY",
+      "tests": [
+        {
+          "file": "phase09-qa-cms-drafts.spec.ts",
+          "title": "CMS #94 validates and reconciles an uncertain draft creation without duplicate writes",
+          "sourceSha256": "c3ff05db5a373a56a5d7297f8776ab9b44ffc3314442ca04cfeffe81decea67c"
+        },
+        {
+          "file": "phase09-qa-cms-drafts.spec.ts",
+          "title": "CMS #94 checks the latest draft before editing and prevents a stale write",
+          "sourceSha256": "c3ff05db5a373a56a5d7297f8776ab9b44ffc3314442ca04cfeffe81decea67c"
+        },
+        {
+          "file": "phase09-qa-cms-drafts.spec.ts",
+          "title": "CMS #94 clears protected draft controls after a denied edit",
+          "sourceSha256": "c3ff05db5a373a56a5d7297f8776ab9b44ffc3314442ca04cfeffe81decea67c"
+        },
+        {
+          "file": "phase09-qa-cms-drafts.spec.ts",
+          "title": "an uncertain existing draft clears protected controls when recovery returns 401",
+          "sourceSha256": "c3ff05db5a373a56a5d7297f8776ab9b44ffc3314442ca04cfeffe81decea67c"
+        },
+        {
+          "file": "phase09-qa-cms-drafts.spec.ts",
+          "title": "an uncertain existing draft clears protected controls when recovery returns 403",
+          "sourceSha256": "c3ff05db5a373a56a5d7297f8776ab9b44ffc3314442ca04cfeffe81decea67c"
+        }
+      ]
+    },
+    {
+      "id": 95,
+      "name": "media",
+      "status": "FOCUSED_ONLY",
+      "tests": [
+        {
+          "file": "phase09-admin-overview.spec.ts",
+          "title": "media inventory makes long alt text readable at narrow widths and names the table region",
+          "sourceSha256": "f055f1995d6a091a474a750979711fccead9d4254a0459b02718c2335a32e8fb"
+        }
+      ]
+    },
+    {
+      "id": 96,
+      "name": "SEO",
+      "status": "FOCUSED_ONLY",
+      "tests": [
+        {
+          "file": "phase09-admin-seo-locales.spec.ts",
+          "title": "SEO draft uses an active locale and recovers when that locale is deactivated",
+          "sourceSha256": "e8abd293e311bc1bade0d038c1da8a01eeb87a3ac557048d4753db41ad40b6f9"
+        },
+        {
+          "file": "phase09-admin-seo-locales.spec.ts",
+          "title": "SEO draft still defaults to Thai when it is active",
+          "sourceSha256": "e8abd293e311bc1bade0d038c1da8a01eeb87a3ac557048d4753db41ad40b6f9"
+        }
+      ]
+    },
+    {
+      "id": 97,
+      "name": "notifications",
+      "status": "FOCUSED_ONLY",
+      "tests": [
+        {
+          "file": "phase09-admin-notifications-read.spec.ts",
+          "title": "Admin #97 reads delivery and template pages and removes the editor on denial",
+          "sourceSha256": "7f08e6d4ce99c7cd500d8231d3e7cbf3ac118bee8a4ebc5e9e2c645aa0a6e2df"
+        }
+      ]
+    },
+    {
+      "id": 98,
+      "name": "support",
+      "status": "FOCUSED_ONLY",
+      "tests": [
+        {
+          "file": "phase09-admin-support-reply-race.spec.ts",
+          "title": "Admin support ignores a late reply after A to B to A navigation",
+          "sourceSha256": "61f2530230fd9f9f7059673c330879d8c2d21f9df04b49ff5b6a26500ba41347"
+        }
+      ]
+    },
+    {
+      "id": 99,
+      "name": "reports",
+      "status": "FOCUSED_ONLY",
+      "tests": [
+        {
+          "file": "phase09-admin-overview.spec.ts",
+          "title": "admin report search sends the existing date range and resets the page",
+          "sourceSha256": "f055f1995d6a091a474a750979711fccead9d4254a0459b02718c2335a32e8fb"
+        }
+      ]
+    },
+    {
+      "id": 100,
+      "name": "audit",
+      "status": "FOCUSED_ONLY",
+      "tests": [
+        {
+          "file": "phase09-admin-overview.spec.ts",
+          "title": "audit action names remain readable in the mobile table",
+          "sourceSha256": "f055f1995d6a091a474a750979711fccead9d4254a0459b02718c2335a32e8fb"
+        }
+      ]
+    },
+    {
+      "id": 101,
+      "name": "health",
+      "status": "FOCUSED_ONLY",
+      "tests": [
+        {
+          "file": "phase09-admin-overview.spec.ts",
+          "title": "system health retries a failed singleton readiness read by keyboard",
+          "sourceSha256": "f055f1995d6a091a474a750979711fccead9d4254a0459b02718c2335a32e8fb"
+        }
+      ]
+    },
+    {
+      "id": 102,
+      "name": "settings",
+      "status": "FOCUSED_ONLY",
+      "tests": [
+        {
+          "file": "phase09-admin-settings-editor.spec.ts",
+          "title": "settings editor saves a typed value against the loaded version and requires reload after a stale write",
+          "sourceSha256": "5e30069cadc5a0c833baba178b5dc27bfaaa41ca6a772990a01a5c17a75fc353"
+        },
+        {
+          "file": "phase09-admin-settings-editor.spec.ts",
+          "title": "losing Settings read access evicts the list and discards the draft before authorization returns",
+          "sourceSha256": "5e30069cadc5a0c833baba178b5dc27bfaaa41ca6a772990a01a5c17a75fc353"
+        },
+        {
+          "file": "phase09-admin-settings-editor.spec.ts",
+          "title": "a late save acknowledgement after read denial neither resurrects Settings nor reloads it",
+          "sourceSha256": "5e30069cadc5a0c833baba178b5dc27bfaaa41ca6a772990a01a5c17a75fc353"
+        },
+        {
+          "file": "phase09-admin-settings-editor.spec.ts",
+          "title": "settings remain readable to a read-only operator and revoke the editor on a denied save",
+          "sourceSha256": "5e30069cadc5a0c833baba178b5dc27bfaaa41ca6a772990a01a5c17a75fc353"
+        }
+      ]
+    },
+    {
+      "id": 109,
+      "name": "mobile catalog",
+      "status": "FOCUSED_ONLY",
+      "tests": [
+        {
+          "file": "phase09-admin-overview.spec.ts",
+          "title": "digital admin #109 shows creation time and searches the scoped catalog",
+          "sourceSha256": "f055f1995d6a091a474a750979711fccead9d4254a0459b02718c2335a32e8fb"
+        }
+      ]
+    },
+    {
+      "id": 110,
+      "name": "prepaid catalog",
+      "status": "FOCUSED_ONLY",
+      "tests": [
+        {
+          "file": "phase09-admin-overview.spec.ts",
+          "title": "digital admin #110 shows creation time and searches the scoped catalog",
+          "sourceSha256": "f055f1995d6a091a474a750979711fccead9d4254a0459b02718c2335a32e8fb"
+        }
+      ]
+    }
+  ]
+}

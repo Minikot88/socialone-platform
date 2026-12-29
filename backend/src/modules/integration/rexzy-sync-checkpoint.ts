@@ -11,6 +11,7 @@ export type RexzyCheckpointProduct = {
 
 export type RexzySyncCheckpoint = {
   version: 1;
+  startedAt: number | null;
   catalogs: Record<string, {
     fingerprint: string;
     currency: string | null;
@@ -19,7 +20,7 @@ export type RexzySyncCheckpoint = {
 };
 
 export function emptyRexzySyncCheckpoint(): RexzySyncCheckpoint {
-  return { version: 1, catalogs: {} };
+  return { version: 1, startedAt: null, catalogs: {} };
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -37,6 +38,9 @@ function isCheckpointProduct(value: unknown): value is RexzyCheckpointProduct {
 
 function isSyncCheckpoint(value: unknown): value is RexzySyncCheckpoint {
   if (!isRecord(value) || value.version !== 1 || !isRecord(value.catalogs)) return false;
+  // A resumed snapshot must not silently reuse old package prices.
+  if (typeof value.startedAt !== 'number' || !Number.isFinite(value.startedAt)
+    || value.startedAt > Date.now() || Date.now() - value.startedAt > 24 * 60 * 60 * 1000) return false;
   return Object.values(value.catalogs).every((catalog) => isRecord(catalog)
     && typeof catalog.fingerprint === 'string'
     && (catalog.currency === null || typeof catalog.currency === 'string')

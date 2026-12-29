@@ -1,0 +1,37 @@
+# Original blocked tasks reassessment
+
+Baseline d4ff24a. Status and evidence checked against canonical commit 413a2238e8764d0d92501cdac8ba5dfdc828edd8.
+
+Windows availability rechecked at `e9b967c`. The local home, API health and database health returned HTTP 200. B-11 still needs a completed recovery point confirmed through Aiven management. The Rexzy SOCKS port refused connections, and the original authorized identity and independently verified host pin remain unavailable. Prior ADS4U and BYShop read-only results still apply. Staging refresh, history scope and commercial approval each require authorization.
+
+The native Redis and BullMQ fixture evidence still covers the local worker. The configured loopback Redis refused connections, and the worker and Rexzy schedule flags were disabled during the availability check. The ignored backend runtime configuration lacked SMTP host, user, password and sender. The prior verified STARTTLS result remains transport evidence, and authenticated delivery still awaits the authorized Brevo configuration.
+
+In the next Windows execution, the configured Redis endpoint was restored on `127.0.0.1:6379` with the pinned portable runtime. The actual Nest worker and manual health CLI passed with PostgreSQL unavailable and only the local health schedule registered. Rexzy still requires the authorized identity and host pin, Brevo still requires its authorized SMTP configuration, and B-11 still requires a current recovery point from Aiven management.
+
+| Task | Status | Root cause | Work and remaining acceptance | Evidence |
+| --- | --- | --- | --- | --- |
+| A-10 | BLOCKED | Original SSH identity and independently verified Linode pin absent. | Windows identity, known_hosts and agent searched. Restore both through secure authorized transfer. | [Canonical evidence](../../SOCIALONE_MASTER_V4.md#master-execution-queue) |
+| A-11 | DONE | No native loopback Redis runtime. | Portable pinned Redis and real BullMQ loopback tests passed. | [Canonical evidence](../../SOCIALONE_MASTER_V4.md#master-execution-queue) |
+| B-11 | BLOCKED | Latest confirmed recovery point predates Phase 09 migration. | Historical evidence, migration/TLS/pool/permissions checked. Current authorized management metadata remains unavailable. | [Canonical evidence](../../SOCIALONE_MASTER_V4.md#master-execution-queue) |
+| C1-05 | BLOCKED | Original authorized SSH identity absent. | Windows locations and agent checked. Secure restoration required. | [Canonical evidence](../../SOCIALONE_MASTER_V4.md#master-execution-queue) |
+| C1-06 | BLOCKED | Verified Linode host pin absent. | Existing known_hosts and configuration checked. Independently verified pin required. | [Canonical evidence](../../SOCIALONE_MASTER_V4.md#master-execution-queue) |
+| C1-07 | BLOCKED | Strictly pinned tunnel needs identity and pin. | No existing SOCKS listener. Do not bypass host verification. | [Canonical evidence](../../SOCIALONE_MASTER_V4.md#master-execution-queue) |
+| C1-08 | BLOCKED | Static egress depends on verified tunnel. | No direct fallback; verify assigned egress after tunnel recovery. | [Canonical evidence](../../SOCIALONE_MASTER_V4.md#master-execution-queue) |
+| C1-09 | BLOCKED | Approved balance read depends on verified egress. | Existing read-only path retained; live read awaits pinned tunnel. | [Canonical evidence](../../SOCIALONE_MASTER_V4.md#master-execution-queue) |
+| C1-10 | BLOCKED | Game catalog read depends on verified egress. | Local catalog and client routes verified; live catalog awaits pinned tunnel. | [Canonical evidence](../../SOCIALONE_MASTER_V4.md#master-execution-queue) |
+| C1-11 | BLOCKED | Mobile catalog read depends on verified egress. | Local mapping checks retained; live catalog awaits pinned tunnel. | [Canonical evidence](../../SOCIALONE_MASTER_V4.md#master-execution-queue) |
+| C1-12 | BLOCKED | Prepaid catalog read depends on verified egress. | Local mapping checks retained; live catalog awaits pinned tunnel. | [Canonical evidence](../../SOCIALONE_MASTER_V4.md#master-execution-queue) |
+| C1-13 | BLOCKED | Full reconciliation needs all approved live catalog reads. | Local projection and provenance checks passed; compare only after tunnel and approved snapshot. | [Canonical evidence](../../SOCIALONE_MASTER_V4.md#master-execution-queue) |
+| C3-08 | BLOCKED | No scoped approved BYShop order-history read. | Restricted client supports orderId; obtain approved scrubbed order IDs before enabling read. | [Canonical evidence](../../SOCIALONE_MASTER_V4.md#master-execution-queue) |
+| C3-12 | BLOCKED | Staging price history requires authorized refresh. | Exact decimal and transactional readback verified locally; actual staging remains unapproved. | [Canonical evidence](../../SOCIALONE_MASTER_V4.md#master-execution-queue) |
+| C3-13 | BLOCKED | Staging replay requires authorized snapshot. | Single-snapshot readback and interleaving fixtures passed; live staging replay requires approval. | [Canonical evidence](../../SOCIALONE_MASTER_V4.md#master-execution-queue) |
+| C3-14 | BLOCKED | Draft mapping needs approved staging snapshot. | Private draft code path verified; no unauthorized staging write. | [Canonical evidence](../../SOCIALONE_MASTER_V4.md#master-execution-queue) |
+| C3-16 | BLOCKED | No scoped approved history and order evidence. | Local reconciliation retained; needs approved scrubbed order IDs and stored order evidence. | [Canonical evidence](../../SOCIALONE_MASTER_V4.md#master-execution-queue) |
+| C3-19 | BLOCKED | Commercial resale rights not recorded. | Keep drafts private until Owner supplies approved rights record. | [Canonical evidence](../../SOCIALONE_MASTER_V4.md#master-execution-queue) |
+| C4-02 | BLOCKED | Rexzy balance read depends on verified tunnel. | Prior ADS4U/BYShop reads retained; compare Rexzy only after tunnel recovery. | [Canonical evidence](../../SOCIALONE_MASTER_V4.md#master-execution-queue) |
+| C4-03 | BLOCKED | Staging refresh is a separately authorized write. | Guarded read-only and draft paths checked. Snapshot, write scope and rollback approval needed. | [Canonical evidence](../../SOCIALONE_MASTER_V4.md#master-execution-queue) |
+| C4-04 | DONE | A scheduled read and cadence needed authorization. | Owner authorized local fixtures. The Rexzy balance schedule executed only its configured fixture GET. Live scheduling remains off pending tunnel, rate and runtime verification. | [Master evidence BS](../../SOCIALONE_MASTER_V4.md#master-execution-queue) |
+| C4-07 | BLOCKED | Approved commercial price inputs absent. | Cost separation and audit paths inspected; no prices or markups invented. | [Canonical evidence](../../SOCIALONE_MASTER_V4.md#master-execution-queue) |
+| C4-09 | BLOCKED | Rexzy health depends on verified tunnel. | Prior ADS4U/BYShop health reads retained; verify Rexzy through authorized tunnel. | [Canonical evidence](../../SOCIALONE_MASTER_V4.md#master-execution-queue) |
+| D-29 | DONE | Worker had no active application job for acceptance. | Manual health isolation, deduplication and configurable scheduling passed actual loopback Redis. The regression covered bounded retries, timeout and restart recovery. | [Master evidence BS](../../SOCIALONE_MASTER_V4.md#master-execution-queue) |
+| F-20 | BLOCKED | Final gate requires all applicable Phase 09 acceptance. | Dependency graph recalculated after each canonical checkpoint. External acceptance and remaining partial rows prevent closure. | [Receipt](DEPENDENCY_GRAPH.md) |

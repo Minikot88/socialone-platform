@@ -83,7 +83,7 @@ export class MfaService {
     }
     const codes = await this.prisma.identityMfaRecoveryCodes.findMany({ where: { user_id: userId, consumed_at: null }, select: { id: true, code_hash: true } });
     for (const recovery of codes) {
-      if (await argon2.verify(recovery.code_hash.toString(), code)) {
+      if (await argon2.verify(Buffer.from(recovery.code_hash).toString('utf8'), code)) {
         const consumed = await this.prisma.identityMfaRecoveryCodes.updateMany({ where: { id: recovery.id, consumed_at: null }, data: { consumed_at: new Date() } });
         if (consumed.count === 1) return true;
       }

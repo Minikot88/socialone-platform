@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, Param, Patch, Post, Query, Req, UseGuards } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Header, Param, Patch, Post, Query, Req, UseGuards } from '@nestjs/common';
 import { paginationQuerySchema } from '@socialone/contracts';
 import { ZodValidationPipe } from '../../common/zod-validation.pipe.js';
 import { MasterDataService } from './master-data.service.js';
@@ -11,6 +11,22 @@ type AdminRequest = { user: { id: string }; requestId?: string; correlationId?: 
 @Controller({ path: 'master-data', version: '1' })
 export class MasterDataController {
   constructor(private readonly service: MasterDataService) {}
+
+  @Get('admin/categories')
+  @UseGuards(SessionAuthGuard, PermissionGuard)
+  @RequirePermissions('master.data.manage')
+  @Header('Cache-Control', 'private, no-store')
+  categories(@Query(new ZodValidationPipe(paginationQuerySchema)) query: { page: number; pageSize: number }) {
+    return this.service.adminCategories(query.page, query.pageSize);
+  }
+
+  @Patch('admin/categories/:id')
+  @UseGuards(SessionAuthGuard, PermissionGuard)
+  @RequirePermissions('master.data.manage')
+  @Header('Cache-Control', 'private, no-store')
+  editCategory(@Req() request: AdminRequest, @Param('id') id: string, @Body() body: unknown) {
+    return this.service.editCategory(id, body, request.user.id, request.requestId, request.correlationId);
+  }
 
   @Get(':resource')
   list(@Param('resource') resource: string, @Query(new ZodValidationPipe(paginationQuerySchema)) query: { page: number; pageSize: number }) {
@@ -28,6 +44,7 @@ export class MasterDataController {
   @UseGuards(SessionAuthGuard, PermissionGuard)
   @RequirePermissions('master.data.manage')
   update(@Req() request: AdminRequest, @Param('resource') resource: string, @Param('id') id: string, @Body() body: unknown) {
+    if (resource === 'categories') return this.editCategory(request, id, body);
     return this.service.update(resource, id, body, request.user.id, request.requestId, request.correlationId);
   }
 

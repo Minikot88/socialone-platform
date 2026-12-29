@@ -14,6 +14,9 @@ describe('membership API view helpers', () => {
     expect(checkInAllowed({ can_check_in: false })).toBe(false)
     expect(checkInAllowed({ available: true, today: null })).toBe(true)
     expect(checkInAllowed({ available: true, today: { id: 'existing' } })).toBe(false)
+    expect(checkInAllowed({ available: true, can_check_in: false })).toBe(false)
+    expect(checkInAllowed({ available: false, can_check_in: true })).toBe(false)
+    expect(checkInAllowed({ available: true, can_check_in: true, today: { id: 'existing' } })).toBe(false)
     expect(checkInAllowed({})).toBe(false)
   })
 

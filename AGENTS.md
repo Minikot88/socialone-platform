@@ -16,7 +16,7 @@ Target architecture is Nuxt 4/Vue 3/TypeScript and NestJS/Fastify/TypeScript/Pri
 
 ## Project boundary and safety
 
-SocialOne is an independent project unrelated to organizational infrastructure. Keep any local services on `127.0.0.1`. Never import another project’s server, credentials, access profile, skills or runtime evidence. Owner-authorized development may connect to and migrate Aiven `socialone_db` through the approved service with verified TLS, a confirmed recovery point, and current migration approval. The owner has approved `masteradmin` as a development-only runtime and migration exception; store its credentials only in ignored local environment files and do not use this exception for Production. Do not bypass role-management controls, run destructive tests or seeds on Aiven, push, or deploy without separate owner authorization. Direct Aiven migration approval is recorded in `SOCIALONE_MASTER_V4.md`.
+SocialOne is an independent project unrelated to organizational infrastructure. Keep local services on `127.0.0.1`, or the explicitly configured `127.0.0.2` development fallback when default ports are occupied. Never import another project’s server, credentials, access profile, skills or runtime evidence. Owner-authorized development may connect to and migrate Aiven `socialone_db` through the approved service with verified TLS, a confirmed recovery point, and current migration approval. The owner has approved `masteradmin` as a development-only runtime and migration exception; store its credentials only in ignored local environment files and do not use this exception for Production. Do not bypass role-management controls, run destructive tests or seeds on Aiven, push, or deploy without separate owner authorization. Direct Aiven migration approval is recorded in `SOCIALONE_MASTER_V4.md`.
 
 Backend Phase 05 is owner-authorized against the existing Aiven schema. Email delivery is only for account verification and password recovery/reset. Authentication uses username/email plus password, verified email, TOTP/recovery codes, and server-side sessions. Google/Facebook login is `DEFERRED_POST_PRODUCTION_ACCEPTANCE`; keep both flags false and do not add OAuth routes or UI until separately authorized. Do not change Aiven schema in this phase. Passkeys remain blocked pending a narrowly scoped schema migration for WebAuthn counters/transports/device state.
 
@@ -59,3 +59,11 @@ Source of truth ของโปรเจกต์นี้คือ `.kimmizo/` 
 
 ค่าเริ่มต้นเป็น Plus Limit-First และทำงานแบบอนุกรม: ใช้ GPT-6 Luna กับงานทั่วไป/ประหยัด, ใช้ GPT-6.1 Sol กับงานซับซ้อนหรือเสี่ยงสูงเมื่อ live Host catalog รองรับ, และ fallback ไป GPT-6 Luna หรือ GPT-5.6 Luna/Terra/Sol ตามระดับงาน; Astra/Max/Ultra และหลายเอเจนต์ต้องได้รับอนุมัติจากบอส ห้ามเลือกอัตโนมัติ
 <!-- END KIMWEAVER-V2-MANAGED -->
+
+## SocialOne local development defaults
+
+Use `pnpm.cmd dev` from `D:\git\socialone-platform` to start both services in watch mode. Frontend is `http://127.0.0.1:3000` and backend is `http://127.0.0.1:8000`. Use these URLs for Codex browser checks and API health checks at `/v1/health` and `/v1/health/database`. Individual services can be started with `pnpm.cmd dev` inside `frontend` or `backend`.
+
+Check for existing listeners before starting. Reuse a verified SocialOne dev instance when available. Do not stop unrelated processes or run migrations, seeds, or live provider actions as part of startup. Backend uses TypeScript watch to preserve Nest decorator metadata.
+
+If either default address is occupied, the root dev launcher uses `127.0.0.2` for both services on the same ports. Read the URLs printed by the launcher and use them for Codex checks. Existing listeners, including legacy Docker on `127.0.0.1:8000`, remain untouched.

@@ -19,4 +19,18 @@ describe('AuditService redaction', () => {
       { event_id: 'event-id', field_name: 'api_key', before_redacted: '[REDACTED]', after_redacted: '[REDACTED]', redaction_class: 'sensitive' },
     ]);
   });
+
+  it('tracks the actor and request while masking credentials in structured text', async () => {
+    const create = vi.fn().mockResolvedValue({ id: 'security-event' });
+    const service = new AuditService({ auditSecurityEvents: { create } } as never);
+    const requestId = '00000000-0000-4000-8000-000000000001';
+    await service.recordSecurity({
+      userId: 'fixture-actor', eventType: 'auth.review', outcome: 'success', requestId,
+      details: { status: 'verified', notes: ['authorization: Bearer fixture-value', 'password="fixture phrase"'] },
+    });
+    expect(create).toHaveBeenCalledExactlyOnceWith({ data: {
+      user_id: 'fixture-actor', event_type: 'auth.review', outcome: 'success', request_id: requestId, ip_hash: undefined,
+      details_redacted: { status: 'verified', notes: ['authorization=[REDACTED]', 'password=[REDACTED]'] },
+    } });
+  });
 });

@@ -1,0 +1,46 @@
+{
+  "scope": "Public catalog shipped artwork projection, no storage disclosure or provider requests",
+  "base": "148dbcb",
+  "files": [
+    {
+      "path": "backend/src/common/public-artwork.ts",
+      "sha256": "cd4dcd29d68472f126de5ff74236281878ad23bdba69af07df60118d25de3690"
+    },
+    {
+      "path": "backend/src/common/public-artwork.spec.ts",
+      "sha256": "a5faa2a75d33f88e5aa589531fb49b9991af90242cc89e172a26ac4e0652d49e"
+    },
+    {
+      "path": "backend/src/modules/content/public-activity-assets.ts",
+      "sha256": "9dcc5d10b8b3f2a5b6a3b9f4b05b7b0dbe5239768fa8b9b2b565ab092f15b2a7"
+    },
+    {
+      "path": "backend/src/modules/catalog/catalog.service.ts",
+      "sha256": "f4b6f14217415eb72daad373d9e74712e0307d5909e216c7e7182b02e391bf2e"
+    },
+    {
+      "path": "backend/src/modules/catalog/catalog.controller.spec.ts",
+      "sha256": "c9207155e04fb9b57b20e620f3c575a327db4e998ad8ffb58d784c89ebd6f524"
+    },
+    {
+      "path": "backend/src/modules/game/game.service.ts",
+      "sha256": "55a8b47f30f97ac0ee2a2e3140e75f8f0e37971bb9c8f75e1ec2c2ab4c1bfe4e"
+    },
+    {
+      "path": "backend/src/modules/social/social.service.ts",
+      "sha256": "22884d4d4cfaf892f7ae887d497109aa88c361b5e5a1d63f812430f1f8435ce8"
+    },
+    {
+      "path": "backend/src/modules/digital/digital.service.ts",
+      "sha256": "43e5b8fcb6807a8ce20ac62ffae3b9aa47b03c557ee89f42027fd8a1efaa6415"
+    },
+    {
+      "path": "backend/src/modules/marketplace/marketplace.service.ts",
+      "sha256": "11d3ef34444e34b60e72350fe45370d76462376f63aee17d4172c0f2e7355808"
+    },
+    {
+      "path": "docs/api/API_CONTRACTS.md",
+      "sha256": "3c1135ab1955cab0c9b611747064ff3a1fc894bc919f6360261fd98084b6ef54"
+    }
+  ]
+}

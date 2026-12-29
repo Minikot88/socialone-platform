@@ -4,6 +4,10 @@
 **ความต้องการหลัก:** สมัยใหม่และมี fantasy นิด ๆ แต่ต้องเป็นทางการ สบายตา, Slim/Clean ไม่บวม, ใช้ได้จริง เข้าใจใน 3 วินาที, Thai first. ใช้ assets เดิมและ layout pattern เดียวกัน User/Admin. Version 49 เป็น source of truth สำหรับหน้าตาใหม่; old files ใน history ใช้อ้างอิงเท่านั้น.
 
 ## สี (จาก theme-v43.css + design-v49.css)
+
+ใช้พื้นหลังหลัก Light `#F2F5FA` ตาม computed CSS จากต้นแบบ V49 หน้าแรกมี gradient ตามต้นแบบ
+ผู้ใช้เปิด Dark Mode ผ่านตัวสลับธีมและระบบจำค่าที่เลือกไว้
+
 | Token | Light | Dark | ความหมาย |
 |---|---|---|---|
 | --brand-primary | #205B9C | #205B9C | primary actions พื้นน้ำเงินข้อความขาว |

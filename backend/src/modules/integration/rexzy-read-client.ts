@@ -1,3 +1,4 @@
+import { setTimeout as delay } from 'node:timers/promises';
 import { z } from 'zod';
 import type { ConfigService } from '@nestjs/config';
 import { ProviderReadError, providerJson, type ProviderReadTransport, type ReadProviderSystem } from './provider-contracts.js';
@@ -31,7 +32,7 @@ export class RexzyReadClient {
     return { url: new URL(path.replace(/^\//u, ''), `${base.toString().replace(/\/$/u, '')}/`), key };
   }
 
-  private async get<T>(path: string, parse: (value: unknown) => T): Promise<T> {
+  private async get<T>(path: string, parse: (value: unknown) => T, signal?: AbortSignal): Promise<T> {
     const { url, key } = this.endpoint(path);
     const auth = this.config.get<string>('REXZY_API_AUTH', 'bearer');
     if (auth !== 'bearer') throw new ProviderReadError('invalid_response');
@@ -39,11 +40,12 @@ export class RexzyReadClient {
     const task = this.requestQueue.then(async () => {
       const throttledRequest: ProviderReadTransport = async (requestUrl, init) => {
         const wait = Math.max(0, this.nextRequestAt - Date.now());
-        if (wait) await new Promise((resolve) => setTimeout(resolve, wait));
+        if (wait) await delay(wait, undefined, { signal: init.signal ?? undefined });
+        init.signal?.throwIfAborted();
         this.nextRequestAt = Date.now() + minimumInterval;
         return this.request(requestUrl, init);
       };
-      return providerJson(throttledRequest, url, { method: 'GET', redirect: 'error', headers: { accept: 'application/json', authorization: `Bearer ${key}` } }, (body) => {
+      return providerJson(throttledRequest, url, { method: 'GET', redirect: 'error', headers: { accept: 'application/json', authorization: `Bearer ${key}` }, signal }, (body) => {
       const result = envelope.safeParse(body);
       if (!result.success) throw new ProviderReadError('invalid_response');
       return parse(result.data.data);
@@ -58,7 +60,7 @@ export class RexzyReadClient {
     return task as Promise<T>;
   }
 
-  balance(system: ReadProviderSystem) { return this.get(`/${system}/balance`, (body) => balanceSchema.parse(body)); }
+  balance(system: ReadProviderSystem, signal?: AbortSignal) { return this.get(`/${system}/balance`, (body) => balanceSchema.parse(body), signal); }
   slipBalance() { return this.get('/slip/balance', (body) => slipBalanceSchema.parse(body)); }
   products(system: ReadProviderSystem) { return this.get(`/${system}/products`, (body) => productListSchema.parse(body)); }
   product(system: ReadProviderSystem, companyId: string) { return this.get(`/${system}/products/${encodeURIComponent(companyId)}`, (body) => productSchema.parse(body)); }

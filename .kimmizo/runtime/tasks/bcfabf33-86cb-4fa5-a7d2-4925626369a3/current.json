@@ -1,0 +1,133 @@
+{
+  "assignments": [],
+  "assurance": {
+    "active_review_attempt": null,
+    "level": "protected",
+    "review": {
+      "accepted": true,
+      "evidence": [
+        ".local-tools/parallel-agent/admin-pricing-draft-r3/MAIN-REVIEW-R3.json"
+      ],
+      "reviewer_available": true
+    },
+    "review_attempts": [
+      {
+        "attempt_id": "9e59bd5a-2b34-4458-9b9e-9628e63462bb",
+        "basis": "R3 fixes refresh/unmount and authorization denial on uncertain pricing draft creation.",
+        "basis_sha256": "8f0c29bce7187fdc23bf05056f7ebea79758899d1803838d9c14ce3a15608bed",
+        "call_number": 1,
+        "candidate_sha256": "8f0c29bce7187fdc23bf05056f7ebea79758899d1803838d9c14ce3a15608bed",
+        "evidence": [
+          ".local-tools/parallel-agent/admin-pricing-draft-r3/MAIN-REVIEW-R3.json"
+        ],
+        "outcome": "accept",
+        "policy_version": "protected-review/1.1.0",
+        "reservation_state": "closed",
+        "state": "closed"
+      }
+    ],
+    "review_budget": {
+      "max": null,
+      "target": 1,
+      "used": 1
+    },
+    "review_exhausted": false,
+    "review_policy": "protected-review/1.1.0",
+    "review_ready": false,
+    "review_required": true,
+    "reviewer_available": true
+  },
+  "decision": {
+    "adapter": "software",
+    "assurance_level": "protected",
+    "context_budget": {
+      "max_lines": 300,
+      "max_sources": 6,
+      "return_max_bullets": 10
+    },
+    "execution_mode": "solo-reviewed",
+    "fallback": null,
+    "reason": "Protected pricing UI review before integration",
+    "reason_codes": [
+      "protected-review/1.1.0"
+    ],
+    "status": "scoped"
+  },
+  "evidence": {
+    "parent": [
+      ".local-tools/parallel-agent/admin-pricing-draft-r3/REVIEW-MANIFEST-R3.json",
+      "Strict apply, preimages, patch hash and synthetic evidence verified"
+    ],
+    "review": [
+      ".local-tools/parallel-agent/admin-pricing-draft-r3/MAIN-REVIEW-R3.json"
+    ]
+  },
+  "evidence_profile": {
+    "configuration": "configured",
+    "runtime": "unverified"
+  },
+  "execution": {
+    "created_at": "2026-12-28T08:09:40Z",
+    "mode": "solo-reviewed",
+    "revision": 6,
+    "state": "complete",
+    "updated_at": "2026-12-28T08:11:15Z"
+  },
+  "identity": {
+    "project_id": "17fb21c7-bee7-58a6-89a2-5f1357810550",
+    "task_id": "bcfabf33-86cb-4fa5-a7d2-4925626369a3"
+  },
+  "parent_proof": {
+    "evidence": [
+      ".local-tools/parallel-agent/admin-pricing-draft-r3/REVIEW-MANIFEST-R3.json",
+      "Strict apply, preimages, patch hash and synthetic evidence verified"
+    ],
+    "status": "verified"
+  },
+  "schema": {
+    "name": "kimweaver.task",
+    "version": 2
+  },
+  "task": {
+    "acceptance": [
+      "Verify permission, receipt, lifecycle and uncertain result handling"
+    ],
+    "approval_boundary": "Local source review only",
+    "authority_sources": [
+      "AGENTS.md",
+      "SOCIALONE_MASTER_V4.md"
+    ],
+    "constraints": [
+      "Synthetic tests only"
+    ],
+    "goal": "Review SocialOne admin pricing draft R3",
+    "in_scope": [
+      "frontend/app/pages/admin/[section].vue",
+      "frontend/app/components/AdminPricingDraft.vue"
+    ],
+    "intent": {
+      "constraints": [
+        "Synthetic tests only"
+      ],
+      "goal": "Review SocialOne admin pricing draft R3"
+    },
+    "out_of_scope": [
+      "Live writes",
+      "Deployment"
+    ],
+    "privacy_class": "internal",
+    "routing": {
+      "agent_role": "implementation_coordinator",
+      "capabilities": [
+        "security",
+        "pricing"
+      ],
+      "classification": "software_engineering",
+      "risk": "financial_admin",
+      "workflow": [
+        "verify",
+        "review"
+      ]
+    }
+  }
+}

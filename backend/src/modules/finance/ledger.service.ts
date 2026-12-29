@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { Prisma } from '../../generated/prisma/client.js';
 import { PrismaService } from '../../infrastructure/database/prisma.service.js';
 import { redactSensitiveText } from '../audit/audit.service.js';
+import { isTransactionWriteConflict } from './finance-transaction-conflict.js';
 import { accountBalanceDelta, assertSufficientBalance, MAX_DATABASE_BIGINT, requestDigest, reversalWalletProjection, validateLedgerLines, type LedgerLine } from './finance-domain.js';
 
 type PostLedgerInput = {
@@ -102,6 +103,9 @@ export class LedgerService {
       }
       if (walletEntry?.relatedAccountId.fromFinanceWalletsLedgerAccountId) walletProjection = reversalWalletProjection(original.transaction_type, walletEntry.relatedAccountId.fromFinanceWalletsLedgerAccountId.id, walletEntry.amount_minor);
       return this.post({ actorUserId, idempotencyKey, transactionType: 'reversal', referenceType: 'ledger_transaction', referenceId: original.id, reversalOfId: original.id, description: safeReason, currencyCode: original.currency_code, ledgerScope: original.ledger_scope, lines: original.fromFinanceLedgerEntriesTransactionId.map((entry) => ({ accountId: entry.account_id, currencyCode: entry.currency_code, ledgerScope: original.ledger_scope, side: entry.entry_side === 'debit' ? 'credit' : 'debit', amountMinor: entry.amount_minor })), ...(walletProjection ? { walletProjection } : {}) }, tx);
-    }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable, maxWait: 3000, timeout: 12000 });
+    }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable, maxWait: 3000, timeout: 12000 }).catch((error: unknown) => {
+      if (isTransactionWriteConflict(error)) throw new ConflictException('Ledger reversal conflicted with another update; refresh and retry with the same idempotency key');
+      throw error;
+    });
   }
 }

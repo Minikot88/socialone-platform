@@ -1,4 +1,5 @@
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
+import { isPrivateStorefrontPath } from '@socialone/contracts';
 import { createHash } from 'node:crypto';
 import { z } from 'zod';
 import { Prisma } from '../../generated/prisma/client.js';
@@ -26,10 +27,10 @@ const seoFields = z.object({
   status: z.enum(['draft', 'published', 'archived']).default('draft'),
 });
 const validateSeo = (value: { path?: string; status?: string; robots?: string; include_in_sitemap?: boolean }, context: z.RefinementCtx) => {
-  const protectedPath = value.path?.startsWith('/admin') || value.path?.startsWith('/auth') || value.path?.startsWith('/account');
+  const protectedPath = value.path && isPrivateStorefrontPath(value.path);
   if (value.status === 'published' && protectedPath) context.addIssue({ code: 'custom', path: ['path'], message: 'Protected paths cannot be published as SEO pages' });
   if (value.status === 'published' && value.robots?.startsWith('index') && protectedPath) context.addIssue({ code: 'custom', path: ['robots'], message: 'Protected paths must not be indexed' });
-  if (value.include_in_sitemap && value.status !== 'published') context.addIssue({ code: 'custom', path: ['include_in_sitemap'], message: 'Only published pages may be included in the sitemap' });
+  if (value.include_in_sitemap && value.status && value.status !== 'published') context.addIssue({ code: 'custom', path: ['include_in_sitemap'], message: 'Only published pages may be included in the sitemap' });
 };
 const seoInput = seoFields.strict().superRefine(validateSeo);
 const seoUpdate = seoFields.partial().strict().superRefine(validateSeo);
@@ -52,6 +53,7 @@ export class ContentGovernanceService {
 
   async publicSeo(raw: unknown) {
     const query = parseInput(publicSeoQuery, raw);
+    if (isPrivateStorefrontPath(query.path)) throw new NotFoundException('SEO metadata not found');
     const item = await this.prisma.contentSeoMetadata.findUnique({ where: { locale_path: { locale: query.locale, path: query.path } }, select: { id: true, entity_type: true, locale: true, path: true, title: true, description: true, canonical_url: true, robots: true, open_graph: true, include_in_sitemap: true, status: true, published_at: true, updated_at: true } });
     if (!item || item.status !== 'published' || !item.published_at) throw new NotFoundException('SEO metadata not found');
     return item;
@@ -59,7 +61,8 @@ export class ContentGovernanceService {
 
   async sitemap(raw: unknown) {
     const query = parseInput(sitemapQuery, raw);
-    return this.prisma.contentSeoMetadata.findMany({ where: { locale: query.locale, status: 'published', include_in_sitemap: true, published_at: { not: null }, path: { not: { startsWith: '/admin' } } }, orderBy: { path: 'asc' }, select: { path: true, canonical_url: true, updated_at: true } });
+    const items = await this.prisma.contentSeoMetadata.findMany({ where: { locale: query.locale, status: 'published', include_in_sitemap: true, published_at: { not: null } }, orderBy: { path: 'asc' }, select: { path: true, canonical_url: true, updated_at: true } });
+    return items.filter((item) => !isPrivateStorefrontPath(item.path));
   }
 
   async adminSeo(raw: unknown) {
@@ -72,18 +75,20 @@ export class ContentGovernanceService {
   async createSeo(raw: unknown, actorId: string, requestId?: string, correlationId?: string) {
     const input = parseInput(seoInput, raw);
     const created = await this.prisma.contentSeoMetadata.create({ data: { ...input, open_graph: input.open_graph as Prisma.InputJsonObject, ...(input.status === 'published' ? { published_at: new Date() } : {}) } });
-    await this.audit.record({ actorUserId: actorId, actorType: 'admin', action: 'content.seo.create', entitySchema: 'content', entityType: 'seo_metadata', entityId: created.id, outcome: 'success', requestId, correlationId });
+    await this.audit.record({ actorUserId: actorId, actorType: 'user', action: 'content.seo.create', entitySchema: 'content', entityType: 'seo_metadata', entityId: created.id, outcome: 'success', requestId, correlationId });
     return created;
   }
 
   async updateSeo(id: string, raw: unknown, actorId: string, requestId?: string, correlationId?: string) {
     parseInput(uuid, id); const input = parseInput(seoUpdate, raw); if (!Object.keys(input).length) throw new BadRequestException('At least one field is required');
     const before = await this.prisma.contentSeoMetadata.findUnique({ where: { id } }); if (!before) throw new NotFoundException('SEO metadata not found');
-    const merged = { path: input.path ?? before.path, status: input.status ?? before.status, robots: input.robots ?? before.robots, include_in_sitemap: input.include_in_sitemap ?? before.include_in_sitemap };
+    const status = input.status ?? before.status;
+    const includeInSitemap = input.include_in_sitemap ?? (status === 'published' && before.include_in_sitemap);
+    const merged = { path: input.path ?? before.path, status, robots: input.robots ?? before.robots, include_in_sitemap: includeInSitemap };
     const result = z.object({ path: z.string(), status: z.string(), robots: z.string(), include_in_sitemap: z.boolean() }).superRefine(validateSeo).safeParse(merged);
     if (!result.success) throw new BadRequestException(result.error.issues.map((issue) => issue.message).join('; '));
     const updated = await this.prisma.contentSeoMetadata.update({ where: { id }, data: { ...input, ...(input.open_graph ? { open_graph: input.open_graph as Prisma.InputJsonObject } : {}), ...(input.status === 'published' && before.status !== 'published' ? { published_at: new Date() } : input.status && input.status !== 'published' ? { published_at: null, include_in_sitemap: false } : {}) } });
-    await this.audit.record({ actorUserId: actorId, actorType: 'admin', action: 'content.seo.update', entitySchema: 'content', entityType: 'seo_metadata', entityId: id, outcome: 'success', requestId, correlationId, changes: [{ fieldName: 'publication', before: { path: before.path, status: before.status, robots: before.robots }, after: { path: updated.path, status: updated.status, robots: updated.robots }, redactionClass: 'public' }] });
+    await this.audit.record({ actorUserId: actorId, actorType: 'user', action: 'content.seo.update', entitySchema: 'content', entityType: 'seo_metadata', entityId: id, outcome: 'success', requestId, correlationId, changes: [{ fieldName: 'publication', before: { path: before.path, status: before.status, robots: before.robots }, after: { path: updated.path, status: updated.status, robots: updated.robots }, redactionClass: 'public' }] });
     return updated;
   }
 
@@ -101,7 +106,7 @@ export class ContentGovernanceService {
   async createLegalDocument(raw: unknown, actorId: string, requestId?: string, correlationId?: string) {
     const input = parseInput(legalDocumentInput, raw);
     const created = await this.prisma.contentLegalDocuments.create({ data: input });
-    await this.audit.record({ actorUserId: actorId, actorType: 'admin', action: 'content.legal_document.create', entitySchema: 'content', entityType: 'legal_documents', entityId: created.id, outcome: 'success', requestId, correlationId });
+    await this.audit.record({ actorUserId: actorId, actorType: 'user', action: 'content.legal_document.create', entitySchema: 'content', entityType: 'legal_documents', entityId: created.id, outcome: 'success', requestId, correlationId });
     return created;
   }
 
@@ -110,11 +115,11 @@ export class ContentGovernanceService {
     const before = await this.prisma.contentLegalDocuments.findUnique({ where: { id } });
     if (!before) throw new NotFoundException('Legal document not found');
     if (input.enabled && !before.enabled) {
-      const current = await this.prisma.contentLegalDocumentVersions.findFirst({ where: { document_id: id, status: 'published', effective_at: { lte: new Date() } }, select: { id: true } });
+      const current = await this.prisma.contentLegalDocumentVersions.findFirst({ where: { document_id: id, status: 'published', published_at: { not: null }, effective_at: { lte: new Date() } }, select: { id: true } });
       if (!current) throw new BadRequestException('Publish an effective legal version before enabling this document');
     }
     const updated = await this.prisma.contentLegalDocuments.update({ where: { id }, data: input });
-    await this.audit.record({ actorUserId: actorId, actorType: 'admin', action: 'content.legal_document.update', entitySchema: 'content', entityType: 'legal_documents', entityId: id, outcome: 'success', requestId, correlationId, changes: [{ fieldName: 'configuration', before: { required: before.required, enabled: before.enabled }, after: { required: updated.required, enabled: updated.enabled }, redactionClass: 'public' }] });
+    await this.audit.record({ actorUserId: actorId, actorType: 'user', action: 'content.legal_document.update', entitySchema: 'content', entityType: 'legal_documents', entityId: id, outcome: 'success', requestId, correlationId, changes: [{ fieldName: 'configuration', before: { required: before.required, enabled: before.enabled }, after: { required: updated.required, enabled: updated.enabled }, redactionClass: 'public' }] });
     return updated;
   }
 
@@ -122,7 +127,7 @@ export class ContentGovernanceService {
     parseInput(uuid, documentId); const input = parseInput(legalVersionInput, raw);
     if (!await this.prisma.contentLegalDocuments.findUnique({ where: { id: documentId }, select: { id: true } })) throw new NotFoundException('Legal document not found');
     const created = await this.prisma.contentLegalDocumentVersions.create({ data: { ...input, document_id: documentId, effective_at: input.effective_at ? new Date(input.effective_at) : null, published_at: input.status === 'published' ? new Date() : null, content_sha256: sha256(input.body) } });
-    await this.audit.record({ actorUserId: actorId, actorType: 'admin', action: 'content.legal_version.create', entitySchema: 'content', entityType: 'legal_document_versions', entityId: created.id, outcome: 'success', requestId, correlationId });
+    await this.audit.record({ actorUserId: actorId, actorType: 'user', action: 'content.legal_version.create', entitySchema: 'content', entityType: 'legal_document_versions', entityId: created.id, outcome: 'success', requestId, correlationId });
     return created;
   }
 
@@ -133,7 +138,7 @@ export class ContentGovernanceService {
     const effectiveAt = input.effective_at === undefined ? before.effective_at : input.effective_at ? new Date(input.effective_at) : null;
     if (input.status === 'published' && !effectiveAt) throw new BadRequestException('Published legal content requires an effective date');
     const updated = await this.prisma.contentLegalDocumentVersions.update({ where: { id }, data: { ...input, ...(input.effective_at !== undefined ? { effective_at: effectiveAt } : {}), ...(input.body ? { content_sha256: sha256(input.body) } : {}), ...(input.status === 'published' && before.status !== 'published' ? { published_at: new Date() } : input.status && input.status !== 'published' ? { published_at: null } : {}) } });
-    await this.audit.record({ actorUserId: actorId, actorType: 'admin', action: 'content.legal_version.update', entitySchema: 'content', entityType: 'legal_document_versions', entityId: id, outcome: 'success', requestId, correlationId, changes: [{ fieldName: 'publication', before: { version: before.version, status: before.status, effective_at: before.effective_at?.toISOString() ?? null }, after: { version: updated.version, status: updated.status, effective_at: updated.effective_at?.toISOString() ?? null }, redactionClass: 'public' }] });
+    await this.audit.record({ actorUserId: actorId, actorType: 'user', action: 'content.legal_version.update', entitySchema: 'content', entityType: 'legal_document_versions', entityId: id, outcome: 'success', requestId, correlationId, changes: [{ fieldName: 'publication', before: { version: before.version, status: before.status, effective_at: before.effective_at?.toISOString() ?? null }, after: { version: updated.version, status: updated.status, effective_at: updated.effective_at?.toISOString() ?? null }, redactionClass: 'public' }] });
     return updated;
   }
 }

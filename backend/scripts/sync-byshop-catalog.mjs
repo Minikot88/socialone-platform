@@ -1,5 +1,7 @@
 /* global process, console */
 import 'reflect-metadata';
+import { withCatalogSyncLock } from './catalog-sync-lock.mjs';
+import { catalogMetadata, publicCatalogImage } from './provider-catalog-metadata.mjs';
 import { createHash } from 'node:crypto';
 import { NestFactory } from '@nestjs/core';
 import { ConfigService } from '@nestjs/config';
@@ -24,14 +26,17 @@ const client = new ByshopReadClient(new ConfigService({
 const stable = (value) => Array.isArray(value) ? `[${value.map(stable).join(',')}]` : value && typeof value === 'object' ? `{${Object.keys(value).sort().map((key) => `${JSON.stringify(key)}:${stable(value[key])}`).join(',')}}` : JSON.stringify(value);
 const digest = (value) => createHash('sha256').update(stable(value)).digest();
 const decimal = (value) => {
-  const source = String(value).trim();
+  const source = typeof value === 'object' && value !== null && typeof value.toFixed === 'function'
+    ? value.toFixed()
+    : String(value).trim();
   if (!/^\d+(?:\.\d+)?$/u.test(source)) throw new Error('BYShop returned an invalid decimal');
   const [whole, fraction = ''] = source.split('.');
+  const normalizedWhole = whole.replace(/^0+(?=\d)/u, '');
   const normalizedFraction = fraction.replace(/0+$/u, '');
-  return `${whole.replace(/^0+(?=\d)/u, '')}${normalizedFraction ? `.${normalizedFraction}` : ''}`;
+  if (normalizedWhole.length > 12 || normalizedFraction.length > 8) throw new Error('BYShop decimal exceeds storage precision');
+  return `${normalizedWhole}${normalizedFraction ? `.${normalizedFraction}` : ''}`;
 };
-const positive = (value) => /[1-9]/u.test(decimal(value));
-const payloadFor = (product) => ({ id: product.id, name: product.name, price: product.price, img: product.img ?? null, product_info: product.product_info ?? null, stock: product.stock, status: product.status, category: product.category, publication_state: 'internal_draft', purchase_enabled: false });
+const payloadFor = (product) => ({ id: product.id, name: product.name, price: product.price, img: publicCatalogImage(product.img), product_info: catalogMetadata(product).product_info ?? null, stock: product.stock, status: product.status, category: product.category, publication_state: 'internal_draft', purchase_enabled: false, provider_metadata: catalogMetadata(product), source_endpoint: 'byshop:product' });
 
 async function accountId(prisma) {
   const account = await prisma.integrationProviderAccounts.findFirst({ where: { environment: 'production', account_code: 'development-read-only', read_enabled: true, live_order_enabled: false, relatedProviderId: { code: 'byshop' } }, select: { id: true } });
@@ -42,6 +47,7 @@ async function accountId(prisma) {
 async function readSnapshot() {
   const started = Date.now();
   const [balance, products] = await Promise.all([client.balance(), client.products()]);
+  const observedAt = new Date();
   if (!products.length) throw new Error('BYShop returned an empty product snapshot');
   if (new Set(products.map((item) => item.id)).size !== products.length) throw new Error('BYShop returned duplicate product IDs');
   const probe = products.find((product) => product.id !== '100');
@@ -60,16 +66,70 @@ async function readSnapshot() {
       history = { status: 'failed', code: error instanceof ProviderReadError ? error.code : 'invalid_provider_response', records: 0 };
     }
   }
-  return { balance, products, detailMatches: true, categoryMatches: true, categoryCount: new Set(products.map((item) => item.category)).size, history, latencyMs: Date.now() - started };
+  return { balance, products, observedAt, detailMatches: true, categoryMatches: true, categoryCount: new Set(products.map((item) => item.category)).size, history, latencyMs: Date.now() - started };
 }
 
-async function persist(prisma, snapshot) {
-  const providerAccountId = await accountId(prisma);
+async function verifyStagedReplay(tx, providerAccountId, runId, snapshot, resellerPrices) {
+  const rows = await tx.integrationProviderProducts.findMany({
+    where: { provider_account_id: providerAccountId },
+    select: { id: true, external_product_id: true, name: true, source_payload_redacted: true, sync_state: true, last_seen_run_id: true },
+  });
+  const byExternalId = new Map(rows.map((row) => [row.external_product_id, row]));
+  const variants = await tx.integrationProviderVariants.findMany({
+    where: { provider_product_id: { in: rows.map((row) => row.id) } },
+    select: { id: true, provider_product_id: true, external_variant_id: true, availability: true },
+  });
+  const variantsByProduct = new Map();
+  for (const variant of variants) {
+    const group = variantsByProduct.get(variant.provider_product_id) ?? [];
+    group.push(variant);
+    variantsByProduct.set(variant.provider_product_id, group);
+  }
+  const expected = new Set(snapshot.products.map((product) => product.id));
+  const pricesByExternalId = new Map(resellerPrices.map(({ id, cost }) => [id, cost]));
+  let pricesChecked = 0;
+  for (const product of snapshot.products) {
+    const row = byExternalId.get(product.id);
+    if (!row || row.sync_state !== 'staged' || row.last_seen_run_id !== runId || row.name !== product.name ||
+        stable(row.source_payload_redacted) !== stable(payloadFor(product))) throw new Error('BYShop staged product verification failed');
+    const matched = (variantsByProduct.get(row.id) ?? []).filter((variant) => variant.external_variant_id === product.id);
+    const availability = hasByshopStock(product) ? 'available' : 'unavailable';
+    if (matched.length !== 1 || matched[0].availability !== availability) throw new Error('BYShop staged variant verification failed');
+    const cost = pricesByExternalId.get(product.id);
+    if (cost === '0') continue;
+    const current = await tx.integrationProviderPrices.findFirst({
+      where: { provider_variant_id: matched[0].id },
+      orderBy: [{ observed_at: 'desc' }, { created_at: 'desc' }],
+      select: { cost_numeric: true, currency_code: true, pricing_basis: true, observed_at: true },
+    });
+    if (!current || decimal(current.cost_numeric) !== cost || current.currency_code !== 'THB' ||
+        current.pricing_basis !== 'provider_reseller_total' || current.observed_at.getTime() !== snapshot.observedAt.getTime()) {
+      throw new Error('BYShop staged reseller price verification failed');
+    }
+    pricesChecked += 1;
+  }
+  const missing = rows.filter((row) => !expected.has(row.external_product_id));
+  if (missing.some((row) => row.sync_state !== 'unavailable' ||
+    (variantsByProduct.get(row.id) ?? []).some((variant) => variant.availability !== 'unavailable'))) {
+    throw new Error('BYShop missing product verification failed');
+  }
+  return { status: 'verified_read_only', products_checked: expected.size, variants_checked: expected.size, prices_checked: pricesChecked, missing_checked: missing.length };
+}
+
+async function persist(prisma, providerAccountId, snapshot, { verifyIdempotency = false } = {}) {
   const run = await prisma.integrationProviderSyncRuns.create({ data: { provider_account_id: providerAccountId, sync_type: 'catalog', status: 'running', complete_snapshot: false } });
-  const observedAt = new Date();
+  const { observedAt } = snapshot;
   try {
+    if (!(observedAt instanceof Date) || Number.isNaN(observedAt.getTime())) throw new Error('BYShop snapshot observation time is invalid');
+    // Validate exact compatibility with numeric(20, 8) before updating staging.
+    const resellerPrices = snapshot.products.map((product) => ({ id: product.id, cost: decimal(product.price) }));
     const result = await prisma.$transaction(async (tx) => {
       await tx.$executeRawUnsafe('SELECT pg_advisory_xact_lock(hashtext($1))', `socialone-provider-catalog:byshop:${providerAccountId}`);
+      const newerSnapshot = await tx.integrationProviderBalanceSnapshots.findFirst({
+        where: { provider_account_id: providerAccountId, observed_at: { gt: observedAt } },
+        select: { id: true },
+      });
+      if (newerSnapshot) throw new Error('BYShop snapshot is older than the latest staged observation');
       const prior = await tx.integrationProviderProducts.findMany({ where: { provider_account_id: providerAccountId }, select: { id: true, external_product_id: true, name: true, source_payload_redacted: true, sync_state: true } });
       if (prior.length >= 10 && snapshot.products.length < Math.floor(prior.length * 0.9)) throw new Error('BYShop snapshot is materially smaller than staging');
       const incoming = new Map(snapshot.products.map((item) => [item.id, item]));
@@ -92,6 +152,7 @@ async function persist(prisma, snapshot) {
       }
       const missing = prior.filter((item) => !incoming.has(item.external_product_id));
       if (missing.length) await tx.integrationProviderProducts.updateMany({ where: { id: { in: missing.map((item) => item.id) } }, data: { sync_state: 'unavailable' } });
+      if (missing.length) await tx.integrationProviderVariants.updateMany({ where: { provider_product_id: { in: missing.map((item) => item.id) } }, data: { availability: 'unavailable' } });
       for (const item of missing) await tx.integrationProviderSyncItems.create({ data: { sync_run_id: run.id, external_id: item.external_product_id, entity_type: 'provider_product', outcome: 'missing', record_digest: digest(item.source_payload_redacted) } });
 
       const products = await tx.integrationProviderProducts.findMany({ where: { provider_account_id: providerAccountId, external_product_id: { in: snapshot.products.map((item) => item.id) } }, select: { id: true, external_product_id: true } });
@@ -113,20 +174,21 @@ async function persist(prisma, snapshot) {
       const variants = await tx.integrationProviderVariants.findMany({ where: { provider_product_id: { in: products.map((item) => item.id) } }, select: { id: true, external_variant_id: true } });
       const variantIds = new Map(variants.map((item) => [item.external_variant_id, item.id]));
       let pricesCreated = 0; let pricesChanged = 0; let priceHistoryCreated = 0;
-      for (const product of snapshot.products) {
-        if (!positive(product.price)) continue;
-        const variantId = variantIds.get(product.id);
+      for (const { id, cost } of resellerPrices) {
+        if (cost === '0') continue;
+        const variantId = variantIds.get(id);
         if (!variantId) throw new Error('BYShop variant staging is incomplete');
         const current = await tx.integrationProviderPrices.findFirst({ where: { provider_variant_id: variantId }, orderBy: [{ observed_at: 'desc' }, { created_at: 'desc' }] });
-        const changed = !current || decimal(current.cost_numeric) !== decimal(product.price) || current.currency_code !== 'THB' || current.pricing_basis !== 'provider_reseller_total';
-        if (!current) { await tx.integrationProviderPrices.create({ data: { provider_variant_id: variantId, currency_code: 'THB', cost_numeric: product.price, pricing_basis: 'provider_reseller_total', observed_at: observedAt } }); pricesCreated += 1; }
-        else { await tx.integrationProviderPrices.update({ where: { id: current.id }, data: { cost_numeric: product.price, currency_code: 'THB', pricing_basis: 'provider_reseller_total', observed_at: observedAt } }); if (changed) pricesChanged += 1; }
-        if (changed) { await tx.integrationProviderPriceHistory.create({ data: { provider_variant_id: variantId, currency_code: 'THB', cost_numeric: product.price, pricing_basis: 'provider_reseller_total', observed_at: observedAt, sync_run_id: run.id } }); priceHistoryCreated += 1; }
+        const changed = !current || decimal(current.cost_numeric) !== cost || current.currency_code !== 'THB' || current.pricing_basis !== 'provider_reseller_total';
+        if (!current) { await tx.integrationProviderPrices.create({ data: { provider_variant_id: variantId, currency_code: 'THB', cost_numeric: cost, pricing_basis: 'provider_reseller_total', observed_at: observedAt } }); pricesCreated += 1; }
+        else { await tx.integrationProviderPrices.update({ where: { id: current.id }, data: { cost_numeric: cost, currency_code: 'THB', pricing_basis: 'provider_reseller_total', observed_at: observedAt } }); if (changed) pricesChanged += 1; }
+        if (changed) { await tx.integrationProviderPriceHistory.create({ data: { provider_variant_id: variantId, currency_code: 'THB', cost_numeric: cost, pricing_basis: 'provider_reseller_total', observed_at: observedAt, sync_run_id: run.id } }); priceHistoryCreated += 1; }
       }
+      const verification = verifyIdempotency ? await verifyStagedReplay(tx, providerAccountId, run.id, snapshot, resellerPrices) : undefined;
       await tx.integrationProviderBalanceSnapshots.create({ data: { provider_account_id: providerAccountId, currency_code: 'THB', balance_numeric: snapshot.balance.money, observed_at: observedAt, source_run_id: run.id } });
       await tx.integrationProviderHealth.create({ data: { provider_account_id: providerAccountId, state: 'healthy', last_success_at: observedAt, latency_ms: snapshot.latencyMs } });
-      await tx.integrationProviderSyncRuns.update({ where: { id: run.id }, data: { status: 'succeeded', complete_snapshot: true, items_seen: snapshot.products.length, finished_at: observedAt } });
-      return { inserted, updated, unchanged, missing: missing.length, provider_products: snapshot.products.length, provider_variants: variants.length, prices_created: pricesCreated, prices_changed: pricesChanged, price_history_created: priceHistoryCreated };
+      await tx.integrationProviderSyncRuns.update({ where: { id: run.id }, data: { status: 'succeeded', complete_snapshot: true, items_seen: snapshot.products.length, finished_at: new Date() } });
+      return { inserted, updated, unchanged, missing: missing.length, provider_products: snapshot.products.length, provider_variants: variants.length, prices_created: pricesCreated, prices_changed: pricesChanged, price_history_created: priceHistoryCreated, ...(verification ? { replay_verification: verification } : {}) };
     }, { isolationLevel: 'Serializable', maxWait: 10_000, timeout: 120_000 });
     return { sync_run_id: run.id, ...result };
   } catch (error) {
@@ -136,7 +198,7 @@ async function persist(prisma, snapshot) {
 }
 
 let app;
-try {
+async function runByshopCommand() {
   let prisma;
   if (!previewOnly) {
     const { AppModule } = await import('../dist/app.module.js');
@@ -144,17 +206,20 @@ try {
     app = await NestFactory.createApplicationContext(AppModule, { logger: false, abortOnError: false });
     prisma = app.get(PrismaService);
   }
+  const providerAccountId = previewOnly ? undefined : await accountId(prisma);
   const snapshot = await readSnapshot();
   const publicSummary = { provider: 'byshop', connection: 'direct_https', balance_status: snapshot.balance.status, balance_currency: 'THB', products: snapshot.products.length, categories: snapshot.categoryCount, detail_by_id: snapshot.detailMatches, category_filter: snapshot.categoryMatches, history: snapshot.history, credentials_exposed: false, purchase_enabled: false, publication_state: 'internal_draft' };
   if (previewOnly) console.log(JSON.stringify({ status: 'read_only_preview_complete', ...publicSummary, database_written: false }));
   else {
-    const first = await persist(prisma, snapshot);
-    let replay;
-    if (verifyIdempotency) replay = await persist(prisma, await readSnapshot());
-    console.log(JSON.stringify({ status: 'staging_sync_complete', ...publicSummary, first, ...(replay ? { replay } : {}), database_written: true }));
+    const { replay_verification, ...first } = await persist(prisma, providerAccountId, snapshot, { verifyIdempotency });
+    console.log(JSON.stringify({ status: 'staging_sync_complete', ...publicSummary, first, ...(replay_verification ? { replay_verification } : {}), database_written: true }));
   }
+}
+
+try {
+  await withCatalogSyncLock(['byshop'], runByshopCommand);
 } catch (error) {
-  const code = error instanceof ProviderReadError ? error.code : 'byshop_sync_failed';
+  const code = error instanceof ProviderReadError || error?.code === 'catalog_sync_locked' ? error.code : 'byshop_sync_failed';
   console.log(JSON.stringify({ status: 'failed', provider: 'byshop', code, credentials_exposed: false, purchase_enabled: false }));
   process.exitCode = 1;
 } finally {

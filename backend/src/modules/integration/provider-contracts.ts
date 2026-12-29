@@ -1,3 +1,5 @@
+import { setTimeout as delay } from 'node:timers/promises';
+
 export type CatalogProviderCode = 'rexzy' | 'ads4u' | 'byshop';
 export type ReadProviderSystem = 'game-topup' | 'mobile-topup' | 'cash-card';
 export type ProviderReadTransport = (url: URL, init: RequestInit) => Promise<Response>;
@@ -55,11 +57,14 @@ export const ADS4U_OPERATION_CONTRACTS = [
   { action: 'cancel', mode: 'TRANSACTION_DISABLED' },
 ] as const;
 
-export type ProviderReadErrorCode =
-  | 'disabled' | 'credential_missing' | 'credential_invalid' | 'commercial_use_unapproved'
-  | 'restricted_read_disabled' | 'ip_not_set' | 'ip_not_allowed' | 'insufficient_scope'
-  | 'timeout' | 'rate_limited' | 'upstream_unavailable' | 'http_error' | 'invalid_response'
-  | 'proxy_unavailable' | 'tls_failure' | 'network_failure';
+export const PROVIDER_READ_ERROR_CODES = [
+  'disabled', 'credential_missing', 'credential_invalid', 'commercial_use_unapproved',
+  'restricted_read_disabled', 'ip_not_set', 'ip_not_allowed', 'insufficient_scope',
+  'timeout', 'rate_limited', 'upstream_unavailable', 'http_error', 'invalid_response',
+  'proxy_unavailable', 'tls_failure', 'network_failure',
+] as const;
+
+export type ProviderReadErrorCode = typeof PROVIDER_READ_ERROR_CODES[number];
 
 export class ProviderReadError extends Error {
   constructor(readonly code: ProviderReadErrorCode, readonly requestId?: string, readonly retryAfterSeconds?: number) {
@@ -68,7 +73,7 @@ export class ProviderReadError extends Error {
   }
 }
 
-const exactDecimalKeys = new Set(['amount', 'balance', 'fee_per_slip', 'max', 'min', 'price', 'rate']);
+const exactDecimalKeys = new Set(['amount', 'balance', 'fee_per_slip', 'max', 'min', 'money', 'price', 'rate']);
 
 function parseProviderJson(text: string): unknown {
   return JSON.parse(text, function preserveExactDecimalTokens(key: string, value: unknown, context?: { source?: string }) {
@@ -111,18 +116,20 @@ export type ProviderReadRetryOptions = {
   random?: () => number;
 };
 
-const defaultSleep = (milliseconds: number) => new Promise<void>((resolve) => setTimeout(resolve, milliseconds));
-
 export async function providerJson<T>(request: ProviderReadTransport, url: URL, init: RequestInit, parse: (value: unknown) => T, retry: ProviderReadRetryOptions = {}): Promise<T> {
   const timeoutMs = Math.max(250, Math.min(60_000, retry.timeoutMs ?? 8000));
   const maxAttempts = Math.max(1, Math.min(4, Math.trunc(retry.maxAttempts ?? 1)));
   const baseDelayMs = Math.max(0, Math.min(10_000, retry.baseDelayMs ?? 250));
   const maxDelayMs = Math.max(baseDelayMs, Math.min(30_000, retry.maxDelayMs ?? 5000));
-  const sleep = retry.sleep ?? defaultSleep;
+  const callerSignal = init.signal ?? undefined;
+  const sleep = retry.sleep ?? ((milliseconds: number) => delay(milliseconds, undefined, { signal: callerSignal }));
   const random = retry.random ?? Math.random;
   for (let attempt = 1; ; attempt += 1) {
     try {
-      const response = await request(url, { ...init, signal: AbortSignal.timeout(timeoutMs) });
+      callerSignal?.throwIfAborted();
+      const timeout = AbortSignal.timeout(timeoutMs);
+      const signal = callerSignal ? AbortSignal.any([callerSignal, timeout]) : timeout;
+      const response = await request(url, { ...init, signal });
       if (!response.ok) {
         const known = await knownProviderError(response);
         const code = known ?? (response.status === 401 ? 'credential_invalid' : response.status === 403 ? 'insufficient_scope' : response.status === 429 ? 'rate_limited' : response.status >= 500 ? 'upstream_unavailable' : 'http_error');
@@ -136,6 +143,7 @@ export async function providerJson<T>(request: ProviderReadTransport, url: URL, 
       }
       try { return parse(body); } catch { throw new ProviderReadError('invalid_response'); }
     } catch (error) {
+      callerSignal?.throwIfAborted();
       let classified: ProviderReadError;
       if (error instanceof ProviderReadError) classified = error;
       else if (error instanceof DOMException && error.name === 'TimeoutError') classified = new ProviderReadError('timeout');

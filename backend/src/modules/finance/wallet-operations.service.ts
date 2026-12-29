@@ -4,6 +4,7 @@ import { Prisma } from '../../generated/prisma/client.js';
 import { PrismaService } from '../../infrastructure/database/prisma.service.js';
 import { LOGICAL_LEDGER_ACCOUNTS, accountCode } from './ledger-account-policy.js';
 import { parseMinor, requestDigest, remainingRefundableMinor } from './finance-domain.js';
+import { isTransactionWriteConflict } from './finance-transaction-conflict.js';
 import type { LedgerLine } from './finance-domain.js';
 import { LedgerService } from './ledger.service.js';
 import { redactSensitiveText } from '../audit/audit.service.js';
@@ -34,6 +35,16 @@ export class WalletOperationsService {
   private async assertCustomerWalletAccount(tx: Prisma.TransactionClient, wallet: LockedWallet) {
     const account = await tx.financeLedgerAccounts.findUnique({ where: { id: wallet.ledger_account_id }, select: { code: true, normal_side: true, status: true, currency_code: true, ledger_scope: true } });
     if (!account || account.code !== accountCode('customerWalletLiability', wallet.user_id) || account.normal_side !== 'credit' || account.status !== 'active' || account.currency_code !== wallet.currency_code || account.ledger_scope !== wallet.ledger_scope) throw new ServiceUnavailableException('Customer wallet liability account is not provisioned consistently');
+  }
+
+  private postedReservationReversal(tx: Prisma.TransactionClient, reservationId: string) {
+    return tx.financeLedgerTransactions.findFirst({
+      where: { reversal_of_id: reservationId, status: 'posted' },
+      select: {
+        id: true, transaction_type: true, reference_type: true, reference_id: true, posted_at: true, currency_code: true, ledger_scope: true,
+        fromFinanceLedgerEntriesTransactionId: { select: { account_id: true, entry_side: true, amount_minor: true, currency_code: true } },
+      },
+    });
   }
 
   async creditVerifiedPayment(paymentTransactionId: string, idempotencyKey: string) {
@@ -94,7 +105,10 @@ export class WalletOperationsService {
       const priorDebit = await tx.financeLedgerTransactions.findFirst({ where: { transaction_type: 'wallet_order_debit', reference_type: 'order', reference_id: order.id, status: 'posted' }, select: { id: true } });
       if (priorDebit) throw new ConflictException('Order already has a wallet debit and cannot be reserved again');
       const existing = await tx.financeLedgerTransactions.findFirst({ where: { transaction_type: 'wallet_reserve', reference_type: 'wallet_reservation', reference_id: order.id, status: 'posted' }, select: { id: true, currency_code: true } });
-      if (existing) return { reservationId: existing.id, replayed: true };
+      if (existing) {
+        if (await this.postedReservationReversal(tx, existing.id)) throw new ConflictException('Wallet reservation was reversed; reconciliation is required');
+        return { reservationId: existing.id, replayed: true };
+      }
       const reserved = await this.account(tx, LOGICAL_LEDGER_ACCOUNTS.reservedWalletFunds.code, order.currency_code, order.mode, 'credit');
       const posted = await this.ledger.post({ actorUserId: order.user_id, idempotencyKey: this.idemKey('wallet_reserve', idempotencyKey), transactionType: 'wallet_reserve', referenceType: 'wallet_reservation', referenceId: order.id, description: 'Reserve wallet funds for authorized order', currencyCode: order.currency_code, ledgerScope: order.mode, lines: [
         { accountId: wallet.ledger_account_id, currencyCode: order.currency_code, ledgerScope: order.mode, side: 'debit', amountMinor: order.total_minor },
@@ -122,13 +136,22 @@ export class WalletOperationsService {
     if (reason.length < 3 || reason.length > 500 || !/^[A-Za-z0-9_-]{16,128}$/u.test(input.idempotencyKey)) throw new ConflictException('Invalid wallet refund request');
     const digest = Buffer.from(requestDigest({ orderId: input.orderId, amountMinor: amount.toString(), reason }));
     const operation = 'finance.wallet_order_refund.request';
+    const idempotencyWhere = { principal_type_principal_id_operation_key: { principal_type: 'user', principal_id: userId, operation, key: input.idempotencyKey } };
+    const replayRefund = async (client: Pick<PrismaService, 'financeRefunds'>, id: string, keyId: string) => {
+      const refund = await client.financeRefunds.findFirst({
+        where: { id, requested_by: userId, order_id: input.orderId, idempotency_key_id: keyId, payment_transaction_id: null },
+        select: { id: true, amount_minor: true, currency_code: true, status: true, created_at: true },
+      });
+      if (!refund) throw new ConflictException('Previous refund result is unavailable');
+      return { ...refund, amount_minor: refund.amount_minor.toString(), replayed: true };
+    };
     try {
       return await this.prisma.$transaction(async (tx) => {
-      const prior = await tx.systemIdempotencyKeys.findUnique({ where: { principal_type_principal_id_operation_key: { principal_type: 'user', principal_id: userId, operation, key: input.idempotencyKey } } });
+      const prior = await tx.systemIdempotencyKeys.findUnique({ where: idempotencyWhere });
       if (prior) {
         if (!Buffer.from(prior.request_digest).equals(digest)) throw new ConflictException('Idempotency key was used with a different request');
         if (!prior.result_id) throw new ConflictException('Refund request is still processing');
-        return { id: prior.result_id, replayed: true };
+        return replayRefund(tx, prior.result_id, prior.id);
       }
       await tx.$queryRaw`SELECT id FROM commerce.orders WHERE id = ${input.orderId}::uuid FOR UPDATE`;
       const order = await tx.commerceOrders.findFirst({ where: { id: input.orderId, user_id: userId }, select: { id: true, currency_code: true, total_minor: true, status: true, mode: true, completed_at: true } });
@@ -147,14 +170,11 @@ export class WalletOperationsService {
       }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable, maxWait: 3000, timeout: 10000 });
     } catch (error) {
       const code = (error as { code?: string })?.code;
-      if (code === 'P2002' || code === 'P2034') {
-        const prior = await this.prisma.systemIdempotencyKeys.findUnique({ where: { principal_type_principal_id_operation_key: { principal_type: 'user', principal_id: userId, operation, key: input.idempotencyKey } } });
+      if (code === 'P2002' || isTransactionWriteConflict(error)) {
+        const prior = await this.prisma.systemIdempotencyKeys.findUnique({ where: idempotencyWhere });
         if (prior) {
           if (!Buffer.from(prior.request_digest).equals(digest)) throw new ConflictException('Idempotency key was used with a different request');
-          if (prior.result_id) {
-            const refund = await this.prisma.financeRefunds.findUnique({ where: { id: prior.result_id }, select: { id: true, amount_minor: true, currency_code: true, status: true, created_at: true } });
-            if (refund) return { ...refund, amount_minor: refund.amount_minor.toString(), replayed: true };
-          }
+          if (prior.result_id) return replayRefund(this.prisma, prior.result_id, prior.id);
         }
         throw new ConflictException('Refund request conflicted with another request; retry with the same idempotency key');
       }
@@ -189,7 +209,10 @@ export class WalletOperationsService {
       const event = await tx.systemOutboxEvents.create({ data: { event_key: `finance:wallet-refund:${refund.id}`, aggregate_type: 'wallet', aggregate_id: wallet.id, event_type: 'finance.wallet.refunded', payload: { refundId: refund.id, amountMinor: refund.amount_minor.toString(), currencyCode: order.currency_code, ledgerTransactionId: posted.id } } });
       await this.notifications.createInApp(tx, { userId: order.user_id, type: 'refund_status', title: 'Refund completed', body: `A refund of ${refund.amount_minor.toString()} ${order.currency_code} for your order was credited to your wallet.`, refType: 'refund', refId: refund.id, outboxEventId: event.id });
       return { ledgerTransactionId: posted.id, replayed: posted.replayed };
-    }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable, maxWait: 3000, timeout: 10000 });
+    }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable, maxWait: 3000, timeout: 10000 }).catch((error: unknown) => {
+      if (isTransactionWriteConflict(error)) throw new ConflictException('Wallet refund conflicted with another request; refresh before retrying');
+      throw error;
+    });
   }
 
   async recognizeDeliveredOrder(orderId: string, actorUserId: string) {
@@ -221,7 +244,10 @@ export class WalletOperationsService {
       ] }, tx);
       await tx.systemOutboxEvents.create({ data: { event_key: `finance:revenue-recognition:${order.id}`, aggregate_type: 'order', aggregate_id: order.id, event_type: 'finance.order.revenue_recognized', payload: { orderId: order.id, amountMinor: amount.toString(), currencyCode: order.currency_code, ledgerTransactionId: posted.id } } });
       return { ledgerTransactionId: posted.id, amount_minor: amount.toString(), currency_code: order.currency_code, replayed: posted.replayed };
-    }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable, maxWait: 3000, timeout: 12000 });
+    }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable, maxWait: 3000, timeout: 12000 }).catch((error: unknown) => {
+      if (isTransactionWriteConflict(error)) throw new ConflictException('Revenue recognition conflicted with another request; refresh before retrying');
+      throw error;
+    });
   }
 
   private async closeReservation(reservationId: string, action: 'capture' | 'release', dbTx?: Prisma.TransactionClient) {
@@ -235,7 +261,9 @@ export class WalletOperationsService {
         } } },
       });
       if (!reservation || reservation.status !== 'posted' || reservation.transaction_type !== 'wallet_reserve' || reservation.reference_type !== 'wallet_reservation') throw new NotFoundException('Active wallet reservation not found');
+      const reversal = await this.postedReservationReversal(tx, reservationId);
       const terminal = await tx.financeLedgerTransactions.findFirst({ where: { reference_type: 'wallet_reservation_action', reference_id: reservationId, transaction_type: { in: ['wallet_capture', 'wallet_release'] }, status: 'posted' }, select: { id: true, transaction_type: true } });
+      if (reversal && (action === 'capture' || terminal)) throw new ConflictException('Wallet reservation was reversed; reconciliation is required');
       if (terminal) {
         if (await tx.financeLedgerTransactions.findFirst({ where: { reversal_of_id: terminal.id, status: 'posted' }, select: { id: true } })) throw new ConflictException('Reservation terminal action was reversed; reconciliation is required');
         if (terminal.transaction_type !== `wallet_${action}`) throw new ConflictException('Reservation was already closed with a different action');
@@ -243,12 +271,28 @@ export class WalletOperationsService {
       }
       const walletEntry = reservation.fromFinanceLedgerEntriesTransactionId.find((entry) => entry.relatedAccountId.fromFinanceWalletsLedgerAccountId);
       const reservedEntry = reservation.fromFinanceLedgerEntriesTransactionId.find((entry) => entry.entry_side === 'credit' && !entry.relatedAccountId.fromFinanceWalletsLedgerAccountId);
+      const order = await tx.commerceOrders.findUnique({ where: { id: reservation.reference_id }, select: { status: true } });
+      if (!order || (action === 'capture' && !['processing', 'completed'].includes(order.status)) || (action === 'release' && !['failed', 'cancelled'].includes(order.status))) throw new ConflictException('Order outcome does not authorize this reservation action');
+      if (reversal) {
+        const originalEntries = reservation.fromFinanceLedgerEntriesTransactionId;
+        const reversedEntries = reversal.fromFinanceLedgerEntriesTransactionId;
+        const sameJournal = reversal.posted_at && reversal.transaction_type === 'reversal' && reversal.reference_type === 'ledger_transaction' &&
+          reversal.reference_id === reservation.id && reversal.currency_code === reservation.currency_code && reversal.ledger_scope === reservation.ledger_scope;
+        const validReserve = originalEntries.length === 2 && walletEntry?.entry_side === 'debit' && reservedEntry &&
+          walletEntry.account_id !== reservedEntry.account_id && walletEntry.amount_minor > 0n && walletEntry.amount_minor === reservedEntry.amount_minor;
+        const exactInverse = sameJournal && validReserve && reversedEntries.length === 2 &&
+          originalEntries.every((entry) => entry.currency_code === reservation.currency_code && reversedEntries.some((reversed) =>
+            reversed.account_id === entry.account_id && reversed.amount_minor === entry.amount_minor && reversed.currency_code === entry.currency_code &&
+            reversed.entry_side === (entry.entry_side === 'debit' ? 'credit' : 'debit')));
+        if (!exactInverse) {
+          throw new ConflictException('Wallet reservation reversal could not be verified; reconciliation is required');
+        }
+        return { ledgerTransactionId: reversal.id, replayed: true };
+      }
       if (!walletEntry || !reservedEntry) throw new ConflictException('Reservation journal is incomplete');
       const wallet = await this.walletSnapshot(tx, walletEntry.relatedAccountId.fromFinanceWalletsLedgerAccountId!.id);
       await this.assertCustomerWalletAccount(tx, wallet);
       const amount = walletEntry.amount_minor;
-      const order = await tx.commerceOrders.findUnique({ where: { id: reservation.reference_id }, select: { status: true } });
-      if (!order || (action === 'capture' && !['processing', 'completed'].includes(order.status)) || (action === 'release' && !['failed', 'cancelled'].includes(order.status))) throw new ConflictException('Order outcome does not authorize this reservation action');
       const revenue = action === 'capture' ? await this.account(tx, order.status === 'completed' ? LOGICAL_LEDGER_ACCOUNTS.salesRevenue.code : LOGICAL_LEDGER_ACCOUNTS.deferredRevenue.code, reservation.currency_code, reservation.ledger_scope, 'credit') : undefined;
       const lines: LedgerLine[] = action === 'capture'
         ? [{ accountId: reservedEntry.account_id, currencyCode: reservation.currency_code, ledgerScope: reservation.ledger_scope, side: 'debit', amountMinor: amount }, { accountId: revenue!.id, currencyCode: reservation.currency_code, ledgerScope: reservation.ledger_scope, side: 'credit', amountMinor: amount }]

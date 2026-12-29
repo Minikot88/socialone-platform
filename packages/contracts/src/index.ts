@@ -1,5 +1,18 @@
 import { z } from 'zod';
 
+export const catalogPublicationBlockerSchema = z.enum([
+  'MARKET_DISABLED', 'ACTIVE_CATEGORY_REQUIRED', 'COMPLIANCE_APPROVAL_REQUIRED',
+  'EFFECTIVE_RETAIL_PRICE_REQUIRED', 'VERIFIED_AVAILABLE_VARIANT_REQUIRED', 'APPROVED_PRICE_POLICY_REQUIRED', 'PRICE_POLICY_MATCH_REQUIRED', 'DISTRIBUTION_RIGHTS_REQUIRED',
+]);
+export const catalogPublicationReadinessSchema = z.object({
+  product_id: z.string().uuid(), eligible: z.boolean(), blockers: z.array(catalogPublicationBlockerSchema),
+}).strict().refine(value => value.eligible === (value.blockers.length === 0), 'Inconsistent publication readiness');
+export type CatalogPublicationReadiness = z.infer<typeof catalogPublicationReadinessSchema>;
+
+export function isPrivateStorefrontPath(path: string): boolean {
+  return /^\/(?:[a-z]{2}(?:-[a-z0-9]{2,8})*\/)?(?:account|admin|auth|cart|checkout|notifications|orders|receipts|wallet|support|loyalty|referral|check-in)(?:\/|$)/iu.test(path);
+}
+
 export const healthResponseSchema = z.object({
   status: z.literal('ok'),
   service: z.string().min(1),
@@ -104,7 +117,7 @@ export type ActivityQuery = z.infer<typeof activityQuerySchema>;
 export const activityContentSchema = z.object({ title: z.string().trim().min(1).max(180), summary: z.string().trim().max(1000).optional(), content: z.string().max(30000).optional(), category: z.string().trim().max(80).optional(), target_url: z.string().max(2048).optional(), metadata: z.record(z.string(), z.unknown()).default({}) }).strict();
 export const promotionEvaluationRequestSchema = z.object({ code: z.string().trim().min(1).max(64), market_id: z.string().uuid(), currency_code: z.string().regex(/^[A-Z]{3}$/), subtotal_minor: z.string().regex(/^(0|[1-9]\d{0,17})$/), items: z.array(z.object({ product_id: z.string().uuid(), variant_id: z.string().uuid().optional(), line_subtotal_minor: z.string().regex(/^(0|[1-9]\d{0,17})$/) }).strict()).min(1).max(100) }).strict();
 export type PromotionEvaluationRequest = z.infer<typeof promotionEvaluationRequestSchema>;
-export const promotionEvaluationResponseSchema = z.object({ eligible: z.boolean(), reason: z.string(), currency_code: z.string().optional(), discount_minor: z.string().regex(/^\d+$/).optional(), payable_minor: z.string().regex(/^\d+$/).optional(), stacking: z.literal(false).optional(), redemption_reserved: z.literal(false).optional() });
+export const promotionEvaluationResponseSchema = z.object({ eligible: z.boolean(), reason: z.string(), currency_code: z.string().optional(), discount_minor: z.string().regex(/^\d+$/).optional(), payable_minor: z.string().regex(/^\d+$/).optional(), promotion: z.object({ id: z.string().uuid(), code: z.string(), name: z.string() }).optional(), stacking: z.literal(false).optional(), redemption_reserved: z.literal(false).optional() });
 export type PromotionEvaluationResponse = z.infer<typeof promotionEvaluationResponseSchema>;
 const marketplaceSafeFeaturesSchema = z.record(z.string(), z.union([z.string().max(500), z.number().finite(), z.boolean()])).refine((fields) => Object.keys(fields).every((key) => /^[a-z][a-z0-9_-]{0,63}$/iu.test(key) && !/(password|token|secret|credential|authorization|api.?key|cookie|email|phone|contact)/iu.test(key)));
 export const marketplaceListingInputSchema = z.object({ game_id: z.string().uuid(), title: z.string().trim().min(4).max(180), description: z.string().trim().min(20).max(8000), asking_price_minor: z.string().regex(/^[1-9]\d{0,14}$/), currency_code: z.string().regex(/^[A-Z]{3}$/), policy_accepted: z.literal(true), rank: z.string().trim().max(80).optional(), level: z.number().int().min(1).max(100000).optional(), region_code: z.string().trim().max(32).optional(), features: marketplaceSafeFeaturesSchema.default({}) }).strict();
@@ -124,6 +137,26 @@ export function paginatedResponseSchema<T extends z.ZodTypeAny>(item: T) {
 
 export const commerceCartItemInputSchema = z.object({ variantId: z.string().uuid(), quantity: z.string().regex(/^(?:0|[1-9]\d{0,7})(?:\.\d{1,8})?$/u), inputs: z.record(z.string(), z.unknown()).optional() }).strict();
 export const commerceCheckoutRequestSchema = z.object({ cartId: z.string().uuid(), walletId: z.string().uuid(), idempotencyKey: z.string().regex(/^[A-Za-z0-9_-]{16,128}$/u), promotionCode: z.string().trim().min(3).max(64).optional() }).strict();
+export const commerceCheckoutPreviewQuerySchema = commerceCheckoutRequestSchema.pick({ cartId: true, promotionCode: true });
+export interface CommerceCartSummary {
+  cart_id: string;
+  market_id: string;
+  currency_code: string;
+  subtotal_minor: string;
+  discount_minor: string;
+  total_minor: string;
+  items: Array<{
+    id: string;
+    product_name: string;
+    variant_name: string;
+    quantity: string;
+    line_total_minor: string;
+    available: boolean;
+    unlisted?: boolean;
+  }>;
+}
+export type CommerceCartResult = CommerceCartSummary | { cart_id: null } | null;
+export type CommerceCheckoutPreview = CommerceCartSummary & { promotion: PromotionEvaluationResponse | null };
 export const commerceOrderSchema = z.object({ id: z.string().uuid(), order_number: z.string(), currency_code: z.string().length(3), status: z.string(), subtotal_minor: z.string().regex(/^\d+$/u), discount_minor: z.string().regex(/^\d+$/u), total_minor: z.string().regex(/^\d+$/u) }).passthrough();
 export const notificationPreferenceSchema = z.object({ channel: z.literal('in_app'), notificationType: z.string().trim().min(1).max(80), enabled: z.boolean() }).strict();
 export const supportTicketInputSchema = z.object({ subject: z.string().trim().min(3).max(180), body: z.string().trim().min(3).max(8000), categoryId: z.string().uuid().optional(), orderId: z.string().uuid().optional() }).strict();

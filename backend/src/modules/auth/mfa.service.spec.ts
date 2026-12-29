@@ -36,16 +36,22 @@ describe('MfaService', () => {
     vi.unstubAllEnvs();
   });
 
-  it('consumes a recovery code once only', async () => {
+  it('consumes a matching Prisma Bytes recovery code only once', async () => {
     const recoveryHash = await argon2.hash('recovery-code-once', { type: argon2.argon2id });
     const updateMany = vi.fn().mockResolvedValueOnce({ count: 1 }).mockResolvedValueOnce({ count: 0 });
     const prisma = {
       identityMfaMethods: { findMany: vi.fn().mockResolvedValue([]) },
-      identityMfaRecoveryCodes: { findMany: vi.fn().mockResolvedValue([{ id: 'recovery-id', code_hash: Buffer.from(recoveryHash) }]), updateMany },
+      identityMfaRecoveryCodes: { findMany: vi.fn().mockResolvedValue([{ id: 'recovery-id', code_hash: Uint8Array.from(Buffer.from(recoveryHash, 'utf8')) }]), updateMany },
     };
     const service = new MfaService(prisma as never);
     await expect(service.verify('user-id', 'recovery-code-once')).resolves.toBe(true);
+    await expect(service.verify('user-id', 'incorrect-code')).resolves.toBe(false);
+    expect(updateMany).toHaveBeenCalledExactlyOnceWith({
+      where: { id: 'recovery-id', consumed_at: null },
+      data: { consumed_at: expect.any(Date) },
+    });
     await expect(service.verify('user-id', 'recovery-code-once')).resolves.toBe(false);
+    expect(updateMany).toHaveBeenCalledTimes(2);
     vi.unstubAllEnvs();
   });
 });

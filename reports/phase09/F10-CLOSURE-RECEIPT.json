@@ -1,0 +1,716 @@
+{
+  "scope": "Guarded local synthetic browser regression, not full authenticated acceptance or an atomic action denominator.",
+  "browser": "Chromium",
+  "passed": 123,
+  "failed": 0,
+  "backendTests": 612,
+  "sources": [
+    {
+      "file": "backend/src/modules/catalog/catalog.service.ts",
+      "sha256": "2ec0da60b4504e9258346082090eec40b2aa5e43a01ac9b66fff350698f0fd55"
+    },
+    {
+      "file": "backend/src/modules/catalog/development-preview.spec.ts",
+      "sha256": "f28467407b2a1905b1c44a32020a34ec125090f6838ae0c997af83bcff128dea"
+    },
+    {
+      "file": "frontend/app/components/AdminWorkspace.vue",
+      "sha256": "94d18051fabb3df56b34ca5274293b2779f57ba253e29e99787a7696b1aa04a3"
+    },
+    {
+      "file": "frontend/app/pages/admin/development-preview.vue",
+      "sha256": "692ab573cc4438f6995ba40c239b99779bdc0d6600f2a9e8eabad9ef8eb46232"
+    },
+    {
+      "file": "frontend/app/pages/checkout.vue",
+      "sha256": "f61d8f3aa336c0c9bdd74485d163c3ff2cfd9707881360e8db91a0163f895b95"
+    },
+    {
+      "file": "frontend/app/pages/favorites.vue",
+      "sha256": "ab22d0cd669ad4804573ba93dfd9a75fcc7757b92809c4472b0f3c310334ce55"
+    },
+    {
+      "file": "frontend/app/pages/recently-viewed.vue",
+      "sha256": "9bbf89f47bfac7373333d2584351a18e06c6156e6ab750bf5718c7992710d6c7"
+    },
+    {
+      "file": "frontend/app/pages/utility/mobile/[id].vue",
+      "sha256": "4a135e112a69a82c67d35420f9c324c33b39a7b41a8f2d950d940b7ecf199172"
+    },
+    {
+      "file": "frontend/app/pages/utility/prepaid/[id].vue",
+      "sha256": "f651251c99c7ee2b98c272dc8be70ddf08ff1e7e9c4a168c5f4d75551a2da7f7"
+    },
+    {
+      "file": "frontend/app/pages/games/[id]/index.vue",
+      "sha256": "64647a00052e2a362e534058895b7e97ed8fff34e07b98966c13187892fd54e8"
+    },
+    {
+      "file": "frontend/app/pages/games/[id]/review.vue",
+      "sha256": "9d78d5a2bc622106cf36a6be58eb33dba3c8d995dbe5bd54f1fac1251f3fb455"
+    },
+    {
+      "file": "frontend/app/pages/games/guide/[slug].vue",
+      "sha256": "f10dfc4d576136220dfb39fb3c1ab9380bfb3a44bda85c1ba39683a21e0dfac7"
+    },
+    {
+      "file": "frontend/app/pages/support/[id].vue",
+      "sha256": "cce8a18374a75bb356c929071f10eba23e425675d3268fbae249918e2f3ac2fb"
+    },
+    {
+      "file": "frontend/app/pages/check-in.vue",
+      "sha256": "af537bce500f60e11f1b1fdb7866b828652bc8c632ad2fe3f475b64be34c6e08"
+    },
+    {
+      "file": "frontend/app/pages/referral.vue",
+      "sha256": "984db0e984974732c700ca94ba2c8124301162d31f3804c086c05f5b7bf292b0"
+    },
+    {
+      "file": "frontend/app/pages/auth/session-expired.vue",
+      "sha256": "037334de2cc6f7bf6884bd53285bef3706302b3fb14553d0afbc86165369124d"
+    },
+    {
+      "file": "frontend/app/pages/admin/[section].vue",
+      "sha256": "768c3c27c18d4f48bebb028becaa0d14c479697174391c5b5ecf3631048bd5db"
+    },
+    {
+      "file": "frontend/app/pages/admin/promotions.vue",
+      "sha256": "dc730b4f57864b4868f2c6b335b2101ac02cd26bc92706fdfce5b1e6c3c967b4"
+    }
+  ],
+  "logs": [
+    {
+      "name": "closure-all-r16.log",
+      "sha256": "29e6dd8164775b846bd2580d1249ba1513f4e8a9e2c7970fea792f2505899c9d"
+    },
+    {
+      "name": "closure-build-r5.log",
+      "sha256": "0dfb994d9657a7f62742555174229035c183968336cf4570f2b89449b3cfd291"
+    },
+    {
+      "name": "closure-typecheck-r2.log",
+      "sha256": "c99fc94957b6af8c783ab197ddf476cea2d7b0cf4b6d22aef3642cdb16eb2510"
+    },
+    {
+      "name": "backend-final.log",
+      "sha256": "68bd3dcba0afd92034f3b4fbbbeb60c32122e17a7a727a91bbdab2c30c2f1ce0"
+    }
+  ],
+  "tests": [
+    {
+      "file": "tests/e2e/phase09-admin-financial-overview.spec.ts",
+      "title": "financial overview includes the order count and exact totals for each sales currency",
+      "sourceSha256": "f1c4dc89d27e47aaeafb2f6b5337a74be133b8b90160d925fe026b52a38ca2ec"
+    },
+    {
+      "file": "tests/e2e/phase09-admin-classifieds.spec.ts",
+      "title": "Admin Classifieds #83 keeps content visible while the mobile menu is closed and restores keyboard focus",
+      "sourceSha256": "5a8aefdc266b8466118e2d830399bb40241efaea0a142ac079675213eb693819"
+    },
+    {
+      "file": "tests/e2e/phase09-admin-financial-overview.spec.ts",
+      "title": "financial overview hides totals after HTTP 401",
+      "sourceSha256": "f1c4dc89d27e47aaeafb2f6b5337a74be133b8b90160d925fe026b52a38ca2ec"
+    },
+    {
+      "file": "tests/e2e/phase09-admin-classifieds.spec.ts",
+      "title": "Admin Classifieds #83 desktop sidebar keeps the active section in view without moving page focus",
+      "sourceSha256": "5a8aefdc266b8466118e2d830399bb40241efaea0a142ac079675213eb693819"
+    },
+    {
+      "file": "tests/e2e/phase09-admin-financial-overview.spec.ts",
+      "title": "financial overview hides totals after HTTP 403",
+      "sourceSha256": "f1c4dc89d27e47aaeafb2f6b5337a74be133b8b90160d925fe026b52a38ca2ec"
+    },
+    {
+      "file": "tests/e2e/phase09-admin-classifieds.spec.ts",
+      "title": "Admin Classifieds #83 shows only the scoped listing, game and seller reference after recovery",
+      "sourceSha256": "5a8aefdc266b8466118e2d830399bb40241efaea0a142ac079675213eb693819"
+    },
+    {
+      "file": "tests/e2e/phase09-admin-financial-overview.spec.ts",
+      "title": "financial overview recovers from a temporary read failure by keyboard",
+      "sourceSha256": "f1c4dc89d27e47aaeafb2f6b5337a74be133b8b90160d925fe026b52a38ca2ec"
+    },
+    {
+      "file": "tests/e2e/phase09-admin-games.spec.ts",
+      "title": "Games #79 shows stored game metadata and opens the matching catalog product",
+      "sourceSha256": "d3126d81205e55a30a18e0764523cbd4bce1103450719fe6ce40eb5c99358b6e"
+    },
+    {
+      "file": "tests/e2e/phase09-admin-classifieds.spec.ts",
+      "title": "Admin Classifieds #83 filters the first page by status and preserves search through retry",
+      "sourceSha256": "5a8aefdc266b8466118e2d830399bb40241efaea0a142ac079675213eb693819"
+    },
+    {
+      "file": "tests/e2e/phase09-admin-games.spec.ts",
+      "title": "Games #79 clears denied rows and retries only the internal list",
+      "sourceSha256": "d3126d81205e55a30a18e0764523cbd4bce1103450719fe6ce40eb5c99358b6e"
+    },
+    {
+      "file": "tests/e2e/phase09-admin-gear.spec.ts",
+      "title": "Admin Gear #84 keeps linked program names readable across required widths",
+      "sourceSha256": "dd6f7ff1b6aa3892f37d0c9fd940d279a55a65c7d04e502a11b6fc92ad8bb45b"
+    },
+    {
+      "file": "tests/e2e/phase09-admin-ledger.spec.ts",
+      "title": "ledger shows the full transaction number for a finance fixture",
+      "sourceSha256": "e9a40c06735d49ddc4d7498fb1325bc04e994e7a99697348c01c772000f5e88d"
+    },
+    {
+      "file": "tests/e2e/phase09-admin-gear.spec.ts",
+      "title": "Admin Gear #84 shows linked categories and programs and enters only the existing draft editor",
+      "sourceSha256": "dd6f7ff1b6aa3892f37d0c9fd940d279a55a65c7d04e502a11b6fc92ad8bb45b"
+    },
+    {
+      "file": "tests/e2e/phase09-admin-gear.spec.ts",
+      "title": "Admin Gear #84 hides the list and draft actions on authorization denial",
+      "sourceSha256": "dd6f7ff1b6aa3892f37d0c9fd940d279a55a65c7d04e502a11b6fc92ad8bb45b"
+    },
+    {
+      "file": "tests/e2e/phase09-admin-ledger.spec.ts",
+      "title": "refund queue preserves finance read criteria and keyboard focus after a failed retry",
+      "sourceSha256": "e9a40c06735d49ddc4d7498fb1325bc04e994e7a99697348c01c772000f5e88d"
+    },
+    {
+      "file": "tests/e2e/phase09-admin-membership-return.spec.ts",
+      "title": "Admin #85 links a membership to its authorized catalog detail and returns to memberships",
+      "sourceSha256": "3b0dcf9588ef5325978b50a919e5e6ad309729ee6187ddd6aa5566d973a71134"
+    },
+    {
+      "file": "tests/e2e/phase09-admin-ledger.spec.ts",
+      "title": "refund queue leaves no finance data visible to a guest or support fixture",
+      "sourceSha256": "e9a40c06735d49ddc4d7498fb1325bc04e994e7a99697348c01c772000f5e88d"
+    },
+    {
+      "file": "tests/e2e/phase09-admin-navigation-focus.spec.ts",
+      "title": "Admin navigation restores the visible opener on Escape at 320px",
+      "sourceSha256": "33c7dbc9f26885949a970febf0f02969220384766f009a57759e5de3b973da68"
+    },
+    {
+      "file": "tests/e2e/phase09-admin-packages.spec.ts",
+      "title": "Packages #80 keeps long game names readable at all required widths",
+      "sourceSha256": "8129329cac38e8dab7e19c79b727bf882c730e5dd10ee233a402cf7b85855697"
+    },
+    {
+      "file": "tests/e2e/phase09-admin-navigation-focus.spec.ts",
+      "title": "Admin navigation restores the visible opener on Escape at 800px",
+      "sourceSha256": "33c7dbc9f26885949a970febf0f02969220384766f009a57759e5de3b973da68"
+    },
+    {
+      "file": "tests/e2e/phase09-admin-packages.spec.ts",
+      "title": "Packages #80 renders the game and current retail fields without rounding",
+      "sourceSha256": "8129329cac38e8dab7e19c79b727bf882c730e5dd10ee233a402cf7b85855697"
+    },
+    {
+      "file": "tests/e2e/phase09-admin-navigation-focus.spec.ts",
+      "title": "Admin navigation restores the visible opener on Escape at 880px",
+      "sourceSha256": "33c7dbc9f26885949a970febf0f02969220384766f009a57759e5de3b973da68"
+    },
+    {
+      "file": "tests/e2e/phase09-admin-navigation-focus.spec.ts",
+      "title": "Admin navigation restores the visible opener on Escape at 960px",
+      "sourceSha256": "33c7dbc9f26885949a970febf0f02969220384766f009a57759e5de3b973da68"
+    },
+    {
+      "file": "tests/e2e/phase09-admin-packages.spec.ts",
+      "title": "Packages #80 filters by server status from page one and preserves the search text",
+      "sourceSha256": "8129329cac38e8dab7e19c79b727bf882c730e5dd10ee233a402cf7b85855697"
+    },
+    {
+      "file": "tests/e2e/phase09-admin-navigation-focus.spec.ts",
+      "title": "Desktop navigation remains open when Escape is pressed in the sidebar",
+      "sourceSha256": "33c7dbc9f26885949a970febf0f02969220384766f009a57759e5de3b973da68"
+    },
+    {
+      "file": "tests/e2e/phase09-admin-packages.spec.ts",
+      "title": "Packages #80 hides rows when the API denies access",
+      "sourceSha256": "8129329cac38e8dab7e19c79b727bf882c730e5dd10ee233a402cf7b85855697"
+    },
+    {
+      "file": "tests/e2e/phase09-admin-partners.spec.ts",
+      "title": "affiliate partner programs show the API channel and keep the full unpaged list on retry",
+      "sourceSha256": "34a03af1792cf06cda3ca9307106bea69f0d2820ea3551cf4d68b701bed2f32d"
+    },
+    {
+      "file": "tests/e2e/phase09-admin-pricing.spec.ts",
+      "title": "Pricing #88 shows the authorized Nest rule fields without writes",
+      "sourceSha256": "2ae95d26d519425570b25a4a5ccb94b21cad92389b1e54d5dfe798e482699a7d"
+    },
+    {
+      "file": "tests/e2e/phase09-admin-pricing.spec.ts",
+      "title": "Pricing #88 leaves backend-denied rules hidden",
+      "sourceSha256": "2ae95d26d519425570b25a4a5ccb94b21cad92389b1e54d5dfe798e482699a7d"
+    },
+    {
+      "file": "tests/e2e/phase09-admin-pricing-status.spec.ts",
+      "title": "Pricing status #88 confirms one change, cancels by keyboard and supports enable and disable",
+      "sourceSha256": "fcdd29fc43d90571c474ddd7c2e29d3f21af881747b7388d7a17a20041d4e377"
+    },
+    {
+      "file": "tests/e2e/phase09-admin-promotions-recovery.spec.ts",
+      "title": "Promotions denial clears private controls and retries only the read",
+      "sourceSha256": "349d534fb50ffa7f7dcd1286d6649cbce5ceece295ce430b4699e663bd0c52dc"
+    },
+    {
+      "file": "tests/e2e/phase09-admin-pricing-status.spec.ts",
+      "title": "Pricing status #88 reconciles a lost acknowledgement using one fresh list and never resends",
+      "sourceSha256": "fcdd29fc43d90571c474ddd7c2e29d3f21af881747b7388d7a17a20041d4e377"
+    },
+    {
+      "file": "tests/e2e/phase09-admin-promotions-recovery.spec.ts",
+      "title": "Promotions guest is offered sign-in without private controls",
+      "sourceSha256": "349d534fb50ffa7f7dcd1286d6649cbce5ceece295ce430b4699e663bd0c52dc"
+    },
+    {
+      "file": "tests/e2e/phase09-admin-pricing-status.spec.ts",
+      "title": "Pricing status #88 keeps failed reconciliation safe and requires a new confirmation if no change is observed",
+      "sourceSha256": "fcdd29fc43d90571c474ddd7c2e29d3f21af881747b7388d7a17a20041d4e377"
+    },
+    {
+      "file": "tests/e2e/phase09-admin-seo-layout.spec.ts",
+      "title": "populated SEO editor keeps long titles and paths readable",
+      "sourceSha256": "d19760cf2bd659584c7253ddee19cb89278c12461df8c9c530e8f36779c783c3"
+    },
+    {
+      "file": "tests/e2e/phase09-admin-pricing-status.spec.ts",
+      "title": "Pricing status #88 removes a missing rule only after the authorized list is read again",
+      "sourceSha256": "fcdd29fc43d90571c474ddd7c2e29d3f21af881747b7388d7a17a20041d4e377"
+    },
+    {
+      "file": "tests/e2e/phase09-admin-service-approval.spec.ts",
+      "title": "service approval keeps the reviewed service name readable at all required widths",
+      "sourceSha256": "ff6b6ea643d04df9fa767bfd44405577c61dfae68c3431d38cd13589b70c7db7"
+    },
+    {
+      "file": "tests/e2e/phase09-admin-pricing-status.spec.ts",
+      "title": "Pricing status #88 clears protected rules on PATCH 401 and reloads without another write",
+      "sourceSha256": "fcdd29fc43d90571c474ddd7c2e29d3f21af881747b7388d7a17a20041d4e377"
+    },
+    {
+      "file": "tests/e2e/phase09-admin-service-approval.spec.ts",
+      "title": "service approval shows stored review results and retries a filtered read",
+      "sourceSha256": "ff6b6ea643d04df9fa767bfd44405577c61dfae68c3431d38cd13589b70c7db7"
+    },
+    {
+      "file": "tests/e2e/phase09-admin-pricing-status.spec.ts",
+      "title": "Pricing status #88 clears protected rules on PATCH 403 and reloads without another write",
+      "sourceSha256": "fcdd29fc43d90571c474ddd7c2e29d3f21af881747b7388d7a17a20041d4e377"
+    },
+    {
+      "file": "tests/e2e/phase09-admin-settings-editor.spec.ts",
+      "title": "settings editor saves a typed value against the loaded version and requires reload after a stale write",
+      "sourceSha256": "5e30069cadc5a0c833baba178b5dc27bfaaa41ca6a772990a01a5c17a75fc353"
+    },
+    {
+      "file": "tests/e2e/phase09-admin-pricing-status.spec.ts",
+      "title": "Pricing status #88 discards an unsubmitted confirmation on navigation",
+      "sourceSha256": "fcdd29fc43d90571c474ddd7c2e29d3f21af881747b7388d7a17a20041d4e377"
+    },
+    {
+      "file": "tests/e2e/phase09-admin-settings-editor.spec.ts",
+      "title": "losing Settings read access evicts the list and discards the draft before authorization returns",
+      "sourceSha256": "5e30069cadc5a0c833baba178b5dc27bfaaa41ca6a772990a01a5c17a75fc353"
+    },
+    {
+      "file": "tests/e2e/phase09-admin-pricing-status.spec.ts",
+      "title": "Pricing status #88 keeps the same page during confirmation, pending write and reconciliation",
+      "sourceSha256": "fcdd29fc43d90571c474ddd7c2e29d3f21af881747b7388d7a17a20041d4e377"
+    },
+    {
+      "file": "tests/e2e/phase09-admin-settings-editor.spec.ts",
+      "title": "a late save acknowledgement after read denial neither resurrects Settings nor reloads it",
+      "sourceSha256": "5e30069cadc5a0c833baba178b5dc27bfaaa41ca6a772990a01a5c17a75fc353"
+    },
+    {
+      "file": "tests/e2e/phase09-admin-pricing-status.spec.ts",
+      "title": "Pricing status #88 keeps a pending rule locked through a round trip and resumes reconciliation",
+      "sourceSha256": "fcdd29fc43d90571c474ddd7c2e29d3f21af881747b7388d7a17a20041d4e377"
+    },
+    {
+      "file": "tests/e2e/phase09-admin-settings-editor.spec.ts",
+      "title": "settings remain readable to a read-only operator and revoke the editor on a denied save",
+      "sourceSha256": "5e30069cadc5a0c833baba178b5dc27bfaaa41ca6a772990a01a5c17a75fc353"
+    },
+    {
+      "file": "tests/e2e/phase09-admin-social-draft.spec.ts",
+      "title": "Social admin reloads an uncertain draft save before re-entry",
+      "sourceSha256": "65233e71f95b2a016511e671f9dff3d51b6cd805b328e5e1aab06d0ebe468c35"
+    },
+    {
+      "file": "tests/e2e/phase09-admin-users.spec.ts",
+      "title": "member status editing respects permission and supports cancel and retries",
+      "sourceSha256": "63ee079514914e3606ea29ff6d3800307d28cf7377b70303debd18df464ce6ec"
+    },
+    {
+      "file": "tests/e2e/phase09-checkout-quote-integrity.spec.ts",
+      "title": "checkout rejects negative quote",
+      "sourceSha256": "634080c8cae88e68f8b84b4eb5ec74c4a694ce170b63cdb36826c76389293c3e"
+    },
+    {
+      "file": "tests/e2e/phase09-checkout-quote-integrity.spec.ts",
+      "title": "checkout rejects wrong cart quote",
+      "sourceSha256": "634080c8cae88e68f8b84b4eb5ec74c4a694ce170b63cdb36826c76389293c3e"
+    },
+    {
+      "file": "tests/e2e/phase09-checkout-quote-integrity.spec.ts",
+      "title": "checkout rejects wrong currency quote",
+      "sourceSha256": "634080c8cae88e68f8b84b4eb5ec74c4a694ce170b63cdb36826c76389293c3e"
+    },
+    {
+      "file": "tests/e2e/phase09-auth.spec.ts",
+      "title": "activation, recovery and invitation email links work through the visible account forms",
+      "sourceSha256": "4416df426835342c1fb26736214d9c5c55dfa8eed1ec1bb19190c778cb44b42e"
+    },
+    {
+      "file": "tests/e2e/phase09-checkout-quote-integrity.spec.ts",
+      "title": "checkout rejects inconsistent total quote",
+      "sourceSha256": "634080c8cae88e68f8b84b4eb5ec74c4a694ce170b63cdb36826c76389293c3e"
+    },
+    {
+      "file": "tests/e2e/phase09-checkout-quote-integrity.spec.ts",
+      "title": "checkout rejects numeric amount quote",
+      "sourceSha256": "634080c8cae88e68f8b84b4eb5ec74c4a694ce170b63cdb36826c76389293c3e"
+    },
+    {
+      "file": "tests/e2e/phase09-checkout-quote-integrity.spec.ts",
+      "title": "checkout rejects missing items quote",
+      "sourceSha256": "634080c8cae88e68f8b84b4eb5ec74c4a694ce170b63cdb36826c76389293c3e"
+    },
+    {
+      "file": "tests/e2e/phase09-auth.spec.ts",
+      "title": "MFA enrollment and disable honor cancellation, retry, and session sign-out",
+      "sourceSha256": "4416df426835342c1fb26736214d9c5c55dfa8eed1ec1bb19190c778cb44b42e"
+    },
+    {
+      "file": "tests/e2e/phase09-checkout-quote-integrity.spec.ts",
+      "title": "checkout does not retry a forbidden quote",
+      "sourceSha256": "634080c8cae88e68f8b84b4eb5ec74c4a694ce170b63cdb36826c76389293c3e"
+    },
+    {
+      "file": "tests/e2e/phase09-auth.spec.ts",
+      "title": "MFA disable keeps a sign-in path if automatic navigation is cancelled",
+      "sourceSha256": "4416df426835342c1fb26736214d9c5c55dfa8eed1ec1bb19190c778cb44b42e"
+    },
+    {
+      "file": "tests/e2e/phase09-coupons.spec.ts",
+      "title": "account coupons require sign-in, recover a failed load, and stay separate from public promotions",
+      "sourceSha256": "8013134b8e564d59e1c455659d95c0b50cc51c6779c5698955bb4c41d2163d75"
+    },
+    {
+      "file": "tests/e2e/phase09-auth.spec.ts",
+      "title": "profile clearing and session revocation retain each form and stay owner-scoped",
+      "sourceSha256": "4416df426835342c1fb26736214d9c5c55dfa8eed1ec1bb19190c778cb44b42e"
+    },
+    {
+      "file": "tests/e2e/phase09-coupons.spec.ts",
+      "title": "coupon admin creates a draft, cancels editing, retains a rejected edit and retries",
+      "sourceSha256": "8013134b8e564d59e1c455659d95c0b50cc51c6779c5698955bb4c41d2163d75"
+    },
+    {
+      "file": "tests/e2e/phase09-auth.spec.ts",
+      "title": "favorites and device history use published products and honor cancel and retry",
+      "sourceSha256": "4416df426835342c1fb26736214d9c5c55dfa8eed1ec1bb19190c778cb44b42e"
+    },
+    {
+      "file": "tests/e2e/phase09-customer-saved-safety.spec.ts",
+      "title": "revoked favorites session hides cached private rows and focuses sign-in",
+      "sourceSha256": "774559e41a6d4d7d6754ea4f67642eede1bb50f09b8559c514b02707e1543fc6"
+    },
+    {
+      "file": "tests/e2e/phase09-development-preview-packages.spec.ts",
+      "title": "development preview distinguishes stored quantities and prices",
+      "sourceSha256": "7e5f186795d3e5181a251485d66a838dc576e596456a3d904d95cc9ccc52d947"
+    },
+    {
+      "file": "tests/e2e/phase09-development-preview-packages.spec.ts",
+      "title": "development preview denies access",
+      "sourceSha256": "7e5f186795d3e5181a251485d66a838dc576e596456a3d904d95cc9ccc52d947"
+    },
+    {
+      "file": "tests/e2e/phase09-customer-saved-safety.spec.ts",
+      "title": "recent history clear cancel restores focus and confirmed clear focuses empty state",
+      "sourceSha256": "774559e41a6d4d7d6754ea4f67642eede1bb50f09b8559c514b02707e1543fc6"
+    },
+    {
+      "file": "tests/e2e/phase09-game.spec.ts",
+      "title": "game review distinguishes an unpublished game from a retryable error",
+      "sourceSha256": "81a35ccea074ab3783da728ab6597375374f7441c78c1d880fd1e407001f8e67"
+    },
+    {
+      "file": "tests/e2e/phase09-game-catalog.spec.ts",
+      "title": "#6 applies search, sort and mobile reset to the same published-game result set",
+      "sourceSha256": "3073bad4185771eabca4bae38cfac1a9981e31b4c338a60bd1ee12d69fc3eb3c"
+    },
+    {
+      "file": "tests/e2e/phase09-game.spec.ts",
+      "title": "game review keeps keyboard focus through retry and shows the exact published package",
+      "sourceSha256": "81a35ccea074ab3783da728ab6597375374f7441c78c1d880fd1e407001f8e67"
+    },
+    {
+      "file": "tests/e2e/phase09-gear-overview.spec.ts",
+      "title": "#22 recovers failed category data while retaining the catalog and uses the same server filter",
+      "sourceSha256": "1153f55a4fe74e7a909cb0499a2fa2a02629b9939bec1ec8e8c402dc8c14b26a"
+    },
+    {
+      "file": "tests/e2e/phase09-gear-overview.spec.ts",
+      "title": "#23 presents published specs and retries the product and partner-offer reads independently",
+      "sourceSha256": "1153f55a4fe74e7a909cb0499a2fa2a02629b9939bec1ec8e8c402dc8c14b26a"
+    },
+    {
+      "file": "tests/e2e/phase09-gear-overview.spec.ts",
+      "title": "#23 identifies an unpublished product without presenting prices or offer actions",
+      "sourceSha256": "1153f55a4fe74e7a909cb0499a2fa2a02629b9939bec1ec8e8c402dc8c14b26a"
+    },
+    {
+      "file": "tests/e2e/phase09-legal.spec.ts",
+      "title": "legal pages display effective published policy text and keep unavailable policy out of the index",
+      "sourceSha256": "489a4fc095fef037977f70be0280568f5c791df258c5d1bf8d0449be0653f25c"
+    },
+    {
+      "file": "tests/e2e/phase09-legal.spec.ts",
+      "title": "English legal aliases preserve locale and retry only the requested translation after a temporary failure",
+      "sourceSha256": "489a4fc095fef037977f70be0280568f5c791df258c5d1bf8d0449be0653f25c"
+    },
+    {
+      "file": "tests/e2e/phase09-game.spec.ts",
+      "title": "uses game-specific server validation before reviewing the published package",
+      "sourceSha256": "81a35ccea074ab3783da728ab6597375374f7441c78c1d880fd1e407001f8e67"
+    },
+    {
+      "file": "tests/e2e/phase09-legal.spec.ts",
+      "title": "an English policy URL identifies the unchanged Thai published fallback and excludes it from indexing",
+      "sourceSha256": "489a4fc095fef037977f70be0280568f5c791df258c5d1bf8d0449be0653f25c"
+    },
+    {
+      "file": "tests/e2e/phase09-mobile-header-focus.spec.ts",
+      "title": "the header search field and button retain distinct keyboard focus in the rounded form",
+      "sourceSha256": "5939db11034307d2b1b4eb3b592885c1731725e4aa33df55914129ad892ca416"
+    },
+    {
+      "file": "tests/e2e/phase09-mobile-header-focus.spec.ts",
+      "title": "mobile search and navigation close each other and search focuses the results",
+      "sourceSha256": "5939db11034307d2b1b4eb3b592885c1731725e4aa33df55914129ad892ca416"
+    },
+    {
+      "file": "tests/e2e/phase09-mobile-header-focus.spec.ts",
+      "title": "the mobile homepage category strip reveals a focused utility link and closes on navigation",
+      "sourceSha256": "5939db11034307d2b1b4eb3b592885c1731725e4aa33df55914129ad892ca416"
+    },
+    {
+      "file": "tests/e2e/phase09-game.spec.ts",
+      "title": "opens the published UID guide and shows real order-state fields from fixtures",
+      "sourceSha256": "81a35ccea074ab3783da728ab6597375374f7441c78c1d880fd1e407001f8e67"
+    },
+    {
+      "file": "tests/e2e/phase09-mobile-header-focus.spec.ts",
+      "title": "activating a mobile header link moves focus to main even on the current route",
+      "sourceSha256": "5939db11034307d2b1b4eb3b592885c1731725e4aa33df55914129ad892ca416"
+    },
+    {
+      "file": "tests/e2e/phase09-mobile-header-focus.spec.ts",
+      "title": "utility routes appear in desktop primary navigation and footer",
+      "sourceSha256": "5939db11034307d2b1b4eb3b592885c1731725e4aa33df55914129ad892ca416"
+    },
+    {
+      "file": "tests/e2e/phase09-mobile.spec.ts",
+      "title": "mobile review preserves leading zeroes and input after a failed quote",
+      "sourceSha256": "eef6887ec680d15dd96fd47b845a3b12b61ed39c022196e2477a086d7f67deef"
+    },
+    {
+      "file": "tests/e2e/phase09-mobile-header-focus.spec.ts",
+      "title": "selected desktop and mobile navigation labels remain readable in dark mode",
+      "sourceSha256": "5939db11034307d2b1b4eb3b592885c1731725e4aa33df55914129ad892ca416"
+    },
+    {
+      "file": "tests/e2e/phase09-notification-session.spec.ts",
+      "title": "notification preference write expiry offers focused sign-in and stops retries",
+      "sourceSha256": "35efc5ccbf539b85e325daca4414a5e87006761d182c18eec7bcc501e1d75b76"
+    },
+    {
+      "file": "tests/e2e/phase09-mobile-header-focus.spec.ts",
+      "title": "V49 shared mobile shortcuts match the reference and preserve navigation locale at 320 pixels",
+      "sourceSha256": "5939db11034307d2b1b4eb3b592885c1731725e4aa33df55914129ad892ca416"
+    },
+    {
+      "file": "tests/e2e/phase09-pages.spec.ts",
+      "title": "V49 FAQ opens each answer by keyboard and keeps both help routes",
+      "sourceSha256": "d728a7ee6f700dd6c739ddc308e25e8d9d80fa29bc024f103922125ea87d3faa"
+    },
+    {
+      "file": "tests/e2e/phase09-pages.spec.ts",
+      "title": "Phase 09 robots metadata excludes protected routes and unavailable legal content",
+      "sourceSha256": "d728a7ee6f700dd6c739ddc308e25e8d9d80fa29bc024f103922125ea87d3faa"
+    },
+    {
+      "file": "tests/e2e/phase09-order-history-filter.spec.ts",
+      "title": "F-08 #50 search, pagination, status filter and tracking apply to the owner fixture",
+      "sourceSha256": "0c0ab7a262cdfbd549af9162de128686180e23232ee2bba47cdb87b298d609a4"
+    },
+    {
+      "file": "tests/e2e/phase09-order-history-filter.spec.ts",
+      "title": "F-08 #50 failed filtered reads retry the same search and filter",
+      "sourceSha256": "0c0ab7a262cdfbd549af9162de128686180e23232ee2bba47cdb87b298d609a4"
+    },
+    {
+      "file": "tests/e2e/phase09-order-history-filter.spec.ts",
+      "title": "F-08 #50 expired owner filter hides rows and gives an internal sign-in return",
+      "sourceSha256": "0c0ab7a262cdfbd549af9162de128686180e23232ee2bba47cdb87b298d609a4"
+    },
+    {
+      "file": "tests/e2e/phase09-pages.spec.ts",
+      "title": "V49 notification inbox recovers failed writes and persists scoped read state",
+      "sourceSha256": "d728a7ee6f700dd6c739ddc308e25e8d9d80fa29bc024f103922125ea87d3faa"
+    },
+    {
+      "file": "tests/e2e/phase09-prepaid.spec.ts",
+      "title": "prepaid quote uses card currency and preserves the email after an interrupted quote",
+      "sourceSha256": "93dc4fd679e8585250fb7d8a9244c42ff6186e33386505dbb81f8847b2abc010"
+    },
+    {
+      "file": "tests/e2e/phase09-pages.spec.ts",
+      "title": "V49 global search uses the public catalog APIs and renders actual results or an empty state",
+      "sourceSha256": "d728a7ee6f700dd6c739ddc308e25e8d9d80fa29bc024f103922125ea87d3faa"
+    },
+    {
+      "file": "tests/e2e/phase09-pages.spec.ts",
+      "title": "public activity page returns real published content or an empty state",
+      "sourceSha256": "d728a7ee6f700dd6c739ddc308e25e8d9d80fa29bc024f103922125ea87d3faa"
+    },
+    {
+      "file": "tests/e2e/phase09-profile-actions.spec.ts",
+      "title": "F-08 #37 resets profile and preference drafts and retries the same saved data",
+      "sourceSha256": "854a190d53750fac3e2b50aac376fe709573da5c788ab6176deeec4311467fb1"
+    },
+    {
+      "file": "tests/e2e/phase09-pages.spec.ts",
+      "title": "V49 empty, error, offline and denied states have distinct recovery actions",
+      "sourceSha256": "d728a7ee6f700dd6c739ddc308e25e8d9d80fa29bc024f103922125ea87d3faa"
+    },
+    {
+      "file": "tests/e2e/phase09-profile-actions.spec.ts",
+      "title": "F-08 #37 expired profile write preserves draft and ends both write forms",
+      "sourceSha256": "854a190d53750fac3e2b50aac376fe709573da5c788ab6176deeec4311467fb1"
+    },
+    {
+      "file": "tests/e2e/phase09-pages.spec.ts",
+      "title": "authentication routes provide separate registration, recovery, reset, verification and MFA forms",
+      "sourceSha256": "d728a7ee6f700dd6c739ddc308e25e8d9d80fa29bc024f103922125ea87d3faa"
+    },
+    {
+      "file": "tests/e2e/phase09-profile-actions.spec.ts",
+      "title": "F-08 #37 expired preferences write preserves draft and ends both write forms",
+      "sourceSha256": "854a190d53750fac3e2b50aac376fe709573da5c788ab6176deeec4311467fb1"
+    },
+    {
+      "file": "tests/e2e/phase09-pages.spec.ts",
+      "title": "protected customer and admin routes state the authentication or permission boundary",
+      "sourceSha256": "d728a7ee6f700dd6c739ddc308e25e8d9d80fa29bc024f103922125ea87d3faa"
+    },
+    {
+      "file": "tests/e2e/phase09-pages.spec.ts",
+      "title": "desktop and mobile header navigation, theme toggle and search remain operable without horizontal overflow",
+      "sourceSha256": "d728a7ee6f700dd6c739ddc308e25e8d9d80fa29bc024f103922125ea87d3faa"
+    },
+    {
+      "file": "tests/e2e/phase09-pages.spec.ts",
+      "title": "keyboard navigation skips the header and closes the mobile menu with focus restored",
+      "sourceSha256": "d728a7ee6f700dd6c739ddc308e25e8d9d80fa29bc024f103922125ea87d3faa"
+    },
+    {
+      "file": "tests/e2e/phase09-session-expired.spec.ts",
+      "title": "V49 #35 Thai session expiry keeps the requested local destination at every required layout",
+      "sourceSha256": "3f70b85706f5cdf4899e6e42b1ab7fc4e9f39880a040eaf477a619939ac9dd51"
+    },
+    {
+      "file": "tests/e2e/phase09-session-expired.spec.ts",
+      "title": "V49 #35 English session expiry retains keyboard-localized navigation",
+      "sourceSha256": "3f70b85706f5cdf4899e6e42b1ab7fc4e9f39880a040eaf477a619939ac9dd51"
+    },
+    {
+      "file": "tests/e2e/phase09-session-expired.spec.ts",
+      "title": "V49 #35 missing and off-site destinations fall back to the localized account",
+      "sourceSha256": "3f70b85706f5cdf4899e6e42b1ab7fc4e9f39880a040eaf477a619939ac9dd51"
+    },
+    {
+      "file": "tests/e2e/phase09-rewards.spec.ts",
+      "title": "rewards reflect feature flags, fixture attribution and daily replay protection",
+      "sourceSha256": "da1d798ca6c13d56ed800b9a49917a9f31066f55873f6f24a0670519fdf18413"
+    },
+    {
+      "file": "tests/e2e/phase09-social-history-recovery.spec.ts",
+      "title": "Social history keeps the previous page and keyboard focus after a later page read fails",
+      "sourceSha256": "795500f80336d52bc5f82d74e3d334736d9e25727dea0f63e2415cef710df341"
+    },
+    {
+      "file": "tests/e2e/phase09-rewards.spec.ts",
+      "title": "rewards check-ins moves focus to sign-in when the session expires during the action",
+      "sourceSha256": "da1d798ca6c13d56ed800b9a49917a9f31066f55873f6f24a0670519fdf18413"
+    },
+    {
+      "file": "tests/e2e/phase09-rewards.spec.ts",
+      "title": "rewards referrals/code moves focus to sign-in when the session expires during the action",
+      "sourceSha256": "da1d798ca6c13d56ed800b9a49917a9f31066f55873f6f24a0670519fdf18413"
+    },
+    {
+      "file": "tests/e2e/phase09-rewards.spec.ts",
+      "title": "rewards referrals/attribute moves focus to sign-in when the session expires during the action",
+      "sourceSha256": "da1d798ca6c13d56ed800b9a49917a9f31066f55873f6f24a0670519fdf18413"
+    },
+    {
+      "file": "tests/e2e/phase09-social-history-recovery.spec.ts",
+      "title": "V49 Social history searches owned order numbers from page one and can return to published services",
+      "sourceSha256": "795500f80336d52bc5f82d74e3d334736d9e25727dea0f63e2415cef710df341"
+    },
+    {
+      "file": "tests/e2e/phase09-support-reply-session.spec.ts",
+      "title": "reply denial 401 removes protected conversation",
+      "sourceSha256": "e6476bc8101c191f11142095ce5e3abf83339a9cac378f4a76b8f2d8daf5d905"
+    },
+    {
+      "file": "tests/e2e/phase09-social-history-recovery.spec.ts",
+      "title": "Social history can repeat the same order-number search after a failed read and hides rows when access changes",
+      "sourceSha256": "795500f80336d52bc5f82d74e3d334736d9e25727dea0f63e2415cef710df341"
+    },
+    {
+      "file": "tests/e2e/phase09-support-reply-session.spec.ts",
+      "title": "reply denial 403 removes protected conversation",
+      "sourceSha256": "e6476bc8101c191f11142095ce5e3abf83339a9cac378f4a76b8f2d8daf5d905"
+    },
+    {
+      "file": "tests/e2e/phase09-utility-quote-integrity.spec.ts",
+      "title": "mobile rejects bad-validation preview",
+      "sourceSha256": "eeacc55e15aed7b1502dc3e344bcd752a487dd34dcb7b9cbd0a5a33c537d90c2"
+    },
+    {
+      "file": "tests/e2e/phase09-support-reply-session.spec.ts",
+      "title": "late reply cannot clear a newer draft after A B A",
+      "sourceSha256": "e6476bc8101c191f11142095ce5e3abf83339a9cac378f4a76b8f2d8daf5d905"
+    },
+    {
+      "file": "tests/e2e/phase09-utility-quote-integrity.spec.ts",
+      "title": "mobile rejects wrong-currency preview",
+      "sourceSha256": "eeacc55e15aed7b1502dc3e344bcd752a487dd34dcb7b9cbd0a5a33c537d90c2"
+    },
+    {
+      "file": "tests/e2e/phase09-utility-quote-integrity.spec.ts",
+      "title": "mobile rejects negative preview",
+      "sourceSha256": "eeacc55e15aed7b1502dc3e344bcd752a487dd34dcb7b9cbd0a5a33c537d90c2"
+    },
+    {
+      "file": "tests/e2e/phase09-utility-quote-integrity.spec.ts",
+      "title": "prepaid rejects bad-validation preview",
+      "sourceSha256": "eeacc55e15aed7b1502dc3e344bcd752a487dd34dcb7b9cbd0a5a33c537d90c2"
+    },
+    {
+      "file": "tests/e2e/phase09-utility-quote-integrity.spec.ts",
+      "title": "prepaid rejects wrong-currency preview",
+      "sourceSha256": "eeacc55e15aed7b1502dc3e344bcd752a487dd34dcb7b9cbd0a5a33c537d90c2"
+    },
+    {
+      "file": "tests/e2e/phase09-utility-quote-integrity.spec.ts",
+      "title": "prepaid rejects negative preview",
+      "sourceSha256": "eeacc55e15aed7b1502dc3e344bcd752a487dd34dcb7b9cbd0a5a33c537d90c2"
+    }
+  ]
+}
